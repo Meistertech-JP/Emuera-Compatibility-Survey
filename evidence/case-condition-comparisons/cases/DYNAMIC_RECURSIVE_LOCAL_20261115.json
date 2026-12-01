@@ -1,0 +1,128 @@
+{
+  "case_id": "DYNAMIC_RECURSIVE_LOCAL_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "7c984d8c889f2e5096da9f5b3dc07bbc9eb1a94c689ff563305189e0661ecaef",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/cases/DYNAMIC_RECURSIVE_LOCAL_20261115",
+        "value": {
+          "historical_verdict": "matched_scoped",
+          "source_comparison_sha256": "591fd331473996b145285e211792779d527eb8f141e1acad95e5254d2a1342f7",
+          "source_index_sha256": "e6dd974847eaa58b03d151c673630418208b18d90e28adcd483d0f073af3e1e7",
+          "source_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "fixture_hashes": {
+            "ERB/SEARCHBOUND01.ERB": "fa78f4b129b1acda5f123ca3f7f8230a86d03bde55122da14e41be7c69574990",
+            "ERB/DYNAMICBOUND01.ERH": "88a4ee42f17324a525cbf2df6e8da5cbf6b9a495a260fb2c1005a2caa4c5aa64",
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          },
+          "native_lines": [
+            "Now Loading...",
+            "DYN_BEGIN",
+            "TEXT_INIT=\"fresh\"",
+            "TEXT_AFTER=\"fresh\"/x",
+            "TEXT_INIT=\"fresh\"",
+            "TEXT_AFTER=\"fresh\"/x",
+            "ENTER_OUTER",
+            "ENTER_INNER=\"inner\"",
+            "RESUME_OUTER=\"outer\"",
+            "DYN_DONE"
+          ],
+          "notes": [
+            "Native GUI process did not naturally exit within the 5-second observation window after emitting DYN_DONE/OUTPUTLOG and was terminated by the isolated harness; Native natural-exit code is unobserved.",
+            "Only the tested string local, recursive two-frame values, and one modifier order were compared; arrays, other values, greater recursion depth, and reversed modifier order were not tested.",
+            "No synthetic keyboard or mouse events were sent."
+          ],
+          "runs": {
+            "public": {
+              "exit_code": 0,
+              "matches_archived_log": true,
+              "streams": {
+                "stdout.bin": {
+                  "path": "public/stdout.bin",
+                  "sha256": "7ac9af447f1115694df0c0c3e491b0bd8825dd8c19b3acf67423999552210990"
+                },
+                "stderr.bin": {
+                  "path": "public/stderr.bin",
+                  "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+                },
+                "pyemuera-emuera.log": {
+                  "path": "public/pyemuera-emuera.log",
+                  "sha256": "413c1fe9d3f55e9d2d822f5edf24f62c20e37e2fe4b0229cfc887301becba2ba"
+                }
+              }
+            },
+            "candidate": {
+              "exit_code": 0,
+              "matches_archived_log": true,
+              "streams": {
+                "stdout.bin": {
+                  "path": "candidate/stdout.bin",
+                  "sha256": "7ac9af447f1115694df0c0c3e491b0bd8825dd8c19b3acf67423999552210990"
+                },
+                "stderr.bin": {
+                  "path": "candidate/stderr.bin",
+                  "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+                },
+                "pyemuera-emuera.log": {
+                  "path": "candidate/pyemuera-emuera.log",
+                  "sha256": "413c1fe9d3f55e9d2d822f5edf24f62c20e37e2fe4b0229cfc887301becba2ba"
+                }
+              }
+            },
+            "current": {
+              "exit_code": 0,
+              "matches_archived_log": true,
+              "streams": {
+                "stdout.bin": {
+                  "path": "current/stdout.bin",
+                  "sha256": "7ac9af447f1115694df0c0c3e491b0bd8825dd8c19b3acf67423999552210990"
+                },
+                "stderr.bin": {
+                  "path": "current/stderr.bin",
+                  "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+                },
+                "pyemuera-emuera.log": {
+                  "path": "current/pyemuera-emuera.log",
+                  "sha256": "413c1fe9d3f55e9d2d822f5edf24f62c20e37e2fe4b0229cfc887301becba2ba"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/readback/DYNAMIC_RECURSIVE_LOCAL_20261115",
+        "value": {
+          "scope": "Two fresh local reads and the outer-local value after recursion agree on the archived fixture.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_state\": {\n    \"observed_markers\": [\n      \"Now Loading...\",\n      \"DYN_BEGIN\",\n      \"TEXT_INIT=\\\"fresh\\\"\",\n      \"TEXT_AFTER=\\\"fresh\\\"/x\",\n      \"TEXT_INIT=\\\"fresh\\\"\",\n      \"TEXT_AFTER=\\\"fresh\\\"/x\",\n      \"ENTER_OUTER\",\n      \"ENTER_INNER=\\\"inner\\\"\",\n      \"RESUME_OUTER=\\\"outer\\\"\",\n      \"DYN_DONE\"\n    ]\n  }\n}"
+          ],
+          "evidence_count": 6,
+          "condition_review": {
+            "saved_state": {
+              "observed_markers": [
+                "Now Loading...",
+                "DYN_BEGIN",
+                "TEXT_INIT=\"fresh\"",
+                "TEXT_AFTER=\"fresh\"/x",
+                "TEXT_INIT=\"fresh\"",
+                "TEXT_AFTER=\"fresh\"/x",
+                "ENTER_OUTER",
+                "ENTER_INNER=\"inner\"",
+                "RESUME_OUTER=\"outer\"",
+                "DYN_DONE"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

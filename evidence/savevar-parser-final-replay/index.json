@@ -1,0 +1,787 @@
+{
+  "survey_source_sha256": "a4c60c9e9e1b0db703cbac195aa34e5eaea79b74a5df75c88efbbf8e73b04f4a",
+  "case_count": 10,
+  "candidate_engine_sha256": "cb96d06f2aa5c586b4960ce461396bbc6539395ec5aa2b70dd1783f6ed113ceb",
+  "new_stream_members": 10,
+  "cases": {
+    "SAVEVAR_PARSER_20261115_arity_two": {
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_arity_two/SEARCHBOUND01.ERB",
+          "sha256": "66dbc7464b43c4cd5b83cf3c393847169a4723fd8bbd97613970831a9ce5e39c",
+          "bytes": 102,
+          "label": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-order-savevar-run-inputs-169/SAVEVAR_PARSER_20261115_arity_two/ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "bytes": 14,
+          "label": "ERB/VARS207.ERH"
+        },
+        {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_arity_two/native.log",
+          "sha256": "bcbf0bd98b8694c02ab3a752a2c035092bc8f4e9cf38a64718fda1cc34cf5b9e",
+          "bytes": 388,
+          "label": "Native display history"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_arity_two/public-stdout.txt",
+          "sha256": "53f7eaebda59bd59eac21dcaa31967b3707bf6627d47782a076137117890eec9",
+          "bytes": 34,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_arity_two/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "bytes": 175,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_arity_two/public-stdout.txt",
+          "sha256": "53f7eaebda59bd59eac21dcaa31967b3707bf6627d47782a076137117890eec9",
+          "bytes": 34,
+          "label": "PyEmuera cb96d06f stdout"
+        },
+        {
+          "path": "evidence/savevar-parser-final-replay/streams/31153e16eb9ae4d7621be76ea2074b154b7b670e8f708f39b0f97cb39deb1d81.bin",
+          "sha256": "31153e16eb9ae4d7621be76ea2074b154b7b670e8f708f39b0f97cb39deb1d81",
+          "bytes": 121,
+          "label": "PyEmuera cb96d06f stderr"
+        }
+      ],
+      "original_inputs": {
+        "ERB/SEARCHBOUND01.ERB": "66dbc7464b43c4cd5b83cf3c393847169a4723fd8bbd97613970831a9ce5e39c",
+        "ERB/VARS207.ERH": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "original_public_receipt_sha256": "797fc711def45b1106719545287cdadef35c461f187fd017f9fa3dd00a492fa7",
+      "original_native_invocation_sha256": "a9166a1313848a504c4555270272a59583c42b67c8bd6649e802e46e190e6f54",
+      "candidate_engine_sha256": "cb96d06f2aa5c586b4960ce461396bbc6539395ec5aa2b70dd1783f6ed113ceb",
+      "candidate_result_sha256": "d074308b57c4df3eeb1b52d5a70040163c158f5d6787cbe102dc03b2db4f8702",
+      "candidate_options": [
+        "--no-wait",
+        "--save-format",
+        "json"
+      ],
+      "candidate_returncode": 1,
+      "candidate_started_utc": "2026-11-28T13:27:43.491717+00:00",
+      "case_comparison": {
+        "line": 3,
+        "code": "E_ARGUMENT",
+        "body": "SAVEVAR命令:引数が足りません",
+        "stdout_before_stop": [
+          "Now Loading...",
+          "BEFORE_ARITY_TWO"
+        ]
+      },
+      "scope": "Historical original parser fixture and Native display history, with cb96d06f exact CLI replay. The SAVEVAR operation stops before file I/O.",
+      "preview": "本家と新候補cb96d06fで、停止前出力と3行目の診断本文が一致。 / Native and cb96d06f agree on the output before the stop and the diagnostic at line 3.\nNow Loading...\nBEFORE_ARITY_TWO\nSEARCHBOUND01.ERB:3 SAVEVAR命令:引数が足りません"
+    },
+    "SAVEVAR_PARSER_20261115_filename_numeric": {
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_filename_numeric/SEARCHBOUND01.ERB",
+          "sha256": "08281e89a2f10bcaf520b6f051c379488e1b6713a0cdf0e965b3323bcfb07c7c",
+          "bytes": 112,
+          "label": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-order-savevar-run-inputs-169/SAVEVAR_PARSER_20261115_filename_numeric/ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "bytes": 14,
+          "label": "ERB/VARS207.ERH"
+        },
+        {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_filename_numeric/native.log",
+          "sha256": "834f182f533cb665200ac2d7b245a5f8bdc2cd569cafd936d4b662b216fce7c4",
+          "bytes": 414,
+          "label": "Native display history"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_filename_numeric/public-stdout.txt",
+          "sha256": "e63d367d770f960eed92b0d3e3d0817edd0d80ffc193e6098a50c8c95e6812ca",
+          "bytes": 38,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_filename_numeric/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "bytes": 175,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_filename_numeric/public-stdout.txt",
+          "sha256": "e63d367d770f960eed92b0d3e3d0817edd0d80ffc193e6098a50c8c95e6812ca",
+          "bytes": 38,
+          "label": "PyEmuera cb96d06f stdout"
+        },
+        {
+          "path": "evidence/savevar-parser-final-replay/streams/474c8c658aec119eaeb0c0521e50cb6c04077001dae50213bbafc5eaf8acd720.bin",
+          "sha256": "474c8c658aec119eaeb0c0521e50cb6c04077001dae50213bbafc5eaf8acd720",
+          "bytes": 136,
+          "label": "PyEmuera cb96d06f stderr"
+        }
+      ],
+      "original_inputs": {
+        "ERB/SEARCHBOUND01.ERB": "08281e89a2f10bcaf520b6f051c379488e1b6713a0cdf0e965b3323bcfb07c7c",
+        "ERB/VARS207.ERH": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "original_public_receipt_sha256": "715dde36683464fcfa58e898388190e172f1ba2e24e889420ed465c2c15b7c0d",
+      "original_native_invocation_sha256": "7316819f58a2edc651fbe8b2ac779e6bd584ab3b6d07eadad6c6a5fe4c9ec3fa",
+      "candidate_engine_sha256": "cb96d06f2aa5c586b4960ce461396bbc6539395ec5aa2b70dd1783f6ed113ceb",
+      "candidate_result_sha256": "fdeeda5284086293b08bd73de672bf65b180db669c34b75c1523cf41fa772338",
+      "candidate_options": [
+        "--no-wait",
+        "--save-format",
+        "json"
+      ],
+      "candidate_returncode": 1,
+      "candidate_started_utc": "2026-11-28T13:27:43.929716+00:00",
+      "case_comparison": {
+        "line": 3,
+        "code": "E_TYPE",
+        "body": "SAVEVAR命令:第1引数の型が正しくありません",
+        "stdout_before_stop": [
+          "Now Loading...",
+          "BEFORE_FILENAME_TYPE"
+        ]
+      },
+      "scope": "Historical original parser fixture and Native display history, with cb96d06f exact CLI replay. The SAVEVAR operation stops before file I/O.",
+      "preview": "本家と新候補cb96d06fで、停止前出力と3行目の診断本文が一致。 / Native and cb96d06f agree on the output before the stop and the diagnostic at line 3.\nNow Loading...\nBEFORE_FILENAME_TYPE\nSEARCHBOUND01.ERB:3 SAVEVAR命令:第1引数の型が正しくありません"
+    },
+    "SAVEVAR_PARSER_20261115_caption_numeric": {
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_caption_numeric/SEARCHBOUND01.ERB",
+          "sha256": "bc3f802e971eec14473c65d04ed04b5a30b9847449a1983398083f5d4f34c0dc",
+          "bytes": 107,
+          "label": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-order-savevar-run-inputs-169/SAVEVAR_PARSER_20261115_caption_numeric/ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "bytes": 14,
+          "label": "ERB/VARS207.ERH"
+        },
+        {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_caption_numeric/native.log",
+          "sha256": "6ce01f47ec24d348de4511804ab74dabab932cdcdc1767c794001503a7fdcac2",
+          "bytes": 406,
+          "label": "Native display history"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_caption_numeric/public-stdout.txt",
+          "sha256": "5c5f1de6000a62389a80f5aab8f4c3cb91e7552e9dbd04ffeaf9f835824ac0f1",
+          "bytes": 37,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_caption_numeric/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "bytes": 175,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_caption_numeric/public-stdout.txt",
+          "sha256": "5c5f1de6000a62389a80f5aab8f4c3cb91e7552e9dbd04ffeaf9f835824ac0f1",
+          "bytes": 37,
+          "label": "PyEmuera cb96d06f stdout"
+        },
+        {
+          "path": "evidence/savevar-parser-final-replay/streams/2afdd8d1cdc42a066db159aa0b7d41aca9d1993b9999d6a0922bfcd0e1a5c459.bin",
+          "sha256": "2afdd8d1cdc42a066db159aa0b7d41aca9d1993b9999d6a0922bfcd0e1a5c459",
+          "bytes": 136,
+          "label": "PyEmuera cb96d06f stderr"
+        }
+      ],
+      "original_inputs": {
+        "ERB/SEARCHBOUND01.ERB": "bc3f802e971eec14473c65d04ed04b5a30b9847449a1983398083f5d4f34c0dc",
+        "ERB/VARS207.ERH": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "original_public_receipt_sha256": "f1f187313317897c012d1c8249a3dcc72bbb02052dc96ac0adf85845cb0104dd",
+      "original_native_invocation_sha256": "853896dfe74d77c89452b3c54b3c45e26b17319b41464eb2813fa73c3678179b",
+      "candidate_engine_sha256": "cb96d06f2aa5c586b4960ce461396bbc6539395ec5aa2b70dd1783f6ed113ceb",
+      "candidate_result_sha256": "da29a28626e64d21a0061f3b25c68159d664670da2406b3a8f4421220cc2dc81",
+      "candidate_options": [
+        "--no-wait",
+        "--save-format",
+        "json"
+      ],
+      "candidate_returncode": 1,
+      "candidate_started_utc": "2026-11-28T13:27:44.374717+00:00",
+      "case_comparison": {
+        "line": 3,
+        "code": "E_TYPE",
+        "body": "SAVEVAR命令:第2引数の型が正しくありません",
+        "stdout_before_stop": [
+          "Now Loading...",
+          "BEFORE_CAPTION_TYPE"
+        ]
+      },
+      "scope": "Historical original parser fixture and Native display history, with cb96d06f exact CLI replay. The SAVEVAR operation stops before file I/O.",
+      "preview": "本家と新候補cb96d06fで、停止前出力と3行目の診断本文が一致。 / Native and cb96d06f agree on the output before the stop and the diagnostic at line 3.\nNow Loading...\nBEFORE_CAPTION_TYPE\nSEARCHBOUND01.ERB:3 SAVEVAR命令:第2引数の型が正しくありません"
+    },
+    "SAVEVAR_PARSER_20261115_omitted_variable": {
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_omitted_variable/SEARCHBOUND01.ERB",
+          "sha256": "3a1e2f685d2b5a298d56bca8cf06ef9b37547b0257277cbab8ce38b394ac8fd4",
+          "bytes": 113,
+          "label": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-order-savevar-run-inputs-169/SAVEVAR_PARSER_20261115_omitted_variable/ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "bytes": 14,
+          "label": "ERB/VARS207.ERH"
+        },
+        {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_omitted_variable/native.log",
+          "sha256": "cce584198cba85f3916906ad681e7164381e6bb413d6c8832cf084b9a68c2044",
+          "bytes": 414,
+          "label": "Native display history"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_omitted_variable/public-stdout.txt",
+          "sha256": "d6e863a810d2335928bc2f94a9088853e3cbc6b20ccb777c3326fab32e78d9bf",
+          "bytes": 36,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_omitted_variable/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "bytes": 175,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_omitted_variable/public-stdout.txt",
+          "sha256": "d6e863a810d2335928bc2f94a9088853e3cbc6b20ccb777c3326fab32e78d9bf",
+          "bytes": 36,
+          "label": "PyEmuera cb96d06f stdout"
+        },
+        {
+          "path": "evidence/savevar-parser-final-replay/streams/7f402df3a593a0ecac236adc0c47c0e52e397c15bf556eedeb4aacd76e6074db.bin",
+          "sha256": "7f402df3a593a0ecac236adc0c47c0e52e397c15bf556eedeb4aacd76e6074db",
+          "bytes": 131,
+          "label": "PyEmuera cb96d06f stderr"
+        }
+      ],
+      "original_inputs": {
+        "ERB/SEARCHBOUND01.ERB": "3a1e2f685d2b5a298d56bca8cf06ef9b37547b0257277cbab8ce38b394ac8fd4",
+        "ERB/VARS207.ERH": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "original_public_receipt_sha256": "530779ae2c639d6b22ed684a59e901bd7e465afd76b5d458e8a8dade42539285",
+      "original_native_invocation_sha256": "a4f00360f8d3aabd6d60e49403253602b3dad3da3dd5d0ebe25c5082c042e148",
+      "candidate_engine_sha256": "cb96d06f2aa5c586b4960ce461396bbc6539395ec5aa2b70dd1783f6ed113ceb",
+      "candidate_result_sha256": "a09fa4e0f8a8732031bd67071c8a930716fb03568dec39689b5f5bff767ceb8d",
+      "candidate_options": [
+        "--no-wait",
+        "--save-format",
+        "json"
+      ],
+      "candidate_returncode": 1,
+      "candidate_started_utc": "2026-11-28T13:27:44.818729+00:00",
+      "case_comparison": {
+        "line": 3,
+        "code": "E_ARGUMENT",
+        "body": "SAVEVAR命令:第3引数を認識できません",
+        "stdout_before_stop": [
+          "Now Loading...",
+          "BEFORE_OMITTED_VAR"
+        ]
+      },
+      "scope": "Historical original parser fixture and Native display history, with cb96d06f exact CLI replay. The SAVEVAR operation stops before file I/O.",
+      "preview": "本家と新候補cb96d06fで、停止前出力と3行目の診断本文が一致。 / Native and cb96d06f agree on the output before the stop and the diagnostic at line 3.\nNow Loading...\nBEFORE_OMITTED_VAR\nSEARCHBOUND01.ERB:3 SAVEVAR命令:第3引数を認識できません"
+    },
+    "SAVEVAR_PARSER_20261115_expression_variable": {
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_expression_variable/SEARCHBOUND01.ERB",
+          "sha256": "f4c9522c7dcf7446a1738f41c2fb75010f4102888f54e20bbcf12092623f76c9",
+          "bytes": 117,
+          "label": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-order-savevar-run-inputs-169/SAVEVAR_PARSER_20261115_expression_variable/ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "bytes": 14,
+          "label": "ERB/VARS207.ERH"
+        },
+        {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_expression_variable/native.log",
+          "sha256": "67abd5cd32a513ec8612d7bcc36faeca0335296b3a68b8a4afe47b902a598946",
+          "bytes": 436,
+          "label": "Native display history"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_expression_variable/public-stdout.txt",
+          "sha256": "2875d129c466cb7880cc5d0262927e715fd998f9900be41e06bbcfe3303afd81",
+          "bytes": 39,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_expression_variable/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "bytes": 175,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_expression_variable/public-stdout.txt",
+          "sha256": "2875d129c466cb7880cc5d0262927e715fd998f9900be41e06bbcfe3303afd81",
+          "bytes": 39,
+          "label": "PyEmuera cb96d06f stdout"
+        },
+        {
+          "path": "evidence/savevar-parser-final-replay/streams/bd2fac6f0b214cdb7355936b2c6031590aa515a747c594b047f83396eee82e1f.bin",
+          "sha256": "bd2fac6f0b214cdb7355936b2c6031590aa515a747c594b047f83396eee82e1f",
+          "bytes": 161,
+          "label": "PyEmuera cb96d06f stderr"
+        }
+      ],
+      "original_inputs": {
+        "ERB/SEARCHBOUND01.ERB": "f4c9522c7dcf7446a1738f41c2fb75010f4102888f54e20bbcf12092623f76c9",
+        "ERB/VARS207.ERH": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "original_public_receipt_sha256": "4d454c39f786521e873d6c0bb5b4ef871314889aa3eaebac49e8deec6d8b91fa",
+      "original_native_invocation_sha256": "6d1a1e2e2ecce301cfef81faf217316c5d7c328b8eb089ec2c639319dfa13319",
+      "candidate_engine_sha256": "cb96d06f2aa5c586b4960ce461396bbc6539395ec5aa2b70dd1783f6ed113ceb",
+      "candidate_result_sha256": "a5170b7b444c74132490cdf2df5b1d81147ebf1f542c744f37dee8ef9b917bc2",
+      "candidate_options": [
+        "--no-wait",
+        "--save-format",
+        "json"
+      ],
+      "candidate_returncode": 1,
+      "candidate_started_utc": "2026-11-28T13:27:45.262760+00:00",
+      "case_comparison": {
+        "line": 3,
+        "code": "E_ARGUMENT",
+        "body": "SAVEVAR命令:第3引数に変数以外を指定することはできません",
+        "stdout_before_stop": [
+          "Now Loading...",
+          "BEFORE_EXPRESSION_VAR"
+        ]
+      },
+      "scope": "Historical original parser fixture and Native display history, with cb96d06f exact CLI replay. The SAVEVAR operation stops before file I/O.",
+      "preview": "本家と新候補cb96d06fで、停止前出力と3行目の診断本文が一致。 / Native and cb96d06f agree on the output before the stop and the diagnostic at line 3.\nNow Loading...\nBEFORE_EXPRESSION_VAR\nSEARCHBOUND01.ERB:3 SAVEVAR命令:第3引数に変数以外を指定することはできません"
+    },
+    "SAVEVAR_PARSER_20261115_character_variable": {
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_character_variable/SEARCHBOUND01.ERB",
+          "sha256": "ca7691ac61ce61b7a9042d467e981ec075b080c415aebea405f6890a3ec011d5",
+          "bytes": 121,
+          "label": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-order-savevar-run-inputs-169/SAVEVAR_PARSER_20261115_character_variable/ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "bytes": 14,
+          "label": "ERB/VARS207.ERH"
+        },
+        {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_character_variable/native.log",
+          "sha256": "a0f9bd17f62248e92d316236be195a7275e99729224ea5958592cf3096ca8d12",
+          "bytes": 506,
+          "label": "Native display history"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_character_variable/public-stdout.txt",
+          "sha256": "eca9198bdf345742035cc702cd67a9e14369668ec23723fad3b8aaca09dcceed",
+          "bytes": 38,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_character_variable/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "bytes": 175,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_character_variable/public-stdout.txt",
+          "sha256": "eca9198bdf345742035cc702cd67a9e14369668ec23723fad3b8aaca09dcceed",
+          "bytes": 38,
+          "label": "PyEmuera cb96d06f stdout"
+        },
+        {
+          "path": "evidence/savevar-parser-final-replay/streams/c80d65ae38a1f221579011567d3e445e0add8eb38811a55bd9944810f3a6e315.bin",
+          "sha256": "c80d65ae38a1f221579011567d3e445e0add8eb38811a55bd9944810f3a6e315",
+          "bytes": 213,
+          "label": "PyEmuera cb96d06f stderr"
+        }
+      ],
+      "original_inputs": {
+        "ERB/SEARCHBOUND01.ERB": "ca7691ac61ce61b7a9042d467e981ec075b080c415aebea405f6890a3ec011d5",
+        "ERB/VARS207.ERH": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "original_public_receipt_sha256": "34268ce9a96ef0cb983efbb2e182f1198007ef301b4fd21533fecf443efe34a0",
+      "original_native_invocation_sha256": "19d257f788127fce70a8331d4e408edb62274c626e21c962ddc29a8021583317",
+      "candidate_engine_sha256": "cb96d06f2aa5c586b4960ce461396bbc6539395ec5aa2b70dd1783f6ed113ceb",
+      "candidate_result_sha256": "9698e401e7618e0f8e972c66418bf344719ee09c282ba4d0db46a946d4c215d3",
+      "candidate_options": [
+        "--no-wait",
+        "--save-format",
+        "json"
+      ],
+      "candidate_returncode": 1,
+      "candidate_started_utc": "2026-11-28T13:27:45.737760+00:00",
+      "case_comparison": {
+        "line": 3,
+        "code": "E_ARGUMENT",
+        "body": "SAVEVAR命令:キャラクタ変数CFLAGはセーブできません(キャラクタ変数のSAVEにはSAVECHARAを使用します)",
+        "stdout_before_stop": [
+          "Now Loading...",
+          "BEFORE_CHARACTER_VAR"
+        ]
+      },
+      "scope": "Historical original parser fixture and Native display history, with cb96d06f exact CLI replay. The SAVEVAR operation stops before file I/O.",
+      "preview": "本家と新候補cb96d06fで、停止前出力と3行目の診断本文が一致。 / Native and cb96d06f agree on the output before the stop and the diagnostic at line 3.\nNow Loading...\nBEFORE_CHARACTER_VAR\nSEARCHBOUND01.ERB:3 SAVEVAR命令:キャラクタ変数CFLAGはセーブできません(キャラクタ変数のSAVEにはSAVECHARAを使用します)"
+    },
+    "SAVEVAR_PARSER_20261115_duplicate_variable": {
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_duplicate_variable/SEARCHBOUND01.ERB",
+          "sha256": "5500036f9b28ca116756da2f196c25357294a484b32695ad58c3a5c57d723a43",
+          "bytes": 122,
+          "label": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-order-savevar-run-inputs-169/SAVEVAR_PARSER_20261115_duplicate_variable/ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "bytes": 14,
+          "label": "ERB/VARS207.ERH"
+        },
+        {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_duplicate_variable/native.log",
+          "sha256": "d4453a8cca43ea5cb0d5ac22be8ca5157e99eacd267d812404f57970ff1e15cb",
+          "bytes": 426,
+          "label": "Native display history"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_duplicate_variable/public-stdout.txt",
+          "sha256": "ace2f996c1f09efaf0e63a73740298029eedb3edf3edd91220e33d8d7e9c5eff",
+          "bytes": 38,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_duplicate_variable/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "bytes": 175,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_duplicate_variable/public-stdout.txt",
+          "sha256": "ace2f996c1f09efaf0e63a73740298029eedb3edf3edd91220e33d8d7e9c5eff",
+          "bytes": 38,
+          "label": "PyEmuera cb96d06f stdout"
+        },
+        {
+          "path": "evidence/savevar-parser-final-replay/streams/b656f1bfba9d380f524f162c88fde59521041004715fc3361a1ec8cc0701f5cd.bin",
+          "sha256": "b656f1bfba9d380f524f162c88fde59521041004715fc3361a1ec8cc0701f5cd",
+          "bytes": 146,
+          "label": "PyEmuera cb96d06f stderr"
+        }
+      ],
+      "original_inputs": {
+        "ERB/SEARCHBOUND01.ERB": "5500036f9b28ca116756da2f196c25357294a484b32695ad58c3a5c57d723a43",
+        "ERB/VARS207.ERH": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "original_public_receipt_sha256": "36a41560669b2e200e8197aa32b596cc875eaac213c4e7021751a4f7ee51b6f3",
+      "original_native_invocation_sha256": "ffde82ccc5845872adba47c086077de097afddb506d53b456a50dde87932ac2f",
+      "candidate_engine_sha256": "cb96d06f2aa5c586b4960ce461396bbc6539395ec5aa2b70dd1783f6ed113ceb",
+      "candidate_result_sha256": "6ca1bcb21473a4df53869fdea932de0de367fc48dd14e57743a3852b1c15bfb3",
+      "candidate_options": [
+        "--no-wait",
+        "--save-format",
+        "json"
+      ],
+      "candidate_returncode": 1,
+      "candidate_started_utc": "2026-11-28T13:27:46.231284+00:00",
+      "case_comparison": {
+        "line": 3,
+        "code": "E_ARGUMENT",
+        "body": "命令の引数解析中に特定できないエラーが発生",
+        "stdout_before_stop": [
+          "Now Loading...",
+          "BEFORE_DUPLICATE_VAR"
+        ]
+      },
+      "scope": "Historical original parser fixture and Native display history, with cb96d06f exact CLI replay. The SAVEVAR operation stops before file I/O.",
+      "preview": "本家と新候補cb96d06fで、停止前出力と3行目の診断本文が一致。 / Native and cb96d06f agree on the output before the stop and the diagnostic at line 3.\nNow Loading...\nBEFORE_DUPLICATE_VAR\nSEARCHBOUND01.ERB:3 命令の引数解析中に特定できないエラーが発生"
+    },
+    "SAVEVAR_PARSER_20261115_calc_token_charanum": {
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_charanum/SEARCHBOUND01.ERB",
+          "sha256": "287f1c404f84f18f6e43b68bd95a4a54b7704f3896b582879f8f7cb964237521",
+          "bytes": 114,
+          "label": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_charanum/native.log",
+          "sha256": "23c7649bd196137ae8bd2348b7c60a70493176a07dc0712b8054fc9fabcada84",
+          "bytes": 446,
+          "label": "Native display history"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_charanum/public-stdout.txt",
+          "sha256": "8b8929361c3ceade83cf418cdb6039d48aa460adf9c3c62df4c7da7893b8caad",
+          "bytes": 35,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_charanum/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "bytes": 175,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_charanum/public-stdout.txt",
+          "sha256": "8b8929361c3ceade83cf418cdb6039d48aa460adf9c3c62df4c7da7893b8caad",
+          "bytes": 35,
+          "label": "PyEmuera cb96d06f stdout"
+        },
+        {
+          "path": "evidence/savevar-parser-final-replay/streams/53fa210f4e0d9b2b09ca64ebfd7b4f09c7e635f15c854338adb2b630ff900a3b.bin",
+          "sha256": "53fa210f4e0d9b2b09ca64ebfd7b4f09c7e635f15c854338adb2b630ff900a3b",
+          "bytes": 173,
+          "label": "PyEmuera cb96d06f stderr"
+        }
+      ],
+      "original_inputs": {
+        "ERB/SEARCHBOUND01.ERB": "287f1c404f84f18f6e43b68bd95a4a54b7704f3896b582879f8f7cb964237521",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "original_public_receipt_sha256": "15b7631e9247eb7605dc69211ff0b014ddf155863c21472c4855126c9d06ca58",
+      "original_native_invocation_sha256": "11a26b10174e0b3165db1663e6ce4fe2e40cffdda140d4726e8103602fa43b1c",
+      "candidate_engine_sha256": "cb96d06f2aa5c586b4960ce461396bbc6539395ec5aa2b70dd1783f6ed113ceb",
+      "candidate_result_sha256": "9e2959007a60834478b67bb6b0c5a6fa3abb0381ae96ef344bc7e72f2e9f2d1b",
+      "candidate_options": [
+        "--no-wait",
+        "--save-format",
+        "json"
+      ],
+      "candidate_returncode": 1,
+      "candidate_started_utc": "2026-11-28T13:27:46.677281+00:00",
+      "case_comparison": {
+        "line": 3,
+        "code": "E_ARGUMENT",
+        "body": "SAVEVAR命令:第3引数に変更できない変数を指定することはできません",
+        "stdout_before_stop": [
+          "Now Loading...",
+          "BEFORE_CALC_TOKEN"
+        ]
+      },
+      "scope": "Historical original parser fixture and Native display history, with cb96d06f exact CLI replay. The SAVEVAR operation stops before file I/O.",
+      "preview": "本家と新候補cb96d06fで、停止前出力と3行目の診断本文が一致。 / Native and cb96d06f agree on the output before the stop and the diagnostic at line 3.\nNow Loading...\nBEFORE_CALC_TOKEN\nSEARCHBOUND01.ERB:3 SAVEVAR命令:第3引数に変更できない変数を指定することはできません"
+    },
+    "SAVEVAR_PARSER_20261115_local_token": {
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_local_token/SEARCHBOUND01.ERB",
+          "sha256": "daf01f47cfc7dd2c151a4d862a35294a90befd855101db90f6e183b3bfad0f20",
+          "bytes": 115,
+          "label": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_local_token/native.log",
+          "sha256": "19a0a715c41084e7a4796bd8aecea9cbe8c25d54dfbbf60199e5de5e3097eec5",
+          "bytes": 434,
+          "label": "Native display history"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_local_token/public-stdout.txt",
+          "sha256": "7d0eb86b03333a38bf38197b20d20118d4476bb41c55d10faf065e328c462295",
+          "bytes": 36,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_local_token/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "bytes": 175,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_local_token/public-stdout.txt",
+          "sha256": "7d0eb86b03333a38bf38197b20d20118d4476bb41c55d10faf065e328c462295",
+          "bytes": 36,
+          "label": "PyEmuera cb96d06f stdout"
+        },
+        {
+          "path": "evidence/savevar-parser-final-replay/streams/661b4b2fe871b310e3bce1925ceea790a6f7840d14038aaf50be30c0e676585f.bin",
+          "sha256": "661b4b2fe871b310e3bce1925ceea790a6f7840d14038aaf50be30c0e676585f",
+          "bytes": 147,
+          "label": "PyEmuera cb96d06f stderr"
+        }
+      ],
+      "original_inputs": {
+        "ERB/SEARCHBOUND01.ERB": "daf01f47cfc7dd2c151a4d862a35294a90befd855101db90f6e183b3bfad0f20",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "original_public_receipt_sha256": "62e3058c53be8e440df6b0dd64c0c2fa419b9d3aa86ce58118624c90576a152e",
+      "original_native_invocation_sha256": "03aef34405cf40d755e3071055eefb3b8f9d7e453d2eeb2381152468d6cdf413",
+      "candidate_engine_sha256": "cb96d06f2aa5c586b4960ce461396bbc6539395ec5aa2b70dd1783f6ed113ceb",
+      "candidate_result_sha256": "d9b2c0e46b93b6116c8fa2138bb03dc0db0efc64542e9852f827cdbba9ef0d41",
+      "candidate_options": [
+        "--no-wait",
+        "--save-format",
+        "json"
+      ],
+      "candidate_returncode": 1,
+      "candidate_started_utc": "2026-11-28T13:27:47.116790+00:00",
+      "case_comparison": {
+        "line": 3,
+        "code": "E_ARGUMENT",
+        "body": "SAVEVAR命令:ローカル変数LOCALはセーブできません",
+        "stdout_before_stop": [
+          "Now Loading...",
+          "BEFORE_LOCAL_TOKEN"
+        ]
+      },
+      "scope": "Historical original parser fixture and Native display history, with cb96d06f exact CLI replay. The SAVEVAR operation stops before file I/O.",
+      "preview": "本家と新候補cb96d06fで、停止前出力と3行目の診断本文が一致。 / Native and cb96d06f agree on the output before the stop and the diagnostic at line 3.\nNow Loading...\nBEFORE_LOCAL_TOKEN\nSEARCHBOUND01.ERB:3 SAVEVAR命令:ローカル変数LOCALはセーブできません"
+    },
+    "SAVEVAR_PARSER_20261115_calc_token_window_title": {
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_window_title/SEARCHBOUND01.ERB",
+          "sha256": "1d9c6a482c4fd94827c057ec920b9b59c3fdce656c2468f66074468e3602a5d5",
+          "bytes": 118,
+          "label": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_window_title/native.log",
+          "sha256": "a37a55123f8d67768b732dbf925f89285d6d9f26d21e1bf72ef797761e01067b",
+          "bytes": 428,
+          "label": "Native display history"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_window_title/public-stdout.txt",
+          "sha256": "8b8929361c3ceade83cf418cdb6039d48aa460adf9c3c62df4c7da7893b8caad",
+          "bytes": 35,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_window_title/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "bytes": 175,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_window_title/public-stdout.txt",
+          "sha256": "8b8929361c3ceade83cf418cdb6039d48aa460adf9c3c62df4c7da7893b8caad",
+          "bytes": 35,
+          "label": "PyEmuera cb96d06f stdout"
+        },
+        {
+          "path": "evidence/savevar-parser-final-replay/streams/14fc6391855a4baea46029d9b480eb554ff7c85410d5e6b02aa7344ba94d1f12.bin",
+          "sha256": "14fc6391855a4baea46029d9b480eb554ff7c85410d5e6b02aa7344ba94d1f12",
+          "bytes": 136,
+          "label": "PyEmuera cb96d06f stderr"
+        }
+      ],
+      "original_inputs": {
+        "ERB/SEARCHBOUND01.ERB": "1d9c6a482c4fd94827c057ec920b9b59c3fdce656c2468f66074468e3602a5d5",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "original_public_receipt_sha256": "6c22483da057317d142f3bdd749b0dfae2f6bab99e07444b7de26442a2d78041",
+      "original_native_invocation_sha256": "f779d4b134e617ad9267b4304c8c310042baecb202b82b7a5136cf30c35c5c14",
+      "candidate_engine_sha256": "cb96d06f2aa5c586b4960ce461396bbc6539395ec5aa2b70dd1783f6ed113ceb",
+      "candidate_result_sha256": "1d1500befb2a466ea0248096307ef3477a7400562e30d5c36771ba7537a57f11",
+      "candidate_options": [
+        "--no-wait",
+        "--save-format",
+        "json"
+      ],
+      "candidate_returncode": 1,
+      "candidate_started_utc": "2026-11-28T13:27:47.556791+00:00",
+      "case_comparison": {
+        "line": 3,
+        "code": "E_ARGUMENT",
+        "body": "SAVEVAR命令:疑似変数はセーブできません",
+        "stdout_before_stop": [
+          "Now Loading...",
+          "BEFORE_CALC_TOKEN"
+        ]
+      },
+      "scope": "Historical original parser fixture and Native display history, with cb96d06f exact CLI replay. The SAVEVAR operation stops before file I/O.",
+      "preview": "本家と新候補cb96d06fで、停止前出力と3行目の診断本文が一致。 / Native and cb96d06f agree on the output before the stop and the diagnostic at line 3.\nNow Loading...\nBEFORE_CALC_TOKEN\nSEARCHBOUND01.ERB:3 SAVEVAR命令:疑似変数はセーブできません"
+    }
+  }
+}

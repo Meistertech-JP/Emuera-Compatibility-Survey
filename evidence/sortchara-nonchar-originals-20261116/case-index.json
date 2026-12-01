@@ -1,0 +1,115 @@
+{
+  "case_id": "SORTCHARA_KEY_FOLLOWUP_20261116_NONCHAR",
+  "historical_verdict": "different_scoped",
+  "frozen_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "original_input": {
+    "fixtures": [
+      {
+        "path": "evidence/sortchara-nonchar-originals-20261116/fixture/ERB/MAIN.ERB",
+        "sha256": "634c4d530f357540ab531296e53b44f0c34a07036218579abb26e918b4d18335",
+        "role": "original_fixture",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/ERB/MAIN.ERB"
+      }
+    ],
+    "config_files": [
+      {
+        "path": "evidence/sortchara-nonchar-originals-20261116/fixture/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "original_configuration",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/emuera.config"
+      }
+    ],
+    "data_files": [
+      {
+        "path": "evidence/sortchara-nonchar-originals-20261116/fixture/CSV/CHARA0.CSV",
+        "sha256": "3bf86609096dfdd169d7aa377de7952b1e624d471524a9703f3c0195d0990596",
+        "role": "original_character_data",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/csv/CHARA0.CSV"
+      },
+      {
+        "path": "evidence/sortchara-nonchar-originals-20261116/fixture/CSV/CHARA10.CSV",
+        "sha256": "d1264c3020cc3f186177e89ff432a195d39a09f791887ca66cdd58c1fee3848f",
+        "role": "original_character_data",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/csv/CHARA10.CSV"
+      },
+      {
+        "path": "evidence/sortchara-nonchar-originals-20261116/fixture/CSV/CHARA20.CSV",
+        "sha256": "664213a7ba486a8ffc2810722b8834c7ed7950f02a771b89716f69dce476cacf",
+        "role": "original_character_data",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/csv/CHARA20.CSV"
+      },
+      {
+        "path": "evidence/sortchara-nonchar-originals-20261116/fixture/CSV/CHARA30.CSV",
+        "sha256": "1d1c4bc5d66bb95d157adf10c8ca51ec0b69ad91c846692b824679e8cfa2bbcc",
+        "role": "original_character_data",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/csv/CHARA30.CSV"
+      }
+    ]
+  },
+  "engine_outputs": {
+    "Emuera": [
+      {
+        "path": "evidence/sortchara-nonchar-originals-20261116/native.log",
+        "sha256": "61ecdaab9aad684877e096ab62e949be1fa8509efd6b1ddd6055d3fdd7233b86",
+        "role": "native_history_from_two_identical_runs",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/emuera.log"
+      }
+    ],
+    "PyEmuera": [
+      {
+        "path": "evidence/sortchara-nonchar-originals-20261116/public.stdout.bin",
+        "sha256": "520b90d3c5bd9016b3e16ab9256f6b2c8e483a3ea289b2c355f2e01f19c52bd8",
+        "role": "historical_pyemuera_stdout",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/public-01/stdout.bin"
+      },
+      {
+        "path": "evidence/sortchara-nonchar-originals-20261116/public.stderr.bin",
+        "sha256": "aa87565fe00d96ff0cc3b82bb193666121a1cdb3e853ae15ccfe432225189ed1",
+        "role": "historical_pyemuera_stderr",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/public-01/stderr.bin"
+      }
+    ]
+  },
+  "emuera_second_run_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-02/emuera.log",
+  "observed_comparison": {
+    "phase": "Both bodies and real roster3 reached before the first target diagnostic at line22. Native runtime argument construction rejects the non-character key with no key-helper marker; public runtime descriptor resolution executes the key helper then E_TYPE. This is not outer load/setup rejection.",
+    "runtime_native": "BEGIN/COUNT3/BEFORE/sentinel-before reached; first target diagnostic is MAIN.ERB line22 then SORTCHARA命令:第１引数はキャラクタ変数でなければなりません. No HELPER/AFTER/DONE observed. SP_SORTCHARA479-480 corroborates the rejection contract; no inferred final counter value.",
+    "runtime_public": "Real roster/body and sentinel-before observed; key-index helper SLOT3/count1/order3 runs before E_TYPE at target line22. AFTER/DONE absent.",
+    "native_actual_markers": [
+      "BEGIN NONCHAR",
+      "ROSTER NONCHAR COUNT=3 MASTER=-1 TARGET=0 ASSI=2",
+      "BEFORE NONCHAR NO=30,10,20 KEY=30,10,20",
+      "SENTINEL_BEFORE NONCHAR R0=777 R1=778 S0=[SENTINEL0] S1=[SENTINEL1]"
+    ],
+    "native_diagnostics": [
+      {
+        "stream": "raw",
+        "line_index": 7,
+        "text": "MAIN.ERBの22行目でエラーが発生しました:Emuera1824+v24"
+      },
+      {
+        "stream": "raw",
+        "line_index": 9,
+        "text": "エラー内容：SORTCHARA命令:第１引数はキャラクタ変数でなければなりません"
+      }
+    ],
+    "public_diagnostics": [
+      {
+        "stream": "stderr",
+        "line_index": 2,
+        "text": "ERB/MAIN.ERB:22: E_TYPE: SORTCHARA needs character variable"
+      }
+    ],
+    "poststate": "All after-command state/sentinel/final helper state unobserved. Printed pre-stop helper events remain progress observations only.",
+    "difference": "Compare actual validation phase, helper timing and diagnostic packaging; rejection is not a successful sort."
+  }
+}

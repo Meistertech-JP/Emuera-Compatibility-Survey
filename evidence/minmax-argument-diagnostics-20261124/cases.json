@@ -1,0 +1,280 @@
+{
+  "cases": [
+    {
+      "case_id": "MINMAX_ERR04_MIN_EMPTY",
+      "fixture": {
+        "path": "MINMAX_ERR04_MIN_EMPTY/SEARCHBOUND01.ERB",
+        "sha256": "6b804c854040792cc60aafca6c684eb65bfe0d563d7084c55b284795f2a0456c",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "#DIM ZZMM04VALUE",
+        "PRINTL SETUP04 MINMAX_ERR04_MIN_EMPTY",
+        "OUTPUTLOG",
+        "ZZMM04VALUE=904",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS '= \"ERR04_SENT\"",
+        "PRINTFORML BEFORE04 VALUE={ZZMM04VALUE} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS%]",
+        "OUTPUTLOG",
+        "ZZMM04VALUE=904",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS '= \"ERR04_SENT\"",
+        "ZZMM04VALUE=MIN()",
+        "PRINTL AFTER04 MINMAX_ERR04_MIN_EMPTY",
+        "PRINTFORML AFTERSTATE04 VALUE={ZZMM04VALUE} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS%]",
+        "PRINTL DONE04 MINMAX_ERR04_MIN_EMPTY",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "outputs": [
+        {
+          "path": "MINMAX_ERR04_MIN_EMPTY/native-01-native_log.txt",
+          "sha256": "f00f2e8998e42cab70cdfcd3eb5f70f4b4511ff164fba7ffa069bf3cdd1413b6",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "MINMAX_ERR04_MIN_EMPTY/native-02-native_log.txt",
+          "sha256": "f00f2e8998e42cab70cdfcd3eb5f70f4b4511ff164fba7ffa069bf3cdd1413b6",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "MINMAX_ERR04_MIN_EMPTY/public-01-stdout.txt",
+          "sha256": "ce7d16ad0f354f673fe7d694455542fcd00bdcfa5cda7f3f3fd086c49f62d382",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public-01"
+        },
+        {
+          "path": "MINMAX_ERR04_MIN_EMPTY/public-01-stderr.txt",
+          "sha256": "18bf177eb1aeb90a3cc3783d880eb807528e274c7b845efb052b6c17b26354d9",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public-01"
+        },
+        {
+          "path": "MINMAX_ERR04_MIN_EMPTY/public-01-emuera_log.txt",
+          "sha256": "72f3c3b5d2f84235e824a5ded7687685bbfc7aa38d175227c65d35e7bc9856ad",
+          "encoding": "utf-16",
+          "role": "emuera_log",
+          "mode": "public-01"
+        }
+      ],
+      "summary_ja": "MIN() を含む15行目で両側が停止。比較対象は停止位置。診断は各ログに記録され、停止後の変数値は未観測。",
+      "summary_en": "Both engines stopped on line 15 at MIN(). The comparison covers the stop location. The logs retain the respective diagnostics. Post-error variable values were unobserved."
+    },
+    {
+      "case_id": "MINMAX_ERR04_MIN_WRONG_TYPE",
+      "fixture": {
+        "path": "MINMAX_ERR04_MIN_WRONG_TYPE/SEARCHBOUND01.ERB",
+        "sha256": "3b168ac83cec0ad30627364ef8b38f6f67177608e2412634d4f224fdf7ae478c",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "#DIM ZZMM04VALUE",
+        "PRINTL SETUP04 MINMAX_ERR04_MIN_WRONG_TYPE",
+        "OUTPUTLOG",
+        "ZZMM04VALUE=904",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS '= \"ERR04_SENT\"",
+        "PRINTFORML BEFORE04 VALUE={ZZMM04VALUE} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS%]",
+        "OUTPUTLOG",
+        "ZZMM04VALUE=904",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS '= \"ERR04_SENT\"",
+        "ZZMM04VALUE=MIN(1,\"x\")",
+        "PRINTL AFTER04 MINMAX_ERR04_MIN_WRONG_TYPE",
+        "PRINTFORML AFTERSTATE04 VALUE={ZZMM04VALUE} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS%]",
+        "PRINTL DONE04 MINMAX_ERR04_MIN_WRONG_TYPE",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "outputs": [
+        {
+          "path": "MINMAX_ERR04_MIN_WRONG_TYPE/native-01-native_log.txt",
+          "sha256": "a6d2d6d1e4eff84e3ee7ad4fb8265626660572ae47d3cd29687a24c7a6fc6710",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "MINMAX_ERR04_MIN_WRONG_TYPE/native-02-native_log.txt",
+          "sha256": "a6d2d6d1e4eff84e3ee7ad4fb8265626660572ae47d3cd29687a24c7a6fc6710",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "MINMAX_ERR04_MIN_WRONG_TYPE/public-01-stdout.txt",
+          "sha256": "ca360271a7982df7ae6bb289dc78fbe368f0086571fa802b91d451078dad134d",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public-01"
+        },
+        {
+          "path": "MINMAX_ERR04_MIN_WRONG_TYPE/public-01-stderr.txt",
+          "sha256": "c0081c183ff0afe0ac728a94a871283e38a49cb04c62aec0fc39c23e6f54943a",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public-01"
+        },
+        {
+          "path": "MINMAX_ERR04_MIN_WRONG_TYPE/public-01-emuera_log.txt",
+          "sha256": "46434a5806f6375399f90c1899a1eef53cdfb5c5db41a4b053afef6e00de0abe",
+          "encoding": "utf-16",
+          "role": "emuera_log",
+          "mode": "public-01"
+        }
+      ],
+      "summary_ja": "MIN(1,\"x\") を含む15行目で両側が停止。比較対象は停止位置。診断は各ログに記録され、停止後の変数値は未観測。",
+      "summary_en": "Both engines stopped on line 15 at MIN(1,\"x\"). The comparison covers the stop location. The logs retain the respective diagnostics. Post-error variable values were unobserved."
+    },
+    {
+      "case_id": "MINMAX_ERR04_MAX_EMPTY",
+      "fixture": {
+        "path": "MINMAX_ERR04_MAX_EMPTY/SEARCHBOUND01.ERB",
+        "sha256": "6c13daeb4d8d77396d333478369567bdcb8edb37b250d7090d370df796c232be",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "#DIM ZZMM04VALUE",
+        "PRINTL SETUP04 MINMAX_ERR04_MAX_EMPTY",
+        "OUTPUTLOG",
+        "ZZMM04VALUE=904",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS '= \"ERR04_SENT\"",
+        "PRINTFORML BEFORE04 VALUE={ZZMM04VALUE} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS%]",
+        "OUTPUTLOG",
+        "ZZMM04VALUE=904",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS '= \"ERR04_SENT\"",
+        "ZZMM04VALUE=MAX()",
+        "PRINTL AFTER04 MINMAX_ERR04_MAX_EMPTY",
+        "PRINTFORML AFTERSTATE04 VALUE={ZZMM04VALUE} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS%]",
+        "PRINTL DONE04 MINMAX_ERR04_MAX_EMPTY",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "outputs": [
+        {
+          "path": "MINMAX_ERR04_MAX_EMPTY/native-01-native_log.txt",
+          "sha256": "363bd49a6262a8c2661c26a6d2626d47fac6b80b11dee1d86dbe53331cc90325",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "MINMAX_ERR04_MAX_EMPTY/native-02-native_log.txt",
+          "sha256": "363bd49a6262a8c2661c26a6d2626d47fac6b80b11dee1d86dbe53331cc90325",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "MINMAX_ERR04_MAX_EMPTY/public-01-stdout.txt",
+          "sha256": "8869e7ee3e8933dfae43e15dd4d411faec73b38344026533b50cf316d35c4634",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public-01"
+        },
+        {
+          "path": "MINMAX_ERR04_MAX_EMPTY/public-01-stderr.txt",
+          "sha256": "e549adb2dc41055e0a5dfa50044007193fafa69e854e01f3a94dd93877dc8986",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public-01"
+        },
+        {
+          "path": "MINMAX_ERR04_MAX_EMPTY/public-01-emuera_log.txt",
+          "sha256": "da5228ec8f61655e4ac9f540aca4e11e8c3da1f7475dd9025df8139961c6694e",
+          "encoding": "utf-16",
+          "role": "emuera_log",
+          "mode": "public-01"
+        }
+      ],
+      "summary_ja": "MAX() を含む15行目で両側が停止。比較対象は停止位置。診断は各ログに記録され、停止後の変数値は未観測。",
+      "summary_en": "Both engines stopped on line 15 at MAX(). The comparison covers the stop location. The logs retain the respective diagnostics. Post-error variable values were unobserved."
+    },
+    {
+      "case_id": "MINMAX_ERR04_MAX_WRONG_TYPE",
+      "fixture": {
+        "path": "MINMAX_ERR04_MAX_WRONG_TYPE/SEARCHBOUND01.ERB",
+        "sha256": "687c3aea4b1c31474b488cc1b657611bd88dff23e5a402350f3479e79e75c880",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "#DIM ZZMM04VALUE",
+        "PRINTL SETUP04 MINMAX_ERR04_MAX_WRONG_TYPE",
+        "OUTPUTLOG",
+        "ZZMM04VALUE=904",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS '= \"ERR04_SENT\"",
+        "PRINTFORML BEFORE04 VALUE={ZZMM04VALUE} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS%]",
+        "OUTPUTLOG",
+        "ZZMM04VALUE=904",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS '= \"ERR04_SENT\"",
+        "ZZMM04VALUE=MAX(1,\"x\")",
+        "PRINTL AFTER04 MINMAX_ERR04_MAX_WRONG_TYPE",
+        "PRINTFORML AFTERSTATE04 VALUE={ZZMM04VALUE} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS%]",
+        "PRINTL DONE04 MINMAX_ERR04_MAX_WRONG_TYPE",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "outputs": [
+        {
+          "path": "MINMAX_ERR04_MAX_WRONG_TYPE/native-01-native_log.txt",
+          "sha256": "622c232782308b80edf0fcbf465685810e22d51a776f4eaf1ab3a5a15f264833",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "MINMAX_ERR04_MAX_WRONG_TYPE/native-02-native_log.txt",
+          "sha256": "622c232782308b80edf0fcbf465685810e22d51a776f4eaf1ab3a5a15f264833",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "MINMAX_ERR04_MAX_WRONG_TYPE/public-01-stdout.txt",
+          "sha256": "5f04643da2a849addcddb7239d539ddd50941b63dea94bf0d028123479f0577f",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public-01"
+        },
+        {
+          "path": "MINMAX_ERR04_MAX_WRONG_TYPE/public-01-stderr.txt",
+          "sha256": "01bf6914ec9a893f90d96013ad52dd9c750438090aa177a5e9448712f9e2f4b0",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public-01"
+        },
+        {
+          "path": "MINMAX_ERR04_MAX_WRONG_TYPE/public-01-emuera_log.txt",
+          "sha256": "a323b724d80ac15b371735690466d48ab42431ec38ce1c49949168d3c9419e9a",
+          "encoding": "utf-16",
+          "role": "emuera_log",
+          "mode": "public-01"
+        }
+      ],
+      "summary_ja": "MAX(1,\"x\") を含む15行目で両側が停止。比較対象は停止位置。診断は各ログに記録され、停止後の変数値は未観測。",
+      "summary_en": "Both engines stopped on line 15 at MAX(1,\"x\"). The comparison covers the stop location. The logs retain the respective diagnostics. Post-error variable values were unobserved."
+    }
+  ]
+}

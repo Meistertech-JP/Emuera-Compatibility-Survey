@@ -1,0 +1,56 @@
+{
+  "case_id": "WAITANYKEYSEQ01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "72c834a6d712319bda4c0beeeb69daa9a0d2275704dfbc8e71aff207e989cdd0",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/results/WAITANYKEYSEQ01",
+        "value": {
+          "case": "WAITANYKEYSEQ01",
+          "historical_verdict": "matched_scoped",
+          "native_scope": "Saved event flags: Enter keydown/up releases first WAITANYKEY; A keydown/WM_CHAR/keyup releases second; trailing INPUT receives text 42 and Enter. Native saved log has all four markers/results.",
+          "replays": {
+            "public-3.0.0": {
+              "transport": "Windows PTY",
+              "input_order": [
+                "Enter",
+                "A key only (no Enter)",
+                "42 then Enter at trailing INPUT"
+              ],
+              "exit_code": 0,
+              "raw_log_sha256": "8fb618e62cf9b8aeb167028407a9ec53a8a625364810769d23f308935dcbd701"
+            },
+            "5ab5": {
+              "transport": "Windows PTY",
+              "input_order": [
+                "Enter",
+                "A key only (no Enter)",
+                "42 then Enter at trailing INPUT"
+              ],
+              "exit_code": 0,
+              "raw_log_sha256": "8fb618e62cf9b8aeb167028407a9ec53a8a625364810769d23f308935dcbd701"
+            }
+          },
+          "comparison": "Both fresh engine logs match Native SHA 8fb618e62cf9b8aeb167028407a9ec53a8a625364810769d23f308935dcbd701 byte for byte. Sending A+Enter as one line was rejected as the comparison schedule because it leaves an extra Enter for numeric INPUT; final reruns used the archived Native event ordering.",
+          "timing_limit": "Native event order is retained, but inter-key delays are not."
+        }
+      },
+      {
+        "source_pointer": "/readback/WAITANYKEYSEQ01",
+        "value": {
+          "scope": "Native event order is retained, but inter-key delays are not.",
+          "actual_output_markers": [
+            "Saved event flags: Enter keydown/up releases first WAITANYKEY; A keydown/WM_CHAR/keyup releases second; trailing INPUT receives text 42 and Enter. Native saved log has all four markers/results.",
+            "Both fresh engine logs match Native SHA 8fb618e62cf9b8aeb167028407a9ec53a8a625364810769d23f308935dcbd701 byte for byte. Sending A+Enter as one line was rejected as the comparison schedule because it leaves an extra Enter for numeric INPUT; final reruns used the archived Native event ordering."
+          ]
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

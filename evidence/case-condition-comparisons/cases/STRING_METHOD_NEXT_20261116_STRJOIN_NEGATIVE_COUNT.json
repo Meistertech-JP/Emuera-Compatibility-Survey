@@ -1,0 +1,145 @@
+{
+  "case_id": "STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_COUNT",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "fixture_index": "evidence/string-method-boundaries-original-historical/index.json",
+    "inputs": [
+      {
+        "path": "evidence/string-method-boundaries-original-historical/inputs/163ebe634b9ec3f4e14438e65c7e5981be95e3cd6a8d2b2effb682979acaa120/ERB/MAIN.ERB",
+        "sha256": "163ebe634b9ec3f4e14438e65c7e5981be95e3cd6a8d2b2effb682979acaa120",
+        "size": 1020,
+        "role": "exact historical fixture or configuration",
+        "destination": "ERB/MAIN.ERB"
+      },
+      {
+        "path": "evidence/string-method-boundaries-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "exact historical fixture or configuration",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/string-method-boundaries-original-historical/STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_COUNT/native-01/emuera.log",
+          "sha256": "d68508e669a65fc653782b97665b7f397a70eebae9f79b8a8828624131051fcb",
+          "size": 1278,
+          "role": "original Emuera recorded output"
+        },
+        {
+          "path": "evidence/string-method-boundaries-original-historical/STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_COUNT/native-02/emuera.log",
+          "sha256": "d68508e669a65fc653782b97665b7f397a70eebae9f79b8a8828624131051fcb",
+          "size": 1278,
+          "role": "original Emuera recorded output"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/string-method-boundaries-original-historical/STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_COUNT/public-01/stdout.bin",
+          "sha256": "203ef5f09aa3657e166bfefe590793d670035a8e0254afd19984d7fc79c1dd6d",
+          "size": 490,
+          "role": "original PyEmuera recorded output"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T20:56:46.813321+00:00",
+        "finished_utc": "2026-11-28T20:56:47.237361+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/203ef5f09aa3657e166bfefe590793d670035a8e0254afd19984d7fc79c1dd6d.bin",
+            "sha256": "203ef5f09aa3657e166bfefe590793d670035a8e0254afd19984d7fc79c1dd6d",
+            "size": 490
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/000b83356e5de3b578d02b8674066ca7612fbaf49da376fb096f00a0dab7401b.bin",
+            "sha256": "000b83356e5de3b578d02b8674066ca7612fbaf49da376fb096f00a0dab7401b",
+            "size": 187
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/f9078d0f62ec9dbd4b556ff8388352d1e0e5176706ebe6448a2fe5e304da642a.bin",
+            "sha256": "f9078d0f62ec9dbd4b556ff8388352d1e0e5176706ebe6448a2fe5e304da642a",
+            "size": 278
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T20:56:47.237361+00:00",
+        "finished_utc": "2026-11-28T20:56:47.703490+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/203ef5f09aa3657e166bfefe590793d670035a8e0254afd19984d7fc79c1dd6d.bin",
+            "sha256": "203ef5f09aa3657e166bfefe590793d670035a8e0254afd19984d7fc79c1dd6d",
+            "size": 490
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/a4e868d1633ca61f9e1e40015e9bae0f34365169a7f2b285e1422e7910752051.bin",
+            "sha256": "a4e868d1633ca61f9e1e40015e9bae0f34365169a7f2b285e1422e7910752051",
+            "size": 216
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/f9078d0f62ec9dbd4b556ff8388352d1e0e5176706ebe6448a2fe5e304da642a.bin",
+            "sha256": "f9078d0f62ec9dbd4b556ff8388352d1e0e5176706ebe6448a2fe5e304da642a",
+            "size": 278
+          }
+        }
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "BEFORE STRJOIN_NEGATIVE_COUNT R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+          "TRACE STRJOIN_NEGATIVE_COUNT ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+          "TRACE STRJOIN_NEGATIVE_COUNT ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+          "TRACE STRJOIN_NEGATIVE_COUNT ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+        ],
+        "native": [
+          "BEFORE STRJOIN_NEGATIVE_COUNT R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+          "TRACE STRJOIN_NEGATIVE_COUNT ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+          "TRACE STRJOIN_NEGATIVE_COUNT ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+          "TRACE STRJOIN_NEGATIVE_COUNT ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+        ],
+        "diagnostic": "ERB/MAIN.ERB:14: E_INDEX: STRJOIN range",
+        "native_diagnostic": "STRJOINの第4引数(-1)が負の値になっています",
+        "diagnostic_body_match": false,
+        "historical_classification": "both_stop_same_line_helper_prefix_payloads_separate",
+        "scope": "Selected before/trace/after and reached stopping line. Diagnostic text is retained separately."
+      },
+      "candidate": {
+        "selected": [
+          "BEFORE STRJOIN_NEGATIVE_COUNT R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+          "TRACE STRJOIN_NEGATIVE_COUNT ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+          "TRACE STRJOIN_NEGATIVE_COUNT ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+          "TRACE STRJOIN_NEGATIVE_COUNT ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+        ],
+        "native": [
+          "BEFORE STRJOIN_NEGATIVE_COUNT R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+          "TRACE STRJOIN_NEGATIVE_COUNT ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+          "TRACE STRJOIN_NEGATIVE_COUNT ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+          "TRACE STRJOIN_NEGATIVE_COUNT ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+        ],
+        "diagnostic": "ERB/MAIN.ERB:14: E_INDEX: STRJOINの第4引数(-1)が負の値になっています",
+        "native_diagnostic": "STRJOINの第4引数(-1)が負の値になっています",
+        "diagnostic_body_match": true,
+        "historical_classification": "both_stop_same_line_helper_prefix_payloads_separate",
+        "scope": "Selected before/trace/after and reached stopping line. Diagnostic text is retained separately."
+      }
+    }
+  }
+}

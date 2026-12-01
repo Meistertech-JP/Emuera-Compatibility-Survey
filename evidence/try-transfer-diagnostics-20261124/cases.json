@@ -1,0 +1,366 @@
+{
+  "cases": [
+    {
+      "case_id": "TRYTRANSFER285_TRYCCALL_supplied",
+      "fixture": {
+        "path": "ZZ285_TRYCCALL_BIND/ERB/ZZ285.ERB",
+        "sha256": "08eae3157708554dc3d9073e4d6710cafd2e34bdbb58c057bc3ea8570c571ad3",
+        "encoding": "utf-8-sig"
+      },
+      "additional_inputs": {
+        "ERB/ZZ285.ERH": {
+          "path": "ZZ285_TRYCCALL_BIND/ERB/ZZ285.ERH",
+          "sha256": "ff6114a4ab50a67ed91582dbbbbb987bfee3f4d79e26d1c4401fc47238e700f4",
+          "encoding": "utf-8-sig"
+        }
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "ZZ285_COUNT = 0",
+        "ZZ285_ORDER = 0",
+        "ZZ285_HITS = 0",
+        "ZZ285_LAST = -1",
+        "ZZ285_CATCH = 0",
+        "RESULT = 701",
+        "PRINTL ZZ285_SUPPLIED_BEFORE=1",
+        "OUTPUTLOG",
+        "TRYCCALL ZZ285_ACCEPT,ZZ285_ARG()",
+        "PRINTL ZZ285_SUPPLIED_FOUND_PATH=1",
+        "CATCH",
+        "ZZ285_CATCH += 1",
+        "PRINTL ZZ285_SUPPLIED_CATCH=1",
+        "ENDCATCH",
+        "PRINTFORML ZZ285_SUPPLIED_HITS={ZZ285_HITS}",
+        "PRINTFORML ZZ285_SUPPLIED_ARG={ZZ285_LAST}",
+        "PRINTFORML ZZ285_SUPPLIED_COUNT={ZZ285_COUNT}",
+        "PRINTFORML ZZ285_SUPPLIED_ORDER={ZZ285_ORDER}",
+        "PRINTFORML ZZ285_SUPPLIED_CATCHCOUNT={ZZ285_CATCH}",
+        "PRINTFORML ZZ285_SUPPLIED_RESULT={RESULT}",
+        "PRINTL ZZ285_SUPPLIED_AFTER=1",
+        "OUTPUTLOG",
+        "ZZ285_COUNT = 0",
+        "ZZ285_ORDER = 0",
+        "ZZ285_HITS = 0",
+        "ZZ285_LAST = -1",
+        "ZZ285_CATCH = 0",
+        "RESULT = 701",
+        "PRINTL ZZ285_DEFAULT_BEFORE=1",
+        "OUTPUTLOG",
+        "TRYCCALL ZZ285_ACCEPT",
+        "PRINTL ZZ285_DEFAULT_FOUND_PATH=1",
+        "CATCH",
+        "ZZ285_CATCH += 1",
+        "PRINTL ZZ285_DEFAULT_CATCH=1",
+        "ENDCATCH",
+        "PRINTFORML ZZ285_DEFAULT_HITS={ZZ285_HITS}",
+        "PRINTFORML ZZ285_DEFAULT_ARG={ZZ285_LAST}",
+        "PRINTFORML ZZ285_DEFAULT_COUNT={ZZ285_COUNT}",
+        "PRINTFORML ZZ285_DEFAULT_ORDER={ZZ285_ORDER}",
+        "PRINTFORML ZZ285_DEFAULT_CATCHCOUNT={ZZ285_CATCH}",
+        "PRINTFORML ZZ285_DEFAULT_RESULT={RESULT}",
+        "PRINTL ZZ285_DEFAULT_AFTER=1",
+        "OUTPUTLOG",
+        "PRINTL ZZ285_DONE=1",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ZZ285_ACCEPT,ARG:0=73",
+        "ZZ285_HITS += 1",
+        "ZZ285_LAST = ARG:0",
+        "RETURN 91",
+        "@ZZ285_ARG",
+        "#FUNCTION",
+        "ZZ285_COUNT += 1",
+        "ZZ285_ORDER = ZZ285_ORDER * 10 + 1",
+        "RETURNF 41"
+      ],
+      "outputs": [
+        {
+          "path": "ZZ285_TRYCCALL_BIND/native-01/emuera.log",
+          "sha256": "cc91637d1c0ae497e53871b60ed558b234dca2cfd3b3a0d3efdbb2caf92bdefc",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "ZZ285_TRYCCALL_BIND/native-02/emuera.log",
+          "sha256": "cc91637d1c0ae497e53871b60ed558b234dca2cfd3b3a0d3efdbb2caf92bdefc",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "ZZ285_TRYCCALL_BIND/public-01/verified.stdout.bin",
+          "sha256": "a065daefd9729b15e224cabd47a2bb75a43a6a7862c063f26a67751bb9a0972e",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public-01"
+        },
+        {
+          "path": "ZZ285_TRYCCALL_BIND/public-01/verified.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public-01"
+        }
+      ],
+      "summary_ja": "引数あり。ヘルパーは1回呼ばれ、呼出し先で ARG=41。 本家の自然終了は未観測。",
+      "summary_en": "Supplied argument. The helper ran once and the callee received ARG=41. Native natural exit was unobserved.",
+      "historical_verdict": "matched_scoped"
+    },
+    {
+      "case_id": "TRYTRANSFER285_TRYCCALL_default",
+      "fixture": {
+        "path": "ZZ285_TRYCCALL_BIND/ERB/ZZ285.ERB",
+        "sha256": "08eae3157708554dc3d9073e4d6710cafd2e34bdbb58c057bc3ea8570c571ad3",
+        "encoding": "utf-8-sig"
+      },
+      "additional_inputs": {
+        "ERB/ZZ285.ERH": {
+          "path": "ZZ285_TRYCCALL_BIND/ERB/ZZ285.ERH",
+          "sha256": "ff6114a4ab50a67ed91582dbbbbb987bfee3f4d79e26d1c4401fc47238e700f4",
+          "encoding": "utf-8-sig"
+        }
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "ZZ285_COUNT = 0",
+        "ZZ285_ORDER = 0",
+        "ZZ285_HITS = 0",
+        "ZZ285_LAST = -1",
+        "ZZ285_CATCH = 0",
+        "RESULT = 701",
+        "PRINTL ZZ285_SUPPLIED_BEFORE=1",
+        "OUTPUTLOG",
+        "TRYCCALL ZZ285_ACCEPT,ZZ285_ARG()",
+        "PRINTL ZZ285_SUPPLIED_FOUND_PATH=1",
+        "CATCH",
+        "ZZ285_CATCH += 1",
+        "PRINTL ZZ285_SUPPLIED_CATCH=1",
+        "ENDCATCH",
+        "PRINTFORML ZZ285_SUPPLIED_HITS={ZZ285_HITS}",
+        "PRINTFORML ZZ285_SUPPLIED_ARG={ZZ285_LAST}",
+        "PRINTFORML ZZ285_SUPPLIED_COUNT={ZZ285_COUNT}",
+        "PRINTFORML ZZ285_SUPPLIED_ORDER={ZZ285_ORDER}",
+        "PRINTFORML ZZ285_SUPPLIED_CATCHCOUNT={ZZ285_CATCH}",
+        "PRINTFORML ZZ285_SUPPLIED_RESULT={RESULT}",
+        "PRINTL ZZ285_SUPPLIED_AFTER=1",
+        "OUTPUTLOG",
+        "ZZ285_COUNT = 0",
+        "ZZ285_ORDER = 0",
+        "ZZ285_HITS = 0",
+        "ZZ285_LAST = -1",
+        "ZZ285_CATCH = 0",
+        "RESULT = 701",
+        "PRINTL ZZ285_DEFAULT_BEFORE=1",
+        "OUTPUTLOG",
+        "TRYCCALL ZZ285_ACCEPT",
+        "PRINTL ZZ285_DEFAULT_FOUND_PATH=1",
+        "CATCH",
+        "ZZ285_CATCH += 1",
+        "PRINTL ZZ285_DEFAULT_CATCH=1",
+        "ENDCATCH",
+        "PRINTFORML ZZ285_DEFAULT_HITS={ZZ285_HITS}",
+        "PRINTFORML ZZ285_DEFAULT_ARG={ZZ285_LAST}",
+        "PRINTFORML ZZ285_DEFAULT_COUNT={ZZ285_COUNT}",
+        "PRINTFORML ZZ285_DEFAULT_ORDER={ZZ285_ORDER}",
+        "PRINTFORML ZZ285_DEFAULT_CATCHCOUNT={ZZ285_CATCH}",
+        "PRINTFORML ZZ285_DEFAULT_RESULT={RESULT}",
+        "PRINTL ZZ285_DEFAULT_AFTER=1",
+        "OUTPUTLOG",
+        "PRINTL ZZ285_DONE=1",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ZZ285_ACCEPT,ARG:0=73",
+        "ZZ285_HITS += 1",
+        "ZZ285_LAST = ARG:0",
+        "RETURN 91",
+        "@ZZ285_ARG",
+        "#FUNCTION",
+        "ZZ285_COUNT += 1",
+        "ZZ285_ORDER = ZZ285_ORDER * 10 + 1",
+        "RETURNF 41"
+      ],
+      "outputs": [
+        {
+          "path": "ZZ285_TRYCCALL_BIND/native-01/emuera.log",
+          "sha256": "cc91637d1c0ae497e53871b60ed558b234dca2cfd3b3a0d3efdbb2caf92bdefc",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "ZZ285_TRYCCALL_BIND/native-02/emuera.log",
+          "sha256": "cc91637d1c0ae497e53871b60ed558b234dca2cfd3b3a0d3efdbb2caf92bdefc",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "ZZ285_TRYCCALL_BIND/public-01/verified.stdout.bin",
+          "sha256": "a065daefd9729b15e224cabd47a2bb75a43a6a7862c063f26a67751bb9a0972e",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public-01"
+        },
+        {
+          "path": "ZZ285_TRYCCALL_BIND/public-01/verified.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public-01"
+        }
+      ],
+      "summary_ja": "引数省略。既定引数を使った実行。 本家の自然終了は未観測。",
+      "summary_en": "Omitted argument. The callee used its default. Native natural exit was unobserved.",
+      "historical_verdict": "matched_scoped"
+    },
+    {
+      "case_id": "TRYTRANSFER285_TRYCALL_found_callee_fault",
+      "fixture": {
+        "path": "ZZ285_TRYCALL_FAULT/ERB/ZZ285.ERB",
+        "sha256": "4632c2eb30f6986affb0299d49feaf2363d0fd0ac59c75373fda0fb7f56b9560",
+        "encoding": "utf-8-sig"
+      },
+      "additional_inputs": {
+        "ERB/ZZ285.ERH": {
+          "path": "ZZ285_TRYCALL_FAULT/ERB/ZZ285.ERH",
+          "sha256": "ff6114a4ab50a67ed91582dbbbbb987bfee3f4d79e26d1c4401fc47238e700f4",
+          "encoding": "utf-8-sig"
+        }
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "ZZ285_COUNT = 0",
+        "ZZ285_ORDER = 0",
+        "ZZ285_ZERO = 0",
+        "PRINTL ZZ285_TRYCALL_BEFORE=1",
+        "OUTPUTLOG",
+        "TRYCALL ZZ285_FAULT,ZZ285_ARG()",
+        "PRINTL ZZ285_TRYCALL_CALLER_AFTER=1",
+        "PRINTL ZZ285_TRYCALL_DONE=1",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ZZ285_FAULT,ARG:0",
+        "PRINTL ZZ285_CALLEE_ENTERED=1",
+        "PRINTFORML ZZ285_CALLEE_ARG={ARG:0}",
+        "PRINTFORML ZZ285_COUNT_AT_ENTRY={ZZ285_COUNT}",
+        "PRINTFORML ZZ285_ORDER_AT_ENTRY={ZZ285_ORDER}",
+        "OUTPUTLOG",
+        "ZZ285_TMP = 1 / ZZ285_ZERO",
+        "RETURN 91",
+        "@ZZ285_ARG",
+        "#FUNCTION",
+        "ZZ285_COUNT += 1",
+        "ZZ285_ORDER = ZZ285_ORDER * 10 + 1",
+        "RETURNF 41"
+      ],
+      "outputs": [
+        {
+          "path": "ZZ285_TRYCALL_FAULT/native-01/emuera.log",
+          "sha256": "5abb60368d4e7fbb1bfc3fdabf4cb7fcff2c292493d4eb19f8b3387e775ea7d7",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "ZZ285_TRYCALL_FAULT/native-02/emuera.log",
+          "sha256": "5abb60368d4e7fbb1bfc3fdabf4cb7fcff2c292493d4eb19f8b3387e775ea7d7",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "ZZ285_TRYCALL_FAULT/public-01/verified.stdout.bin",
+          "sha256": "c4fc80e8735d13d65b62784fd32e1d74b08fdbffd50222325f386f963f9eac86",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public-01"
+        },
+        {
+          "path": "ZZ285_TRYCALL_FAULT/public-01/verified.stderr.bin",
+          "sha256": "7ac2dfa1c0fed5e66eceb6019981de1f1e800d0b4b3e2515de99d9bbf5b56261",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public-01"
+        }
+      ],
+      "summary_ja": "呼出し先の18行目でゼロ除算。双方で呼出し元の7行目もスタックに表示。 本家の自然終了は未観測。",
+      "summary_en": "Division by zero at callee line 18. Both stacks include the caller at line 7. Native natural exit was unobserved.",
+      "historical_verdict": "different_scoped"
+    },
+    {
+      "case_id": "TRYTRANSFER285_TRYJUMP_found_callee_fault",
+      "fixture": {
+        "path": "ZZ285_TRYJUMP_FAULT/ERB/ZZ285.ERB",
+        "sha256": "75548815cb8d4e3753779a829a6f0bfeab595227fee7e9621e0cb126b6f22aa7",
+        "encoding": "utf-8-sig"
+      },
+      "additional_inputs": {
+        "ERB/ZZ285.ERH": {
+          "path": "ZZ285_TRYJUMP_FAULT/ERB/ZZ285.ERH",
+          "sha256": "ff6114a4ab50a67ed91582dbbbbb987bfee3f4d79e26d1c4401fc47238e700f4",
+          "encoding": "utf-8-sig"
+        }
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "ZZ285_COUNT = 0",
+        "ZZ285_ORDER = 0",
+        "ZZ285_ZERO = 0",
+        "PRINTL ZZ285_TRYJUMP_BEFORE=1",
+        "OUTPUTLOG",
+        "TRYJUMP ZZ285_FAULT,ZZ285_ARG()",
+        "PRINTL ZZ285_TRYJUMP_CALLER_AFTER=1",
+        "PRINTL ZZ285_TRYJUMP_DONE=1",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ZZ285_FAULT,ARG:0",
+        "PRINTL ZZ285_CALLEE_ENTERED=1",
+        "PRINTFORML ZZ285_CALLEE_ARG={ARG:0}",
+        "PRINTFORML ZZ285_COUNT_AT_ENTRY={ZZ285_COUNT}",
+        "PRINTFORML ZZ285_ORDER_AT_ENTRY={ZZ285_ORDER}",
+        "OUTPUTLOG",
+        "ZZ285_TMP = 1 / ZZ285_ZERO",
+        "RETURN 91",
+        "@ZZ285_ARG",
+        "#FUNCTION",
+        "ZZ285_COUNT += 1",
+        "ZZ285_ORDER = ZZ285_ORDER * 10 + 1",
+        "RETURNF 41"
+      ],
+      "outputs": [
+        {
+          "path": "ZZ285_TRYJUMP_FAULT/native-01/emuera.log",
+          "sha256": "d53ea103e4ecc25e6c6b86f0495423beecf7d68e6f4e8e4a2bb411783e6100ab",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "ZZ285_TRYJUMP_FAULT/native-02/emuera.log",
+          "sha256": "d53ea103e4ecc25e6c6b86f0495423beecf7d68e6f4e8e4a2bb411783e6100ab",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "ZZ285_TRYJUMP_FAULT/public-01/verified.stdout.bin",
+          "sha256": "a812287dd09c1514329f39f155a4a76502ef6d2092bd5267589893a478113abe",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public-01"
+        },
+        {
+          "path": "ZZ285_TRYJUMP_FAULT/public-01/verified.stderr.bin",
+          "sha256": "42b55428eaa571eaa76e89209220bb807d9a14e2829c23d28e21604e4e2f5b71",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public-01"
+        }
+      ],
+      "summary_ja": "呼出し先の18行目でゼロ除算。本家は呼出し元の7行目も表示し、公開3.0.0は呼出し先のみを表示。 本家の自然終了は未観測。",
+      "summary_en": "Division by zero at callee line 18. Native includes caller line 7 in the stack. Public 3.0.0 records the callee alone. Native natural exit was unobserved.",
+      "historical_verdict": "different_scoped"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "case_id": "PRINTWEMPTYRAW01_20261114",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/set-print-archived-observations/PRINTWEMPTYRAW01_20261114/ERB/PRINTWEMPTY01.ERB",
+        "sha256": "6f8237130f9555d784c49c11d8bbd7c354f746ba7f599268761acc329dc82611",
+        "size": 205,
+        "role": "historical_fixture",
+        "destination": "ERB/PRINTWEMPTY01.ERB"
+      },
+      {
+        "path": "evidence/set-print-archived-observations/PRINTWEMPTYRAW01_20261114/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "historical_config",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/set-print-archived-observations/PRINTWEMPTYRAW01_20261114/native-01/emuera.log",
+        "sha256": "ebf8d146c1ec9aa082cdf7a60eb93971e28a34b99953b3fbd3f7d37ece719398",
+        "size": 234,
+        "role": "native_saved_log"
+      },
+      {
+        "path": "evidence/set-print-archived-observations/PRINTWEMPTYRAW01_20261114/native-02/emuera.log",
+        "sha256": "ebf8d146c1ec9aa082cdf7a60eb93971e28a34b99953b3fbd3f7d37ece719398",
+        "size": 234,
+        "role": "native_saved_log"
+      },
+      {
+        "path": "evidence/set-print-archived-observations/PRINTWEMPTYRAW01_20261114/public-01/outputlog.bin",
+        "sha256": "32645012e9d5a18c0b1b2cbc6f7163ba4328c7026aef15d5843672c29766cdc9",
+        "size": 182,
+        "role": "historical_cli_saved_log"
+      },
+      {
+        "path": "evidence/set-print-archived-observations/PRINTWEMPTYRAW01_20261114/public-02/outputlog.bin",
+        "sha256": "32645012e9d5a18c0b1b2cbc6f7163ba4328c7026aef15d5843672c29766cdc9",
+        "size": 182,
+        "role": "historical_cli_saved_log"
+      }
+    ],
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "0a",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_EMPTY_PRINTW",
+      "<AFTER_EMPTY_PRINTW>",
+      "X  Y",
+      "<AFTER_SPACES_PRINTW>",
+      "RESULT=77;RESULTS=[\"KEEP\"]"
+    ],
+    "scope": "Selected recorded lines and runtime stopping boundary.",
+    "limitations": "The comparison is limited to this fixture and the recorded observables. Native natural exit and unprinted state were not checked.",
+    "comparison": {
+      "selected_history_matches_native": true
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T22:02:35.007049+00:00",
+        "finished_utc": "2026-11-28T22:02:35.417886+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6ff2b11f4a04f652ffea7685cff1e5ab2652161474600bada4899b63d6f3c8df.bin",
+            "sha256": "6ff2b11f4a04f652ffea7685cff1e5ab2652161474600bada4899b63d6f3c8df",
+            "size": 176
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/ebf8d146c1ec9aa082cdf7a60eb93971e28a34b99953b3fbd3f7d37ece719398.bin",
+            "sha256": "ebf8d146c1ec9aa082cdf7a60eb93971e28a34b99953b3fbd3f7d37ece719398",
+            "size": 234
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T22:02:35.417886+00:00",
+        "finished_utc": "2026-11-28T22:02:35.869226+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6ff2b11f4a04f652ffea7685cff1e5ab2652161474600bada4899b63d6f3c8df.bin",
+            "sha256": "6ff2b11f4a04f652ffea7685cff1e5ab2652161474600bada4899b63d6f3c8df",
+            "size": 176
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/ebf8d146c1ec9aa082cdf7a60eb93971e28a34b99953b3fbd3f7d37ece719398.bin",
+            "sha256": "ebf8d146c1ec9aa082cdf7a60eb93971e28a34b99953b3fbd3f7d37ece719398",
+            "size": 234
+          }
+        }
+      }
+    }
+  }
+}

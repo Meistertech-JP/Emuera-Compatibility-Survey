@@ -1,0 +1,96 @@
+{
+  "case_id": "SQRTNEGFAULT01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/arithmetic-diagnostics-20261124/SQRTNEGFAULT01/MAIN.ERB",
+        "sha256": "752b6c0d74ba600a6e9172663448b96c501c5480f9f916516a799f7f594a7188",
+        "bytes": 189,
+        "label": "ERB/MAIN.ERB"
+      },
+      "emuera.config": {
+        "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "bytes": 2164,
+        "label": "emuera.config"
+      }
+    },
+    "archived_native": [
+      {
+        "path": "evidence/arithmetic-diagnostics-20261124/SQRTNEGFAULT01/native-1.log",
+        "sha256": "e6e28481a4587ca1ff6a410c7cc8b1ee41c5d058ce22802591fe1d4348c037b4",
+        "bytes": 366,
+        "label": "保存証拠 / Saved evidence · log_sha256"
+      }
+    ],
+    "historical_input_strength": "case_bound",
+    "native_diagnostic": {
+      "file": "MAIN.ERB",
+      "line": 6,
+      "body": "SQRT関数の引数に負の値が指定されました",
+      "current_function": "@SYSTEM_TITLE（MAIN.ERBの1行目）"
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:17:40.998048+00:00",
+        "finished_utc": "2026-11-28T21:17:41.383907+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/abd4ccdfe0e8813a3994cd0a01a3e4665034bfa75c4cf6ce12dfcc592527d8f8.bin",
+            "sha256": "abd4ccdfe0e8813a3994cd0a01a3e4665034bfa75c4cf6ce12dfcc592527d8f8",
+            "size": 47
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/14f72039b70fdb733497cff05e68e2336dd736de41d468751f13fb04d0cba290.bin",
+            "sha256": "14f72039b70fdb733497cff05e68e2336dd736de41d468751f13fb04d0cba290",
+            "size": 82
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/MAIN.ERB",
+          "line": 6,
+          "code": "E_ARITH",
+          "body": "Math domain/overflow",
+          "full": "ERB/MAIN.ERB:6: E_ARITH: Math domain/overflow"
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:17:41.384907+00:00",
+        "finished_utc": "2026-11-28T21:17:41.817959+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/abd4ccdfe0e8813a3994cd0a01a3e4665034bfa75c4cf6ce12dfcc592527d8f8.bin",
+            "sha256": "abd4ccdfe0e8813a3994cd0a01a3e4665034bfa75c4cf6ce12dfcc592527d8f8",
+            "size": 47
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ff937de08c5930ee4daa2b856ec8b5b5b6bc29f654d592761c2033d2a5dca868.bin",
+            "sha256": "ff937de08c5930ee4daa2b856ec8b5b5b6bc29f654d592761c2033d2a5dca868",
+            "size": 100
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/MAIN.ERB",
+          "line": 6,
+          "code": "E_ARITH",
+          "body": "SQRT関数の引数に負の値が指定されました",
+          "full": "ERB/MAIN.ERB:6: E_ARITH: SQRT関数の引数に負の値が指定されました"
+        }
+      }
+    },
+    "scope": "Runtime error line and diagnostic body. Native exit, call-stack equivalence and post-error VM state were not reobserved."
+  }
+}

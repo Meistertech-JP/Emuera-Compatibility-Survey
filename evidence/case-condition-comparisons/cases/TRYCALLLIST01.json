@@ -1,0 +1,131 @@
+{
+  "case_id": "TRYCALLLIST01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "a84516a36c34121c576ffec5ad550e18400b70c466311e571b69ca1d5dcddf0f"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "This comparison uses the recorded case with instrumented debug markers. Saved native debug markers compared to a separate rerun with debug enabled. The original CLI options were also replayed.",
+    "native_lines": [
+      "TRACE_BEFORE_TRYCALLLIST",
+      "TRACE_GOOD_ENTRY",
+      "TRACE_AFTER_GOOD_PRINT",
+      "TRACE_AFTER_TRYCALLLIST"
+    ],
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/TRYCALLLISTDBG01.ERB": {
+        "path": "evidence/try-flow-original-historical/inputs/87364a8b1955d0cb9fb4e47ea1aa89a695c7e879d690085e3a7b6f8693389f53/TRYCALLLISTDBG01.ERB",
+        "sha256": "87364a8b1955d0cb9fb4e47ea1aa89a695c7e879d690085e3a7b6f8693389f53"
+      },
+      "emuera.config": {
+        "path": "evidence/try-flow-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native-debug-console.log": {
+        "path": "evidence/try-flow-original-historical/TRYCALLLIST01/native-debug-console.log",
+        "sha256": "6f56265fece9b4ad01fe7dbfabc61197127532edf06c2bafcc308bfd3c3bccc3",
+        "encoding": "utf-8"
+      },
+      "stdout.bin": {
+        "path": "evidence/try-flow-original-historical/TRYCALLLIST01/stdout.bin",
+        "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/try-flow-original-historical/TRYCALLLIST01/stderr.bin",
+        "sha256": "ddbe8d62ef413e8ac04b668e9c82425eaee26ac5819b8db0b08e558c97290086",
+        "encoding": "cp932"
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "checks": {
+          "no_catch_body_in_stdout": true,
+          "selected_matches_native": false
+        },
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "diagnostics": [
+          "ERB/TRYCALLLISTDBG01.ERB:14: E_UNCALLED: 呼び出されないはずの関数が呼ばれた",
+          "  at @SYSTEM_TITLE ERB/TRYCALLLISTDBG01.ERB:2",
+          "  at @MAIN ERB/TRYCALLLISTDBG01.ERB:7",
+          "  at @GOOD ERB/TRYCALLLISTDBG01.ERB:14"
+        ],
+        "selected_matches_native": false,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "size": 24,
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ddbe8d62ef413e8ac04b668e9c82425eaee26ac5819b8db0b08e558c97290086.bin",
+            "size": 203,
+            "sha256": "ddbe8d62ef413e8ac04b668e9c82425eaee26ac5819b8db0b08e558c97290086"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "checks": {
+          "no_catch_body_in_stdout": true,
+          "selected_matches_native": true,
+          "new_debug_enabled_comparison": {
+            "options": [
+              "--debug",
+              "."
+            ],
+            "exit_code": 0,
+            "streams": {
+              "stdout.bin": {
+                "path": "evidence/case-condition-comparisons/streams/fe2f9d68837fc7bf1684c449efe07d82025e23228995ae5567b34fb90d2b8f95.bin",
+                "size": 42,
+                "sha256": "fe2f9d68837fc7bf1684c449efe07d82025e23228995ae5567b34fb90d2b8f95"
+              },
+              "stderr.bin": {
+                "path": "evidence/case-condition-comparisons/streams/6f56265fece9b4ad01fe7dbfabc61197127532edf06c2bafcc308bfd3c3bccc3.bin",
+                "size": 93,
+                "sha256": "6f56265fece9b4ad01fe7dbfabc61197127532edf06c2bafcc308bfd3c3bccc3"
+              }
+            }
+          }
+        },
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE",
+          "GOOD_BODY",
+          "AFTER"
+        ],
+        "diagnostics": [],
+        "selected_matches_native": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/fe2f9d68837fc7bf1684c449efe07d82025e23228995ae5567b34fb90d2b8f95.bin",
+            "size": 42,
+            "sha256": "fe2f9d68837fc7bf1684c449efe07d82025e23228995ae5567b34fb90d2b8f95"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    }
+  }
+}

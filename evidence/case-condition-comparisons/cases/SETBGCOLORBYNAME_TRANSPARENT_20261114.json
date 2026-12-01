@@ -1,0 +1,105 @@
+{
+  "case_id": "SETBGCOLORBYNAME_TRANSPARENT_20261114",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "9e84f6cd349ea251096069fb2cd0aa4f9f31d7d4f04ba1bd69cbc46fd1d5ed06"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "scope": "BEFORE_TARGET; target error diagnostic; ERB line 3 stop location; AFTER_TARGET and DONE absence; Native x2/public x1.",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_TARGET",
+      "SEARCHBOUND01.ERBの3行目でエラーが発生しました:Emuera1824+v24",
+      "SETBGCOLORBYNAME Transparent",
+      "エラー内容：無色透明(Transparent)は色として指定できません",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/unicode-html-color-archived-observations/inputs/0ba7c63d2d661af7d982639317be6dccd7922f85c66c60997e6cd9d003ef88b2/SEARCHBOUND01.ERB",
+        "sha256": "0ba7c63d2d661af7d982639317be6dccd7922f85c66c60997e6cd9d003ef88b2"
+      },
+      "emuera.config": {
+        "path": "evidence/unicode-html-color-archived-observations/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/pyz-02.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native-01.log": {
+        "path": "evidence/unicode-html-color-archived-observations/SETBGCOLORBYNAME_TRANSPARENT_20261114/native-01.log",
+        "sha256": "d439aae48d871718ab2c90ac2670838a7bb085563eff5cae4ba4c1ba9629020d",
+        "encoding": "utf-16"
+      },
+      "native-02.log": {
+        "path": "evidence/unicode-html-color-archived-observations/SETBGCOLORBYNAME_TRANSPARENT_20261114/native-02.log",
+        "sha256": "d439aae48d871718ab2c90ac2670838a7bb085563eff5cae4ba4c1ba9629020d",
+        "encoding": "utf-16"
+      },
+      "pyemuera-stdout.bin": {
+        "path": "evidence/unicode-html-color-archived-observations/SETBGCOLORBYNAME_TRANSPARENT_20261114/pyemuera-stdout.bin",
+        "sha256": "623ac7a0a87064387894bc3f9b57674d74bd4249acd6f332bd05a9978d64bcc9",
+        "encoding": "utf-8-sig"
+      },
+      "pyemuera-stderr.bin": {
+        "path": "evidence/unicode-html-color-archived-observations/SETBGCOLORBYNAME_TRANSPARENT_20261114/pyemuera-stderr.bin",
+        "sha256": "5d3005cd918be34f8eca44f7b16c69983836d59a9a8cfa1acc5a4a9a5960cb6c",
+        "encoding": "cp932"
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "stdout.bin_matches_archived": true,
+        "stderr.bin_matches_archived": true,
+        "selected_lines": [
+          "BEFORE_TARGET",
+          "ERB/SEARCHBOUND01.ERB:3: E_ARGUMENT: 無色透明(Transparent)は色として指定できません"
+        ],
+        "native_fault_line_message_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/623ac7a0a87064387894bc3f9b57674d74bd4249acd6f332bd05a9978d64bcc9.bin",
+            "sha256": "623ac7a0a87064387894bc3f9b57674d74bd4249acd6f332bd05a9978d64bcc9",
+            "size": 31
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5d3005cd918be34f8eca44f7b16c69983836d59a9a8cfa1acc5a4a9a5960cb6c.bin",
+            "sha256": "5d3005cd918be34f8eca44f7b16c69983836d59a9a8cfa1acc5a4a9a5960cb6c",
+            "size": 234
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "BEFORE_TARGET",
+          "ERB/SEARCHBOUND01.ERB:3: E_ARGUMENT: 無色透明(Transparent)は色として指定できません"
+        ],
+        "native_fault_line_message_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/623ac7a0a87064387894bc3f9b57674d74bd4249acd6f332bd05a9978d64bcc9.bin",
+            "sha256": "623ac7a0a87064387894bc3f9b57674d74bd4249acd6f332bd05a9978d64bcc9",
+            "size": 31
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5d3005cd918be34f8eca44f7b16c69983836d59a9a8cfa1acc5a4a9a5960cb6c.bin",
+            "sha256": "5d3005cd918be34f8eca44f7b16c69983836d59a9a8cfa1acc5a4a9a5960cb6c",
+            "size": 234
+          }
+        }
+      }
+    }
+  }
+}

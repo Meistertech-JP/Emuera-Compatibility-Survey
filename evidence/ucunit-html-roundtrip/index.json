@@ -1,0 +1,741 @@
+{
+  "scope": "Derived observations on separately fixed ERB and shared ERH; historical verdicts unchanged.",
+  "base_survey_sha256": "5843e7f4b2b948285ac980a8e2b99cfa5afe94a880c7edb78f4265ad20baf152",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "native_capture": "OUTPUTLOG saved all observation markers before the harness closed the process.",
+  "pyemuera_builds": {
+    "PyEmuera 3.0.0": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "PyEmuera 3.1.0.dev1 before fix": "5f57f39aaa529d7ed6036e51023f447655f75ebb154bddeba493f701143f62b8",
+    "PyEmuera 3.1.0.dev1 after fix": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5"
+  },
+  "cases": {
+    "UCUNIT_20261116_UNICODE_D800_EXPR_D800": {
+      "historical_verdict": "different_scoped",
+      "probe": 1,
+      "preview": "派生fixtureでHTML読み戻し・後続分岐・LINECOUNTを比較。 / Derived fixture compares HTML readback, branch and LINECOUNT.\n\nEmuera1824+v24\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.0.0\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.1.0.dev1 before fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.1.0.dev1 after fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1",
+      "files": [
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/MAIN.ERB",
+          "label": "MAIN.ERB",
+          "sha256": "ed0e4aa90b1574d3b44d8e6a29f01a9599e2523fbf0d4ac80c8bb3969d863455",
+          "size": 1259
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/OBSERVE.ERH",
+          "label": "OBSERVE.ERH",
+          "sha256": "5d8ff307dd4e7d8b5cafeab8ddf5de0cc88b1be42bfa660db1cfec9ec5b2e522",
+          "size": 81
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/ERB/MAIN.ERB",
+          "label": "Emuera ERB with OUTPUTLOG observer",
+          "sha256": "d63aa7bf0e38f50d4248f50c58e77e4cacf8aab96b60577c2d79cc1e04073f4f",
+          "size": 1270
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/emuera.log",
+          "label": "Emuera OUTPUTLOG (UTF-16)",
+          "sha256": "a12aa2e7c0664b9ccc67e9cfe43d7ffad546ea6f97afa93247180a417fdc7660",
+          "size": 1474
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stdout.bin",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stderr.bin",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stdout",
+          "sha256": "49546588396efb3fb8a44916e10bc2f46a2ed1cfa49ccbc96877c144afa0e7be",
+          "size": 764
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      ],
+      "observations": {
+        "Emuera1824+v24": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.0.0": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 before fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 after fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        }
+      }
+    },
+    "UCUNIT_20261116_CHARATU_UNITS_EXPR_PAIR0": {
+      "historical_verdict": "different_scoped",
+      "probe": 2,
+      "preview": "派生fixtureでHTML読み戻し・後続分岐・LINECOUNTを比較。 / Derived fixture compares HTML readback, branch and LINECOUNT.\n\nEmuera1824+v24\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.0.0\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.1.0.dev1 before fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.1.0.dev1 after fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1",
+      "files": [
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/MAIN.ERB",
+          "label": "MAIN.ERB",
+          "sha256": "ed0e4aa90b1574d3b44d8e6a29f01a9599e2523fbf0d4ac80c8bb3969d863455",
+          "size": 1259
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/OBSERVE.ERH",
+          "label": "OBSERVE.ERH",
+          "sha256": "5d8ff307dd4e7d8b5cafeab8ddf5de0cc88b1be42bfa660db1cfec9ec5b2e522",
+          "size": 81
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/ERB/MAIN.ERB",
+          "label": "Emuera ERB with OUTPUTLOG observer",
+          "sha256": "d63aa7bf0e38f50d4248f50c58e77e4cacf8aab96b60577c2d79cc1e04073f4f",
+          "size": 1270
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/emuera.log",
+          "label": "Emuera OUTPUTLOG (UTF-16)",
+          "sha256": "a12aa2e7c0664b9ccc67e9cfe43d7ffad546ea6f97afa93247180a417fdc7660",
+          "size": 1474
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stdout.bin",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stderr.bin",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stdout",
+          "sha256": "49546588396efb3fb8a44916e10bc2f46a2ed1cfa49ccbc96877c144afa0e7be",
+          "size": 764
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      ],
+      "observations": {
+        "Emuera1824+v24": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.0.0": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 before fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 after fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        }
+      }
+    },
+    "UCUNIT_20261116_CHARATU_UNITS_EXPR_PAIR1": {
+      "historical_verdict": "different_scoped",
+      "probe": 3,
+      "preview": "派生fixtureでHTML読み戻し・後続分岐・LINECOUNTを比較。 / Derived fixture compares HTML readback, branch and LINECOUNT.\n\nEmuera1824+v24\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.0.0\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.1.0.dev1 before fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.1.0.dev1 after fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1",
+      "files": [
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/MAIN.ERB",
+          "label": "MAIN.ERB",
+          "sha256": "ed0e4aa90b1574d3b44d8e6a29f01a9599e2523fbf0d4ac80c8bb3969d863455",
+          "size": 1259
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/OBSERVE.ERH",
+          "label": "OBSERVE.ERH",
+          "sha256": "5d8ff307dd4e7d8b5cafeab8ddf5de0cc88b1be42bfa660db1cfec9ec5b2e522",
+          "size": 81
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/ERB/MAIN.ERB",
+          "label": "Emuera ERB with OUTPUTLOG observer",
+          "sha256": "d63aa7bf0e38f50d4248f50c58e77e4cacf8aab96b60577c2d79cc1e04073f4f",
+          "size": 1270
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/emuera.log",
+          "label": "Emuera OUTPUTLOG (UTF-16)",
+          "sha256": "a12aa2e7c0664b9ccc67e9cfe43d7ffad546ea6f97afa93247180a417fdc7660",
+          "size": 1474
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stdout.bin",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stderr.bin",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stdout",
+          "sha256": "49546588396efb3fb8a44916e10bc2f46a2ed1cfa49ccbc96877c144afa0e7be",
+          "size": 764
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      ],
+      "observations": {
+        "Emuera1824+v24": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.0.0": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 before fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 after fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        }
+      }
+    },
+    "UCUNIT_20261116_UNICODE_D800_CMD_D800": {
+      "historical_verdict": "different_scoped",
+      "probe": 4,
+      "preview": "派生fixtureでHTML読み戻し・後続分岐・LINECOUNTを比較。 / Derived fixture compares HTML readback, branch and LINECOUNT.\n\nEmuera1824+v24\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.0.0\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.1.0.dev1 before fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.1.0.dev1 after fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1",
+      "files": [
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/MAIN.ERB",
+          "label": "MAIN.ERB",
+          "sha256": "ed0e4aa90b1574d3b44d8e6a29f01a9599e2523fbf0d4ac80c8bb3969d863455",
+          "size": 1259
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/OBSERVE.ERH",
+          "label": "OBSERVE.ERH",
+          "sha256": "5d8ff307dd4e7d8b5cafeab8ddf5de0cc88b1be42bfa660db1cfec9ec5b2e522",
+          "size": 81
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/ERB/MAIN.ERB",
+          "label": "Emuera ERB with OUTPUTLOG observer",
+          "sha256": "d63aa7bf0e38f50d4248f50c58e77e4cacf8aab96b60577c2d79cc1e04073f4f",
+          "size": 1270
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/emuera.log",
+          "label": "Emuera OUTPUTLOG (UTF-16)",
+          "sha256": "a12aa2e7c0664b9ccc67e9cfe43d7ffad546ea6f97afa93247180a417fdc7660",
+          "size": 1474
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stdout.bin",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stderr.bin",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stdout",
+          "sha256": "49546588396efb3fb8a44916e10bc2f46a2ed1cfa49ccbc96877c144afa0e7be",
+          "size": 764
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      ],
+      "observations": {
+        "Emuera1824+v24": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.0.0": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 before fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 after fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        }
+      }
+    },
+    "UCUNIT_20261116_CHARATU_UNITS_CMD_PAIR0": {
+      "historical_verdict": "different_scoped",
+      "probe": 5,
+      "preview": "派生fixtureでHTML読み戻し・後続分岐・LINECOUNTを比較。 / Derived fixture compares HTML readback, branch and LINECOUNT.\n\nEmuera1824+v24\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.0.0\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.1.0.dev1 before fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.1.0.dev1 after fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1",
+      "files": [
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/MAIN.ERB",
+          "label": "MAIN.ERB",
+          "sha256": "ed0e4aa90b1574d3b44d8e6a29f01a9599e2523fbf0d4ac80c8bb3969d863455",
+          "size": 1259
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/OBSERVE.ERH",
+          "label": "OBSERVE.ERH",
+          "sha256": "5d8ff307dd4e7d8b5cafeab8ddf5de0cc88b1be42bfa660db1cfec9ec5b2e522",
+          "size": 81
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/ERB/MAIN.ERB",
+          "label": "Emuera ERB with OUTPUTLOG observer",
+          "sha256": "d63aa7bf0e38f50d4248f50c58e77e4cacf8aab96b60577c2d79cc1e04073f4f",
+          "size": 1270
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/emuera.log",
+          "label": "Emuera OUTPUTLOG (UTF-16)",
+          "sha256": "a12aa2e7c0664b9ccc67e9cfe43d7ffad546ea6f97afa93247180a417fdc7660",
+          "size": 1474
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stdout.bin",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stderr.bin",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stdout",
+          "sha256": "49546588396efb3fb8a44916e10bc2f46a2ed1cfa49ccbc96877c144afa0e7be",
+          "size": 764
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      ],
+      "observations": {
+        "Emuera1824+v24": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.0.0": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 before fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 after fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        }
+      }
+    },
+    "UCUNIT_20261116_CHARATU_UNITS_CMD_PAIR1": {
+      "historical_verdict": "different_scoped",
+      "probe": 6,
+      "preview": "派生fixtureでHTML読み戻し・後続分岐・LINECOUNTを比較。 / Derived fixture compares HTML readback, branch and LINECOUNT.\n\nEmuera1824+v24\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.0.0\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.1.0.dev1 before fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.1.0.dev1 after fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1",
+      "files": [
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/MAIN.ERB",
+          "label": "MAIN.ERB",
+          "sha256": "ed0e4aa90b1574d3b44d8e6a29f01a9599e2523fbf0d4ac80c8bb3969d863455",
+          "size": 1259
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/OBSERVE.ERH",
+          "label": "OBSERVE.ERH",
+          "sha256": "5d8ff307dd4e7d8b5cafeab8ddf5de0cc88b1be42bfa660db1cfec9ec5b2e522",
+          "size": 81
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/ERB/MAIN.ERB",
+          "label": "Emuera ERB with OUTPUTLOG observer",
+          "sha256": "d63aa7bf0e38f50d4248f50c58e77e4cacf8aab96b60577c2d79cc1e04073f4f",
+          "size": 1270
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/emuera.log",
+          "label": "Emuera OUTPUTLOG (UTF-16)",
+          "sha256": "a12aa2e7c0664b9ccc67e9cfe43d7ffad546ea6f97afa93247180a417fdc7660",
+          "size": 1474
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stdout.bin",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stderr.bin",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stdout",
+          "sha256": "49546588396efb3fb8a44916e10bc2f46a2ed1cfa49ccbc96877c144afa0e7be",
+          "size": 764
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      ],
+      "observations": {
+        "Emuera1824+v24": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.0.0": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 before fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 after fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        }
+      }
+    },
+    "UCUNIT_REUSE_20261116_UNICODE_EXPR_13": {
+      "historical_verdict": "different_scoped",
+      "probe": 7,
+      "preview": "派生fixtureでHTML読み戻し・後続分岐・LINECOUNTを比較。 / Derived fixture compares HTML readback, branch and LINECOUNT.\n\nEmuera1824+v24\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.0.0\nPOP LEN=2 EQ=0 FIND=-1 LINES=0 REST=0\nGET LEN=2 EQ=0 FIND=-1 LINES=1\n\nPyEmuera 3.1.0.dev1 before fix\nPOP LEN=2 EQ=0 FIND=-1 LINES=0 REST=0\nGET LEN=2 EQ=0 FIND=-1 LINES=1\n\nPyEmuera 3.1.0.dev1 after fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1",
+      "files": [
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/MAIN.ERB",
+          "label": "MAIN.ERB",
+          "sha256": "ed0e4aa90b1574d3b44d8e6a29f01a9599e2523fbf0d4ac80c8bb3969d863455",
+          "size": 1259
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/OBSERVE.ERH",
+          "label": "OBSERVE.ERH",
+          "sha256": "5d8ff307dd4e7d8b5cafeab8ddf5de0cc88b1be42bfa660db1cfec9ec5b2e522",
+          "size": 81
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/ERB/MAIN.ERB",
+          "label": "Emuera ERB with OUTPUTLOG observer",
+          "sha256": "d63aa7bf0e38f50d4248f50c58e77e4cacf8aab96b60577c2d79cc1e04073f4f",
+          "size": 1270
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/emuera.log",
+          "label": "Emuera OUTPUTLOG (UTF-16)",
+          "sha256": "a12aa2e7c0664b9ccc67e9cfe43d7ffad546ea6f97afa93247180a417fdc7660",
+          "size": 1474
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stdout.bin",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stderr.bin",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stdout",
+          "sha256": "49546588396efb3fb8a44916e10bc2f46a2ed1cfa49ccbc96877c144afa0e7be",
+          "size": 764
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      ],
+      "observations": {
+        "Emuera1824+v24": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.0.0": {
+          "POP": "LEN=2 EQ=0 FIND=-1 LINES=0 REST=0",
+          "GET": "LEN=2 EQ=0 FIND=-1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 before fix": {
+          "POP": "LEN=2 EQ=0 FIND=-1 LINES=0 REST=0",
+          "GET": "LEN=2 EQ=0 FIND=-1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 after fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        }
+      }
+    },
+    "UCUNIT_REUSE_20261116_UNICODE_CMD_13": {
+      "historical_verdict": "different_scoped",
+      "probe": 8,
+      "preview": "派生fixtureでHTML読み戻し・後続分岐・LINECOUNTを比較。 / Derived fixture compares HTML readback, branch and LINECOUNT.\n\nEmuera1824+v24\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1\n\nPyEmuera 3.0.0\nPOP LEN=2 EQ=0 FIND=-1 LINES=0 REST=0\nGET LEN=2 EQ=0 FIND=-1 LINES=1\n\nPyEmuera 3.1.0.dev1 before fix\nPOP LEN=2 EQ=0 FIND=-1 LINES=0 REST=0\nGET LEN=2 EQ=0 FIND=-1 LINES=1\n\nPyEmuera 3.1.0.dev1 after fix\nPOP LEN=3 EQ=1 FIND=1 LINES=0 REST=0\nGET LEN=3 EQ=1 FIND=1 LINES=1",
+      "files": [
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/MAIN.ERB",
+          "label": "MAIN.ERB",
+          "sha256": "ed0e4aa90b1574d3b44d8e6a29f01a9599e2523fbf0d4ac80c8bb3969d863455",
+          "size": 1259
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/ERB/OBSERVE.ERH",
+          "label": "OBSERVE.ERH",
+          "sha256": "5d8ff307dd4e7d8b5cafeab8ddf5de0cc88b1be42bfa660db1cfec9ec5b2e522",
+          "size": 81
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/ERB/MAIN.ERB",
+          "label": "Emuera ERB with OUTPUTLOG observer",
+          "sha256": "d63aa7bf0e38f50d4248f50c58e77e4cacf8aab96b60577c2d79cc1e04073f4f",
+          "size": 1270
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/native/emuera.log",
+          "label": "Emuera OUTPUTLOG (UTF-16)",
+          "sha256": "a12aa2e7c0664b9ccc67e9cfe43d7ffad546ea6f97afa93247180a417fdc7660",
+          "size": 1474
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stdout.bin",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/public_3_0.stderr.bin",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stdout",
+          "sha256": "54a539daf2ecbc9d4febcc60a610c09a650f712fde89d5897933b2ecafffe43d",
+          "size": 768
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/previous.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 before fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stdout.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stdout",
+          "sha256": "49546588396efb3fb8a44916e10bc2f46a2ed1cfa49ccbc96877c144afa0e7be",
+          "size": 764
+        },
+        {
+          "path": "evidence/ucunit-html-roundtrip/fixed.stderr.bin",
+          "label": "PyEmuera 3.1.0.dev1 after fix stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      ],
+      "observations": {
+        "Emuera1824+v24": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        },
+        "PyEmuera 3.0.0": {
+          "POP": "LEN=2 EQ=0 FIND=-1 LINES=0 REST=0",
+          "GET": "LEN=2 EQ=0 FIND=-1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 before fix": {
+          "POP": "LEN=2 EQ=0 FIND=-1 LINES=0 REST=0",
+          "GET": "LEN=2 EQ=0 FIND=-1 LINES=1"
+        },
+        "PyEmuera 3.1.0.dev1 after fix": {
+          "POP": "LEN=3 EQ=1 FIND=1 LINES=0 REST=0",
+          "GET": "LEN=3 EQ=1 FIND=1 LINES=1"
+        }
+      }
+    }
+  }
+}

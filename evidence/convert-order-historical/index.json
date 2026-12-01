@@ -1,0 +1,395 @@
+{
+  "schema": "convert-order-historical-v1",
+  "cases": {
+    "COVCONVERT02": {
+      "historical_verdict": "different_scoped",
+      "inputs": [
+        {
+          "file": "COVCONVERT02/fixture/ERB/COVCONVERT02.ERB",
+          "sha256": "44cffb8e817675bbad25c5fcac4ec50671d9653de7ea227ced049858ac7fcc60",
+          "role": "exact historical ERB fixture"
+        },
+        {
+          "file": "COVCONVERT02/fixture/native/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact historical Native config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "COVCONVERT02/native/emuera.log",
+            "sha256": "11478f79d086562bf32e08fbe6fd42a6db6f802d550ca3b2f9aa863cff418a26",
+            "role": "archived Native engine log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "COVCONVERT02/pyemuera/stdout.bin",
+            "sha256": "8df5e7fba1c5918bad838ab0a4a60ddcd44e730eec2934c6070eefbb9a6072b9",
+            "role": "archived PyEmuera 3.0.0 stdout"
+          },
+          {
+            "file": "COVCONVERT02/pyemuera/stderr.bin",
+            "sha256": "9ea68032374689d4c2cec3677a68a7a63f8e8e1e628489afaf2d1b211634f55d",
+            "role": "archived PyEmuera 3.0.0 stderr"
+          }
+        ]
+      },
+      "comparison_rule": [
+        "invalid base; native evaluates base only, Py evaluates value then base"
+      ],
+      "native": {
+        "exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "input_sent": false,
+        "natural_exit_observed": false,
+        "source_receipt_sha256": "1f7fcde1047538a6c2eab03f694a5f32e39c8d9590b6ba3e569845b39b60adbd"
+      },
+      "pyemuera_3_0_0": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "argv": [
+          "<fixture>",
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "exit_code": 1,
+        "source_receipt_sha256": "775aadf7dedefbf3cb0dea114af46e70ba87f0054ce455228e430a0112dc841e"
+      },
+      "pyemuera_3_1_0_accepted_pyz_replay": {
+        "pyz_sha256": "2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c",
+        "test": "test_survey_convert_order.SurveyConvertOrder.test_native_radix_and_value_evaluation",
+        "outcome": "passed",
+        "expected_native_lines": [
+          "BEFORE",
+          "BASE_EVAL"
+        ],
+        "native_diagnostic_body": "CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません",
+        "native_stop_line": 3,
+        "product_fixture_manifest_sha256": "66d9f5d2e57d54b4faf3e15458bb1dcf13c6b7c779aa4a59aa12386b0f463583"
+      }
+    },
+    "COVCONVERT03": {
+      "historical_verdict": "different_scoped",
+      "inputs": [
+        {
+          "file": "COVCONVERT03/fixture/ERB/COVCONVERT03.ERB",
+          "sha256": "65851c9699aca28585be83cc6aa57a1ed5a2366246e05b15bf6061ac8e1cd6c1",
+          "role": "exact historical ERB fixture"
+        },
+        {
+          "file": "COVCONVERT03/fixture/native/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact historical Native config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "COVCONVERT03/native/emuera.log",
+            "sha256": "71e2ad661bdbf02c7ff3208969d2a3817551fbb33a4af1d252caebe15e66d323",
+            "role": "archived Native engine log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "COVCONVERT03/pyemuera/stdout.bin",
+            "sha256": "ddf04d86303aab6a4cd99f5f8e88014f9391aa2a19c7ad0b5e0b0c7267041d25",
+            "role": "archived PyEmuera 3.0.0 stdout"
+          },
+          {
+            "file": "COVCONVERT03/pyemuera/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "role": "archived PyEmuera 3.0.0 stderr"
+          },
+          {
+            "file": "COVCONVERT03/pyemuera/outputlog-1.bin",
+            "sha256": "3cce8242bc9c61d859f9b243c43746ea03eb6e233d143f2bec8c21f945934ad0",
+            "role": "archived CLI OUTPUTLOG stream"
+          },
+          {
+            "file": "COVCONVERT03/pyemuera/outputlog-2.bin",
+            "sha256": "5d84bc4cd5fdc0805318a1dca922ba509cb93494d6d666e7c80986cc64f9e233",
+            "role": "archived CLI OUTPUTLOG stream"
+          },
+          {
+            "file": "COVCONVERT03/pyemuera/outputlog-3.bin",
+            "sha256": "6dda245d523781d2e803693473206ecf4663b47e168e48885bc7a85cbf5abb83",
+            "role": "archived CLI OUTPUTLOG stream"
+          }
+        ]
+      },
+      "comparison_rule": [
+        "native base before value; Py value before base"
+      ],
+      "native": {
+        "exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "input_sent": false,
+        "natural_exit_observed": false,
+        "source_receipt_sha256": "5794674e13f25b561c9cf61e407ab2630649d0a8c33903be0516345a5f13131b"
+      },
+      "pyemuera_3_0_0": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "argv": [
+          "<fixture>",
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "exit_code": 0,
+        "source_receipt_sha256": "2938daeedad37c9ccbcc1815531b6896f0cb64a7d81d4bfc89ee4d4d427e03ad"
+      },
+      "pyemuera_3_1_0_accepted_pyz_replay": {
+        "pyz_sha256": "2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c",
+        "test": "test_survey_convert_order.SurveyConvertOrder.test_native_radix_and_value_evaluation",
+        "outcome": "passed",
+        "expected_native_lines": [
+          "BEFORE",
+          "BASE_EVAL",
+          "VALUE_EVAL",
+          "RESULT=a"
+        ],
+        "native_diagnostic_body": null,
+        "native_stop_line": null,
+        "product_fixture_manifest_sha256": "66d9f5d2e57d54b4faf3e15458bb1dcf13c6b7c779aa4a59aa12386b0f463583"
+      }
+    },
+    "COVCONVERT04": {
+      "historical_verdict": "different_scoped",
+      "inputs": [
+        {
+          "file": "COVCONVERT04/fixture/ERB/COVCONVERT04.ERB",
+          "sha256": "8ae4d0a6768edf99b66f5ddda26b819f3bd73c0c77cbce1f82f526cf00120250",
+          "role": "exact historical ERB fixture"
+        },
+        {
+          "file": "COVCONVERT04/fixture/native/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact historical Native config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "COVCONVERT04/native/emuera.log",
+            "sha256": "9406f0b869c95092a0f7219c2651205fada6f33767998e23535e8c1585f21e3b",
+            "role": "archived Native engine log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "COVCONVERT04/pyemuera/stdout.bin",
+            "sha256": "3b9812802b44b055c2d4c5e1b50dc6fb8fb9dc09eedfa74241c0a839fac29479",
+            "role": "archived PyEmuera 3.0.0 stdout"
+          },
+          {
+            "file": "COVCONVERT04/pyemuera/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "role": "archived PyEmuera 3.0.0 stderr"
+          },
+          {
+            "file": "COVCONVERT04/pyemuera/outputlog-1.bin",
+            "sha256": "7bf119c3f989c36aa79bac1b4c299d9a7dd1b889cde639fed1efdb2ee091bc7e",
+            "role": "archived CLI OUTPUTLOG stream"
+          },
+          {
+            "file": "COVCONVERT04/pyemuera/outputlog-2.bin",
+            "sha256": "c95efe5f35655f0e1d1463dc9b7b7908ca2284cbc7745068eb261bd82a8909c3",
+            "role": "archived CLI OUTPUTLOG stream"
+          },
+          {
+            "file": "COVCONVERT04/pyemuera/outputlog-3.bin",
+            "sha256": "4189cd63e8c9493903dc70b2ae6c969e57576ac42812af759bc6c6808ccd4042",
+            "role": "archived CLI OUTPUTLOG stream"
+          }
+        ]
+      },
+      "comparison_rule": [
+        "native A=21 vs Py A=12 after both argument side effects; return value a"
+      ],
+      "native": {
+        "exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "input_sent": false,
+        "natural_exit_observed": false,
+        "source_receipt_sha256": "d7adb614d4173e39456ad34a68bd31fae0bf18d23d66b9b00882881287398472"
+      },
+      "pyemuera_3_0_0": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "argv": [
+          "<fixture>",
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "exit_code": 0,
+        "source_receipt_sha256": "dde14c4a146436e6daedfb9cf06981aa32c4b1964a4b0eeda9369eec9111819f"
+      },
+      "pyemuera_3_1_0_accepted_pyz_replay": {
+        "pyz_sha256": "2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c",
+        "test": "test_survey_convert_order.SurveyConvertOrder.test_native_radix_and_value_evaluation",
+        "outcome": "passed",
+        "expected_native_lines": [
+          "RESULT=a,ORDER=21"
+        ],
+        "native_diagnostic_body": null,
+        "native_stop_line": null,
+        "product_fixture_manifest_sha256": "66d9f5d2e57d54b4faf3e15458bb1dcf13c6b7c779aa4a59aa12386b0f463583"
+      }
+    },
+    "COVCONVERTCMD01": {
+      "historical_verdict": "different_scoped",
+      "inputs": [
+        {
+          "file": "COVCONVERTCMD01/fixture/ERB/COVCONVERTCMD01.ERB",
+          "sha256": "ff052675b66a9fddea5f0b2fb46feb3a2d8ee64d6737da927c996458950faabe",
+          "role": "exact historical ERB fixture"
+        },
+        {
+          "file": "COVCONVERTCMD01/fixture/native/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact historical Native config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "COVCONVERTCMD01/native/emuera.log",
+            "sha256": "9406f0b869c95092a0f7219c2651205fada6f33767998e23535e8c1585f21e3b",
+            "role": "archived Native engine log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "COVCONVERTCMD01/pyemuera/stdout.bin",
+            "sha256": "3b9812802b44b055c2d4c5e1b50dc6fb8fb9dc09eedfa74241c0a839fac29479",
+            "role": "archived PyEmuera 3.0.0 stdout"
+          },
+          {
+            "file": "COVCONVERTCMD01/pyemuera/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "role": "archived PyEmuera 3.0.0 stderr"
+          },
+          {
+            "file": "COVCONVERTCMD01/pyemuera/outputlog-1.bin",
+            "sha256": "7bf119c3f989c36aa79bac1b4c299d9a7dd1b889cde639fed1efdb2ee091bc7e",
+            "role": "archived CLI OUTPUTLOG stream"
+          },
+          {
+            "file": "COVCONVERTCMD01/pyemuera/outputlog-2.bin",
+            "sha256": "c95efe5f35655f0e1d1463dc9b7b7908ca2284cbc7745068eb261bd82a8909c3",
+            "role": "archived CLI OUTPUTLOG stream"
+          },
+          {
+            "file": "COVCONVERTCMD01/pyemuera/outputlog-3.bin",
+            "sha256": "c9f8ffb76b9beb48feef648049a58610b2144ebb754bd22df011b72dc2b7801a",
+            "role": "archived CLI OUTPUTLOG stream"
+          }
+        ]
+      },
+      "comparison_rule": [
+        "native A=21 vs Py A=12 after both side effects; RESULTS=a"
+      ],
+      "native": {
+        "exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "input_sent": false,
+        "natural_exit_observed": false,
+        "source_receipt_sha256": "425f6ffba099e1f2168601f830819b9a5c5488bf15de2542817adb94a297be9f"
+      },
+      "pyemuera_3_0_0": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "argv": [
+          "<fixture>",
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "exit_code": 0,
+        "source_receipt_sha256": "f5bc9ca39c2e1f95e2817ee6c06db1231d76104c87d6be78fe55305468774e73"
+      },
+      "pyemuera_3_1_0_accepted_pyz_replay": {
+        "pyz_sha256": "2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c",
+        "test": "test_survey_convert_order.SurveyConvertOrder.test_native_radix_and_value_evaluation",
+        "outcome": "passed",
+        "expected_native_lines": [
+          "RESULT=a,ORDER=21"
+        ],
+        "native_diagnostic_body": null,
+        "native_stop_line": null,
+        "product_fixture_manifest_sha256": "66d9f5d2e57d54b4faf3e15458bb1dcf13c6b7c779aa4a59aa12386b0f463583"
+      }
+    },
+    "COVCONVERTCMD02": {
+      "historical_verdict": "different_scoped",
+      "inputs": [
+        {
+          "file": "COVCONVERTCMD02/fixture/ERB/COVCONVERTCMD02.ERB",
+          "sha256": "8d6b0677d3d242d9ed82b9c1742b04fae0e02ad2e525c94fb9bfaa560a4e26c0",
+          "role": "exact historical ERB fixture"
+        },
+        {
+          "file": "COVCONVERTCMD02/fixture/native/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact historical Native config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "COVCONVERTCMD02/native/emuera.log",
+            "sha256": "e92006140d8fbd677bd55cb0ce044bdc2a7af5bc23204493bfb886bc17d1513e",
+            "role": "archived Native engine log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "COVCONVERTCMD02/pyemuera/stdout.bin",
+            "sha256": "8df5e7fba1c5918bad838ab0a4a60ddcd44e730eec2934c6070eefbb9a6072b9",
+            "role": "archived PyEmuera 3.0.0 stdout"
+          },
+          {
+            "file": "COVCONVERTCMD02/pyemuera/stderr.bin",
+            "sha256": "52cb471cc09c91b912b7a513ca4dd91c72cb18a23b14b892f61ac48a5b2c2a72",
+            "role": "archived PyEmuera 3.0.0 stderr"
+          }
+        ]
+      },
+      "comparison_rule": [
+        "native evaluates base only; Py evaluates value then base before same-line error"
+      ],
+      "native": {
+        "exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "input_sent": false,
+        "natural_exit_observed": false,
+        "source_receipt_sha256": "75065ebe6ddbb3a85e94f267ae2fb38b541722ebb95ab7fc6e2c7e6962588b25"
+      },
+      "pyemuera_3_0_0": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "argv": [
+          "<fixture>",
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "exit_code": 1,
+        "source_receipt_sha256": "29463f2fa0973fcb622ec687016f611b0d30655593ddc6febaaa1d0ef478153c"
+      },
+      "pyemuera_3_1_0_accepted_pyz_replay": {
+        "pyz_sha256": "2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c",
+        "test": "test_survey_convert_order.SurveyConvertOrder.test_native_radix_and_value_evaluation",
+        "outcome": "passed",
+        "expected_native_lines": [
+          "BEFORE",
+          "BASE_EVAL"
+        ],
+        "native_diagnostic_body": "CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません",
+        "native_stop_line": 3,
+        "product_fixture_manifest_sha256": "66d9f5d2e57d54b4faf3e15458bb1dcf13c6b7c779aa4a59aa12386b0f463583"
+      }
+    }
+  }
+}

@@ -1,0 +1,1899 @@
+{
+  "scope": "不正範囲を渡す直前の表示履歴、バッファ、結果欄、配列を計測。呼出しで停止し、後続マーカーには未到達。停止後の内部状態は採取範囲外。旧判定は維持。\nThe observer reads display history, pending text, result slots and array data before the failing call. The call stops without reaching the continuation markers. State after failure is outside the observation boundary.",
+  "base_survey_sha256": "37a2f79031fa51291e756bbfb8b5b0375054e01235546504fecfbcd5fbaaaabf",
+  "cases": {
+    "INRANGE_PARENT_20261116_array-expression-start_negative": {
+      "family": "range",
+      "historical_verdict": "different_scoped",
+      "target_line": 28,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "69c9943fd9791d6e0c35ee7f55b725d63128c6d12127a2150e5217d66042506c",
+        "ERB/VARS.ERH": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+      },
+      "files": [
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-start_negative/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-start_negative/INRANGEFOLLOWUP.ERB",
+          "label": "ERB/INRANGEFOLLOWUP.ERB",
+          "sha256": "e8820973c9986e8a452be6abeaaecf7f8fca8bb074cf50ad6ecb280460939d2b",
+          "size": 1309
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-start_negative/VARS.ERH",
+          "label": "ERB/VARS.ERH",
+          "sha256": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b",
+          "size": 18
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-start_negative/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "bb2d0792ad5fa3e62e785ef147f670e636a6ef784fe4495b5487d2d2cb4a113c",
+          "size": 994
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-start_negative/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "5b89c58f15763e7867334a4b2640d15efc9546fa9a1652ebe6020a81df1b9053",
+          "size": 228
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-start_negative/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "89e8ad0b72450fea957b80b1f58c64e7a842e73f3e6b93a3448d0643749c0d7f",
+          "size": 288
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-start_negative/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "970ee7955e64b5552530241cd15bebd809e85a3c4953162888971aae4cc27694",
+          "size": 267
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-start_negative/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "89e8ad0b72450fea957b80b1f58c64e7a842e73f3e6b93a3448d0643749c0d7f",
+          "size": 288
+        }
+      ],
+      "observations": {
+        "native": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-start_negative/native.log",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 45,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 0,
+            "data": [
+              1,
+              2,
+              1,
+              0
+            ]
+          }
+        },
+        "public_3_0": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-start_negative/public_3_0.stdout.txt",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 45,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 0,
+            "data": [
+              1,
+              2,
+              1,
+              0
+            ]
+          }
+        },
+        "candidate_3_1": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-start_negative/candidate_3_1.stdout.txt",
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 45,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 0,
+            "data": [
+              1,
+              2,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "preview": "不正範囲を渡す直前の表示履歴、バッファ、結果欄、配列を計測。呼出しで停止し、後続マーカーには未到達。停止後の内部状態は採取範囲外。旧判定は維持。\nThe observer reads display history, pending text, result slots and array data before the failing call. The call stops without reaching the continuation markers. State after failure is outside the observation boundary.\n\nEmuera1824+v24\nRANGE121 LC=1 LEN=45 EQ=1 FIND=0 POP=0 KEEP=1 CH=0 DATA=1,2,1,0\n\nPyEmuera 3.0.0\nRANGE121 LC=1 LEN=45 EQ=1 FIND=0 POP=0 KEEP=1 CH=0 DATA=1,2,1,0\n\nPyEmuera 3.1.0.dev1\nRANGE121 LC=1 LEN=45 EQ=1 FIND=0 POP=0 KEEP=1 CH=0 DATA=1,2,1,0"
+    },
+    "INRANGE_PARENT_20261116_array-expression-end_past_extent": {
+      "family": "range",
+      "historical_verdict": "different_scoped",
+      "target_line": 28,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "ad97a63ad14e0c63ab94b01d94af60be1e61616f4df2264b292963a3ae8693b4",
+        "ERB/VARS.ERH": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+      },
+      "files": [
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-end_past_extent/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-end_past_extent/INRANGEFOLLOWUP.ERB",
+          "label": "ERB/INRANGEFOLLOWUP.ERB",
+          "sha256": "1630669f8f2e05b49eaf1df415b6a612dad269a440b9e24646e607cfddcb923f",
+          "size": 1315
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-end_past_extent/VARS.ERH",
+          "label": "ERB/VARS.ERH",
+          "sha256": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b",
+          "size": 18
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-end_past_extent/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "5a136cb0c3966130182311e0c364bd8b027efd8ef002bead7b3ca71c0650efcc",
+          "size": 996
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-end_past_extent/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "11150dafd9ef5cdbfdab61d05e914c6a09af4c1be6a46d1516e638fde5568535",
+          "size": 227
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-end_past_extent/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "f8563b3bd62212aefcd525035647e439c418a1a633a4aae0e955a7c48735ea99",
+          "size": 290
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-end_past_extent/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "61da68aa3f783091756f20cf9e9cf8bf690f7f2d12726e9a43344a7e22d701d5",
+          "size": 266
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-end_past_extent/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "f8563b3bd62212aefcd525035647e439c418a1a633a4aae0e955a7c48735ea99",
+          "size": 290
+        }
+      ],
+      "observations": {
+        "native": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-end_past_extent/native.log",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 46,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 0,
+            "data": [
+              1,
+              2,
+              1,
+              0
+            ]
+          }
+        },
+        "public_3_0": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-end_past_extent/public_3_0.stdout.txt",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 46,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 0,
+            "data": [
+              1,
+              2,
+              1,
+              0
+            ]
+          }
+        },
+        "candidate_3_1": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-expression-end_past_extent/candidate_3_1.stdout.txt",
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 46,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 0,
+            "data": [
+              1,
+              2,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "preview": "不正範囲を渡す直前の表示履歴、バッファ、結果欄、配列を計測。呼出しで停止し、後続マーカーには未到達。停止後の内部状態は採取範囲外。旧判定は維持。\nThe observer reads display history, pending text, result slots and array data before the failing call. The call stops without reaching the continuation markers. State after failure is outside the observation boundary.\n\nEmuera1824+v24\nRANGE121 LC=1 LEN=46 EQ=1 FIND=0 POP=0 KEEP=1 CH=0 DATA=1,2,1,0\n\nPyEmuera 3.0.0\nRANGE121 LC=1 LEN=46 EQ=1 FIND=0 POP=0 KEEP=1 CH=0 DATA=1,2,1,0\n\nPyEmuera 3.1.0.dev1\nRANGE121 LC=1 LEN=46 EQ=1 FIND=0 POP=0 KEEP=1 CH=0 DATA=1,2,1,0"
+    },
+    "INRANGE_PARENT_20261116_array-method-start_negative": {
+      "family": "range",
+      "historical_verdict": "different_scoped",
+      "target_line": 28,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "01352f3a4383a5723bf3c5c5339f9779c1dbb6d9d5891b35b2f448fa4aa545e3",
+        "ERB/VARS.ERH": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+      },
+      "files": [
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-start_negative/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-start_negative/INRANGEFOLLOWUP.ERB",
+          "label": "ERB/INRANGEFOLLOWUP.ERB",
+          "sha256": "70dec1c92ba5c36c083ff6e9dbe3fedd9cbcfd46eba011ba2664a619b2367896",
+          "size": 1232
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-start_negative/VARS.ERH",
+          "label": "ERB/VARS.ERH",
+          "sha256": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b",
+          "size": 18
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-start_negative/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "bd6c07cfd7049beb52d36c37455c18eaa61215316211d8068e5d012ca4f2ce6b",
+          "size": 868
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-start_negative/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "5b89c58f15763e7867334a4b2640d15efc9546fa9a1652ebe6020a81df1b9053",
+          "size": 228
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-start_negative/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "b47d9f8d3f0ec9178274f7fcc3ea2937596befb626d0fdf6190ff5c94fda8fef",
+          "size": 280
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-start_negative/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "970ee7955e64b5552530241cd15bebd809e85a3c4953162888971aae4cc27694",
+          "size": 267
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-start_negative/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "b47d9f8d3f0ec9178274f7fcc3ea2937596befb626d0fdf6190ff5c94fda8fef",
+          "size": 280
+        }
+      ],
+      "observations": {
+        "native": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-start_negative/native.log",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 0,
+            "data": [
+              1,
+              2,
+              1,
+              0
+            ]
+          }
+        },
+        "public_3_0": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-start_negative/public_3_0.stdout.txt",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 0,
+            "data": [
+              1,
+              2,
+              1,
+              0
+            ]
+          }
+        },
+        "candidate_3_1": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-start_negative/candidate_3_1.stdout.txt",
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 0,
+            "data": [
+              1,
+              2,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "preview": "不正範囲を渡す直前の表示履歴、バッファ、結果欄、配列を計測。呼出しで停止し、後続マーカーには未到達。停止後の内部状態は採取範囲外。旧判定は維持。\nThe observer reads display history, pending text, result slots and array data before the failing call. The call stops without reaching the continuation markers. State after failure is outside the observation boundary.\n\nEmuera1824+v24\nRANGE121 LC=1 LEN=41 EQ=1 FIND=0 POP=0 KEEP=1 CH=0 DATA=1,2,1,0\n\nPyEmuera 3.0.0\nRANGE121 LC=1 LEN=41 EQ=1 FIND=0 POP=0 KEEP=1 CH=0 DATA=1,2,1,0\n\nPyEmuera 3.1.0.dev1\nRANGE121 LC=1 LEN=41 EQ=1 FIND=0 POP=0 KEEP=1 CH=0 DATA=1,2,1,0"
+    },
+    "INRANGE_PARENT_20261116_array-method-end_past_extent": {
+      "family": "range",
+      "historical_verdict": "different_scoped",
+      "target_line": 28,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "836733f2981993062100162dbc0f452542eaed94a724fd4e2fd6cd370529d9cc",
+        "ERB/VARS.ERH": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+      },
+      "files": [
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-end_past_extent/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-end_past_extent/INRANGEFOLLOWUP.ERB",
+          "label": "ERB/INRANGEFOLLOWUP.ERB",
+          "sha256": "9e4e5e29b11a0c950eb3093e515fe22a9b912c5305c1d0bbc661488feccd6726",
+          "size": 1237
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-end_past_extent/VARS.ERH",
+          "label": "ERB/VARS.ERH",
+          "sha256": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b",
+          "size": 18
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-end_past_extent/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "c1d4fa444d2c06d113ab1a7a04c0d1cfb320906eb231b8042888a38e66ca8dbe",
+          "size": 868
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-end_past_extent/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "11150dafd9ef5cdbfdab61d05e914c6a09af4c1be6a46d1516e638fde5568535",
+          "size": 227
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-end_past_extent/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "6095d0eb77623cef62a343a82056eefdae5c5a74436ee52c0a504ab0910c45f1",
+          "size": 282
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-end_past_extent/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "61da68aa3f783091756f20cf9e9cf8bf690f7f2d12726e9a43344a7e22d701d5",
+          "size": 266
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-end_past_extent/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "6095d0eb77623cef62a343a82056eefdae5c5a74436ee52c0a504ab0910c45f1",
+          "size": 282
+        }
+      ],
+      "observations": {
+        "native": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-end_past_extent/native.log",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 42,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 0,
+            "data": [
+              1,
+              2,
+              1,
+              0
+            ]
+          }
+        },
+        "public_3_0": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-end_past_extent/public_3_0.stdout.txt",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 42,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 0,
+            "data": [
+              1,
+              2,
+              1,
+              0
+            ]
+          }
+        },
+        "candidate_3_1": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_array-method-end_past_extent/candidate_3_1.stdout.txt",
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 42,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 0,
+            "data": [
+              1,
+              2,
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "preview": "不正範囲を渡す直前の表示履歴、バッファ、結果欄、配列を計測。呼出しで停止し、後続マーカーには未到達。停止後の内部状態は採取範囲外。旧判定は維持。\nThe observer reads display history, pending text, result slots and array data before the failing call. The call stops without reaching the continuation markers. State after failure is outside the observation boundary.\n\nEmuera1824+v24\nRANGE121 LC=1 LEN=42 EQ=1 FIND=0 POP=0 KEEP=1 CH=0 DATA=1,2,1,0\n\nPyEmuera 3.0.0\nRANGE121 LC=1 LEN=42 EQ=1 FIND=0 POP=0 KEEP=1 CH=0 DATA=1,2,1,0\n\nPyEmuera 3.1.0.dev1\nRANGE121 LC=1 LEN=42 EQ=1 FIND=0 POP=0 KEEP=1 CH=0 DATA=1,2,1,0"
+    },
+    "INRANGE_PARENT_20261116_chara-expression-start_negative": {
+      "family": "range",
+      "historical_verdict": "different_scoped",
+      "target_line": 37,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "d3f0a3422228bfebd095a40666ffc29a0e23d5bbb7a59fab3c46e502b4fcb64f"
+      },
+      "files": [
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-start_negative/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-start_negative/INRANGEFOLLOWUP.ERB",
+          "label": "ERB/INRANGEFOLLOWUP.ERB",
+          "sha256": "ec5da1cb4e7aa67ff034792061ab3164b71d257b66dbc5b5921284d4b5bdc456",
+          "size": 1487
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-start_negative/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "95fe299c4b30c9ee03bb1c4fa5a2e38fc608e996b6d3851fce9e8487f1560753",
+          "size": 1032
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-start_negative/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "b03f33e41a1b6081244271b06ecdd0c746bdf8a1c25e89d0cf4d8a2206a42db1",
+          "size": 229
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-start_negative/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "91a890f07fd3195952f466e2af38c6d955616074db900c0c80cb6d3aee1fc1e1",
+          "size": 305
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-start_negative/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "881c06e40f5c01e6dbd5a0ce6d70fa150d9ca96be744eef1e87a5b4403b6740a",
+          "size": 292
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-start_negative/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "91a890f07fd3195952f466e2af38c6d955616074db900c0c80cb6d3aee1fc1e1",
+          "size": 305
+        }
+      ],
+      "observations": {
+        "native": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-start_negative/native.log",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 45,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 6,
+            "data": [
+              7,
+              0,
+              7,
+              2,
+              7,
+              0
+            ]
+          }
+        },
+        "public_3_0": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-start_negative/public_3_0.stdout.txt",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 45,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 6,
+            "data": [
+              7,
+              0,
+              7,
+              2,
+              7,
+              0
+            ]
+          }
+        },
+        "candidate_3_1": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-start_negative/candidate_3_1.stdout.txt",
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 45,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 6,
+            "data": [
+              7,
+              0,
+              7,
+              2,
+              7,
+              0
+            ]
+          }
+        }
+      },
+      "preview": "不正範囲を渡す直前の表示履歴、バッファ、結果欄、配列を計測。呼出しで停止し、後続マーカーには未到達。停止後の内部状態は採取範囲外。旧判定は維持。\nThe observer reads display history, pending text, result slots and array data before the failing call. The call stops without reaching the continuation markers. State after failure is outside the observation boundary.\n\nEmuera1824+v24\nRANGE121 LC=1 LEN=45 EQ=1 FIND=0 POP=0 KEEP=1 CH=6 DATA=7,0,7,2,7,0\n\nPyEmuera 3.0.0\nRANGE121 LC=1 LEN=45 EQ=1 FIND=0 POP=0 KEEP=1 CH=6 DATA=7,0,7,2,7,0\n\nPyEmuera 3.1.0.dev1\nRANGE121 LC=1 LEN=45 EQ=1 FIND=0 POP=0 KEEP=1 CH=6 DATA=7,0,7,2,7,0"
+    },
+    "INRANGE_PARENT_20261116_chara-expression-end_past_extent": {
+      "family": "range",
+      "historical_verdict": "different_scoped",
+      "target_line": 37,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "23d4fb88260864f278894ecfd7435eaa127ac4951a61b4cfa9d0cabcaa7e7fca"
+      },
+      "files": [
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-end_past_extent/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-end_past_extent/INRANGEFOLLOWUP.ERB",
+          "label": "ERB/INRANGEFOLLOWUP.ERB",
+          "sha256": "03ad381895f8081fb037323f6aa0ebefbeeafed0917c85ca9109e245889e5f7b",
+          "size": 1493
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-end_past_extent/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "81507f094c4711efa03b1c201d0530da4dae58ce1f68fd64410a64ab671514c0",
+          "size": 1034
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-end_past_extent/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "41dfc5490dcc5cd4338b9f89653d09c0e9b3804c8c0509efcefa166c0b72c046",
+          "size": 228
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-end_past_extent/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "34d57c10d51c18baa551f709fd8eb8306a13c7eeb1899b15f67ac4b5c500026c",
+          "size": 307
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-end_past_extent/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "25a4ea846bac446864b534ddcc060348085559e2d18ee98060b1cfd383045141",
+          "size": 291
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-end_past_extent/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "34d57c10d51c18baa551f709fd8eb8306a13c7eeb1899b15f67ac4b5c500026c",
+          "size": 307
+        }
+      ],
+      "observations": {
+        "native": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-end_past_extent/native.log",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 46,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 6,
+            "data": [
+              7,
+              0,
+              7,
+              2,
+              7,
+              0
+            ]
+          }
+        },
+        "public_3_0": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-end_past_extent/public_3_0.stdout.txt",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 46,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 6,
+            "data": [
+              7,
+              0,
+              7,
+              2,
+              7,
+              0
+            ]
+          }
+        },
+        "candidate_3_1": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-expression-end_past_extent/candidate_3_1.stdout.txt",
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 46,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 6,
+            "data": [
+              7,
+              0,
+              7,
+              2,
+              7,
+              0
+            ]
+          }
+        }
+      },
+      "preview": "不正範囲を渡す直前の表示履歴、バッファ、結果欄、配列を計測。呼出しで停止し、後続マーカーには未到達。停止後の内部状態は採取範囲外。旧判定は維持。\nThe observer reads display history, pending text, result slots and array data before the failing call. The call stops without reaching the continuation markers. State after failure is outside the observation boundary.\n\nEmuera1824+v24\nRANGE121 LC=1 LEN=46 EQ=1 FIND=0 POP=0 KEEP=1 CH=6 DATA=7,0,7,2,7,0\n\nPyEmuera 3.0.0\nRANGE121 LC=1 LEN=46 EQ=1 FIND=0 POP=0 KEEP=1 CH=6 DATA=7,0,7,2,7,0\n\nPyEmuera 3.1.0.dev1\nRANGE121 LC=1 LEN=46 EQ=1 FIND=0 POP=0 KEEP=1 CH=6 DATA=7,0,7,2,7,0"
+    },
+    "INRANGE_PARENT_20261116_chara-method-start_negative": {
+      "family": "range",
+      "historical_verdict": "different_scoped",
+      "target_line": 37,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "a3d839a1655ef36112ab912c684ecdca01a2a53a01c7f2e3140dd96362eb8825"
+      },
+      "files": [
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-start_negative/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-start_negative/INRANGEFOLLOWUP.ERB",
+          "label": "ERB/INRANGEFOLLOWUP.ERB",
+          "sha256": "c28f8c3007e36597f266899119515e26997590c0abccaa2e1b2f4d2bb38f8e85",
+          "size": 1410
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-start_negative/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "d4bb86c6a2e86a2ab88d010f98497dde2d48452f7dd925fa8b0f970171f6843b",
+          "size": 910
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-start_negative/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "b03f33e41a1b6081244271b06ecdd0c746bdf8a1c25e89d0cf4d8a2206a42db1",
+          "size": 229
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-start_negative/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "b1f3c0f40bd8303c6581b9d6d6204d218d181a0b61ab109cf8bba8efff06e3f6",
+          "size": 297
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-start_negative/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "881c06e40f5c01e6dbd5a0ce6d70fa150d9ca96be744eef1e87a5b4403b6740a",
+          "size": 292
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-start_negative/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "b1f3c0f40bd8303c6581b9d6d6204d218d181a0b61ab109cf8bba8efff06e3f6",
+          "size": 297
+        }
+      ],
+      "observations": {
+        "native": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-start_negative/native.log",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 6,
+            "data": [
+              7,
+              0,
+              7,
+              2,
+              7,
+              0
+            ]
+          }
+        },
+        "public_3_0": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-start_negative/public_3_0.stdout.txt",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 6,
+            "data": [
+              7,
+              0,
+              7,
+              2,
+              7,
+              0
+            ]
+          }
+        },
+        "candidate_3_1": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-start_negative/candidate_3_1.stdout.txt",
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 6,
+            "data": [
+              7,
+              0,
+              7,
+              2,
+              7,
+              0
+            ]
+          }
+        }
+      },
+      "preview": "不正範囲を渡す直前の表示履歴、バッファ、結果欄、配列を計測。呼出しで停止し、後続マーカーには未到達。停止後の内部状態は採取範囲外。旧判定は維持。\nThe observer reads display history, pending text, result slots and array data before the failing call. The call stops without reaching the continuation markers. State after failure is outside the observation boundary.\n\nEmuera1824+v24\nRANGE121 LC=1 LEN=41 EQ=1 FIND=0 POP=0 KEEP=1 CH=6 DATA=7,0,7,2,7,0\n\nPyEmuera 3.0.0\nRANGE121 LC=1 LEN=41 EQ=1 FIND=0 POP=0 KEEP=1 CH=6 DATA=7,0,7,2,7,0\n\nPyEmuera 3.1.0.dev1\nRANGE121 LC=1 LEN=41 EQ=1 FIND=0 POP=0 KEEP=1 CH=6 DATA=7,0,7,2,7,0"
+    },
+    "INRANGE_PARENT_20261116_chara-method-end_past_extent": {
+      "family": "range",
+      "historical_verdict": "different_scoped",
+      "target_line": 37,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "2e9fa05bdab49be90e34ce67c62ca4a4962403c02ace0bbabbf30a55bd1aca67"
+      },
+      "files": [
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-end_past_extent/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-end_past_extent/INRANGEFOLLOWUP.ERB",
+          "label": "ERB/INRANGEFOLLOWUP.ERB",
+          "sha256": "95257d1be58d70130de9ddfe8e15971078f20845b977263a0b894487a0b2fcf2",
+          "size": 1415
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-end_past_extent/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "3b09de4dbefe8e4b58239d82873147c0ef540bccd7d110f88e7b2a5e01a30c43",
+          "size": 910
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-end_past_extent/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "41dfc5490dcc5cd4338b9f89653d09c0e9b3804c8c0509efcefa166c0b72c046",
+          "size": 228
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-end_past_extent/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "aaed9a1705f5d8b6f8408fa38ac3da09b117b719914e8777f8325c2231ad118b",
+          "size": 299
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-end_past_extent/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "25a4ea846bac446864b534ddcc060348085559e2d18ee98060b1cfd383045141",
+          "size": 291
+        },
+        {
+          "path": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-end_past_extent/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "aaed9a1705f5d8b6f8408fa38ac3da09b117b719914e8777f8325c2231ad118b",
+          "size": 299
+        }
+      ],
+      "observations": {
+        "native": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-end_past_extent/native.log",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 42,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 6,
+            "data": [
+              7,
+              0,
+              7,
+              2,
+              7,
+              0
+            ]
+          }
+        },
+        "public_3_0": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-end_past_extent/public_3_0.stdout.txt",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 42,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 6,
+            "data": [
+              7,
+              0,
+              7,
+              2,
+              7,
+              0
+            ]
+          }
+        },
+        "candidate_3_1": {
+          "output": "evidence/range-boundary-readback/INRANGE_PARENT_20261116_chara-method-end_past_extent/candidate_3_1.stdout.txt",
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 42,
+            "equals": 1,
+            "search_index": 0,
+            "pop_length": 0,
+            "result_preserved": 1,
+            "chara_count": 6,
+            "data": [
+              7,
+              0,
+              7,
+              2,
+              7,
+              0
+            ]
+          }
+        }
+      },
+      "preview": "不正範囲を渡す直前の表示履歴、バッファ、結果欄、配列を計測。呼出しで停止し、後続マーカーには未到達。停止後の内部状態は採取範囲外。旧判定は維持。\nThe observer reads display history, pending text, result slots and array data before the failing call. The call stops without reaching the continuation markers. State after failure is outside the observation boundary.\n\nEmuera1824+v24\nRANGE121 LC=1 LEN=42 EQ=1 FIND=0 POP=0 KEEP=1 CH=6 DATA=7,0,7,2,7,0\n\nPyEmuera 3.0.0\nRANGE121 LC=1 LEN=42 EQ=1 FIND=0 POP=0 KEEP=1 CH=6 DATA=7,0,7,2,7,0\n\nPyEmuera 3.1.0.dev1\nRANGE121 LC=1 LEN=42 EQ=1 FIND=0 POP=0 KEEP=1 CH=6 DATA=7,0,7,2,7,0"
+    },
+    "P38B": {
+      "family": "archived-basis",
+      "record_family": "parser-timing",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/case-register-2898-20261117/cases.jsonl",
+          "label": "元のケース台帳 / Case register",
+          "sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+          "size": 7869477
+        },
+        {
+          "path": "evidence/parser-timing-original-historical/index.json",
+          "label": "原資料索引 / Original evidence index",
+          "sha256": "6193b4cf56c021643826718d20767876aab7d6e29c07d4227e97c41c83e06b0e",
+          "size": 4694
+        },
+        {
+          "path": "evidence/legacy226-restored/assets/U0727.json",
+          "label": "対象の裁定記録 / Target adjudication",
+          "sha256": "12d3efce543c0aadc2e92632623ab0973dfc46de15d0bc4b7ea33a63fc0b1d8c",
+          "size": 144780
+        },
+        {
+          "path": "evidence/parser-timing-original-historical/inputs/8dca42ea4c22d9b457c7a90233e5d02a5934f3ee2978c58bd072403c858fe5d0/P38B.ERB",
+          "label": "元の入力 / Original ERB/P38B.ERB",
+          "sha256": "8dca42ea4c22d9b457c7a90233e5d02a5934f3ee2978c58bd072403c858fe5d0",
+          "size": 55
+        },
+        {
+          "path": "evidence/parser-timing-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/parser-timing-original-historical/P38B/native.log",
+          "label": "native.log",
+          "sha256": "37c930a73390fb8c340229fbdfd967ccdfe2cf7d7ae0ef510f4baf0babd23908",
+          "size": 388
+        },
+        {
+          "path": "evidence/parser-timing-original-historical/P38B/stdout.bin",
+          "label": "stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "size": 16
+        },
+        {
+          "path": "evidence/parser-timing-original-historical/P38B/stderr.bin",
+          "label": "stderr.bin",
+          "sha256": "80bfd5c16fcd67934a8c4a8a4d69ddf5e41865a107869c11dd7302a3929e0b23",
+          "size": 39
+        }
+      ],
+      "register_line": 6,
+      "register_line_sha256": "9648a86886de59c3273178b373ee8c8b5b031098298557718219657121df198d",
+      "previous_index": "evidence/parser-timing-original-historical/index.json",
+      "comparison_basis": "compare preceding output, stop line, loading and execution timing",
+      "selected_markers": {
+        "native": [
+          "警告Lv2:P38B.ERB:3行目:IFに対応するENDIFが見つかりません",
+          "BEFORE",
+          "P38B.ERBの3行目でエラーが発生しました:Emuera1824+v24"
+        ],
+        "public_3_0": [
+          "Now Loading...",
+          "ERB/P38B.ERB:3: E_SYNTAX: Unclosed IF"
+        ]
+      },
+      "preview": "既存の判定根拠を再接続。新規実行なし。 / Existing basis linked to the case. No new run.\n\ncompare preceding output, stop line, loading and execution timing\n\nEmuera1824+v24\n警告Lv2:P38B.ERB:3行目:IFに対応するENDIFが見つかりません\nBEFORE\nP38B.ERBの3行目でエラーが発生しました:Emuera1824+v24\n\nPyEmuera 3.0.0\nNow Loading...\nERB/P38B.ERB:3: E_SYNTAX: Unclosed IF"
+    },
+    "P38CALL01": {
+      "family": "archived-basis",
+      "record_family": "parser-timing",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/case-register-2898-20261117/cases.jsonl",
+          "label": "元のケース台帳 / Case register",
+          "sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+          "size": 7869477
+        },
+        {
+          "path": "evidence/parser-timing-original-historical/index.json",
+          "label": "原資料索引 / Original evidence index",
+          "sha256": "6193b4cf56c021643826718d20767876aab7d6e29c07d4227e97c41c83e06b0e",
+          "size": 4694
+        },
+        {
+          "path": "evidence/legacy226-restored/assets/U0727.json",
+          "label": "対象の裁定記録 / Target adjudication",
+          "sha256": "12d3efce543c0aadc2e92632623ab0973dfc46de15d0bc4b7ea33a63fc0b1d8c",
+          "size": 144780
+        },
+        {
+          "path": "evidence/parser-timing-original-historical/inputs/d21a3f00c899e187d8e15c0eab9c0a9fff325d0a185d1e7d897b655c5bb265d0/P38CALL01.ERB",
+          "label": "元の入力 / Original ERB/P38CALL01.ERB",
+          "sha256": "d21a3f00c899e187d8e15c0eab9c0a9fff325d0a185d1e7d897b655c5bb265d0",
+          "size": 115
+        },
+        {
+          "path": "evidence/parser-timing-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/parser-timing-original-historical/P38CALL01/native.log",
+          "label": "native.log",
+          "sha256": "a47a8d40ba4671fe5c38ab424fcb2e8ed4af8be49bdaf8461726fa0927ad94ac",
+          "size": 492
+        },
+        {
+          "path": "evidence/parser-timing-original-historical/P38CALL01/stdout.bin",
+          "label": "stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "size": 16
+        },
+        {
+          "path": "evidence/parser-timing-original-historical/P38CALL01/stderr.bin",
+          "label": "stderr.bin",
+          "sha256": "dac30468e309a24f516aefab022ba9bf8572190a01beb1aba231ffcb59f79675",
+          "size": 44
+        }
+      ],
+      "register_line": 103,
+      "register_line_sha256": "4e9da05c070a8f8c76152f9cf9e6c393af87a4579f8522f0475488d7e65570f2",
+      "previous_index": "evidence/parser-timing-original-historical/index.json",
+      "comparison_basis": "Native displays BEFORE before entering or reaching the malformed function; when called, Native diagnoses missing ENDIF at function body. PyEmuera rejects either fixture during loading before BEFORE.",
+      "selected_markers": {
+        "native": [
+          "警告Lv2:P38CALL01.ERB:9行目:IFに対応するENDIFが見つかりません",
+          "BEFORE",
+          "P38CALL01.ERBの9行目でエラーが発生しました:Emuera1824+v24"
+        ],
+        "public_3_0": [
+          "Now Loading...",
+          "ERB/P38CALL01.ERB:9: E_SYNTAX: Unclosed IF"
+        ]
+      },
+      "preview": "既存の判定根拠を再接続。新規実行なし。 / Existing basis linked to the case. No new run.\n\nNative displays BEFORE before entering or reaching the malformed function; when called, Native diagnoses missing ENDIF at function body. PyEmuera rejects either fixture during loading before BEFORE.\n\nEmuera1824+v24\n警告Lv2:P38CALL01.ERB:9行目:IFに対応するENDIFが見つかりません\nBEFORE\nP38CALL01.ERBの9行目でエラーが発生しました:Emuera1824+v24\n\nPyEmuera 3.0.0\nNow Loading...\nERB/P38CALL01.ERB:9: E_SYNTAX: Unclosed IF"
+    },
+    "DEFINE_DUPLICATE_NAME_20261115": {
+      "family": "archived-basis",
+      "record_family": "scalar-define",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/case-register-2898-20261117/cases.jsonl",
+          "label": "元のケース台帳 / Case register",
+          "sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+          "size": 7869477
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/index.json",
+          "label": "原資料索引 / Original evidence index",
+          "sha256": "80de08dfd439b308bea0e96e1562bcaccb8bfe275677ae9f1a98f35c7ebeba1f",
+          "size": 12318
+        },
+        {
+          "path": "evidence/legacy226-restored/assets/U0013.json",
+          "label": "対象の裁定記録 / Target adjudication",
+          "sha256": "443e9d3521af37732123f7d44522c77c9455985d603f7f70772d0858c26dade6",
+          "size": 6626
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/inputs/c90cf8e4865f844210b5e53891177ce636a68a5e449b615bc639740cee02c91d/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original ERB/SEARCHBOUND01.ERB",
+          "sha256": "c90cf8e4865f844210b5e53891177ce636a68a5e449b615bc639740cee02c91d",
+          "size": 100
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/inputs/ed7b25f5d2772304cb0065da26b98ee52cf36f103da5e99be5bb82923c9ea8d9/DEFINEEDGE.ERH",
+          "label": "元の入力 / Original ERB/DEFINEEDGE.ERH",
+          "sha256": "ed7b25f5d2772304cb0065da26b98ee52cf36f103da5e99be5bb82923c9ea8d9",
+          "size": 43
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_DUPLICATE_NAME_20261115/native.log",
+          "label": "native.log",
+          "sha256": "f020e69791aa5b3a136406660c52635ca25c4b6dc57b1dab2fed7913dae5ab26",
+          "size": 220
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_DUPLICATE_NAME_20261115/stdout.bin",
+          "label": "stdout.bin",
+          "sha256": "51be16e7091d5313285d40515eb1aada887f51a2b843030501385165544ca905",
+          "size": 112
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_DUPLICATE_NAME_20261115/stderr.bin",
+          "label": "stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "size": 110
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_DUPLICATE_NAME_20261115/pyemuera-emuera.log",
+          "label": "pyemuera-emuera.log",
+          "sha256": "91827c5b6e19ada8005f87907a2dfc06bdfe31ccbbe6d1487fb4d90304a4013f",
+          "size": 110
+        }
+      ],
+      "register_line": 1870,
+      "register_line_sha256": "5f6df532dd43f1c634d9159fcd025fc7f62a16ab7c2248513907dd19f659ed62",
+      "previous_index": "evidence/scalar-define-original-historical/index.json",
+      "comparison_basis": "Native duplicate-name warning preserves value 1; public pyz silently uses value 2.",
+      "selected_markers": {
+        "native": [
+          "警告Lv2:DEFINEEDGE.ERH:2行目:マクロ名DDEF_DUPは既にマクロ名に使用されています",
+          "DEFINE_DUP_VALUE=1",
+          "DEFINE_DUP_AFTER"
+        ],
+        "public_3_0": [
+          "DEFINE_DUP_VALUE=2",
+          "DEFINE_DUP_AFTER"
+        ]
+      },
+      "preview": "既存の判定根拠を再接続。新規実行なし。 / Existing basis linked to the case. No new run.\n\nNative duplicate-name warning preserves value 1; public pyz silently uses value 2.\n\nEmuera1824+v24\n警告Lv2:DEFINEEDGE.ERH:2行目:マクロ名DDEF_DUPは既にマクロ名に使用されています\nDEFINE_DUP_VALUE=1\nDEFINE_DUP_AFTER\n\nPyEmuera 3.0.0\nDEFINE_DUP_VALUE=2\nDEFINE_DUP_AFTER"
+    },
+    "DEFINE_MISSING_IDENTIFIER_20261115": {
+      "family": "archived-basis",
+      "record_family": "scalar-define",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/case-register-2898-20261117/cases.jsonl",
+          "label": "元のケース台帳 / Case register",
+          "sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+          "size": 7869477
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/index.json",
+          "label": "原資料索引 / Original evidence index",
+          "sha256": "80de08dfd439b308bea0e96e1562bcaccb8bfe275677ae9f1a98f35c7ebeba1f",
+          "size": 12318
+        },
+        {
+          "path": "evidence/legacy226-restored/assets/U0013.json",
+          "label": "対象の裁定記録 / Target adjudication",
+          "sha256": "443e9d3521af37732123f7d44522c77c9455985d603f7f70772d0858c26dade6",
+          "size": 6626
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/inputs/2fc01194b09622f7e7ec614522e8157b9773c6511d5ad00ac2a8b4aa9ff4852e/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original ERB/SEARCHBOUND01.ERB",
+          "sha256": "2fc01194b09622f7e7ec614522e8157b9773c6511d5ad00ac2a8b4aa9ff4852e",
+          "size": 67
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/inputs/ac4eeb9ecd59bdd65f5dd2a5737464cb4bc7b601fe7da78ea9bd1148e917cadc/DEFINEEDGE.ERH",
+          "label": "元の入力 / Original ERB/DEFINEEDGE.ERH",
+          "sha256": "ac4eeb9ecd59bdd65f5dd2a5737464cb4bc7b601fe7da78ea9bd1148e917cadc",
+          "size": 12
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_MISSING_IDENTIFIER_20261115/native.log",
+          "label": "native.log",
+          "sha256": "2dc172fc4f6c24e0c5425bf54e5c812f5d60bf34397b101f3bc65305ff45c414",
+          "size": 84
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_MISSING_IDENTIFIER_20261115/stdout.bin",
+          "label": "stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "size": 16
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_MISSING_IDENTIFIER_20261115/stderr.bin",
+          "label": "stderr.bin",
+          "sha256": "48d7cc37a8e7481a7dada0c4069c56f160ff675cc91aceb6bf69e7ec3540bdfe",
+          "size": 49
+        }
+      ],
+      "register_line": 1872,
+      "register_line_sha256": "9a7525c109f9fc62266c43ba289fd73de68830fb4b768df7b6f0b6068a249a84",
+      "previous_index": "evidence/scalar-define-original-historical/index.json",
+      "comparison_basis": "Native reaches the later sentinel without a diagnostic in the captured log; public pyz rejects line 1 with E_SYNTAX.",
+      "selected_markers": {
+        "native": [
+          "DEFINE_MISSING_ID_AFTER"
+        ],
+        "public_3_0": [
+          "ERB/DEFINEEDGE.ERH:1: E_SYNTAX: Invalid #DEFINE"
+        ]
+      },
+      "preview": "既存の判定根拠を再接続。新規実行なし。 / Existing basis linked to the case. No new run.\n\nNative reaches the later sentinel without a diagnostic in the captured log; public pyz rejects line 1 with E_SYNTAX.\n\nEmuera1824+v24\nDEFINE_MISSING_ID_AFTER\n\nPyEmuera 3.0.0\nERB/DEFINEEDGE.ERH:1: E_SYNTAX: Invalid #DEFINE"
+    },
+    "DEFINE_BAD_ARGUMENT_SEPARATOR_20261115": {
+      "family": "archived-basis",
+      "record_family": "scalar-define",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/case-register-2898-20261117/cases.jsonl",
+          "label": "元のケース台帳 / Case register",
+          "sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+          "size": 7869477
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/index.json",
+          "label": "原資料索引 / Original evidence index",
+          "sha256": "80de08dfd439b308bea0e96e1562bcaccb8bfe275677ae9f1a98f35c7ebeba1f",
+          "size": 12318
+        },
+        {
+          "path": "evidence/legacy226-restored/assets/U0013.json",
+          "label": "対象の裁定記録 / Target adjudication",
+          "sha256": "443e9d3521af37732123f7d44522c77c9455985d603f7f70772d0858c26dade6",
+          "size": 6626
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/inputs/c6c9205629b121819a518d7ba9db55e7507cc20c5c97f39828eca6528fa15ea7/DEFINEEDGE.ERH",
+          "label": "元の入力 / Original ERB/DEFINEEDGE.ERH",
+          "sha256": "c6c9205629b121819a518d7ba9db55e7507cc20c5c97f39828eca6528fa15ea7",
+          "size": 27
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/inputs/d5892fe5b746b52fc7aeaebbcbac934cd126467b9ebd49c646824754aec8a05f/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original ERB/SEARCHBOUND01.ERB",
+          "sha256": "d5892fe5b746b52fc7aeaebbcbac934cd126467b9ebd49c646824754aec8a05f",
+          "size": 65
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_BAD_ARGUMENT_SEPARATOR_20261115/native.log",
+          "label": "native.log",
+          "sha256": "5ac33208c12b5e685f1eb0d4b6ee4eebc66a1ef0915ff92f4a24ec6cca48c410",
+          "size": 188
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_BAD_ARGUMENT_SEPARATOR_20261115/stdout.bin",
+          "label": "stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "size": 16
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_BAD_ARGUMENT_SEPARATOR_20261115/stderr.bin",
+          "label": "stderr.bin",
+          "sha256": "1442007712e0a4335013fc6e1151041bafc34113d83fb84afd53ee5df1f1fb59",
+          "size": 79
+        }
+      ],
+      "register_line": 1873,
+      "register_line_sha256": "9c73ab15978e5866f3a10b01d0b27b99bd5289bfd3c6564ee6d2df56305caeef",
+      "previous_index": "evidence/scalar-define-original-historical/index.json",
+      "comparison_basis": "Native reports malformed macro argument syntax and aborts ERH loading; public pyz reports E_UNSUPPORTED.",
+      "selected_markers": {
+        "native": [
+          "警告Lv2:DEFINEEDGE.ERH:1行目:置換元の引数指定の書式が間違っています",
+          "ERHの読み込み中にエラーが発生したため処理を終了しました"
+        ],
+        "public_3_0": [
+          "Now Loading...",
+          "ERB/DEFINEEDGE.ERH:1: E_UNSUPPORTED: Parameterized #DEFINE is not implemented"
+        ]
+      },
+      "preview": "既存の判定根拠を再接続。新規実行なし。 / Existing basis linked to the case. No new run.\n\nNative reports malformed macro argument syntax and aborts ERH loading; public pyz reports E_UNSUPPORTED.\n\nEmuera1824+v24\n警告Lv2:DEFINEEDGE.ERH:1行目:置換元の引数指定の書式が間違っています\nERHの読み込み中にエラーが発生したため処理を終了しました\n\nPyEmuera 3.0.0\nNow Loading...\nERB/DEFINEEDGE.ERH:1: E_UNSUPPORTED: Parameterized #DEFINE is not implemented"
+    },
+    "DEFINE_UNCLOSED_ARGUMENT_LIST_20261115": {
+      "family": "archived-basis",
+      "record_family": "scalar-define",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/case-register-2898-20261117/cases.jsonl",
+          "label": "元のケース台帳 / Case register",
+          "sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+          "size": 7869477
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/index.json",
+          "label": "原資料索引 / Original evidence index",
+          "sha256": "80de08dfd439b308bea0e96e1562bcaccb8bfe275677ae9f1a98f35c7ebeba1f",
+          "size": 12318
+        },
+        {
+          "path": "evidence/legacy226-restored/assets/U0013.json",
+          "label": "対象の裁定記録 / Target adjudication",
+          "sha256": "443e9d3521af37732123f7d44522c77c9455985d603f7f70772d0858c26dade6",
+          "size": 6626
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/inputs/82ef988186297af853369ec749dbc9879f9223e3cb895b9592b2bed805fe0f65/DEFINEEDGE.ERH",
+          "label": "元の入力 / Original ERB/DEFINEEDGE.ERH",
+          "sha256": "82ef988186297af853369ec749dbc9879f9223e3cb895b9592b2bed805fe0f65",
+          "size": 23
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/inputs/a240eedd499aa61f540aa53dcd5eb2dce41e4b6918ce8960543056aeb8bb3707/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original ERB/SEARCHBOUND01.ERB",
+          "sha256": "a240eedd499aa61f540aa53dcd5eb2dce41e4b6918ce8960543056aeb8bb3707",
+          "size": 74
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_UNCLOSED_ARGUMENT_LIST_20261115/native.log",
+          "label": "native.log",
+          "sha256": "791c9e46b540ecd22a258128ea3425877cc7307543b2da46e8a48fdda9694e1e",
+          "size": 202
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_UNCLOSED_ARGUMENT_LIST_20261115/stdout.bin",
+          "label": "stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "size": 16
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_UNCLOSED_ARGUMENT_LIST_20261115/stderr.bin",
+          "label": "stderr.bin",
+          "sha256": "1442007712e0a4335013fc6e1151041bafc34113d83fb84afd53ee5df1f1fb59",
+          "size": 79
+        }
+      ],
+      "register_line": 1874,
+      "register_line_sha256": "00c86d840eaad5348750e03fb19c350d591cb36e2db4308a0c6c6ae5570225dd",
+      "previous_index": "evidence/scalar-define-original-historical/index.json",
+      "comparison_basis": "Native reports a missing closing parenthesis and aborts ERH loading; public pyz reports E_UNSUPPORTED.",
+      "selected_markers": {
+        "native": [
+          "警告Lv2:DEFINEEDGE.ERH:1行目:字句解析中に対応する')'のない'('を発見しました",
+          "ERHの読み込み中にエラーが発生したため処理を終了しました"
+        ],
+        "public_3_0": [
+          "Now Loading...",
+          "ERB/DEFINEEDGE.ERH:1: E_UNSUPPORTED: Parameterized #DEFINE is not implemented"
+        ]
+      },
+      "preview": "既存の判定根拠を再接続。新規実行なし。 / Existing basis linked to the case. No new run.\n\nNative reports a missing closing parenthesis and aborts ERH loading; public pyz reports E_UNSUPPORTED.\n\nEmuera1824+v24\n警告Lv2:DEFINEEDGE.ERH:1行目:字句解析中に対応する')'のない'('を発見しました\nERHの読み込み中にエラーが発生したため処理を終了しました\n\nPyEmuera 3.0.0\nNow Loading...\nERB/DEFINEEDGE.ERH:1: E_UNSUPPORTED: Parameterized #DEFINE is not implemented"
+    },
+    "ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115": {
+      "family": "archived-basis",
+      "record_family": "aggregate-find",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/case-register-2898-20261117/cases.jsonl",
+          "label": "元のケース台帳 / Case register",
+          "sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+          "size": 7869477
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/index.json",
+          "label": "原資料索引 / Original evidence index",
+          "sha256": "97685f0989aa58f36f98cfa9daa45b26fec6dd3d86f114a14a5a0be71365b827",
+          "size": 21001
+        },
+        {
+          "path": "evidence/legacy226-restored/assets/U0154.json",
+          "label": "対象の裁定記録 / Target adjudication",
+          "sha256": "1861c779619c1d563b1c7f5dc973ab1e0a80d9342d02c71b05ca5ccf4b1d3fc1",
+          "size": 7142
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7/ARRAYMSORT176.ERH",
+          "label": "元の入力 / Original ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/0bfd61816a382aefc9d146e6a3fc93e261f1157f82af0bdb55acc5a357b6ea76/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original ERB/SEARCHBOUND01.ERB",
+          "sha256": "0bfd61816a382aefc9d146e6a3fc93e261f1157f82af0bdb55acc5a357b6ea76",
+          "size": 501
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/native.log",
+          "label": "native.log",
+          "sha256": "7252fdfa5c640bf2d900eaca899d0cd1709ab29309f6eeec424cd3d469dd9f49",
+          "size": 672
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/stdout.bin",
+          "label": "stdout.bin",
+          "sha256": "24ff594f1ac6084d710fbb39edec415bbcb0396bb9a2c405b6f56e12f77a01bf",
+          "size": 147
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/stderr.bin",
+          "label": "stderr.bin",
+          "sha256": "a11b32d844239773f75fb1356d68674c2f0de7e0e40579cf4c03c510985f4f24",
+          "size": 219
+        }
+      ],
+      "register_line": 1997,
+      "register_line_sha256": "98dfb40f9078a028708bb20d6fcf7e4f536d9930ab70acb2dc0e0450c9e09045",
+      "previous_index": "evidence/aggregate-find-original-historical/index.json",
+      "comparison_basis": "native exact ordinal/value; diagnostic wording not equated to public",
+      "selected_markers": {
+        "native": [
+          "BEFORE MAXARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+          "SEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24",
+          "エラー内容：MAXARRAY命令の第3引数(5)は配列ZZKEYの範囲外です"
+        ],
+        "public_3_0": [
+          "BEFORE MAXARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+          "ERB/SEARCHBOUND01.ERB:16: E_INDEX: MAXARRAY: invalid range 0:5"
+        ]
+      },
+      "preview": "既存の判定根拠を再接続。新規実行なし。 / Existing basis linked to the case. No new run.\n\nnative exact ordinal/value; diagnostic wording not equated to public\n\nEmuera1824+v24\nBEFORE MAXARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nSEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24\nエラー内容：MAXARRAY命令の第3引数(5)は配列ZZKEYの範囲外です\n\nPyEmuera 3.0.0\nBEFORE MAXARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nERB/SEARCHBOUND01.ERB:16: E_INDEX: MAXARRAY: invalid range 0:5"
+    },
+    "ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115": {
+      "family": "archived-basis",
+      "record_family": "aggregate-find",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/case-register-2898-20261117/cases.jsonl",
+          "label": "元のケース台帳 / Case register",
+          "sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+          "size": 7869477
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/index.json",
+          "label": "原資料索引 / Original evidence index",
+          "sha256": "97685f0989aa58f36f98cfa9daa45b26fec6dd3d86f114a14a5a0be71365b827",
+          "size": 21001
+        },
+        {
+          "path": "evidence/legacy226-restored/assets/U0154.json",
+          "label": "対象の裁定記録 / Target adjudication",
+          "sha256": "1861c779619c1d563b1c7f5dc973ab1e0a80d9342d02c71b05ca5ccf4b1d3fc1",
+          "size": 7142
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7/ARRAYMSORT176.ERH",
+          "label": "元の入力 / Original ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/9ae210b6f21598ff160a07632434f98476eb6612a457c6e3e840d584962b46f5/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original ERB/SEARCHBOUND01.ERB",
+          "sha256": "9ae210b6f21598ff160a07632434f98476eb6612a457c6e3e840d584962b46f5",
+          "size": 511
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/native.log",
+          "label": "native.log",
+          "sha256": "d0fdf74acdf558da38196e68eb1066ef9ff861a545b04b8690260d33ac70a485",
+          "size": 688
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/stdout.bin",
+          "label": "stdout.bin",
+          "sha256": "a6409fab9196f773f2c2ab532d5327cba1c4d9d88e4ffeae3419829363f15dda",
+          "size": 150
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/stderr.bin",
+          "label": "stderr.bin",
+          "sha256": "9e9f04430cf28ccdaf5d30d320c968f1a6a05793af2a0b43dc86acbbb10db54e",
+          "size": 220
+        }
+      ],
+      "register_line": 1998,
+      "register_line_sha256": "108a6515a07865d7d4dc6926f48c2403bbc1f4aba9b7fb3d634c12fc7d93ed94",
+      "previous_index": "evidence/aggregate-find-original-historical/index.json",
+      "comparison_basis": "native exact ordinal/value; diagnostic wording not equated to public",
+      "selected_markers": {
+        "native": [
+          "BEFORE MAXARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+          "SEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24",
+          "エラー内容：MAXARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です"
+        ],
+        "public_3_0": [
+          "BEFORE MAXARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+          "ERB/SEARCHBOUND01.ERB:16: E_INDEX: MAXARRAY: invalid range -1:4"
+        ]
+      },
+      "preview": "既存の判定根拠を再接続。新規実行なし。 / Existing basis linked to the case. No new run.\n\nnative exact ordinal/value; diagnostic wording not equated to public\n\nEmuera1824+v24\nBEFORE MAXARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nSEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24\nエラー内容：MAXARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です\n\nPyEmuera 3.0.0\nBEFORE MAXARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nERB/SEARCHBOUND01.ERB:16: E_INDEX: MAXARRAY: invalid range -1:4"
+    },
+    "ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115": {
+      "family": "archived-basis",
+      "record_family": "aggregate-find",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/case-register-2898-20261117/cases.jsonl",
+          "label": "元のケース台帳 / Case register",
+          "sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+          "size": 7869477
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/index.json",
+          "label": "原資料索引 / Original evidence index",
+          "sha256": "97685f0989aa58f36f98cfa9daa45b26fec6dd3d86f114a14a5a0be71365b827",
+          "size": 21001
+        },
+        {
+          "path": "evidence/legacy226-restored/assets/U0155.json",
+          "label": "対象の裁定記録 / Target adjudication",
+          "sha256": "07c1edb480aa1bfe4eff56ef23f942a307698ae81fd4abd93d357d386d1dcc0e",
+          "size": 7144
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7/ARRAYMSORT176.ERH",
+          "label": "元の入力 / Original ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/21b42329e563b9f871cdbe3e77485aebf2c391ec83181c5a50d8243b349aeff7/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original ERB/SEARCHBOUND01.ERB",
+          "sha256": "21b42329e563b9f871cdbe3e77485aebf2c391ec83181c5a50d8243b349aeff7",
+          "size": 501
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/native.log",
+          "label": "native.log",
+          "sha256": "abdc9432f68ffccf5b6b2a1f383ca75563583fd431ea52e790f4b2288e6c84c3",
+          "size": 672
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/stdout.bin",
+          "label": "stdout.bin",
+          "sha256": "361152fbf5c61671220a22904866ec3e6bb3288569ed66c9ec3eed1e4e46b9a9",
+          "size": 147
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/stderr.bin",
+          "label": "stderr.bin",
+          "sha256": "dbeedc5e9831b94a93a43098bd31510baa577672799c1d28ba71d0996fb0d132",
+          "size": 219
+        }
+      ],
+      "register_line": 1999,
+      "register_line_sha256": "3316065e821f0de0d9452e3a168b07d6d16121388a6e17ed80cb9711df75aa53",
+      "previous_index": "evidence/aggregate-find-original-historical/index.json",
+      "comparison_basis": "native exact ordinal/value; diagnostic wording not equated to public",
+      "selected_markers": {
+        "native": [
+          "BEFORE MINARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+          "SEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24",
+          "エラー内容：MINARRAY命令の第3引数(5)は配列ZZKEYの範囲外です"
+        ],
+        "public_3_0": [
+          "BEFORE MINARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+          "ERB/SEARCHBOUND01.ERB:16: E_INDEX: MINARRAY: invalid range 0:5"
+        ]
+      },
+      "preview": "既存の判定根拠を再接続。新規実行なし。 / Existing basis linked to the case. No new run.\n\nnative exact ordinal/value; diagnostic wording not equated to public\n\nEmuera1824+v24\nBEFORE MINARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nSEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24\nエラー内容：MINARRAY命令の第3引数(5)は配列ZZKEYの範囲外です\n\nPyEmuera 3.0.0\nBEFORE MINARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nERB/SEARCHBOUND01.ERB:16: E_INDEX: MINARRAY: invalid range 0:5"
+    },
+    "ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115": {
+      "family": "archived-basis",
+      "record_family": "aggregate-find",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/case-register-2898-20261117/cases.jsonl",
+          "label": "元のケース台帳 / Case register",
+          "sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+          "size": 7869477
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/index.json",
+          "label": "原資料索引 / Original evidence index",
+          "sha256": "97685f0989aa58f36f98cfa9daa45b26fec6dd3d86f114a14a5a0be71365b827",
+          "size": 21001
+        },
+        {
+          "path": "evidence/legacy226-restored/assets/U0155.json",
+          "label": "対象の裁定記録 / Target adjudication",
+          "sha256": "07c1edb480aa1bfe4eff56ef23f942a307698ae81fd4abd93d357d386d1dcc0e",
+          "size": 7144
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7/ARRAYMSORT176.ERH",
+          "label": "元の入力 / Original ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/8db56f44f11040db8512124ac96a0ce112665fd783174b328e37e4e19c47bcce/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original ERB/SEARCHBOUND01.ERB",
+          "sha256": "8db56f44f11040db8512124ac96a0ce112665fd783174b328e37e4e19c47bcce",
+          "size": 511
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/native.log",
+          "label": "native.log",
+          "sha256": "39d4f45c57518b000aa52268f18210c13e6aa462aba5759082f8827a2d113428",
+          "size": 688
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/stdout.bin",
+          "label": "stdout.bin",
+          "sha256": "55f65591f9e4a7d8972d5fae70ea0e7062093583887da4d10801493ec114d9ae",
+          "size": 150
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/stderr.bin",
+          "label": "stderr.bin",
+          "sha256": "ec52602bf63292c8fe9a6e95d50a3f58d82fb778e2f695d3764a5a64b2259d0c",
+          "size": 220
+        }
+      ],
+      "register_line": 2000,
+      "register_line_sha256": "a6135c6889ada6a56d5ec63c308fdad165878b62f18d27c9f4e19b89a0dfc8a1",
+      "previous_index": "evidence/aggregate-find-original-historical/index.json",
+      "comparison_basis": "native exact ordinal/value; diagnostic wording not equated to public",
+      "selected_markers": {
+        "native": [
+          "BEFORE MINARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+          "SEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24",
+          "エラー内容：MINARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です"
+        ],
+        "public_3_0": [
+          "BEFORE MINARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+          "ERB/SEARCHBOUND01.ERB:16: E_INDEX: MINARRAY: invalid range -1:4"
+        ]
+      },
+      "preview": "既存の判定根拠を再接続。新規実行なし。 / Existing basis linked to the case. No new run.\n\nnative exact ordinal/value; diagnostic wording not equated to public\n\nEmuera1824+v24\nBEFORE MINARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nSEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24\nエラー内容：MINARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です\n\nPyEmuera 3.0.0\nBEFORE MINARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nERB/SEARCHBOUND01.ERB:16: E_INDEX: MINARRAY: invalid range -1:4"
+    },
+    "ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115": {
+      "family": "archived-basis",
+      "record_family": "aggregate-find",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/case-register-2898-20261117/cases.jsonl",
+          "label": "元のケース台帳 / Case register",
+          "sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+          "size": 7869477
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/index.json",
+          "label": "原資料索引 / Original evidence index",
+          "sha256": "97685f0989aa58f36f98cfa9daa45b26fec6dd3d86f114a14a5a0be71365b827",
+          "size": 21001
+        },
+        {
+          "path": "evidence/legacy226-restored/assets/U0156.json",
+          "label": "対象の裁定記録 / Target adjudication",
+          "sha256": "d8559054c4a869aa44bbd8f3d7d7dd0770b22f010e61abfb98f82db9644c7799",
+          "size": 7148
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7/ARRAYMSORT176.ERH",
+          "label": "元の入力 / Original ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/05ec84ec762667264c605255fb64202322b9474e09114ea7c73d1b7cb073087f/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original ERB/SEARCHBOUND01.ERB",
+          "sha256": "05ec84ec762667264c605255fb64202322b9474e09114ea7c73d1b7cb073087f",
+          "size": 501
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/native.log",
+          "label": "native.log",
+          "sha256": "d9a5fa5f72882b5b18d0d39e4a70181dd4ef7a838d8199d606fb9ca8768adab9",
+          "size": 672
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/stdout.bin",
+          "label": "stdout.bin",
+          "sha256": "ccd32f98d919b35ad9111e51f9c9d449580021ea79692702480e9e26d71a82e1",
+          "size": 147
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/stderr.bin",
+          "label": "stderr.bin",
+          "sha256": "3a4055c767b653cced81e0d0e650e2bd094654a023363962161b527ec9a475fb",
+          "size": 219
+        }
+      ],
+      "register_line": 2002,
+      "register_line_sha256": "1d33a68003a2e529a6da7a0d0d3a369b11864405951702f9112b0a8a2ce5e07c",
+      "previous_index": "evidence/aggregate-find-original-historical/index.json",
+      "comparison_basis": "native exact ordinal/value; diagnostic wording not equated to public",
+      "selected_markers": {
+        "native": [
+          "BEFORE SUMARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+          "SEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24",
+          "エラー内容：SUMARRAY命令の第3引数(5)は配列ZZKEYの範囲外です"
+        ],
+        "public_3_0": [
+          "BEFORE SUMARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+          "ERB/SEARCHBOUND01.ERB:16: E_INDEX: SUMARRAY: invalid range 0:5"
+        ]
+      },
+      "preview": "既存の判定根拠を再接続。新規実行なし。 / Existing basis linked to the case. No new run.\n\nnative exact ordinal/value; diagnostic wording not equated to public\n\nEmuera1824+v24\nBEFORE SUMARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nSEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24\nエラー内容：SUMARRAY命令の第3引数(5)は配列ZZKEYの範囲外です\n\nPyEmuera 3.0.0\nBEFORE SUMARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nERB/SEARCHBOUND01.ERB:16: E_INDEX: SUMARRAY: invalid range 0:5"
+    },
+    "ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115": {
+      "family": "archived-basis",
+      "record_family": "aggregate-find",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/case-register-2898-20261117/cases.jsonl",
+          "label": "元のケース台帳 / Case register",
+          "sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+          "size": 7869477
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/index.json",
+          "label": "原資料索引 / Original evidence index",
+          "sha256": "97685f0989aa58f36f98cfa9daa45b26fec6dd3d86f114a14a5a0be71365b827",
+          "size": 21001
+        },
+        {
+          "path": "evidence/legacy226-restored/assets/U0156.json",
+          "label": "対象の裁定記録 / Target adjudication",
+          "sha256": "d8559054c4a869aa44bbd8f3d7d7dd0770b22f010e61abfb98f82db9644c7799",
+          "size": 7148
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7/ARRAYMSORT176.ERH",
+          "label": "元の入力 / Original ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/inputs/247608813ddef0dcf9dee321cee6a7470d51418899a2b144639b4242b8306ed8/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original ERB/SEARCHBOUND01.ERB",
+          "sha256": "247608813ddef0dcf9dee321cee6a7470d51418899a2b144639b4242b8306ed8",
+          "size": 511
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/native.log",
+          "label": "native.log",
+          "sha256": "742061a5cbead7ab26ff3ff94e645629291ace572e74e96c3ffdb348ea0c4674",
+          "size": 688
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/stdout.bin",
+          "label": "stdout.bin",
+          "sha256": "56d806acab8eb0a4014223547b881650653faa1cad75ccc19034477dec5e35d3",
+          "size": 150
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/stderr.bin",
+          "label": "stderr.bin",
+          "sha256": "5c4575e27901ec9bd86b4f46c8c90d4260ad2b8b12a2aebd527dc7cb366792a5",
+          "size": 220
+        }
+      ],
+      "register_line": 2003,
+      "register_line_sha256": "4445174a43b13d6be1c0c006ec57335c8954126f474fdced67bdcd8b76a9ad13",
+      "previous_index": "evidence/aggregate-find-original-historical/index.json",
+      "comparison_basis": "native exact ordinal/value; diagnostic wording not equated to public",
+      "selected_markers": {
+        "native": [
+          "BEFORE SUMARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+          "SEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24",
+          "エラー内容：SUMARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です"
+        ],
+        "public_3_0": [
+          "BEFORE SUMARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+          "ERB/SEARCHBOUND01.ERB:16: E_INDEX: SUMARRAY: invalid range -1:4"
+        ]
+      },
+      "preview": "既存の判定根拠を再接続。新規実行なし。 / Existing basis linked to the case. No new run.\n\nnative exact ordinal/value; diagnostic wording not equated to public\n\nEmuera1824+v24\nBEFORE SUMARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nSEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24\nエラー内容：SUMARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です\n\nPyEmuera 3.0.0\nBEFORE SUMARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nERB/SEARCHBOUND01.ERB:16: E_INDEX: SUMARRAY: invalid range -1:4"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "case_id": "GRAPHICS235_gdrawsprite-expression-positive",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "unverified",
+    "observations": [
+      {
+        "source_pointer": "/followup/graphics34-5ab5-01/GRAPHICS235_gdrawsprite-expression-positive",
+        "value": {
+          "scope_ja": "保存した本家原ログと同じ入力条件で、比較用PyEmueraのCLI出力と停止を確認。GUI描画は比較対象外。",
+          "scope_en": "The CLI output and stop were observed with the original Native inputs. GUI rendering was outside this comparison.",
+          "receipt_sha256": "996fc997eb63d83976ccb226b6a79dbb25b2018d639706ecc4f78d14fcd87548",
+          "observation": {
+            "run_id": "graphics34-5ab5-01",
+            "candidate_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "inputs": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/multi-group-second-72-20261117/assets/825aef8a5fc6a4d8ea2384094048288b657e4af50f5b65a572bc3bc4b2ea18fa.bin",
+                "sha256": "825aef8a5fc6a4d8ea2384094048288b657e4af50f5b65a572bc3bc4b2ea18fa"
+              },
+              "emuera.config": {
+                "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "native_selected": [
+              "OBS235",
+              "DONE235"
+            ],
+            "selected": [],
+            "exit": 1,
+            "diagnostics": [
+              "ERB/SEARCHBOUND01.ERB:6: E_UNSUPPORTED: GCREATE requires the Emuera graphics host"
+            ],
+            "matches_native_selected_markers": false,
+            "stream_sha256": {
+              "stdout": "a96e391d3c0f2c12ffcb3360a5768db4326d95f9e987dd784d94378825fb995f",
+              "stderr": "90aa732684a501cd930712cb5160d636b334d256e5d43378e53510f810cfff84"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

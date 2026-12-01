@@ -1,0 +1,124 @@
+{
+  "case_id": "VARSIZE_EXPR_DIM_20261116_D2_NEG",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": ""
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Normal returns or observed error stop and pre-stop helper events. Fatal final internal state remains unobserved.",
+    "native_output": [
+      "Now Loading...",
+      "PRE D2_NEG CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+      "TARGET_BEFORE D2_NEG",
+      "ARG NAME D2_NEG N=1 M=0 O=1",
+      "ARG DIM D2_NEG N=1 M=1 O=12"
+    ],
+    "native_stop_line": 15,
+    "native_layout_folds": 0,
+    "native_diagnostic_lines": [
+      "MAIN.ERBの15行目で予期しないエラーが発生しました:Emuera1824+v24",
+      "System.IndexOutOfRangeException:インデックスが配列の境界外です。",
+      "   場所 MinorShift.Emuera.GameData.Variable.UserDefinedVariableToken.GetLength(Int32 dimension)",
+      "",
+      "   場所 MinorShift.Emuera.GameData.Function.FunctionMethodCreator.VarsizeMethod.GetIntValue(ExpressionMediator exm, IOperandTerm[] arguments)",
+      "",
+      "   場所 MinorShift.Emuera.GameProc.Function.FunctionIdentifier.SET_Instruction.DoInstruction(ExpressionMediator exm, InstructionLine func, ProcessState state)",
+      "",
+      "   場所 MinorShift.Emuera.GameProc.Process.runScriptProc()",
+      "",
+      "   場所 MinorShift.Emuera.GameProc.Process.DoScript()"
+    ],
+    "inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/varsize-dimensions-historical/inputs/6fc7f668ea215a10d012a070f350ecb136e3660ca2f2a25b3cd42c707294a4fb/MAIN.ERB",
+        "sha256": "6fc7f668ea215a10d012a070f350ecb136e3660ca2f2a25b3cd42c707294a4fb"
+      },
+      "ERB/VARS.ERH": {
+        "path": "evidence/varsize-dimensions-historical/inputs/fa8418d44bb95f0f37eb15295cec176ef963ac30a37bf90bf3e148003d01687d/VARS.ERH",
+        "sha256": "fa8418d44bb95f0f37eb15295cec176ef963ac30a37bf90bf3e148003d01687d"
+      },
+      "emuera.config": {
+        "path": "evidence/varsize-dimensions-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D2_NEG/native.log",
+        "sha256": "3fe1e9eb4660398af85ada39d6fe1afdd8929761794a8d92ccc19dc1837fed8a",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D2_NEG/stdout.bin",
+        "sha256": "6ac9060dff0abab4b5c3d32acf439e5183d35c510cab909615909321bf15b036",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D2_NEG/stderr.bin",
+        "sha256": "cc62ab7e97c8225954b408ee216f65e96989d5c3127e21f3f67d28db4a7c0cc0",
+        "encoding": "cp932"
+      }
+    },
+    "runs": {
+      "public": {
+        "exit": 1,
+        "selected_output": [
+          "Now Loading...",
+          "PRE D2_NEG CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+          "TARGET_BEFORE D2_NEG",
+          "ARG NAME D2_NEG N=1 M=0 O=1",
+          "ARG DIM D2_NEG N=1 M=1 O=12"
+        ],
+        "diagnostic": "ERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank",
+        "streams": {
+          "stdout.bin": {
+            "sha256": "6ac9060dff0abab4b5c3d32acf439e5183d35c510cab909615909321bf15b036",
+            "path": "evidence/case-condition-comparisons/streams/6ac9060dff0abab4b5c3d32acf439e5183d35c510cab909615909321bf15b036.bin"
+          },
+          "stderr.bin": {
+            "sha256": "cc62ab7e97c8225954b408ee216f65e96989d5c3127e21f3f67d28db4a7c0cc0",
+            "path": "evidence/case-condition-comparisons/streams/cc62ab7e97c8225954b408ee216f65e96989d5c3127e21f3f67d28db4a7c0cc0.bin"
+          },
+          "pyemuera-emuera.log": {
+            "sha256": "b5d44b5403825c09500d2a5d499fc2f7132537f82ccd5f610e9160a5c8182e40",
+            "path": "evidence/case-condition-comparisons/streams/b5d44b5403825c09500d2a5d499fc2f7132537f82ccd5f610e9160a5c8182e40.bin"
+          }
+        }
+      },
+      "candidate": {
+        "exit": 1,
+        "selected_output": [
+          "Now Loading...",
+          "PRE D2_NEG CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+          "TARGET_BEFORE D2_NEG",
+          "ARG NAME D2_NEG N=1 M=0 O=1",
+          "ARG DIM D2_NEG N=1 M=1 O=12"
+        ],
+        "diagnostic": "ERB/MAIN.ERB:15: E_INDEX: System.IndexOutOfRangeException:インデックスが配列の境界外です。",
+        "streams": {
+          "stdout.bin": {
+            "sha256": "6ac9060dff0abab4b5c3d32acf439e5183d35c510cab909615909321bf15b036",
+            "path": "evidence/case-condition-comparisons/streams/6ac9060dff0abab4b5c3d32acf439e5183d35c510cab909615909321bf15b036.bin"
+          },
+          "stderr.bin": {
+            "sha256": "d456006c12de996eaaee5ba963843de9845e3fbebc7d6bf7d4a032c5602176af",
+            "path": "evidence/case-condition-comparisons/streams/d456006c12de996eaaee5ba963843de9845e3fbebc7d6bf7d4a032c5602176af.bin"
+          },
+          "pyemuera-emuera.log": {
+            "sha256": "b5d44b5403825c09500d2a5d499fc2f7132537f82ccd5f610e9160a5c8182e40",
+            "path": "evidence/case-condition-comparisons/streams/b5d44b5403825c09500d2a5d499fc2f7132537f82ccd5f610e9160a5c8182e40.bin"
+          }
+        }
+      }
+    }
+  }
+}

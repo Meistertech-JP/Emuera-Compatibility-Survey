@@ -1,0 +1,141 @@
+{
+  "case_id": "ARRAYSHIFTEFFECT181_zero_count_bad_fill",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "emuera.config": {
+        "file": "harness/fixtures/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "path": "harness/fixtures/emuera.config"
+      },
+      "ERB/SEARCHBOUND01.ERB": {
+        "file": "evidence/shape-and-arrayshift-verified-originals/ARRAYSHIFTEFFECT181_zero_count_bad_fill/SEARCHBOUND01.ERB",
+        "sha256": "1e4ec9bccbc534a974cb1855bc55dc8a48fe4f35553e1a3549e1c1863b7431c5",
+        "encoding": "ascii",
+        "path": "evidence/shape-and-arrayshift-verified-originals/ARRAYSHIFTEFFECT181_zero_count_bad_fill/SEARCHBOUND01.ERB"
+      },
+      "ERB/ARRAY181.ERH": {
+        "file": "evidence/shape-and-arrayshift-verified-originals/ARRAYSHIFTEFFECT181/ARRAY181.ERH",
+        "sha256": "f6a0c5169240aed9bb0107e79cd6f50ebdfebfa1e2fc5d4be527e0e54bf8598a",
+        "encoding": "utf-8-sig",
+        "path": "evidence/shape-and-arrayshift-verified-originals/ARRAYSHIFTEFFECT181/ARRAY181.ERH"
+      }
+    },
+    "archived_outputs": {
+      "historical_native_log": {
+        "file": "evidence/shape-and-arrayshift-verified-originals/ARRAYSHIFTEFFECT181_zero_count_bad_fill/native.log",
+        "sha256": "df46fb8cf3fc76f5e8ee93593d014fc405a3dc4dfab449b8ec25285b06b2ef98",
+        "encoding": "utf-16",
+        "path": "evidence/shape-and-arrayshift-verified-originals/ARRAYSHIFTEFFECT181_zero_count_bad_fill/native.log"
+      },
+      "historical_py_stdout": {
+        "file": "evidence/shape-and-arrayshift-verified-originals/ARRAYSHIFTEFFECT181_zero_count_bad_fill/pyemuera-stdout.bin",
+        "sha256": "5b7538dba5513b16e88f14f01ff2649c3cd1c1ee3e58f18db3bde1b465fd1d55",
+        "encoding": "cp932",
+        "path": "evidence/shape-and-arrayshift-verified-originals/ARRAYSHIFTEFFECT181_zero_count_bad_fill/pyemuera-stdout.bin"
+      },
+      "historical_py_stderr": {
+        "file": "evidence/shape-and-arrayshift-verified-originals/ARRAYSHIFTEFFECT181_zero_count_bad_fill/pyemuera-stderr.bin",
+        "sha256": "7afec3c132d395d1bf64a857966dcae8181442da86d9efb4e2341b71e6bc5e23",
+        "encoding": "cp932",
+        "path": "evidence/shape-and-arrayshift-verified-originals/ARRAYSHIFTEFFECT181_zero_count_bad_fill/pyemuera-stderr.bin"
+      }
+    },
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE",
+      "AFTER DATA=[1,2,3,4,5] C=9 COUNT=4 ORDER=1245"
+    ],
+    "native_stop": null,
+    "native_warnings": [],
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "recorded_stop": {
+          "fixture": "SEARCHBOUND01.ERB",
+          "line": 30
+        },
+        "warning_fixture_lines": [],
+        "diagnostic": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/SEARCHBOUND01.ERB:30: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:12",
+          "  at @ZZ3 ERB/SEARCHBOUND01.ERB:30"
+        ],
+        "matches_native_selected_boundary": false,
+        "archived_streams_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5b7538dba5513b16e88f14f01ff2649c3cd1c1ee3e58f18db3bde1b465fd1d55.bin",
+            "size": 82,
+            "sha256": "5b7538dba5513b16e88f14f01ff2649c3cd1c1ee3e58f18db3bde1b465fd1d55"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/7afec3c132d395d1bf64a857966dcae8181442da86d9efb4e2341b71e6bc5e23.bin",
+            "size": 255,
+            "sha256": "7afec3c132d395d1bf64a857966dcae8181442da86d9efb4e2341b71e6bc5e23"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9.bin",
+            "size": 50,
+            "sha256": "17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE",
+          "AFTER DATA=[1,2,3,4,5] C=9 COUNT=4 ORDER=1245"
+        ],
+        "recorded_stop": null,
+        "warning_fixture_lines": [],
+        "diagnostic": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "matches_native_selected_boundary": true,
+        "archived_streams_equal": {
+          "stdout.bin": false,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/181ea5cf16b15ee8b22650742e49bb61276ba9037316eb9d779642dae4cd77b0.bin",
+            "size": 187,
+            "sha256": "181ea5cf16b15ee8b22650742e49bb61276ba9037316eb9d779642dae4cd77b0"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/df46fb8cf3fc76f5e8ee93593d014fc405a3dc4dfab449b8ec25285b06b2ef98.bin",
+            "size": 208,
+            "sha256": "df46fb8cf3fc76f5e8ee93593d014fc405a3dc4dfab449b8ec25285b06b2ef98"
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false,
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Compare the selected before/after markers, semantic checkpoints and fixture stop line. For assignment warnings compare both source locations. Host warnings and diagnostic text remain recorded."
+  }
+}

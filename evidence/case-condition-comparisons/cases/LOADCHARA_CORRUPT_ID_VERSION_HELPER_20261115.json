@@ -1,0 +1,394 @@
+{
+  "case_id": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "0bd1d2a3101a9eece2f2f17cd84632a7a5b4b841e201ae4263eb30869851aa23",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/criteria/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115",
+        "value": {
+          "invocation": "SAVECHARA valid per-engine seed → LOADCHARA using corrupt own-format type byte, independently mismatched code/version, or side-effecting filename function.",
+          "fixtures_and_initial_state": "Each engine reads only its own successful seed save. Gamebase mismatch values are fixed in conditions.json/retry-preparation.json; corrupt copies mutate only byte offset 16. Native executable/config, public pyz and source archive are pinned.",
+          "observation_points_and_comparison": "Native/public raw logs: code and minimum-version rejection match with RESULT=0 and original roster count 3; corrupt type byte produces Native FileEE/no continuation versus PyEmuera caught E_SAVE_FORMAT/continuation; dynamic filename helper is called once and observes RESULT=77 before command reset to 0.",
+          "scenario_verdict": "different_scoped",
+          "limitations": "Scoped to one invalid type byte, one game-code mismatch, one minimum-version mismatch, and one dynamic filename helper. Native corrupt natural exit and postfatal state unobserved. Failed fixture attempts are retained but excluded."
+        }
+      },
+      {
+        "source_pointer": "/conditions/0",
+        "value": {
+          "family": "LOADCHARA",
+          "condition": "corrupt",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\nBEFORE=77|3|0|10|20\r\nAFTER=0|3|0|10|20\r\nDONE_LOADCHARA_BOUNDARY\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0",
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": "d7e1e77d17b21326a138a822b1d8ed16ae4d7c8950b5d3dd6b17f7bdef2359f0"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\nBEFORE=77|3|0|10|20\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:7: E_SAVE_FORMAT: ファイルデータ型異常\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0",
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": "d7e1e77d17b21326a138a822b1d8ed16ae4d7c8950b5d3dd6b17f7bdef2359f0"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/conditions/1",
+        "value": {
+          "family": "LOADCHARA",
+          "condition": "identity_mismatch",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\nBEFORE=77|3|0|10|20\r\nAFTER=0|3|0|10|20\r\nDONE_LOADCHARA_BOUNDARY\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f",
+                "ERB/SEARCHBOUND01.ERB": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0",
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\nBEFORE=77|3|0|10|20\r\nAFTER=0|3|0|10|20\r\nDONE_LOADCHARA_BOUNDARY\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f",
+                "ERB/SEARCHBOUND01.ERB": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0",
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/conditions/2",
+        "value": {
+          "family": "LOADCHARA",
+          "condition": "version_mismatch",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\nBEFORE=77|3|0|10|20\r\nAFTER=0|3|0|10|20\r\nDONE_LOADCHARA_BOUNDARY\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "a823956dc4d08c1f08ce7ea9097b36f1ffef6b3111a610878d65a6159e0c2546",
+                "ERB/SEARCHBOUND01.ERB": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0",
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\nBEFORE=77|3|0|10|20\r\nAFTER=0|3|0|10|20\r\nDONE_LOADCHARA_BOUNDARY\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "a823956dc4d08c1f08ce7ea9097b36f1ffef6b3111a610878d65a6159e0c2546",
+                "ERB/SEARCHBOUND01.ERB": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0",
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/conditions/3",
+        "value": {
+          "family": "LOADCHARA",
+          "condition": "filename_helper",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\nBEFORE=77|3|0|10|20\r\nAFTER=0|3|0|10|20|CALLS=1\r\nDONE_LOADCHARA_HELPER\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f",
+                "ERB/SEARCHBOUND01.ERB": "93b639ea29b44ada37bd07080aa6f7050e3ee6a09b475baeeb13514b332391cc",
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\nBEFORE=77|3|0|10|20\r\nAFTER=0|3|0|10|20|CALLS=1\r\nDONE_LOADCHARA_HELPER\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f",
+                "ERB/SEARCHBOUND01.ERB": "93b639ea29b44ada37bd07080aa6f7050e3ee6a09b475baeeb13514b332391cc",
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/conditions/4",
+        "value": {
+          "family": "LOADCHARA",
+          "condition": "filename_helper_result_order",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\nBEFORE=77|3|0|10|20\r\nAFTER=0|3|0|10|20|CALLS=1|SEEN_RESULT=77\r\nDONE_LOADCHARA_ORDER\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f",
+                "ERB/SEARCHBOUND01.ERB": "490ba830237702b6867234558b0501df738ae9e93c3fa4c890386aadc5cdd44f",
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\nBEFORE=77|3|0|10|20\r\nAFTER=0|3|0|10|20|CALLS=1|SEEN_RESULT=77\r\nDONE_LOADCHARA_ORDER\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f",
+                "ERB/SEARCHBOUND01.ERB": "490ba830237702b6867234558b0501df738ae9e93c3fa4c890386aadc5cdd44f",
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/readback/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115",
+        "value": {
+          "scope": "Scoped to one invalid type byte, one game-code mismatch, one minimum-version mismatch, and one dynamic filename helper. Native corrupt natural exit and postfatal state unobserved. Failed fixture attempts are retained but excluded.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_roster\": {\n    \"conditions\": {\n      \"corrupt\": {\n        \"selected_markers\": [\n          \"BEFORE=77|3|0|10|20\"\n        ],\n        \"current_cli_stop_line\": 7,\n        \"current_cli_exit\": 1,\n        \"released_cli_exit\": 0\n      },\n      \"identity_mismatch\": {\n        \"selected_markers\": [\n          \"BEFORE=77|3|0|10|20\",\n          \"AFTER=0|3|0|10|20\",\n          \"DONE_LOADCHARA_BOUNDARY\"\n        ],\n        \"current_cli_stop_line\": null,\n        \"current_cli_exit\": 0,\n        \"released_cli_exit\": 0\n      },\n      \"version_mismatch\": {\n        \"selected_markers\": [\n          \"BEFORE=77|3|0|10|20\",\n          \"AFTER=0|3|0|10|20\",\n          \"DONE_LOADCHARA_BOUNDARY\"\n        ],\n        \"current_cli_stop_line\": null,\n        \"current_cli_exit\": 0,\n        \"released_cli_exit\": 0\n      },\n      \"filename_helper\": {\n        \"selected_markers\": [\n          \"BEFORE=77|3|0|10|20\",\n          \"AFTER=0|3|0|10|20|CALLS=1\",\n          \"DONE_LOADCHARA_HELPER\"\n        ],\n        \"current_cli_stop_line\": null,\n        \"current_cli_exit\": 0,\n        \"released_cli_exit\": 0\n      },\n      \"filename_helper_result_order\": {\n        \"selected_markers\": [\n          \"BEFORE=77|3|0|10|20\",\n          \"AFTER=0|3|0|10|20|CALLS=1|SEEN_RESULT=77\",\n          \"DONE_LOADCHARA_ORDER\"\n        ],\n        \"current_cli_stop_line\": null,\n        \"current_cli_exit\": 0,\n        \"released_cli_exit\": 0\n      }\n    }\n  }\n}"
+          ],
+          "evidence_count": 16,
+          "condition_review": {
+            "saved_roster": {
+              "conditions": {
+                "corrupt": {
+                  "selected_markers": [
+                    "BEFORE=77|3|0|10|20"
+                  ],
+                  "current_cli_stop_line": 7,
+                  "current_cli_exit": 1,
+                  "released_cli_exit": 0
+                },
+                "identity_mismatch": {
+                  "selected_markers": [
+                    "BEFORE=77|3|0|10|20",
+                    "AFTER=0|3|0|10|20",
+                    "DONE_LOADCHARA_BOUNDARY"
+                  ],
+                  "current_cli_stop_line": null,
+                  "current_cli_exit": 0,
+                  "released_cli_exit": 0
+                },
+                "version_mismatch": {
+                  "selected_markers": [
+                    "BEFORE=77|3|0|10|20",
+                    "AFTER=0|3|0|10|20",
+                    "DONE_LOADCHARA_BOUNDARY"
+                  ],
+                  "current_cli_stop_line": null,
+                  "current_cli_exit": 0,
+                  "released_cli_exit": 0
+                },
+                "filename_helper": {
+                  "selected_markers": [
+                    "BEFORE=77|3|0|10|20",
+                    "AFTER=0|3|0|10|20|CALLS=1",
+                    "DONE_LOADCHARA_HELPER"
+                  ],
+                  "current_cli_stop_line": null,
+                  "current_cli_exit": 0,
+                  "released_cli_exit": 0
+                },
+                "filename_helper_result_order": {
+                  "selected_markers": [
+                    "BEFORE=77|3|0|10|20",
+                    "AFTER=0|3|0|10|20|CALLS=1|SEEN_RESULT=77",
+                    "DONE_LOADCHARA_ORDER"
+                  ],
+                  "current_cli_stop_line": null,
+                  "current_cli_exit": 0,
+                  "released_cli_exit": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

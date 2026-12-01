@@ -1,0 +1,70 @@
+{
+  "run_id": "20261130T035842477092Z",
+  "requirements": [
+    "REQ1799",
+    "REQ1804"
+  ],
+  "fixture_sha256": "7b72a7b2f8aba36d8a634745813ba7f176a7d6cdd852bf22d9b6c687a70d8ad7",
+  "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+  "engines": {
+    "native": {
+      "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+      "output": "native/emuera.log",
+      "encoding": "utf-16",
+      "output_sha256": "65dca315f366c8b4ba432510d5fdfc6052dfb1e30cebc383fc5b153385f3a8bb",
+      "process": {
+        "desktop_created": true,
+        "process_created": true,
+        "input_sent": false,
+        "outcome": "forced_termination",
+        "exit_code": null,
+        "desktop_closed": true
+      },
+      "markers": [
+        "CASE_TOUPPER_EXPR VALUE=[AZあ] R0=701 R1=702 S=[KEEP] A=1",
+        "CASE_TOLOWER_EXPR VALUE=[azあ] R0=701 R1=702 S=[KEEP] A=1",
+        "CASE_DONE"
+      ]
+    },
+    "public": {
+      "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+      "output": "public/stdout.bin",
+      "encoding": "cp932",
+      "output_sha256": "f42e7fc917d59c1f25a2e20042d8a414cb4ea4d96d2578ee550a223f5dcb3629",
+      "process": {
+        "exit_code": 0,
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "markers": [
+        "CASE_TOUPPER_EXPR VALUE=[AZあ] R0=701 R1=702 S=[KEEP] A=1",
+        "CASE_TOLOWER_EXPR VALUE=[azあ] R0=701 R1=702 S=[KEEP] A=1",
+        "CASE_DONE"
+      ]
+    },
+    "f034": {
+      "engine_sha256": "f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5",
+      "output": "f034/stdout.bin",
+      "encoding": "cp932",
+      "output_sha256": "f42e7fc917d59c1f25a2e20042d8a414cb4ea4d96d2578ee550a223f5dcb3629",
+      "process": {
+        "exit_code": 0,
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "markers": [
+        "CASE_TOUPPER_EXPR VALUE=[AZあ] R0=701 R1=702 S=[KEEP] A=1",
+        "CASE_TOLOWER_EXPR VALUE=[azあ] R0=701 R1=702 S=[KEEP] A=1",
+        "CASE_DONE"
+      ]
+    }
+  },
+  "phase": "case_conversion",
+  "source": {
+    "path": "reference/native-source/GameData__Function__Creator.Method.cs.html",
+    "TOUPPER": 2427,
+    "TOLOWER": 2429
+  },
+  "scope": {
+    "ja": "式形式にASCIIとかなを混ぜた入力 Azあ を渡す。英字だけが変換され、かなと結果変数は保持。ヘルパーは1回評価。本家の自然終了と他カルチャーは観測外。",
+    "en": "Expression forms use the mixed ASCII/kana input Azあ. Only the Latin letters change, the kana and result variables are preserved, and the helper is evaluated once. Native natural exit and other cultures were outside this observation."
+  }
+}

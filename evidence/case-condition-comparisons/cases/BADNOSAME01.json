@@ -1,0 +1,119 @@
+{
+  "case_id": "BADNOSAME01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "fixture_index": "evidence/pilot-match-errors-historical/index.json",
+    "inputs": [
+      {
+        "path": "evidence/pilot-match-errors-historical/BADNOSAME01/ERB/BADNOSAME01.ERB",
+        "sha256": "955904b87c0523f3094375db65a4596af1d9a366f9879d19e0642a517af10e7f",
+        "size": 75,
+        "role": "exact input shared by both engines",
+        "destination": "ERB/BADNOSAME01.ERB"
+      },
+      {
+        "path": "evidence/pilot-match-errors-historical/BADNOSAME01/native/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "historical Native configuration",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/pilot-match-errors-historical/BADNOSAME01/native.log",
+          "sha256": "6658ebff2db18874682549de18f036b5cee683f7bedfb08daa750d4cfaf83a95",
+          "size": 360,
+          "role": "historical Emuera log"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/pilot-match-errors-historical/BADNOSAME01/stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "size": 24,
+          "role": "historical PyEmuera stdout"
+        },
+        {
+          "path": "evidence/pilot-match-errors-historical/BADNOSAME01/stderr.bin",
+          "sha256": "f1de57ca3b91e8ffad187c463dcdb3e5896c71f53c068f16333f4f27a0cb30cb",
+          "size": 140,
+          "role": "historical PyEmuera stderr"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T20:44:14.974705+00:00",
+        "finished_utc": "2026-11-28T20:44:16.182623+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "size": 24
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/f1de57ca3b91e8ffad187c463dcdb3e5896c71f53c068f16333f4f27a0cb30cb.bin",
+            "sha256": "f1de57ca3b91e8ffad187c463dcdb3e5896c71f53c068f16333f4f27a0cb30cb",
+            "size": 140
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T20:44:16.182623+00:00",
+        "finished_utc": "2026-11-28T20:44:16.627007+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "size": 24
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/f1de57ca3b91e8ffad187c463dcdb3e5896c71f53c068f16333f4f27a0cb30cb.bin",
+            "sha256": "f1de57ca3b91e8ffad187c463dcdb3e5896c71f53c068f16333f4f27a0cb30cb",
+            "size": 140
+          }
+        }
+      }
+    },
+    "flags": [
+      "-X",
+      "utf8"
+    ],
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "stop_line": 3,
+        "diagnostic": "ERB/BADNOSAME01.ERB:3: E_TYPE: NOSAMES関数の2番目の引数の型が正しくありません",
+        "scope": "The original run receipt links both sides to the exact script and data. Native configuration is retained separately. Scope is saved log bytes or stop markers."
+      },
+      "candidate": {
+        "selected": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "stop_line": 3,
+        "diagnostic": "ERB/BADNOSAME01.ERB:3: E_TYPE: NOSAMES関数の2番目の引数の型が正しくありません",
+        "scope": "The original run receipt links both sides to the exact script and data. Native configuration is retained separately. Scope is saved log bytes or stop markers."
+      }
+    }
+  }
+}

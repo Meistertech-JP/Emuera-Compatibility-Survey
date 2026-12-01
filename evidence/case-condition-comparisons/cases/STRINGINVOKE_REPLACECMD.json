@@ -1,0 +1,129 @@
+{
+  "case_id": "STRINGINVOKE_REPLACECMD",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "native": [
+      "STR53 INT=777 STR=[XbXbX] COUNT=3 ORDER=123",
+      "STR55 INT=777 STR=[abXcd] COUNT=3 ORDER=123",
+      "STR57 INT=777 STR=[abc] COUNT=3 ORDER=123",
+      "STR59 INT=777 STR=[] COUNT=3 ORDER=123",
+      "STR61 INT=777 STR=[XaXbXcX] COUNT=3 ORDER=123"
+    ],
+    "public": [
+      "STR53 INT=777 STR=[XbXbX] COUNT=3 ORDER=123",
+      "STR55 INT=777 STR=[abXcd] COUNT=3 ORDER=123",
+      "STR57 INT=777 STR=[abc] COUNT=3 ORDER=123",
+      "STR59 INT=777 STR=[] COUNT=3 ORDER=123",
+      "STR61 INT=777 STR=[XaXbXcX] COUNT=3 ORDER=123"
+    ],
+    "candidate": [
+      "STR53 INT=777 STR=[XbXbX] COUNT=3 ORDER=123",
+      "STR55 INT=777 STR=[abXcd] COUNT=3 ORDER=123",
+      "STR57 INT=777 STR=[abc] COUNT=3 ORDER=123",
+      "STR59 INT=777 STR=[] COUNT=3 ORDER=123",
+      "STR61 INT=777 STR=[XaXbXcX] COUNT=3 ORDER=123"
+    ],
+    "matches_native": true,
+    "fixture_index": "stringinvoke-substringexpr-original-historical",
+    "inputs": [
+      {
+        "file": "shared/input/SEARCHBOUND01.ERB",
+        "sha256": "9b991786a83c8306f6872f14021e7f403c849ecf3c5ea5d0e3bc3c288f6b293c",
+        "role": "exact shared historical fixture",
+        "archived_member_names": [
+          "evidence/string-invocation-20261113-157/native-01/ERB/SEARCHBOUND01.ERB"
+        ],
+        "path": "evidence/stringinvoke-substringexpr-original-historical/shared/input/SEARCHBOUND01.ERB"
+      },
+      {
+        "file": "shared/input/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "exact shared historical configuration",
+        "archived_member_names": [
+          "evidence/string-invocation-20261113-157/native-01/emuera.config"
+        ],
+        "path": "evidence/stringinvoke-substringexpr-original-historical/shared/input/emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "file": "shared/output/native-01/emuera.log",
+          "sha256": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939",
+          "role": "original Native OUTPUTLOG",
+          "archived_member_names": [
+            "evidence/string-invocation-20261113-157/native-01/emuera.log"
+          ],
+          "path": "evidence/stringinvoke-substringexpr-original-historical/shared/output/native-01/emuera.log"
+        },
+        {
+          "file": "shared/output/native-02/emuera.log",
+          "sha256": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939",
+          "role": "original Native OUTPUTLOG",
+          "archived_member_names": [
+            "evidence/string-invocation-20261113-157/native-02/emuera.log"
+          ],
+          "path": "evidence/stringinvoke-substringexpr-original-historical/shared/output/native-02/emuera.log"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "file": "shared/output/py/emuera.log",
+          "sha256": "22dd10293f9dd02d746578bc2fccf56f79374f36a620c22e9ce478e400a4f49d",
+          "role": "original PyEmuera OUTPUTLOG",
+          "archived_member_names": [
+            "evidence/string-invocation-20261113-157/py/.pyemuera/logs/emuera.log"
+          ],
+          "path": "evidence/stringinvoke-substringexpr-original-historical/shared/output/py/emuera.log"
+        }
+      ]
+    },
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/723127c049806e1f3a4555df8aef8bacb3680ae5ac0f872a3a7b83883f288e05.bin",
+            "sha256": "723127c049806e1f3a4555df8aef8bacb3680ae5ac0f872a3a7b83883f288e05"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/22dd10293f9dd02d746578bc2fccf56f79374f36a620c22e9ce478e400a4f49d.bin",
+            "sha256": "22dd10293f9dd02d746578bc2fccf56f79374f36a620c22e9ce478e400a4f49d"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/cffaea26b91358437e3015f063da0795f5f4414ac6d4e10825f841dcf1a8f55c.bin",
+            "sha256": "cffaea26b91358437e3015f063da0795f5f4414ac6d4e10825f841dcf1a8f55c"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939.bin",
+            "sha256": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939"
+          }
+        }
+      }
+    }
+  }
+}

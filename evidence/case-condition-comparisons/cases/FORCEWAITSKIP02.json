@@ -1,0 +1,51 @@
+{
+  "case_id": "FORCEWAITSKIP02",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "72c834a6d712319bda4c0beeeb69daa9a0d2275704dfbc8e71aff207e989cdd0",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/results/FORCEWAITSKIP02",
+        "value": {
+          "case": "FORCEWAITSKIP02",
+          "historical_verdict": "different_scoped",
+          "native_scope": "Native crop before input shows BEFORE_FORCEWAIT_SKIP and AFTER_FORCEWAIT_SKIP; after-input crop/log then show 42 and AFTER_TRAILING_INPUT. Saved Native event occurs after FORCEWAIT marker.",
+          "public_3_0_0": {
+            "transport": "Windows PTY",
+            "input_order": [
+              "42 while PyEmuera is still at FORCEWAIT"
+            ],
+            "observation": "AFTER_FORCEWAIT_SKIP emitted after key; process remained at trailing INPUT; controlled Ctrl+C, exit 1. This reproduces the historical consume-during-FORCEWAIT boundary under this PTY schedule.",
+            "raw_engine_log": "No OUTPUTLOG generated before controlled stop."
+          },
+          "5ab5": {
+            "transport": "Windows PTY",
+            "input_order": [
+              "wait until AFTER_FORCEWAIT_SKIP is visible",
+              "42 at trailing INPUT"
+            ],
+            "observation": "AFTER_TRAILING_INPUT; normal exit 0. Current candidate crossed FORCEWAIT before input and reached the Native post-marker order.",
+            "raw_engine_log_sha256": "fbe4c42ba5140048724591c91fa844015ae5eb8b8ef869966fe9b1058b6035b8",
+            "native_log_byte_match": true
+          },
+          "timing_limit": "Original tape is only 42 LF; Native input is known to follow the post-FORCEWAIT marker but timestamp is not preserved. Public PTY input was entered while blocked, unlike Native ordering. Do not attribute this run-only mismatch without that timing boundary."
+        }
+      },
+      {
+        "source_pointer": "/readback/FORCEWAITSKIP02",
+        "value": {
+          "scope": "Original tape is only 42 LF; Native input is known to follow the post-FORCEWAIT marker but timestamp is not preserved. Public PTY input was entered while blocked, unlike Native ordering. Do not attribute this run-only mismatch without that timing boundary.",
+          "actual_output_markers": [
+            "Native crop before input shows BEFORE_FORCEWAIT_SKIP and AFTER_FORCEWAIT_SKIP; after-input crop/log then show 42 and AFTER_TRAILING_INPUT. Saved Native event occurs after FORCEWAIT marker.",
+            "AFTER_TRAILING_INPUT; normal exit 0. Current candidate crossed FORCEWAIT before input and reached the Native post-marker order."
+          ]
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

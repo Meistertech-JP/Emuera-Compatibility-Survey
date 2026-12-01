@@ -1,0 +1,126 @@
+{
+  "case_id": "NOSKIP_NESTED_REJECTION_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "e5456003864cb94857b7c14d313f470f1d2357456a77c19ae6378a48d55f7ad2"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Saved Native warning and runtime stop versus both PyEmuera CLI observations.",
+    "native_lines": [
+      "Now Loading...",
+      "警告Lv2:NOSKIPCASE.ERB:7行目:NOSKIP系命令が入れ子にされています",
+      "NOSKIP",
+      "BEFORE",
+      "OUTER_ENTRY|ISSKIP=0|HELPER=1",
+      "NOSKIPCASE.ERBの7行目でエラーが発生しました:Emuera1824+v24",
+      "NOSKIP",
+      "エラー内容：NOSKIP系命令が入れ子にされています",
+      "現在の関数：@SYSTEM_TITLE（NOSKIPCASE.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_stop_line": 7,
+    "native_diagnostic": "NOSKIP系命令が入れ子にされています",
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/NOSKIPCASE.ERB": {
+        "path": "evidence/noskip-parser-timing-historical/inputs/c846908319c4fd6817299941758d548ed74effce9438c8618177f97ce9fa2c7a/NOSKIPCASE.ERB",
+        "sha256": "c846908319c4fd6817299941758d548ed74effce9438c8618177f97ce9fa2c7a"
+      },
+      "emuera.config": {
+        "path": "evidence/noskip-parser-timing-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/noskip-parser-timing-historical/NOSKIP_NESTED_REJECTION_20261115/native.log",
+        "sha256": "ec0780ecef4adb25d67018e4bdcba025b90d1033c8256660f1ea1a4b85833859",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/noskip-parser-timing-historical/NOSKIP_NESTED_REJECTION_20261115/stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/noskip-parser-timing-historical/NOSKIP_NESTED_REJECTION_20261115/stderr.bin",
+        "sha256": "b3fdebb6131d72af31e67e6575e7590720bdd8c3796d8ddb34b62c7f6fff3476",
+        "encoding": "cp932"
+      }
+    },
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "checks": {
+          "native_stop_line_match": true,
+          "native_diagnostic_body_match": false,
+          "native_before_lines_match": false,
+          "after_or_divzero_absent": true
+        },
+        "diagnostics": [
+          "ERB/NOSKIPCASE.ERB:7: E_UNSUPPORTED: Nested NOSKIP blocks"
+        ],
+        "selected_lines": [],
+        "archived_cli_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b3fdebb6131d72af31e67e6575e7590720bdd8c3796d8ddb34b62c7f6fff3476.bin",
+            "sha256": "b3fdebb6131d72af31e67e6575e7590720bdd8c3796d8ddb34b62c7f6fff3476",
+            "size": 59
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "checks": {
+          "native_stop_line_match": true,
+          "native_diagnostic_body_match": true,
+          "native_before_lines_match": true,
+          "after_or_divzero_absent": true
+        },
+        "diagnostics": [
+          "ERB/NOSKIPCASE.ERB:7: E_SYNTAX: NOSKIP系命令が入れ子にされています",
+          "  at @SYSTEM_TITLE ERB/NOSKIPCASE.ERB:7"
+        ],
+        "selected_lines": [
+          "BEFORE",
+          "OUTER_ENTRY|ISSKIP=0|HELPER=1"
+        ],
+        "archived_cli_byte_matches": {
+          "stdout.bin": false,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9d60c8de843b162476e671ddd765e13cd0e29cdd9451d67c6026e7ac27b0a0b1.bin",
+            "sha256": "9d60c8de843b162476e671ddd765e13cd0e29cdd9451d67c6026e7ac27b0a0b1",
+            "size": 128
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/541136610472cfbe1a140c567ef01469358cd620e2ab91ffb02ceab080e96a59.bin",
+            "sha256": "541136610472cfbe1a140c567ef01469358cd620e2ab91ffb02ceab080e96a59",
+            "size": 109
+          }
+        }
+      }
+    }
+  }
+}

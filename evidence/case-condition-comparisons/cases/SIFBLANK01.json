@@ -1,0 +1,103 @@
+{
+  "case_id": "SIFBLANK01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "8f7fef1200610efed577a9d41c7913ad65eb7de981d82c3ddb428ccba4610b2d"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "scope": "Both show BEFORE and do not show AFTER before input wait/EOF. Scoped visible-output result agrees. Termination behavior is not compared.",
+    "native_observation_kind": "archived_native_observation_excerpt",
+    "native_natural_exit_observed": false,
+    "native_lines": [
+      "Both show BEFORE and do not show AFTER before input wait/EOF. Scoped visible-output result agrees. Termination behavior is not compared.",
+      "",
+      "本家の隔離デスクトップ画面では `BEFORE` が表示され、`AFTER` は表示されなかった。PyEmueraの標準出力も `BEFORE` の後に入力待ち表示へ進み、`AFTER` は含まれない。画面／出力のこの範囲で対応した。画面のバイト一致は確認していない。",
+      "",
+      "Only one blank line after SIF under a false condition. Comment lines, true condition, warning/log content, exact output bytes, and other next-line forms remain unverified. PyEmuera stdin EOF at INPUT is not equated with Native input wait."
+    ],
+    "archived_inputs": {
+      "ERB/SIFBLANK01.ERB": {
+        "path": "evidence/pilot-overflow-and-sif-observations/inputs/3c8082bbd5d505d9af6ce22c6d22f860373c6832fd2c3008d2e4e0b8ca0c8241/SIFBLANK01.ERB",
+        "sha256": "3c8082bbd5d505d9af6ce22c6d22f860373c6832fd2c3008d2e4e0b8ca0c8241"
+      }
+    },
+    "archived_outputs": {
+      "historical-observation.txt": {
+        "path": "evidence/pilot-overflow-and-sif-observations/SIFBLANK01/historical-observation.txt",
+        "sha256": "001f305da5184b5b28ab7b268cb5d28393bba3c7b22e02ac11844cee43483151",
+        "encoding": "utf-8"
+      },
+      "stdout-frozen-hash-verified.bin": {
+        "path": "evidence/pilot-overflow-and-sif-observations/SIFBLANK01/stdout-frozen-hash-verified.bin",
+        "sha256": "9ce7d879d09b06ce0344acb43e0aee940df0f356521117115d874b2fd35b968f",
+        "encoding": "utf-8"
+      },
+      "stderr-frozen-hash-verified.bin": {
+        "path": "evidence/pilot-overflow-and-sif-observations/SIFBLANK01/stderr-frozen-hash-verified.bin",
+        "sha256": "b60c65b5515b53491c36d0f410f082cf5c7b11fc25a08309d92a84420849a7f4",
+        "encoding": "utf-8"
+      }
+    },
+    "source_index": {
+      "path": "evidence/pilot-overflow-and-sif-observations/index.json",
+      "sha256": "ec8e6ecadd36b4f935cf9ffd1b52f88e9717a48a67a66be90e441fc809217819"
+    },
+    "options": [
+      ".",
+      "--layout",
+      "raw",
+      "--encoding",
+      "auto"
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_matches_native": true,
+        "observed_stdout_lines": [
+          "Now Loading...",
+          "BEFORE",
+          "> "
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9ce7d879d09b06ce0344acb43e0aee940df0f356521117115d874b2fd35b968f.bin",
+            "size": 26,
+            "sha256": "9ce7d879d09b06ce0344acb43e0aee940df0f356521117115d874b2fd35b968f"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b60c65b5515b53491c36d0f410f082cf5c7b11fc25a08309d92a84420849a7f4.bin",
+            "size": 143,
+            "sha256": "b60c65b5515b53491c36d0f410f082cf5c7b11fc25a08309d92a84420849a7f4"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_matches_native": true,
+        "observed_stdout_lines": [
+          "Now Loading...",
+          "BEFORE",
+          "> "
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9ce7d879d09b06ce0344acb43e0aee940df0f356521117115d874b2fd35b968f.bin",
+            "size": 26,
+            "sha256": "9ce7d879d09b06ce0344acb43e0aee940df0f356521117115d874b2fd35b968f"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b60c65b5515b53491c36d0f410f082cf5c7b11fc25a08309d92a84420849a7f4.bin",
+            "size": 143,
+            "sha256": "b60c65b5515b53491c36d0f410f082cf5c7b11fc25a08309d92a84420849a7f4"
+          }
+        }
+      }
+    }
+  }
+}

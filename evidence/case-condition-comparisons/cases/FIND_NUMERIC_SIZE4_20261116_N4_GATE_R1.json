@@ -1,0 +1,200 @@
+{
+  "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_GATE_R1",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "native": {
+      "INIT": [
+        "INIT N4_GATE_R1 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999"
+      ],
+      "BEFORE": [
+        "BEFORE N4_GATE_R1"
+      ],
+      "ARG": [
+        "ARG N4_GATE_R1 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_GATE_R1 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_GATE_R1 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_GATE_R1 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_GATE_R1 SLOT=2 VALUE=1 COUNT=5 ORDER=34512"
+      ],
+      "AFTER": [
+        "AFTER N4_GATE_R1 OUT=888 R=0 R1=776 SK=1 SENT=999"
+      ],
+      "ARRAY": [
+        "ARRAY N4_GATE_R1 SIZE=4 DATA=1,2,1,0 REF0=1"
+      ],
+      "EVAL": [
+        "EVAL N4_GATE_R1 COUNT=5 ORDER=34512"
+      ],
+      "FOLLOW": [
+        "FOLLOW N4_GATE_R1"
+      ]
+    },
+    "historical_public": {
+      "INIT": [
+        "INIT N4_GATE_R1 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999"
+      ],
+      "BEFORE": [
+        "BEFORE N4_GATE_R1"
+      ],
+      "ARG": [
+        "ARG N4_GATE_R1 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_GATE_R1 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_GATE_R1 SLOT=3 VALUE=0 COUNT=3 ORDER=123",
+        "ARG N4_GATE_R1 SLOT=4 VALUE=4 COUNT=4 ORDER=1234",
+        "ARG N4_GATE_R1 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "AFTER": [
+        "AFTER N4_GATE_R1 OUT=888 R=0 R1=776 SK=1 SENT=999"
+      ],
+      "ARRAY": [
+        "ARRAY N4_GATE_R1 SIZE=4 DATA=1,2,1,0 REF0=1"
+      ],
+      "EVAL": [
+        "EVAL N4_GATE_R1 COUNT=5 ORDER=12345"
+      ],
+      "FOLLOW": [
+        "FOLLOW N4_GATE_R1"
+      ]
+    },
+    "inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/find-numeric-n4-gate-original-historical/ERB/MAIN.ERB",
+        "sha256": "b5bc902461d91d9d9197ef652bfaebabaafa4a3fbc2f60b70fa413ea144dd4f4",
+        "size": 5451,
+        "role": "exact historical fixture or configuration"
+      },
+      "emuera.config": {
+        "path": "evidence/find-numeric-n4-gate-original-historical/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "exact historical fixture or configuration"
+      }
+    },
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/find-numeric-n4-gate-original-historical/native-01/emuera.log",
+          "sha256": "0eb217ac5fbdc793d5bb0dbb542f3979d970aec73920f853fd827bb1f2a5ff28",
+          "size": 4628,
+          "role": "original Emuera recorded output"
+        },
+        {
+          "path": "evidence/find-numeric-n4-gate-original-historical/native-02/emuera.log",
+          "sha256": "0eb217ac5fbdc793d5bb0dbb542f3979d970aec73920f853fd827bb1f2a5ff28",
+          "size": 4628,
+          "role": "original Emuera recorded output"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/find-numeric-n4-gate-original-historical/public-01/stdout.bin",
+          "sha256": "c0b2cbb06256f4e5d127ef02e2443572de6cf38c28171323852d4f5491578cec",
+          "size": 2605,
+          "role": "original PyEmuera recorded output"
+        }
+      ]
+    },
+    "run_receipt_hashes": {
+      "native-01": {
+        "normalized_receipt_sha256": "e8cee23715b124309f6bf1b9b34e80e3fdf644f0ba6702ea3cf67f8bf501cc03",
+        "mode_id": "M0243",
+        "helper_or_cli_exit": 0
+      },
+      "native-02": {
+        "normalized_receipt_sha256": "9328919be4a41453ab3c0080eeaaab4e6a096d0d6a7215721b30d12bdb29410e",
+        "mode_id": "M0217",
+        "helper_or_cli_exit": 0
+      },
+      "public-01": {
+        "normalized_receipt_sha256": "bd1afb3c90e54df6013d3a1f684fbcdd65d384c8234da22acde99a174cc6ce31",
+        "mode_id": "M0095",
+        "helper_or_cli_exit": 0
+      }
+    },
+    "scope": "Saved logs show different argument order and the same printed return state.",
+    "candidate_observation": {
+      "INIT": [
+        "INIT N4_GATE_R1 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999"
+      ],
+      "BEFORE": [
+        "BEFORE N4_GATE_R1"
+      ],
+      "ARG": [
+        "ARG N4_GATE_R1 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_GATE_R1 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_GATE_R1 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_GATE_R1 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_GATE_R1 SLOT=2 VALUE=1 COUNT=5 ORDER=34512"
+      ],
+      "AFTER": [
+        "AFTER N4_GATE_R1 OUT=888 R=0 R1=776 SK=1 SENT=999"
+      ],
+      "ARRAY": [
+        "ARRAY N4_GATE_R1 SIZE=4 DATA=1,2,1,0 REF0=1"
+      ],
+      "EVAL": [
+        "EVAL N4_GATE_R1 COUNT=5 ORDER=34512"
+      ],
+      "FOLLOW": [
+        "FOLLOW N4_GATE_R1"
+      ]
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:57:14.444904+00:00",
+        "finished_utc": "2026-11-28T21:57:14.930980+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/c0b2cbb06256f4e5d127ef02e2443572de6cf38c28171323852d4f5491578cec.bin",
+            "size": 2605,
+            "sha256": "c0b2cbb06256f4e5d127ef02e2443572de6cf38c28171323852d4f5491578cec"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/5cf8666886cff66d4c2582a8dae8179362bfa9826c7514aed9ff9c056524d42f.bin",
+            "size": 4628,
+            "sha256": "5cf8666886cff66d4c2582a8dae8179362bfa9826c7514aed9ff9c056524d42f"
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:57:14.931977+00:00",
+        "finished_utc": "2026-11-28T21:57:15.461300+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/438ee0869ae5b073357e4fbe975f3c07b661595e519d9dca83196b2aaf9dbfcd.bin",
+            "size": 2605,
+            "sha256": "438ee0869ae5b073357e4fbe975f3c07b661595e519d9dca83196b2aaf9dbfcd"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/0eb217ac5fbdc793d5bb0dbb542f3979d970aec73920f853fd827bb1f2a5ff28.bin",
+            "size": 4628,
+            "sha256": "0eb217ac5fbdc793d5bb0dbb542f3979d970aec73920f853fd827bb1f2a5ff28"
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

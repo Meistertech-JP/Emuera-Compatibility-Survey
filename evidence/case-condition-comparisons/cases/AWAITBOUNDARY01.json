@@ -1,0 +1,126 @@
+{
+  "case_id": "AWAITBOUNDARY01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "comparison": "selected_history_or_failure_boundary",
+    "native_full_log": [
+      "Now Loading...",
+      "MAIN.ERBの2行目でエラーが発生しました:Emuera1824+v24",
+      "AWAIT 10001",
+      "エラー内容：AWAIT命令:10秒以上の待機時間(10001 ms)が指定されました",
+      "現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "expected_selected_rows": [
+      "Now Loading..."
+    ],
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "observed_rows": [
+          "Now Loading..."
+        ],
+        "diagnostic": "ERB/MAIN.ERB:2: E_ARGUMENT: AWAIT命令:10秒以上の待機時間(10001 ms)が指定されました",
+        "saved_public_stream_byte_match": {
+          "stdout": true,
+          "stderr": true
+        },
+        "saved_public_history_byte_match": null,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/c817eb5dfb1b663bdecedeefc3bd28579a229621bbce193fe18ca6bf4351ba41.bin",
+            "sha256": "c817eb5dfb1b663bdecedeefc3bd28579a229621bbce193fe18ca6bf4351ba41"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "observed_rows": [
+          "Now Loading..."
+        ],
+        "diagnostic": "ERB/MAIN.ERB:2: E_ARGUMENT: AWAIT命令:10秒以上の待機時間(10001 ms)が指定されました",
+        "saved_public_stream_byte_match": null,
+        "saved_public_history_byte_match": null,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/c817eb5dfb1b663bdecedeefc3bd28579a229621bbce193fe18ca6bf4351ba41.bin",
+            "sha256": "c817eb5dfb1b663bdecedeefc3bd28579a229621bbce193fe18ca6bf4351ba41"
+          }
+        }
+      }
+    },
+    "native_configuration_binding": {
+      "historical_verdict": "matched_scoped",
+      "inputs": [
+        {
+          "file": "configurations/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "Native configuration only",
+          "path": "evidence/phase2-native-config-links-181/configurations/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config"
+        }
+      ],
+      "outputs": {},
+      "native_run_bindings": [
+        {
+          "probe_member": "phase2-await-boundary-20261112-33/results/AWAITBOUNDARY01/native/probe.json",
+          "probe_sha256": "7fa3be8c5c9c9c87b1eb5ca9e496b36da3c81cf314ece11d5cecee8ef3b3c9f0",
+          "config_donor": "phase2-await-boundary-20261112-33/runs/isolated-native-c8ad1134917d43a7bcd488c8b768d7c1/emuera.config",
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "recorded_fixture_hashes": {
+            "ERB/MAIN.ERB": "09a780721689622a922307f666ec9c09d4c8f6140fcd1e58701ea2ef136a9bac"
+          },
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "public_log": "evidence/phase2-case-registered-observations/AWAITBOUNDARY01/emuera-emuera.log",
+          "public_log_sha256": "d6e0b8f1d721feae9e108b4ea9de364b2c7595271a4ad77641533a584b53e681",
+          "asset": "configurations/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config"
+        }
+      ],
+      "scope": "The registered Native probe binds the configuration hash to the original ERB and the saved log. A byte-identical archive copy is included. PyEmuera configuration is not attested here."
+    },
+    "fixture_refs": [
+      {
+        "file": "AWAITBOUNDARY01/ERB/MAIN.ERB",
+        "sha256": "09a780721689622a922307f666ec9c09d4c8f6140fcd1e58701ea2ef136a9bac",
+        "role": "historical_case_fixture",
+        "path": "evidence/phase2-registered-fixtures-and-inputs/AWAITBOUNDARY01/ERB/MAIN.ERB"
+      }
+    ],
+    "archived_outputs": {
+      "emuera-emuera.log": {
+        "path": "evidence/phase2-case-registered-observations/AWAITBOUNDARY01/emuera-emuera.log",
+        "sha256": "d6e0b8f1d721feae9e108b4ea9de364b2c7595271a4ad77641533a584b53e681",
+        "encoding": "utf-16"
+      },
+      "pyemuera-stdout.bin": {
+        "path": "evidence/phase2-case-registered-observations/AWAITBOUNDARY01/pyemuera-stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "utf-8-sig"
+      },
+      "pyemuera-stderr.bin": {
+        "path": "evidence/phase2-case-registered-observations/AWAITBOUNDARY01/pyemuera-stderr.bin",
+        "sha256": "c817eb5dfb1b663bdecedeefc3bd28579a229621bbce193fe18ca6bf4351ba41",
+        "encoding": "cp932"
+      }
+    },
+    "historical_scope": "Both reject at ERB line 2 before following marker; message semantics match, wording not asserted exact",
+    "native_execution_timing_measured": false
+  }
+}

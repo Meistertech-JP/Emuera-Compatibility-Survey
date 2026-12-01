@@ -1,0 +1,41 @@
+{
+  "schema": "historical-clock-launch-readback-v1",
+  "case_id": "P37_LIVE_CLOCK_FORMAT_20261112",
+  "historical_verdict": "matched_scoped",
+  "observation": {
+    "ja": "当初は本家とPyEmueraを別々に起動し、実時計の表示形式を比較した。時計は同期させていない。",
+    "en": "The original execution compared live-clock display formats from separate Emuera and PyEmuera launches. The clocks were not synchronized."
+  },
+  "provenance": {
+    "method": "Historical launch records reconciled with the frozen investigation inventory, retained stdout/stderr, and pinned configuration-loading source.",
+    "reviewed_launch_records": 6,
+    "private_readback_sha256": "5911fb8d44b60164932c9086cb97ab21f79ccf912dae4e0a6741450169d3953b",
+    "private_readback_included": false
+  },
+  "fixture_sha256": "0dc1f93e0989317448ac0e7353b86ef2e5fda46f11499f646bdaef2e46b6ff98",
+  "native": {
+    "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "arguments": [],
+    "fixture_config_supplied": false,
+    "created_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "created_config_mtime": "2026-11-11T17:10:52.711524+09:00",
+    "configuration_basis": "The executable, ERB and CSV were staged in a fresh directory. The configuration file was written during launch, consistent with the first-launch branch of LoadConfig.",
+    "completion": "GUI capture followed by harness termination",
+    "source_references": [
+      {"file": "Emuera/Config/ConfigData.cs", "lines": [413, 437], "sha256": "08df8afcfc8e4dceb0f2434835cac8be91eac1f05b81bac87d5451ae6877bf56"},
+      {"file": "Emuera/Program.cs", "lines": [62, 77], "sha256": "6ffff0de0673243a19081ad59bf82f4943db8dad1a3c707c1411f82bef7140e1"}
+    ]
+  },
+  "pyemuera": {
+    "arguments": ["--no-wait", "--layout", "raw", "--encoding", "cp932", "<variant>"],
+    "working_directory": "<variant>",
+    "fixture_config_supplied": false,
+    "exit_code": 0,
+    "stdout_sha256": "9c7ae0320a3d31728917a915e697292ec6c0acab786fa3ff7e1bdfd3a36f4a98",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limits": {
+    "ja": "本家とPyEmueraの時刻値の厳密な一致、GUI末尾空白、ホスト設定全項目は判断できない。後日のOUTPUTLOG付き実行は別の試行。",
+    "en": "The records do not establish equality of exact clock values, GUI trailing spaces, or every host setting. The later run with OUTPUTLOG is separate."
+  }
+}

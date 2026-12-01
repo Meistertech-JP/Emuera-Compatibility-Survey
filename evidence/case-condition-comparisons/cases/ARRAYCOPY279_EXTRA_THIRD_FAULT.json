@@ -1,0 +1,183 @@
+{
+  "case_id": "ARRAYCOPY279_EXTRA_THIRD_FAULT",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "ERB/ZZ279.ERB": {
+        "path": "evidence/control-flow-input-originals-20261125/ARRAYCOPY279_EXTRA_THIRD_FAULT/ZZ279.ERB",
+        "sha256": "2251cd003d903e01a8d85426acf67c83dc771d8efe898de3369b6d4f1f913f76",
+        "size": 828,
+        "archive_member": "command-coverage-20261111/evidence/arraycopy-extra-argument-279-20261113/runs/ZZ279_EXTRA_ARGUMENT/native-01/ERB/ZZ279.ERB",
+        "role": "original_erb"
+      },
+      "ERB/ZZ279.ERH": {
+        "path": "evidence/control-flow-input-originals-20261125/ARRAYCOPY279_EXTRA_THIRD_FAULT/ZZ279.ERH",
+        "sha256": "9e599fa59bb77b7d267fd132813095c2fb0bd711117782fde501a5aafc8aa4b9",
+        "size": 91,
+        "archive_member": "command-coverage-20261111/evidence/arraycopy-extra-argument-279-20261113/runs/ZZ279_EXTRA_ARGUMENT/native-01/ERB/ZZ279.ERH",
+        "role": "original_erh"
+      },
+      "emuera.config": {
+        "path": "evidence/control-flow-input-originals-20261125/ARRAYCOPY279_EXTRA_THIRD_FAULT/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "archive_member": "command-coverage-20261111/evidence/arraycopy-extra-argument-279-20261113/runs/ZZ279_EXTRA_ARGUMENT/native-01/emuera.config",
+        "role": "original_settings"
+      }
+    },
+    "archived_outputs": {
+      "historical_native_log": {
+        "path": "evidence/control-flow-input-originals-20261125/ARRAYCOPY279_EXTRA_THIRD_FAULT/native-01.log",
+        "sha256": "72d089993c3c7d751c923b92561305ef6d267734b7ec05fd1d52b7127802c3c2",
+        "size": 648,
+        "archive_member": "command-coverage-20261111/evidence/arraycopy-extra-argument-279-20261113/runs/ZZ279_EXTRA_ARGUMENT/native-01/emuera.log",
+        "role": "historical_native_log",
+        "engine": "Emuera"
+      },
+      "historical_py_stdout": {
+        "path": "evidence/control-flow-input-originals-20261125/ARRAYCOPY279_EXTRA_THIRD_FAULT/historical-py-stdout.bin",
+        "sha256": "854b520e14bab543220c83bff701a615d480b201257262d8a029a7a40e7d8899",
+        "size": 203,
+        "archive_member": "command-coverage-20261111/evidence/arraycopy-extra-argument-279-20261113/runs/ZZ279_EXTRA_ARGUMENT/public-01/verified.stdout.bin",
+        "role": "historical_py_stdout",
+        "engine": "PyEmuera"
+      },
+      "historical_py_stderr": {
+        "path": "evidence/control-flow-input-originals-20261125/ARRAYCOPY279_EXTRA_THIRD_FAULT/historical-py-stderr.bin",
+        "sha256": "62433fa8a8e5454c67b1d1b26bce4fabb0ffc0b3b44be9835a13093583de9ba3",
+        "size": 239,
+        "archive_member": "command-coverage-20261111/evidence/arraycopy-extra-argument-279-20261113/runs/ZZ279_EXTRA_ARGUMENT/public-01/verified.stderr.bin",
+        "role": "historical_py_stderr",
+        "engine": "PyEmuera"
+      }
+    },
+    "native_lines": [
+      "Now Loading...",
+      "ZZ279_BEFORE=1",
+      "ZZ279_EVENT_BEFORE=1",
+      "ZZ279_PRE_SRC0=1",
+      "ZZ279_PRE_SRC1=2",
+      "ZZ279_PRE_DST0=9",
+      "ZZ279_PRE_DST1=8",
+      "ZZ279_PRE_COUNT=0",
+      "ZZ279_EVENT_AFTER=1",
+      "ZZ279_POST_SRC0=1",
+      "ZZ279_POST_SRC1=2",
+      "ZZ279_POST_DST0=1",
+      "ZZ279_POST_DST1=2",
+      "ZZ279_POST_COUNT=0",
+      "ZZ279_AFTER=1",
+      "ZZ279_DONE=1"
+    ],
+    "native_stop": null,
+    "native_warnings": [],
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "ZZ279_BEFORE=1",
+          "ZZ279_EVENT_BEFORE=1",
+          "ZZ279_PRE_SRC0=1",
+          "ZZ279_PRE_SRC1=2",
+          "ZZ279_PRE_DST0=9",
+          "ZZ279_PRE_DST1=8",
+          "ZZ279_PRE_COUNT=0"
+        ],
+        "recorded_stop": {
+          "fixture": "ZZ279.ERB",
+          "line": 30
+        },
+        "warning_fixture_lines": [],
+        "diagnostic": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/ZZ279.ERB:30: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/ZZ279.ERB:16",
+          "  at @ZZ279_EXTRA ERB/ZZ279.ERB:30"
+        ],
+        "matches_native_selected_boundary": false,
+        "archived_streams_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/854b520e14bab543220c83bff701a615d480b201257262d8a029a7a40e7d8899.bin",
+            "size": 203,
+            "sha256": "854b520e14bab543220c83bff701a615d480b201257262d8a029a7a40e7d8899"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/62433fa8a8e5454c67b1d1b26bce4fabb0ffc0b3b44be9835a13093583de9ba3.bin",
+            "size": 239,
+            "sha256": "62433fa8a8e5454c67b1d1b26bce4fabb0ffc0b3b44be9835a13093583de9ba3"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/a10c6b2eacc7c0b12458d814cd27a629bebb5851f08d5e7a5803fe768a5aa6b3.bin",
+            "size": 292,
+            "sha256": "a10c6b2eacc7c0b12458d814cd27a629bebb5851f08d5e7a5803fe768a5aa6b3"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "selected_lines": [
+          "Now Loading...",
+          "ZZ279_BEFORE=1",
+          "ZZ279_EVENT_BEFORE=1",
+          "ZZ279_PRE_SRC0=1",
+          "ZZ279_PRE_SRC1=2",
+          "ZZ279_PRE_DST0=9",
+          "ZZ279_PRE_DST1=8",
+          "ZZ279_PRE_COUNT=0",
+          "ZZ279_EVENT_AFTER=1",
+          "ZZ279_POST_SRC0=1",
+          "ZZ279_POST_SRC1=2",
+          "ZZ279_POST_DST0=1",
+          "ZZ279_POST_DST1=2",
+          "ZZ279_POST_COUNT=0",
+          "ZZ279_AFTER=1",
+          "ZZ279_DONE=1"
+        ],
+        "recorded_stop": null,
+        "warning_fixture_lines": [],
+        "diagnostic": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "matches_native_selected_boundary": true,
+        "archived_streams_equal": {
+          "stdout.bin": false,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b5fd8f0a420f8ab9ff91d54c9fa9c870e2bdf8f3dc77fe12f143d01eed561a92.bin",
+            "size": 407,
+            "sha256": "b5fd8f0a420f8ab9ff91d54c9fa9c870e2bdf8f3dc77fe12f143d01eed561a92"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/72d089993c3c7d751c923b92561305ef6d267734b7ec05fd1d52b7127802c3c2.bin",
+            "size": 648,
+            "sha256": "72d089993c3c7d751c923b92561305ef6d267734b7ec05fd1d52b7127802c3c2"
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false,
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Compare the selected before/after markers, semantic checkpoints and fixture stop line. For assignment warnings compare both source locations. Host warnings and diagnostic text remain recorded."
+  }
+}

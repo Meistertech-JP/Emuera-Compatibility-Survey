@@ -1,0 +1,59 @@
+{
+  "case_id": "GQUERY230_sprite-method-existing",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "observations": [
+      {
+        "source_pointer": "/followup/graphics46-5ab5-01/GQUERY230_sprite-method-existing",
+        "value": {
+          "scope_ja": "保存した本家原ログと同じ入力条件で、比較用PyEmueraのCLI出力と停止を確認。GUI描画は比較対象外。",
+          "scope_en": "The CLI output and stop were observed with the original Native inputs. GUI rendering was outside this comparison.",
+          "receipt_sha256": "392c4ac864490de8f569a0673b1314e208e25db7574d628d8ffad51e6b9f3a58",
+          "observation": {
+            "run_id": "graphics46-5ab5-01",
+            "candidate_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "inputs": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/multi-group-101-20261117/assets/09f019bc4d2b425f0862d95bdd9a303327129b4393ecc3b0b6e2950ac624a3b9.bin",
+                "sha256": "09f019bc4d2b425f0862d95bdd9a303327129b4393ecc3b0b6e2950ac624a3b9"
+              },
+              "emuera.config": {
+                "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              },
+              "resources/PIX221.BMP": {
+                "path": "evidence/graphics-native-saved-20261117/assets/QSP/inputs/resources/PIX221.BMP",
+                "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210"
+              },
+              "resources/SPRITES230.csv": {
+                "path": "evidence/graphics-native-saved-20261117/assets/QSP/inputs/resources/SPRITES230.csv",
+                "sha256": "9bd1410bee9f00b362309ca399dc882ca1b0052e5f648a8b7655d5aa5f3907b6"
+              }
+            },
+            "native_selected": [
+              "OBS230 1 sprite_top_left VALUE=0 RESULT=0 RESULTS=[sentinel230] EVAL=123",
+              "OBS230 2 sprite_bottom_right VALUE=0 RESULT=0 RESULTS=[sentinel230] EVAL=123",
+              "OBS230 3 sprite_x_negative VALUE=-1 RESULT=-1 RESULTS=[sentinel230] EVAL=123",
+              "OBS230 4 sprite_x_equal_width VALUE=-1 RESULT=-1 RESULTS=[sentinel230] EVAL=123",
+              "OBS230 5 sprite_y_equal_height VALUE=-1 RESULT=-1 RESULTS=[sentinel230] EVAL=123",
+              "DONE230"
+            ],
+            "selected": [],
+            "exit": 1,
+            "diagnostics": [
+              "ERB/SEARCHBOUND01.ERB:9: E_UNSUPPORTED: SPRITEGETCOLOR requires the Emuera graphics host for an existing sprite"
+            ],
+            "matches_native_selected_markers": false,
+            "stream_sha256": {
+              "stdout": "cb6af7c240158260552500fda8e034621c4a33e9c6d85e52df54d64b818288b7",
+              "stderr": "d942e4a072997eccd2c4abefae1f37ebeaa48a494df3357943beb559464ad52f"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

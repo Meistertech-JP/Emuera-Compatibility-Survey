@@ -1,0 +1,73 @@
+{
+  "case_id": "SAVEIO204_delete_readonly",
+  "initial_private_slot": {
+    "kind": "readonly_slot_file",
+    "engine_relative_slot_path": ".pyemuera/saves/3.json",
+    "initial_exists": true,
+    "initial_type": "file",
+    "readonly": true,
+    "sha256": "16ae0519e262fbf4d903cae3a01e10295e2fc249a5ad2fb66f171ab4ebe4e8d3"
+  },
+  "runs": {
+    "public-3.0.0": {
+      "started_utc": "2026-11-30T09:23:47.927808+00:00",
+      "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+      "exit_code": 1,
+      "slot_retained": true,
+      "slot_after_sha256": "16ae0519e262fbf4d903cae3a01e10295e2fc249a5ad2fb66f171ab4ebe4e8d3",
+      "tombstone_exists": true,
+      "channels": {
+        "stdout": {
+          "sha256": "5b7538dba5513b16e88f14f01ff2649c3cd1c1ee3e58f18db3bde1b465fd1d55",
+          "matches_historical": true,
+          "public_relative_path": "evidence/frozen-original-readback-20261130/public-3.0.0-stdout.bin"
+        },
+        "stderr": {
+          "sha256": "a527d56ad71de578686adc9826fd763c23349b0ecf6b19124017667f91cbc0d6",
+          "matches_historical": true,
+          "public_relative_path": "evidence/frozen-original-readback-20261130/public-3.0.0-stderr.bin"
+        },
+        "log": {
+          "sha256": "17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9",
+          "matches_historical": true
+        }
+      },
+      "stderr_lines": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:5: E_INTERNAL: Unexpected Python PermissionError; engine diagnostic required",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5"
+      ]
+    },
+    "f034": {
+      "started_utc": "2026-11-30T09:23:48.616801+00:00",
+      "pyz_sha256": "f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5",
+      "exit_code": 1,
+      "slot_retained": true,
+      "slot_after_sha256": "16ae0519e262fbf4d903cae3a01e10295e2fc249a5ad2fb66f171ab4ebe4e8d3",
+      "tombstone_exists": true,
+      "channels": {
+        "stdout": {
+          "sha256": "5b7538dba5513b16e88f14f01ff2649c3cd1c1ee3e58f18db3bde1b465fd1d55",
+          "matches_historical": true
+        },
+        "stderr": {
+          "sha256": "e64aa6dce5ca85160ff7e4422fbc43a661512eec47590d79213474cf64624c25",
+          "matches_historical": false,
+          "public_relative_path": "evidence/frozen-original-readback-20261130/f034-stderr.bin"
+        },
+        "log": {
+          "sha256": "17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9",
+          "matches_historical": true
+        }
+      },
+      "stderr_lines": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:5: E_SAVE_IO: 指定されたファイル\".pyemuera/saves/3.json\"は読み込み専用のため削除できません",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5"
+      ]
+    }
+  },
+  "replay_id": "SAVEIO204_DELETE_READONLY_PRIVATE_SLOT_20261130",
+  "original_public_outcome_verified": true,
+  "note": "The original Native save and the original public PyEmuera private save use the same sentinel bytes at the respective engine paths."
+}

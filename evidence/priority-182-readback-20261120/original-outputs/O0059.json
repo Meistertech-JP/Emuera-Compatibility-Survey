@@ -1,0 +1,74 @@
+{
+  "case_id": "FUNCTIONS_OPPOSITE_RETURN_NUMBER",
+  "targets": [
+    {
+      "kind": "declaration",
+      "name": "#FUNCTIONS"
+    }
+  ],
+  "condition": "FUNCTIONS_OPPOSITE_RETURN_NUMBER",
+  "verdict": "different_scoped",
+  "configuration": {
+    "same_config_for_all_engines": true,
+    "compatibility_error_line": "NO",
+    "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+  },
+  "fixture": {
+    "path": "FUNCTIONS_OPPOSITE_RETURN_NUMBER/fixture.ERB",
+    "sha256": "f6acd7837ee59ddfecef5e87494a46fb35c659c46a4880ed8d17e1bf31dbedec",
+    "encoding": "UTF-8 with BOM, CRLF"
+  },
+  "native": {
+    "executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "runs": [
+      {
+        "name": "native-01",
+        "log_path": "FUNCTIONS_OPPOSITE_RETURN_NUMBER/native-01/emuera.log",
+        "log_sha256": "4a33bd9e554e3b610b0cf746b102c53c24c9bfd362943b59806ee5e725951143",
+        "process_created": true,
+        "process_exited_after_5s": false,
+        "cleanup_terminate_ok": true,
+        "synthetic_keyboard_events_sent": false
+      },
+      {
+        "name": "native-02",
+        "log_path": "FUNCTIONS_OPPOSITE_RETURN_NUMBER/native-02/emuera.log",
+        "log_sha256": "4a33bd9e554e3b610b0cf746b102c53c24c9bfd362943b59806ee5e725951143",
+        "process_created": true,
+        "process_exited_after_5s": false,
+        "cleanup_terminate_ok": true,
+        "synthetic_keyboard_events_sent": false
+      }
+    ],
+    "repeat_log_bytes_equal": true,
+    "log_lines": [
+      "Now Loading...",
+      "BEFORE_FS_OPPOSITE",
+      "RET=",
+      "AFTER_FS_OPPOSITE"
+    ]
+  },
+  "public_pyz": {
+    "sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "returncode": 1,
+    "input_hashes_unchanged": true,
+    "log_path": null,
+    "log_sha256": null,
+    "log_lines": [],
+    "stdout_sha256": "71a9fb6e70838ecd5527f59f3d04e1d27dfc8cfe86e9109582a422561ef4cac5",
+    "stderr_sha256": "ac6c8cc040764050314a0d6bf15c391922c4bccc52b1fdca4199213fb255cd1c",
+    "stderr_lines": [
+      "ERB/SEARCHBOUND01.ERB:10: E_TYPE: RETURNF type mismatch",
+      "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+      "  at @FSTRBAD ERB/SEARCHBOUND01.ERB:10"
+    ]
+  },
+  "finding": "Native string expansion from numeric RETURNF is empty and continues; public PyEmuera raises E_TYPE at RETURNF line 10 and stops before AFTER.",
+  "limitations": [
+    "Two Native runs and one public-pyz run per condition; Native did not exit naturally within the five-second runner interval and was terminated by its isolated runner.",
+    "No screenshots or GUI-pixel equivalence claimed.",
+    "Only the named fixture and specific output, warning, return, and stop location are compared."
+  ],
+  "product_or_public_artifacts_modified": false
+}

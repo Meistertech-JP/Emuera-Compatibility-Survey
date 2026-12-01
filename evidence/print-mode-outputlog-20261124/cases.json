@@ -1,0 +1,222 @@
+{
+  "cases": [
+    {
+      "case_id": "PRINTMODE_A_RAW_EMPTY_20261115",
+      "inputs": [
+        {
+          "path": "RAW/PRINTMODERAW.ERB",
+          "sha256": "962b2e09b1e80c7d3da7cedebb92accbbc36e8d75a5660fca21445a1444b13b6",
+          "source_member": "evidence/print-modes-a-20261115/fixtures/RAW/ERB/PRINTMODERAW.ERB",
+          "encoding": "ascii",
+          "role": "ERB"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "RAW/native-1.bin",
+          "sha256": "08b73ca9e73709ca4807ec6e12d9ab2155dc9e4faca3582364398c0ae79b9ca4",
+          "source_member": "evidence/print-modes-a-20261115/runs/raw-native-06-0c10b2cd/native-outputlog.bin",
+          "encoding": "utf-16",
+          "role": "outputlog",
+          "mode": "Emuera"
+        },
+        {
+          "path": "RAW/native-2.bin",
+          "sha256": "08b73ca9e73709ca4807ec6e12d9ab2155dc9e4faca3582364398c0ae79b9ca4",
+          "source_member": "evidence/print-modes-a-20261115/runs/raw-native-08-06941f08/native-outputlog.bin",
+          "encoding": "utf-16",
+          "role": "outputlog",
+          "mode": "Emuera"
+        },
+        {
+          "path": "RAW/stdout.bin",
+          "sha256": "e480bdcd335b5c34aa61c7686cb7eb15d7808e3973162ed95109cab525a371bf",
+          "source_member": "evidence/print-modes-a-20261115/runs/raw-public-0c4cb634/stdout.bin",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "PyEmuera"
+        },
+        {
+          "path": "RAW/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "source_member": "evidence/print-modes-a-20261115/runs/raw-public-0c4cb634/stderr.bin",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "PyEmuera"
+        }
+      ],
+      "selected_values": [
+        "<AFTER_RAW_EMPTY>",
+        "RESULT=77;RESULTS=[\"KEEP\"]"
+      ],
+      "comparison_ja": "選択したRAW命令の空引数処理後、後続行とRESULT／RESULTSの値が出力された。",
+      "comparison_en": "Empty RAW arguments reached the following marker with RESULT and RESULTS preserved.",
+      "scope_en": "Two native OUTPUTLOG files and the public run stdout and stderr. Native natural exit was not observed.",
+      "scope_ja": "本家2回のOUTPUTLOGと公開3.0.0の標準出力・標準エラー。本家の自然終了は未観測。"
+    },
+    {
+      "case_id": "PRINTMODE_A_FORM_EMPTY_FAULT_20261115",
+      "inputs": [
+        {
+          "path": "FORM/PRINTMODEFORM.ERB",
+          "sha256": "06b42fffa41a5a0b72d3a8c5265504ce0ba80a8398b9a05a646a825f8779fa22",
+          "source_member": "evidence/print-modes-a-20261115/fixtures/FORM/ERB/PRINTMODEFORM.ERB",
+          "encoding": "ascii",
+          "role": "ERB"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "FORM/native-1.bin",
+          "sha256": "2be5183eabacafdc6e32c93fad42f88bfe2c42f761bb212738512ce162f2f859",
+          "source_member": "evidence/print-modes-a-20261115/runs/form-native-01-b3960469/native-outputlog.bin",
+          "encoding": "utf-16",
+          "role": "outputlog",
+          "mode": "Emuera"
+        },
+        {
+          "path": "FORM/native-2.bin",
+          "sha256": "2be5183eabacafdc6e32c93fad42f88bfe2c42f761bb212738512ce162f2f859",
+          "source_member": "evidence/print-modes-a-20261115/runs/form-native-02-719202ad/native-outputlog.bin",
+          "encoding": "utf-16",
+          "role": "outputlog",
+          "mode": "Emuera"
+        },
+        {
+          "path": "FORM/stdout.bin",
+          "sha256": "3a47279b508ed9edda81f96ccb60407afbcdef41fcfeac5d6f4c0146b072923f",
+          "source_member": "evidence/print-modes-a-20261115/runs/form-public-d4d65bd6/stdout.bin",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "PyEmuera"
+        },
+        {
+          "path": "FORM/stderr.bin",
+          "sha256": "6d2f82ad39d833e5b830d64e7ff4fb0db67594acf584e1b9d29631f82aee7c62",
+          "source_member": "evidence/print-modes-a-20261115/runs/form-public-d4d65bd6/stderr.bin",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "PyEmuera"
+        }
+      ],
+      "selected_values": [
+        "<AFTER_OMITTED_FORM>",
+        "<AFTER_OMITTED_FORM_SET>",
+        "<FIRST_INTERPOLATION_SIDE_EFFECT>"
+      ],
+      "comparison_ja": "FORM引数省略の各呼び出しは後続マーカーまで到達した。代表のPRINTFORMでは、最初の補間副作用の後に13行目で0除算となり、その後のマーカーは出なかった。",
+      "comparison_en": "Omitted arguments reached the markers. Division by zero at line 13 followed the first interpolation side effect.",
+      "scope_en": "Two native OUTPUTLOG files and the public run stdout and stderr. Native natural exit was not observed.",
+      "scope_ja": "本家2回のOUTPUTLOGと公開3.0.0の標準出力・標準エラー。本家の自然終了は未観測。"
+    },
+    {
+      "case_id": "PRINTMODE_A_S_EMPTY_TYPE_20261115",
+      "inputs": [
+        {
+          "path": "S/PRINTMODES.ERB",
+          "sha256": "196212a7f4e8733a5c6a79502e31683a40d6776ebb914c45bb535f792eeff7f9",
+          "source_member": "evidence/print-modes-a-20261115/fixtures/S/ERB/PRINTMODES.ERB",
+          "encoding": "ascii",
+          "role": "ERB"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "S/native-1.bin",
+          "sha256": "e7af48c121429561a3d6fd7c5202d310baa4ab8f9582831e66a8adbd95135926",
+          "source_member": "evidence/print-modes-a-20261115/runs/s-native-01-03d3e784/native-outputlog.bin",
+          "encoding": "utf-16",
+          "role": "outputlog",
+          "mode": "Emuera"
+        },
+        {
+          "path": "S/native-2.bin",
+          "sha256": "e7af48c121429561a3d6fd7c5202d310baa4ab8f9582831e66a8adbd95135926",
+          "source_member": "evidence/print-modes-a-20261115/runs/s-native-02-50fcae25/native-outputlog.bin",
+          "encoding": "utf-16",
+          "role": "outputlog",
+          "mode": "Emuera"
+        },
+        {
+          "path": "S/stdout.bin",
+          "sha256": "6aa832999d5ba57969ffde8c8b8d9e4cb190dc2f284c5969a12d9f351b7745a4",
+          "source_member": "evidence/print-modes-a-20261115/runs/s-public-8c95d637/stdout.bin",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "PyEmuera"
+        },
+        {
+          "path": "S/stderr.bin",
+          "sha256": "3a63865211573f3b94d7c1f9060858636f3b55bb5754fb664f03debba5600c84",
+          "source_member": "evidence/print-modes-a-20261115/runs/s-public-8c95d637/stderr.bin",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "PyEmuera"
+        }
+      ],
+      "selected_values": [
+        "BEGIN_S",
+        "<AFTER_EMPTY_RETURNED_STRINGS>"
+      ],
+      "comparison_ja": "空文字を返す呼び出しは後続マーカーまで到達した。PRINTS 123は8行目で拒否され、その後のマーカーは出なかった。",
+      "comparison_en": "Empty strings reached the marker. PRINTS 123 failed at line 8.",
+      "scope_en": "Two native OUTPUTLOG files and the public run stdout and stderr. Native natural exit was not observed.",
+      "scope_ja": "本家2回のOUTPUTLOGと公開3.0.0の標準出力・標準エラー。本家の自然終了は未観測。"
+    },
+    {
+      "case_id": "PRINTMODE_A_FORMS_RUNTIME_FORM_20261115",
+      "inputs": [
+        {
+          "path": "FORMS/PRINTMODEFORMS.ERB",
+          "sha256": "2d477004e1cd91c3aa09151044133930c7f729bdb5c33d05620128c9484fc99f",
+          "source_member": "evidence/print-modes-a-20261115/fixtures/FORMS/ERB/PRINTMODEFORMS.ERB",
+          "encoding": "ascii",
+          "role": "ERB"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "FORMS/native-1.bin",
+          "sha256": "61f806a82e56974af53f0a4361630ce7ab1a5d6c1da7addc186f6e84dbb88ba1",
+          "source_member": "evidence/print-modes-a-20261115/runs/forms-native-01-e4b2686f/native-outputlog.bin",
+          "encoding": "utf-16",
+          "role": "outputlog",
+          "mode": "Emuera"
+        },
+        {
+          "path": "FORMS/native-2.bin",
+          "sha256": "61f806a82e56974af53f0a4361630ce7ab1a5d6c1da7addc186f6e84dbb88ba1",
+          "source_member": "evidence/print-modes-a-20261115/runs/forms-native-02-d89c95f1/native-outputlog.bin",
+          "encoding": "utf-16",
+          "role": "outputlog",
+          "mode": "Emuera"
+        },
+        {
+          "path": "FORMS/stdout.bin",
+          "sha256": "014b047216b99df23f05f55fa6a4e1191cc3d19a0579a95ba7e7aabc7fb980ae",
+          "source_member": "evidence/print-modes-a-20261115/runs/forms-public-ec9c85db/stdout.bin",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "PyEmuera"
+        },
+        {
+          "path": "FORMS/stderr.bin",
+          "sha256": "d5b45b3a134f9aa89c60eda6f972cf971a289998ad0f66d7e07663c0a3b6a76f",
+          "source_member": "evidence/print-modes-a-20261115/runs/forms-public-ec9c85db/stderr.bin",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "PyEmuera"
+        }
+      ],
+      "selected_values": [
+        "BEGIN_FORMS",
+        "PLAIN_TEXT",
+        "<AFTER_VALID_FORMS>"
+      ],
+      "comparison_ja": "有効な実行時FORM文字列が出力され、後続マーカーまで到達した。不正な実行時FORMは8行目で失敗し、その後のマーカーは出なかった。",
+      "comparison_en": "Valid runtime formatting reached the marker. Malformed formatting failed at line 8.",
+      "scope_en": "Two native OUTPUTLOG files and the public run stdout and stderr. Native natural exit was not observed.",
+      "scope_ja": "本家2回のOUTPUTLOGと公開3.0.0の標準出力・標準エラー。本家の自然終了は未観測。"
+    }
+  ]
+}

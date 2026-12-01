@@ -17,3 +17,15 @@ The recorded Native executable SHA-256 is `14cf28c137c6b76396c4d02fcb23ba6a31132
 `manifest.json` records the size and SHA-256 of the included files. It checks file integrity; it does not authenticate the historical execution or the distributor.
 
 The [original Emuera license](licenses/Emuera1824-v24-license-original.txt), [PyEmuera license](licenses/PyEmuera-3.0.0-LICENSE.txt), and [PyEmuera third-party notices](licenses/PyEmuera-3.0.0-THIRD-PARTY-NOTICES.md) concern the original engine distributions. They do not by themselves apply one set of terms to all screenshots, logs, and survey fixtures.
+
+## Follow-up zero-time wait controls
+
+The follow-up saved logs on either side of the wait and used the same configuration for `TWAIT 0,0` (input allowed) and `TWAIT 0,1` (input disabled). The harness posted Enter once to the owned Native window in each run. Native reached the post-wait marker with `0,0`. With `0,1` it did not reach that marker during the five-second observation after Enter. The harness stopped both Native processes. Public 3.0.0 and the then-current 5ab5 candidate completed with exit code 0 for `0,0` and reported `E_UNSUPPORTED` at line 4 with exit code 1 for `0,1`. Input acceptance timing in the historical run and natural Native exits were unobserved.
+
+[Control fixtures, configuration, original logs and comparison](controlled-evidence.zip). The included receipt omits process IDs. The fourteen fixture, configuration and output members remain byte-identical to their archived sources. From the extracted survey root run `python -I -B evidence/case-condition-comparisons/check.py .`.
+
+## Wait behavior in the original v24 source
+
+Within one execution of `TWAIT`, `WaitInput(req)` replaces the request set by `ReadAnyKey()`. The `ReadAnyKey()` call itself returns immediately. Flag 1 selects `InputType.Void`, and a time of zero leaves the timer unset. In the ordinary text input path, a `Void` request causes the handler to return without resuming ERB.
+
+See `Emuera/GameProc/Function/Instraction.Child.cs`, lines 637–649, and `Emuera/GameView/EmueraConsole.cs`, lines 477–508 and 843–856, inside the pinned `Emuera1824+v24.zip`. This source check covers ordinary input and timer handling. The five-second observation establishes a bounded result. The saved screen cannot establish whether the original posted event reached the handler.

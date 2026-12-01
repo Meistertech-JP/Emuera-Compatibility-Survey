@@ -1,0 +1,114 @@
+{
+  "case_id": "PRINTKL01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTKL01/inputs/PRINTKL01.ERB",
+        "sha256": "6fb07ed0d17092f3bc9b7f5bd0b8c1022f5e8dca0c769ebc36ecc7b198054572",
+        "size": 78,
+        "role": "historical_fixture",
+        "destination": "ERB/PRINTKL01.ERB"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTKL01/inputs/inputs.txt",
+        "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "size": 3,
+        "role": "historical_input_tape",
+        "destination": "inputs.txt"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTKL01/inputs/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "historical_config",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTKL01/outputs/crops/01-native-printkl-crop-isolated-PRINTKL01-584a3413.png",
+        "sha256": "0f3cb81370e43931c370f0ba531905ba00527fea75eadf4780f8595b6dac6b1b",
+        "size": 1221,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTKL01/outputs/crops/02-native-printkl-crop-isolated-PRINTKL01-e9f14c55.png",
+        "sha256": "0f3cb81370e43931c370f0ba531905ba00527fea75eadf4780f8595b6dac6b1b",
+        "size": 1221,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTKL01/outputs/PyEmuera.stdout.bin",
+        "sha256": "e9c362c7f43b5b68e317f8be26de88d7ae02c22169c4bc37443dd6dfdefa6eb9",
+        "size": 44,
+        "role": "historical_cli_output"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTKL01/outputs/PyEmuera.stderr.bin",
+        "sha256": "44d7dbed417cf87a31507e6e951700e23f0daad427aceb770c89ac9adce62ac5",
+        "size": 106,
+        "role": "historical_cli_diagnostic"
+      }
+    ],
+    "flags": [],
+    "options": [
+      "--inputs",
+      "inputs.txt",
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [],
+    "scope": "Py output has line break between kana string and <PRINTKL_END>; each of two Native probes directly records its own 420x130 output crop path/SHA/dimensions showing those lines.",
+    "limitations": "One FORCEKANA 0 sample. Native visual comparison only, not OUTPUTLOG bytes. Other modes, arguments, widths, colors and waits not covered.",
+    "comparison": {
+      "selected_after_input_markers": [
+        "あアｱ A",
+        "<PRINTKL_END>"
+      ],
+      "native_source": "archived screen crops and original scoped comparison"
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T22:02:34.130645+00:00",
+        "finished_utc": "2026-11-28T22:02:34.530815+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e9c362c7f43b5b68e317f8be26de88d7ae02c22169c4bc37443dd6dfdefa6eb9.bin",
+            "sha256": "e9c362c7f43b5b68e317f8be26de88d7ae02c22169c4bc37443dd6dfdefa6eb9",
+            "size": 44
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/44d7dbed417cf87a31507e6e951700e23f0daad427aceb770c89ac9adce62ac5.bin",
+            "sha256": "44d7dbed417cf87a31507e6e951700e23f0daad427aceb770c89ac9adce62ac5",
+            "size": 106
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T22:02:34.530815+00:00",
+        "finished_utc": "2026-11-28T22:02:34.969015+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e9c362c7f43b5b68e317f8be26de88d7ae02c22169c4bc37443dd6dfdefa6eb9.bin",
+            "sha256": "e9c362c7f43b5b68e317f8be26de88d7ae02c22169c4bc37443dd6dfdefa6eb9",
+            "size": 44
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      }
+    }
+  }
+}

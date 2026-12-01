@@ -16,6 +16,16 @@ Run from the candidate root and choose a new destination.
 
 This restores input bytes without launching an engine. An existing destination or mismatched source hash is refused. The configuration for U0975 could not be identified in the retained same-case material. That limitation appears in the index and restoration result. Another case's configuration is not substituted.
 
+## Reproduce the ARRAYMUTATION180 batch
+
+The [recovered invocation](arraymutation180-public-invocation.json) records the actual PyEmuera 3.0.0 inputs, Windows and CPython versions, arguments, and output hashes for ARRAYSHIFT, ARRAYREMOVE and ARRAYCOPY. This is a selected record from the preserved receipts, with machine-specific paths omitted.
+
+Restore layout 0 for U0157 as above. In the restored directory run the pinned 3.0.0 pyz with CPython 3.12.10 on Windows. Pass empty standard input and capture both output streams using a subprocess or byte-preserving redirection.
+
+    python -I PATH_TO_3.0.0_PYZ --debug .
+
+Exit code 0, stdout, stderr and .pyemuera/logs/emuera.log can be checked against the replay fields in the recovered record. The Native receipts U0159 and U0162 record the same fixture and selected results through MUT0–MUT17. Native natural exit was unobserved. The three historical verdicts remain the original scoped comparisons.
+
 ## Verification and notices
 
     python -B tools/verify_saved_evidence.py

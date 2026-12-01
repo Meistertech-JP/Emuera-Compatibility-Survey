@@ -1,0 +1,262 @@
+{
+  "case_id": "SELECT270_P3",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "a84516a36c34121c576ffec5ad550e18400b70c466311e571b69ca1d5dcddf0f"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Separate historical cases for a bare CASE and a missing ENDSELECT. The Emuera logs show warnings at load and the last reached prefix before each runtime fault.",
+    "native_natural_exit_observed": false,
+    "conditions": {
+      "ZZ270_MISSING": {
+        "native_lines": [
+          "ZZ270_MISSING_BEFORE"
+        ],
+        "native_stop_line": 4,
+        "native_diagnostic": "SELECTCASEに対応するENDSELECTが見つかりません",
+        "archived_inputs": {
+          "ERB/ZZ270.ERB": {
+            "path": "evidence/select-concat-originals-20261113/zz270-missing/fixture/ERB/ZZ270.ERB",
+            "sha256": "e3a71e6b6d5641232492ee5c6890917a11ed8ddae373e6d69778fcf3af71c86e",
+            "role": "original_fixture",
+            "source": "verified_archived_case",
+            "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/inputs/ZZ270_MISSING/ERB/ZZ270.ERB"
+          },
+          "ERB/ZZ270.ERH": {
+            "path": "evidence/select-concat-originals-20261113/zz270-missing/fixture/ERB/ZZ270.ERH",
+            "sha256": "3cb88247757d49b9881640082345dae6443b52af26bc2ebd40a41ac648d1c66f",
+            "role": "original_header",
+            "source": "verified_archived_case",
+            "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/inputs/ZZ270_MISSING/ERB/ZZ270.ERH"
+          },
+          "emuera.config": {
+            "path": "evidence/select-concat-originals-20261113/zz270-missing/fixture/emuera.config",
+            "sha256": "f8a36cd54bf3aef275f8c2b6e6e450c92b29d8506e56fed903929f3a0887401f",
+            "role": "original_configuration",
+            "source": "verified_archived_case",
+            "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/inputs/ZZ270_MISSING/emuera.config"
+          }
+        },
+        "archived_outputs": {
+          "Emuera": [
+            {
+              "path": "evidence/select-concat-originals-20261113/zz270-missing/native.log",
+              "sha256": "642f55d95eb5ca1c0578db91a1e86274f811cfa24112572580bd7bc83384c6a7",
+              "role": "native_history_from_two_identical_runs",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/runs/ZZ270_MISSING/native-01/emuera.log"
+            }
+          ],
+          "PyEmuera": [
+            {
+              "path": "evidence/select-concat-originals-20261113/zz270-missing/public.stdout.bin",
+              "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+              "role": "historical_pyemuera_stdout",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/runs/ZZ270_MISSING/public-01/verified.stdout.bin"
+            },
+            {
+              "path": "evidence/select-concat-originals-20261113/zz270-missing/public.stderr.bin",
+              "sha256": "a5343c6d6feb012df71bcaf491365b7414f1f1e768f900916fd5388d386f37a4",
+              "role": "historical_pyemuera_stderr",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/runs/ZZ270_MISSING/public-01/verified.stderr.bin"
+            }
+          ]
+        },
+        "runs": {
+          "public": {
+            "exit_code": 1,
+            "selected_lines": [],
+            "native_stop_line_and_diagnostic_match": false,
+            "selected_matches_native": false,
+            "archived_cli_byte_matches": {
+              "stdout.bin": true,
+              "stderr.bin": true
+            },
+            "diagnostics": [
+              "ERB/ZZ270.ERB:5: E_SYNTAX: Unclosed SELECTCASE"
+            ],
+            "streams": {
+              "stdout.bin": {
+                "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+                "size": 16,
+                "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+              },
+              "stderr.bin": {
+                "path": "evidence/case-condition-comparisons/streams/a5343c6d6feb012df71bcaf491365b7414f1f1e768f900916fd5388d386f37a4.bin",
+                "size": 48,
+                "sha256": "a5343c6d6feb012df71bcaf491365b7414f1f1e768f900916fd5388d386f37a4"
+              }
+            }
+          },
+          "candidate": {
+            "exit_code": 1,
+            "selected_lines": [
+              "ZZ270_MISSING_BEFORE"
+            ],
+            "native_stop_line_and_diagnostic_match": true,
+            "selected_matches_native": true,
+            "archived_cli_byte_matches": {
+              "stdout.bin": false,
+              "stderr.bin": false
+            },
+            "diagnostics": [
+              "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+              "ERB/ZZ270.ERB:4: E_SYNTAX: SELECTCASEに対応するENDSELECTが見つかりません",
+              "  at @SYSTEM_TITLE ERB/ZZ270.ERB:4"
+            ],
+            "streams": {
+              "stdout.bin": {
+                "path": "evidence/case-condition-comparisons/streams/3e99a1a332ca2bbac5909043ae47f8da6c9e8647b6396a499bb9611b0408cee7.bin",
+                "size": 181,
+                "sha256": "3e99a1a332ca2bbac5909043ae47f8da6c9e8647b6396a499bb9611b0408cee7"
+              },
+              "stderr.bin": {
+                "path": "evidence/case-condition-comparisons/streams/4c35ec479d8061d8591820c18bc39d5acce31894be67ee9b632e1b026fb5a840.bin",
+                "size": 220,
+                "sha256": "4c35ec479d8061d8591820c18bc39d5acce31894be67ee9b632e1b026fb5a840"
+              },
+              "pyemuera-emuera.log": {
+                "path": "evidence/case-condition-comparisons/streams/172991a9ae98cfea5ccb948bc88588e9f910a7036754ccc144e147a7843ee0fa.bin",
+                "size": 214,
+                "sha256": "172991a9ae98cfea5ccb948bc88588e9f910a7036754ccc144e147a7843ee0fa"
+              }
+            }
+          }
+        },
+        "options": [
+          "."
+        ],
+        "stdin_hex": ""
+      },
+      "ZZ270_ORPHAN": {
+        "native_lines": [
+          "ZZ270_ORPHAN_BEFORE"
+        ],
+        "native_stop_line": 4,
+        "native_diagnostic": "SELECTCASE～ENDSELECTの外でCASE文が使われました",
+        "archived_inputs": {
+          "ERB/ZZ270.ERB": {
+            "path": "evidence/select-concat-originals-20261113/zz270-orphan/fixture/ERB/ZZ270.ERB",
+            "sha256": "9c97054a83cf4be4cad3c49cca62f926904149de9d2466e49ee3c383604ffc78",
+            "role": "original_fixture",
+            "source": "verified_archived_case",
+            "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/inputs/ZZ270_ORPHAN/ERB/ZZ270.ERB"
+          },
+          "ERB/ZZ270.ERH": {
+            "path": "evidence/select-concat-originals-20261113/zz270-orphan/fixture/ERB/ZZ270.ERH",
+            "sha256": "3cb88247757d49b9881640082345dae6443b52af26bc2ebd40a41ac648d1c66f",
+            "role": "original_header",
+            "source": "verified_archived_case",
+            "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/inputs/ZZ270_ORPHAN/ERB/ZZ270.ERH"
+          },
+          "emuera.config": {
+            "path": "evidence/select-concat-originals-20261113/zz270-orphan/fixture/emuera.config",
+            "sha256": "f8a36cd54bf3aef275f8c2b6e6e450c92b29d8506e56fed903929f3a0887401f",
+            "role": "original_configuration",
+            "source": "verified_archived_case",
+            "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/inputs/ZZ270_ORPHAN/emuera.config"
+          }
+        },
+        "archived_outputs": {
+          "Emuera": [
+            {
+              "path": "evidence/select-concat-originals-20261113/zz270-orphan/native.log",
+              "sha256": "3df156e2d661133be5c0eca787dd12fe9955c31a84e989042d9bb3e70963bf84",
+              "role": "native_history_from_two_identical_runs",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/runs/ZZ270_ORPHAN/native-01/emuera.log"
+            }
+          ],
+          "PyEmuera": [
+            {
+              "path": "evidence/select-concat-originals-20261113/zz270-orphan/public.stdout.bin",
+              "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+              "role": "historical_pyemuera_stdout",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/runs/ZZ270_ORPHAN/public-01/verified.stdout.bin"
+            },
+            {
+              "path": "evidence/select-concat-originals-20261113/zz270-orphan/public.stderr.bin",
+              "sha256": "9f862dedb4bff1563ad6d088d05bf1225b9698277489409f28d8f20c40a80027",
+              "role": "historical_pyemuera_stderr",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/runs/ZZ270_ORPHAN/public-01/verified.stderr.bin"
+            }
+          ]
+        },
+        "runs": {
+          "public": {
+            "exit_code": 1,
+            "selected_lines": [],
+            "native_stop_line_and_diagnostic_match": false,
+            "selected_matches_native": false,
+            "archived_cli_byte_matches": {
+              "stdout.bin": true,
+              "stderr.bin": true
+            },
+            "diagnostics": [
+              "ERB/ZZ270.ERB:4: E_SYNTAX: Unmatched CASE"
+            ],
+            "streams": {
+              "stdout.bin": {
+                "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+                "size": 16,
+                "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+              },
+              "stderr.bin": {
+                "path": "evidence/case-condition-comparisons/streams/9f862dedb4bff1563ad6d088d05bf1225b9698277489409f28d8f20c40a80027.bin",
+                "size": 43,
+                "sha256": "9f862dedb4bff1563ad6d088d05bf1225b9698277489409f28d8f20c40a80027"
+              }
+            }
+          },
+          "candidate": {
+            "exit_code": 1,
+            "selected_lines": [
+              "ZZ270_ORPHAN_BEFORE"
+            ],
+            "native_stop_line_and_diagnostic_match": true,
+            "selected_matches_native": true,
+            "archived_cli_byte_matches": {
+              "stdout.bin": false,
+              "stderr.bin": false
+            },
+            "diagnostics": [
+              "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+              "ERB/ZZ270.ERB:4: E_SYNTAX: SELECTCASE～ENDSELECTの外でCASE文が使われました",
+              "  at @SYSTEM_TITLE ERB/ZZ270.ERB:4"
+            ],
+            "streams": {
+              "stdout.bin": {
+                "path": "evidence/case-condition-comparisons/streams/dd3f4ced7d7f8dad00c79db142c4a4db0baf6874d4f9f239548652fa62e62de3.bin",
+                "size": 176,
+                "sha256": "dd3f4ced7d7f8dad00c79db142c4a4db0baf6874d4f9f239548652fa62e62de3"
+              },
+              "stderr.bin": {
+                "path": "evidence/case-condition-comparisons/streams/ff4319aeb23287969cd338ed02c719243c31c97157ea8d8ac6d7df1468b63e51.bin",
+                "size": 222,
+                "sha256": "ff4319aeb23287969cd338ed02c719243c31c97157ea8d8ac6d7df1468b63e51"
+              },
+              "pyemuera-emuera.log": {
+                "path": "evidence/case-condition-comparisons/streams/4334640daa9225fb512c391c93feaa735ad518f80b095389ee60ab177800e32c.bin",
+                "size": 206,
+                "sha256": "4334640daa9225fb512c391c93feaa735ad518f80b095389ee60ab177800e32c"
+              }
+            }
+          }
+        },
+        "options": [
+          "."
+        ],
+        "stdin_hex": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "case_id": "FLOW255_AWAITBOUNDARY01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/flow255-original-historical/AWAITBOUNDARY01/inputs/MAIN.ERB",
+        "sha256": "09a780721689622a922307f666ec9c09d4c8f6140fcd1e58701ea2ef136a9bac",
+        "size": 57,
+        "role": "exact historical ERB/ERH/config input",
+        "destination": "ERB/MAIN.ERB"
+      },
+      {
+        "path": "evidence/flow255-original-historical/AWAITBOUNDARY01/inputs/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "exact historical ERB/ERH/config input",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/flow255-original-historical/AWAITBOUNDARY01/outputs/Emuera/native-legacy/emuera.log",
+        "sha256": "d6e0b8f1d721feae9e108b4ea9de364b2c7595271a4ad77641533a584b53e681",
+        "size": 324,
+        "role": "original Native OUTPUTLOG"
+      },
+      {
+        "path": "evidence/flow255-original-historical/AWAITBOUNDARY01/outputs/PyEmuera/verified.stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "size": 16,
+        "role": "original PyEmuera CLI stdout"
+      },
+      {
+        "path": "evidence/flow255-original-historical/AWAITBOUNDARY01/outputs/PyEmuera/verified.stderr.bin",
+        "sha256": "c817eb5dfb1b663bdecedeefc3bd28579a229621bbce193fe18ca6bf4351ba41",
+        "size": 119,
+        "role": "original PyEmuera CLI stderr"
+      }
+    ],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Exact old AWAIT target rejection, same instruction line and absent following marker; diagnostic bytes/wording are not compared.",
+    "limitations": "Finite AWAIT/QUIT boundaries and helper skip observation only. No elapsed-time equivalence, general wait/input behavior, GUI equivalence, or broader flow compatibility claim.",
+    "native_observation_mode": "saved Native OUTPUTLOG",
+    "native_markers": [
+      "MAIN.ERBの2行目でエラーが発生しました:Emuera1824+v24"
+    ],
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:46:35.988960+00:00",
+        "finished_utc": "2026-11-28T21:46:36.397082+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/c817eb5dfb1b663bdecedeefc3bd28579a229621bbce193fe18ca6bf4351ba41.bin",
+            "sha256": "c817eb5dfb1b663bdecedeefc3bd28579a229621bbce193fe18ca6bf4351ba41",
+            "size": 119
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/MAIN.ERB",
+          "line": "2",
+          "code": "E_ARGUMENT",
+          "body": "AWAIT命令:10秒以上の待機時間(10001 ms)が指定されました"
+        },
+        "observed_rows": [
+          "Now Loading..."
+        ]
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:46:36.399112+00:00",
+        "finished_utc": "2026-11-28T21:46:36.839857+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/c817eb5dfb1b663bdecedeefc3bd28579a229621bbce193fe18ca6bf4351ba41.bin",
+            "sha256": "c817eb5dfb1b663bdecedeefc3bd28579a229621bbce193fe18ca6bf4351ba41",
+            "size": 119
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/MAIN.ERB",
+          "line": "2",
+          "code": "E_ARGUMENT",
+          "body": "AWAIT命令:10秒以上の待機時間(10001 ms)が指定されました"
+        },
+        "observed_rows": [
+          "Now Loading..."
+        ]
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

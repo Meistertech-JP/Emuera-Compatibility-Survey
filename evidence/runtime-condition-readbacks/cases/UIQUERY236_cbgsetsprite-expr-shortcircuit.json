@@ -1,0 +1,157 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "UIQUERY236_cbgsetsprite-expr-shortcircuit": {
+      "historical_verdict": "different_scoped",
+      "index": "uiquery236-original-historical",
+      "inputs": [
+        {
+          "file": "UIQUERY236_cbgsetsprite-expr-shortcircuit/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "2d4fe05284027c8c4d0470987df50a4f2da9e340091740cc85e477cde54c94ea",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "UIQUERY236_cbgsetsprite-expr-shortcircuit/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "UIQUERY236_cbgsetsprite-expr-shortcircuit/outputs/Emuera/native-01/emuera.log",
+            "sha256": "ad0b7da8416d2e175a4aced98e76ee2c105903621118a98a83768d772e96b88e",
+            "role": "original Native OUTPUTLOG"
+          },
+          {
+            "file": "UIQUERY236_cbgsetsprite-expr-shortcircuit/outputs/Emuera/native-02/emuera.log",
+            "sha256": "ad0b7da8416d2e175a4aced98e76ee2c105903621118a98a83768d772e96b88e",
+            "role": "original Native OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "UIQUERY236_cbgsetsprite-expr-shortcircuit/outputs/PyEmuera/cli.stdout.bin",
+            "sha256": "78ebda66478de527cd976104ab672a8cc3795668df1c52537709579815f6037a",
+            "role": "original PyEmuera CLI stdout; target resolution/loader observation"
+          },
+          {
+            "file": "UIQUERY236_cbgsetsprite-expr-shortcircuit/outputs/PyEmuera/cli.stderr.bin",
+            "sha256": "1d433c76ac14f1899dd5b2f3a671bbf78a45e9c159787aa6dee8782d55a9de2c",
+            "role": "original PyEmuera CLI stderr; target resolution/loader observation"
+          }
+        ]
+      },
+      "native_lines": [
+        "Now Loading...",
+        "BEGIN236 cbgsetsprite-expr-shortcircuit",
+        "OBS236 V=0 R=701 A=0",
+        "DONE236"
+      ],
+      "native_terminal_marker": true,
+      "native_natural_exit": "unobserved",
+      "scope": {
+        "native_raw_repeats_identical": true,
+        "native_selected_rows": [
+          [
+            "OBS236 V=0 R=701 A=0",
+            "DONE236"
+          ],
+          [
+            "OBS236 V=0 R=701 A=0",
+            "DONE236"
+          ]
+        ],
+        "native_process_natural_exit_observed": false,
+        "pyemuera_target_observation": "E_FUNCTION/E_LOAD recognition or loader rejection",
+        "pyemuera_target_body_executed": false,
+        "gui_visual_state_observed": false,
+        "scope": "public target resolution unavailable; Native selected return and continuation observed",
+        "limitations": "CLI proves target recognition/loader rejection only; target body and GUI state were not observed."
+      },
+      "comparison_ignoring_outputlog_notice": "selected_output_and_continuation_match",
+      "visual_gui_comparison": "unobserved",
+      "current_and_public": {
+        "public": {
+          "started_utc": "2026-11-28T19:31:39.544389+00:00",
+          "finished_utc": "2026-11-28T19:31:39.961227+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "7",
+            "E_FUNCTION",
+            "Unknown function @CBGSETSPRITE"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgsetsprite-expr-shortcircuit",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgsetsprite-expr-shortcircuit"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/78ebda66478de527cd976104ab672a8cc3795668df1c52537709579815f6037a.bin",
+              "sha256": "78ebda66478de527cd976104ab672a8cc3795668df1c52537709579815f6037a"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/1d433c76ac14f1899dd5b2f3a671bbf78a45e9c159787aa6dee8782d55a9de2c.bin",
+              "sha256": "1d433c76ac14f1899dd5b2f3a671bbf78a45e9c159787aa6dee8782d55a9de2c"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/ec11291c9065249729ae0ceea7c932831c182dbe649795a11a0c2f0fcaaeed2c.bin",
+              "sha256": "ec11291c9065249729ae0ceea7c932831c182dbe649795a11a0c2f0fcaaeed2c"
+            }
+          }
+        },
+        "candidate": {
+          "started_utc": "2026-11-28T19:31:39.962247+00:00",
+          "finished_utc": "2026-11-28T19:31:40.442898+00:00",
+          "exit_code": 0,
+          "diagnostic": null,
+          "done": true,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgsetsprite-expr-shortcircuit",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "OBS236 V=0 R=701 A=0",
+            "DONE236",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgsetsprite-expr-shortcircuit",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "OBS236 V=0 R=701 A=0",
+            "DONE236"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/a3cfe3d8dff732d653d4137a8ee81df5bc378f2874a0ebf3ea82a5a434054a08.bin",
+              "sha256": "a3cfe3d8dff732d653d4137a8ee81df5bc378f2874a0ebf3ea82a5a434054a08"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+              "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/ad0b7da8416d2e175a4aced98e76ee2c105903621118a98a83768d772e96b88e.bin",
+              "sha256": "ad0b7da8416d2e175a4aced98e76ee2c105903621118a98a83768d772e96b88e"
+            }
+          }
+        }
+      }
+    }
+  }
+}

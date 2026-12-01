@@ -1,0 +1,65 @@
+{
+  "pyz_sha256": "88418994f7d23cfd623df25239d116fa563d475f34f180bebb14c6961f84e8f6",
+  "cases": {
+    "UIQUERY239_evaluation-error": {
+      "input_files": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "sha256": "11683b77df3c84b5ce483b076ae041b9dd17505008db72d29b26b147b87eb9e4"
+        },
+        "emuera.config": {
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "native.log": {
+          "sha256": "89bea4c413ac6d6f9f47f2513169f5e7261b4dfc778fa0be324ac0ba31cd2cf4"
+        },
+        "public.stdout.bin": {
+          "sha256": "64b277fe72758c36aee707b3ffcde1438cc2165a8fc73ec143dbd6feb06735d2"
+        },
+        "public.stderr.bin": {
+          "sha256": "a37ec99a616c66d89705e156485f2b228629b315f4c01764000b62ff1750ad1e"
+        }
+      },
+      "check_exit_code": 0,
+      "exit_code": 1,
+      "new_game_files": 3,
+      "markers": [
+        "BEGIN239 evaluation-error"
+      ],
+      "stdin_hex": "",
+      "arguments": [
+        "."
+      ],
+      "stdout": "Now Loading...\r\nBEGIN239 evaluation-error\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\n",
+      "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\nERB/SEARCHBOUND01.ERB:12: E_ARITH: 0による除算が行なわれました\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:12\r\n",
+      "stdout_sha256": "e72c81cc7fde8fbdeddb518859c077c7bd5a6aa48bfa17d08705db197c04dd42",
+      "stderr_sha256": "1b211088a1eb4d3fa9fdb3ce71a474f71dbf5c7cf0240aedcb8c05cec1aadb03",
+      "python_options": [
+        "-B",
+        "-I",
+        "-X",
+        "utf8"
+      ],
+      "historical_cli_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+      "historical_cli_streams_identical": true,
+      "historical_cli_phase": "load",
+      "current_expected_phase": "argument_evaluation",
+      "stop_line": 12,
+      "not_reached": [
+        "OBS239",
+        "DONE239"
+      ],
+      "native_comparison": "saved_observation",
+      "observable_match": [
+        "begin",
+        "divide_by_zero_diagnostic",
+        "stop_line",
+        "no_continuation"
+      ],
+      "outputlog_files": [
+        "emuera.log",
+        "outputlog-manifest.json",
+        "output-<timestamp>.txt"
+      ]
+    }
+  }
+}

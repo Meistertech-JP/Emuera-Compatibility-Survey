@@ -1,0 +1,106 @@
+{
+  "case_id": "POWERBADDEST",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "native_lines": [
+      "Now Loading...",
+      "SEARCHBOUND01.ERBの2行目でエラーが発生しました:Emuera1824+v24",
+      "POWER D:1000000, 2, 3",
+      "エラー内容：配列変数Dの第１引数(1000000)は配列の範囲外です",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_diagnostic": {
+      "line": 2,
+      "body": "配列変数Dの第１引数(1000000)は配列の範囲外です"
+    },
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/power-unicode-original-historical/inputs/c804e091b4d67c1a0d25c6b3617bab90a1c6236ed572c236ef10b5c668a27aa1/SEARCHBOUND01.ERB",
+        "sha256": "c804e091b4d67c1a0d25c6b3617bab90a1c6236ed572c236ef10b5c668a27aa1"
+      },
+      "emuera.config": {
+        "path": "evidence/power-unicode-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/power-unicode-original-historical/POWERBADDEST/native.log",
+        "sha256": "50f07bbfa5a7fc822b3f586839cb80eef4f793ee40271611403e6c8f63eda108",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/power-unicode-original-historical/POWERBADDEST/stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/power-unicode-original-historical/POWERBADDEST/stderr.bin",
+        "sha256": "e73f304877e8b1481c2dc0360ead32197e67d2511a635fb987c025600c12d2c8",
+        "encoding": "cp932"
+      }
+    },
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:2: E_INDEX: 配列変数Dの第１引数(1000000)は配列の範囲外です",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2"
+        ],
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e73f304877e8b1481c2dc0360ead32197e67d2511a635fb987c025600c12d2c8.bin",
+            "sha256": "e73f304877e8b1481c2dc0360ead32197e67d2511a635fb987c025600c12d2c8",
+            "size": 126
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:2: E_INDEX: 配列変数Dの第１引数(1000000)は配列の範囲外です",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2"
+        ],
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e73f304877e8b1481c2dc0360ead32197e67d2511a635fb987c025600c12d2c8.bin",
+            "sha256": "e73f304877e8b1481c2dc0360ead32197e67d2511a635fb987c025600c12d2c8",
+            "size": 126
+          }
+        }
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_natural_exit_observed": false,
+    "scope": "First diagnostic location and message, and output before it. After-fault state was not observed."
+  }
+}

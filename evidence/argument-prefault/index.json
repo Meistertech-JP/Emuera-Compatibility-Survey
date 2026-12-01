@@ -1,0 +1,2834 @@
+{
+  "scope": "停止前の派生観測。元のケース判定を維持。 / Derived pre-fault observations. Historical verdicts are preserved.",
+  "base_survey_sha256": "54c71e78792807f33c38596ba7bf906d850fbdb184117602764dfb6048497300",
+  "cases": {
+    "SUBSTRING_EXPR_HELPER_ERROR_1": {
+      "historical_verdict": "different_scoped",
+      "fixture": "SLICE_RADIX.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_1/SLICE_RADIX.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "bf3092290775f9b0b5b0d0deee8dec745e464c68f6247a7cd84679fbc393b2c3",
+          "size": 1485
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_1/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_1/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "60f9cedb7b9e0c4fb44b09cd2fa2c25888de1c272e8f3c341c32b27154a3872c",
+          "size": 722
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_1/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "bf50d9dbf4204c216658dbbeb503cd55bfb51a20035a0549b5f460b3b9526e02",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_1/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "18b149eb45cc30f9487b89d1f50cd2689a062c5b0f2cb8159686f3ee97024883",
+          "size": 232
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_1/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "bf50d9dbf4204c216658dbbeb503cd55bfb51a20035a0549b5f460b3b9526e02",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_1/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "18b149eb45cc30f9487b89d1f50cd2689a062c5b0f2cb8159686f3ee97024883",
+          "size": 232
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 43,
+            "equals": 1,
+            "search_index": 34,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 43,
+            "equals": 1,
+            "search_index": 34,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 43,
+            "equals": 1,
+            "search_index": 34,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "750ff02a5da40b16a04c44de8ab09d19a343026c0bcc8258055bb329893f5d7e",
+      "target_line": 42,
+      "preview": "引数内のゼロ除算の直前に計測。後続の引数と代入・結果書き込みに到達しないことを観測。\nThe probe runs before division by zero in the selected helper. Later arguments and the target's continuation are absent.\n\nEmuera1824+v24\nSLICE121 LC=1 LEN=43 EQ=1 FIND=34 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nSLICE121 LC=1 LEN=43 EQ=1 FIND=34 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSLICE121 LC=1 LEN=43 EQ=1 FIND=34 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "SUBSTRING_EXPR_HELPER_ERROR_2": {
+      "historical_verdict": "different_scoped",
+      "fixture": "SLICE_RADIX.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_2/SLICE_RADIX.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "6698ead758efb867f0f60103756f3fa07614e8b52129d6512189d6ac7e9ac157",
+          "size": 1486
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_2/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_2/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "50ba9c597007844e809b55757c7a4a72bac574388596fabb1dee1d7840cd901b",
+          "size": 816
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_2/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "8f6eba734cc01aa243b4d7dc9e1595245fbd2306e07c21b913ba953f8de9de96",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_2/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "128312bb8a9c06a5e9a7d7a8607b2ed9b0f6c95355f8525cc88938eeef3d21bb",
+          "size": 279
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_2/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "8f6eba734cc01aa243b4d7dc9e1595245fbd2306e07c21b913ba953f8de9de96",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_2/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "128312bb8a9c06a5e9a7d7a8607b2ed9b0f6c95355f8525cc88938eeef3d21bb",
+          "size": 279
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 2,
+            "length": 44,
+            "equals": 1,
+            "search_index": 35,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 2,
+            "argument_order": 12,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 2,
+            "length": 44,
+            "equals": 1,
+            "search_index": 35,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 2,
+            "argument_order": 12,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 2,
+            "length": 44,
+            "equals": 1,
+            "search_index": 35,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 2,
+            "argument_order": 12,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "2d9802b311b2df3ba3e6a288f2b9d6bbd880dd1380575c52412283ce7b58b59d",
+      "target_line": 49,
+      "preview": "引数内のゼロ除算の直前に計測。後続の引数と代入・結果書き込みに到達しないことを観測。\nThe probe runs before division by zero in the selected helper. Later arguments and the target's continuation are absent.\n\nEmuera1824+v24\nSLICE121 LC=2 LEN=44 EQ=1 FIND=35 POP=0 PE=1 A=2 B=12 KEPT=1\n\nPyEmuera 3.0.0\nSLICE121 LC=2 LEN=44 EQ=1 FIND=35 POP=0 PE=1 A=2 B=12 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSLICE121 LC=2 LEN=44 EQ=1 FIND=35 POP=0 PE=1 A=2 B=12 KEPT=1"
+    },
+    "SUBSTRING_EXPR_HELPER_ERROR_3": {
+      "historical_verdict": "different_scoped",
+      "fixture": "SLICE_RADIX.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_3/SLICE_RADIX.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "399d3b7aed33edcbac6a47ff7b50181f7d47bbd3c45a8e5f866d250fa7e2770d",
+          "size": 1487
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_3/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_3/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "ed58a6ccfa1039ca3dc51741887ed459fce0c3930365a985c1f62a947aba9aaa",
+          "size": 912
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_3/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "3642d970c209c10e001018f104e21f98c1a17d238e7bfe5f767978aa56eb047d",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_3/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "08caee5a44733bdb971e4c4426cb48d615671f19a9b40f9c95d7a983286e09a8",
+          "size": 327
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_3/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "3642d970c209c10e001018f104e21f98c1a17d238e7bfe5f767978aa56eb047d",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_EXPR_HELPER_ERROR_3/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "08caee5a44733bdb971e4c4426cb48d615671f19a9b40f9c95d7a983286e09a8",
+          "size": 327
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 45,
+            "equals": 1,
+            "search_index": 36,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 45,
+            "equals": 1,
+            "search_index": 36,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 45,
+            "equals": 1,
+            "search_index": 36,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "26a8b72991c462fba686677e4d9c0f0ee4796eef64e6d1ffb17a7671b32be8a3",
+      "target_line": 56,
+      "preview": "引数内のゼロ除算の直前に計測。後続の引数と代入・結果書き込みに到達しないことを観測。\nThe probe runs before division by zero in the selected helper. Later arguments and the target's continuation are absent.\n\nEmuera1824+v24\nSLICE121 LC=3 LEN=45 EQ=1 FIND=36 POP=0 PE=1 A=3 B=123 KEPT=1\n\nPyEmuera 3.0.0\nSLICE121 LC=3 LEN=45 EQ=1 FIND=36 POP=0 PE=1 A=3 B=123 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSLICE121 LC=3 LEN=45 EQ=1 FIND=36 POP=0 PE=1 A=3 B=123 KEPT=1"
+    },
+    "SUBSTRING_METHOD_HELPER_ERROR_1": {
+      "historical_verdict": "different_scoped",
+      "fixture": "SLICE_RADIX.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_1/SLICE_RADIX.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "a127e2be1f7553f9bbe6bc282abb5b9b4527551cf580dc994d0ac26120782759",
+          "size": 1466
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_1/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_1/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "41f1130ecd90c8be7251ba37f803111296667ed6b4a3a0ff3e791e20b9674480",
+          "size": 726
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_1/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "bf50d9dbf4204c216658dbbeb503cd55bfb51a20035a0549b5f460b3b9526e02",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_1/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "ed6e4f97dc447a0f7fc8fd63af5996b48a0e3d9f9e29ab0e46b50477e3b8cc65",
+          "size": 234
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_1/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "bf50d9dbf4204c216658dbbeb503cd55bfb51a20035a0549b5f460b3b9526e02",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_1/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "ed6e4f97dc447a0f7fc8fd63af5996b48a0e3d9f9e29ab0e46b50477e3b8cc65",
+          "size": 234
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 43,
+            "equals": 1,
+            "search_index": 34,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 43,
+            "equals": 1,
+            "search_index": 34,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 43,
+            "equals": 1,
+            "search_index": 34,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "b87ce11315ecd396c89d7e320494fb0605632dd3ac61d90b42ca5f1492e3db1b",
+      "target_line": 42,
+      "preview": "引数内のゼロ除算の直前に計測。後続の引数と代入・結果書き込みに到達しないことを観測。\nThe probe runs before division by zero in the selected helper. Later arguments and the target's continuation are absent.\n\nEmuera1824+v24\nSLICE121 LC=1 LEN=43 EQ=1 FIND=34 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nSLICE121 LC=1 LEN=43 EQ=1 FIND=34 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSLICE121 LC=1 LEN=43 EQ=1 FIND=34 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "SUBSTRING_METHOD_HELPER_ERROR_2": {
+      "historical_verdict": "different_scoped",
+      "fixture": "SLICE_RADIX.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_2/SLICE_RADIX.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "95f628959b73e2cb3c593a4f226c17de35c9634adcd881eb007ea6389598b127",
+          "size": 1467
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_2/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_2/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "1da964c1061a98b762802f4f9daab970b1241a10f6df061ba17ff30010b64767",
+          "size": 820
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_2/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "8f6eba734cc01aa243b4d7dc9e1595245fbd2306e07c21b913ba953f8de9de96",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_2/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "400e89b5d1b00adaaebbb38ddac4d3bcba9284f5a19ab4c80803a0217eb4ede7",
+          "size": 281
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_2/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "8f6eba734cc01aa243b4d7dc9e1595245fbd2306e07c21b913ba953f8de9de96",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_2/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "400e89b5d1b00adaaebbb38ddac4d3bcba9284f5a19ab4c80803a0217eb4ede7",
+          "size": 281
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 2,
+            "length": 44,
+            "equals": 1,
+            "search_index": 35,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 2,
+            "argument_order": 12,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 2,
+            "length": 44,
+            "equals": 1,
+            "search_index": 35,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 2,
+            "argument_order": 12,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 2,
+            "length": 44,
+            "equals": 1,
+            "search_index": 35,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 2,
+            "argument_order": 12,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "546bc82c52382676723f97988d16d91e013d4480964b4b8209ddab215d77c91e",
+      "target_line": 49,
+      "preview": "引数内のゼロ除算の直前に計測。後続の引数と代入・結果書き込みに到達しないことを観測。\nThe probe runs before division by zero in the selected helper. Later arguments and the target's continuation are absent.\n\nEmuera1824+v24\nSLICE121 LC=2 LEN=44 EQ=1 FIND=35 POP=0 PE=1 A=2 B=12 KEPT=1\n\nPyEmuera 3.0.0\nSLICE121 LC=2 LEN=44 EQ=1 FIND=35 POP=0 PE=1 A=2 B=12 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSLICE121 LC=2 LEN=44 EQ=1 FIND=35 POP=0 PE=1 A=2 B=12 KEPT=1"
+    },
+    "SUBSTRING_METHOD_HELPER_ERROR_3": {
+      "historical_verdict": "different_scoped",
+      "fixture": "SLICE_RADIX.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_3/SLICE_RADIX.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "58972ad2c2de68b2c369b80da016a91c022046333831510d01ab61e94ec676dc",
+          "size": 1468
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_3/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_3/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "3d734aba4a8455e5302847007f76655dd2a4c49a234bbaa75f84a2813d01e829",
+          "size": 916
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_3/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "3642d970c209c10e001018f104e21f98c1a17d238e7bfe5f767978aa56eb047d",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_3/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "522aaefe09fd1aa5296a4e49ef92fb3aac9cbc29cae1a04dae557ec9f00e0e57",
+          "size": 329
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_3/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "3642d970c209c10e001018f104e21f98c1a17d238e7bfe5f767978aa56eb047d",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRING_METHOD_HELPER_ERROR_3/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "522aaefe09fd1aa5296a4e49ef92fb3aac9cbc29cae1a04dae557ec9f00e0e57",
+          "size": 329
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 45,
+            "equals": 1,
+            "search_index": 36,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 45,
+            "equals": 1,
+            "search_index": 36,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 45,
+            "equals": 1,
+            "search_index": 36,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "ead2c6245bdd0e43b7757c82b746de065522751bbcf03c75c878592d5c813f65",
+      "target_line": 56,
+      "preview": "引数内のゼロ除算の直前に計測。後続の引数と代入・結果書き込みに到達しないことを観測。\nThe probe runs before division by zero in the selected helper. Later arguments and the target's continuation are absent.\n\nEmuera1824+v24\nSLICE121 LC=3 LEN=45 EQ=1 FIND=36 POP=0 PE=1 A=3 B=123 KEPT=1\n\nPyEmuera 3.0.0\nSLICE121 LC=3 LEN=45 EQ=1 FIND=36 POP=0 PE=1 A=3 B=123 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSLICE121 LC=3 LEN=45 EQ=1 FIND=36 POP=0 PE=1 A=3 B=123 KEPT=1"
+    },
+    "SUBSTRINGU_EXPR_HELPER_ERROR_1": {
+      "historical_verdict": "different_scoped",
+      "fixture": "SLICE_RADIX.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_1/SLICE_RADIX.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "a2bd1a3de4a4705c66e91d75b244fab60b39184ed12bb3fbbcddf2df81f21ffa",
+          "size": 1488
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_1/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_1/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "a31b26f4479a0315b5e211d84b0b0c0efa5c04c33665a364d6118b4983d661b8",
+          "size": 724
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_1/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "bf50d9dbf4204c216658dbbeb503cd55bfb51a20035a0549b5f460b3b9526e02",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_1/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "4ad7f1eee0f7735d71865eee82be3927ce41d8abd5d1e7901d9d8ab9578c8a80",
+          "size": 233
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_1/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "bf50d9dbf4204c216658dbbeb503cd55bfb51a20035a0549b5f460b3b9526e02",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_1/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "4ad7f1eee0f7735d71865eee82be3927ce41d8abd5d1e7901d9d8ab9578c8a80",
+          "size": 233
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 43,
+            "equals": 1,
+            "search_index": 34,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 43,
+            "equals": 1,
+            "search_index": 34,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 43,
+            "equals": 1,
+            "search_index": 34,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "db79ffd63661bcc94f2d7977032754eeb8294823d2ad93f0c74103e5b834037e",
+      "target_line": 42,
+      "preview": "引数内のゼロ除算の直前に計測。後続の引数と代入・結果書き込みに到達しないことを観測。\nThe probe runs before division by zero in the selected helper. Later arguments and the target's continuation are absent.\n\nEmuera1824+v24\nSLICE121 LC=1 LEN=43 EQ=1 FIND=34 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nSLICE121 LC=1 LEN=43 EQ=1 FIND=34 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSLICE121 LC=1 LEN=43 EQ=1 FIND=34 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "SUBSTRINGU_EXPR_HELPER_ERROR_2": {
+      "historical_verdict": "different_scoped",
+      "fixture": "SLICE_RADIX.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_2/SLICE_RADIX.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "5faf94b9417aee1656aab71768e75bb4e32ab807d02ecaed1c23f4031df31ab2",
+          "size": 1489
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_2/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_2/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "d7ca3bab964b8f9abbe3826b171ac11d9440b8b5a9358894d02b3d3b0ec2dcb7",
+          "size": 818
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_2/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "8f6eba734cc01aa243b4d7dc9e1595245fbd2306e07c21b913ba953f8de9de96",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_2/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "a08d883bd0fdb9b5df37cc5da683ccd70569eeb97701ee4acf3fe5bc0a0bc147",
+          "size": 280
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_2/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "8f6eba734cc01aa243b4d7dc9e1595245fbd2306e07c21b913ba953f8de9de96",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_2/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "a08d883bd0fdb9b5df37cc5da683ccd70569eeb97701ee4acf3fe5bc0a0bc147",
+          "size": 280
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 2,
+            "length": 44,
+            "equals": 1,
+            "search_index": 35,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 2,
+            "argument_order": 12,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 2,
+            "length": 44,
+            "equals": 1,
+            "search_index": 35,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 2,
+            "argument_order": 12,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 2,
+            "length": 44,
+            "equals": 1,
+            "search_index": 35,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 2,
+            "argument_order": 12,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "cd1f1dd30e8b5e3103458d95c1997deb1b4643262fe6432b0eb10f691bf7aea2",
+      "target_line": 49,
+      "preview": "引数内のゼロ除算の直前に計測。後続の引数と代入・結果書き込みに到達しないことを観測。\nThe probe runs before division by zero in the selected helper. Later arguments and the target's continuation are absent.\n\nEmuera1824+v24\nSLICE121 LC=2 LEN=44 EQ=1 FIND=35 POP=0 PE=1 A=2 B=12 KEPT=1\n\nPyEmuera 3.0.0\nSLICE121 LC=2 LEN=44 EQ=1 FIND=35 POP=0 PE=1 A=2 B=12 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSLICE121 LC=2 LEN=44 EQ=1 FIND=35 POP=0 PE=1 A=2 B=12 KEPT=1"
+    },
+    "SUBSTRINGU_EXPR_HELPER_ERROR_3": {
+      "historical_verdict": "different_scoped",
+      "fixture": "SLICE_RADIX.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_3/SLICE_RADIX.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "a5c4cc9b0b1f501e6cf7d113fb77fc9c95db1f5f8daae11013190dad8a86cfb6",
+          "size": 1490
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_3/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_3/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "02d33f711c65167f7180b9536813815003594093dd84c86fbf8c7c7ac13df71e",
+          "size": 914
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_3/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "3642d970c209c10e001018f104e21f98c1a17d238e7bfe5f767978aa56eb047d",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_3/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "e595bd134f2c5e583f60b60dffc8e0de8f8e0074919c347c3de7ffbd4c1ea98a",
+          "size": 328
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_3/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "3642d970c209c10e001018f104e21f98c1a17d238e7bfe5f767978aa56eb047d",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_EXPR_HELPER_ERROR_3/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "e595bd134f2c5e583f60b60dffc8e0de8f8e0074919c347c3de7ffbd4c1ea98a",
+          "size": 328
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 45,
+            "equals": 1,
+            "search_index": 36,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 45,
+            "equals": 1,
+            "search_index": 36,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 45,
+            "equals": 1,
+            "search_index": 36,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "af3f7e8b8930f637653ca9ab302286290d40e31056b659a30469deee19a1ecd9",
+      "target_line": 56,
+      "preview": "引数内のゼロ除算の直前に計測。後続の引数と代入・結果書き込みに到達しないことを観測。\nThe probe runs before division by zero in the selected helper. Later arguments and the target's continuation are absent.\n\nEmuera1824+v24\nSLICE121 LC=3 LEN=45 EQ=1 FIND=36 POP=0 PE=1 A=3 B=123 KEPT=1\n\nPyEmuera 3.0.0\nSLICE121 LC=3 LEN=45 EQ=1 FIND=36 POP=0 PE=1 A=3 B=123 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSLICE121 LC=3 LEN=45 EQ=1 FIND=36 POP=0 PE=1 A=3 B=123 KEPT=1"
+    },
+    "SUBSTRINGU_METHOD_HELPER_ERROR_1": {
+      "historical_verdict": "different_scoped",
+      "fixture": "SLICE_RADIX.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_1/SLICE_RADIX.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "716f3f9d823d0fa418647a1e4c25c98aca34744a9cb6a5df9fe31da092a3f8d3",
+          "size": 1469
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_1/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_1/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "ae0e313f7509e93f39228d5711578b7275ee16846e661b6315956b3ca0f8c07b",
+          "size": 728
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_1/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "bf50d9dbf4204c216658dbbeb503cd55bfb51a20035a0549b5f460b3b9526e02",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_1/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "174a0742a66e51ea3e90b00d2316cda71b40a24903e25f4627db03a4176dd66a",
+          "size": 235
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_1/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "bf50d9dbf4204c216658dbbeb503cd55bfb51a20035a0549b5f460b3b9526e02",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_1/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "174a0742a66e51ea3e90b00d2316cda71b40a24903e25f4627db03a4176dd66a",
+          "size": 235
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 43,
+            "equals": 1,
+            "search_index": 34,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 43,
+            "equals": 1,
+            "search_index": 34,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 43,
+            "equals": 1,
+            "search_index": 34,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "02079613ceb3157a7c084246581b2e0e54d562d91404f2fb90a5f66bec32532b",
+      "target_line": 42,
+      "preview": "引数内のゼロ除算の直前に計測。後続の引数と代入・結果書き込みに到達しないことを観測。\nThe probe runs before division by zero in the selected helper. Later arguments and the target's continuation are absent.\n\nEmuera1824+v24\nSLICE121 LC=1 LEN=43 EQ=1 FIND=34 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nSLICE121 LC=1 LEN=43 EQ=1 FIND=34 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSLICE121 LC=1 LEN=43 EQ=1 FIND=34 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "SUBSTRINGU_METHOD_HELPER_ERROR_2": {
+      "historical_verdict": "different_scoped",
+      "fixture": "SLICE_RADIX.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_2/SLICE_RADIX.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "78e116851fd9b4d09d5f88b6d78e3dc9e66964a33c813df2fdc5425bfb98f147",
+          "size": 1470
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_2/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_2/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "efbb1aeb6579ffd6339b3d496b4f792357eef5efb24b63b751aaf74788bca650",
+          "size": 822
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_2/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "8f6eba734cc01aa243b4d7dc9e1595245fbd2306e07c21b913ba953f8de9de96",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_2/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "83791ef1fa8210c3dc7feb9072709d30496e4dc82b3c36f576f4c683b75a289a",
+          "size": 282
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_2/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "8f6eba734cc01aa243b4d7dc9e1595245fbd2306e07c21b913ba953f8de9de96",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_2/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "83791ef1fa8210c3dc7feb9072709d30496e4dc82b3c36f576f4c683b75a289a",
+          "size": 282
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 2,
+            "length": 44,
+            "equals": 1,
+            "search_index": 35,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 2,
+            "argument_order": 12,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 2,
+            "length": 44,
+            "equals": 1,
+            "search_index": 35,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 2,
+            "argument_order": 12,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 2,
+            "length": 44,
+            "equals": 1,
+            "search_index": 35,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 2,
+            "argument_order": 12,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "7f03bfeaa4c9f71e54d1d2640fb4c28d34573c4d541a6cae897e1d3f785dec51",
+      "target_line": 49,
+      "preview": "引数内のゼロ除算の直前に計測。後続の引数と代入・結果書き込みに到達しないことを観測。\nThe probe runs before division by zero in the selected helper. Later arguments and the target's continuation are absent.\n\nEmuera1824+v24\nSLICE121 LC=2 LEN=44 EQ=1 FIND=35 POP=0 PE=1 A=2 B=12 KEPT=1\n\nPyEmuera 3.0.0\nSLICE121 LC=2 LEN=44 EQ=1 FIND=35 POP=0 PE=1 A=2 B=12 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSLICE121 LC=2 LEN=44 EQ=1 FIND=35 POP=0 PE=1 A=2 B=12 KEPT=1"
+    },
+    "SUBSTRINGU_METHOD_HELPER_ERROR_3": {
+      "historical_verdict": "different_scoped",
+      "fixture": "SLICE_RADIX.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_3/SLICE_RADIX.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "7806388fbae2112f0ea7ff9b69b66eafadd5298be0a650711af6843adb6026b7",
+          "size": 1471
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_3/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_3/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "2f403eaeab78f6642be7af2db44846fa61350ad32af3b5e9b3684bd3285864f1",
+          "size": 918
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_3/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "3642d970c209c10e001018f104e21f98c1a17d238e7bfe5f767978aa56eb047d",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_3/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "e9f536d525b7b5d9dbaee3abecba730ee9c0ad83cb253b668e73417c9bebab5b",
+          "size": 330
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_3/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "3642d970c209c10e001018f104e21f98c1a17d238e7bfe5f767978aa56eb047d",
+          "size": 265
+        },
+        {
+          "path": "evidence/argument-prefault/SUBSTRINGU_METHOD_HELPER_ERROR_3/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "e9f536d525b7b5d9dbaee3abecba730ee9c0ad83cb253b668e73417c9bebab5b",
+          "size": 330
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 45,
+            "equals": 1,
+            "search_index": 36,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 45,
+            "equals": 1,
+            "search_index": 36,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 45,
+            "equals": 1,
+            "search_index": 36,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "4c1456ade701e1f3ad87cfe564adc5a3ae9a1206c0d0f2795aa68c4ac25283cf",
+      "target_line": 56,
+      "preview": "引数内のゼロ除算の直前に計測。後続の引数と代入・結果書き込みに到達しないことを観測。\nThe probe runs before division by zero in the selected helper. Later arguments and the target's continuation are absent.\n\nEmuera1824+v24\nSLICE121 LC=3 LEN=45 EQ=1 FIND=36 POP=0 PE=1 A=3 B=123 KEPT=1\n\nPyEmuera 3.0.0\nSLICE121 LC=3 LEN=45 EQ=1 FIND=36 POP=0 PE=1 A=3 B=123 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSLICE121 LC=3 LEN=45 EQ=1 FIND=36 POP=0 PE=1 A=3 B=123 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIG_EXPR_UNKNOWN_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_UNKNOWN_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "475bb6b988a44c403f16f408ad3b65ee5456502ab54f98de6df85f6b52e6419b",
+          "size": 1196
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_UNKNOWN_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_UNKNOWN_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "6c29f628b891933f599300a6663993f6b7c2a05b720f89b3b8eb7a40ae3277fa",
+          "size": 858
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_UNKNOWN_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "2cb15a66c2ec81cde03d2d55073ad47f1fefbcf1df7bb1d14cf05060001a0ccf",
+          "size": 281
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_UNKNOWN_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "895227be046e439f2415016d583c3b026d514ba198732f5c2aacc1abcd6cb9c1",
+          "size": 326
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_UNKNOWN_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "2cb15a66c2ec81cde03d2d55073ad47f1fefbcf1df7bb1d14cf05060001a0ccf",
+          "size": 281
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_UNKNOWN_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "895227be046e439f2415016d583c3b026d514ba198732f5c2aacc1abcd6cb9c1",
+          "size": 326
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "0bf5e07f00283373b63cb2dd8acf953439434f3fa9b63d20dcea428192167cb8",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIG_EXPR_EMPTY_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_EMPTY_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "b17da2befc4ad30209d9d866b391dd1a0e888261b9bdbfc50733408c77759094",
+          "size": 1180
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_EMPTY_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_EMPTY_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "eb1b3cc7fffcab100b652fb12d1fb1a45bd9485c122d1145af0b97b0560b3baa",
+          "size": 808
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_EMPTY_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "a68c824bf060ab6b93a9b1d7eb07188a49d26fcff46ced446513dd7cbfa22fe5",
+          "size": 242
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_EMPTY_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "c741712a0b9fc2858fe620700d9cbfd382281f65da77758de38149ef2e1b033a",
+          "size": 324
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_EMPTY_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "a68c824bf060ab6b93a9b1d7eb07188a49d26fcff46ced446513dd7cbfa22fe5",
+          "size": 242
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_EMPTY_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "c741712a0b9fc2858fe620700d9cbfd382281f65da77758de38149ef2e1b033a",
+          "size": 324
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "7c04f0f072c21953d9af7170ce27072d5f044f0e5cf5784b4ea4529b3b581498",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIG_EXPR_OPPOSITE_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_OPPOSITE_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "c48a40fb4013ce3a63da3862092b91720762af875ec84d1e0723d455c6c8b683",
+          "size": 1201
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_OPPOSITE_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_OPPOSITE_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "74c087bf0bd7a03108c834bd73993b15e67aff893fde0820a40ca6b427ec116f",
+          "size": 850
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_OPPOSITE_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "4114dccecd8f50bdb17c0d3b0ca1b4ea43f73f53186e7eb95c5feeda020a95b9",
+          "size": 270
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_OPPOSITE_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "4075989bfc697aa5f4e96f83cd3853c67a41744b3dc78693d0d2364b0a3fa3da",
+          "size": 327
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_OPPOSITE_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "4114dccecd8f50bdb17c0d3b0ca1b4ea43f73f53186e7eb95c5feeda020a95b9",
+          "size": 270
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_OPPOSITE_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "4075989bfc697aa5f4e96f83cd3853c67a41744b3dc78693d0d2364b0a3fa3da",
+          "size": 327
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "b168cdc60534d5461ac6d62be2925fa0b96534cfb871f322f905c5189decb1d2",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIG_EXPR_DISALLOWED_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_DISALLOWED_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "ed1369e0fe69eb72574377a8503d5ce068eca4b9cc0ea6b15536a19aed666169",
+          "size": 1211
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_DISALLOWED_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_DISALLOWED_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "56235188309201b49a95666271336097d90c2077e3155926daa6a3694f7528bc",
+          "size": 860
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_DISALLOWED_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "23f7dc711399df19837b7d6b0c012eb85869c90ecd1957ac12b91ac77f49d123",
+          "size": 299
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_DISALLOWED_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "509cce0712e9b02e458650a097d491df183465c15a952618e872d9f7244b7d17",
+          "size": 329
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_DISALLOWED_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "23f7dc711399df19837b7d6b0c012eb85869c90ecd1957ac12b91ac77f49d123",
+          "size": 299
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_EXPR_DISALLOWED_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "509cce0712e9b02e458650a097d491df183465c15a952618e872d9f7244b7d17",
+          "size": 329
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "9b21a50ea9870a6e3f067d654b4ebb5aa021613ee699a50ac3fdad7e56363a9b",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIGS_EXPR_UNKNOWN_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_UNKNOWN_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "4d1b3d6d790619ba9c4d1a97a886ff5a92ebfe12864952bdfd6b2d2c008750bf",
+          "size": 1204
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_UNKNOWN_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_UNKNOWN_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "d1003203cb5b819110e7523286f5458c461413a46cabd5a4a3326607fa85a2e2",
+          "size": 874
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_UNKNOWN_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "3f520080195069ee8ce6bb0dab0e6af8818bc2273b4fe3bf9a20ddb415d5a5aa",
+          "size": 282
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_UNKNOWN_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "33be191b293cbf3fbee4ed3f10e9972a428121b1d722f3f3ae47c4413d6542cd",
+          "size": 327
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_UNKNOWN_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "3f520080195069ee8ce6bb0dab0e6af8818bc2273b4fe3bf9a20ddb415d5a5aa",
+          "size": 282
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_UNKNOWN_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "33be191b293cbf3fbee4ed3f10e9972a428121b1d722f3f3ae47c4413d6542cd",
+          "size": 327
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "d226c6d1a3e58b92636b17ccdb8e58650d14a83ed29b766eaaec0eca483e7807",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIGS_EXPR_EMPTY_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_EMPTY_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "2b8d74a348758548122c4d895dbf2015aa783f0462c21b8c0e38e689c1dea94b",
+          "size": 1188
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_EMPTY_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_EMPTY_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "ab3f2d88e7523f6e279cf830a8cf0524e4a5d90eae6a5b444c241702ffcfa31e",
+          "size": 824
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_EMPTY_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "95b25917679a7897bb9d0a3aef3de44a897dada0e81b0250328b2a2d2cb8fc0c",
+          "size": 243
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_EMPTY_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "0c6623b13498c1c63f257e94833835945e53a888f955c76a64124b8d24d1fb88",
+          "size": 325
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_EMPTY_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "95b25917679a7897bb9d0a3aef3de44a897dada0e81b0250328b2a2d2cb8fc0c",
+          "size": 243
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_EMPTY_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "0c6623b13498c1c63f257e94833835945e53a888f955c76a64124b8d24d1fb88",
+          "size": 325
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "44650bd865741004bd18b3d613c82330f5fb4fd34ffefc7e4ace4e8e29216413",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIGS_EXPR_OPPOSITE_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_OPPOSITE_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "d8e897c6f6f0c2722ac28e0a26b7c53db4574a33724af10b843622ed9912ba21",
+          "size": 1215
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_OPPOSITE_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_OPPOSITE_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "a88cfdc7f394cc8c4874ea3635f143a18b98612c485f76c57f19a449ba1091b8",
+          "size": 864
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_OPPOSITE_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "79aa5af9f887a014bc749b097848e1a7e9212ee251358cffe5659dfb26e97570",
+          "size": 270
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_OPPOSITE_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "40a0109b091b3bd95accb6bfa88bb6c48a76c1784a157ef6676d15cda952cdd8",
+          "size": 328
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_OPPOSITE_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "79aa5af9f887a014bc749b097848e1a7e9212ee251358cffe5659dfb26e97570",
+          "size": 270
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_OPPOSITE_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "40a0109b091b3bd95accb6bfa88bb6c48a76c1784a157ef6676d15cda952cdd8",
+          "size": 328
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "e1a3fb2adf545a96a24aedbd51465c93615fa5e7674ca266371adfbde6ef48c7",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIGS_EXPR_DISALLOWED_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_DISALLOWED_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "c2f2a07d33e61a62a7ed84b4c39a0fed882f8c0967a7f9d8f15de198f746ab7f",
+          "size": 1219
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_DISALLOWED_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_DISALLOWED_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "b7ac2eb8cbfe688e99395ff6062d25322dc59fcd2586ea02f118931793f767dc",
+          "size": 876
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_DISALLOWED_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "51196796e83a4eb3bbfc5951c91447088c0c4ee280ddfb8d2230137f12440a21",
+          "size": 300
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_DISALLOWED_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "0716221a195b73c89bf4ab6c1f5d1c8b6f2be889ab7e54bceff043d7739964f7",
+          "size": 330
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_DISALLOWED_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "51196796e83a4eb3bbfc5951c91447088c0c4ee280ddfb8d2230137f12440a21",
+          "size": 300
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_EXPR_DISALLOWED_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "0716221a195b73c89bf4ab6c1f5d1c8b6f2be889ab7e54bceff043d7739964f7",
+          "size": 330
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "97d5e1b4a77945da4dbc382f44fccbca92bed659eccfaacdfdc551522d205a17",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIG_CMD_UNKNOWN_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_UNKNOWN_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "b59ccc37418a6184afe9e62fc6592600c3809bdbc18bad412d290c91950e0d0e",
+          "size": 1189
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_UNKNOWN_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_UNKNOWN_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "464b103110b97052e99d35c72e3c5d24b7fe820108d6696328bc845e9b776156",
+          "size": 846
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_UNKNOWN_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "2cb15a66c2ec81cde03d2d55073ad47f1fefbcf1df7bb1d14cf05060001a0ccf",
+          "size": 281
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_UNKNOWN_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "1e97aaabef8a03099f96b235f2ab068a5c9f8a2dbff38e8c5944ced33bec6161",
+          "size": 325
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_UNKNOWN_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "2cb15a66c2ec81cde03d2d55073ad47f1fefbcf1df7bb1d14cf05060001a0ccf",
+          "size": 281
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_UNKNOWN_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "1e97aaabef8a03099f96b235f2ab068a5c9f8a2dbff38e8c5944ced33bec6161",
+          "size": 325
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "0e81c07a47e8b7544abb399a81d2a275409b00bec17a01550e2dd2443ccc2fcb",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIG_CMD_EMPTY_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_EMPTY_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "24de89481e33fa9529a5673e77967cad9b3a47dd2869c2ee6ba58adcf0046a61",
+          "size": 1173
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_EMPTY_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_EMPTY_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "b4659179be6a5372e5bb9ee7c7f88b0614b241fd429e398470f3c02986f8bdd2",
+          "size": 796
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_EMPTY_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "a68c824bf060ab6b93a9b1d7eb07188a49d26fcff46ced446513dd7cbfa22fe5",
+          "size": 242
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_EMPTY_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "75c98d139d3b0ac469bf3e8d728e85932f4f6d18470b3ca66353a20f4108c95e",
+          "size": 323
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_EMPTY_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "a68c824bf060ab6b93a9b1d7eb07188a49d26fcff46ced446513dd7cbfa22fe5",
+          "size": 242
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_EMPTY_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "75c98d139d3b0ac469bf3e8d728e85932f4f6d18470b3ca66353a20f4108c95e",
+          "size": 323
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "43350ff00fcd81f4280d20826fa26b677c444bd604bba9fd1c29df5705b9beb2",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIG_CMD_OPPOSITE_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_OPPOSITE_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "800cce2f6d060b7a5b5a549374c3e0c46acb5d94065362c691e14d1668d9aa50",
+          "size": 1194
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_OPPOSITE_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_OPPOSITE_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "8829b063ddd12f9a15385dd0770d9a717f5ae3d3db7835531134aa78aa0da52a",
+          "size": 838
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_OPPOSITE_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "4114dccecd8f50bdb17c0d3b0ca1b4ea43f73f53186e7eb95c5feeda020a95b9",
+          "size": 270
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_OPPOSITE_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "850c1446e434a6cf2732c5e4c8830dedf674bf81bb75f31a7d1e43b4f80fb1a6",
+          "size": 326
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_OPPOSITE_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "4114dccecd8f50bdb17c0d3b0ca1b4ea43f73f53186e7eb95c5feeda020a95b9",
+          "size": 270
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_OPPOSITE_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "850c1446e434a6cf2732c5e4c8830dedf674bf81bb75f31a7d1e43b4f80fb1a6",
+          "size": 326
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "16b89f545e33f46f9b73f4926ce131a6d406e27e827d6889c5445efed51b21ca",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIG_CMD_DISALLOWED_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_DISALLOWED_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "0a1cb4f0019a9cb0f48926ab483690c97a7133b490305f7b58c2f48e7e234a73",
+          "size": 1204
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_DISALLOWED_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_DISALLOWED_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "11b9a71399b340cfb4ecc50473d726048f9c4bc0ba8fae11cd6933029736d982",
+          "size": 848
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_DISALLOWED_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "23f7dc711399df19837b7d6b0c012eb85869c90ecd1957ac12b91ac77f49d123",
+          "size": 299
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_DISALLOWED_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "b5b9c8aad6d6c6ad1640bc834579d466ff2d002ad355968c86cbf30de50e5722",
+          "size": 328
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_DISALLOWED_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "23f7dc711399df19837b7d6b0c012eb85869c90ecd1957ac12b91ac77f49d123",
+          "size": 299
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIG_CMD_DISALLOWED_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "b5b9c8aad6d6c6ad1640bc834579d466ff2d002ad355968c86cbf30de50e5722",
+          "size": 328
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "6bd33a26fd223310f5fd9894b31ba6d873792b69dbead369b58c985c9a0e5fea",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIGS_CMD_UNKNOWN_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_UNKNOWN_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "da04035746f39a27c3e36672555879dbb587fd4ba5c99a393da994ad2975e296",
+          "size": 1192
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_UNKNOWN_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_UNKNOWN_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "9180c7a30050de3ba7918ec9256538760de18776e4d85645e8470da075b1a875",
+          "size": 852
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_UNKNOWN_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "3f520080195069ee8ce6bb0dab0e6af8818bc2273b4fe3bf9a20ddb415d5a5aa",
+          "size": 282
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_UNKNOWN_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "5192e887640d7e625a1a8c23528cd80ebf6cf97086d49453da4c7cc19cf6b09e",
+          "size": 326
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_UNKNOWN_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "3f520080195069ee8ce6bb0dab0e6af8818bc2273b4fe3bf9a20ddb415d5a5aa",
+          "size": 282
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_UNKNOWN_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "5192e887640d7e625a1a8c23528cd80ebf6cf97086d49453da4c7cc19cf6b09e",
+          "size": 326
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "8c300ecadd55888242392a9e5677286da4d69078983e1214259088cb384bd76d",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIGS_CMD_EMPTY_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_EMPTY_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "5a53b7ae444302964a79bf0ae66ede05ff747c25e1fe4ecac3d1d8993edb4177",
+          "size": 1176
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_EMPTY_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_EMPTY_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "2ce0083a4c8ebfaaa8a98e986b6547a0aae290e93ad30be186d7a4992ce0c4f3",
+          "size": 802
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_EMPTY_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "95b25917679a7897bb9d0a3aef3de44a897dada0e81b0250328b2a2d2cb8fc0c",
+          "size": 243
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_EMPTY_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "9d154d6fc48c08c27139b0b1d8f850c61f5c0303856c81d5d8914a0fae71d477",
+          "size": 324
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_EMPTY_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "95b25917679a7897bb9d0a3aef3de44a897dada0e81b0250328b2a2d2cb8fc0c",
+          "size": 243
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_EMPTY_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "9d154d6fc48c08c27139b0b1d8f850c61f5c0303856c81d5d8914a0fae71d477",
+          "size": 324
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "f42171b9b1678bbcf0016d522d1db1454493526bfd090bc2ef7e4369ac654bf1",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIGS_CMD_OPPOSITE_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_OPPOSITE_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "3a8df4575f7fd597bda69d0e38f527f7397cccb3588636b5e10bc31008ef5b53",
+          "size": 1203
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_OPPOSITE_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_OPPOSITE_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "b9d6e375e3db205a57ae90abb3c093fcb71180b7e4946b61fc416b2c6596803e",
+          "size": 842
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_OPPOSITE_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "79aa5af9f887a014bc749b097848e1a7e9212ee251358cffe5659dfb26e97570",
+          "size": 270
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_OPPOSITE_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "f74f965bb14a9c6df4eacb4a44e2a5583454bc8c7e58de9087695c0075a8d0df",
+          "size": 327
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_OPPOSITE_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "79aa5af9f887a014bc749b097848e1a7e9212ee251358cffe5659dfb26e97570",
+          "size": 270
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_OPPOSITE_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "f74f965bb14a9c6df4eacb4a44e2a5583454bc8c7e58de9087695c0075a8d0df",
+          "size": 327
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "48b41568b4a0be83993d6fbadf60dbdbb18262f9437e78c6496500108d2bc8fb",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    },
+    "CONFIGQUERY_GETCONFIGS_CMD_DISALLOWED_20261116": {
+      "historical_verdict": "different_scoped",
+      "fixture": "CONFIGGUARD.ERB",
+      "files": [
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_DISALLOWED_20261116/CONFIGGUARD.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "d6da96990fbf12936c18fe0f81740cd05c309aace31679360ed98b2a7434bbf7",
+          "size": 1207
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_DISALLOWED_20261116/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_DISALLOWED_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "b8555a0452c8dbeb7e412807e969dc068940925f2fbcd815234510a6a49a5edf",
+          "size": 854
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_DISALLOWED_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "51196796e83a4eb3bbfc5951c91447088c0c4ee280ddfb8d2230137f12440a21",
+          "size": 300
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_DISALLOWED_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "866355f5ae490464a164c281eb9f02636ccd620933e93ca2159d32a2aef4a16b",
+          "size": 329
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_DISALLOWED_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "51196796e83a4eb3bbfc5951c91447088c0c4ee280ddfb8d2230137f12440a21",
+          "size": 300
+        },
+        {
+          "path": "evidence/argument-prefault/CONFIGQUERY_GETCONFIGS_CMD_DISALLOWED_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "866355f5ae490464a164c281eb9f02636ccd620933e93ca2159d32a2aef4a16b",
+          "size": 329
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 41,
+            "equals": 1,
+            "search_index": 32,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "target_continuation_reached": false
+        }
+      },
+      "original_fixture_sha256": "6c02369e151ac71838cc4e74e061b3a36271408a64145976162b34c629b5c497",
+      "target_line": 14,
+      "preview": "設定キーを返す関数内で計測。元のGETCONFIG・GETCONFIGSで拒否され、後続マーカーに到達しないことを観測。\nThe probe runs before the key supplier returns. The original GETCONFIG or GETCONFIGS rejects the key and the continuation is absent.\n\nEmuera1824+v24\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nCFG121 LC=1 LEN=41 EQ=1 FIND=32 POP=0 PE=1 A=1 B=1 KEPT=1"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "case_id": "BADGROUP01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "fixture_index": "evidence/pilot-match-errors-historical/index.json",
+    "inputs": [
+      {
+        "path": "evidence/pilot-match-errors-historical/BADGROUP01/ERB/BADGROUP01.ERB",
+        "sha256": "3cce8de579a7d0ea80207c6c056a205b3f9397b738ee39292a5b8518587dbdc3",
+        "size": 74,
+        "role": "exact input shared by both engines",
+        "destination": "ERB/BADGROUP01.ERB"
+      },
+      {
+        "path": "evidence/pilot-match-errors-historical/BADGROUP01/native/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "historical Native configuration",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/pilot-match-errors-historical/BADGROUP01/native.log",
+          "sha256": "89626c6c17b907252d17e22e1fda247b8795b882b76e518faea3523c418d0d48",
+          "size": 358,
+          "role": "historical Emuera log"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/pilot-match-errors-historical/BADGROUP01/stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "size": 24,
+          "role": "historical PyEmuera stdout"
+        },
+        {
+          "path": "evidence/pilot-match-errors-historical/BADGROUP01/stderr.bin",
+          "sha256": "2c3b0f5acb1a48bb2365d38c830c4d3c45f546fc19b52d9082cb303a256d9cd1",
+          "size": 142,
+          "role": "historical PyEmuera stderr"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T20:44:14.974705+00:00",
+        "finished_utc": "2026-11-28T20:44:16.199661+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "size": 24
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2c3b0f5acb1a48bb2365d38c830c4d3c45f546fc19b52d9082cb303a256d9cd1.bin",
+            "sha256": "2c3b0f5acb1a48bb2365d38c830c4d3c45f546fc19b52d9082cb303a256d9cd1",
+            "size": 142
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T20:44:16.199661+00:00",
+        "finished_utc": "2026-11-28T20:44:16.637036+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "size": 24
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2c3b0f5acb1a48bb2365d38c830c4d3c45f546fc19b52d9082cb303a256d9cd1.bin",
+            "sha256": "2c3b0f5acb1a48bb2365d38c830c4d3c45f546fc19b52d9082cb303a256d9cd1",
+            "size": 142
+          }
+        }
+      }
+    },
+    "flags": [
+      "-X",
+      "utf8"
+    ],
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "stop_line": 3,
+        "diagnostic": "ERB/BADGROUP01.ERB:3: E_ARGUMENT: GROUPMATCH関数には少なくとも2つの引数が必要です",
+        "scope": "The original run receipt links both sides to the exact script and data. Native configuration is retained separately. Scope is saved log bytes or stop markers."
+      },
+      "candidate": {
+        "selected": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "stop_line": 3,
+        "diagnostic": "ERB/BADGROUP01.ERB:3: E_ARGUMENT: GROUPMATCH関数には少なくとも2つの引数が必要です",
+        "scope": "The original run receipt links both sides to the exact script and data. Native configuration is retained separately. Scope is saved log bytes or stop markers."
+      }
+    }
+  }
+}

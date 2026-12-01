@@ -1,0 +1,90 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "cases": {
+    "P16_PRINTSINGLEFORM_FAULT": {
+      "historical_verdict": "matched_scoped",
+      "stop_line": 22,
+      "native_markers": [
+        "P16_PRINTSINGLEFORM_BEFORE",
+        "P16_PRINTSINGLEFORM_FIRST A=1 R=777 S=[P16_KEEP]",
+        "P16_PRINTSINGLEFORM_BAD A=1 R=777 S=[P16_KEEP]"
+      ],
+      "native_diagnostic": "0による除算が行なわれました",
+      "runs": {
+        "public": {
+          "markers": [
+            "P16_PRINTSINGLEFORM_BEFORE",
+            "P16_PRINTSINGLEFORM_FIRST A=1 R=777 S=[P16_KEEP]",
+            "P16_PRINTSINGLEFORM_BAD A=1 R=777 S=[P16_KEEP]"
+          ],
+          "diagnostic": "ERB/MAIN.ERB:22: E_ARITH: 0による除算が行なわれました",
+          "native_markers_match": true,
+          "native_diagnostic_body_match": true,
+          "streams": {
+            "stdout.bin": "33fd1b106d03a70ae8c48e35f1bb1c6a72dd76f0fb25fe3a47869c79c313e06c",
+            "stderr.bin": "a9ea03595010391a4df070d1f00b8da5c51cf276207903b83ab31bd8ffae3a8b",
+            "pyemuera-emuera.log": "aeefa6c94e507fa2be83ec6b98d09a00f9bbdafec5d79c6d4a9e97e7b69178dd"
+          }
+        },
+        "candidate": {
+          "markers": [
+            "P16_PRINTSINGLEFORM_BEFORE",
+            "P16_PRINTSINGLEFORM_FIRST A=1 R=777 S=[P16_KEEP]",
+            "P16_PRINTSINGLEFORM_BAD A=1 R=777 S=[P16_KEEP]"
+          ],
+          "diagnostic": "ERB/MAIN.ERB:22: E_ARITH: 0による除算が行なわれました",
+          "native_markers_match": true,
+          "native_diagnostic_body_match": true,
+          "streams": {
+            "stdout.bin": "33fd1b106d03a70ae8c48e35f1bb1c6a72dd76f0fb25fe3a47869c79c313e06c",
+            "stderr.bin": "a9ea03595010391a4df070d1f00b8da5c51cf276207903b83ab31bd8ffae3a8b",
+            "pyemuera-emuera.log": "aeefa6c94e507fa2be83ec6b98d09a00f9bbdafec5d79c6d4a9e97e7b69178dd"
+          }
+        }
+      },
+      "archived_inputs": {
+        "emuera.config": {
+          "path": "evidence/print16-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "csv/CHARA1.CSV": {
+          "path": "evidence/print16-original-historical/inputs/0d4c5acf70df74d9662890c1c9292d567310af29e0bce15ff7164b3195c7976c/CHARA1.CSV",
+          "sha256": "0d4c5acf70df74d9662890c1c9292d567310af29e0bce15ff7164b3195c7976c"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/print16-original-historical/inputs/c24b952ae2dad8f8f560f3c71d252468677294cba7dfaee51a4534be05acb6e5/MAIN.ERB",
+          "sha256": "c24b952ae2dad8f8f560f3c71d252468677294cba7dfaee51a4534be05acb6e5"
+        }
+      },
+      "archived_outputs": {
+        "native.log": {
+          "path": "evidence/print16-original-historical/P16_PRINTSINGLEFORM_FAULT/native.log",
+          "sha256": "eb1f261ca9522f3d4e24a688da35435ce44bdbdd4b7c9f470c413a4f278e6114",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/print16-original-historical/P16_PRINTSINGLEFORM_FAULT/stdout.bin",
+          "sha256": "33fd1b106d03a70ae8c48e35f1bb1c6a72dd76f0fb25fe3a47869c79c313e06c",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/print16-original-historical/P16_PRINTSINGLEFORM_FAULT/stderr.bin",
+          "sha256": "a9ea03595010391a4df070d1f00b8da5c51cf276207903b83ab31bd8ffae3a8b",
+          "encoding": "cp932"
+        }
+      },
+      "limits": "Printed prefix and fault position; hidden post-fault state was not observed."
+    }
+  },
+  "route": {
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": ""
+  }
+}

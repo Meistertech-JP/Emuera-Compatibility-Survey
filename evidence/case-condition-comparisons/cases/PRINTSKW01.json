@@ -1,0 +1,127 @@
+{
+  "case_id": "PRINTSKW01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTSKW01/inputs/PRINTSKW01.ERB",
+        "sha256": "d691215acaa7513998354fffcdff81f611f6c1c834854dccea615058a2a4a35d",
+        "size": 157,
+        "role": "historical_fixture",
+        "destination": "ERB/PRINTSKW01.ERB"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTSKW01/inputs/inputs.txt",
+        "sha256": "1428be65ea403f988fc19974c4beeb56b324e802de8ddbd6c3022c0fd0ee60de",
+        "size": 5,
+        "role": "historical_input_tape",
+        "destination": "inputs.txt"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTSKW01/inputs/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "historical_config",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTSKW01/outputs/crops/01-native-wait-crop-PRINTSKW01-f3f56187.png",
+        "sha256": "f1ba8b1356654d2ff3573cc3ca7a262f9524364c8159018ebccfb9f6342ac8eb",
+        "size": 999,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTSKW01/outputs/crops/02-native-printvkw-crop-isolated-PRINTSKW01-f3f56187.png",
+        "sha256": "ba0778418fca3243ab819058b7b64d46dbacfb325d8aa01b217a6642f11b39b1",
+        "size": 1271,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTSKW01/outputs/crops/03-native-wait-crop-PRINTSKW01-38414da4.png",
+        "sha256": "f1ba8b1356654d2ff3573cc3ca7a262f9524364c8159018ebccfb9f6342ac8eb",
+        "size": 999,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTSKW01/outputs/crops/04-native-printvkw-crop-isolated-PRINTSKW01-38414da4.png",
+        "sha256": "ba0778418fca3243ab819058b7b64d46dbacfb325d8aa01b217a6642f11b39b1",
+        "size": 1271,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTSKW01/outputs/PyEmuera.stdout.bin",
+        "sha256": "9031290e5d4ad6345cd951fad95a44efddc8f97fc6d033cd354e731154cc0b05",
+        "size": 45,
+        "role": "historical_cli_output"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTSKW01/outputs/PyEmuera.stderr.bin",
+        "sha256": "1eb86e468e1b25f19de11b2e6a1ab4ebb35ce20d78dcee43957cd40bb527079f",
+        "size": 151,
+        "role": "historical_cli_diagnostic"
+      }
+    ],
+    "flags": [],
+    "options": [
+      "--debug",
+      "--inputs",
+      "inputs.txt",
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [],
+    "scope": "Two Native wait crops show the value line before the marker; post-Enter crops show the following marker. Py replay exits 0 and prints corresponding value/marker lines. Native comparison is visual only.",
+    "limitations": "One string literal under FORCEKANA 0 and Enter wait/resume. No Native byte-output comparison or natural exit observation. Later explicit INPUT is harness control. Other values, modes, errors and keys remain open.",
+    "comparison": {
+      "selected_after_input_markers": [
+        "あアｱ A",
+        "<PRINTSKW_END>"
+      ],
+      "native_source": "archived screen crops and original scoped comparison"
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T22:02:33.272876+00:00",
+        "finished_utc": "2026-11-28T22:02:33.680511+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9031290e5d4ad6345cd951fad95a44efddc8f97fc6d033cd354e731154cc0b05.bin",
+            "sha256": "9031290e5d4ad6345cd951fad95a44efddc8f97fc6d033cd354e731154cc0b05",
+            "size": 45
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/1eb86e468e1b25f19de11b2e6a1ab4ebb35ce20d78dcee43957cd40bb527079f.bin",
+            "sha256": "1eb86e468e1b25f19de11b2e6a1ab4ebb35ce20d78dcee43957cd40bb527079f",
+            "size": 151
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T22:02:33.680511+00:00",
+        "finished_utc": "2026-11-28T22:02:34.131644+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9031290e5d4ad6345cd951fad95a44efddc8f97fc6d033cd354e731154cc0b05.bin",
+            "sha256": "9031290e5d4ad6345cd951fad95a44efddc8f97fc6d033cd354e731154cc0b05",
+            "size": 45
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9702f75a2d77c931f808085f81d790b3fed0f9a65cd317567e10faaa5f31238e.bin",
+            "sha256": "9702f75a2d77c931f808085f81d790b3fed0f9a65cd317567e10faaa5f31238e",
+            "size": 45
+          }
+        }
+      }
+    }
+  }
+}

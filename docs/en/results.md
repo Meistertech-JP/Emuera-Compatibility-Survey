@@ -8,7 +8,13 @@ The [offline validation guide](offline-validation.md) provides commands and scop
 
 The [bounded saved-observation lookup](../../differences/saved-observation-lookup-20261117/README.md#english) searches recorded values, cases, and references for 129 selected typed items, including the status of items without a case-specific field.
 
-The [records for 486 cases](../../evidence/case-observation-recovery-20261117/README.md) can be searched by case ID or target. Of these, 95 have saved observation descriptions in the `recovered` field; that field is empty for the remaining 391. The original raw files and source records are not included, so the included records alone support only limited independent verification of the historical executions.
+The [records for 486 cases](../../evidence/case-observation-recovery-20261117/README.md) can be searched by case ID or target. Of these, 95 have saved observation descriptions in the `recovered` field; that field is empty for the remaining 391. A case with an empty excerpt in this index can still have original logs in another evidence bundle.
+
+For five division, remainder and square-root cases, the [arithmetic diagnostic records](../../evidence/arithmetic-diagnostics-20261124/cases.json) link the ERB input, Native log and public engine stdout and stderr. Search the main scenarios by case ID in the [HTML browser](../survey-browser.html), open “Additional saved results”, then “Output, diagnostics, and captures” to read each log.
+
+[Four MONEYSTR format-error cases](../../evidence/money-format-diagnostics-20261124/cases.json) cover both expression and statement calls with prefix and suffix currency labels. Each case includes its ERB, replacement CSV, argument evaluation order, two Native logs, and public 3.0.0 stdout and stderr. Destination values after the error were unobserved.
+
+[Three character-creation errors](../../evidence/character-add-diagnostics-20261124/cases.json) show the original inputs, repeated Native logs and public 3.0.0 output for an invalid caller, a missing argument and an undefined SP character template.
 
 The [four saved STRFINDU boundary observations](strfindu-boundary.md) describe the selected inputs and saved results. The original fixtures and raw output are not included.
 
@@ -86,3 +92,9 @@ The [adapter coverage record](../../evidence/legacy226-adapter-index-20261118/RE
 The [historical acceptance mapping](../../evidence/legacy-acceptance-269-20261117/README.md) uses a different selection criterion. For 269 targets with no `current_acceptance` field in the final ledger it identifies historical references for 205 and leaves 64 unidentified. The [selected default-color, display-state and operator observations](../../evidence/legacy50-selected-observations-20261117/README.md) provide later conditions and values for 27 targets. The original acceptance records for those targets remain unavailable in this selection.
 
 For current availability, consult the legacy locator and [individual evidence review](../../evidence/legacy226-restored/README.md). Non-inclusion fields in older projections describe that projection date. The 978 added records include acceptance and comparison records, Native/PyEmuera logs, and inputs with their dependencies. Original verdicts and current publication availability remain separate attributes.
+
+## Standard output and diagnostics from PyEmuera 3.0.0
+
+For 20 cases, the browser shows the original stdout and stderr separately. For example, stdout for `ADDCHARA_NOARGS_20261113` records the character count before the command, and stderr identifies the stopping line and diagnostic. In the index, `path` points to the included file relative to the index and `source_run` identifies the run directory in the frozen survey. Each stream has an encoding and SHA-256 digest. [Index of the 20 cases](../../evidence/py300-counterpart-streams-20261124/cases.json)
+
+All 486 cases in the saved-observation index now have observations from both engines. For 22 cases, the native evidence is a crop of the original Emuera window. For example, ORDER02 shows RIGHT_CALLED followed by a division-by-zero diagnostic on line 3. A crop establishes what was visible within its frame. [Native screen captures](../../evidence/native-screen-counterparts-20261124/cases.json)

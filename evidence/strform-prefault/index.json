@@ -1,0 +1,206 @@
+{
+  "scope": "テンプレートを返す関数内で読み戻しを追加。計測後も元のゼロ除算で停止します。この観測で扱うのは停止前にERBから得られる値です。元ケースの判定はそのままです。\nThe derived fixture reads the display inside the template supplier. Execution then reaches the original division-by-zero error. Only pre-fault ERB observations are compared. The historical verdict is preserved.",
+  "base_survey_sha256": "3b5a7305dec83e2b06f4b4fe396b19630217049d93e1c5ebfe3310f51c44fe9f",
+  "cases": {
+    "STRFORM_INTERP_20261116_SUPPLIER_E": {
+      "historical_verdict": "different_scoped",
+      "preview": "テンプレートを返す関数内で読み戻しを追加。計測後も元のゼロ除算で停止します。この観測で扱うのは停止前にERBから得られる値です。元ケースの判定はそのままです。\nThe derived fixture reads the display inside the template supplier. Execution then reaches the original division-by-zero error. Only pre-fault ERB observations are compared. The historical verdict is preserved.\n\nEmuera1824+v24\nSFO121 LC=1 LEN=33 EQ=1 FIND=18 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nSFO121 LC=1 LEN=33 EQ=1 FIND=18 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSFO121 LC=1 LEN=33 EQ=1 FIND=18 POP=0 PE=1 A=1 B=1 KEPT=1",
+      "files": [
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_E/MAIN.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "b86c235e33306597635f4462f8feaf1ff07463b1494f4c7eeca39b577896b296",
+          "size": 1768
+        },
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_E/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_E/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "30405ee8673500f7f11efbdeca3f2eda4bde33ee3c8f9e536074cfda9c4c75e2",
+          "size": 666
+        },
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_E/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "851ef9cd28338d4d8526baa528fb155ec2fe755fa6b41a90c6d4de36bed24c6a",
+          "size": 250
+        },
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_E/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "718a1f0e7ea70ff694ec5d7ea5332f422d47fc0ee06a9a908b7fc658ab2bff0b",
+          "size": 219
+        },
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_E/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "851ef9cd28338d4d8526baa528fb155ec2fe755fa6b41a90c6d4de36bed24c6a",
+          "size": 250
+        },
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_E/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "718a1f0e7ea70ff694ec5d7ea5332f422d47fc0ee06a9a908b7fc658ab2bff0b",
+          "size": 219
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 33,
+            "equals": 1,
+            "search_index": 18,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "after_target_marker_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 33,
+            "equals": 1,
+            "search_index": 18,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "after_target_marker_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 33,
+            "equals": 1,
+            "search_index": 18,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "after_target_marker_reached": false
+        }
+      },
+      "original_fixture_sha256": "ff09e586dcca2e66e2c7af5a338ae6348452c926340bc1bb4a9471a4d5e88571",
+      "target_line": 53
+    },
+    "STRFORM_INTERP_20261116_SUPPLIER_M": {
+      "historical_verdict": "different_scoped",
+      "preview": "テンプレートを返す関数内で読み戻しを追加。計測後も元のゼロ除算で停止します。この観測で扱うのは停止前にERBから得られる値です。元ケースの判定はそのままです。\nThe derived fixture reads the display inside the template supplier. Execution then reaches the original division-by-zero error. Only pre-fault ERB observations are compared. The historical verdict is preserved.\n\nEmuera1824+v24\nSFO121 LC=1 LEN=33 EQ=1 FIND=18 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.0.0\nSFO121 LC=1 LEN=33 EQ=1 FIND=18 POP=0 PE=1 A=1 B=1 KEPT=1\n\nPyEmuera 3.1.0.dev1\nSFO121 LC=1 LEN=33 EQ=1 FIND=18 POP=0 PE=1 A=1 B=1 KEPT=1",
+      "files": [
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_M/MAIN.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "c5e71748190c8c35744b908e2fc0e1fb967539a6c5ea1494d1e87c935ec4a593",
+          "size": 1758
+        },
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_M/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_M/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "25fb09cbcac656e0d936a2c1c1b1e51dda30c1b6aba5eceb25abdd1f77a15872",
+          "size": 666
+        },
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_M/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "851ef9cd28338d4d8526baa528fb155ec2fe755fa6b41a90c6d4de36bed24c6a",
+          "size": 250
+        },
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_M/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "7e51c37a9df0302d7f435c28cefe57fd17f8a70a7efa6e6c53010f6426319949",
+          "size": 219
+        },
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_M/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "851ef9cd28338d4d8526baa528fb155ec2fe755fa6b41a90c6d4de36bed24c6a",
+          "size": 250
+        },
+        {
+          "path": "evidence/strform-prefault/STRFORM_INTERP_20261116_SUPPLIER_M/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "7e51c37a9df0302d7f435c28cefe57fd17f8a70a7efa6e6c53010f6426319949",
+          "size": 219
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 33,
+            "equals": 1,
+            "search_index": 18,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "after_target_marker_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 33,
+            "equals": 1,
+            "search_index": 18,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "after_target_marker_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 33,
+            "equals": 1,
+            "search_index": 18,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 1,
+            "argument_order": 1,
+            "destinations_preserved": 1
+          },
+          "after_target_marker_reached": false
+        }
+      },
+      "original_fixture_sha256": "6a89bcbf05ada5dd4a18146fbeb622bbf386ef9b1725d907fc2d5046cbdf8d90",
+      "target_line": 53
+    }
+  }
+}

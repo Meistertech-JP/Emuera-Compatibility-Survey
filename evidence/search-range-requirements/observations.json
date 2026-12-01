@@ -1,0 +1,1015 @@
+{
+  "requirements": {
+    "REQ1718": {
+      "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTEXPR",
+      "case_record": "evidence/case-condition-comparisons/cases/ARRAYSEARCHINVOKE_FINDELEMENTEXPR.json",
+      "typed_key": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT"
+      },
+      "original_text_sha256": "f2893797c044ff81f144b64ffa97254da656725ab0210f72bebd87a2757bc87a",
+      "historical_verdict": "different_scoped",
+      "fixture": "evidence/arraysearchinvoke-original-historical/shared/inputs/SEARCHBOUND01.ERB",
+      "inputs": [
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/inputs/SEARCHBOUND01.ERB",
+          "sha256": "e82929109bf3a172a71da261f4f9800f10585d9c99030b3509bff411e232289b",
+          "size": 16527,
+          "role": "exact historical ERB fixture",
+          "destination": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164,
+          "role": "exact historical runtime config",
+          "destination": "emuera.config"
+        }
+      ],
+      "native_logs": [
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/outputs/Emuera/native-01/emuera.log",
+          "sha256": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+          "size": 4802,
+          "role": "original Native OUTPUTLOG"
+        },
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/outputs/Emuera/native-02/emuera.log",
+          "sha256": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+          "size": 4802,
+          "role": "original Native OUTPUTLOG"
+        }
+      ],
+      "cli_runs": {
+        "public": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/867feb54cba7743f8c0c98d3f2d86ac829c2f6f0746282901af9c3970018f9a5.bin",
+            "sha256": "867feb54cba7743f8c0c98d3f2d86ac829c2f6f0746282901af9c3970018f9a5",
+            "size": 2458
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        },
+        "candidate": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/7004df36b1a9bd50a99811b1a782fb5bbc80c4d6c53647d99a00be492c0f4480.bin",
+            "sha256": "7004df36b1a9bd50a99811b1a782fb5bbc80c4d6c53647d99a00be492c0f4480",
+            "size": 2458
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        }
+      },
+      "conditions": [
+        {
+          "marker": "ARRAY12",
+          "fixture_line": 156,
+          "call": "RESULT=FINDELEMENT(D:ZZH12X1(),ZZH12X2(),ZZH12X3(),ZZH12X4())",
+          "native": "ARRAY12 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY12 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY12 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY14",
+          "fixture_line": 180,
+          "call": "RESULT=FINDELEMENT(D:ZZH14X1(),ZZH14X2(),ZZH14X3(),ZZH14X4())",
+          "native": "ARRAY14 INT=1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY14 INT=1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY14 INT=1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY16",
+          "fixture_line": 204,
+          "call": "RESULT=FINDELEMENT(D:ZZH16X1(),ZZH16X2(),ZZH16X3(),ZZH16X4())",
+          "native": "ARRAY16 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY16 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY16 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY18",
+          "fixture_line": 228,
+          "call": "RESULT=FINDELEMENT(D:ZZH18X1(),ZZH18X2(),ZZH18X3(),ZZH18X4())",
+          "native": "ARRAY18 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY18 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY18 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY20",
+          "fixture_line": 252,
+          "call": "RESULT=FINDELEMENT(D:ZZH20X1(),ZZH20X2(),ZZH20X3(),ZZH20X4())",
+          "native": "ARRAY20 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY20 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY20 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY22",
+          "fixture_line": 276,
+          "call": "RESULT=FINDELEMENT(D:ZZH22X1(),ZZH22X2(),ZZH22X3(),ZZH22X4())",
+          "native": "ARRAY22 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY22 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY22 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        }
+      ],
+      "continuation_marker": "DONE"
+    },
+    "REQ1733": {
+      "case_id": "ARRAYRANGEINVOKE_INRANGEARRAYEXPR",
+      "case_record": "evidence/case-condition-comparisons/cases/ARRAYRANGEINVOKE_INRANGEARRAYEXPR.json",
+      "typed_key": {
+        "kind": "expression_function",
+        "name": "INRANGEARRAY"
+      },
+      "original_text_sha256": "f2893797c044ff81f144b64ffa97254da656725ab0210f72bebd87a2757bc87a",
+      "historical_verdict": "different_scoped",
+      "fixture": "evidence/array-range-invocation-original-historical/inputs/f4621b5ddd44a7f559b34e71dfd3a65e2d9cd7dfdfa6a2102135f0444fbcae9d/SEARCHBOUND01.ERB",
+      "inputs": [
+        {
+          "path": "evidence/array-range-invocation-original-historical/inputs/f4621b5ddd44a7f559b34e71dfd3a65e2d9cd7dfdfa6a2102135f0444fbcae9d/SEARCHBOUND01.ERB",
+          "sha256": "f4621b5ddd44a7f559b34e71dfd3a65e2d9cd7dfdfa6a2102135f0444fbcae9d"
+        },
+        {
+          "path": "evidence/array-range-invocation-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ],
+      "native_logs": [
+        {
+          "path": "evidence/array-range-invocation-original-historical/ARRAYRANGEINVOKE_INRANGEARRAYEXPR/native.log",
+          "sha256": "16a6763e03fb11cc1e5f5e47dccd4d3e9aa4a8a1523e671a1067d5dc1985c582",
+          "encoding": "utf-16"
+        }
+      ],
+      "cli_runs": {
+        "public": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/65a284143f62db592f1cd8d5d55740186dafbcb505d0601ac88009e517cbf18d.bin",
+            "sha256": "65a284143f62db592f1cd8d5d55740186dafbcb505d0601ac88009e517cbf18d",
+            "size": 1142
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        },
+        "candidate": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/30425d9f386a8979ace423e00a5e9a0ee68007bd2747387ab94827ff7beafb09.bin",
+            "sha256": "30425d9f386a8979ace423e00a5e9a0ee68007bd2747387ab94827ff7beafb09",
+            "size": 1142
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        }
+      },
+      "conditions": [
+        {
+          "marker": "ARRAY0",
+          "fixture_line": 12,
+          "call": "RESULT=INRANGEARRAY(D:ZZH0X1(),ZZH0X2(),ZZH0X3(),ZZH0X4(),ZZH0X5())",
+          "native": "ARRAY0 INT=3 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY0 INT=6 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY0 INT=3 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY2",
+          "fixture_line": 36,
+          "call": "RESULT=INRANGEARRAY(D:ZZH2X1(),ZZH2X2(),ZZH2X3(),ZZH2X4(),ZZH2X5())",
+          "native": "ARRAY2 INT=6 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY2 INT=6 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY2 INT=6 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY4",
+          "fixture_line": 60,
+          "call": "RESULT=INRANGEARRAY(D:ZZH4X1(),ZZH4X2(),ZZH4X3(),ZZH4X4(),ZZH4X5())",
+          "native": "ARRAY4 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY4 INT=3 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY4 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY6",
+          "fixture_line": 84,
+          "call": "RESULT=INRANGEARRAY(D:ZZH6X1(),ZZH6X2(),ZZH6X3(),ZZH6X4(),ZZH6X5())",
+          "native": "ARRAY6 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY6 INT=0 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY6 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY8",
+          "fixture_line": 108,
+          "call": "RESULT=INRANGEARRAY(D:ZZH8X1(),ZZH8X2(),ZZH8X3(),ZZH8X4(),ZZH8X5())",
+          "native": "ARRAY8 INT=2 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY8 INT=2 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY8 INT=2 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY10",
+          "fixture_line": 132,
+          "call": "RESULT=INRANGEARRAY(D:ZZH10X1(),ZZH10X2(),ZZH10X3(),ZZH10X4(),ZZH10X5())",
+          "native": "ARRAY10 INT=3 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY10 INT=3 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY10 INT=3 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY12",
+          "fixture_line": 156,
+          "call": "RESULT=INRANGEARRAY(D:ZZH12X1(),ZZH12X2(),ZZH12X3(),ZZH12X4(),ZZH12X5())",
+          "native": "ARRAY12 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY12 INT=0 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY12 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY14",
+          "fixture_line": 180,
+          "call": "RESULT=INRANGEARRAY(D:ZZH14X1(),ZZH14X2(),ZZH14X3(),ZZH14X4(),ZZH14X5())",
+          "native": "ARRAY14 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY14 INT=0 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY14 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        }
+      ],
+      "continuation_marker": "DONE"
+    },
+    "REQ2428": {
+      "case_id": "ARRAYSEARCHINVOKE_MATCHCMD",
+      "case_record": "evidence/case-condition-comparisons/cases/ARRAYSEARCHINVOKE_MATCHCMD.json",
+      "typed_key": {
+        "kind": "method_as_command",
+        "name": "MATCH"
+      },
+      "original_text_sha256": "f2893797c044ff81f144b64ffa97254da656725ab0210f72bebd87a2757bc87a",
+      "historical_verdict": "different_scoped",
+      "fixture": "evidence/arraysearchinvoke-original-historical/shared/inputs/SEARCHBOUND01.ERB",
+      "inputs": [
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/inputs/SEARCHBOUND01.ERB",
+          "sha256": "e82929109bf3a172a71da261f4f9800f10585d9c99030b3509bff411e232289b",
+          "size": 16527,
+          "role": "exact historical ERB fixture",
+          "destination": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164,
+          "role": "exact historical runtime config",
+          "destination": "emuera.config"
+        }
+      ],
+      "native_logs": [
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/outputs/Emuera/native-01/emuera.log",
+          "sha256": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+          "size": 4802,
+          "role": "original Native OUTPUTLOG"
+        },
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/outputs/Emuera/native-02/emuera.log",
+          "sha256": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+          "size": 4802,
+          "role": "original Native OUTPUTLOG"
+        }
+      ],
+      "cli_runs": {
+        "public": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/867feb54cba7743f8c0c98d3f2d86ac829c2f6f0746282901af9c3970018f9a5.bin",
+            "sha256": "867feb54cba7743f8c0c98d3f2d86ac829c2f6f0746282901af9c3970018f9a5",
+            "size": 2458
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        },
+        "candidate": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/7004df36b1a9bd50a99811b1a782fb5bbc80c4d6c53647d99a00be492c0f4480.bin",
+            "sha256": "7004df36b1a9bd50a99811b1a782fb5bbc80c4d6c53647d99a00be492c0f4480",
+            "size": 2458
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        }
+      },
+      "conditions": [
+        {
+          "marker": "ARRAY1",
+          "fixture_line": 24,
+          "call": "MATCH D:ZZH1X1(),ZZH1X2(),ZZH1X3(),ZZH1X4()",
+          "native": "ARRAY1 INT=3 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY1 INT=3 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY1 INT=3 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY3",
+          "fixture_line": 48,
+          "call": "MATCH D:ZZH3X1(),ZZH3X2(),ZZH3X3(),ZZH3X4()",
+          "native": "ARRAY3 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY3 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY3 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY5",
+          "fixture_line": 72,
+          "call": "MATCH D:ZZH5X1(),ZZH5X2(),ZZH5X3(),ZZH5X4()",
+          "native": "ARRAY5 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY5 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY5 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY7",
+          "fixture_line": 96,
+          "call": "MATCH D:ZZH7X1(),ZZH7X2(),ZZH7X3(),ZZH7X4()",
+          "native": "ARRAY7 INT=1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY7 INT=1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY7 INT=1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY9",
+          "fixture_line": 120,
+          "call": "MATCH D:ZZH9X1(),ZZH9X2(),ZZH9X3(),ZZH9X4()",
+          "native": "ARRAY9 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY9 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY9 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY11",
+          "fixture_line": 144,
+          "call": "MATCH D:ZZH11X1(),ZZH11X2(),ZZH11X3(),ZZH11X4()",
+          "native": "ARRAY11 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY11 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY11 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        }
+      ],
+      "continuation_marker": "DONE"
+    },
+    "REQ2493": {
+      "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTCMD",
+      "case_record": "evidence/case-condition-comparisons/cases/ARRAYSEARCHINVOKE_FINDELEMENTCMD.json",
+      "typed_key": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT"
+      },
+      "original_text_sha256": "f2893797c044ff81f144b64ffa97254da656725ab0210f72bebd87a2757bc87a",
+      "historical_verdict": "different_scoped",
+      "fixture": "evidence/arraysearchinvoke-original-historical/shared/inputs/SEARCHBOUND01.ERB",
+      "inputs": [
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/inputs/SEARCHBOUND01.ERB",
+          "sha256": "e82929109bf3a172a71da261f4f9800f10585d9c99030b3509bff411e232289b",
+          "size": 16527,
+          "role": "exact historical ERB fixture",
+          "destination": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164,
+          "role": "exact historical runtime config",
+          "destination": "emuera.config"
+        }
+      ],
+      "native_logs": [
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/outputs/Emuera/native-01/emuera.log",
+          "sha256": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+          "size": 4802,
+          "role": "original Native OUTPUTLOG"
+        },
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/outputs/Emuera/native-02/emuera.log",
+          "sha256": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+          "size": 4802,
+          "role": "original Native OUTPUTLOG"
+        }
+      ],
+      "cli_runs": {
+        "public": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/867feb54cba7743f8c0c98d3f2d86ac829c2f6f0746282901af9c3970018f9a5.bin",
+            "sha256": "867feb54cba7743f8c0c98d3f2d86ac829c2f6f0746282901af9c3970018f9a5",
+            "size": 2458
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        },
+        "candidate": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/7004df36b1a9bd50a99811b1a782fb5bbc80c4d6c53647d99a00be492c0f4480.bin",
+            "sha256": "7004df36b1a9bd50a99811b1a782fb5bbc80c4d6c53647d99a00be492c0f4480",
+            "size": 2458
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        }
+      },
+      "conditions": [
+        {
+          "marker": "ARRAY13",
+          "fixture_line": 168,
+          "call": "FINDELEMENT D:ZZH13X1(),ZZH13X2(),ZZH13X3(),ZZH13X4()",
+          "native": "ARRAY13 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY13 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY13 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY15",
+          "fixture_line": 192,
+          "call": "FINDELEMENT D:ZZH15X1(),ZZH15X2(),ZZH15X3(),ZZH15X4()",
+          "native": "ARRAY15 INT=1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY15 INT=1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY15 INT=1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY17",
+          "fixture_line": 216,
+          "call": "FINDELEMENT D:ZZH17X1(),ZZH17X2(),ZZH17X3(),ZZH17X4()",
+          "native": "ARRAY17 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY17 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY17 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY19",
+          "fixture_line": 240,
+          "call": "FINDELEMENT D:ZZH19X1(),ZZH19X2(),ZZH19X3(),ZZH19X4()",
+          "native": "ARRAY19 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY19 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY19 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY21",
+          "fixture_line": 264,
+          "call": "FINDELEMENT D:ZZH21X1(),ZZH21X2(),ZZH21X3(),ZZH21X4()",
+          "native": "ARRAY21 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY21 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY21 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY23",
+          "fixture_line": 288,
+          "call": "FINDELEMENT D:ZZH23X1(),ZZH23X2(),ZZH23X3(),ZZH23X4()",
+          "native": "ARRAY23 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY23 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY23 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        }
+      ],
+      "continuation_marker": "DONE"
+    },
+    "REQ2498": {
+      "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTCMD",
+      "case_record": "evidence/case-condition-comparisons/cases/ARRAYSEARCHINVOKE_FINDLASTELEMENTCMD.json",
+      "typed_key": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT"
+      },
+      "original_text_sha256": "f2893797c044ff81f144b64ffa97254da656725ab0210f72bebd87a2757bc87a",
+      "historical_verdict": "different_scoped",
+      "fixture": "evidence/arraysearchinvoke-original-historical/shared/inputs/SEARCHBOUND01.ERB",
+      "inputs": [
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/inputs/SEARCHBOUND01.ERB",
+          "sha256": "e82929109bf3a172a71da261f4f9800f10585d9c99030b3509bff411e232289b",
+          "size": 16527,
+          "role": "exact historical ERB fixture",
+          "destination": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164,
+          "role": "exact historical runtime config",
+          "destination": "emuera.config"
+        }
+      ],
+      "native_logs": [
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/outputs/Emuera/native-01/emuera.log",
+          "sha256": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+          "size": 4802,
+          "role": "original Native OUTPUTLOG"
+        },
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/outputs/Emuera/native-02/emuera.log",
+          "sha256": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+          "size": 4802,
+          "role": "original Native OUTPUTLOG"
+        }
+      ],
+      "cli_runs": {
+        "public": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/867feb54cba7743f8c0c98d3f2d86ac829c2f6f0746282901af9c3970018f9a5.bin",
+            "sha256": "867feb54cba7743f8c0c98d3f2d86ac829c2f6f0746282901af9c3970018f9a5",
+            "size": 2458
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        },
+        "candidate": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/7004df36b1a9bd50a99811b1a782fb5bbc80c4d6c53647d99a00be492c0f4480.bin",
+            "sha256": "7004df36b1a9bd50a99811b1a782fb5bbc80c4d6c53647d99a00be492c0f4480",
+            "size": 2458
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        }
+      },
+      "conditions": [
+        {
+          "marker": "ARRAY25",
+          "fixture_line": 312,
+          "call": "FINDLASTELEMENT D:ZZH25X1(),ZZH25X2(),ZZH25X3(),ZZH25X4()",
+          "native": "ARRAY25 INT=4 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY25 INT=4 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY25 INT=4 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY27",
+          "fixture_line": 336,
+          "call": "FINDLASTELEMENT D:ZZH27X1(),ZZH27X2(),ZZH27X3(),ZZH27X4()",
+          "native": "ARRAY27 INT=5 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY27 INT=5 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY27 INT=5 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY29",
+          "fixture_line": 360,
+          "call": "FINDLASTELEMENT D:ZZH29X1(),ZZH29X2(),ZZH29X3(),ZZH29X4()",
+          "native": "ARRAY29 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY29 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY29 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY31",
+          "fixture_line": 384,
+          "call": "FINDLASTELEMENT D:ZZH31X1(),ZZH31X2(),ZZH31X3(),ZZH31X4()",
+          "native": "ARRAY31 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY31 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY31 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY33",
+          "fixture_line": 408,
+          "call": "FINDLASTELEMENT D:ZZH33X1(),ZZH33X2(),ZZH33X3(),ZZH33X4()",
+          "native": "ARRAY33 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY33 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY33 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY35",
+          "fixture_line": 432,
+          "call": "FINDLASTELEMENT D:ZZH35X1(),ZZH35X2(),ZZH35X3(),ZZH35X4()",
+          "native": "ARRAY35 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "public": "ARRAY35 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY35 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        }
+      ],
+      "continuation_marker": "DONE"
+    },
+    "REQ2508": {
+      "case_id": "ARRAYRANGEINVOKE_INRANGEARRAYCMD",
+      "case_record": "evidence/case-condition-comparisons/cases/ARRAYRANGEINVOKE_INRANGEARRAYCMD.json",
+      "typed_key": {
+        "kind": "method_as_command",
+        "name": "INRANGEARRAY"
+      },
+      "original_text_sha256": "f2893797c044ff81f144b64ffa97254da656725ab0210f72bebd87a2757bc87a",
+      "historical_verdict": "different_scoped",
+      "fixture": "evidence/array-range-invocation-original-historical/inputs/f4621b5ddd44a7f559b34e71dfd3a65e2d9cd7dfdfa6a2102135f0444fbcae9d/SEARCHBOUND01.ERB",
+      "inputs": [
+        {
+          "path": "evidence/array-range-invocation-original-historical/inputs/f4621b5ddd44a7f559b34e71dfd3a65e2d9cd7dfdfa6a2102135f0444fbcae9d/SEARCHBOUND01.ERB",
+          "sha256": "f4621b5ddd44a7f559b34e71dfd3a65e2d9cd7dfdfa6a2102135f0444fbcae9d"
+        },
+        {
+          "path": "evidence/array-range-invocation-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ],
+      "native_logs": [
+        {
+          "path": "evidence/array-range-invocation-original-historical/ARRAYRANGEINVOKE_INRANGEARRAYCMD/native.log",
+          "sha256": "16a6763e03fb11cc1e5f5e47dccd4d3e9aa4a8a1523e671a1067d5dc1985c582",
+          "encoding": "utf-16"
+        }
+      ],
+      "cli_runs": {
+        "public": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/65a284143f62db592f1cd8d5d55740186dafbcb505d0601ac88009e517cbf18d.bin",
+            "sha256": "65a284143f62db592f1cd8d5d55740186dafbcb505d0601ac88009e517cbf18d",
+            "size": 1142
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        },
+        "candidate": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/30425d9f386a8979ace423e00a5e9a0ee68007bd2747387ab94827ff7beafb09.bin",
+            "sha256": "30425d9f386a8979ace423e00a5e9a0ee68007bd2747387ab94827ff7beafb09",
+            "size": 1142
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        }
+      },
+      "conditions": [
+        {
+          "marker": "ARRAY1",
+          "fixture_line": 24,
+          "call": "INRANGEARRAY D:ZZH1X1(),ZZH1X2(),ZZH1X3(),ZZH1X4(),ZZH1X5()",
+          "native": "ARRAY1 INT=3 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY1 INT=6 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY1 INT=3 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY3",
+          "fixture_line": 48,
+          "call": "INRANGEARRAY D:ZZH3X1(),ZZH3X2(),ZZH3X3(),ZZH3X4(),ZZH3X5()",
+          "native": "ARRAY3 INT=6 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY3 INT=6 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY3 INT=6 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY5",
+          "fixture_line": 72,
+          "call": "INRANGEARRAY D:ZZH5X1(),ZZH5X2(),ZZH5X3(),ZZH5X4(),ZZH5X5()",
+          "native": "ARRAY5 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY5 INT=3 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY5 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY7",
+          "fixture_line": 96,
+          "call": "INRANGEARRAY D:ZZH7X1(),ZZH7X2(),ZZH7X3(),ZZH7X4(),ZZH7X5()",
+          "native": "ARRAY7 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY7 INT=0 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY7 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY9",
+          "fixture_line": 120,
+          "call": "INRANGEARRAY D:ZZH9X1(),ZZH9X2(),ZZH9X3(),ZZH9X4(),ZZH9X5()",
+          "native": "ARRAY9 INT=2 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY9 INT=2 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY9 INT=2 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY11",
+          "fixture_line": 144,
+          "call": "INRANGEARRAY D:ZZH11X1(),ZZH11X2(),ZZH11X3(),ZZH11X4(),ZZH11X5()",
+          "native": "ARRAY11 INT=3 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY11 INT=3 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY11 INT=3 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY13",
+          "fixture_line": 168,
+          "call": "INRANGEARRAY D:ZZH13X1(),ZZH13X2(),ZZH13X3(),ZZH13X4(),ZZH13X5()",
+          "native": "ARRAY13 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY13 INT=0 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY13 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        },
+        {
+          "marker": "ARRAY15",
+          "fixture_line": 192,
+          "call": "INRANGEARRAY D:ZZH15X1(),ZZH15X2(),ZZH15X3(),ZZH15X4(),ZZH15X5()",
+          "native": "ARRAY15 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "public": "ARRAY15 INT=0 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "candidate": "ARRAY15 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        }
+      ],
+      "continuation_marker": "DONE"
+    },
+    "REQ2548": {
+      "case_id": "STRINGINVOKE_STRFINDCMD",
+      "case_record": "evidence/case-condition-comparisons/cases/STRINGINVOKE_STRFINDCMD.json",
+      "typed_key": {
+        "kind": "method_as_command",
+        "name": "STRFIND"
+      },
+      "original_text_sha256": "f2893797c044ff81f144b64ffa97254da656725ab0210f72bebd87a2757bc87a",
+      "historical_verdict": "different_scoped",
+      "fixture": "evidence/stringinvoke-substringexpr-original-historical/shared/input/SEARCHBOUND01.ERB",
+      "inputs": [
+        {
+          "file": "shared/input/SEARCHBOUND01.ERB",
+          "sha256": "9b991786a83c8306f6872f14021e7f403c849ecf3c5ea5d0e3bc3c288f6b293c",
+          "role": "exact shared historical fixture",
+          "archived_member_names": [
+            "evidence/string-invocation-20261113-157/native-01/ERB/SEARCHBOUND01.ERB"
+          ],
+          "path": "evidence/stringinvoke-substringexpr-original-historical/shared/input/SEARCHBOUND01.ERB"
+        },
+        {
+          "file": "shared/input/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact shared historical configuration",
+          "archived_member_names": [
+            "evidence/string-invocation-20261113-157/native-01/emuera.config"
+          ],
+          "path": "evidence/stringinvoke-substringexpr-original-historical/shared/input/emuera.config"
+        }
+      ],
+      "native_logs": [
+        {
+          "file": "shared/output/native-01/emuera.log",
+          "sha256": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939",
+          "role": "original Native OUTPUTLOG",
+          "archived_member_names": [
+            "evidence/string-invocation-20261113-157/native-01/emuera.log"
+          ],
+          "path": "evidence/stringinvoke-substringexpr-original-historical/shared/output/native-01/emuera.log"
+        },
+        {
+          "file": "shared/output/native-02/emuera.log",
+          "sha256": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939",
+          "role": "original Native OUTPUTLOG",
+          "archived_member_names": [
+            "evidence/string-invocation-20261113-157/native-02/emuera.log"
+          ],
+          "path": "evidence/stringinvoke-substringexpr-original-historical/shared/output/native-02/emuera.log"
+        }
+      ],
+      "cli_runs": {
+        "public": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/723127c049806e1f3a4555df8aef8bacb3680ae5ac0f872a3a7b83883f288e05.bin",
+            "sha256": "723127c049806e1f3a4555df8aef8bacb3680ae5ac0f872a3a7b83883f288e05"
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        },
+        "candidate": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/cffaea26b91358437e3015f063da0795f5f4414ac6d4e10825f841dcf1a8f55c.bin",
+            "sha256": "cffaea26b91358437e3015f063da0795f5f4414ac6d4e10825f841dcf1a8f55c"
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        }
+      },
+      "conditions": [
+        {
+          "marker": "STR29",
+          "fixture_line": 180,
+          "call": "STRFIND ZZH29X1(),ZZH29X2()",
+          "native": "STR29 INT=1 STR=[SENTINEL] COUNT=2 ORDER=12",
+          "public": "STR29 INT=1 STR=[SENTINEL] COUNT=2 ORDER=12",
+          "candidate": "STR29 INT=1 STR=[SENTINEL] COUNT=2 ORDER=12"
+        },
+        {
+          "marker": "STR31",
+          "fixture_line": 192,
+          "call": "STRFIND ZZH31X1(),ZZH31X2()",
+          "native": "STR31 INT=-1 STR=[SENTINEL] COUNT=2 ORDER=12",
+          "public": "STR31 INT=-1 STR=[SENTINEL] COUNT=2 ORDER=12",
+          "candidate": "STR31 INT=-1 STR=[SENTINEL] COUNT=2 ORDER=12"
+        },
+        {
+          "marker": "STR33",
+          "fixture_line": 204,
+          "call": "STRFIND ZZH33X1(),ZZH33X2(),ZZH33X3()",
+          "native": "STR33 INT=0 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "public": "STR33 INT=0 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "candidate": "STR33 INT=0 STR=[SENTINEL] COUNT=3 ORDER=123"
+        },
+        {
+          "marker": "STR35",
+          "fixture_line": 216,
+          "call": "STRFIND ZZH35X1(),ZZH35X2(),ZZH35X3()",
+          "native": "STR35 INT=-1 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "public": "STR35 INT=3 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "candidate": "STR35 INT=-1 STR=[SENTINEL] COUNT=3 ORDER=123"
+        },
+        {
+          "marker": "STR37",
+          "fixture_line": 228,
+          "call": "STRFIND ZZH37X1(),ZZH37X2(),ZZH37X3()",
+          "native": "STR37 INT=-1 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "public": "STR37 INT=0 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "candidate": "STR37 INT=-1 STR=[SENTINEL] COUNT=3 ORDER=123"
+        },
+        {
+          "marker": "STR39",
+          "fixture_line": 240,
+          "call": "STRFIND ZZH39X1(),ZZH39X2(),ZZH39X3()",
+          "native": "STR39 INT=3 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "public": "STR39 INT=3 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "candidate": "STR39 INT=3 STR=[SENTINEL] COUNT=3 ORDER=123"
+        }
+      ],
+      "continuation_marker": "DONE"
+    },
+    "REQ2553": {
+      "case_id": "STRINGINVOKE_STRFINDUCMD",
+      "case_record": "evidence/case-condition-comparisons/cases/STRINGINVOKE_STRFINDUCMD.json",
+      "typed_key": {
+        "kind": "method_as_command",
+        "name": "STRFINDU"
+      },
+      "original_text_sha256": "f2893797c044ff81f144b64ffa97254da656725ab0210f72bebd87a2757bc87a",
+      "historical_verdict": "different_scoped",
+      "fixture": "evidence/stringinvoke-substringexpr-original-historical/shared/input/SEARCHBOUND01.ERB",
+      "inputs": [
+        {
+          "file": "shared/input/SEARCHBOUND01.ERB",
+          "sha256": "9b991786a83c8306f6872f14021e7f403c849ecf3c5ea5d0e3bc3c288f6b293c",
+          "role": "exact shared historical fixture",
+          "archived_member_names": [
+            "evidence/string-invocation-20261113-157/native-01/ERB/SEARCHBOUND01.ERB"
+          ],
+          "path": "evidence/stringinvoke-substringexpr-original-historical/shared/input/SEARCHBOUND01.ERB"
+        },
+        {
+          "file": "shared/input/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact shared historical configuration",
+          "archived_member_names": [
+            "evidence/string-invocation-20261113-157/native-01/emuera.config"
+          ],
+          "path": "evidence/stringinvoke-substringexpr-original-historical/shared/input/emuera.config"
+        }
+      ],
+      "native_logs": [
+        {
+          "file": "shared/output/native-01/emuera.log",
+          "sha256": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939",
+          "role": "original Native OUTPUTLOG",
+          "archived_member_names": [
+            "evidence/string-invocation-20261113-157/native-01/emuera.log"
+          ],
+          "path": "evidence/stringinvoke-substringexpr-original-historical/shared/output/native-01/emuera.log"
+        },
+        {
+          "file": "shared/output/native-02/emuera.log",
+          "sha256": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939",
+          "role": "original Native OUTPUTLOG",
+          "archived_member_names": [
+            "evidence/string-invocation-20261113-157/native-02/emuera.log"
+          ],
+          "path": "evidence/stringinvoke-substringexpr-original-historical/shared/output/native-02/emuera.log"
+        }
+      ],
+      "cli_runs": {
+        "public": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/723127c049806e1f3a4555df8aef8bacb3680ae5ac0f872a3a7b83883f288e05.bin",
+            "sha256": "723127c049806e1f3a4555df8aef8bacb3680ae5ac0f872a3a7b83883f288e05"
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        },
+        "candidate": {
+          "exit_code": 0,
+          "stdout": {
+            "path": "evidence/case-condition-comparisons/streams/cffaea26b91358437e3015f063da0795f5f4414ac6d4e10825f841dcf1a8f55c.bin",
+            "sha256": "cffaea26b91358437e3015f063da0795f5f4414ac6d4e10825f841dcf1a8f55c"
+          },
+          "stderr": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        }
+      },
+      "conditions": [
+        {
+          "marker": "STR41",
+          "fixture_line": 252,
+          "call": "STRFINDU ZZH41X1(),ZZH41X2()",
+          "native": "STR41 INT=1 STR=[SENTINEL] COUNT=2 ORDER=12",
+          "public": "STR41 INT=1 STR=[SENTINEL] COUNT=2 ORDER=12",
+          "candidate": "STR41 INT=1 STR=[SENTINEL] COUNT=2 ORDER=12"
+        },
+        {
+          "marker": "STR43",
+          "fixture_line": 264,
+          "call": "STRFINDU ZZH43X1(),ZZH43X2()",
+          "native": "STR43 INT=-1 STR=[SENTINEL] COUNT=2 ORDER=12",
+          "public": "STR43 INT=-1 STR=[SENTINEL] COUNT=2 ORDER=12",
+          "candidate": "STR43 INT=-1 STR=[SENTINEL] COUNT=2 ORDER=12"
+        },
+        {
+          "marker": "STR45",
+          "fixture_line": 276,
+          "call": "STRFINDU ZZH45X1(),ZZH45X2(),ZZH45X3()",
+          "native": "STR45 INT=0 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "public": "STR45 INT=0 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "candidate": "STR45 INT=0 STR=[SENTINEL] COUNT=3 ORDER=123"
+        },
+        {
+          "marker": "STR47",
+          "fixture_line": 288,
+          "call": "STRFINDU ZZH47X1(),ZZH47X2(),ZZH47X3()",
+          "native": "STR47 INT=-1 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "public": "STR47 INT=3 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "candidate": "STR47 INT=-1 STR=[SENTINEL] COUNT=3 ORDER=123"
+        },
+        {
+          "marker": "STR49",
+          "fixture_line": 300,
+          "call": "STRFINDU ZZH49X1(),ZZH49X2(),ZZH49X3()",
+          "native": "STR49 INT=-1 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "public": "STR49 INT=0 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "candidate": "STR49 INT=-1 STR=[SENTINEL] COUNT=3 ORDER=123"
+        },
+        {
+          "marker": "STR51",
+          "fixture_line": 312,
+          "call": "STRFINDU ZZH51X1(),ZZH51X2(),ZZH51X3()",
+          "native": "STR51 INT=2 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "public": "STR51 INT=2 STR=[SENTINEL] COUNT=3 ORDER=123",
+          "candidate": "STR51 INT=2 STR=[SENTINEL] COUNT=3 ORDER=123"
+        }
+      ],
+      "continuation_marker": "DONE"
+    }
+  },
+  "asset_sha256": {
+    "evidence/case-condition-comparisons/cases/ARRAYSEARCHINVOKE_FINDELEMENTEXPR.json": "16f3148801b7ec80462648998c74085d884944c5067a08bd65d37293708ca86d",
+    "evidence/arraysearchinvoke-original-historical/shared/inputs/SEARCHBOUND01.ERB": "e82929109bf3a172a71da261f4f9800f10585d9c99030b3509bff411e232289b",
+    "evidence/arraysearchinvoke-original-historical/shared/inputs/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/arraysearchinvoke-original-historical/shared/outputs/Emuera/native-01/emuera.log": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+    "evidence/arraysearchinvoke-original-historical/shared/outputs/Emuera/native-02/emuera.log": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+    "evidence/case-condition-comparisons/streams/867feb54cba7743f8c0c98d3f2d86ac829c2f6f0746282901af9c3970018f9a5.bin": "867feb54cba7743f8c0c98d3f2d86ac829c2f6f0746282901af9c3970018f9a5",
+    "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+    "evidence/case-condition-comparisons/streams/7004df36b1a9bd50a99811b1a782fb5bbc80c4d6c53647d99a00be492c0f4480.bin": "7004df36b1a9bd50a99811b1a782fb5bbc80c4d6c53647d99a00be492c0f4480",
+    "evidence/case-condition-comparisons/cases/ARRAYRANGEINVOKE_INRANGEARRAYEXPR.json": "6a93cbc5b5a74828c0e9114fd64b531e83291699b6574c1e54b09254cbbf076b",
+    "evidence/array-range-invocation-original-historical/inputs/f4621b5ddd44a7f559b34e71dfd3a65e2d9cd7dfdfa6a2102135f0444fbcae9d/SEARCHBOUND01.ERB": "f4621b5ddd44a7f559b34e71dfd3a65e2d9cd7dfdfa6a2102135f0444fbcae9d",
+    "evidence/array-range-invocation-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/array-range-invocation-original-historical/ARRAYRANGEINVOKE_INRANGEARRAYEXPR/native.log": "16a6763e03fb11cc1e5f5e47dccd4d3e9aa4a8a1523e671a1067d5dc1985c582",
+    "evidence/case-condition-comparisons/streams/65a284143f62db592f1cd8d5d55740186dafbcb505d0601ac88009e517cbf18d.bin": "65a284143f62db592f1cd8d5d55740186dafbcb505d0601ac88009e517cbf18d",
+    "evidence/case-condition-comparisons/streams/30425d9f386a8979ace423e00a5e9a0ee68007bd2747387ab94827ff7beafb09.bin": "30425d9f386a8979ace423e00a5e9a0ee68007bd2747387ab94827ff7beafb09",
+    "evidence/case-condition-comparisons/cases/ARRAYSEARCHINVOKE_MATCHCMD.json": "369c43ce2a4cfb5c52108570f090d0a158228cc199a40cb043c7084ab44ef387",
+    "evidence/case-condition-comparisons/cases/ARRAYSEARCHINVOKE_FINDELEMENTCMD.json": "1c880bceeebabf986eeb25774022078647a5f57deff04a84f5e18189ff2a761a",
+    "evidence/case-condition-comparisons/cases/ARRAYSEARCHINVOKE_FINDLASTELEMENTCMD.json": "123776470d451e13e48c1387ce8aa765e5c69c5c6e5aaaca1025749684d37c08",
+    "evidence/case-condition-comparisons/cases/ARRAYRANGEINVOKE_INRANGEARRAYCMD.json": "e75027930d12f278654da1a01cf817711cff7bfb0fb5cf9a0526659e60c3abac",
+    "evidence/array-range-invocation-original-historical/ARRAYRANGEINVOKE_INRANGEARRAYCMD/native.log": "16a6763e03fb11cc1e5f5e47dccd4d3e9aa4a8a1523e671a1067d5dc1985c582",
+    "evidence/case-condition-comparisons/cases/STRINGINVOKE_STRFINDCMD.json": "689c0fd5b17fb6138c9ac215ddab8ede0ab0d1afdf64f9dd5635bf95aaa274be",
+    "evidence/stringinvoke-substringexpr-original-historical/shared/input/SEARCHBOUND01.ERB": "9b991786a83c8306f6872f14021e7f403c849ecf3c5ea5d0e3bc3c288f6b293c",
+    "evidence/stringinvoke-substringexpr-original-historical/shared/input/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/stringinvoke-substringexpr-original-historical/shared/output/native-01/emuera.log": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939",
+    "evidence/stringinvoke-substringexpr-original-historical/shared/output/native-02/emuera.log": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939",
+    "evidence/case-condition-comparisons/streams/723127c049806e1f3a4555df8aef8bacb3680ae5ac0f872a3a7b83883f288e05.bin": "723127c049806e1f3a4555df8aef8bacb3680ae5ac0f872a3a7b83883f288e05",
+    "evidence/case-condition-comparisons/streams/cffaea26b91358437e3015f063da0795f5f4414ac6d4e10825f841dcf1a8f55c.bin": "cffaea26b91358437e3015f063da0795f5f4414ac6d4e10825f841dcf1a8f55c",
+    "evidence/case-condition-comparisons/cases/STRINGINVOKE_STRFINDUCMD.json": "eff020cea45aacfe03640bbd57fb5d8b33263e882e13c6185b82e575a2e69096"
+  },
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  }
+}

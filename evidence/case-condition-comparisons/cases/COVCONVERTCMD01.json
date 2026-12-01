@@ -1,0 +1,153 @@
+{
+  "case_id": "COVCONVERTCMD01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "flags": [
+      "-X",
+      "utf8"
+    ],
+    "options": [
+      ".",
+      "--layout",
+      "raw",
+      "--encoding",
+      "auto"
+    ]
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_files": [
+      {
+        "path": "evidence/convert-order-historical/COVCONVERTCMD01/fixture/ERB/COVCONVERTCMD01.ERB",
+        "sha256": "ff052675b66a9fddea5f0b2fb46feb3a2d8ee64d6737da927c996458950faabe",
+        "bytes": 213,
+        "label": "ERB/COVCONVERTCMD01.ERB"
+      },
+      {
+        "path": "evidence/convert-order-historical/COVCONVERTCMD01/native/emuera.log",
+        "sha256": "9406f0b869c95092a0f7219c2651205fada6f33767998e23535e8c1585f21e3b",
+        "bytes": 72,
+        "label": "Native archived display history"
+      },
+      {
+        "path": "evidence/convert-order-historical/COVCONVERTCMD01/pyemuera/stdout.bin",
+        "sha256": "3b9812802b44b055c2d4c5e1b50dc6fb8fb9dc09eedfa74241c0a839fac29479",
+        "bytes": 118,
+        "label": "PyEmuera 3.0.0 stdout"
+      },
+      {
+        "path": "evidence/priority42-raw-recovered/streams/7d63075ded1c8a1ddbb547ff8041351d5b18cad9f0cddfe36e356fad41f2fd31.bin",
+        "sha256": "7d63075ded1c8a1ddbb547ff8041351d5b18cad9f0cddfe36e356fad41f2fd31",
+        "bytes": 118,
+        "label": "PyEmuera replay 806a53a8 stdout"
+      },
+      {
+        "path": "evidence/convert-order-historical/COVCONVERTCMD01/pyemuera/stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "bytes": 110,
+        "label": "PyEmuera 3.0.0 stderr"
+      },
+      {
+        "path": "evidence/convert-order-historical/COVCONVERTCMD01/pyemuera/stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "bytes": 110,
+        "label": "PyEmuera replay 806a53a8 stderr"
+      },
+      {
+        "path": "evidence/convert-order-historical/COVCONVERTCMD01/pyemuera/outputlog-1.bin",
+        "sha256": "7bf119c3f989c36aa79bac1b4c299d9a7dd1b889cde639fed1efdb2ee091bc7e",
+        "bytes": 72,
+        "label": "PyEmuera 3.0.0 exported history"
+      }
+    ],
+    "inputs": {
+      "native": {
+        "ERB/COVCONVERTCMD01.ERB": {
+          "path": "evidence/convert-order-historical/COVCONVERTCMD01/fixture/ERB/COVCONVERTCMD01.ERB",
+          "sha256": "ff052675b66a9fddea5f0b2fb46feb3a2d8ee64d6737da927c996458950faabe",
+          "bytes": 213,
+          "label": "ERB/COVCONVERTCMD01.ERB"
+        },
+        "emuera.config": {
+          "root": "repo",
+          "path": "harness/fixtures/emuera.config",
+          "size": 2164,
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "cli": {
+        "ERB/COVCONVERTCMD01.ERB": {
+          "path": "evidence/convert-order-historical/COVCONVERTCMD01/fixture/ERB/COVCONVERTCMD01.ERB",
+          "sha256": "ff052675b66a9fddea5f0b2fb46feb3a2d8ee64d6737da927c996458950faabe",
+          "bytes": 213,
+          "label": "ERB/COVCONVERTCMD01.ERB"
+        }
+      }
+    },
+    "saved_comparison": {
+      "case_kind": "normal_archived_history_prefix",
+      "native_prefix": [
+        "Now Loading...",
+        "RESULT=a,ORDER=21"
+      ],
+      "candidate_terminal_completion": [
+        "DONE",
+        "> 0"
+      ]
+    },
+    "candidate_comparison": {
+      "case_kind": "normal_archived_history_prefix",
+      "native_prefix": [
+        "Now Loading...",
+        "RESULT=a,ORDER=21"
+      ],
+      "candidate_terminal_completion": [
+        "DONE",
+        "> 0"
+      ]
+    },
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "stdin_hex": "300a",
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b9812802b44b055c2d4c5e1b50dc6fb8fb9dc09eedfa74241c0a839fac29479.bin",
+            "sha256": "3b9812802b44b055c2d4c5e1b50dc6fb8fb9dc09eedfa74241c0a839fac29479"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/7bf119c3f989c36aa79bac1b4c299d9a7dd1b889cde639fed1efdb2ee091bc7e.bin",
+            "sha256": "7bf119c3f989c36aa79bac1b4c299d9a7dd1b889cde639fed1efdb2ee091bc7e"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "stdin_hex": "300a",
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/7d63075ded1c8a1ddbb547ff8041351d5b18cad9f0cddfe36e356fad41f2fd31.bin",
+            "sha256": "7d63075ded1c8a1ddbb547ff8041351d5b18cad9f0cddfe36e356fad41f2fd31"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/9406f0b869c95092a0f7219c2651205fada6f33767998e23535e8c1585f21e3b.bin",
+            "sha256": "9406f0b869c95092a0f7219c2651205fada6f33767998e23535e8c1585f21e3b"
+          }
+        }
+      }
+    },
+    "native_natural_exit": "unobserved"
+  }
+}

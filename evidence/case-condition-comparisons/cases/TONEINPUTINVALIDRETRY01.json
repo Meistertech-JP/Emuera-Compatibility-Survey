@@ -1,0 +1,130 @@
+{
+  "case_id": "TONEINPUTINVALIDRETRY01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      ".",
+      "--no-wait"
+    ],
+    "stdin_hex": "300a",
+    "comparison_source_survey_sha256": "3bdeefd6e91cb1416a699a4c11d6ce96b205745b2d21a06a6cccaed9312b92f3",
+    "host_injection": "injected return values for Console._timed_read and _read_key",
+    "source_readback_sha256": "5063ecd6c3f76d565c4b43e7ae7fb71d6d75a195b1ca10fba12bb93da77d765d"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "ERB/TONEINPUTINVALIDRETRY01.ERB": {
+        "path": "evidence/timed-input-seven-original-historical/inputs/686b0c3d84bd8b147e51ee4dfcd795c965cf9f55cb914bdd5ccb90f96f7aba09/TONEINPUTINVALIDRETRY01.ERB",
+        "sha256": "686b0c3d84bd8b147e51ee4dfcd795c965cf9f55cb914bdd5ccb90f96f7aba09"
+      },
+      "emuera.config": {
+        "path": "evidence/timed-input-seven-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/timed-input-seven-original-historical/TONEINPUTINVALIDRETRY01/native.log",
+        "sha256": "0a2badaad952438d5e0d98591c50fd50bdc98adf6af7d1ecc3cb8f213f648611",
+        "encoding": "utf-16"
+      },
+      "pyemuera-emuera.log": {
+        "path": "evidence/timed-input-seven-original-historical/TONEINPUTINVALIDRETRY01/pyemuera-emuera.log",
+        "sha256": "ba5f64dd80fd049756f1a241ad649cd93318a8d89e7b896a8ae7ab103f64272e",
+        "encoding": "utf-16"
+      }
+    },
+    "original_comparison_scope": "Both Native runs accept 7 after the invalid entry and log RESULT=7. Both PyEmuera runs report invalid numeric input and advance with default RESULT=1 before the later 7 reaches the trailing INPUT. This is a scoped difference for the scripted sequence; the probes do not timestamp each input event, so the delay is described as programmed rather than measured.",
+    "native_lines": [
+      "Now Loading...",
+      "READY_TONEINPUT_INVALID_RETRY",
+      "7",
+      "RESULT=7",
+      "AFTER_TONEINPUT_INVALID_RETRY"
+    ],
+    "native_natural_exit_observed": false,
+    "scope": "Compare saved Native timeout or retry observations to injected host-read returns. No keyboard-event timing or real deadline was measured in this replay.",
+    "host_values_requested": [
+      "A",
+      "",
+      "7"
+    ],
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "history_byte_match": true,
+        "history_comparison": "archived public CLI",
+        "host_calls": [
+          {
+            "method": "_read_key",
+            "value": "A"
+          },
+          {
+            "method": "_read_key",
+            "value": ""
+          }
+        ],
+        "all_requested_actions_consumed": false,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ef7b165763f6aca3c9bc2c839c066bd83fe1d11b4b46bdc64b794d72f701540d.bin",
+            "size": 314,
+            "sha256": "ef7b165763f6aca3c9bc2c839c066bd83fe1d11b4b46bdc64b794d72f701540d"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/ba5f64dd80fd049756f1a241ad649cd93318a8d89e7b896a8ae7ab103f64272e.bin",
+            "size": 212,
+            "sha256": "ba5f64dd80fd049756f1a241ad649cd93318a8d89e7b896a8ae7ab103f64272e"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "history_byte_match": true,
+        "history_comparison": "archived Native",
+        "host_calls": [
+          {
+            "method": "_read_key",
+            "value": "A"
+          },
+          {
+            "method": "_read_key",
+            "value": ""
+          },
+          {
+            "method": "_read_key",
+            "value": "7"
+          }
+        ],
+        "all_requested_actions_consumed": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/90a194c392be7c8154bd1ec87df6fc4c9dbbabe41a46781640b50f5cf7dc6210.bin",
+            "size": 315,
+            "sha256": "90a194c392be7c8154bd1ec87df6fc4c9dbbabe41a46781640b50f5cf7dc6210"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/0a2badaad952438d5e0d98591c50fd50bdc98adf6af7d1ecc3cb8f213f648611.bin",
+            "size": 184,
+            "sha256": "0a2badaad952438d5e0d98591c50fd50bdc98adf6af7d1ecc3cb8f213f648611"
+          }
+        }
+      }
+    }
+  }
+}

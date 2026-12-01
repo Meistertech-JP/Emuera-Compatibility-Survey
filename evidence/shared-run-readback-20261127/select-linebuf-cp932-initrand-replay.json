@@ -1,0 +1,384 @@
+{
+  "survey_sha256": "46b5cdd97ca51183584f35dbd2cded824a552b21faddf3c912a5fa08428b188e",
+  "baseline_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+  "candidate_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "scope": "Case observation windows use saved Native logs. Original public executions compared by streams and status. No new Native runs.",
+  "batches": {
+    "SELECT277": {
+      "fixture_sha256": {
+        "emuera.config": "f8a36cd54bf3aef275f8c2b6e6e450c92b29d8506e56fed903929f3a0887401f",
+        "ERB/ZZ277.ERB": "7c3e71732aec197fbee022249108800b81a86287cf9de4a47f748268d53ff20e",
+        "ERB/ZZ277.ERH": "5e48a596781c8dbfe26c85ea992cdebc5b2ee8b3653f1d2a7d5b541e41980a82"
+      },
+      "recovered_receipt_sha256": {
+        "command-coverage-20261111/evidence/select-string-list-next-277-20261113/runs/ZZ277_STRING_LIST/native-01/probe.json": "7a01d6595749a16b79fc328551cf3706291ff36b18fb60979f1cd5b2725e62cc",
+        "command-coverage-20261111/evidence/select-string-list-next-277-20261113/runs/ZZ277_STRING_LIST/native-02/probe.json": "b8ec3513c6d35bf14ed59684f89a13a0809be58388b57b2e0f27ab38b0f656fa",
+        "command-coverage-20261111/evidence/select-string-list-next-277-20261113/runs/ZZ277_STRING_LIST/public-01/verified-public-pyz.json": "370f39f7a91e90384c53d7183831871e061903c9e28391144c65b95ede3a06f5"
+      },
+      "replays": {
+        "public-01": {
+          "fixture_sha256": {
+            "emuera.config": "f8a36cd54bf3aef275f8c2b6e6e450c92b29d8506e56fed903929f3a0887401f",
+            "ERB/ZZ277.ERB": "7c3e71732aec197fbee022249108800b81a86287cf9de4a47f748268d53ff20e",
+            "ERB/ZZ277.ERH": "5e48a596781c8dbfe26c85ea992cdebc5b2ee8b3653f1d2a7d5b541e41980a82"
+          },
+          "args": [
+            "-I",
+            "<pyz>",
+            "--debug",
+            "."
+          ],
+          "archived_returncode": 0,
+          "archived_output_sha256": {
+            "stdout": "e356ac7ff7b7d8c11bf8aab75d47b8b5255a45ff20bd415967791e6faddf877f",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "candidate_returncode": 0,
+          "candidate_output_sha256": {
+            "stdout": "0eea6d5858af1263adfb6388a778d4ead106f6421f46465777d9c60a5173fd62",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        }
+      },
+      "cases": {
+        "SELECT277_RANGE": {
+          "historical_verdict": "matched_scoped",
+          "native": [
+            "ZZ277_RANGE_BEFORE",
+            "ZZ277_RANGE S=1 LO=1 HI=1",
+            "ZZ277_RANGE REL=0 T=0 L=0",
+            "ZZ277_RANGE C1=0 C2=0 O=123",
+            "ZZ277_RANGE B=11 A=1"
+          ],
+          "public_3_0": [
+            "ZZ277_RANGE_BEFORE",
+            "ZZ277_RANGE S=1 LO=1 HI=1",
+            "ZZ277_RANGE REL=0 T=0 L=0",
+            "ZZ277_RANGE C1=0 C2=0 O=123",
+            "ZZ277_RANGE B=11 A=1"
+          ],
+          "candidate": [
+            "ZZ277_RANGE_BEFORE",
+            "ZZ277_RANGE S=1 LO=1 HI=1",
+            "ZZ277_RANGE REL=0 T=0 L=0",
+            "ZZ277_RANGE C1=0 C2=0 O=123",
+            "ZZ277_RANGE B=11 A=1"
+          ],
+          "candidate_matches_native": true
+        },
+        "SELECT277_FALLBACK": {
+          "historical_verdict": "matched_scoped",
+          "native": [
+            "ZZ277_FALLBACK_BEFORE",
+            "ZZ277_FALLBACK S=1 LO=0 HI=0",
+            "ZZ277_FALLBACK REL=0 T=0 L=0",
+            "ZZ277_FALLBACK C1=1 C2=1 O=178",
+            "ZZ277_FALLBACK B=33 A=1"
+          ],
+          "public_3_0": [
+            "ZZ277_FALLBACK_BEFORE",
+            "ZZ277_FALLBACK S=1 LO=0 HI=0",
+            "ZZ277_FALLBACK REL=0 T=0 L=0",
+            "ZZ277_FALLBACK C1=1 C2=1 O=178",
+            "ZZ277_FALLBACK B=33 A=1"
+          ],
+          "candidate": [
+            "ZZ277_FALLBACK_BEFORE",
+            "ZZ277_FALLBACK S=1 LO=0 HI=0",
+            "ZZ277_FALLBACK REL=0 T=0 L=0",
+            "ZZ277_FALLBACK C1=1 C2=1 O=178",
+            "ZZ277_FALLBACK B=33 A=1"
+          ],
+          "candidate_matches_native": true
+        },
+        "SELECT277_NODEFAULT": {
+          "historical_verdict": "matched_scoped",
+          "native": [
+            "ZZ277_NODEFAULT_BEFORE",
+            "ZZ277_NODEFAULT S=1 LO=0 HI=0",
+            "ZZ277_NODEFAULT REL=0 T=0 L=0",
+            "ZZ277_NODEFAULT C1=1 C2=1 O=178",
+            "ZZ277_NODEFAULT B=77 A=1"
+          ],
+          "public_3_0": [
+            "ZZ277_NODEFAULT_BEFORE",
+            "ZZ277_NODEFAULT S=1 LO=0 HI=0",
+            "ZZ277_NODEFAULT REL=0 T=0 L=0",
+            "ZZ277_NODEFAULT C1=1 C2=1 O=178",
+            "ZZ277_NODEFAULT B=77 A=1"
+          ],
+          "candidate": [
+            "ZZ277_NODEFAULT_BEFORE",
+            "ZZ277_NODEFAULT S=1 LO=0 HI=0",
+            "ZZ277_NODEFAULT REL=0 T=0 L=0",
+            "ZZ277_NODEFAULT C1=1 C2=1 O=178",
+            "ZZ277_NODEFAULT B=77 A=1"
+          ],
+          "candidate_matches_native": true
+        }
+      }
+    },
+    "LINEBUF20261114": {
+      "fixture_sha256": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "f3f1c729508bc64ff59ea9fd410134a49e59d846134e749c581e6127f2e1e152"
+      },
+      "recovered_receipt_sha256": {
+        "command-coverage-20261111/evidence/lineisempty-extra-buffers-20261114/native-01/probe.json": "dc468c95741a29ab3d8a971c2554f74ff149bf5da69536b3e40b49c790874e4a",
+        "command-coverage-20261111/evidence/lineisempty-extra-buffers-20261114/native-02/probe.json": "1a84c555719124274fa34432106ce445577971dff5be524a2155f84eed734b76",
+        "command-coverage-20261111/evidence/lineisempty-extra-buffers-20261114/public-01/verified-public-pyz.json": "d55bfc39a4de1e9d08f95298ec6f9dd5a4ec75b3220837844d51724275bf0f60",
+        "command-coverage-20261111/evidence/lineisempty-extra-buffers-20261114/public-02/verified-public-pyz.json": "6c57a25ae4b0f465de2c5763b56c3f8dda9cf562e27e0081839e197f271c7967"
+      },
+      "replays": {
+        "public-01": {
+          "fixture_sha256": {
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "ERB/SEARCHBOUND01.ERB": "f3f1c729508bc64ff59ea9fd410134a49e59d846134e749c581e6127f2e1e152"
+          },
+          "args": [
+            "-I",
+            "<pyz>",
+            "--debug",
+            "."
+          ],
+          "archived_returncode": 0,
+          "archived_output_sha256": {
+            "stdout": "1e2b8ef7da6f64cca1d273fd0fb58f710d4e71defd7388f40d585b8718ede84a",
+            "stderr": "456ae2fd9904734950615f9b04d35be6c99b5ca43cdea322bd2df4d03aba5c75"
+          },
+          "candidate_returncode": 0,
+          "candidate_output_sha256": {
+            "stdout": "313dc1a2e02b081439efb67512b87566f3d33b087fad1cc9f00b71aba0e18e27",
+            "stderr": "d0d49e84db1bb3b9a29aab011f26648212a4a0cf22d51468cb63c7ee27515946"
+          }
+        },
+        "public-02": {
+          "fixture_sha256": {
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "ERB/SEARCHBOUND01.ERB": "f3f1c729508bc64ff59ea9fd410134a49e59d846134e749c581e6127f2e1e152"
+          },
+          "args": [
+            "-I",
+            "<pyz>",
+            "--debug",
+            "."
+          ],
+          "archived_returncode": 0,
+          "archived_output_sha256": {
+            "stdout": "1e2b8ef7da6f64cca1d273fd0fb58f710d4e71defd7388f40d585b8718ede84a",
+            "stderr": "456ae2fd9904734950615f9b04d35be6c99b5ca43cdea322bd2df4d03aba5c75"
+          },
+          "candidate_returncode": 0,
+          "candidate_output_sha256": {
+            "stdout": "313dc1a2e02b081439efb67512b87566f3d33b087fad1cc9f00b71aba0e18e27",
+            "stderr": "d0d49e84db1bb3b9a29aab011f26648212a4a0cf22d51468cb63c7ee27515946"
+          }
+        }
+      },
+      "cases": {
+        "LINEBUF20261114_empty": {
+          "historical_verdict": "matched_scoped",
+          "native": [
+            "LEBUF I=0 V=1 R0=701 R1=702 S=SENT_LEBUF"
+          ],
+          "public_3_0": [
+            "LEBUF I=0 V=1 R0=701 R1=702 S=SENT_LEBUF"
+          ],
+          "candidate": [
+            "LEBUF I=0 V=1 R0=701 R1=702 S=SENT_LEBUF"
+          ],
+          "candidate_matches_native": true
+        },
+        "LINEBUF20261114_button": {
+          "historical_verdict": "matched_scoped",
+          "native": [
+            "LEBUF I=2 V=0 R0=701 R1=702 S=SENT_LEBUF"
+          ],
+          "public_3_0": [
+            "LEBUF I=2 V=0 R0=701 R1=702 S=SENT_LEBUF"
+          ],
+          "candidate": [
+            "LEBUF I=2 V=0 R0=701 R1=702 S=SENT_LEBUF"
+          ],
+          "candidate_matches_native": true
+        }
+      }
+    },
+    "CP932LEN258": {
+      "fixture_sha256": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ZZ258.ERB": "9f95888516420a621b5c5f5d34981cef5dd0f30a4c6405d91b85cf1fc9de758d",
+        "ERB/ZZ258.ERH": "231150a480f4efe696770c943647ed391a282f99c2bd673ed5f8e98527b024bf"
+      },
+      "recovered_receipt_sha256": {
+        "command-coverage-20261111/evidence/strlen-cp932-classes-20261113-258/runs/ZZ258_CP932/native-01/probe.json": "142c4750f048c79b56dc288c29c346562b75bb30ca0dbab0f953d1bb551bc420",
+        "command-coverage-20261111/evidence/strlen-cp932-classes-20261113-258/runs/ZZ258_CP932/native-02/probe.json": "92799e755a7ff372960bfd4d991f595aa06d191fd720de9f7169fd9f1b336487",
+        "command-coverage-20261111/evidence/strlen-cp932-classes-20261113-258/runs/ZZ258_CP932/public-01/verified-public-pyz.json": "012915ea653c45571e03dee12c7420657f0ef298e0b6aece47de006f38de731a"
+      },
+      "replays": {
+        "public-01": {
+          "fixture_sha256": {
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "ERB/ZZ258.ERB": "9f95888516420a621b5c5f5d34981cef5dd0f30a4c6405d91b85cf1fc9de758d",
+            "ERB/ZZ258.ERH": "231150a480f4efe696770c943647ed391a282f99c2bd673ed5f8e98527b024bf"
+          },
+          "args": [
+            "-I",
+            "<pyz>",
+            "--debug",
+            "."
+          ],
+          "archived_returncode": 0,
+          "archived_output_sha256": {
+            "stdout": "5a5fa17b94646b7e514b11ecab05774539a9db01326b3ec053f985922f0c2e0c",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "candidate_returncode": 0,
+          "candidate_output_sha256": {
+            "stdout": "9a4aa3e1d4ae82a79cb03115b6ffa73f9f95fd4953eca42e9e409078cabbe937",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        }
+      },
+      "cases": {
+        "CP932LEN258_RAW_YEN": {
+          "historical_verdict": "matched_scoped",
+          "native": [
+            "ZZ258_A1 R=1 S1=25801 S2=25802 H=0 C=1 T=[ZZ258_SENT]"
+          ],
+          "public_3_0": [
+            "ZZ258_A1 R=1 S1=25801 S2=25802 H=0 C=1 T=[ZZ258_SENT]"
+          ],
+          "candidate": [
+            "ZZ258_A1 R=1 S1=25801 S2=25802 H=0 C=1 T=[ZZ258_SENT]"
+          ],
+          "candidate_matches_native": true
+        },
+        "CP932LEN258_RAW_SUPP": {
+          "historical_verdict": "different_scoped",
+          "native": [
+            "ZZ258_A2 R=2 S1=25801 S2=25802 H=0 C=2 T=[ZZ258_SENT]"
+          ],
+          "public_3_0": [
+            "ZZ258_A2 R=1 S1=25801 S2=25802 H=0 C=2 T=[ZZ258_SENT]"
+          ],
+          "candidate": [
+            "ZZ258_A2 R=2 S1=25801 S2=25802 H=0 C=2 T=[ZZ258_SENT]"
+          ],
+          "candidate_matches_native": true
+        },
+        "CP932LEN258_FORM_YEN": {
+          "historical_verdict": "matched_scoped",
+          "native": [
+            "ZZ258_A3 R=1 S1=25801 S2=25802 H=1 C=3 T=[ZZ258_SENT]"
+          ],
+          "public_3_0": [
+            "ZZ258_A3 R=1 S1=25801 S2=25802 H=1 C=3 T=[ZZ258_SENT]"
+          ],
+          "candidate": [
+            "ZZ258_A3 R=1 S1=25801 S2=25802 H=1 C=3 T=[ZZ258_SENT]"
+          ],
+          "candidate_matches_native": true
+        },
+        "CP932LEN258_FORM_SUPP": {
+          "historical_verdict": "different_scoped",
+          "native": [
+            "ZZ258_A4 R=2 S1=25801 S2=25802 H=1 C=4 T=[ZZ258_SENT]"
+          ],
+          "public_3_0": [
+            "ZZ258_A4 R=1 S1=25801 S2=25802 H=1 C=4 T=[ZZ258_SENT]"
+          ],
+          "candidate": [
+            "ZZ258_A4 R=2 S1=25801 S2=25802 H=1 C=4 T=[ZZ258_SENT]"
+          ],
+          "candidate_matches_native": true
+        }
+      }
+    },
+    "INITRAND260": {
+      "fixture_sha256": {
+        "ERB/ZZ260.ERB": "0a936d405ff529c68ce9ea11c555be96e4b34b35d747d8ce4a9e0e39c63b9908",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "recovered_receipt_sha256": {
+        "command-coverage-20261111/evidence/initrand-index-narrowing-20261113-260/runs/ZZ260_INITRAND/native-01/probe.json": "668847bc3e5982dd3782862615aa98de2c17d47f7607609e4b209573b97402a8",
+        "command-coverage-20261111/evidence/initrand-index-narrowing-20261113-260/runs/ZZ260_INITRAND/native-02/probe.json": "009a5b6510c5b8e54800bcdf6880b6d5ae2de5e7684177188624ce3b7e818a42",
+        "command-coverage-20261111/evidence/initrand-index-narrowing-20261113-260/runs/ZZ260_INITRAND/public-01/public-receipt.json": "943f6aad65158ea443f8403f36cf55d2bebce27d645a4da24f31307ff70416a2"
+      },
+      "replays": {
+        "public-01": {
+          "fixture_sha256": {
+            "ERB/ZZ260.ERB": "0a936d405ff529c68ce9ea11c555be96e4b34b35d747d8ce4a9e0e39c63b9908",
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          },
+          "args": [
+            "-B",
+            "-I",
+            "<pyz>",
+            "--debug",
+            "."
+          ],
+          "archived_returncode": 1,
+          "archived_output_sha256": {
+            "stdout": "723f73ac97d652efe8916220eeef6439c276745687ff070f3f8eaaeaae3b5f00",
+            "stderr": "ffc2fc0e3eb4a8286b2827db8cfb1ac4c9bfce3e0d9ff86f7c07df1ef1c22260"
+          },
+          "candidate_returncode": 0,
+          "candidate_output_sha256": {
+            "stdout": "ca3abe1cf0ff22808d1ead0f68a459a7f40a418cdc28220ffc3f89df484010b7",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        }
+      },
+      "cases": {
+        "INITRAND260_word_narrowing": {
+          "historical_verdict": "matched_scoped",
+          "native": [
+            "ZZ260 B I=624",
+            "ZZ260 N BEFORE",
+            "ZZ260 N W0=4294967295",
+            "ZZ260 N W1=0",
+            "ZZ260 N I=624",
+            "ZZ260 N KEEP=1"
+          ],
+          "public_3_0": [
+            "ZZ260 B I=624",
+            "ZZ260 N BEFORE",
+            "ZZ260 N W0=4294967295",
+            "ZZ260 N W1=0",
+            "ZZ260 N I=624",
+            "ZZ260 N KEEP=1"
+          ],
+          "candidate": [
+            "ZZ260 B I=624",
+            "ZZ260 N BEFORE",
+            "ZZ260 N W0=4294967295",
+            "ZZ260 N W1=0",
+            "ZZ260 N I=624",
+            "ZZ260 N KEEP=1"
+          ],
+          "candidate_matches_native": true
+        },
+        "INITRAND260_negative_index": {
+          "historical_verdict": "different_scoped",
+          "native": [
+            "ZZ260 NEG BEFORE",
+            "ZZ260 NEG AFTER",
+            "ZZ260 NEG I=-1",
+            "ZZ260 DONE"
+          ],
+          "public_3_0": [
+            "ZZ260 NEG BEFORE"
+          ],
+          "candidate": [
+            "ZZ260 NEG BEFORE",
+            "ZZ260 NEG AFTER",
+            "ZZ260 NEG I=-1",
+            "ZZ260 DONE"
+          ],
+          "candidate_matches_native": true
+        }
+      }
+    }
+  }
+}

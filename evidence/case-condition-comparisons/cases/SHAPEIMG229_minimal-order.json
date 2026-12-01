@@ -1,0 +1,122 @@
+{
+  "case_id": "SHAPEIMG229_minimal-order",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "emuera.config": {
+        "file": "harness/fixtures/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "path": "harness/fixtures/emuera.config"
+      },
+      "ERB/SEARCHBOUND01.ERB": {
+        "file": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_minimal-order/SEARCHBOUND01.ERB",
+        "sha256": "c26c75f68b665e036db325ce95deb61aef2a37bc12c06db20493d27d72445579",
+        "encoding": "ascii",
+        "path": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_minimal-order/SEARCHBOUND01.ERB"
+      }
+    },
+    "archived_outputs": {
+      "native": {
+        "file": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_minimal-order/native.log",
+        "sha256": "bc2d04e41b30f514d1cfe872f232a179ce356a7f7e84440e1f58fa65e845ea77",
+        "encoding": "utf-16",
+        "path": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_minimal-order/native.log"
+      },
+      "public": {
+        "file": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_minimal-order/pyemuera-stdout.bin",
+        "sha256": "dccf9fb9085c2b1c5c7f40333e536b85759b142d7e6f0dca788c9f823269a814",
+        "encoding": "cp932",
+        "path": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_minimal-order/pyemuera-stdout.bin"
+      },
+      "diagnostic": {
+        "file": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_minimal-order/pyemuera-stderr.bin",
+        "sha256": "a2a2e84a136798c543eb1f3dad19bcc76e5abb53a57f0fe56d44175a8285a4ff",
+        "encoding": "cp932",
+        "path": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_minimal-order/pyemuera-stderr.bin"
+      },
+      "comparison": {
+        "file": "evidence/legacy226-restored/assets/U0807.json",
+        "sha256": "12809aa14d224b69fc4eb1ac530137b9088ead5d90cdd272c0897546572a44d6",
+        "path": "evidence/legacy226-restored/assets/U0807.json"
+      }
+    },
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_RECT_MIN229"
+    ],
+    "native_diagnostic": {
+      "line": 4,
+      "message": "PRINT_RECTの第1引数に負の値(-1)が指定されました"
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE_RECT_MIN229"
+        ],
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:4: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4"
+        ],
+        "native_diagnostic_body_equal": false,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/dccf9fb9085c2b1c5c7f40333e536b85759b142d7e6f0dca788c9f823269a814.bin",
+            "size": 36,
+            "sha256": "dccf9fb9085c2b1c5c7f40333e536b85759b142d7e6f0dca788c9f823269a814"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/a2a2e84a136798c543eb1f3dad19bcc76e5abb53a57f0fe56d44175a8285a4ff.bin",
+            "size": 107,
+            "sha256": "a2a2e84a136798c543eb1f3dad19bcc76e5abb53a57f0fe56d44175a8285a4ff"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE_RECT_MIN229"
+        ],
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:4: E_ARGUMENT: PRINT_RECTの第1引数に負の値(-1)が指定されました",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4"
+        ],
+        "native_diagnostic_body_equal": true,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/dccf9fb9085c2b1c5c7f40333e536b85759b142d7e6f0dca788c9f823269a814.bin",
+            "size": 36,
+            "sha256": "dccf9fb9085c2b1c5c7f40333e536b85759b142d7e6f0dca788c9f823269a814"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/c63e84b12052a6d0276d2c5e7e9b28b461a653021773ad3dd8a0041f0fc438d9.bin",
+            "size": 130,
+            "sha256": "c63e84b12052a6d0276d2c5e7e9b28b461a653021773ad3dd8a0041f0fc438d9"
+          }
+        }
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_natural_exit_observed": false,
+    "scope": "Compare the selected display, skip-state and first-error observations. Graphics state and pixel output are outside this comparison."
+  }
+}

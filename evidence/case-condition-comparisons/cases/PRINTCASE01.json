@@ -1,0 +1,93 @@
+{
+  "case_id": "PRINTCASE01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "dde8751d161bae6ecb2edd0f01fc2a2c76b44805e22aecf46fbd0f1f0c198bbb",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/native_observation",
+        "value": "Both output-region crops directly inspected. Compare selected visible ASCII literal only. Native GUI log does not contain the non-newline PRINT buffer."
+      },
+      {
+        "source_pointer": "/selected_conditions",
+        "value": [
+          "PRINTCASE01",
+          "PRINTLCASE01"
+        ]
+      },
+      {
+        "source_pointer": "/runs",
+        "value": {
+          "PRINTCASE01/3.0.0": {
+            "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+            "exit": 0,
+            "archived_stdout_bytes_equal": false,
+            "archived_stderr_bytes_equal": true,
+            "archived_outputlog_bytes_equal": true,
+            "printed_literal": "PRINT_CASE_ALPHA",
+            "stdin_hex": "300d0a"
+          },
+          "PRINTCASE01/5ab5": {
+            "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+            "exit": 0,
+            "archived_stdout_bytes_equal": false,
+            "archived_stderr_bytes_equal": true,
+            "archived_outputlog_bytes_equal": true,
+            "printed_literal": "PRINT_CASE_ALPHA",
+            "stdin_hex": "300d0a"
+          },
+          "PRINTLCASE01/3.0.0": {
+            "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+            "exit": 0,
+            "archived_stdout_bytes_equal": false,
+            "archived_stderr_bytes_equal": true,
+            "archived_outputlog_bytes_equal": true,
+            "printed_literal": "PRINTL_CASE_BETA",
+            "stdin_hex": "300d0a"
+          },
+          "PRINTLCASE01/5ab5": {
+            "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+            "exit": 0,
+            "archived_stdout_bytes_equal": false,
+            "archived_stderr_bytes_equal": true,
+            "archived_outputlog_bytes_equal": true,
+            "printed_literal": "PRINTL_CASE_BETA",
+            "stdin_hex": "300d0a"
+          }
+        }
+      },
+      {
+        "source_pointer": "/readback/PRINTCASE01",
+        "value": {
+          "scope": "Visible literal confirmed by crop. The unflushed PRINT buffer is absent from the original Native OUTPUTLOG; printing and saved history are distinct.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"final_readback\": {\n    \"observations\": [\n      \"PRINT crop and CLI: PRINT_CASE_ALPHA\",\n      \"PRINTL control crop and CLI: PRINTL_CASE_BETA\"\n    ],\n    \"historical_verdict\": \"matched_scoped\"\n  },\n  \"run_readback\": {\n    \"observations\": [\n      \"PRINT crop and CLI: PRINT_CASE_ALPHA\",\n      \"PRINTL control crop and CLI: PRINTL_CASE_BETA\"\n    ],\n    \"historical_verdict\": \"matched_scoped\"\n  }\n}"
+          ],
+          "evidence_count": 15,
+          "condition_review": {
+            "final_readback": {
+              "observations": [
+                "PRINT crop and CLI: PRINT_CASE_ALPHA",
+                "PRINTL control crop and CLI: PRINTL_CASE_BETA"
+              ],
+              "historical_verdict": "matched_scoped"
+            },
+            "run_readback": {
+              "observations": [
+                "PRINT crop and CLI: PRINT_CASE_ALPHA",
+                "PRINTL control crop and CLI: PRINTL_CASE_BETA"
+              ],
+              "historical_verdict": "matched_scoped"
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

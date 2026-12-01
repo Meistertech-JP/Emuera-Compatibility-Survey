@@ -1,0 +1,105 @@
+{
+  "case_id": "FLOW255_QUIT01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/flow255-original-historical/QUIT01/inputs/QUIT01.ERB",
+        "sha256": "0e6418d481739ac5353d92febbeace6931a568dea99f89bbf40dba3f7eeaa075",
+        "size": 56,
+        "role": "exact historical ERB/ERH/config input",
+        "destination": "ERB/QUIT01.ERB"
+      },
+      {
+        "path": "evidence/flow255-original-historical/QUIT01/inputs/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "exact historical ERB/ERH/config input",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/flow255-original-historical/QUIT01/outputs/Emuera/native-capture.png",
+        "sha256": "9a9423ba3a22aada41faebc9954e4951315bde13c09f65067248b23bc42105a3",
+        "size": 493,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/flow255-original-historical/QUIT01/outputs/PyEmuera/verified.stdout.bin",
+        "sha256": "d054cd5f0996733f854671d44ee3f5c87ea2b0e1cfca3753c50521318b6a921f",
+        "size": 29,
+        "role": "original PyEmuera CLI stdout"
+      },
+      {
+        "path": "evidence/flow255-original-historical/QUIT01/outputs/PyEmuera/verified.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "role": "original PyEmuera CLI stderr"
+      }
+    ],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Existing independent QUIT01 @SYSTEM_TITLE BEFORE/absent AFTER stop boundary only; Native host lifetime is retained separately.",
+    "limitations": "Finite AWAIT/QUIT boundaries and helper skip observation only. No elapsed-time equivalence, general wait/input behavior, GUI equivalence, or broader flow compatibility claim.",
+    "native_observation_mode": "reviewed archived Native screen crop",
+    "native_markers": [
+      "BEFORE_QUIT"
+    ],
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:46:36.852893+00:00",
+        "finished_utc": "2026-11-28T21:46:37.237867+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d054cd5f0996733f854671d44ee3f5c87ea2b0e1cfca3753c50521318b6a921f.bin",
+            "sha256": "d054cd5f0996733f854671d44ee3f5c87ea2b0e1cfca3753c50521318b6a921f",
+            "size": 29
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        },
+        "diagnostic": null,
+        "observed_rows": [
+          "Now Loading...",
+          "BEFORE_QUIT"
+        ]
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:46:37.239867+00:00",
+        "finished_utc": "2026-11-28T21:46:37.666440+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d054cd5f0996733f854671d44ee3f5c87ea2b0e1cfca3753c50521318b6a921f.bin",
+            "sha256": "d054cd5f0996733f854671d44ee3f5c87ea2b0e1cfca3753c50521318b6a921f",
+            "size": 29
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        },
+        "diagnostic": null,
+        "observed_rows": [
+          "Now Loading...",
+          "BEFORE_QUIT"
+        ]
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

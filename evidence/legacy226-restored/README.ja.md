@@ -16,6 +16,16 @@ ERB・CSV 152ファイルについて、同ケースのERH・CSV・設定を照�
 
 これは入力を復元する操作です。エンジンは起動しません。出力先が存在する場合や入力のハッシュが異なる場合は拒否します。U0975は同ケースの設定を特定できておらず、その状態を配置索引と復元結果に表示します。他ケースの設定で補完していません。
 
+## ARRAYMUTATION180の再実行
+
+[回収した起動情報](arraymutation180-public-invocation.json)には、ARRAYSHIFT・ARRAYREMOVE・ARRAYCOPYに共通する公開PyEmuera 3.0.0の入力、WindowsとCPythonの版、引数、出力のSHA-256を掲載しています。保全した起動票から再現に必要な項目を採り、実行環境固有のパスは省いています。
+
+上の手順でU0157の配置0を復元し、WindowsのCPython 3.12.10で指定SHAの3.0.0 pyzを復元先から起動します。標準入力は空とし、子プロセスの出力取得など、バイト列を保持する方法で標準出力と標準エラーを保存します。
+
+    python -I PATH_TO_3.0.0_PYZ --debug .
+
+終了コード0、標準出力、標準エラー、.pyemuera/logs/emuera.logを、起動情報の再実行欄と照合できます。本家の起動票U0159とU0162は同じfixtureを使用し、MUT0〜MUT17の観測を記録しています。本家の自然終了は未観測です。3件の歴史判定は元のままです。
+
 ## 検証と権利表示
 
     python -B tools/verify_saved_evidence.py

@@ -1,0 +1,352 @@
+{
+  "cases": [
+    {
+      "case_id": "MONEY_FORMAT_20261116_PEBAD",
+      "fixture": {
+        "path": "MONEY_FORMAT_20261116_PEBAD/MAIN.ERB",
+        "sha256": "790528e67847b7e1f876629fa82a15d3c6b34b574fd21d51fb143e3826134bb6",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "#DIMS ZZMFO",
+        "PRINTL BEGIN ERROR_PE",
+        "PRINTFORML CONFIG LABEL=[%MONEYLABEL%]",
+        "OUTPUTLOG",
+        "A=0",
+        "B=0",
+        "RESULT:0=777",
+        "RESULTS:0 = SENTINEL",
+        "ZZMFO = OUT_SENTINEL",
+        "PRINTL BEFORE PEBAD",
+        "OUTPUTLOG",
+        "ZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())",
+        "PRINTFORML AFTER PEBAD R={RESULT:0} SK={RESULTS:0 == \"SENTINEL\"} OK={ZZMFO == \"OUT_SENTINEL\"} ON={STRLENSU(ZZMFO)} SN={STRLENSU(RESULTS:0)}",
+        "PRINTFORML EVAL PEBAD COUNT={A} ORDER={B}",
+        "PRINTFORML VALUE PEBAD OUT=[%ZZMFO%] STR=[%RESULTS:0%]",
+        "OUTPUTLOG",
+        "PRINTL DONE ERROR_PE",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ZZMF0X1",
+        "#FUNCTION",
+        "A += 1",
+        "B = B*10+1",
+        "PRINTFORML ARG PEBAD SLOT=1 COUNT={A} ORDER={B}",
+        "RETURNF 12345",
+        "@ZZMF0X2",
+        "#FUNCTIONS",
+        "A += 1",
+        "B = B*10+2",
+        "PRINTFORML ARG PEBAD SLOT=2 COUNT={A} ORDER={B}",
+        "RETURNF \"Q\""
+      ],
+      "replacement": {
+        "path": "MONEY_FORMAT_20261116_PEBAD/_Replace.csv",
+        "sha256": "451adf990fa8f914cfc89e639413bd47de44b6b37d7aff55bb82ef35fdbb1508",
+        "encoding": "cp932"
+      },
+      "replacement_lines": [
+        "お金の単位,CR",
+        "単位の位置,前"
+      ],
+      "engine_config": {
+        "repository_path": "harness/fixtures/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "summary_ja": "書式Qの呼出しで値、書式の順に各1回評価し、13行目で停止。診断本文は一致し、表示形式が異なる。エラー後の戻り値・格納先は未観測。",
+      "summary_en": "Both engines evaluated value then format once each and stopped at line 13 for format Q. Diagnostic messages match; their presentation differs. The return and destination after the error were unobserved.",
+      "outputs": [
+        {
+          "path": "MONEY_FORMAT_20261116_PEBAD/native-01-native_log.txt",
+          "sha256": "92567c91144b8809e879b9f56c696bb49b06184826e5f3bc7888ef3fe272cb50",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "MONEY_FORMAT_20261116_PEBAD/native-02-native_log.txt",
+          "sha256": "92567c91144b8809e879b9f56c696bb49b06184826e5f3bc7888ef3fe272cb50",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "MONEY_FORMAT_20261116_PEBAD/public-01-stdout.txt",
+          "sha256": "f0b0788398ab9c3215d7d92fd0b3725ed703d44ea99ed2af346236d1836b2f7d",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "MONEY_FORMAT_20261116_PEBAD/public-01-stderr.txt",
+          "sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ]
+    },
+    {
+      "case_id": "MONEY_FORMAT_20261116_PMBAD",
+      "fixture": {
+        "path": "MONEY_FORMAT_20261116_PMBAD/MAIN.ERB",
+        "sha256": "2ee0b7a6a4916158b01893c2656b6982df2a89814fa55bfa800c041a47df5e69",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "#DIMS ZZMFO",
+        "PRINTL BEGIN ERROR_PM",
+        "PRINTFORML CONFIG LABEL=[%MONEYLABEL%]",
+        "OUTPUTLOG",
+        "A=0",
+        "B=0",
+        "RESULT:0=777",
+        "RESULTS:0 = SENTINEL",
+        "ZZMFO = OUT_SENTINEL",
+        "PRINTL BEFORE PMBAD",
+        "OUTPUTLOG",
+        "MONEYSTR ZZMF0X1(),ZZMF0X2()",
+        "PRINTFORML AFTER PMBAD R={RESULT:0} SK={RESULTS:0 == \"SENTINEL\"} OK={ZZMFO == \"OUT_SENTINEL\"} ON={STRLENSU(ZZMFO)} SN={STRLENSU(RESULTS:0)}",
+        "PRINTFORML EVAL PMBAD COUNT={A} ORDER={B}",
+        "PRINTFORML VALUE PMBAD OUT=[%ZZMFO%] STR=[%RESULTS:0%]",
+        "OUTPUTLOG",
+        "PRINTL DONE ERROR_PM",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ZZMF0X1",
+        "#FUNCTION",
+        "A += 1",
+        "B = B*10+1",
+        "PRINTFORML ARG PMBAD SLOT=1 COUNT={A} ORDER={B}",
+        "RETURNF 12345",
+        "@ZZMF0X2",
+        "#FUNCTIONS",
+        "A += 1",
+        "B = B*10+2",
+        "PRINTFORML ARG PMBAD SLOT=2 COUNT={A} ORDER={B}",
+        "RETURNF \"Q\""
+      ],
+      "replacement": {
+        "path": "MONEY_FORMAT_20261116_PMBAD/_Replace.csv",
+        "sha256": "451adf990fa8f914cfc89e639413bd47de44b6b37d7aff55bb82ef35fdbb1508",
+        "encoding": "cp932"
+      },
+      "replacement_lines": [
+        "お金の単位,CR",
+        "単位の位置,前"
+      ],
+      "engine_config": {
+        "repository_path": "harness/fixtures/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "summary_ja": "書式Qの呼出しで値、書式の順に各1回評価し、13行目で停止。診断本文は一致し、表示形式が異なる。エラー後の戻り値・格納先は未観測。",
+      "summary_en": "Both engines evaluated value then format once each and stopped at line 13 for format Q. Diagnostic messages match; their presentation differs. The return and destination after the error were unobserved.",
+      "outputs": [
+        {
+          "path": "MONEY_FORMAT_20261116_PMBAD/native-01-native_log.txt",
+          "sha256": "78e4fdbce4b34661f3066895945d79f1abb35fbb53d069ab4e8bbe61e607daba",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "MONEY_FORMAT_20261116_PMBAD/native-02-native_log.txt",
+          "sha256": "78e4fdbce4b34661f3066895945d79f1abb35fbb53d069ab4e8bbe61e607daba",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "MONEY_FORMAT_20261116_PMBAD/public-01-stdout.txt",
+          "sha256": "fdab1b0ba4acea1231252a7ceb58e9d90485dc029580546e6cd0aaecbd8ab597",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "MONEY_FORMAT_20261116_PMBAD/public-01-stderr.txt",
+          "sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ]
+    },
+    {
+      "case_id": "MONEY_FORMAT_20261116_SEBAD",
+      "fixture": {
+        "path": "MONEY_FORMAT_20261116_SEBAD/MAIN.ERB",
+        "sha256": "2890b2f9e31428a28012e225458d2f4fe6471ae69262fef2f8d2fe1cb83c3734",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "#DIMS ZZMFO",
+        "PRINTL BEGIN ERROR_SE",
+        "PRINTFORML CONFIG LABEL=[%MONEYLABEL%]",
+        "OUTPUTLOG",
+        "A=0",
+        "B=0",
+        "RESULT:0=777",
+        "RESULTS:0 = SENTINEL",
+        "ZZMFO = OUT_SENTINEL",
+        "PRINTL BEFORE SEBAD",
+        "OUTPUTLOG",
+        "ZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())",
+        "PRINTFORML AFTER SEBAD R={RESULT:0} SK={RESULTS:0 == \"SENTINEL\"} OK={ZZMFO == \"OUT_SENTINEL\"} ON={STRLENSU(ZZMFO)} SN={STRLENSU(RESULTS:0)}",
+        "PRINTFORML EVAL SEBAD COUNT={A} ORDER={B}",
+        "PRINTFORML VALUE SEBAD OUT=[%ZZMFO%] STR=[%RESULTS:0%]",
+        "OUTPUTLOG",
+        "PRINTL DONE ERROR_SE",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ZZMF0X1",
+        "#FUNCTION",
+        "A += 1",
+        "B = B*10+1",
+        "PRINTFORML ARG SEBAD SLOT=1 COUNT={A} ORDER={B}",
+        "RETURNF 12345",
+        "@ZZMF0X2",
+        "#FUNCTIONS",
+        "A += 1",
+        "B = B*10+2",
+        "PRINTFORML ARG SEBAD SLOT=2 COUNT={A} ORDER={B}",
+        "RETURNF \"Q\""
+      ],
+      "replacement": {
+        "path": "MONEY_FORMAT_20261116_SEBAD/_Replace.csv",
+        "sha256": "201c0b2f88da9a4ea63cedc57067423550b42f6266ed42099af90316b547e2a9",
+        "encoding": "cp932"
+      },
+      "replacement_lines": [
+        "お金の単位,CR",
+        "単位の位置,後"
+      ],
+      "engine_config": {
+        "repository_path": "harness/fixtures/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "summary_ja": "書式Qの呼出しで値、書式の順に各1回評価し、13行目で停止。診断本文は一致し、表示形式が異なる。エラー後の戻り値・格納先は未観測。",
+      "summary_en": "Both engines evaluated value then format once each and stopped at line 13 for format Q. Diagnostic messages match; their presentation differs. The return and destination after the error were unobserved.",
+      "outputs": [
+        {
+          "path": "MONEY_FORMAT_20261116_SEBAD/native-01-native_log.txt",
+          "sha256": "a21925d810e068b741cbb9f1bf27f9590d00390d6b20ccaf80cd44c1bdd1207f",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "MONEY_FORMAT_20261116_SEBAD/native-02-native_log.txt",
+          "sha256": "a21925d810e068b741cbb9f1bf27f9590d00390d6b20ccaf80cd44c1bdd1207f",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "MONEY_FORMAT_20261116_SEBAD/public-01-stdout.txt",
+          "sha256": "b185ee30b5d8842742baf19490862f528da152644ca66e3cb7b6b4043f5bd186",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "MONEY_FORMAT_20261116_SEBAD/public-01-stderr.txt",
+          "sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ]
+    },
+    {
+      "case_id": "MONEY_FORMAT_20261116_SMBAD",
+      "fixture": {
+        "path": "MONEY_FORMAT_20261116_SMBAD/MAIN.ERB",
+        "sha256": "df0607f981edb5c8166b56c5077c0265389465366ba5b44cd548909fb96ea42d",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "#DIMS ZZMFO",
+        "PRINTL BEGIN ERROR_SM",
+        "PRINTFORML CONFIG LABEL=[%MONEYLABEL%]",
+        "OUTPUTLOG",
+        "A=0",
+        "B=0",
+        "RESULT:0=777",
+        "RESULTS:0 = SENTINEL",
+        "ZZMFO = OUT_SENTINEL",
+        "PRINTL BEFORE SMBAD",
+        "OUTPUTLOG",
+        "MONEYSTR ZZMF0X1(),ZZMF0X2()",
+        "PRINTFORML AFTER SMBAD R={RESULT:0} SK={RESULTS:0 == \"SENTINEL\"} OK={ZZMFO == \"OUT_SENTINEL\"} ON={STRLENSU(ZZMFO)} SN={STRLENSU(RESULTS:0)}",
+        "PRINTFORML EVAL SMBAD COUNT={A} ORDER={B}",
+        "PRINTFORML VALUE SMBAD OUT=[%ZZMFO%] STR=[%RESULTS:0%]",
+        "OUTPUTLOG",
+        "PRINTL DONE ERROR_SM",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ZZMF0X1",
+        "#FUNCTION",
+        "A += 1",
+        "B = B*10+1",
+        "PRINTFORML ARG SMBAD SLOT=1 COUNT={A} ORDER={B}",
+        "RETURNF 12345",
+        "@ZZMF0X2",
+        "#FUNCTIONS",
+        "A += 1",
+        "B = B*10+2",
+        "PRINTFORML ARG SMBAD SLOT=2 COUNT={A} ORDER={B}",
+        "RETURNF \"Q\""
+      ],
+      "replacement": {
+        "path": "MONEY_FORMAT_20261116_SMBAD/_Replace.csv",
+        "sha256": "201c0b2f88da9a4ea63cedc57067423550b42f6266ed42099af90316b547e2a9",
+        "encoding": "cp932"
+      },
+      "replacement_lines": [
+        "お金の単位,CR",
+        "単位の位置,後"
+      ],
+      "engine_config": {
+        "repository_path": "harness/fixtures/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "summary_ja": "書式Qの呼出しで値、書式の順に各1回評価し、13行目で停止。診断本文は一致し、表示形式が異なる。エラー後の戻り値・格納先は未観測。",
+      "summary_en": "Both engines evaluated value then format once each and stopped at line 13 for format Q. Diagnostic messages match; their presentation differs. The return and destination after the error were unobserved.",
+      "outputs": [
+        {
+          "path": "MONEY_FORMAT_20261116_SMBAD/native-01-native_log.txt",
+          "sha256": "7ef772904931931f98c85ee80ef08d506b41d619179306b8346bb4e2bad9449c",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "MONEY_FORMAT_20261116_SMBAD/native-02-native_log.txt",
+          "sha256": "7ef772904931931f98c85ee80ef08d506b41d619179306b8346bb4e2bad9449c",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "MONEY_FORMAT_20261116_SMBAD/public-01-stdout.txt",
+          "sha256": "ee8298d3ce60d552ae1ab58f22b9d1290c9f53368274b21ce5da8628f2141456",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "MONEY_FORMAT_20261116_SMBAD/public-01-stderr.txt",
+          "sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ]
+    }
+  ]
+}

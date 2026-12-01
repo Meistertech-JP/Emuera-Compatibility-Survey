@@ -1,0 +1,111 @@
+{
+  "case_id": "CONTINUE_CONDITION_ERROR_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "8f7fef1200610efed577a9d41c7913ad65eb7de981d82c3ddb428ccba4610b2d"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "scope": "Compare the preceding loop marker, division diagnostic and source line; the following loop iteration is not reached.",
+    "native_observation_kind": "sha_verified_native_log_reconstruction",
+    "native_natural_exit_observed": false,
+    "native_lines": [
+      "Now Loading...",
+      "警告Lv2:SEARCHBOUND01.ERB:5行目:0による除算が行なわれました",
+      "LOOP 1 / 0",
+      "CONTINUE_ERROR_BEFORE",
+      "SEARCHBOUND01.ERBの5行目でエラーが発生しました:Emuera1824+v24",
+      "LOOP 1 / 0",
+      "エラー内容：0による除算が行なわれました",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/continue-finite-original-historical/inputs/07044928172a587f559f3384c70441458710a712298bdb77bd84421ab583cf67/SEARCHBOUND01.ERB",
+        "sha256": "07044928172a587f559f3384c70441458710a712298bdb77bd84421ab583cf67"
+      },
+      "emuera.config": {
+        "path": "evidence/continue-finite-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/continue-finite-original-historical/CONTINUE_CONDITION_ERROR_20261115/native.log",
+        "sha256": "4b90601451d30feb3c40bd2d29feaf14a373612ecf12216dadeb7290785ac88a",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/continue-finite-original-historical/CONTINUE_CONDITION_ERROR_20261115/stdout.bin",
+        "sha256": "6d46ba34aa12d667f7d4edb3b283f5666a638f9250593486d2c69ca9d6be2775",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/continue-finite-original-historical/CONTINUE_CONDITION_ERROR_20261115/stderr.bin",
+        "sha256": "1884d09c2209ebde7a101acbbeaeaa2e666db6939706cb1eb71d44b07468c1ea",
+        "encoding": "cp932"
+      }
+    },
+    "source_index": {
+      "path": "evidence/continue-finite-original-historical/index.json",
+      "sha256": "5d120ca44f97a758074d104de7dc7fb13062e70af087bd706a6743769f6b12fd"
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_matches_native": true,
+        "observed_stdout_lines": [
+          "Now Loading...",
+          "警告Lv2:SEARCHBOUND01.ERB:5行目:0による除算が行なわれました",
+          "LOOP 1 / 0",
+          "CONTINUE_ERROR_BEFORE"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6d46ba34aa12d667f7d4edb3b283f5666a638f9250593486d2c69ca9d6be2775.bin",
+            "size": 112,
+            "sha256": "6d46ba34aa12d667f7d4edb3b283f5666a638f9250593486d2c69ca9d6be2775"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/1884d09c2209ebde7a101acbbeaeaa2e666db6939706cb1eb71d44b07468c1ea.bin",
+            "size": 107,
+            "sha256": "1884d09c2209ebde7a101acbbeaeaa2e666db6939706cb1eb71d44b07468c1ea"
+          }
+        },
+        "observed_diagnostic_line": "ERB/SEARCHBOUND01.ERB:5: E_ARITH: 0による除算が行なわれました"
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_matches_native": true,
+        "observed_stdout_lines": [
+          "Now Loading...",
+          "警告Lv2:SEARCHBOUND01.ERB:5行目:0による除算が行なわれました",
+          "LOOP 1 / 0",
+          "CONTINUE_ERROR_BEFORE"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6d46ba34aa12d667f7d4edb3b283f5666a638f9250593486d2c69ca9d6be2775.bin",
+            "size": 112,
+            "sha256": "6d46ba34aa12d667f7d4edb3b283f5666a638f9250593486d2c69ca9d6be2775"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/1884d09c2209ebde7a101acbbeaeaa2e666db6939706cb1eb71d44b07468c1ea.bin",
+            "size": 107,
+            "sha256": "1884d09c2209ebde7a101acbbeaeaa2e666db6939706cb1eb71d44b07468c1ea"
+          }
+        },
+        "observed_diagnostic_line": "ERB/SEARCHBOUND01.ERB:5: E_ARITH: 0による除算が行なわれました"
+      }
+    }
+  }
+}

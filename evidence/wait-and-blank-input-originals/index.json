@@ -1,0 +1,349 @@
+{
+  "schema": "apply_verified_bundle.py input bundle",
+  "bundle": "followup-158-0",
+  "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "freeze_inventory_sha256": "0fad84890d7c84e3c15c31d4412d12c665743f1049e8fb4d114787c928c97eae",
+  "case_scenario_register": {
+    "archive_member": "evidence/CASE_SCENARIO_REGISTER.json",
+    "sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195"
+  },
+  "cases": {
+    "PRINTDATAW01": {
+      "historical_verdict": "matched_scoped",
+      "target": [
+        {
+          "kind": "command_or_syntax",
+          "name": "PRINTDATAW"
+        },
+        {
+          "kind": "structural_syntax",
+          "name": "PRINTDATAW"
+        },
+        {
+          "kind": "command_or_syntax",
+          "name": "DATA"
+        },
+        {
+          "kind": "structural_syntax",
+          "name": "DATA"
+        },
+        {
+          "kind": "command_or_syntax",
+          "name": "ENDDATA"
+        },
+        {
+          "kind": "structural_syntax",
+          "name": "ENDDATA"
+        }
+      ],
+      "invocation": "DEBUGPRINTFORML TRACE_BEFORE_WAIT; PRINTDATAW with one DATA ONLY_CHOICE; ENDDATA; DEBUGPRINTFORML TRACE_AFTER_WAIT; QUIT.",
+      "fixtures_and_initial_state": "Same fixture and pinned Native exe/config and public pyz; Native -Debug + isolated @DEBUG then isolated Enter; Py --debug with redirected stdin LF; CPython 3.12.10, -I.",
+      "observation_points_and_comparison": "Py output shows ONLY_CHOICE and TRACE_BEFORE_WAIT while process remains alive; LF resumes to TRACE_AFTER_WAIT. Native candidate line ONLY_CHOICE observed in a 250x20 crop while the process was alive; four independent Native logs agree on BEFORE then AFTER following the isolated resume Enter.",
+      "limitations": "One choice only. Comparison is limited to candidate text and wait/continuation order; multiple alternatives, DATAFORM, DATALIST, RNG, alternate key types and boundary/error cases untested.",
+      "condition_boundary": "Exactly one DATA option ONLY_CHOICE in this ERB. Four Native runs share the same 37-byte console-log hash and show TRACE_BEFORE_WAIT then TRACE_AFTER_WAIT after resume. Multiple choices/DATAFORM/DATALIST are outside the record. Only the registered 250x20 candidate-line crop is included; no Native wait-state crop was registered.",
+      "inputs": [
+        {
+          "file": "payload/PRINTDATAW01/inputs/PRINTDATAW01.ERB",
+          "sha256": "12d6597d6bef5e504d61e471ae01c7c8938629a09f03575fa6f6c15844d3feea",
+          "role": "exact registered ERB fixture",
+          "archive_member": "evidence/printdataw-command-20261113-112/variants/PRINTDATAW01/ERB/PRINTDATAW01.ERB"
+        },
+        {
+          "file": "payload/PRINTDATAW01/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact Emuera config verified against registered SHA",
+          "archive_member": "evidence/print-modes-b-20261115/runs/PRINTVDC15/native-01/emuera.config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "payload/PRINTDATAW01/outputs/Native-1-console.log",
+            "sha256": "34b5bdad7667032be8fc9118b9ca11407455a9fb8fa8ccd6e40417ea3c9a8d8a",
+            "role": "raw Native debug console output",
+            "archive_member": "evidence/printdataw-command-20261113-112/native-cases/PRINTDATAW01-6b245b32/debug/console.log"
+          },
+          {
+            "file": "payload/PRINTDATAW01/outputs/Native-2-console.log",
+            "sha256": "34b5bdad7667032be8fc9118b9ca11407455a9fb8fa8ccd6e40417ea3c9a8d8a",
+            "role": "raw Native debug console output",
+            "archive_member": "evidence/printdataw-command-20261113-112/native-cases/PRINTDATAW01-9f2cf193/debug/console.log"
+          },
+          {
+            "file": "payload/PRINTDATAW01/outputs/Native-3-console.log",
+            "sha256": "34b5bdad7667032be8fc9118b9ca11407455a9fb8fa8ccd6e40417ea3c9a8d8a",
+            "role": "raw Native debug console output",
+            "archive_member": "evidence/printdataw-command-20261113-112/native-cases/PRINTDATAW01-c293bca5/debug/console.log"
+          },
+          {
+            "file": "payload/PRINTDATAW01/outputs/Native-4-console.log",
+            "sha256": "34b5bdad7667032be8fc9118b9ca11407455a9fb8fa8ccd6e40417ea3c9a8d8a",
+            "role": "raw Native debug console output",
+            "archive_member": "evidence/printdataw-command-20261113-112/native-cases/PRINTDATAW01-cb9bc23f/debug/console.log"
+          },
+          {
+            "file": "payload/PRINTDATAW01/outputs/native-choice-only-crop.png",
+            "sha256": "7adc26c473cc8be546050a10bb655abd024fe687e98c85932c96ede378b3bca0",
+            "role": "historical Native output crop",
+            "archive_member": "evidence/printdataw-command-20261113-112/native-choice-only-crop.png"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "payload/PRINTDATAW01/outputs/py.debug.stdout.bin",
+            "sha256": "45252e16f8a8e7a28b7a6254ee2188b416ff76de22f04304695db3f6b2eb0cfd",
+            "role": "raw PyEmuera stdout",
+            "archive_member": "evidence/printdataw-command-20261113-112/py.debug.stdout.bin"
+          },
+          {
+            "file": "payload/PRINTDATAW01/outputs/py.debug.stderr.bin",
+            "sha256": "34b5bdad7667032be8fc9118b9ca11407455a9fb8fa8ccd6e40417ea3c9a8d8a",
+            "role": "raw PyEmuera stderr",
+            "archive_member": "evidence/printdataw-command-20261113-112/py.debug.stderr.bin"
+          }
+        ]
+      }
+    },
+    "TWAITARGORDER01": {
+      "historical_verdict": "matched_scoped",
+      "target": [
+        {
+          "kind": "command_or_syntax",
+          "name": "TWAIT"
+        }
+      ],
+      "invocation": "TWAIT TIME_ARG(), FLAG_ARG(); helpers print distinct markers and return 100/1; then AFTER_TWAIT and QUIT",
+      "fixtures_and_initial_state": "Fresh same ERB on Native v24 and public PyEmuera; fixture SHA-256 be6c021c0c6f990f1aef8344b23dd5a13ac8639c3511d22152f7b7f5299229d4; matching 41+Enter input; fixed Native config; CPython 3.12.10.",
+      "observation_points_and_comparison": "Native pre/post input crops, public stdout/receipt, pinned Native C# and PyEmuera Python source order.",
+      "limitations": "One selected 100 ms/flag=1 helper-order path; all other timeout/key/error conditions not implied; Native log and natural exit unobserved.",
+      "condition_boundary": "One 100 ms forced TWAIT; TIME_ARG() returns 100 and FLAG_ARG() returns 1 after its marker; one 41+Enter input. Only helper evaluation order and pre/post-input markers are supported.",
+      "inputs": [
+        {
+          "file": "payload/TWAITARGORDER01/inputs/TWAITARGORDER01.ERB",
+          "sha256": "be6c021c0c6f990f1aef8344b23dd5a13ac8639c3511d22152f7b7f5299229d4",
+          "role": "exact registered ERB fixture",
+          "archive_member": "evidence/phase2-forcewait-extended-20261114/pilot/variants/TWAITARGORDER01/ERB/TWAITARGORDER01.ERB"
+        },
+        {
+          "file": "payload/TWAITARGORDER01/inputs/inputs.txt",
+          "sha256": "ddb5c6d217ea442d92dcdead04dade6263ea482787904ab5c50a86d142b3c07d",
+          "role": "exact saved input tape",
+          "archive_member": "evidence/phase2-forcewait-extended-20261114/public-06/inputs.txt"
+        },
+        {
+          "file": "payload/TWAITARGORDER01/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact Emuera config verified against registered SHA",
+          "archive_member": "evidence/phase2-forcewait-extended-20261114/public-06/emuera.config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "payload/TWAITARGORDER01/outputs/native-before-input-crop.png",
+            "sha256": "e046fc3dfa5f21c2ec0b132f9a5430abdc67325f842e852d2d26d14e03f73b22",
+            "role": "historical Native output crop",
+            "archive_member": "evidence/phase2-forcewait-extended-20261114/results/TWAITARGORDER01/attempt-02/native-before-input-crop.png"
+          },
+          {
+            "file": "payload/TWAITARGORDER01/outputs/native-after-input-crop.png",
+            "sha256": "8f19a16c21dfd126203f861fc32bd1d39976a901cfb80bedeceb14f1e29fcc90",
+            "role": "historical Native output crop",
+            "archive_member": "evidence/phase2-forcewait-extended-20261114/results/TWAITARGORDER01/attempt-02/native-after-input-crop.png"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "payload/TWAITARGORDER01/outputs/stdout.bin",
+            "sha256": "57b197d40eb4bbe866ba7604b5e9b66283c6e59c944f2f516b2c56b801191c1f",
+            "role": "raw PyEmuera stdout",
+            "archive_member": "evidence/phase2-forcewait-extended-20261114/public-06/stdout.bin"
+          },
+          {
+            "file": "payload/TWAITARGORDER01/outputs/stderr.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "role": "raw PyEmuera stderr",
+            "archive_member": "evidence/phase2-forcewait-extended-20261114/public-06/stderr.bin"
+          }
+        ]
+      }
+    },
+    "PRINTVDC15": {
+      "historical_verdict": "matched_scoped",
+      "target": [
+        {
+          "kind": "command_or_syntax",
+          "name": "PRINTVD"
+        }
+      ],
+      "invocation": "PRINTVD EMPTYV(); then TOUCH side effect and division-by-zero boundary",
+      "fixtures_and_initial_state": "PRINTVDC15 ERB with identical pinned Native/public config and one public-pyz run; Native repeated twice.",
+      "observation_points_and_comparison": "The empty-value call emits no character in either retained text log; the later TOUCH side effect appears before the same line-7 division-by-zero stop.",
+      "limitations": "The final RESULT value is not exposed by this fixture. Only this empty-value/fault path is compared; other arguments and general evaluation behavior remain open. Native natural exit and exit code were not observed.",
+      "condition_boundary": "One PRINTVD EMPTYV() call, then TOUCH() and division-by-zero at line 7. Final RESULT is not exposed. Two Native logs are repeated runs of this exact condition.",
+      "inputs": [
+        {
+          "file": "payload/PRINTVDC15/inputs/PRINTVDC15.ERB",
+          "sha256": "fab8272d4ab84f9ae37500bd3aa2aa69e5c2847cac7cf742f848c0298c2dea9b",
+          "role": "exact registered ERB fixture",
+          "archive_member": "evidence/print-modes-b-20261115/runs/PRINTVDC15/native-01/ERB/PRINTVDC15.ERB"
+        },
+        {
+          "file": "payload/PRINTVDC15/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact Emuera config verified against registered SHA",
+          "archive_member": "evidence/print-modes-b-20261115/runs/PRINTVDC15/native-01/emuera.config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "payload/PRINTVDC15/outputs/Native-1-emuera.log",
+            "sha256": "7b32a89614064c740fa48d157283851b6193971ff01b67304c90d957164e1292",
+            "role": "raw Native output log",
+            "archive_member": "evidence/print-modes-b-20261115/runs/PRINTVDC15/native-01/emuera.log"
+          },
+          {
+            "file": "payload/PRINTVDC15/outputs/Native-2-emuera.log",
+            "sha256": "7b32a89614064c740fa48d157283851b6193971ff01b67304c90d957164e1292",
+            "role": "raw Native output log",
+            "archive_member": "evidence/print-modes-b-20261115/runs/PRINTVDC15/native-02/emuera.log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "payload/PRINTVDC15/outputs/stderr.bin",
+            "sha256": "8d39ae7ea5a64a2f8cceeb6fe16ecfa180d7e4f41727ce19bde827477ccd68c1",
+            "role": "raw PyEmuera stderr",
+            "archive_member": "evidence/print-modes-b-20261115/runs/PRINTVDC15/public-01/stderr.bin"
+          },
+          {
+            "file": "payload/PRINTVDC15/outputs/stdout.bin",
+            "sha256": "6454522e44283e01b6ddbfdaf86780409e2239a04c002f6a7fd3ba6f005731fd",
+            "role": "raw PyEmuera stdout",
+            "archive_member": "evidence/print-modes-b-20261115/runs/PRINTVDC15/public-01/stdout.bin"
+          }
+        ]
+      }
+    },
+    "INPUTBLANKLITERAL26": {
+      "historical_verdict": "matched_scoped",
+      "target": [
+        {
+          "kind": "command_or_syntax",
+          "name": "INPUT"
+        }
+      ],
+      "invocation": "Native1/public1 fresh same-input/default-mode processes, one blank Enter/LF per engine.",
+      "fixtures_and_initial_state": "Pinned same ERB/csv/config; RESULT777, RESULTS KEEP, STR0 HOLD, C71; literal7 or side-effecting helper returning7.",
+      "observation_points_and_comparison": "Native standalone7/public prompt+7 echo; AFTER RESULT7, helper count0/1, independent sentinels and DONE. Native UIA target/focus and one Return preserved.",
+      "limitations": "Finite original INPUT scope only. GUI/CLI whole text/prompt bytes not equated. Own ordinary desktop windows, not private Windows desktop. Native manual cleanup; natural exit/code unknown. Earlier configless public exploratory run retained outside strict paired proof.",
+      "condition_boundary": "This distinct fixture invokes literal INPUT 7 with one blank Enter and sentinels RESULT=777, RESULTS=KEEP, STR:0=HOLD, C=71. Both logs show selected default 7; Native echoes standalone 7 and Py echoes prompt plus 7. No dynamic-helper fixture is borrowed.",
+      "inputs": [
+        {
+          "file": "payload/INPUTBLANKLITERAL26/inputs/MAIN.ERB",
+          "sha256": "2ba6d13c776e6f5a556c3146dc93d77333bf83731f2146fb2bc734cd584d5866",
+          "role": "exact registered ERB fixture",
+          "archive_member": "evidence/input-blank-sky-comparison-20261116/INPUTBLANKLITERAL26/native-01/ERB/MAIN.ERB"
+        },
+        {
+          "file": "payload/INPUTBLANKLITERAL26/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact Emuera config verified against registered SHA",
+          "archive_member": "evidence/input-blank-sky-comparison-20261116/INPUTBLANKLITERAL26/native-01/emuera.config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "payload/INPUTBLANKLITERAL26/outputs/Native-emuera.log",
+            "sha256": "a880beb38dde6d88409614f79542777411f46cecb095af8c99a06870d7a326ae",
+            "role": "raw Native output log",
+            "archive_member": "evidence/input-blank-sky-comparison-20261116/INPUTBLANKLITERAL26/native-01/emuera.log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "payload/INPUTBLANKLITERAL26/outputs/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "role": "raw PyEmuera stderr",
+            "archive_member": "evidence/input-blank-sky-comparison-20261116/INPUTBLANKLITERAL26/public-01/stderr.bin"
+          },
+          {
+            "file": "payload/INPUTBLANKLITERAL26/outputs/stdout.bin",
+            "sha256": "b0980b8913b59f2508395b5cedcaa3efd9b5441c5e9bfc9d77bdd2acd843087a",
+            "role": "raw PyEmuera stdout",
+            "archive_member": "evidence/input-blank-sky-comparison-20261116/INPUTBLANKLITERAL26/public-01/stdout.bin"
+          },
+          {
+            "file": "payload/INPUTBLANKLITERAL26/outputs/output-20261116-025326-542450.txt",
+            "sha256": "1570d6eac9a57c78cbd662eb521ed83d446ada71789217c24072eb37b75fa3e4",
+            "role": "saved PyEmuera output log",
+            "archive_member": "evidence/input-blank-sky-comparison-20261116/INPUTBLANKLITERAL26/public-01/.pyemuera/logs/output-20261116-025326-542450.txt"
+          }
+        ]
+      }
+    },
+    "INPUTBLANKDYNAMIC26": {
+      "historical_verdict": "matched_scoped",
+      "target": [
+        {
+          "kind": "command_or_syntax",
+          "name": "INPUT"
+        }
+      ],
+      "invocation": "Native1/public1 fresh same-input/default-mode processes, one blank Enter/LF per engine.",
+      "fixtures_and_initial_state": "Pinned same ERB/csv/config; RESULT777, RESULTS KEEP, STR0 HOLD, C71; literal7 or side-effecting helper returning7.",
+      "observation_points_and_comparison": "Native standalone7/public prompt+7 echo; AFTER RESULT7, helper count0/1, independent sentinels and DONE. Native UIA target/focus and one Return preserved.",
+      "limitations": "Finite original INPUT scope only. GUI/CLI whole text/prompt bytes not equated. Own ordinary desktop windows, not private Windows desktop. Native manual cleanup; natural exit/code unknown. Earlier configless public exploratory run retained outside strict paired proof.",
+      "condition_boundary": "This distinct fixture invokes INPUT ZZINPUTDEFAULT(), a helper that increments A and returns 7, with one blank Enter. Both engines show helper A=1 and selected default 7; Native echo is standalone 7 and Py echo includes prompt. No full GUI/CLI channel equality claim.",
+      "inputs": [
+        {
+          "file": "payload/INPUTBLANKDYNAMIC26/inputs/MAIN.ERB",
+          "sha256": "f85f4a4e3cbe9501c4fcb3be57d13f4a588d1852fe01cd5986a45567a68b9ed1",
+          "role": "exact registered ERB fixture",
+          "archive_member": "evidence/input-blank-sky-comparison-20261116/INPUTBLANKDYNAMIC26/native-01/ERB/MAIN.ERB"
+        },
+        {
+          "file": "payload/INPUTBLANKDYNAMIC26/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact Emuera config verified against registered SHA",
+          "archive_member": "evidence/input-blank-sky-comparison-20261116/INPUTBLANKDYNAMIC26/native-01/emuera.config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "payload/INPUTBLANKDYNAMIC26/outputs/Native-emuera.log",
+            "sha256": "31f62b8e0130d3c15f65a77fbf71559fa4cee15337144b226fdc205297876cc5",
+            "role": "raw Native output log",
+            "archive_member": "evidence/input-blank-sky-comparison-20261116/INPUTBLANKDYNAMIC26/native-01/emuera.log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "payload/INPUTBLANKDYNAMIC26/outputs/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "role": "raw PyEmuera stderr",
+            "archive_member": "evidence/input-blank-sky-comparison-20261116/INPUTBLANKDYNAMIC26/public-01/stderr.bin"
+          },
+          {
+            "file": "payload/INPUTBLANKDYNAMIC26/outputs/stdout.bin",
+            "sha256": "40038e3d8680aee4ea6263af652574e851876b71e64c1615e50e2f6543328e98",
+            "role": "raw PyEmuera stdout",
+            "archive_member": "evidence/input-blank-sky-comparison-20261116/INPUTBLANKDYNAMIC26/public-01/stdout.bin"
+          },
+          {
+            "file": "payload/INPUTBLANKDYNAMIC26/outputs/output-20261116-025404-901073.txt",
+            "sha256": "8e73e672d5c2442079c6104cdf7d8c3692ec06e9cd7bc03af2706e5f289d8ea9",
+            "role": "saved PyEmuera output log",
+            "archive_member": "evidence/input-blank-sky-comparison-20261116/INPUTBLANKDYNAMIC26/public-01/.pyemuera/logs/output-20261116-025404-901073.txt"
+          }
+        ]
+      }
+    }
+  },
+  "private_metadata_segregated": true,
+  "receipt_originals_included": false,
+  "excluded_attempts_included": false
+}

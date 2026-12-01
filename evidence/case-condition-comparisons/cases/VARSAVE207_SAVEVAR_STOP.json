@@ -1,0 +1,73 @@
+{
+  "case_id": "VARSAVE207_SAVEVAR_STOP",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "observations": [
+      {
+        "source_pointer": "/followup/VARSAVE207_SAVEVAR_STOP",
+        "value": {
+          "scope_ja": "元の入力で15行目の未実装停止。生成ファイルは先行するOUTPUTLOGのログ。",
+          "scope_en": "The original fixture stopped at line 15. The preceding OUTPUTLOG created only log files.",
+          "receipt_sha256": "35d75a25a789925287ec63ddf361f1bdb7998d6e8e8e3b8e515dd75c5fec94a0",
+          "observation": {
+            "source": {
+              "archive_sha256": "ade8812a96390991c1d5662fa13f6cf508c87c8027d76856ccde96e700481794",
+              "member": "Emuera/GameProc/Function/Instraction.Child.cs",
+              "member_sha256": "fb9fb5d876a69fc9cda70b18545c744549e7fbb51c80a58e913a372e533b1c55",
+              "instruction_bodies": {
+                "SAVEVAR": {
+                  "first_statement_line": 1404,
+                  "first_statement": "throw new NotImplCodeEE();"
+                },
+                "LOADVAR": {
+                  "first_statement_line": 1422,
+                  "first_statement": "throw new NotImplCodeEE();"
+                }
+              }
+            },
+            "pins": {
+              "survey": "d42032dd504083bb67c3003fd6df0762af2b5226f9d8097d866b4052477cc2fb",
+              "baseline": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+              "candidate": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05"
+            },
+            "runs": {
+              "baseline": {
+                "exit": 1,
+                "stop_line": 15,
+                "outputs_sha256": {
+                  "stdout.bin": "a025850724608eeacc8d21e86177ba4bdcda5e200611f77a15c27acc7956e4c3",
+                  "stderr.bin": "9bf93dc39f3354c09a7d1f1217fde9699ae45af143915ff36428bf1af1d5ca27"
+                },
+                "input_files_unchanged": true,
+                "created_files": {
+                  ".pyemuera/logs/emuera.log": "c3fb46a4afde45716e2b07e06464f852eaaf8caf256c5799b93e99dcf1d26d6a",
+                  ".pyemuera/logs/output-20261129-172723-555530.txt": "a995ef63c395b2bd057d4d91b45f2766ef06425453db685c84612626e312bace",
+                  ".pyemuera/logs/outputlog-manifest.json": "947eb3121b927f24df4984156bc0899d063f4dbd91b3be655e8fe882dd7c400d"
+                },
+                "all_created_files_in_outputlog_directory": true
+              },
+              "candidate": {
+                "exit": 1,
+                "stop_line": 15,
+                "outputs_sha256": {
+                  "stdout.bin": "a025850724608eeacc8d21e86177ba4bdcda5e200611f77a15c27acc7956e4c3",
+                  "stderr.bin": "9bf93dc39f3354c09a7d1f1217fde9699ae45af143915ff36428bf1af1d5ca27"
+                },
+                "input_files_unchanged": true,
+                "created_files": {
+                  ".pyemuera/logs/emuera.log": "c3fb46a4afde45716e2b07e06464f852eaaf8caf256c5799b93e99dcf1d26d6a",
+                  ".pyemuera/logs/output-20261129-172723-986017.txt": "a995ef63c395b2bd057d4d91b45f2766ef06425453db685c84612626e312bace",
+                  ".pyemuera/logs/outputlog-manifest.json": "389cbf761a45f15c9cf0e1fb5e7bd896f72a87b165f181630259d7e8b229cd1e"
+                },
+                "all_created_files_in_outputlog_directory": true
+              }
+            },
+            "run_id": "c2-v166-VARSAVE207-first-stop-and-side-effects-01"
+          }
+        }
+      }
+    ]
+  }
+}

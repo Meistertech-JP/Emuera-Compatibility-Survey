@@ -1,0 +1,1099 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>配列・ColorMatrix evidence / observations</title>
+<style>
+:root{color-scheme:light dark;font:15px/1.55 system-ui,"Yu Gothic UI",Meiryo,sans-serif}body{margin:0;background:#111827;color:#e5e7eb}main{max-width:1500px;margin:auto;padding:24px}a{color:#7dd3fc}h1{margin-bottom:4px}.notice,.expected{background:#1e293b;border:1px solid #475569;border-radius:10px;padding:14px;margin:14px 0}.notice strong{color:#fbbf24}.case{margin:28px 0;padding:18px;border:1px solid #475569;border-radius:12px;background:#172033}h2{margin:0}.issues{margin-top:5px}.issue-tag{display:inline-block;margin-right:8px;padding:1px 7px;border-radius:10px;background:#334155;color:#cbd5e1}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1250px;margin:14px 0}th,td{border:1px solid #475569;padding:10px;vertical-align:top;text-align:left;width:20%}thead th{background:#24334c;position:sticky;top:0}small{font-weight:400;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1220;padding:10px;border-radius:6px;margin:6px 0}code{overflow-wrap:anywhere}.artifact{margin:6px 0}summary{cursor:pointer;color:#93c5fd}.missing{color:#fbbf24}.swatch{display:inline-block;width:18px;height:18px;border:1px solid white;vertical-align:middle}.colors{margin:6px 0}.values{margin-top:9px}.meta{overflow-wrap:anywhere}
+</style></head><body><main><p><a href="README.ja.md">日本語 README</a> · <a href="README.md">English README</a></p><h1>配列・ColorMatrix 証拠ビューア</h1><p>Array and ColorMatrix evidence viewer · 2026-12-01</p>
+<div class="notice"><strong>観測区分 / Evidence distinction</strong><br>native_expectedは本家ソース解析由来で、本家実測値ではありません。V0・V1・V2は各バニラPyEmuera pyzの実測、GUIは派生PyEmuera GUI実験版の実測です。currentは現行版の実測です。未実施は明記しています。<br>native_expected is source-derived, not a Native runtime measurement. V0–V2 are measured runs of the respective vanilla PyEmuera pyz builds. GUI is a measured run of a derived PyEmuera GUI experimental build. current is the current build run. Unperformed runs are marked.</div>
+<p class="meta">ケース / Cases: 15 · Color swatches represent only the second value (ARGB) of matrix case rows.<br>Fixture and complete stdout/stderr contents are embedded; links open their original files relative to this page.</p>
+<h2>Engine fingerprints</h2><table><thead><tr><th>Engine</th><th>SHA-256</th><th>Source result / environment</th></tr></thead><tbody><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run</th><td><code>2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</code></td><td><code>a32d49371c87b3d97516625fbf6ef82a73f209d294f0ed6ad06aa1241519d6b0</code></td></tr><tr><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run</th><td><code>c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</code></td><td><code>197eb69880bc94a5c57ccefc6371027e092fe18aa5c7d54fd9260993171b79d6</code></td></tr><tr><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run</th><td><code>f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</code></td><td><code>153d76a23e5d4c1e44c28bb3690f0a96d6057d585355cc1875b54082de230469</code></td></tr><tr><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run</th><td><code>f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</code></td><td><code>14dfbcdbb835f8de86c528417fb0e2dfd81ea2e1146395b3d3db05defe11c360</code></td></tr><tr><th>current · 現行版実測 / Current build run</th><td><code>ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</code></td><td><code>3.12.10</code></td></tr></tbody></table>
+<h2>保存された本家診断 / Preserved Native diagnostic</h2><p>An archived GDRAWG call with a bare 2D matrix in the original program. Case-specific expected results below come from source analysis. · <a href="native-diagnostic.txt">open original diagnostic file</a></p><pre>エラー内容：変数UI_FX_MATRIXに必要な引数が不足しています
+</pre>
+<article class="case" id="matrix_2d_explicit_origin">
+<header><h2>matrix_2d_explicit_origin</h2><div class="issues"><span class="issue-tag">PYE-CM-02</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;return&quot;: 1,
+  &quot;argb&quot;: 4294901760
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+OBSERVED,1,4294901760
+PROBE_COMPLETED
+</pre><a href="native/matrix_2d_explicit_origin.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_FUNCTION</b>: Unknown function @GCREATE<br><code>ERB/PROBE.ERB:9</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/38fad0c85e62a523ef0c8ffaff4a0b93386e73ea4103ad7706f8b033d39d679b.txt">open original file</a></summary><pre>ERB/PROBE.ERB:9: E_FUNCTION: Unknown function @GCREATE
+  at @MATRIX_AUDIT ERB/PROBE.ERB:9
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    1,
+    4294901760
+  ]
+]</pre><div class="colors"><span class="swatch" style="background:#FF0000"></span> ARGB 4294901760 / 0xFFFF0000 · A=255 R=255 G=0 B=0</div></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,1,4294901760
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/37d5a0158834f426df9bf18dca1942924bbea854f068a3e9b4c127b829ee3584.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/matrix_2d_explicit_origin/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 9fc01065572021a421343c49c1c5b5cc75b6545521192d54ea257901a62bbbc4 · <a href="fixtures/matrix_2d_explicit_origin/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 5, 5
+MAT:0:0 = 256
+MAT:1:1 = 256
+MAT:2:2 = 256
+MAT:3:3 = 256
+MAT:4:4 = 256
+PF_RET = GCREATE(10, 1, 1)
+PF_RET = GCLEAR(10, 0xFFFF0000)
+PF_RET = GCREATE(11, 1, 1)
+PF_RET = GCLEAR(11, 0xFF0000FF)
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:0:0)
+PRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/matrix_2d_explicit_origin/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="matrix_2d_bare">
+<header><h2>matrix_2d_bare</h2><div class="issues"><span class="issue-tag">PYE-CM-01</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;error&quot;: &quot;変数MATに必要な引数が不足しています&quot;
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+PROBE.ERBの13行目でエラーが発生しました:Emuera1824+v24
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT)
+エラー内容：変数MATに必要な引数が不足しています
+現在の関数：@MATRIX_AUDIT（PROBE.ERBの1行目）
+関数呼び出しスタック：
+↑START.ERBの2行目（関数@SYSTEM_TITLE内）
+</pre><a href="native/matrix_2d_bare.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_FUNCTION</b>: Unknown function @GCREATE<br><code>ERB/PROBE.ERB:9</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/38fad0c85e62a523ef0c8ffaff4a0b93386e73ea4103ad7706f8b033d39d679b.txt">open original file</a></summary><pre>ERB/PROBE.ERB:9: E_FUNCTION: Unknown function @GCREATE
+  at @MATRIX_AUDIT ERB/PROBE.ERB:9
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    1,
+    4294901760
+  ]
+]</pre><div class="colors"><span class="swatch" style="background:#FF0000"></span> ARGB 4294901760 / 0xFFFF0000 · A=255 R=255 G=0 B=0</div></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,1,4294901760
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/37d5a0158834f426df9bf18dca1942924bbea854f068a3e9b4c127b829ee3584.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/matrix_2d_bare/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 4eeb705d5783777267908ff1ce30cd3bdc75822f61c4f7c6b00459cf59b9be55 · <a href="fixtures/matrix_2d_bare/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 5, 5
+MAT:0:0 = 256
+MAT:1:1 = 256
+MAT:2:2 = 256
+MAT:3:3 = 256
+MAT:4:4 = 256
+PF_RET = GCREATE(10, 1, 1)
+PF_RET = GCLEAR(10, 0xFFFF0000)
+PF_RET = GCREATE(11, 1, 1)
+PF_RET = GCLEAR(11, 0xFF0000FF)
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT)
+PRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/matrix_2d_bare/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="matrix_2d_partial">
+<header><h2>matrix_2d_partial</h2><div class="issues"><span class="issue-tag">PYE-CM-01</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;error&quot;: &quot;二次元配列変数MATの引数は省略できません&quot;
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+PROBE.ERBの13行目でエラーが発生しました:Emuera1824+v24
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:0)
+エラー内容：二次元配列変数MATの引数は省略できません
+現在の関数：@MATRIX_AUDIT（PROBE.ERBの1行目）
+関数呼び出しスタック：
+↑START.ERBの2行目（関数@SYSTEM_TITLE内）
+</pre><a href="native/matrix_2d_partial.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_FUNCTION</b>: Unknown function @GCREATE<br><code>ERB/PROBE.ERB:9</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/38fad0c85e62a523ef0c8ffaff4a0b93386e73ea4103ad7706f8b033d39d679b.txt">open original file</a></summary><pre>ERB/PROBE.ERB:9: E_FUNCTION: Unknown function @GCREATE
+  at @MATRIX_AUDIT ERB/PROBE.ERB:9
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    1,
+    4294901760
+  ]
+]</pre><div class="colors"><span class="swatch" style="background:#FF0000"></span> ARGB 4294901760 / 0xFFFF0000 · A=255 R=255 G=0 B=0</div></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,1,4294901760
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_INDEX</b>: 二次元配列変数MATの引数は省略できません<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/78b9b93ce16de7c9a599285f30476378c71997614d8fe862df7b77bd35d81786.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_INDEX: 二次元配列変数MATの引数は省略できません
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/matrix_2d_partial/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 33da03b499223aa660ce81b92c0fe008cc73bb11d536ede7d47dda43a06815a1 · <a href="fixtures/matrix_2d_partial/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 5, 5
+MAT:0:0 = 256
+MAT:1:1 = 256
+MAT:2:2 = 256
+MAT:3:3 = 256
+MAT:4:4 = 256
+PF_RET = GCREATE(10, 1, 1)
+PF_RET = GCLEAR(10, 0xFFFF0000)
+PF_RET = GCREATE(11, 1, 1)
+PF_RET = GCLEAR(11, 0xFF0000FF)
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:0)
+PRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/matrix_2d_partial/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="matrix_2d_offset">
+<header><h2>matrix_2d_offset</h2><div class="issues"><span class="issue-tag">PYE-CM-02</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;return&quot;: 1,
+  &quot;argb&quot;: 4278190335
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+OBSERVED,1,4278190335
+PROBE_COMPLETED
+</pre><a href="native/matrix_2d_offset.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_FUNCTION</b>: Unknown function @GCREATE<br><code>ERB/PROBE.ERB:14</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/2fc3b5215eb6626a0a819077966d8299ccec2c6fd8cbb77ad3326f05e9776bcb.txt">open original file</a></summary><pre>ERB/PROBE.ERB:14: E_FUNCTION: Unknown function @GCREATE
+  at @MATRIX_AUDIT ERB/PROBE.ERB:14
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:18</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt">open original file</a></summary><pre>ERB/PROBE.ERB:18: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:18
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:18</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt">open original file</a></summary><pre>ERB/PROBE.ERB:18: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:18
+</pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    1,
+    4294901760
+  ]
+]</pre><div class="colors"><span class="swatch" style="background:#FF0000"></span> ARGB 4294901760 / 0xFFFF0000 · A=255 R=255 G=0 B=0</div></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,1,4294901760
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:18</code></p></div><details class="artifact"><summary>stdout · <a href="logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/a8737356204aa78ae46b7507ee985e9619ed3a105f69e0944a3e28ca034c92a8.txt">open original file</a></summary><pre>ERB/PROBE.ERB:18: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:18
+</pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/matrix_2d_offset/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 6cc1c65e7dff63894ce7e4cf667a4c7a2dc8aee07d788db8f4b6089c6407bfde · <a href="fixtures/matrix_2d_offset/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 10, 10
+MAT:0:0 = 256
+MAT:1:1 = 256
+MAT:2:2 = 256
+MAT:3:3 = 256
+MAT:4:4 = 256
+MAT:5:5 = 256
+MAT:6:6 = 256
+MAT:7:7 = 256
+MAT:8:8 = 0
+MAT:9:9 = 256
+PF_RET = GCREATE(10, 1, 1)
+PF_RET = GCLEAR(10, 0xFFFF0000)
+PF_RET = GCREATE(11, 1, 1)
+PF_RET = GCLEAR(11, 0xFF0000FF)
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:5:5)
+PRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/matrix_2d_offset/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="matrix_2d_window_out_of_bounds">
+<header><h2>matrix_2d_window_out_of_bounds</h2><div class="issues"><span class="issue-tag">PYE-CM-03</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;error&quot;: &quot;5x5 window outside array&quot;
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+PROBE.ERBの13行目でエラーが発生しました:Emuera1824+v24
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:6:6)
+エラー内容：GDRAWG関数:ColorMatrixの指定された要素(6, 6)が不適切であるか5x5に足りていません
+現在の関数：@MATRIX_AUDIT（PROBE.ERBの1行目）
+関数呼び出しスタック：
+↑START.ERBの2行目（関数@SYSTEM_TITLE内）
+</pre><a href="native/matrix_2d_window_out_of_bounds.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_FUNCTION</b>: Unknown function @GCREATE<br><code>ERB/PROBE.ERB:9</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/38fad0c85e62a523ef0c8ffaff4a0b93386e73ea4103ad7706f8b033d39d679b.txt">open original file</a></summary><pre>ERB/PROBE.ERB:9: E_FUNCTION: Unknown function @GCREATE
+  at @MATRIX_AUDIT ERB/PROBE.ERB:9
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    1,
+    4294901760
+  ]
+]</pre><div class="colors"><span class="swatch" style="background:#FF0000"></span> ARGB 4294901760 / 0xFFFF0000 · A=255 R=255 G=0 B=0</div></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,1,4294901760
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/37d5a0158834f426df9bf18dca1942924bbea854f068a3e9b4c127b829ee3584.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/matrix_2d_window_out_of_bounds/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 56e7910e1a8be090572c77555cf06cbb8ad4fda89e3726e8c14873a9320622f6 · <a href="fixtures/matrix_2d_window_out_of_bounds/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 10, 10
+MAT:0:0 = 256
+MAT:1:1 = 256
+MAT:2:2 = 256
+MAT:3:3 = 256
+MAT:4:4 = 256
+PF_RET = GCREATE(10, 1, 1)
+PF_RET = GCLEAR(10, 0xFFFF0000)
+PF_RET = GCREATE(11, 1, 1)
+PF_RET = GCLEAR(11, 0xFF0000FF)
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:6:6)
+PRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/matrix_2d_window_out_of_bounds/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="matrix_3d_plane_control">
+<header><h2>matrix_3d_plane_control</h2><div class="issues"><span class="issue-tag">PYE-CM-02</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;return&quot;: 1,
+  &quot;argb&quot;: 4278190335
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+OBSERVED,1,4278190335
+PROBE_COMPLETED
+</pre><a href="native/matrix_3d_plane_control.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_FUNCTION</b>: Unknown function @GCREATE<br><code>ERB/PROBE.ERB:14</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/2fc3b5215eb6626a0a819077966d8299ccec2c6fd8cbb77ad3326f05e9776bcb.txt">open original file</a></summary><pre>ERB/PROBE.ERB:14: E_FUNCTION: Unknown function @GCREATE
+  at @MATRIX_AUDIT ERB/PROBE.ERB:14
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:18</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt">open original file</a></summary><pre>ERB/PROBE.ERB:18: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:18
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:18</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt">open original file</a></summary><pre>ERB/PROBE.ERB:18: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:18
+</pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    1,
+    4278190335
+  ]
+]</pre><div class="colors"><span class="swatch" style="background:#0000FF"></span> ARGB 4278190335 / 0xFF0000FF · A=255 R=0 G=0 B=255</div></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/4f62942a573b6059bd4757b3ae90266d0e0bb830065fab0068349258be26c7ca.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,1,4278190335
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:18</code></p></div><details class="artifact"><summary>stdout · <a href="logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/a8737356204aa78ae46b7507ee985e9619ed3a105f69e0944a3e28ca034c92a8.txt">open original file</a></summary><pre>ERB/PROBE.ERB:18: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:18
+</pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/matrix_3d_plane_control/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 d1ca0e4c91e8f1c139bc3ba8e870eafcd67eab510ae9ebadc455293819fe8933 · <a href="fixtures/matrix_3d_plane_control/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 2, 5, 5
+MAT:0:0:0 = 256
+MAT:0:1:1 = 256
+MAT:0:2:2 = 256
+MAT:0:3:3 = 256
+MAT:0:4:4 = 256
+MAT:1:0:0 = 256
+MAT:1:1:1 = 256
+MAT:1:2:2 = 256
+MAT:1:3:3 = 0
+MAT:1:4:4 = 256
+PF_RET = GCREATE(10, 1, 1)
+PF_RET = GCLEAR(10, 0xFFFF0000)
+PF_RET = GCREATE(11, 1, 1)
+PF_RET = GCLEAR(11, 0xFF0000FF)
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:1:0:0)
+PRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/matrix_3d_plane_control/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="matrix_3d_bare">
+<header><h2>matrix_3d_bare</h2><div class="issues"><span class="issue-tag">PYE-CM-01</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;error&quot;: &quot;変数MATに必要な引数が不足しています&quot;
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+PROBE.ERBの13行目でエラーが発生しました:Emuera1824+v24
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT)
+エラー内容：変数MATに必要な引数が不足しています
+現在の関数：@MATRIX_AUDIT（PROBE.ERBの1行目）
+関数呼び出しスタック：
+↑START.ERBの2行目（関数@SYSTEM_TITLE内）
+</pre><a href="native/matrix_3d_bare.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_FUNCTION</b>: Unknown function @GCREATE<br><code>ERB/PROBE.ERB:9</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/38fad0c85e62a523ef0c8ffaff4a0b93386e73ea4103ad7706f8b033d39d679b.txt">open original file</a></summary><pre>ERB/PROBE.ERB:9: E_FUNCTION: Unknown function @GCREATE
+  at @MATRIX_AUDIT ERB/PROBE.ERB:9
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    1,
+    4294901760
+  ]
+]</pre><div class="colors"><span class="swatch" style="background:#FF0000"></span> ARGB 4294901760 / 0xFFFF0000 · A=255 R=255 G=0 B=0</div></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,1,4294901760
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:13</code></p></div><details class="artifact"><summary>stdout · <a href="logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/37d5a0158834f426df9bf18dca1942924bbea854f068a3e9b4c127b829ee3584.txt">open original file</a></summary><pre>ERB/PROBE.ERB:13: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:13
+</pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/matrix_3d_bare/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 83ceb873be4d0f17b09aa1f4778c1495d39ee90c69ff4605bba922c4ae6daafe · <a href="fixtures/matrix_3d_bare/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 2, 5, 5
+MAT:0:0:0 = 256
+MAT:0:1:1 = 256
+MAT:0:2:2 = 256
+MAT:0:3:3 = 256
+MAT:0:4:4 = 256
+PF_RET = GCREATE(10, 1, 1)
+PF_RET = GCLEAR(10, 0xFFFF0000)
+PF_RET = GCREATE(11, 1, 1)
+PF_RET = GCLEAR(11, 0xFF0000FF)
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT)
+PRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/matrix_3d_bare/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="matrix_3d_partial">
+<header><h2>matrix_3d_partial</h2><div class="issues"><span class="issue-tag">PYE-CM-01</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;error&quot;: &quot;三次元配列変数MATの引数は省略できません&quot;
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+PROBE.ERBの18行目でエラーが発生しました:Emuera1824+v24
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:1)
+エラー内容：三次元配列変数MATの引数は省略できません
+現在の関数：@MATRIX_AUDIT（PROBE.ERBの1行目）
+関数呼び出しスタック：
+↑START.ERBの2行目（関数@SYSTEM_TITLE内）
+</pre><a href="native/matrix_3d_partial.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_FUNCTION</b>: Unknown function @GCREATE<br><code>ERB/PROBE.ERB:14</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/2fc3b5215eb6626a0a819077966d8299ccec2c6fd8cbb77ad3326f05e9776bcb.txt">open original file</a></summary><pre>ERB/PROBE.ERB:14: E_FUNCTION: Unknown function @GCREATE
+  at @MATRIX_AUDIT ERB/PROBE.ERB:14
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:18</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt">open original file</a></summary><pre>ERB/PROBE.ERB:18: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:18
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:18</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt">open original file</a></summary><pre>ERB/PROBE.ERB:18: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:18
+</pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    1,
+    4278190335
+  ]
+]</pre><div class="colors"><span class="swatch" style="background:#0000FF"></span> ARGB 4278190335 / 0xFF0000FF · A=255 R=0 G=0 B=255</div></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/4f62942a573b6059bd4757b3ae90266d0e0bb830065fab0068349258be26c7ca.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,1,4278190335
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_INDEX</b>: 三次元配列変数MATの引数は省略できません<br><code>ERB/PROBE.ERB:18</code></p></div><details class="artifact"><summary>stdout · <a href="logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/09f7f5864096ecfbe766c0e56d235d7a6bee6087e3f78b14b25a54187e95142e.txt">open original file</a></summary><pre>ERB/PROBE.ERB:18: E_INDEX: 三次元配列変数MATの引数は省略できません
+  at @MATRIX_AUDIT ERB/PROBE.ERB:18
+</pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/matrix_3d_partial/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 8d7a99741c2eb7d856bd9ff94bcdfb952baf52d436891378952a07c1e7e35c06 · <a href="fixtures/matrix_3d_partial/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 2, 5, 5
+MAT:0:0:0 = 256
+MAT:0:1:1 = 256
+MAT:0:2:2 = 256
+MAT:0:3:3 = 256
+MAT:0:4:4 = 256
+MAT:1:0:0 = 256
+MAT:1:1:1 = 256
+MAT:1:2:2 = 256
+MAT:1:3:3 = 0
+MAT:1:4:4 = 256
+PF_RET = GCREATE(10, 1, 1)
+PF_RET = GCLEAR(10, 0xFFFF0000)
+PF_RET = GCREATE(11, 1, 1)
+PF_RET = GCLEAR(11, 0xFF0000FF)
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:1)
+PRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/matrix_3d_partial/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="matrix_3d_offset">
+<header><h2>matrix_3d_offset</h2><div class="issues"><span class="issue-tag">PYE-CM-02</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;return&quot;: 1,
+  &quot;argb&quot;: 4278190335
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+OBSERVED,1,4278190335
+PROBE_COMPLETED
+</pre><a href="native/matrix_3d_offset.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_FUNCTION</b>: Unknown function @GCREATE<br><code>ERB/PROBE.ERB:14</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/2fc3b5215eb6626a0a819077966d8299ccec2c6fd8cbb77ad3326f05e9776bcb.txt">open original file</a></summary><pre>ERB/PROBE.ERB:14: E_FUNCTION: Unknown function @GCREATE
+  at @MATRIX_AUDIT ERB/PROBE.ERB:14
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:18</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt">open original file</a></summary><pre>ERB/PROBE.ERB:18: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:18
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:18</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt">open original file</a></summary><pre>ERB/PROBE.ERB:18: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:18
+</pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    1,
+    4294901760
+  ]
+]</pre><div class="colors"><span class="swatch" style="background:#FF0000"></span> ARGB 4294901760 / 0xFFFF0000 · A=255 R=255 G=0 B=0</div></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,1,4294901760
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:18</code></p></div><details class="artifact"><summary>stdout · <a href="logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/a8737356204aa78ae46b7507ee985e9619ed3a105f69e0944a3e28ca034c92a8.txt">open original file</a></summary><pre>ERB/PROBE.ERB:18: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:18
+</pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/matrix_3d_offset/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 198d00e2f9abf3c784f9fb6adcfba4e17f077f23a412b60a304e51bb033637b9 · <a href="fixtures/matrix_3d_offset/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 2, 10, 10
+MAT:1:0:0 = 256
+MAT:1:1:1 = 256
+MAT:1:2:2 = 256
+MAT:1:3:3 = 256
+MAT:1:4:4 = 256
+MAT:1:5:5 = 256
+MAT:1:6:6 = 256
+MAT:1:7:7 = 256
+MAT:1:8:8 = 0
+MAT:1:9:9 = 256
+PF_RET = GCREATE(10, 1, 1)
+PF_RET = GCLEAR(10, 0xFFFF0000)
+PF_RET = GCREATE(11, 1, 1)
+PF_RET = GCLEAR(11, 0xFF0000FF)
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:1:5:5)
+PRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/matrix_3d_offset/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="matrix_uncreated_images_small_matrix">
+<header><h2>matrix_uncreated_images_small_matrix</h2><div class="issues"><span class="issue-tag">PYE-CM-05</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;return&quot;: 0,
+  &quot;argb&quot;: -1
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+OBSERVED,0,-1
+PROBE_COMPLETED
+</pre><a href="native/matrix_uncreated_images_small_matrix.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_FUNCTION</b>: Unknown function @GDRAWG<br><code>ERB/PROBE.ERB:4</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/d4560c0f0a94f66a928fab7de37ddad4b31c74df661eafb90c61bb5c43ed6f69.txt">open original file</a></summary><pre>ERB/PROBE.ERB:4: E_FUNCTION: Unknown function @GDRAWG
+  at @MATRIX_AUDIT ERB/PROBE.ERB:4
+</pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    0,
+    -1
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/bf3d27d310861ce76f229ed57ea5d53abfaa0bdc90574f4bdf6649798f0a3b4f.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,0,-1
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    0,
+    -1
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/bf3d27d310861ce76f229ed57ea5d53abfaa0bdc90574f4bdf6649798f0a3b4f.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,0,-1
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_REFERENCE</b>: ColorMatrix requires a 5x5 array<br><code>ERB/PROBE.ERB:4</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/19188b132d62b5e28ae6635518683acae687277d6f82185073540263bf76c713.txt">open original file</a></summary><pre>ERB/PROBE.ERB:4: E_REFERENCE: ColorMatrix requires a 5x5 array
+  at @MATRIX_AUDIT ERB/PROBE.ERB:4
+</pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    0,
+    -1
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/c4c324066b1e6c09a90d001c814d08077cf7f3b7e1881f5af7828caf3c9329d0.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,0,-1
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/matrix_uncreated_images_small_matrix/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 bb254ccaf735dce0cf7fbac3d25ae217412d3f1c769f52f67faea7f80cbb3ed8 · <a href="fixtures/matrix_uncreated_images_small_matrix/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 4, 4
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:0:0)
+PRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/matrix_uncreated_images_small_matrix/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="matrix_character_2d_select_character">
+<header><h2>matrix_character_2d_select_character</h2><div class="issues"><span class="issue-tag">PYE-CM-04</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;return&quot;: 1,
+  &quot;argb&quot;: 4278190335
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+OBSERVED,1,4278190335
+PROBE_COMPLETED
+</pre><a href="native/matrix_character_2d_select_character.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_FUNCTION</b>: Unknown function @GCREATE<br><code>ERB/PROBE.ERB:16</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/161760d623b975733d8b7ed80e4a84add91f8fb4fee76906839247290a3215ca.txt">open original file</a></summary><pre>ERB/PROBE.ERB:16: E_FUNCTION: Unknown function @GCREATE
+  at @MATRIX_AUDIT ERB/PROBE.ERB:16
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:20</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/b7558cb60c8d19f2cfa68319b66c9e0b65b406dbfd057b541c2739ab744ec2b6.txt">open original file</a></summary><pre>ERB/PROBE.ERB:20: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:20
+</pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:20</code></p></div><details class="artifact"><summary>stdout · <a href="logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/b7558cb60c8d19f2cfa68319b66c9e0b65b406dbfd057b541c2739ab744ec2b6.txt">open original file</a></summary><pre>ERB/PROBE.ERB:20: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:20
+</pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    1,
+    4294901760
+  ]
+]</pre><div class="colors"><span class="swatch" style="background:#FF0000"></span> ARGB 4294901760 / 0xFFFF0000 · A=255 R=255 G=0 B=0</div></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,1,4294901760
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_UNSUPPORTED</b>: GDRAWG requires the Emuera graphics host<br><code>ERB/PROBE.ERB:20</code></p></div><details class="artifact"><summary>stdout · <a href="logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/80f6b19554685965b1b5fd3b7cc269f986bb9099c7695097bf7eda1f0a76173a.txt">open original file</a></summary><pre>ERB/PROBE.ERB:20: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host
+  at @MATRIX_AUDIT ERB/PROBE.ERB:20
+</pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 4</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/matrix_character_2d_select_character/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 8f44c363d200035b89496f339f79104cdfa6ce99be447df40d4f13c17de95859 · <a href="fixtures/matrix_character_2d_select_character/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+ADDVOIDCHARA
+ADDVOIDCHARA
+TARGET = 0
+MAT:0:0:0 = 256
+MAT:0:1:1 = 256
+MAT:0:2:2 = 256
+MAT:0:3:3 = 256
+MAT:0:4:4 = 256
+MAT:1:0:0 = 256
+MAT:1:1:1 = 256
+MAT:1:2:2 = 256
+MAT:1:3:3 = 0
+MAT:1:4:4 = 256
+PF_RET = GCREATE(10, 1, 1)
+PF_RET = GCLEAR(10, 0xFFFF0000)
+PF_RET = GCREATE(11, 1, 1)
+PF_RET = GCLEAR(11, 0xFF0000FF)
+PF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:1:0:0)
+PRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERH · SHA-256 babde3620032883cd85c6f4b847aa2be2b422c9a0997699e5b539f60984443ea · <a href="fixtures/matrix_character_2d_select_character/ERB/PROBE.ERH">open original file</a></summary><pre>#DIM CHARADATA MAT, 5, 5
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/matrix_character_2d_select_character/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="core_2d_bare_scalar_read">
+<header><h2>core_2d_bare_scalar_read</h2><div class="issues"><span class="issue-tag">PYE-REF-01</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;error&quot;: &quot;変数MATに必要な引数が不足しています&quot;
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+PROBE.ERBの5行目でエラーが発生しました:Emuera1824+v24
+PF_RET = MAT
+エラー内容：変数MATに必要な引数が不足しています
+現在の関数：@MATRIX_AUDIT（PROBE.ERBの1行目）
+関数呼び出しスタック：
+↑START.ERBの2行目（関数@SYSTEM_TITLE内）
+</pre><a href="native/core_2d_bare_scalar_read.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    77
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,77
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    77
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,77
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    77
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,77
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    77
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,77
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_REFERENCE</b>: 変数MATに必要な引数が不足しています<br><code>ERB/PROBE.ERB:5</code></p></div><details class="artifact"><summary>stdout · <a href="logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/901bb079d9cf215f572b85cb8d897fa8567c477bebb220a5331f009f1915f2ab.txt">open original file</a></summary><pre>ERB/PROBE.ERB:5: E_REFERENCE: 変数MATに必要な引数が不足しています
+  at @MATRIX_AUDIT ERB/PROBE.ERB:5
+</pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/core_2d_bare_scalar_read/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 3e5974d5b4a9b7b950d5c175f5cc460513b6501d292940a0e4d71a4526381890 · <a href="fixtures/core_2d_bare_scalar_read/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 2, 2
+MAT:0:0 = 77
+PF_RET = MAT
+PRINTFORML OBSERVED,{PF_RET}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/core_2d_bare_scalar_read/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="core_2d_partial_scalar_read">
+<header><h2>core_2d_partial_scalar_read</h2><div class="issues"><span class="issue-tag">PYE-REF-01</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;error&quot;: &quot;二次元配列変数MATの引数は省略できません&quot;
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+PROBE.ERBの5行目でエラーが発生しました:Emuera1824+v24
+PF_RET = MAT:1
+エラー内容：二次元配列変数MATの引数は省略できません
+現在の関数：@MATRIX_AUDIT（PROBE.ERBの1行目）
+関数呼び出しスタック：
+↑START.ERBの2行目（関数@SYSTEM_TITLE内）
+</pre><a href="native/core_2d_partial_scalar_read.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    77
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,77
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    77
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,77
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    77
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,77
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    77
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,77
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 1</b> · 未完了 / incomplete</div><div class="values"><b>値 / Values</b><pre>[]</pre></div><div><b>診断 / Diagnostic</b><p><b>E_INDEX</b>: 二次元配列変数MATの引数は省略できません<br><code>ERB/PROBE.ERB:5</code></p></div><details class="artifact"><summary>stdout · <a href="logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt">open original file</a></summary><pre>Now Loading...
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/647fcfb7ed1db6c215fab78457df538902290643980900369d109fd5b93515d2.txt">open original file</a></summary><pre>ERB/PROBE.ERB:5: E_INDEX: 二次元配列変数MATの引数は省略できません
+  at @MATRIX_AUDIT ERB/PROBE.ERB:5
+</pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/core_2d_partial_scalar_read/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 0c39cf9359a426097d2b48b53ddd938da2aaf3ee6b6e84ed45e42da1f23897b2 · <a href="fixtures/core_2d_partial_scalar_read/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 2, 2
+MAT:1:0 = 77
+PF_RET = MAT:1
+PRINTFORML OBSERVED,{PF_RET}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/core_2d_partial_scalar_read/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="control_complete_2d_scalar_read">
+<header><h2>control_complete_2d_scalar_read</h2><div class="issues"><span class="issue-tag">PYE-REF-01</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;scalar&quot;: 77
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+OBSERVED,77
+PROBE_COMPLETED
+</pre><a href="native/control_complete_2d_scalar_read.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    77
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,77
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    77
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,77
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    77
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,77
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td class="missing">未実施 / Not run</td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    77
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/5e53753f98b203309ff048cb4c5c995e9598f7203479f77a97f2878802ce9230.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,77
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/control_complete_2d_scalar_read/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 23b9616d68bc13e444db5623a66f1337816f2d0a9e8c0d5ca331dd4ac7592203 · <a href="fixtures/control_complete_2d_scalar_read/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 2, 2
+MAT:1:0 = 77
+PF_RET = MAT:1:0
+PRINTFORML OBSERVED,{PF_RET}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/control_complete_2d_scalar_read/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><article class="case" id="control_whole_array_varset">
+<header><h2>control_whole_array_varset</h2><div class="issues"><span class="issue-tag">PYE-REF-01</span> </div></header>
+<section class="expected"><b>本家ソース解析由来の期待値 / Expected from Native source analysis</b><p>本家の実行結果ではありません。This is not a measurement from running Native.</p><pre>{
+  &quot;scalar&quot;: 31
+}</pre></section>
+<section><b>本家Emuera1824+v24の実測 / Observed on Native v24</b><pre>Now Loading...
+OBSERVED,31
+PROBE_COMPLETED
+</pre><a href="native/control_whole_array_varset.log">本家の原ログ / Native log (UTF-16)</a></section>
+<div class="table-wrap"><table><thead><tr><th>V0 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c</small></th><th>V1 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff</small></th><th>V2 · バニラPyEmuera pyz実測 / Vanilla PyEmuera pyz run<br><small>SHA-256 f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5</small></th><th>GUI · 派生PyEmuera GUI実験版実測 / Derived PyEmuera GUI experimental build run<br><small>SHA-256 f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4</small></th><th>current · 現行版実測 / Current build run<br><small>SHA-256 ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081</small></th></tr></thead><tbody><tr><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    31
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/117b0a794a238381a13afc0741ebab8185194fa34ecab70849989c08708b2949.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,31
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    31
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/117b0a794a238381a13afc0741ebab8185194fa34ecab70849989c08708b2949.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,31
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    31
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/117b0a794a238381a13afc0741ebab8185194fa34ecab70849989c08708b2949.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,31
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td><td class="missing">未実施 / Not run</td><td><div><b>rc 0</b> · 完了 / complete</div><div class="values"><b>値 / Values</b><pre>[
+  [
+    31
+  ]
+]</pre></div><div><b>診断 / Diagnostic</b><p>—</p></div><details class="artifact"><summary>stdout · <a href="logs/e37d6de84728acbd45212600eafa74ab586d2d010692920d7936a0c44c51845a.txt">open original file</a></summary><pre>Now Loading...
+OBSERVED,31
+PROBE_COMPLETED
+</pre></details><details class="artifact"><summary>stderr · <a href="logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt">open original file</a></summary><pre></pre></details></td></tr></tbody></table></div>
+<details class="fixture-group"><summary>Fixture files · 3</summary><details class="artifact"><summary>Fixture · CSV/GameBase.csv · SHA-256 a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4 · <a href="fixtures/control_whole_array_varset/CSV/GameBase.csv">open original file</a></summary><pre>コード,20261201
+バージョン,1
+タイトル,Matrix compatibility audit
+作者,Audit
+</pre></details><details class="artifact"><summary>Fixture · ERB/PROBE.ERB · SHA-256 a3a1e885c5f737f009f5d113e0b7bef51de94510ab0469949958ef2f1f22552b · <a href="fixtures/control_whole_array_varset/ERB/PROBE.ERB">open original file</a></summary><pre>@MATRIX_AUDIT
+#DIM PF_RET
+#DIM MAT, 2, 2
+VARSET MAT, 31
+PF_RET = MAT:1:1
+PRINTFORML OBSERVED,{PF_RET}
+PRINTL PROBE_COMPLETED
+QUIT
+</pre></details><details class="artifact"><summary>Fixture · emuera.config · SHA-256 c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe · <a href="fixtures/control_whole_array_varset/emuera.config">open original file</a></summary><pre>描画インターフェース:GRAPHICS
+ウィンドウ幅:1300
+ウィンドウ高さ:760
+ウィンドウの高さを可変にする:NO
+メニューを使用する:NO
+フレーム毎秒:60
+最大スキップフレーム数:0
+無限ループ警告までのミリ秒数:120000
+オートセーブを行なう:NO
+キーボードマクロを使用する:NO
+フォントサイズ:16
+一行の高さ:20
+文字色:240,240,240
+背景色:9,20,35
+ロード時にレポートを表示する:NO
+呼び出されなかった関数を無視する:NO
+サブディレクトリを検索する:YES
+読み込み順をファイル名順にソートする:YES
+</pre></details></details></article><footer><p><a href="README.ja.md">日本語 README</a> · <a href="README.md">English README</a></p><p>生成元: render.py + observations.json · This renderer did not run Native or any engine.</p></footer></main></body></html>

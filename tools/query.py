@@ -646,14 +646,14 @@ def _validate_external29_collection(root, folder, collection, entries):
         if (e.get('collection_id')!='external29' or e.get('case_id')!=cid or e.get('registered_case_id')!=cid or e.get('case_alias')!=r['id'] or e.get('observation_pointer')!=f'/records/{i}' or e.get('typed_keys')!=r['typed_targets'] or e.get('comparison')!=r['comparison'] or e.get('main_case',{}).get('scenario_verdict')!=survey.get(cid,{}).get('scenario_verdict')): raise ValueError('external29 index/record/candidate binding: '+cid)
 
 
-_TWAITZERO01_MANIFEST_SHA256 = '010701eecf0df8e396441b43368bb01ee6fa47752653d335fd5be35a4c436acc'
+_TWAITZERO01_MANIFEST_SHA256 = 'c0d110de27ae16980ec50edb789a5c01039ec9f510e49adf012a07ee046b6a21'
 _TWAITZERO01_PARENT_PINS = {'results/survey.json': '499652bad50c7e39576df8cbbc7d718d2aabd23d3c79298c8dfbdfd6dca4501f',
  'differences/catalog.json': '5a67e49af3008b671d37b27f5fbac746fb7677d9d1cdc982b9d278ced38b4754',
  'evidence/case-register-2898-20261117/core.jsonl': 'c504c99806036be2b092ecdf9c22a29cfd9f78d8f5de8b58a9ad44fb05970903',
  'evidence/case-register-2898-20261117/cases.jsonl': '8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94'}
 _TWAITZERO01_COLLECTION = {'id': 'twaitzero01',
  'directory': 'evidence/twaitzero-observation-20261117',
- 'manifest_sha256': '010701eecf0df8e396441b43368bb01ee6fa47752653d335fd5be35a4c436acc',
+ 'manifest_sha256': 'c0d110de27ae16980ec50edb789a5c01039ec9f510e49adf012a07ee046b6a21',
  'manifest_root': 'bundle',
  'registered_cases': 1,
  'source_pins': {'results/survey.json': '499652bad50c7e39576df8cbbc7d718d2aabd23d3c79298c8dfbdfd6dca4501f',
@@ -734,7 +734,10 @@ def _supplemental_evidence(term, target_term, kind, root, allow_partial=False):
         if marker.read_bytes() != b'supplemental-evidence-index-v1\n':
             raise ValueError('supplemental installation marker mismatch')
         raw = index.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != '41556bd8c20ad55bcd0f17784dc577ba2b5d1489c9bebc163e31d3b75d6ec243':
+        # TWAIT scope pin history: manifest 010701e -> 936dcbc changed only that collection pin;
+        # all 168 entries and the other five collection pins were verified unchanged.
+        # The later bilingual README expansion is reflected by the live manifest pin above.
+        if hashlib.sha256(raw).hexdigest() != '68db10db45714b2b4312d62f6e7124c8b262f419af4363730b75a483fc2575e3':
             raise ValueError('supplemental index pin mismatch')
         data = json.loads(raw)
         if data.get('schema') != 'supplemental-evidence-index-v1':
@@ -872,7 +875,7 @@ def _supplemental_evidence(term, target_term, kind, root, allow_partial=False):
 def _normal_verified_tool():
     tool = Path(__file__).with_name('file_set_manifest.py')
     if (not tool.is_file() or tool.is_symlink()
-            or hashlib.sha256(tool.read_bytes()).hexdigest() != '387204bdfe5288a967176c46549ec5e9c00b1a26466a9e8bee01846a98237366'):
+            or hashlib.sha256(tool.read_bytes()).hexdigest() != '89b18e7278b3cae5376652b0e0f516e1c8eb13a63cc2fc09b81bd4bd216965a5'):
         raise ValueError('normal observations verification tool unavailable or inconsistent')
     return tool
 
@@ -897,7 +900,7 @@ def _normal_observations_196(term, root, kind):
     spec.loader.exec_module(verifier)
     verifier.check_path_components(manifest)
     verifier.check_path_components(source_manifest)
-    if hashlib.sha256(manifest.read_bytes()).hexdigest() != '80d4d6e17e52adc22a64728c21ced8cdfbd76db2ca0f4096ca4d45e37986ac00':
+    if hashlib.sha256(manifest.read_bytes()).hexdigest() != 'e8b746e603820abc45536d7e36d27dfa85f27f84eb38de16eaf7196f29bec729':
         raise ValueError('normal observations manifest snapshot mismatch')
     if hashlib.sha256(source_manifest.read_bytes()).hexdigest() != 'fa6e64a7f32295d2a1d82d8a815c5b697f55a080ed7980393eb2f5aac0189030':
         raise ValueError('normal observations dependency manifest snapshot mismatch')
@@ -963,7 +966,7 @@ def _graphics_38(term, root, kind):
     manifest, record = folder / 'manifest.json', folder / 'cases.json'
     if not manifest.is_file() or not record.is_file():
         raise ValueError('graphics 38 bundle is incomplete')
-    if hashlib.sha256(manifest.read_bytes()).hexdigest() != '302ec4e002d496edbc140e3e462d58af1529329fb1d071734e9fcf6c541d387b':
+    if hashlib.sha256(manifest.read_bytes()).hexdigest() != 'f4be4b9368f390cc0020aaba26115feb2b2ee02e567ca061821e060c90a9b43c':
         raise ValueError('graphics 38 manifest snapshot mismatch')
     spec = importlib.util.spec_from_file_location('query_file_set_manifest',
                                                   Path(__file__).with_name('file_set_manifest.py'))
@@ -2715,15 +2718,436 @@ def case_observation_recovery_links(term, root, kind=None):
         return [], {'state': 'INCONSISTENT'}
 
 
+_ADDITIONAL_REPLAY_GROUPS = (
+    'mixed-text-array-original-historical',
+    'encoding-search-original-historical',
+    'aggregate-find-original-historical',
+    'const-original-historical',
+)
+_ADDITIONAL_REPLAY_README = 'evidence/direct-conditions-and-bounded-routes/README.md'
+_ADDITIONAL_REPLAY_ENTRYPOINTS = {
+    'additional': (
+        'evidence/direct-conditions-and-bounded-routes/replay_additional.py',
+        'evidence/direct-conditions-and-bounded-routes/verify_additional.py',
+    ),
+    'collisions': (
+        'evidence/direct-conditions-and-bounded-routes/replay_collisions.py',
+        'evidence/direct-conditions-and-bounded-routes/verify_collisions.py',
+    ),
+}
+
+
+def _select_additional_replay_routes(indexes):
+    """Select the shared replay entrypoint from actual source-index membership."""
+    if set(indexes) != set(_ADDITIONAL_REPLAY_GROUPS):
+        raise ValueError('incomplete additional replay source-index set')
+
+    selected = {}
+    for group in _ADDITIONAL_REPLAY_GROUPS:
+        cases = indexes[group]
+        if not isinstance(cases, dict):
+            raise ValueError('invalid additional replay source-index cases')
+        for case_id, row in cases.items():
+            if not isinstance(case_id, str) or not isinstance(row, dict):
+                raise ValueError('invalid additional replay source-index row')
+            if case_id in selected:
+                raise ValueError('case occurs in multiple additional replay indexes')
+            directories = row.get('precreated_directories') or []
+            if (not isinstance(directories, list)
+                    or any(not isinstance(path, str) or not path for path in directories)):
+                raise ValueError('invalid precreated directory list')
+            selected[case_id] = {
+                'mode': 'collisions' if directories else 'additional',
+                'group': group,
+                'precreated_directories': directories,
+            }
+    return selected
+
+
+def _build_additional_replay_routes(indexes, available_paths):
+    """Return only routes whose source indexes and entrypoints exist in this bundle."""
+    selected = _select_additional_replay_routes(indexes)
+    available = set(available_paths)
+    routes = {}
+    for case_id, route in selected.items():
+        replay, verify = _ADDITIONAL_REPLAY_ENTRYPOINTS[route['mode']]
+        if not {replay, verify, _ADDITIONAL_REPLAY_README} <= available:
+            continue
+        output = 'COLLISION_RUNS' if route['mode'] == 'collisions' else 'ADDITIONAL_RUNS'
+        routes[case_id] = {
+            **route,
+            'replay': replay,
+            'verify': verify,
+            'replay_argv': [
+                'python', '-I', replay, 'SURVEY.zip', 'RELEASE.pyz',
+                'CANDIDATE.pyz', output,
+            ],
+            'verify_argv': ['python', '-I', verify, output],
+            'documentation': {
+                'ja': _ADDITIONAL_REPLAY_README,
+                'en': _ADDITIONAL_REPLAY_README,
+            },
+        }
+    return routes
+
+
+def _case_evidence_lookup(root):
+    """Create a lookup that verifies case evidence against one fixed survey tree."""
+    root = root.resolve()
+    manifest_path = 'manifests/public-file-set.json'
+    manifest = json.loads((root / manifest_path).read_bytes())
+    inventory = {row['path']: (row['sha256'], row['size']) for row in manifest['files']
+                 if row['root'] == 'repo'}
+    if len(inventory) != len(manifest['files']):
+        raise ValueError('invalid public file inventory')
+    checked = {}
+
+    def verified(path, expected=None):
+        if path not in checked:
+            relative = PurePosixPath(path)
+            candidate = (root / relative).resolve()
+            if ('\\' in path or relative.is_absolute() or '..' in relative.parts
+                    or not candidate.is_relative_to(root) or _has_private_path(path)):
+                raise ValueError('unsafe evidence reference')
+            checksum, size = inventory[path]
+            raw = candidate.read_bytes()
+            if len(raw) != size or hashlib.sha256(raw).hexdigest() != checksum:
+                raise ValueError('evidence file failed integrity verification')
+            checked[path] = raw
+        if expected is not None and inventory[path][0] != expected:
+            raise ValueError('conflicting evidence digest')
+        return checked[path]
+
+    status = json.loads(verified('results/SURVEY_EVIDENCE_STATUS.json'))
+    map_path = 'results/SURVEY_CASE_EVIDENCE_MAP.json'
+    index = json.loads(verified(map_path, status['map_sha256']))
+    index_by_id = {row['case_id'].casefold(): row for row in index['cases']}
+    if len(index_by_id) != len(index['cases']):
+        raise ValueError('duplicate case IDs in the evidence index')
+    known_ids = {row['case_id'] for row in index['cases']}
+    survey = json.loads(verified(index['survey']))
+    ledger_path = 'cases/cases.jsonl'
+    ledger_lines = verified(ledger_path).splitlines()
+    ledger_by_id = {row['case_id']: row for line in ledger_lines if (row := json.loads(line))}
+    if len(ledger_by_id) != len(ledger_lines):
+        raise ValueError('duplicate or empty case rows in the ledger')
+    registry_path = 'compatibility/records.jsonl'
+    registered_by_id = {}
+    scope_corrections = {}
+    helper_root = Path(__file__).with_name('survey_browser')
+
+    def load_helper(filename):
+        spec = importlib.util.spec_from_file_location('_query_' + filename, helper_root / (filename + '.py'))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    if registry_path in inventory or (root / registry_path).is_file():
+        if verified(registry_path):
+            # Load the shared validator by path for isolated CLI invocations.
+            registry = load_helper('compatibility_records')
+            registered = registry.load(root)
+            scope_corrections = registered.scope_corrections
+            for case_id, group in registered.presentation().items():
+                key = case_id.casefold()
+                historical = index_by_id.get(key)
+                if key in registered_by_id or (historical and historical['case_id'] != case_id):
+                    raise ValueError('ambiguous registered case ID')
+                registered_by_id[key] = (case_id, group)
+    route_catalog = load_helper('current_case_routes')
+    active_routes = {}
+    if route_catalog.ROUTE_INDEX in inventory:
+        verified(route_catalog.ROUTE_INDEX)
+        active_routes = route_catalog.execution_route_links(root)
+    records = {}
+
+    def parsed_document(path, expected=None):
+        raw = verified(path, expected)
+        if path not in records:
+            records[path] = json.loads(raw)
+        return records[path]
+
+    def stored_observation_ids():
+        catalog = parsed_document('harness/historical-observation-collections.json')
+        ids = set(parsed_document('harness/direct-historical-observations.json'))
+        for name in catalog['collections']:
+            cases = parsed_document(f'evidence/{name}/index.json')['cases']
+            ids.update(cases)
+        for group in catalog['batch_collections']:
+            cases = parsed_document(f"evidence/{group['name']}/index.json")['cases']
+            prefixes = tuple(group['case_prefixes'])
+            ids.update(row['case_id'] for row in cases if row['case_id'].startswith(prefixes))
+        if catalog.get('paired_observation_cases'):
+            groups = parsed_document(catalog['paired_observation_cases'])
+            verified('harness/verify_paired_observations.py')
+            for case_ids in groups.values():
+                ids.update(case_ids)
+        if catalog.get('pilot_followup'):
+            ids.update(parsed_document(catalog['pilot_followup'])['cases'])
+        return ids
+
+    saved_cases = None
+    additional_routes = None
+
+    def additional_route_catalog():
+        """Load the four archived source indexes once and select their replay route."""
+        nonlocal additional_routes
+        if additional_routes is not None:
+            return additional_routes
+
+        index_paths = {
+            group: f'evidence/{group}/index.json' for group in _ADDITIONAL_REPLAY_GROUPS
+        }
+        if any(path not in inventory for path in index_paths.values()):
+            additional_routes = {}
+            return additional_routes
+
+        indexes = {
+            group: parsed_document(path).get('cases', {})
+            for group, path in index_paths.items()
+        }
+        additional_routes = _build_additional_replay_routes(indexes, inventory)
+        for route in additional_routes.values():
+            for path in (route['replay'], route['verify'], _ADDITIONAL_REPLAY_README):
+                verified(path)
+        for case_id, route in additional_routes.items():
+            route['source_index'] = {
+                'path': index_paths[route['group']],
+                'pointer': '/cases/' + case_id,
+            }
+        return additional_routes
+
+    def reproduction_routes(case_id):
+        nonlocal saved_cases
+        result = {}
+        catalog_path = 'harness/historical-observation-collections.json'
+        if catalog_path in inventory:
+            if saved_cases is None:
+                saved_cases = stored_observation_ids()
+            if case_id in saved_cases:
+                script = 'harness/verify_historical_observations.py'
+                guides = {'ja': 'harness/README.ja.md', 'en': 'harness/README.md'}
+                for path in (script, *guides.values()):
+                    verified(path)
+                result['stored_observation_check'] = {
+                    'argv': ['python', '-I', '-B', script, '--case', case_id],
+                    'documentation': guides,
+                    'platforms': ['Windows', 'Linux'],
+                }
+
+        route_path = 'evidence/execution-routes-521/index.json'
+        if route_path in inventory:
+            catalog = parsed_document(route_path)
+            route = catalog['cases'].get(case_id)
+            if route and route.get('replay'):
+                procedure = catalog['procedures'][route['replay']]
+                paths = [procedure['documentation'], *procedure['scripts']]
+                if procedure.get('documentation_ja'):
+                    paths.append(procedure['documentation_ja'])
+                for path in paths:
+                    verified(path)
+                result['specialized_replay'] = {
+                    'procedure': route['replay'], **procedure,
+                    'index': {'path': route_path, 'pointer': '/cases/' + case_id},
+                }
+        direct_route = additional_route_catalog().get(case_id)
+        if direct_route:
+            result['direct_condition_replay'] = direct_route
+        return result
+
+    def historical_evidence(case):
+        field, number = case['survey_pointer'].strip('/').split('/')
+        if field != 'main_scenarios':
+            raise ValueError('wrong survey pointer')
+        original = survey[field][int(number)]
+        if (original['case_id'], original['scenario_verdict'], original['targets']) != (
+                case['case_id'], case['verdict'], case['targets']):
+            raise ValueError('case and survey record disagree')
+
+        def assets(numbers):
+            result = []
+            for number in numbers:
+                if type(number) is not int or not 0 <= number < len(index['raw_assets']):
+                    raise ValueError('invalid raw asset index')
+                asset = index['raw_assets'][number]
+                verified(asset['path'], asset['sha256'])
+                result.append(asset)
+            return result
+
+        recovered = case['recovered_evidence']
+        ledger = ledger_by_id[case['case_id']]
+        if (ledger['historical_verdict'], ledger['targets']) != (case['verdict'], case['targets']):
+            raise ValueError('case ledger and historical record disagree')
+
+        def link_identity(link):
+            return tuple(link.get(field) for field in ('path', 'record_path', 'record_pointer', 'collection'))
+
+        ledger_links = ledger['evidence']['supplemental_links']
+        recovered_receipt = any(link.get('source') == 'recovered_historical_batch_invocation'
+                                for link in ledger_links)
+        historical_links = [
+            link for link in recovered['supplemental_links']
+            if not (recovered_receipt and link.get('availability') == 'py_original_input_receipt_not_included')
+        ]
+        historical_keys = {link_identity(link) for link in historical_links}
+        added_links = [link for link in ledger['evidence']['supplemental_links']
+                       if link_identity(link) not in historical_keys]
+        supplemental = []
+        for link in [*historical_links, *added_links]:
+            if link.get('source') == route_catalog.ROUTE_SOURCE:
+                link = active_routes[case['case_id']]
+                for source in link['route_sources']:
+                    verified(source['path'], source['sha256'])
+            if 'path' in link:
+                verified(link['path'], link.get('sha256'))
+            record_path = link.get('record_path')
+            pointer = link.get('record_pointer')
+            record = None
+            if record_path is not None:
+                expected = link.get('sha256') if record_path == link.get('path') else None
+                if pointer is None:
+                    verified(record_path, expected)
+                else:
+                    document = parsed_document(record_path, expected)
+                    record = _json_pointer(document, pointer) if pointer else document
+                link = {**link, 'record_sha256': inventory[record_path][0]}
+            elif pointer is not None:
+                raise ValueError('evidence record pointer has no file')
+
+            for field in ('preview', 'observation_files'):
+                value = link.get(field)
+                if isinstance(value, dict) and set(value) == {'$field'}:
+                    if record is None:
+                        raise ValueError('evidence field has no record')
+                    link = {**link, field: record[value['$field']]}
+            if (link.get('source') in ('case_bound_observation_boundary', 'case_bound_successor_boundary')
+                    and link.get('preview')):
+                link = {**link, 'preview': route_catalog.SAVED_BOUNDARY_PREVIEW + '\n\n' + link['preview']}
+            for asset in link.get('observation_files') or []:
+                verified(asset['path'], asset.get('sha256'))
+            for field in ('verification_path_ja', 'verification_path_en'):
+                if link.get(field):
+                    verified(link[field])
+            if (case['case_id'] == 'TIMES_DESTINATION_SIDE_EFFECT_20261114'
+                    and link.get('collection') == 'direct-conditions-and-bounded-routes'
+                    and isinstance(record, dict)):
+                for asset in record.get('files', []):
+                    verified(asset['path'], asset.get('sha256'))
+                link = {**link, 'case_record': {
+                    key: record[key] for key in (
+                        'historical_verdict', 'source_comparison_sha256', 'observations',
+                        'prior_bounded_c038_route', 'files') if key in record}}
+            supplemental.append(link)
+        indexed_records = {}
+        for key, pointer_key, field, id_field in (
+            ('run_output_index', 'run_output_index_pointer', 'cases', 'case_id'),
+            ('public_observations', 'public_observation_pointer', 'records', 'id'),
+        ):
+            if not case.get(pointer_key):
+                continue
+            pointer = case[pointer_key]
+            group, number = pointer.strip('/').split('/')
+            path = index[key]
+            if group != field or parsed_document(path)[field][int(number)][id_field] != case['case_id']:
+                raise ValueError('secondary index names a different case')
+            indexed_records[key] = {'path': path, 'sha256': inventory[path][0], 'pointer': pointer}
+        result = {
+            'case_id': case['case_id'], 'historical_verdict': case['verdict'], 'targets': case['targets'],
+            'survey_record': {'path': index['survey'], 'pointer': case['survey_pointer']},
+            'indexed_records': indexed_records,
+            'input_references': {role: assets(ids) for role, ids in recovered['inputs'].items()},
+            'output_references': {engine: assets(ids) for engine, ids in recovered['outputs'].items()},
+            'supplemental_evidence': supplemental,
+            'verification': {
+                'scope': 'Published file bytes and historical case identity were verified. Read the individual evidence record for observation and replay scope.',
+                'local_inventory': manifest_path,
+                'source_index': map_path,
+                'case_ledger': ledger_path,
+            },
+        }
+        if 'frozen_array_readback' in recovered:
+            array = recovered['frozen_array_readback']
+            result['frozen_array_readback'] = {
+                **array, 'input': assets([array['input']])[0],
+                'outputs': {engine: assets(ids) for engine, ids in array['outputs'].items()},
+            }
+        related = parsed_document('results/related-case-observations.json').get(case['case_id'])
+        if related is not None:
+            verified(related['source'], related['source_sha256'])
+            for record in related.get('scope_records', []):
+                verified(record['path'], record['sha256'])
+            if case['case_id'] in related['cases'] or not set(related['cases']) <= known_ids:
+                raise ValueError('invalid related case ID')
+            correction = scope_corrections.get(case['case_id'])
+            if correction is not None:
+                related = {**related, **correction['scope'], 'scope_correction': correction}
+            result['related_case_observations'] = related
+        routes = reproduction_routes(case['case_id'])
+        if routes:
+            result['reproduction_routes'] = routes
+        return result
+
+    def lookup(term):
+        key = term.casefold()
+        case = index_by_id.get(key)
+        registration = registered_by_id.get(key)
+        if registration is None:
+            return historical_evidence(case) if case is not None else None
+
+        case_id, group = registration
+        for asset in group['artifacts'].values():
+            verified(asset['path'], asset['sha256'])
+        if case is not None:
+            result = historical_evidence(case)
+        else:
+            result = {
+                'case_id': case_id,
+                'historical_verdict': None,
+                'targets': [{'kind': kind, 'name': name} for kind, name in group['case']['targets']],
+                'survey_record': None,
+                'indexed_records': {},
+                'input_references': {},
+                'output_references': {},
+                'supplemental_evidence': [],
+                'verification': {
+                    'scope': 'Registered records and referenced artifact bytes were verified.',
+                    'local_inventory': manifest_path,
+                    'source_index': registry_path,
+                    'case_ledger': registry_path,
+                },
+            }
+        result['registered'] = group
+        return result
+
+    return lookup
+
+
+def _case_evidence(term, root):
+    """Look up one case and verify the published bytes it refers to."""
+    return _case_evidence_lookup(root)(term)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('term', help='Exact typed name or case identifier (case insensitive)')
+    parser.add_argument('--case-evidence', action='store_true', help='Verify and list public evidence for one exact case ID')
     parser.add_argument('--kind', help='Optional typed kind filter for typed index and evidence rows')
     parser.add_argument('--printdata-index', help='Explicit saved PRINTDATA index for staging')
     parser.add_argument('--observation-dir', help='Explicit saved observation directory for staging')
     parser.add_argument('--case-projection-dir', help='Explicit case projection directory for staging')
     parser.add_argument('--partial', action='store_true', help='Continue other searches if C196 or supplemental evidence is inconsistent; exit 3 for partial results')
     args = parser.parse_args()
+    if args.case_evidence:
+        if any((args.kind, args.printdata_index, args.observation_dir, args.case_projection_dir, args.partial)):
+            parser.error('--case-evidence takes an exact case ID without filters or overrides')
+        if not _stdout_supports_utf8() or _has_private_path(args.term):
+            parser.exit(2, 'query: invalid case ID or stdout does not support UTF-8\n')
+        try:
+            evidence = _case_evidence(args.term, ROOT)
+        except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError):
+            parser.exit(2, 'query: case evidence is unavailable or failed verification\n')
+        print(json.dumps(evidence, ensure_ascii=False, indent=2))
+        return 0 if evidence is not None else 1
     scoped_helper_path = Path(__file__).with_name('scoped_observations_query.py')
     try:
         scoped_spec = importlib.util.spec_from_file_location('_scoped_observations_query', scoped_helper_path)

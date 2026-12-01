@@ -1,0 +1,165 @@
+{
+  "case_id": "PILOTREPEAT16",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "flags": [
+      "-X",
+      "utf8"
+    ],
+    "options": [
+      ".",
+      "--layout",
+      "raw",
+      "--encoding",
+      "auto"
+    ]
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_files": [
+      {
+        "path": "evidence/priority-pilot-inputs-173/PILOTREPEAT16/ERB/PILOTREPEAT16.ERB",
+        "sha256": "84aed6267a4912b1fa3f6e65d57690a541d47d7aa5d8737c9f59ee82ded81ebf",
+        "bytes": 260,
+        "label": "ERB/PILOTREPEAT16.ERB"
+      },
+      {
+        "path": "evidence/priority-182-readback-20261120/original-outputs/O0160.log",
+        "sha256": "23cf0af31a85aff8fe60f9dc2f5bef1c750fe1bd2e51310415b6cfe5cc6c0435",
+        "bytes": 270,
+        "label": "Native archived display history"
+      },
+      {
+        "path": "evidence/priority-pilot-inputs-173/PILOTREPEAT16/stdout.txt",
+        "sha256": "dbb1d8db818e3316f1182351931d8d9b1c7a558c2da9754c7a47a67c70829033",
+        "bytes": 143,
+        "label": "PyEmuera 3.0.0 stdout"
+      },
+      {
+        "path": "evidence/priority42-raw-recovered/streams/38a6146ee4e530fed824ddee8eb016517a3666c001ba51574d1c5712b35abf91.bin",
+        "sha256": "38a6146ee4e530fed824ddee8eb016517a3666c001ba51574d1c5712b35abf91",
+        "bytes": 279,
+        "label": "PyEmuera replay 806a53a8 stdout"
+      },
+      {
+        "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_NORMAL/stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "bytes": 110,
+        "label": "PyEmuera 3.0.0 stderr"
+      },
+      {
+        "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_NORMAL/stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "bytes": 110,
+        "label": "PyEmuera replay 806a53a8 stderr"
+      },
+      {
+        "path": "evidence/priority42-raw-recovered/streams/c2ef44dbed234e3d368f1459761ed00589a8b9601e7b79c6003d4f2e2ed2787f.bin",
+        "sha256": "c2ef44dbed234e3d368f1459761ed00589a8b9601e7b79c6003d4f2e2ed2787f",
+        "bytes": 122,
+        "label": "PyEmuera 3.0.0 exported history"
+      }
+    ],
+    "inputs": {
+      "native": {
+        "ERB/PILOTREPEAT16.ERB": {
+          "path": "evidence/priority-pilot-inputs-173/PILOTREPEAT16/ERB/PILOTREPEAT16.ERB",
+          "sha256": "84aed6267a4912b1fa3f6e65d57690a541d47d7aa5d8737c9f59ee82ded81ebf",
+          "bytes": 260,
+          "label": "ERB/PILOTREPEAT16.ERB"
+        },
+        "emuera.config": {
+          "root": "repo",
+          "path": "harness/fixtures/emuera.config",
+          "size": 2164,
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "cli": {
+        "ERB/PILOTREPEAT16.ERB": {
+          "path": "evidence/priority-pilot-inputs-173/PILOTREPEAT16/ERB/PILOTREPEAT16.ERB",
+          "sha256": "84aed6267a4912b1fa3f6e65d57690a541d47d7aa5d8737c9f59ee82ded81ebf",
+          "bytes": 260,
+          "label": "ERB/PILOTREPEAT16.ERB"
+        }
+      }
+    },
+    "saved_comparison": {
+      "case_kind": "normal_archived_history_prefix",
+      "native_prefix": [
+        "Now Loading...",
+        "警告Lv1:PILOTREPEAT16.ERB:17行目:REPEAT文が入れ子にされています（無限ループの恐れがあります）",
+        "REPEAT 2",
+        "ZERO=7",
+        "ONE=8",
+        "NEST=0,0",
+        "NEST=0,1",
+        "TOTAL=2"
+      ],
+      "candidate_terminal_completion": [
+        "DONE",
+        "> 0"
+      ]
+    },
+    "candidate_comparison": {
+      "case_kind": "normal_archived_history_prefix",
+      "native_prefix": [
+        "Now Loading...",
+        "警告Lv1:PILOTREPEAT16.ERB:17行目:REPEAT文が入れ子にされています（無限ループの恐れがあります）",
+        "REPEAT 2",
+        "ZERO=7",
+        "ONE=8",
+        "NEST=0,0",
+        "NEST=0,1",
+        "TOTAL=2"
+      ],
+      "candidate_terminal_completion": [
+        "DONE",
+        "> 0"
+      ]
+    },
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "stdin_hex": "300a",
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/dbb1d8db818e3316f1182351931d8d9b1c7a558c2da9754c7a47a67c70829033.bin",
+            "sha256": "dbb1d8db818e3316f1182351931d8d9b1c7a558c2da9754c7a47a67c70829033"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/c2ef44dbed234e3d368f1459761ed00589a8b9601e7b79c6003d4f2e2ed2787f.bin",
+            "sha256": "c2ef44dbed234e3d368f1459761ed00589a8b9601e7b79c6003d4f2e2ed2787f"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "stdin_hex": "300a",
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/38a6146ee4e530fed824ddee8eb016517a3666c001ba51574d1c5712b35abf91.bin",
+            "sha256": "38a6146ee4e530fed824ddee8eb016517a3666c001ba51574d1c5712b35abf91"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/23cf0af31a85aff8fe60f9dc2f5bef1c750fe1bd2e51310415b6cfe5cc6c0435.bin",
+            "sha256": "23cf0af31a85aff8fe60f9dc2f5bef1c750fe1bd2e51310415b6cfe5cc6c0435"
+          }
+        }
+      }
+    },
+    "native_natural_exit": "unobserved"
+  }
+}

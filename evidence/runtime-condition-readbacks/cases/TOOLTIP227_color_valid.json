@@ -1,0 +1,126 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "TOOLTIP227_color_valid": {
+      "historical_verdict": "matched_scoped",
+      "inputs": [
+        {
+          "file": "TOOLTIP227_color_valid/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "2ae3c17b6e51f0956d1659c5bddb479dd96451d9754807b3e180f34b896e1728",
+          "role": "original exact historical input"
+        },
+        {
+          "file": "TOOLTIP227_color_valid/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original exact historical input"
+        }
+      ],
+      "archived_outputs": {
+        "Emuera": [
+          {
+            "file": "TOOLTIP227_color_valid/native-01/emuera.log",
+            "sha256": "370ea6e7ebe4c403ec9e0c70fd0693fa5f6d9a6f7f8b10b0fbdfc774a26392f0",
+            "role": "original Native OUTPUTLOG"
+          },
+          {
+            "file": "TOOLTIP227_color_valid/native-02/emuera.log",
+            "sha256": "370ea6e7ebe4c403ec9e0c70fd0693fa5f6d9a6f7f8b10b0fbdfc774a26392f0",
+            "role": "original Native OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "TOOLTIP227_color_valid/py/.pyemuera/logs/emuera.log",
+            "sha256": "370ea6e7ebe4c403ec9e0c70fd0693fa5f6d9a6f7f8b10b0fbdfc774a26392f0",
+            "role": "original PyEmuera OUTPUTLOG"
+          },
+          {
+            "file": "TOOLTIP227_color_valid/py/verified.stdout.bin",
+            "sha256": "3b1fa81672097f9281013cce97ec362d0835c9803b6088b45bc98e9f1a7341bd",
+            "role": "original PyEmuera process stdout"
+          },
+          {
+            "file": "TOOLTIP227_color_valid/py/verified.stderr.bin",
+            "sha256": "70673faf28754993cc49611ea2f5d2b8c05c42b9357d3f5ab8fcb3e8ae95b54e",
+            "role": "original PyEmuera process stderr"
+          }
+        ]
+      },
+      "archived_runs": {
+        "native-01": {
+          "receipt_sha256": "3d7152148e96d3b98d9d3de117209ab2c83b237865ea998a15b2e7401e3fcf39",
+          "natural_exit_observed": false
+        },
+        "native-02": {
+          "receipt_sha256": "a8b1552ac577a1db8c7f8308c7f5cbc6e744507653891569e274516207932b64",
+          "natural_exit_observed": false
+        },
+        "py": {
+          "receipt_sha256": "66f0ef5a275b0220a688d76b742f6150f04f281116e0f21d81d198258ad7e71c",
+          "exit": 0
+        }
+      },
+      "historical_scope": "Literal and dynamic setter operations: ['O0 A=0 B=0 R=701 S=[sentinel227]', 'O1 A=2 B=12 R=701 S=[sentinel227]']. Exact output history bytes match; actual GUI configuration/duration/popups unobserved; public tooltip-unavailable warning retained.",
+      "observations": {
+        "public": {
+          "returncode": 0,
+          "started_utc": "2026-11-28T19:29:31.771728+00:00",
+          "finished_utc": "2026-11-28T19:29:32.177807+00:00",
+          "markers": [
+            "O0 A=0 B=0 R=701 S=[sentinel227]",
+            "O1 A=2 B=12 R=701 S=[sentinel227]"
+          ],
+          "native_history_byte_match": true,
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/3b1fa81672097f9281013cce97ec362d0835c9803b6088b45bc98e9f1a7341bd.bin",
+              "sha256": "3b1fa81672097f9281013cce97ec362d0835c9803b6088b45bc98e9f1a7341bd"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/70673faf28754993cc49611ea2f5d2b8c05c42b9357d3f5ab8fcb3e8ae95b54e.bin",
+              "sha256": "70673faf28754993cc49611ea2f5d2b8c05c42b9357d3f5ab8fcb3e8ae95b54e"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/370ea6e7ebe4c403ec9e0c70fd0693fa5f6d9a6f7f8b10b0fbdfc774a26392f0.bin",
+              "sha256": "370ea6e7ebe4c403ec9e0c70fd0693fa5f6d9a6f7f8b10b0fbdfc774a26392f0"
+            }
+          }
+        },
+        "candidate": {
+          "returncode": 0,
+          "started_utc": "2026-11-28T19:29:32.179807+00:00",
+          "finished_utc": "2026-11-28T19:29:32.633819+00:00",
+          "markers": [
+            "O0 A=0 B=0 R=701 S=[sentinel227]",
+            "O1 A=2 B=12 R=701 S=[sentinel227]"
+          ],
+          "native_history_byte_match": true,
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/3b1fa81672097f9281013cce97ec362d0835c9803b6088b45bc98e9f1a7341bd.bin",
+              "sha256": "3b1fa81672097f9281013cce97ec362d0835c9803b6088b45bc98e9f1a7341bd"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/70673faf28754993cc49611ea2f5d2b8c05c42b9357d3f5ab8fcb3e8ae95b54e.bin",
+              "sha256": "70673faf28754993cc49611ea2f5d2b8c05c42b9357d3f5ab8fcb3e8ae95b54e"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/370ea6e7ebe4c403ec9e0c70fd0693fa5f6d9a6f7f8b10b0fbdfc774a26392f0.bin",
+              "sha256": "370ea6e7ebe4c403ec9e0c70fd0693fa5f6d9a6f7f8b10b0fbdfc774a26392f0"
+            }
+          }
+        }
+      },
+      "gui_interaction": "unobserved"
+    }
+  }
+}

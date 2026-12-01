@@ -1,0 +1,137 @@
+{
+  "case_id": "STRING_METHOD_NEXT_20261116_TOINT_I64_OVERFLOW",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "fixture_index": "evidence/string-method-boundaries-original-historical/index.json",
+    "inputs": [
+      {
+        "path": "evidence/string-method-boundaries-original-historical/inputs/d614e6e1f0f1e58c76049dfd670da46aa45dcde6d34946458ebbbf1b30404498/ERB/MAIN.ERB",
+        "sha256": "d614e6e1f0f1e58c76049dfd670da46aa45dcde6d34946458ebbbf1b30404498",
+        "size": 611,
+        "role": "exact historical fixture or configuration",
+        "destination": "ERB/MAIN.ERB"
+      },
+      {
+        "path": "evidence/string-method-boundaries-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "exact historical fixture or configuration",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/string-method-boundaries-original-historical/STRING_METHOD_NEXT_20261116_TOINT_I64_OVERFLOW/native-01/emuera.log",
+          "sha256": "3ed5303c5ffbd33d509f8e6aa459eee238e1cd5ca406acc7791654ea7454bc54",
+          "size": 826,
+          "role": "original Emuera recorded output"
+        },
+        {
+          "path": "evidence/string-method-boundaries-original-historical/STRING_METHOD_NEXT_20261116_TOINT_I64_OVERFLOW/native-02/emuera.log",
+          "sha256": "3ed5303c5ffbd33d509f8e6aa459eee238e1cd5ca406acc7791654ea7454bc54",
+          "size": 826,
+          "role": "original Emuera recorded output"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/string-method-boundaries-original-historical/STRING_METHOD_NEXT_20261116_TOINT_I64_OVERFLOW/public-01/stdout.bin",
+          "sha256": "d68bfa0b883ad8d8c0d54ad50fb877a3366aa5ddf91545f0ff8cafe6cf72d9c7",
+          "size": 277,
+          "role": "original PyEmuera recorded output"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T20:56:47.707492+00:00",
+        "finished_utc": "2026-11-28T20:56:48.149347+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d68bfa0b883ad8d8c0d54ad50fb877a3366aa5ddf91545f0ff8cafe6cf72d9c7.bin",
+            "sha256": "d68bfa0b883ad8d8c0d54ad50fb877a3366aa5ddf91545f0ff8cafe6cf72d9c7",
+            "size": 277
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5b687dc3812e75cc31c0c77fb1962c3b487af92e0fb477fca2bfd43145f447d5.bin",
+            "sha256": "5b687dc3812e75cc31c0c77fb1962c3b487af92e0fb477fca2bfd43145f447d5",
+            "size": 193
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/c6337d5ed29e5f95270a9d7b4bb4af96c7736bfff8adc9aa437682861979f816.bin",
+            "sha256": "c6337d5ed29e5f95270a9d7b4bb4af96c7736bfff8adc9aa437682861979f816",
+            "size": 254
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T20:56:48.149347+00:00",
+        "finished_utc": "2026-11-28T20:56:48.632550+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d68bfa0b883ad8d8c0d54ad50fb877a3366aa5ddf91545f0ff8cafe6cf72d9c7.bin",
+            "sha256": "d68bfa0b883ad8d8c0d54ad50fb877a3366aa5ddf91545f0ff8cafe6cf72d9c7",
+            "size": 277
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/1fdb6e3000a010d06330ccc1da122aa89435e93edfab9783dcd5f7a5733ebd13.bin",
+            "sha256": "1fdb6e3000a010d06330ccc1da122aa89435e93edfab9783dcd5f7a5733ebd13",
+            "size": 237
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/c6337d5ed29e5f95270a9d7b4bb4af96c7736bfff8adc9aa437682861979f816.bin",
+            "sha256": "c6337d5ed29e5f95270a9d7b4bb4af96c7736bfff8adc9aa437682861979f816",
+            "size": 254
+          }
+        }
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "BEFORE TOINT_I64_OVERFLOW R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+          "TRACE TOINT_I64_OVERFLOW ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+        ],
+        "native": [
+          "BEFORE TOINT_I64_OVERFLOW R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+          "TRACE TOINT_I64_OVERFLOW ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+        ],
+        "diagnostic": "ERB/MAIN.ERB:11: E_ARITH: Int64 text overflow",
+        "native_diagnostic": "\"9223372036854775808\"は64ビット符号付き整数の範囲を超えています",
+        "diagnostic_body_match": false,
+        "historical_classification": "both_stop_same_line_helper_prefix_payloads_separate",
+        "scope": "Selected before/trace/after and reached stopping line. Diagnostic text is retained separately."
+      },
+      "candidate": {
+        "selected": [
+          "BEFORE TOINT_I64_OVERFLOW R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+          "TRACE TOINT_I64_OVERFLOW ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+        ],
+        "native": [
+          "BEFORE TOINT_I64_OVERFLOW R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+          "TRACE TOINT_I64_OVERFLOW ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+        ],
+        "diagnostic": "ERB/MAIN.ERB:11: E_ARITH: \"9223372036854775808\"は64ビット符号付き整数の範囲を超えています",
+        "native_diagnostic": "\"9223372036854775808\"は64ビット符号付き整数の範囲を超えています",
+        "diagnostic_body_match": true,
+        "historical_classification": "both_stop_same_line_helper_prefix_payloads_separate",
+        "scope": "Selected before/trace/after and reached stopping line. Diagnostic text is retained separately."
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "case_id": "RETURNFORM01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "comparison_source_survey_sha256": "85ffe4975759e5d39b53303aa3f912b6a7b69464b06e3d6e6246681898bda565"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": [
+      {
+        "file": "RETURNFORM01/ERB/RETURNFORM01.ERB",
+        "sha256": "9b28d5778beca208e93095dbd11978f843d28fe2ff76b725eea92b474bfff8b9",
+        "role": "historical_fixture",
+        "archive_member": "evidence/returnform-flow-20261113-65/native-cases/RETURNFORM01-c6973233/ERB/RETURNFORM01.ERB",
+        "path": "evidence/flow-visible-crops-archived-observations/RETURNFORM01/ERB/RETURNFORM01.ERB"
+      },
+      {
+        "file": "RETURNFORM01/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "historical_config",
+        "archive_member": "evidence/returnform-flow-20261113-65/native-cases/RETURNFORM01-c6973233/emuera.config",
+        "path": "evidence/flow-visible-crops-archived-observations/RETURNFORM01/emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "native_crops": [
+        {
+          "file": "RETURNFORM01/display.png",
+          "sha256": "ae81cb2c79b360a0a9fd8325c158d59b0817e883f80c1ee2e05b8f518f693b2b",
+          "role": "historical Native output crop",
+          "archive_member": "runs/native-fresh-RETURNFORM01-c9a2ba28-display.png",
+          "path": "evidence/flow-visible-crops-archived-observations/RETURNFORM01/display.png"
+        }
+      ],
+      "public_cli": [
+        {
+          "file": "RETURNFORM01/stdout.bin",
+          "sha256": "cb4824db8f792e60c2fa18142bb132e6c5bc8ae1bf227913554f12fad1840af2",
+          "role": "historical_cli_output",
+          "archive_member": "evidence/returnform-flow-20261113-65/py-RETURNFORM01.stdout.bin",
+          "path": "evidence/flow-visible-crops-archived-observations/RETURNFORM01/stdout.bin"
+        }
+      ]
+    },
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_RETURNFORM",
+      "FIRST=42",
+      "SECOND=13",
+      "AFTER_RETURNFORM"
+    ],
+    "native_natural_exit_observed": false,
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "archived_stdout_byte_equal": true,
+        "native_visible_lines_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/cb4824db8f792e60c2fa18142bb132e6c5bc8ae1bf227913554f12fad1840af2.bin",
+            "sha256": "cb4824db8f792e60c2fa18142bb132e6c5bc8ae1bf227913554f12fad1840af2",
+            "size": 74
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "archived_stdout_byte_equal": true,
+        "native_visible_lines_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/cb4824db8f792e60c2fa18142bb132e6c5bc8ae1bf227913554f12fad1840af2.bin",
+            "sha256": "cb4824db8f792e60c2fa18142bb132e6c5bc8ae1bf227913554f12fad1840af2",
+            "size": 74
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      }
+    },
+    "scope": "Compare the visible Native crop through the last printed marker and archived CLI stdout. Only CLI exit codes were independently observed in the replay."
+  }
+}

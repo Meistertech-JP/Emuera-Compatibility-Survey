@@ -1,0 +1,149 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "UIQUERY236_cbgclearbutton-method-direct": {
+      "historical_verdict": "different_scoped",
+      "index": "uiquery236-original-historical",
+      "inputs": [
+        {
+          "file": "UIQUERY236_cbgclearbutton-method-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "0cc2f9444584a30c9b38f00f8abe76f4cc78703482d6aed71e5ff4d17d31b21f",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "UIQUERY236_cbgclearbutton-method-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "UIQUERY236_cbgclearbutton-method-direct/outputs/Emuera/native-01/emuera.log",
+            "sha256": "3e9af7bf1a6a06596f69dbbf8cd2551fac1f4aece47b356cc9e16231b3572348",
+            "role": "original Native OUTPUTLOG"
+          },
+          {
+            "file": "UIQUERY236_cbgclearbutton-method-direct/outputs/Emuera/native-02/emuera.log",
+            "sha256": "3e9af7bf1a6a06596f69dbbf8cd2551fac1f4aece47b356cc9e16231b3572348",
+            "role": "original Native OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "UIQUERY236_cbgclearbutton-method-direct/outputs/PyEmuera/cli.stdout.bin",
+            "sha256": "102efdbbf029990cbaeb19476ee08350f274df41ea187ab506ad1776c84c5cf8",
+            "role": "original PyEmuera CLI stdout; target resolution/loader observation"
+          },
+          {
+            "file": "UIQUERY236_cbgclearbutton-method-direct/outputs/PyEmuera/cli.stderr.bin",
+            "sha256": "f974ab57ab4f622c99f9cbc8067def4f3a495c7b59645a2bdb158a0aa2a7fe97",
+            "role": "original PyEmuera CLI stderr; target resolution/loader observation"
+          }
+        ]
+      },
+      "native_lines": [
+        "Now Loading...",
+        "BEGIN236 cbgclearbutton-method-direct",
+        "OBS236 V=702 R=1 A=0",
+        "DONE236"
+      ],
+      "native_terminal_marker": true,
+      "native_natural_exit": "unobserved",
+      "scope": {
+        "native_raw_repeats_identical": true,
+        "native_selected_rows": [
+          [
+            "OBS236 V=702 R=1 A=0",
+            "DONE236"
+          ],
+          [
+            "OBS236 V=702 R=1 A=0",
+            "DONE236"
+          ]
+        ],
+        "native_process_natural_exit_observed": false,
+        "pyemuera_target_observation": "E_FUNCTION/E_LOAD recognition or loader rejection",
+        "pyemuera_target_body_executed": false,
+        "gui_visual_state_observed": false,
+        "scope": "public target resolution unavailable; Native selected return and continuation observed",
+        "limitations": "CLI proves target recognition/loader rejection only; target body and GUI state were not observed."
+      },
+      "comparison_ignoring_outputlog_notice": "native_continues_candidate_requires_graphics_host",
+      "visual_gui_comparison": "unobserved",
+      "current_and_public": {
+        "public": {
+          "started_utc": "2026-11-28T19:31:36.391189+00:00",
+          "finished_utc": "2026-11-28T19:31:36.717938+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "7",
+            "E_LOAD",
+            "ERBコードに解釈不可能な行があるためEmueraを終了します"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "警告Lv2:SEARCHBOUND01.ERB:7行目:解釈できない行です",
+            "CBGCLEARBUTTON",
+            "ERBコードに解釈不可能な行があるためEmueraを終了します"
+          ],
+          "outputlog_lines": null,
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/102efdbbf029990cbaeb19476ee08350f274df41ea187ab506ad1776c84c5cf8.bin",
+              "sha256": "102efdbbf029990cbaeb19476ee08350f274df41ea187ab506ad1776c84c5cf8"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/f974ab57ab4f622c99f9cbc8067def4f3a495c7b59645a2bdb158a0aa2a7fe97.bin",
+              "sha256": "f974ab57ab4f622c99f9cbc8067def4f3a495c7b59645a2bdb158a0aa2a7fe97"
+            }
+          }
+        },
+        "candidate": {
+          "started_utc": "2026-11-28T19:31:36.718938+00:00",
+          "finished_utc": "2026-11-28T19:31:37.165992+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "7",
+            "E_UNSUPPORTED",
+            "CBGCLEARBUTTON requires the Emuera graphics host"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgclearbutton-method-direct",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgclearbutton-method-direct"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/d6a0170240ed6b4b08c743a72f30fa0840bb801721e56d17f80379a149c047f6.bin",
+              "sha256": "d6a0170240ed6b4b08c743a72f30fa0840bb801721e56d17f80379a149c047f6"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/631bfc3f1c13dd6f9646ee7490f9d06fe13b2d4e622d326c39ceb3b4cd6d15bb.bin",
+              "sha256": "631bfc3f1c13dd6f9646ee7490f9d06fe13b2d4e622d326c39ceb3b4cd6d15bb"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/1ffc07bc358001707bfb813b7adc733e0bac801f38ecaeac029e9d843b08b82f.bin",
+              "sha256": "1ffc07bc358001707bfb813b7adc733e0bac801f38ecaeac029e9d843b08b82f"
+            }
+          }
+        }
+      }
+    }
+  }
+}

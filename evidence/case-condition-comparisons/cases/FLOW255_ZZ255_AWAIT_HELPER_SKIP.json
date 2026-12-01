@@ -1,0 +1,141 @@
+{
+  "case_id": "FLOW255_ZZ255_AWAIT_HELPER_SKIP",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/flow255-original-historical/ZZ255_AWAIT_HELPER_SKIP/inputs/ZZ255.ERB",
+        "sha256": "dd4b26199393603ccf10069a26bb7ef11bb296a60acc82cdca9eac3e40a3cbe0",
+        "size": 302,
+        "role": "exact historical ERB/ERH/config input",
+        "destination": "ERB/ZZ255.ERB"
+      },
+      {
+        "path": "evidence/flow255-original-historical/ZZ255_AWAIT_HELPER_SKIP/inputs/ZZ255.ERH",
+        "sha256": "1c2ef1eebf18383cef98bc287b9975b09f9efbdfbefe3547c80f8a76af433db9",
+        "size": 50,
+        "role": "exact historical ERB/ERH/config input",
+        "destination": "ERB/ZZ255.ERH"
+      },
+      {
+        "path": "evidence/flow255-original-historical/ZZ255_AWAIT_HELPER_SKIP/inputs/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "exact historical ERB/ERH/config input",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/flow255-original-historical/ZZ255_AWAIT_HELPER_SKIP/outputs/Emuera/native-01/emuera.log",
+        "sha256": "3d0d6aefe0acdfbad5e169c559e01b988f39153465165b5ae9a5c11707df3f2e",
+        "size": 176,
+        "role": "original Native OUTPUTLOG"
+      },
+      {
+        "path": "evidence/flow255-original-historical/ZZ255_AWAIT_HELPER_SKIP/outputs/Emuera/native-02/emuera.log",
+        "sha256": "3d0d6aefe0acdfbad5e169c559e01b988f39153465165b5ae9a5c11707df3f2e",
+        "size": 176,
+        "role": "original Native OUTPUTLOG"
+      },
+      {
+        "path": "evidence/flow255-original-historical/ZZ255_AWAIT_HELPER_SKIP/outputs/PyEmuera/verified.stdout.bin",
+        "sha256": "3fe1c5e1c612e43b586f5ec3f1609437d9cc9882e2f080325311d818243bf321",
+        "size": 145,
+        "role": "original PyEmuera CLI stdout"
+      },
+      {
+        "path": "evidence/flow255-original-historical/ZZ255_AWAIT_HELPER_SKIP/outputs/PyEmuera/verified.stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "size": 110,
+        "role": "original PyEmuera CLI stderr"
+      },
+      {
+        "path": "evidence/flow255-original-historical/ZZ255_AWAIT_HELPER_SKIP/outputs/PyEmuera/emuera.log",
+        "sha256": "3d0d6aefe0acdfbad5e169c559e01b988f39153465165b5ae9a5c11707df3f2e",
+        "size": 176,
+        "role": "original PyEmuera OUTPUTLOG"
+      }
+    ],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Single nonconstant helper returning0 under SKIPDISP1; actual count and subsequent continuation compared. Function contains no OUTPUTLOG. Final QUIT supplies no additional stop proof.",
+    "limitations": "Finite AWAIT/QUIT boundaries and helper skip observation only. No elapsed-time equivalence, general wait/input behavior, GUI equivalence, or broader flow compatibility claim.",
+    "native_observation_mode": "saved Native OUTPUTLOG",
+    "native_markers": [
+      "ZZ255_AFTER COUNT=1 CONT=255 S=[ZZ255_SENT]",
+      "ZZ255_DONE"
+    ],
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:46:37.667440+00:00",
+        "finished_utc": "2026-11-28T21:46:38.070799+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3fe1c5e1c612e43b586f5ec3f1609437d9cc9882e2f080325311d818243bf321.bin",
+            "sha256": "3fe1c5e1c612e43b586f5ec3f1609437d9cc9882e2f080325311d818243bf321",
+            "size": 145
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/3d0d6aefe0acdfbad5e169c559e01b988f39153465165b5ae9a5c11707df3f2e.bin",
+            "sha256": "3d0d6aefe0acdfbad5e169c559e01b988f39153465165b5ae9a5c11707df3f2e",
+            "size": 176
+          }
+        },
+        "diagnostic": null,
+        "observed_rows": [
+          "Now Loading...",
+          "ZZ255_BEFORE",
+          "ZZ255_AFTER COUNT=1 CONT=255 S=[ZZ255_SENT]",
+          "ZZ255_DONE",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ]
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:46:38.072798+00:00",
+        "finished_utc": "2026-11-28T21:46:38.513688+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3fe1c5e1c612e43b586f5ec3f1609437d9cc9882e2f080325311d818243bf321.bin",
+            "sha256": "3fe1c5e1c612e43b586f5ec3f1609437d9cc9882e2f080325311d818243bf321",
+            "size": 145
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/3d0d6aefe0acdfbad5e169c559e01b988f39153465165b5ae9a5c11707df3f2e.bin",
+            "sha256": "3d0d6aefe0acdfbad5e169c559e01b988f39153465165b5ae9a5c11707df3f2e",
+            "size": 176
+          }
+        },
+        "diagnostic": null,
+        "observed_rows": [
+          "Now Loading...",
+          "ZZ255_BEFORE",
+          "ZZ255_AFTER COUNT=1 CONT=255 S=[ZZ255_SENT]",
+          "ZZ255_DONE",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ]
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "case_id": "FUNCTIONS_METHOD_UNSAFE",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "8f2eebc4c03ce65c75d13f38131027c1fb498ce115ffce5bfb6625956b5866dd",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/historical_scopes/FUNCTIONS_METHOD_UNSAFE",
+        "value": {
+          "scenario_verdict": "matched_scoped",
+          "observation_points_and_comparison": "Exploratory control only: PRINTL is method-safe in Native and public spec; both print BODY/RET/AFTER. This does not satisfy method-unsafe coverage.",
+          "limitations": "Only this named directive/condition is covered. Native process was still alive at 5 seconds and ended through its owned runner handle; natural exit and GUI pixel matching are not claimed. See per-case COMPARISON.json and evidence manifest."
+        }
+      },
+      {
+        "source_pointer": "/runs/FUNCTIONS_METHOD_UNSAFE~13.0.0",
+        "value": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit": 0
+        }
+      },
+      {
+        "source_pointer": "/runs/FUNCTIONS_METHOD_UNSAFE~15ab5",
+        "value": {
+          "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+          "exit": 0
+        }
+      },
+      {
+        "source_pointer": "/readback/FUNCTIONS_METHOD_UNSAFE",
+        "value": {
+          "scope": "Original PRINTL is permitted. Separate instrumented OUTPUTLOG fixture rejects on line 17; its older candidate evidence is not an original run or a new 5ab5 observation.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_routing\": {\n    \"observed_original_markers\": [\n      \"Now Loading...\",\n      \"BEFORE_FS_UNSAFE\",\n      \"BODY_FS_UNSAFE\",\n      \"RET=x\",\n      \"AFTER_FS_UNSAFE\"\n    ],\n    \"supplemental_unsafe_case\": \"FUNCTIONS_METHOD_UNSAFE_OUTPUTLOG\"\n  }\n}"
+          ],
+          "evidence_count": 9,
+          "condition_review": {
+            "saved_routing": {
+              "observed_original_markers": [
+                "Now Loading...",
+                "BEFORE_FS_UNSAFE",
+                "BODY_FS_UNSAFE",
+                "RET=x",
+                "AFTER_FS_UNSAFE"
+              ],
+              "supplemental_unsafe_case": "FUNCTIONS_METHOD_UNSAFE_OUTPUTLOG"
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

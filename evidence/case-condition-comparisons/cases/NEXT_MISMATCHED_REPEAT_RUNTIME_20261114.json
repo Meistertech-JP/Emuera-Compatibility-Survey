@@ -1,0 +1,148 @@
+{
+  "case_id": "NEXT_MISMATCHED_REPEAT_RUNTIME_20261114",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "4fc134fb9add5af582a7dd2cdecdad1743e5530dc6656cd745bbd4fe0b77fb99"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/mismatched-next-new-replay/FORNEST20261114.ERB",
+        "sha256": "f43275acdf4d97d49c6c0bb65fc45c7cb8d44244677e017403795568e5251e14",
+        "role": "original_fixture",
+        "source": "verified_archived_case"
+      },
+      "ERB/FORNEST20261114.ERB": {
+        "path": "evidence/mismatched-next-new-replay/FORNEST20261114.ERB",
+        "sha256": "f43275acdf4d97d49c6c0bb65fc45c7cb8d44244677e017403795568e5251e14",
+        "role": "original_fixture",
+        "source": "verified_archived_case"
+      },
+      "emuera.config": {
+        "path": "evidence/mismatched-next-new-replay/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "original_settings",
+        "source": "verified_archived_case"
+      }
+    },
+    "archived_outputs": {
+      "public-stdout": {
+        "path": "evidence/mismatched-next-new-replay/archived-pyemuera.stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "role": "stdout",
+        "source": "verified_archived_case"
+      },
+      "public-stderr": {
+        "path": "evidence/mismatched-next-new-replay/archived-pyemuera.stderr.bin",
+        "sha256": "c1352f9ee4f6d33f5695f025333025645d5c90d96da1ebfac568bbfc7f031bf9",
+        "role": "stderr",
+        "source": "verified_archived_case"
+      },
+      "native": {
+        "path": "evidence/mismatched-next-new-replay/emuera.log",
+        "sha256": "13233a3876499090d006b46b486400f5c7c7bf894fabc70932cbf493488f3a1a",
+        "role": "Emuera1824+v24",
+        "source": "new_isolated_native_replay"
+      }
+    },
+    "source_index": {
+      "path": "evidence/mismatched-next-new-replay/index.json",
+      "sha256": "b78cf5aa7a1fb93e91e761a1b7dbd4f8f8f45b7767552f9fbc3db8a9fb2b6213"
+    },
+    "scope": "Use the historical fixture basename for PyEmuera 3.0.0 and the Native basename for the development replay. Compare the load warning, reached runtime markers and line-5 diagnostic.",
+    "native_lines": [
+      "Now Loading...",
+      "警告Lv2:FORNEST20261114.ERB:5行目:対応するFORの無いNEXT文です",
+      "NEXT",
+      "BEFORE_NEST",
+      "INSIDE_REPEAT",
+      "FORNEST20261114.ERBの5行目でエラーが発生しました:Emuera1824+v24",
+      "NEXT",
+      "エラー内容：対応するFORの無いNEXT文です",
+      "現在の関数：@SYSTEM_TITLE（FORNEST20261114.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_observation_kind": "isolated_native_replay_log",
+    "native_natural_exit_observed": false,
+    "replay_inputs_by_engine": {
+      "public": {
+        "paths": [
+          "ERB/SEARCHBOUND01.ERB",
+          "emuera.config"
+        ],
+        "arguments": [
+          "."
+        ],
+        "python_flags": [],
+        "stdin_hex": ""
+      },
+      "candidate": {
+        "paths": [
+          "ERB/FORNEST20261114.ERB",
+          "emuera.config"
+        ],
+        "arguments": [
+          "."
+        ],
+        "python_flags": [],
+        "stdin_hex": ""
+      }
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_matches_native": false,
+        "stdout_lines": [
+          "Now Loading..."
+        ],
+        "stderr_lines": [
+          "ERB/SEARCHBOUND01.ERB:5: E_SYNTAX: Unmatched NEXT"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/c1352f9ee4f6d33f5695f025333025645d5c90d96da1ebfac568bbfc7f031bf9.bin",
+            "sha256": "c1352f9ee4f6d33f5695f025333025645d5c90d96da1ebfac568bbfc7f031bf9",
+            "size": 51
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_matches_native": true,
+        "stdout_lines": [
+          "Now Loading...",
+          "警告Lv2:FORNEST20261114.ERB:5行目:対応するFORの無いNEXT文です",
+          "NEXT",
+          "BEFORE_NEST",
+          "INSIDE_REPEAT"
+        ],
+        "stderr_lines": [
+          "ERB/FORNEST20261114.ERB:5: E_SYNTAX: 対応するFORの無いNEXT文です",
+          "  at @SYSTEM_TITLE ERB/FORNEST20261114.ERB:5"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ad87a3fd8cccd4f6bfdf2803b74cd2629e2594448617f00cce708182724c1b84.bin",
+            "sha256": "ad87a3fd8cccd4f6bfdf2803b74cd2629e2594448617f00cce708182724c1b84",
+            "size": 113
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ce6d6b8c348785331ec49936a0cc9a81f1e07e67a8484cd511257ccc1c442bb5.bin",
+            "sha256": "ce6d6b8c348785331ec49936a0cc9a81f1e07e67a8484cd511257ccc1c442bb5",
+            "size": 112
+          }
+        }
+      }
+    }
+  }
+}

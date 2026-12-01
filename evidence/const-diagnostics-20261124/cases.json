@@ -1,0 +1,209 @@
+{
+  "cases": [
+    {
+      "case_id": "CONST_DECL16_NUMERIC_WRITE_20261115",
+      "fixture": {
+        "path": "CONST_DECL16_NUMERIC_WRITE_20261115/SEARCHBOUND01.ERB",
+        "sha256": "026dc8e73277b64f862f4ab6b6fdc4d4dd01f77ade610c415390e07f7ff36498",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE",
+        "CALL ONE",
+        "PRINTL AFTER",
+        "QUIT",
+        "@ONE",
+        "#DIM CONST ZZ_AUDIT_CONST = 7",
+        "ZZ_AUDIT_CONST = 8",
+        "RETURN"
+      ],
+      "outputs": [
+        {
+          "path": "CONST_DECL16_NUMERIC_WRITE_20261115/native-01.log",
+          "sha256": "abfb1c67e0abb8603178a478395ae92d7785702d2f5803d272c4d72dcb97986b",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "CONST_DECL16_NUMERIC_WRITE_20261115/native-02.log",
+          "sha256": "abfb1c67e0abb8603178a478395ae92d7785702d2f5803d272c4d72dcb97986b",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "CONST_DECL16_NUMERIC_WRITE_20261115/stdout.txt",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "CONST_DECL16_NUMERIC_WRITE_20261115/stderr.txt",
+          "sha256": "709ae046b0c3568a2af41716f65e047a7e3f85dd91af5b552f6b0f1e8b8a1974",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "summary_ja": "本家2回の原ログは同一。「エラー内容：代入文の左辺に変更できない変数を指定することはできません」。公開3.0.0は同じ8行目で停止し、stderrに診断を出した。",
+      "summary_en": "Both Native logs match byte for byte. Both engines stopped at line 8. Public 3.0.0 reported ERB/SEARCHBOUND01.ERB:8: E_TYPE: Invalid assignment type/readonly destination."
+    },
+    {
+      "case_id": "CONST_DIMS_STRING_WRITE_20261115",
+      "fixture": {
+        "path": "CONST_DIMS_STRING_WRITE_20261115/SEARCHBOUND01.ERB",
+        "sha256": "e3d76405e092ecf791f1b780e40bc6358c63a659e666d5ad23b16bf4f2ffe783",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_STRING_WRITE",
+        "CALL CONSTSTR",
+        "PRINTL AFTER_STRING_WRITE",
+        "QUIT",
+        "",
+        "@CONSTSTR",
+        "#DIMS CONST ZZ_AUDIT_STR = \"seed\"",
+        "ZZ_AUDIT_STR = \"changed\"",
+        "RETURN"
+      ],
+      "outputs": [
+        {
+          "path": "CONST_DIMS_STRING_WRITE_20261115/native-01.log",
+          "sha256": "b6ba0d358da7cd28dcef4ca0e1c77cc84c21836f22fd54a264d7ff7175a9cb33",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "CONST_DIMS_STRING_WRITE_20261115/native-02.log",
+          "sha256": "b6ba0d358da7cd28dcef4ca0e1c77cc84c21836f22fd54a264d7ff7175a9cb33",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "CONST_DIMS_STRING_WRITE_20261115/stdout.txt",
+          "sha256": "940d6e4f585c949ba095d99adc667f8b0f94a55d2a819d62b5028f02642b08e4",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "CONST_DIMS_STRING_WRITE_20261115/stderr.txt",
+          "sha256": "e314ff8d48b67fcf86a54850654f0179b1c29639c40db680e571b9a2682df621",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "summary_ja": "本家2回の原ログは同一。「エラー内容：代入文の左辺に変更できない変数を指定することはできません」。公開3.0.0は同じ9行目で停止し、stderrに診断を出した。",
+      "summary_en": "Both Native logs match byte for byte. Both engines stopped at line 9. Public 3.0.0 reported ERB/SEARCHBOUND01.ERB:9: E_READONLY: ZZ_AUDIT_STR is read-only."
+    },
+    {
+      "case_id": "CONST_INITIALIZER_COUNT_MISMATCH_20261115",
+      "fixture": {
+        "path": "CONST_INITIALIZER_COUNT_MISMATCH_20261115/SEARCHBOUND01.ERB",
+        "sha256": "972a3891062ce35ce5858ba85ed493a92708258299394cfdd1e106ce2c95c4aa",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_COUNT_MISMATCH",
+        "CALL CONSTCOUNT",
+        "PRINTL AFTER_COUNT_MISMATCH",
+        "QUIT",
+        "",
+        "@CONSTCOUNT",
+        "#DIM CONST ZZ_AUDIT_COUNT, 2 = 7",
+        "RETURN"
+      ],
+      "outputs": [
+        {
+          "path": "CONST_INITIALIZER_COUNT_MISMATCH_20261115/native-01.log",
+          "sha256": "f60eee27b5e3b305a5287d9b0828376c1339ca9bcebd1241e77c8bb8cdfd4f8f",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "CONST_INITIALIZER_COUNT_MISMATCH_20261115/native-02.log",
+          "sha256": "f60eee27b5e3b305a5287d9b0828376c1339ca9bcebd1241e77c8bb8cdfd4f8f",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "CONST_INITIALIZER_COUNT_MISMATCH_20261115/stdout.txt",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "CONST_INITIALIZER_COUNT_MISMATCH_20261115/stderr.txt",
+          "sha256": "4847452faa6b0461d7b728035257f76bd8e3aa1b85c963756373ee7af8bf2f04",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "summary_ja": "本家2回の原ログは同一。「警告Lv2:SEARCHBOUND01.ERB:8行目:定数の初期値の数が配列のサイズと一致しません」。公開3.0.0は同じ8行目で停止し、stderrに診断を出した。",
+      "summary_en": "Both Native logs match byte for byte. Both engines stopped at line 8. Public 3.0.0 reported ERB/SEARCHBOUND01.ERB:8: E_DECLARATION: CONST requires a complete initializer."
+    },
+    {
+      "case_id": "CONST_MISSING_INITIALIZER_20261115",
+      "fixture": {
+        "path": "CONST_MISSING_INITIALIZER_20261115/SEARCHBOUND01.ERB",
+        "sha256": "03e72498b0d4568c21d0029b8c694002e5207970a7f1179bbf8be5063964beed",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_MISSING_INIT",
+        "CALL CONSTMISS",
+        "PRINTL AFTER_MISSING_INIT",
+        "QUIT",
+        "",
+        "@CONSTMISS",
+        "#DIM CONST ZZ_AUDIT_MISSING",
+        "RETURN"
+      ],
+      "outputs": [
+        {
+          "path": "CONST_MISSING_INITIALIZER_20261115/native-01.log",
+          "sha256": "86f52c8203f447e62e47bd8e8d7087545ff3b979709f825d9b1e29d0a3d64931",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "CONST_MISSING_INITIALIZER_20261115/native-02.log",
+          "sha256": "86f52c8203f447e62e47bd8e8d7087545ff3b979709f825d9b1e29d0a3d64931",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "CONST_MISSING_INITIALIZER_20261115/stdout.txt",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "CONST_MISSING_INITIALIZER_20261115/stderr.txt",
+          "sha256": "4847452faa6b0461d7b728035257f76bd8e3aa1b85c963756373ee7af8bf2f04",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "summary_ja": "本家2回の原ログは同一。「警告Lv2:SEARCHBOUND01.ERB:8行目:CONSTキーワードが指定されていますが初期値が設定されていません」。公開3.0.0は同じ8行目で停止し、stderrに診断を出した。",
+      "summary_en": "Both Native logs match byte for byte. Both engines stopped at line 8. Public 3.0.0 reported ERB/SEARCHBOUND01.ERB:8: E_DECLARATION: CONST requires a complete initializer."
+    }
+  ]
+}

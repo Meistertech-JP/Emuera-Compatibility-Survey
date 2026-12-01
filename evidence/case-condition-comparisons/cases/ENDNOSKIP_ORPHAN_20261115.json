@@ -1,0 +1,124 @@
+{
+  "case_id": "ENDNOSKIP_ORPHAN_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "e5456003864cb94857b7c14d313f470f1d2357456a77c19ae6378a48d55f7ad2"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Saved Native warning and runtime stop versus both PyEmuera CLI observations.",
+    "native_lines": [
+      "Now Loading...",
+      "警告Lv2:NOSKIPCASE.ERB:3行目:対応するNOSKIP系命令のないENDNOSKIPです",
+      "ENDNOSKIP",
+      "BEFORE",
+      "NOSKIPCASE.ERBの3行目でエラーが発生しました:Emuera1824+v24",
+      "ENDNOSKIP",
+      "エラー内容：対応するNOSKIP系命令のないENDNOSKIPです",
+      "現在の関数：@SYSTEM_TITLE（NOSKIPCASE.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_stop_line": 3,
+    "native_diagnostic": "対応するNOSKIP系命令のないENDNOSKIPです",
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/NOSKIPCASE.ERB": {
+        "path": "evidence/noskip-parser-timing-historical/inputs/77e7cbd5ecbd3ecce73948724e2925505a5055cf77a88292033a58a3b1353480/NOSKIPCASE.ERB",
+        "sha256": "77e7cbd5ecbd3ecce73948724e2925505a5055cf77a88292033a58a3b1353480"
+      },
+      "emuera.config": {
+        "path": "evidence/noskip-parser-timing-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/noskip-parser-timing-historical/ENDNOSKIP_ORPHAN_20261115/native.log",
+        "sha256": "ab8358b1ab8d90c750cd6b17214a20b9f70432be188d6a29442c32089a21b539",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/noskip-parser-timing-historical/ENDNOSKIP_ORPHAN_20261115/stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/noskip-parser-timing-historical/ENDNOSKIP_ORPHAN_20261115/stderr.bin",
+        "sha256": "b52861d622bcb9d47c9e2f5ba6ab37bf3c372c9ba118fea975a0580fd468ca6d",
+        "encoding": "cp932"
+      }
+    },
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "checks": {
+          "native_stop_line_match": true,
+          "native_diagnostic_body_match": false,
+          "native_before_lines_match": false,
+          "after_or_divzero_absent": true
+        },
+        "diagnostics": [
+          "ERB/NOSKIPCASE.ERB:3: E_SYNTAX: ENDNOSKIP without NOSKIP"
+        ],
+        "selected_lines": [],
+        "archived_cli_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b52861d622bcb9d47c9e2f5ba6ab37bf3c372c9ba118fea975a0580fd468ca6d.bin",
+            "sha256": "b52861d622bcb9d47c9e2f5ba6ab37bf3c372c9ba118fea975a0580fd468ca6d",
+            "size": 58
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "checks": {
+          "native_stop_line_match": true,
+          "native_diagnostic_body_match": true,
+          "native_before_lines_match": true,
+          "after_or_divzero_absent": true
+        },
+        "diagnostics": [
+          "ERB/NOSKIPCASE.ERB:3: E_SYNTAX: 対応するNOSKIP系命令のないENDNOSKIPです",
+          "  at @SYSTEM_TITLE ERB/NOSKIPCASE.ERB:3"
+        ],
+        "selected_lines": [
+          "BEFORE"
+        ],
+        "archived_cli_byte_matches": {
+          "stdout.bin": false,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/81673919763ccc939c908e00db0c6696f5520565dcf1fd944552388ed177457c.bin",
+            "sha256": "81673919763ccc939c908e00db0c6696f5520565dcf1fd944552388ed177457c",
+            "size": 105
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/98c5fd71c8bda590d87f3de6ae5d2beb4c1230220ab1eddd93070876ae1fdd20.bin",
+            "sha256": "98c5fd71c8bda590d87f3de6ae5d2beb4c1230220ab1eddd93070876ae1fdd20",
+            "size": 114
+          }
+        }
+      }
+    }
+  }
+}

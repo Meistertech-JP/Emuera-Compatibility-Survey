@@ -1,0 +1,123 @@
+{
+  "case_id": "METHODCONVERT_STRLENSU",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "crosschecked_archive_sha256": "7b52e29ab39c5b2308ce1fd9928838e10d66d68c651ac34609fade4ab542ef42",
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": ""
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "historical_inputs": [
+      {
+        "file": "METHODCONVERT/native-01/ERB/SEARCHBOUND01.ERB",
+        "role": "exact historical fixture input",
+        "sha256": "0a6fe5df045901a7ad06c40903ac4dad6155d2dc0be3db7f7acc708968c91296",
+        "path": "evidence/clock-convert-original-historical/METHODCONVERT/native-01/ERB/SEARCHBOUND01.ERB"
+      },
+      {
+        "file": "METHODCONVERT/native-01/emuera.config",
+        "role": "exact historical fixture input",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "path": "evidence/clock-convert-original-historical/METHODCONVERT/native-01/emuera.config"
+      }
+    ],
+    "historical_outputs": {
+      "Emuera": [
+        {
+          "file": "METHODCONVERT/native-01/emuera.log",
+          "role": "original Emuera OUTPUTLOG",
+          "sha256": "477ab6b89abf732a08837e0f8f0f5e3a19cd1ec28b5a992532ee192dcef14b6d",
+          "path": "evidence/clock-convert-original-historical/METHODCONVERT/native-01/emuera.log"
+        },
+        {
+          "file": "METHODCONVERT/native-02/emuera.log",
+          "role": "original Emuera OUTPUTLOG",
+          "sha256": "477ab6b89abf732a08837e0f8f0f5e3a19cd1ec28b5a992532ee192dcef14b6d",
+          "path": "evidence/clock-convert-original-historical/METHODCONVERT/native-02/emuera.log"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "file": "METHODCONVERT/py/.pyemuera/logs/emuera.log",
+          "role": "original PyEmuera OUTPUTLOG",
+          "sha256": "477ab6b89abf732a08837e0f8f0f5e3a19cd1ec28b5a992532ee192dcef14b6d",
+          "path": "evidence/clock-convert-original-historical/METHODCONVERT/py/.pyemuera/logs/emuera.log"
+        }
+      ]
+    },
+    "historical_observation": {
+      "comparison_rule": "Two fixed inputs; exact markers, evaluation count, RESULT and RESULTS.",
+      "conditions": [
+        {
+          "marker": "STRLENSU0",
+          "function": "STRLENSU",
+          "input": "Azあ",
+          "helper": "ZZH6",
+          "observed_line": "STRLENSU0 COUNT=1 RESULT=3 RESULTS=[SENTINEL]",
+          "verdict": "matched_scoped"
+        },
+        {
+          "marker": "STRLENSU1",
+          "function": "STRLENSU",
+          "input": "",
+          "helper": "ZZH7",
+          "observed_line": "STRLENSU1 COUNT=1 RESULT=0 RESULTS=[SENTINEL]",
+          "verdict": "matched_scoped"
+        }
+      ],
+      "limitations": "Two fixed helper inputs per target only. Type/arity failures, helper exceptions, other settings and full boundaries remain open. Native natural exit unobserved; alive after 5s then terminated."
+    },
+    "runs": {
+      "public": {
+        "selected_lines": [
+          "STRLENSU0 COUNT=1 RESULT=3 RESULTS=[SENTINEL]",
+          "STRLENSU1 COUNT=1 RESULT=0 RESULTS=[SENTINEL]"
+        ],
+        "native_history_byte_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ed0140548874c109d65c1cf9893c3299c591618d9bd598f85b40854a4d5c70a6.bin",
+            "sha256": "ed0140548874c109d65c1cf9893c3299c591618d9bd598f85b40854a4d5c70a6"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/477ab6b89abf732a08837e0f8f0f5e3a19cd1ec28b5a992532ee192dcef14b6d.bin",
+            "sha256": "477ab6b89abf732a08837e0f8f0f5e3a19cd1ec28b5a992532ee192dcef14b6d"
+          }
+        }
+      },
+      "candidate": {
+        "selected_lines": [
+          "STRLENSU0 COUNT=1 RESULT=3 RESULTS=[SENTINEL]",
+          "STRLENSU1 COUNT=1 RESULT=0 RESULTS=[SENTINEL]"
+        ],
+        "native_history_byte_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ed0140548874c109d65c1cf9893c3299c591618d9bd598f85b40854a4d5c70a6.bin",
+            "sha256": "ed0140548874c109d65c1cf9893c3299c591618d9bd598f85b40854a4d5c70a6"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/477ab6b89abf732a08837e0f8f0f5e3a19cd1ec28b5a992532ee192dcef14b6d.bin",
+            "sha256": "477ab6b89abf732a08837e0f8f0f5e3a19cd1ec28b5a992532ee192dcef14b6d"
+          }
+        }
+      }
+    }
+  }
+}

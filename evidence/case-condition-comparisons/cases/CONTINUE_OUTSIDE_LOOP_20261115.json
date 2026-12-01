@@ -1,0 +1,137 @@
+{
+  "case_id": "CONTINUE_OUTSIDE_LOOP_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/control-flow-input-originals-20261125/CONTINUE_OUTSIDE_LOOP_20261115/SEARCHBOUND01.ERB",
+        "sha256": "bb720f1951ba322a2d82bdd6b3e50fe2fa05a80ab8aa8400e4e7dcbe311a5008",
+        "size": 108,
+        "archive_member": "command-coverage-20261111/evidence/continue-finite-20261115/outside_loop-native-01/ERB/SEARCHBOUND01.ERB",
+        "role": "original_erb"
+      },
+      "emuera.config": {
+        "path": "evidence/control-flow-input-originals-20261125/CONTINUE_OUTSIDE_LOOP_20261115/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "archive_member": "command-coverage-20261111/evidence/continue-finite-20261115/outside_loop-native-01/emuera.config",
+        "role": "original_settings"
+      }
+    },
+    "archived_outputs": {
+      "historical_native_log": {
+        "path": "evidence/control-flow-input-originals-20261125/CONTINUE_OUTSIDE_LOOP_20261115/native-01.log",
+        "sha256": "319267de749b0a8a877b695946e010955f6f832b8072c9fe04d67980cd2e7b9b",
+        "size": 584,
+        "archive_member": "command-coverage-20261111/evidence/continue-finite-20261115/outside_loop-native-01/emuera.log",
+        "role": "historical_native_log",
+        "engine": "Emuera"
+      },
+      "historical_py_stdout": {
+        "path": "evidence/control-flow-input-originals-20261125/CONTINUE_OUTSIDE_LOOP_20261115/historical-py-stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "size": 16,
+        "archive_member": "command-coverage-20261111/evidence/continue-finite-20261115/outside_loop-py/verified.stdout.bin",
+        "role": "historical_py_stdout",
+        "engine": "PyEmuera"
+      },
+      "historical_py_stderr": {
+        "path": "evidence/control-flow-input-originals-20261125/CONTINUE_OUTSIDE_LOOP_20261115/historical-py-stderr.bin",
+        "sha256": "793d9fd719e3053754a64accac06fb3115ab688ff1b7fa93045032aa31c42b05",
+        "size": 58,
+        "archive_member": "command-coverage-20261111/evidence/continue-finite-20261115/outside_loop-py/verified.stderr.bin",
+        "role": "historical_py_stderr",
+        "engine": "PyEmuera"
+      }
+    },
+    "native_lines": [
+      "Now Loading...",
+      "CONTINUE_OUTSIDE_BEFORE"
+    ],
+    "native_stop": {
+      "fixture": "SEARCHBOUND01.ERB",
+      "line": 3
+    },
+    "native_warnings": [
+      "警告Lv2:SEARCHBOUND01.ERB:3行目:REPEAT, FOR, WHILE, DOの中以外でCONTINUE文が使われました"
+    ],
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading..."
+        ],
+        "recorded_stop": {
+          "fixture": "SEARCHBOUND01.ERB",
+          "line": 3
+        },
+        "warning_fixture_lines": [],
+        "diagnostic": [
+          "ERB/SEARCHBOUND01.ERB:3: E_SYNTAX: CONTINUE outside loop"
+        ],
+        "matches_native_selected_boundary": false,
+        "archived_streams_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "size": 16,
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/793d9fd719e3053754a64accac06fb3115ab688ff1b7fa93045032aa31c42b05.bin",
+            "size": 58,
+            "sha256": "793d9fd719e3053754a64accac06fb3115ab688ff1b7fa93045032aa31c42b05"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "CONTINUE_OUTSIDE_BEFORE"
+        ],
+        "recorded_stop": {
+          "fixture": "SEARCHBOUND01.ERB",
+          "line": 3
+        },
+        "warning_fixture_lines": [],
+        "diagnostic": [
+          "ERB/SEARCHBOUND01.ERB:3: E_SYNTAX: REPEAT, FOR, WHILE, DOの中以外でCONTINUE文が使われました",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3"
+        ],
+        "matches_native_selected_boundary": true,
+        "archived_streams_equal": {
+          "stdout.bin": false,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/7f66a83a46ab3c38c17c732edce7b1ef06a1700e0b068e740189dee02139139a.bin",
+            "size": 141,
+            "sha256": "7f66a83a46ab3c38c17c732edce7b1ef06a1700e0b068e740189dee02139139a"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/088ff56e7bf2a29141ef581f59808599577fc1f5b065b4547b61b426378b046f.bin",
+            "size": 137,
+            "sha256": "088ff56e7bf2a29141ef581f59808599577fc1f5b065b4547b61b426378b046f"
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false,
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Compare the selected before/after markers, semantic checkpoints and fixture stop line. For assignment warnings compare both source locations. Host warnings and diagnostic text remain recorded."
+  }
+}

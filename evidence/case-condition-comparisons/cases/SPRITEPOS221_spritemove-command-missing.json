@@ -1,0 +1,126 @@
+{
+  "case_id": "SPRITEPOS221_spritemove-command-missing",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "fixture_index": "evidence/sprite-position-original-historical/index.json",
+    "inputs": [
+      {
+        "path": "evidence/sprite-position-original-historical/spritemove-command-missing/native-01/ERB/SEARCHBOUND01.ERB",
+        "sha256": "7795100abd10dc7ae74a0541630f0d146f3932ed9d033d5d550837972c4bc33e",
+        "size": 678,
+        "role": "exact original historical input",
+        "destination": "ERB/SEARCHBOUND01.ERB"
+      },
+      {
+        "path": "evidence/sprite-position-original-historical/spritemove-command-missing/native-01/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "exact original historical input",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/sprite-position-original-historical/spritemove-command-missing/native-01/emuera.log",
+          "sha256": "a9c329369359e62bc9ec3c99040045b4a62a46248fa1977e40d0b2b81f58dd59",
+          "size": 384,
+          "role": "original Native OUTPUTLOG"
+        },
+        {
+          "path": "evidence/sprite-position-original-historical/spritemove-command-missing/native-02/emuera.log",
+          "sha256": "a9c329369359e62bc9ec3c99040045b4a62a46248fa1977e40d0b2b81f58dd59",
+          "size": 384,
+          "role": "original Native OUTPUTLOG"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/sprite-position-original-historical/spritemove-command-missing/public/verified.stdout.bin",
+          "sha256": "e2787138648523cee5a679677c856b6f50fd8db83f016792f286dfae8b448d9f",
+          "size": 186,
+          "role": "original PyEmuera process stdout"
+        },
+        {
+          "path": "evidence/sprite-position-original-historical/spritemove-command-missing/public/verified.stderr.bin",
+          "sha256": "8b564a3328d0add27d90efdb91fc4a28f52cdcc331e43d6a7904e580426b34fc",
+          "size": 88,
+          "role": "original PyEmuera process stderr"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T20:58:22.396490+00:00",
+        "finished_utc": "2026-11-28T20:58:22.753546+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e2787138648523cee5a679677c856b6f50fd8db83f016792f286dfae8b448d9f.bin",
+            "sha256": "e2787138648523cee5a679677c856b6f50fd8db83f016792f286dfae8b448d9f",
+            "size": 186
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8b564a3328d0add27d90efdb91fc4a28f52cdcc331e43d6a7904e580426b34fc.bin",
+            "sha256": "8b564a3328d0add27d90efdb91fc4a28f52cdcc331e43d6a7904e580426b34fc",
+            "size": 88
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T20:58:22.753546+00:00",
+        "finished_utc": "2026-11-28T20:58:23.286528+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3d78994e90efb51f00feda74818d41d2a0be738c55e893aec4ab32ee9fc4921f.bin",
+            "sha256": "3d78994e90efb51f00feda74818d41d2a0be738c55e893aec4ab32ee9fc4921f",
+            "size": 273
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/a09fd2ef4d80b301abbb0686dfc2c659396cfcb0f09787c1f05da57ef90b3c0b.bin",
+            "sha256": "a09fd2ef4d80b301abbb0686dfc2c659396cfcb0f09787c1f05da57ef90b3c0b",
+            "size": 380
+          }
+        }
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "Now Loading...",
+          "警告Lv2:SEARCHBOUND01.ERB:6行目:解釈できない行です",
+          "SPRITEMOVE ZZ221NAME(),ZZ221X(2147483648),ZZ221Y(-2147483649)",
+          "ERBコードに解釈不可能な行があるためEmueraを終了します"
+        ],
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:6: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します"
+        ],
+        "scope": "spritemove-command-missing: Native missing sprite helpers return out-of-Int32 coordinates, but only name helper evaluated (ORDER=1); public load_method_as_command_recognition E_LOAD; positive public state unobserved."
+      },
+      "candidate": {
+        "selected": [
+          "O01 RET=0 R=0 RS=[sentinel221] ORDER=1 BEFORE_EXISTS=0 BEFORE_X=0 BEFORE_Y=0 EXISTS=0 X=0 Y=0"
+        ],
+        "scope": "Sprite positions, state and evaluation order. GUI pixels were not compared."
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "case_id": "PRINTVKL01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTVKL01/inputs/PRINTVKL01.ERB",
+        "sha256": "edecebd41235e696353e0053b5113f99e38a66700e2a667b5fcacc993e4f83da",
+        "size": 157,
+        "role": "historical_fixture",
+        "destination": "ERB/PRINTVKL01.ERB"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTVKL01/inputs/inputs.txt",
+        "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "size": 3,
+        "role": "historical_input_tape",
+        "destination": "inputs.txt"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTVKL01/inputs/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "historical_config",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTVKL01/outputs/crops/01-native-printvkl-crop-isolated-PRINTVKL01-4daed4e2.png",
+        "sha256": "602dba89485d53dc9f4feb82bfd5cc6cc26eecb5998b6119434754272078f168",
+        "size": 1240,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTVKL01/outputs/crops/02-native-printvkl-crop-isolated-PRINTVKL01-7e23ae93.png",
+        "sha256": "602dba89485d53dc9f4feb82bfd5cc6cc26eecb5998b6119434754272078f168",
+        "size": 1240,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTVKL01/outputs/crops/03-native-printvkl-crop-isolated-PRINTVKL01-8589f885.png",
+        "sha256": "602dba89485d53dc9f4feb82bfd5cc6cc26eecb5998b6119434754272078f168",
+        "size": 1240,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTVKL01/outputs/crops/04-native-printvkl-crop-isolated-PRINTVKL01-d2c2a9d8.png",
+        "sha256": "602dba89485d53dc9f4feb82bfd5cc6cc26eecb5998b6119434754272078f168",
+        "size": 1240,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTVKL01/outputs/PyEmuera.stdout.bin",
+        "sha256": "9614058bbeeeeec1c2918d4f2683960226c54268eb547e8e63fc076cc97baa90",
+        "size": 45,
+        "role": "historical_cli_output"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTVKL01/outputs/PyEmuera.stderr.bin",
+        "sha256": "af0aa3a05b40c42bedc9b2b919c29315d6903bbf238699368ab156e22c94a0cf",
+        "size": 151,
+        "role": "historical_cli_diagnostic"
+      }
+    ],
+    "flags": [],
+    "options": [
+      "--debug",
+      "--inputs",
+      "inputs.txt",
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [],
+    "scope": "Four Native probes each link a 420x130 output crop showing the value line and following marker on the next line. Py replay returns 0 and emits corresponding CP932 output. Two post-marker fixture-INPUT crops are ancillary and excluded from the command verdict; visual comparison only.",
+    "limitations": "One literal value under FORCEKANA 0. Native is visually compared, not byte-compared via OUTPUTLOG. Explicit fixture INPUT is control only; no PRINTVKL wait claim. Other value types, multiple terms, kana modes, errors and layout remain untested.",
+    "comparison": {
+      "selected_after_input_markers": [
+        "あアｱ A",
+        "<PRINTVKL_END>"
+      ],
+      "native_source": "archived screen crops and original scoped comparison"
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T22:02:33.272876+00:00",
+        "finished_utc": "2026-11-28T22:02:33.679511+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9614058bbeeeeec1c2918d4f2683960226c54268eb547e8e63fc076cc97baa90.bin",
+            "sha256": "9614058bbeeeeec1c2918d4f2683960226c54268eb547e8e63fc076cc97baa90",
+            "size": 45
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/af0aa3a05b40c42bedc9b2b919c29315d6903bbf238699368ab156e22c94a0cf.bin",
+            "sha256": "af0aa3a05b40c42bedc9b2b919c29315d6903bbf238699368ab156e22c94a0cf",
+            "size": 151
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T22:02:33.679511+00:00",
+        "finished_utc": "2026-11-28T22:02:34.127646+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9614058bbeeeeec1c2918d4f2683960226c54268eb547e8e63fc076cc97baa90.bin",
+            "sha256": "9614058bbeeeeec1c2918d4f2683960226c54268eb547e8e63fc076cc97baa90",
+            "size": 45
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8c26d3153550d61587d7126079f0ddf5028205506ba807dc8e4df149694b7c6c.bin",
+            "sha256": "8c26d3153550d61587d7126079f0ddf5028205506ba807dc8e4df149694b7c6c",
+            "size": 45
+          }
+        }
+      }
+    }
+  }
+}

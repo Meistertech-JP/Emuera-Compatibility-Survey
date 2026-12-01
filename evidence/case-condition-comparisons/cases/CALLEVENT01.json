@@ -1,0 +1,101 @@
+{
+  "case_id": "CALLEVENT01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "comparison_source_survey_sha256": "85ffe4975759e5d39b53303aa3f912b6a7b69464b06e3d6e6246681898bda565"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": [
+      {
+        "file": "CALLEVENT01/ERB/CALLEVENT01.ERB",
+        "sha256": "0fe053520677b8be5236c9cddb1d1136ed160513d61448a97a4540b1c8cc1d32",
+        "role": "historical_fixture",
+        "archive_member": "evidence/callevent-flow-20261113-61/native-cases/CALLEVENT01-131de565/ERB/CALLEVENT01.ERB",
+        "path": "evidence/flow-visible-crops-archived-observations/CALLEVENT01/ERB/CALLEVENT01.ERB"
+      },
+      {
+        "file": "CALLEVENT01/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "historical_config",
+        "archive_member": "evidence/callevent-flow-20261113-61/native-cases/CALLEVENT01-131de565/emuera.config",
+        "path": "evidence/flow-visible-crops-archived-observations/CALLEVENT01/emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "native_crops": [
+        {
+          "file": "CALLEVENT01/display.png",
+          "sha256": "ac9d52e1410d33831d1ffb990e686f20e5b216165d96c1d208e647ae1c262b87",
+          "role": "historical Native output crop",
+          "archive_member": "runs/native-fresh-CALLEVENT01-4d442705-display.png",
+          "path": "evidence/flow-visible-crops-archived-observations/CALLEVENT01/display.png"
+        }
+      ],
+      "public_cli": [
+        {
+          "file": "CALLEVENT01/stdout.bin",
+          "sha256": "b4bc0b3c16f346083635cc959652cfaad044f4dca3c7d52d8c3e43635ab8b84e",
+          "role": "historical_cli_output",
+          "archive_member": "evidence/callevent-flow-20261113-61/py-CALLEVENT01.stdout.bin",
+          "path": "evidence/flow-visible-crops-archived-observations/CALLEVENT01/stdout.bin"
+        }
+      ]
+    },
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_EVENT",
+      "EVENT_FIRST",
+      "EVENT_NORMAL",
+      "EVENT_LATER",
+      "AFTER_EVENT"
+    ],
+    "native_natural_exit_observed": false,
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "archived_stdout_byte_equal": true,
+        "native_visible_lines_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b4bc0b3c16f346083635cc959652cfaad044f4dca3c7d52d8c3e43635ab8b84e.bin",
+            "sha256": "b4bc0b3c16f346083635cc959652cfaad044f4dca3c7d52d8c3e43635ab8b84e",
+            "size": 83
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "archived_stdout_byte_equal": true,
+        "native_visible_lines_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b4bc0b3c16f346083635cc959652cfaad044f4dca3c7d52d8c3e43635ab8b84e.bin",
+            "sha256": "b4bc0b3c16f346083635cc959652cfaad044f4dca3c7d52d8c3e43635ab8b84e",
+            "size": 83
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      }
+    },
+    "scope": "Compare the visible Native crop through the last printed marker and archived CLI stdout. Only CLI exit codes were independently observed in the replay."
+  }
+}

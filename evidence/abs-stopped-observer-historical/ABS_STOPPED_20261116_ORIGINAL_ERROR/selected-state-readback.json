@@ -1,0 +1,86 @@
+{
+  "source": {
+    "case_id": "ABS_STOPPED_20261116_ORIGINAL_ERROR",
+    "register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+    "archives": {
+      "native_readback_receipt": {
+        "archive_member": "evidence/stopped-state-execution-20261116/abs-original-error/native/READBACK.json",
+        "sha256": "11e934ee15ed1977b34c4fdc1f17ba3e59b6851985500e7513299f43f8a9f0e0"
+      },
+      "pyemuera_console_response": {
+        "archive_member": "evidence/stopped-state-execution-20261116/abs-original-error/public/STOPPED_STATE_RESPONSE.txt",
+        "sha256": "a6c01a12ac6d7b75080060b2d0099e89caa57197eda51357ecd2078d65e6411c"
+      },
+      "pyemuera_full_pdb_transcript": {
+        "archive_member": "evidence/stopped-state-execution-20261116/abs-original-error/public/pdb-transcript.bin",
+        "sha256": "24e49b4d0f8bc01afd835c1d30514a8e35a8919a3aaa9b25b5dda0ea259f532d"
+      }
+    }
+  },
+  "method": "Take the named RESULT:0, RESULT:1 and RESULTS:0 observer data from the frozen scenario record.",
+  "public": {
+    "raw_read_excerpts": [
+      "('error', 'error', EraError('ABS Int64 overflow'), (1000,), {}, 0, (100,), {}, '')\r\n(Pdb) ",
+      "('error', 'error', EraError('ABS Int64 overflow'), (1000,), {}, 0, (100,), {}, '')\r\n(Pdb) "
+    ],
+    "selected_values": [
+      [
+        0,
+        0,
+        ""
+      ],
+      [
+        0,
+        0,
+        ""
+      ]
+    ],
+    "error": {
+      "code": "E_ARITH",
+      "file": "ERB/SEARCHBOUND01.ERB",
+      "line": 4,
+      "message": "ABS Int64 overflow"
+    }
+  },
+  "native": {
+    "selected_values": [
+      [
+        0,
+        0,
+        ""
+      ],
+      [
+        0,
+        0,
+        ""
+      ]
+    ],
+    "inspected_uia_markers": [
+      [
+        [
+          "0",
+          "0",
+          ""
+        ],
+        [
+          "0",
+          "0",
+          ""
+        ]
+      ],
+      [
+        [
+          "0",
+          "0",
+          ""
+        ],
+        [
+          "0",
+          "0",
+          ""
+        ]
+      ]
+    ]
+  },
+  "scope": "Selected debugger reads at the observed boundary. The original Native and PyEmuera observers use different hosts."
+}

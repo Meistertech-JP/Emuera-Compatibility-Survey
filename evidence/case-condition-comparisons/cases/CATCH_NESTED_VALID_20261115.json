@@ -1,0 +1,120 @@
+{
+  "case_id": "CATCH_NESTED_VALID_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "fixture_index": "evidence/finite-command-observations-archived/index.json",
+    "archived_inputs": {
+      "ERB/NESTED.ERB": {
+        "path": "evidence/finite-command-observations-archived/inputs/760bf5e8249128275c407d8dafdfd721a37514c65e496b7426e9b117f47a2982/NESTED.ERB",
+        "sha256": "760bf5e8249128275c407d8dafdfd721a37514c65e496b7426e9b117f47a2982"
+      },
+      "native-01.config": {
+        "path": "evidence/finite-command-observations-archived/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/native-01.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "public-01.config": {
+        "path": "evidence/finite-command-observations-archived/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/public-01.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native-01.log": {
+        "path": "evidence/finite-command-observations-archived/CATCH_NESTED_VALID_20261115/native-01.log",
+        "sha256": "db4f238000d25a7b0d9973e6c7534f6549ec3aac875d99b8aea7e8d68dbe8d1f",
+        "encoding": "utf-16"
+      },
+      "native-02.log": {
+        "path": "evidence/finite-command-observations-archived/CATCH_NESTED_VALID_20261115/native-02.log",
+        "sha256": "db4f238000d25a7b0d9973e6c7534f6549ec3aac875d99b8aea7e8d68dbe8d1f",
+        "encoding": "utf-16"
+      },
+      "pyemuera-saved.log": {
+        "path": "evidence/finite-command-observations-archived/CATCH_NESTED_VALID_20261115/pyemuera-saved.log",
+        "sha256": "db4f238000d25a7b0d9973e6c7534f6549ec3aac875d99b8aea7e8d68dbe8d1f",
+        "encoding": "utf-16"
+      },
+      "pyemuera-verified.stdout.bin": {
+        "path": "evidence/finite-command-observations-archived/CATCH_NESTED_VALID_20261115/pyemuera-verified.stdout.bin",
+        "sha256": "061e2c928c0c530b710a4bb23b2a7551f52f0349cdc409a06168849acd5b3a60",
+        "encoding": "cp932"
+      },
+      "pyemuera-verified.stderr.bin": {
+        "path": "evidence/finite-command-observations-archived/CATCH_NESTED_VALID_20261115/pyemuera-verified.stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "encoding": "utf-8-sig"
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_OUTER",
+      "OUTER_ENTER",
+      "INNER_CATCH",
+      "AFTER_INNER_END",
+      "AFTER_OUTER_TRY",
+      "AFTER_OUTER_END"
+    ],
+    "scope": "Nested valid TRYCCALL/CATCH/ENDCATCH: a missing inner target reaches INNER_CATCH; both engines then reach AFTER_INNER_END, return to the outer call, and reach AFTER_OUTER_END. Native x2 and public pyz logs are byte-identical.",
+    "frozen_register_observation_sha256": "e9045ff06cdffda38d29d194d17419de117c6f64746c022093be714472db5f17",
+    "comparison": {
+      "candidate_native_history_byte_equal": true
+    },
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "started_utc": "2026-11-28T21:56:28.605032+00:00",
+        "finished_utc": "2026-11-28T21:56:29.023973+00:00",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/061e2c928c0c530b710a4bb23b2a7551f52f0349cdc409a06168849acd5b3a60.bin",
+            "sha256": "061e2c928c0c530b710a4bb23b2a7551f52f0349cdc409a06168849acd5b3a60",
+            "size": 165
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/db4f238000d25a7b0d9973e6c7534f6549ec3aac875d99b8aea7e8d68dbe8d1f.bin",
+            "sha256": "db4f238000d25a7b0d9973e6c7534f6549ec3aac875d99b8aea7e8d68dbe8d1f",
+            "size": 216
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "started_utc": "2026-11-28T21:56:29.023973+00:00",
+        "finished_utc": "2026-11-28T21:56:29.489380+00:00",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/061e2c928c0c530b710a4bb23b2a7551f52f0349cdc409a06168849acd5b3a60.bin",
+            "sha256": "061e2c928c0c530b710a4bb23b2a7551f52f0349cdc409a06168849acd5b3a60",
+            "size": 165
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/db4f238000d25a7b0d9973e6c7534f6549ec3aac875d99b8aea7e8d68dbe8d1f.bin",
+            "sha256": "db4f238000d25a7b0d9973e6c7534f6549ec3aac875d99b8aea7e8d68dbe8d1f",
+            "size": 216
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

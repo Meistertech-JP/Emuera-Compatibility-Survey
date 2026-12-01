@@ -1,0 +1,84 @@
+{
+  "case_id": "KEY_RUNTIME10_WARM_GETKEYTRIGGERED_EXPRESSION",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "b2c70f8abe1422a9dc82de8df6a37aa818f6e087ec8dd2e5aa6128fdfd503ec3",
+    "shared_run": true,
+    "observations": [
+      {
+        "source_pointer": "/warm",
+        "value": [
+          {
+            "role": "native",
+            "log_sha256": "aba20ead3199fa8054ccfb1818ddb6e89d63a7fa009c11bbc4882fd08b9d609e",
+            "selected_positive_blocks": 19,
+            "selected_zero_blocks": 2,
+            "physical_duration_observed": false
+          },
+          {
+            "role": "native",
+            "log_sha256": "aba20ead3199fa8054ccfb1818ddb6e89d63a7fa009c11bbc4882fd08b9d609e",
+            "selected_positive_blocks": 19,
+            "selected_zero_blocks": 2,
+            "physical_duration_observed": false
+          },
+          {
+            "role": "public-3.0.0",
+            "log_sha256": "3e6ec804d450a059a73106a818e2e2674db40c9f5f9e2cd64beb16e1d86607e7",
+            "selected_positive_blocks": 41,
+            "selected_zero_blocks": 2,
+            "physical_duration_observed": false
+          }
+        ]
+      },
+      {
+        "source_pointer": "/warm_limits",
+        "value": "Observed sample counts are not comparable time measurements. Triggered=1 unobserved in warm, observed separately in cold T_FIRST."
+      },
+      {
+        "source_pointer": "/historical_verdicts/KEY_RUNTIME10_WARM_GETKEYTRIGGERED_EXPRESSION",
+        "value": "matched_scoped"
+      },
+      {
+        "source_pointer": "/scope",
+        "value": "Historical selected-state evidence from original executions. No run of 5ab5 with physical key events is asserted."
+      },
+      {
+        "source_pointer": "/readback/KEY_RUNTIME10_WARM_GETKEYTRIGGERED_EXPRESSION",
+        "value": {
+          "scope": "Historical sampled held/released states. Repeated warm GETKEYTRIGGERED stayed zero; no trigger-one or physical timing conclusion and no 5ab5 physical-key run.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_event\": {\n    \"observed_counts\": [\n      {\n        \"role\": \"native\",\n        \"held_blocks\": 19,\n        \"released_blocks\": 2\n      },\n      {\n        \"role\": \"native\",\n        \"held_blocks\": 19,\n        \"released_blocks\": 2\n      },\n      {\n        \"role\": \"public-3.0.0\",\n        \"held_blocks\": 41,\n        \"released_blocks\": 2\n      }\n    ]\n  }\n}"
+          ],
+          "evidence_count": 4,
+          "condition_review": {
+            "saved_event": {
+              "observed_counts": [
+                {
+                  "role": "native",
+                  "held_blocks": 19,
+                  "released_blocks": 2
+                },
+                {
+                  "role": "native",
+                  "held_blocks": 19,
+                  "released_blocks": 2
+                },
+                {
+                  "role": "public-3.0.0",
+                  "held_blocks": 41,
+                  "released_blocks": 2
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

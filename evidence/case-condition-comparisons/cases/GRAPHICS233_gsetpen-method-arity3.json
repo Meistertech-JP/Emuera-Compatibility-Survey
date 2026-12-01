@@ -1,0 +1,44 @@
+{
+  "case_id": "GRAPHICS233_gsetpen-method-arity3",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "observations": [
+      {
+        "source_pointer": "/followup/graphics46-5ab5-01/GRAPHICS233_gsetpen-method-arity3",
+        "value": {
+          "scope_ja": "保存した本家原ログと同じ入力条件で、比較用PyEmueraのCLI出力と停止を確認。GUI描画は比較対象外。",
+          "scope_en": "The CLI output and stop were observed with the original Native inputs. GUI rendering was outside this comparison.",
+          "receipt_sha256": "392c4ac864490de8f569a0673b1314e208e25db7574d628d8ffad51e6b9f3a58",
+          "observation": {
+            "run_id": "graphics46-5ab5-01",
+            "candidate_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "inputs": {
+              "ERB/GRAPHICS233.ERB": {
+                "path": "evidence/multi-group-101-20261117/assets/7e02f01fe65750fa7c61eb5c13353f4bc9c0456323b41c415313fd04d7e87ecd.bin",
+                "sha256": "7e02f01fe65750fa7c61eb5c13353f4bc9c0456323b41c415313fd04d7e87ecd"
+              },
+              "emuera.config": {
+                "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "native_selected": [],
+            "selected": [],
+            "exit": 1,
+            "diagnostics": [
+              "ERB/GRAPHICS233.ERB:9: E_ARGUMENT: GSETPEN関数:引数の数が間違っています"
+            ],
+            "matches_native_selected_markers": false,
+            "stream_sha256": {
+              "stdout": "c6822c6d3b0cde2ffb2420c799fee4cff2bd8f00a266e2ff867727b61485d391",
+              "stderr": "17d879759442a7917604820802ec652d6a6a8b94764a470c435caaa1d4787b1f"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "STRING_COLOR_DEST_20261116_JOIN_NEGCOUNT": {
+      "historical_verdict": "different_scoped",
+      "native_pre_fault_rows": [
+        "Now Loading...",
+        "BEGIN JOIN_NEGCOUNT",
+        "BEFORE JOIN_NEGCOUNT R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+        "TRACE ARG=2 C=1 O=2",
+        "TRACE ARG=3 C=2 O=23",
+        "TRACE ARG=4 C=3 O=234"
+      ],
+      "native_stop_line": 19,
+      "native_error_body": "STRJOINの第4引数(-1)が負の値になっています",
+      "observations": {
+        "public": {
+          "pre_fault_rows": [
+            "Now Loading...",
+            "BEGIN JOIN_NEGCOUNT",
+            "BEFORE JOIN_NEGCOUNT R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=2 C=1 O=2",
+            "TRACE ARG=3 C=2 O=23",
+            "TRACE ARG=4 C=3 O=234"
+          ],
+          "exit_code": 1,
+          "diagnostic": {
+            "line": 19,
+            "code": "E_INDEX",
+            "body": "STRJOIN range"
+          },
+          "selected_observations_match": true,
+          "diagnostic_body_matches_native": false,
+          "streams": {
+            "stdout.bin": "46bcbcad6d0df75699efbd160976379b52e1b9be10f91c16f4ce54ad7b77ecd4",
+            "stderr.bin": "2df53c550e74b9581cf4e3648e807f22105425c70fa2a4539473961efea8dc40",
+            "pyemuera-emuera.log": "71a2bce61f200e7b795b730d40b24ef656e495f8d5a45de2dd6ed2427d319d6a"
+          }
+        },
+        "candidate": {
+          "pre_fault_rows": [
+            "Now Loading...",
+            "BEGIN JOIN_NEGCOUNT",
+            "BEFORE JOIN_NEGCOUNT R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=2 C=1 O=2",
+            "TRACE ARG=3 C=2 O=23",
+            "TRACE ARG=4 C=3 O=234"
+          ],
+          "exit_code": 1,
+          "diagnostic": {
+            "line": 19,
+            "code": "E_INDEX",
+            "body": "STRJOINの第4引数(-1)が負の値になっています"
+          },
+          "selected_observations_match": true,
+          "diagnostic_body_matches_native": true,
+          "streams": {
+            "stdout.bin": "46bcbcad6d0df75699efbd160976379b52e1b9be10f91c16f4ce54ad7b77ecd4",
+            "stderr.bin": "312dd0cf0d962df7d6e47eea6690cee46979f8fbd068ab313254a8323189a3d3",
+            "pyemuera-emuera.log": "71a2bce61f200e7b795b730d40b24ef656e495f8d5a45de2dd6ed2427d319d6a"
+          }
+        }
+      },
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/verbatim-channels-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/verbatim-channels-original-historical/inputs/ed28d2e6245e45d4b9ba3406862df0d432c489a2af8b6ca99de85ffd9811f7f8/MAIN.ERB",
+          "sha256": "ed28d2e6245e45d4b9ba3406862df0d432c489a2af8b6ca99de85ffd9811f7f8"
+        },
+        "ERB/STATE.ERH": {
+          "path": "evidence/verbatim-channels-original-historical/inputs/61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc/STATE.ERH",
+          "sha256": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc"
+        }
+      },
+      "archived_outputs": {
+        "primary-native-01/emuera.log": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_JOIN_NEGCOUNT/primary-native-01/emuera.log",
+          "sha256": "28f4d551c140edd56ba9625da0160104264730cc4230a0a875bd4793bc8c3a8c",
+          "encoding": "utf-16"
+        },
+        "primary-native-01/stderr.bin": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_JOIN_NEGCOUNT/primary-native-01/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "encoding": "cp932"
+        },
+        "primary-native-02/emuera.log": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_JOIN_NEGCOUNT/primary-native-02/emuera.log",
+          "sha256": "28f4d551c140edd56ba9625da0160104264730cc4230a0a875bd4793bc8c3a8c",
+          "encoding": "utf-16"
+        },
+        "primary-native-02/stderr.bin": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_JOIN_NEGCOUNT/primary-native-02/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "encoding": "cp932"
+        },
+        "primary-public-01/stdout.bin": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_JOIN_NEGCOUNT/primary-public-01/stdout.bin",
+          "sha256": "46bcbcad6d0df75699efbd160976379b52e1b9be10f91c16f4ce54ad7b77ecd4",
+          "encoding": "cp932"
+        },
+        "primary-public-01/stderr.bin": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_JOIN_NEGCOUNT/primary-public-01/stderr.bin",
+          "sha256": "2df53c550e74b9581cf4e3648e807f22105425c70fa2a4539473961efea8dc40",
+          "encoding": "cp932"
+        }
+      },
+      "post_fault_state": "unobserved"
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "schema": "skipdisp-nesting-historical-v1",
+  "cases": {
+    "SKIPDISP_COMMAND_NESTING_NORMAL_NESTED_20261116": {
+      "historical_verdict": "different_scoped",
+      "inputs": [
+        {
+          "file": "NORMAL_NESTED/fixture/ERB/MAIN.ERB",
+          "sha256": "abe45b47de665efde16a32149d3c8af5e1608962667f15c34c54edea3d3b39d5",
+          "role": "original archived input"
+        },
+        {
+          "file": "NORMAL_NESTED/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original archived input"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "NORMAL_NESTED/native-01/emuera.log",
+            "sha256": "1d53d355517664a4383fe3c2e6fc3a2ae494d71b3653074371f092126b864716",
+            "role": "original engine log"
+          },
+          {
+            "file": "NORMAL_NESTED/native-02/emuera.log",
+            "sha256": "1d53d355517664a4383fe3c2e6fc3a2ae494d71b3653074371f092126b864716",
+            "role": "original engine log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "NORMAL_NESTED/public-01/stdout.bin",
+            "sha256": "b0f5507378e2220aff86ab32fd5f5b3a6af82076f93f149fa810a4ea75b769d2",
+            "role": "3.0.0 stdout"
+          },
+          {
+            "file": "NORMAL_NESTED/public-01/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "role": "3.0.0 stderr"
+          }
+        ]
+      },
+      "runs": {
+        "native-01": {
+          "engine": "Emuera",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "started_utc": "2026-11-16T01:22:54.892931+00:00",
+          "receipt_sha256": "bcb09f02f79ba4669c0241e2b099b220d2e1ccc6d502bb52bb54602a70c8098c",
+          "exit_code": null,
+          "selected_observation": {
+            "direct_D0_to_D15": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 0,
+              "4": 863,
+              "5": 0,
+              "6": 863,
+              "7": 0,
+              "8": 991,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 1,
+              "13": 0,
+              "14": 1,
+              "15": 0
+            },
+            "helper_A_B_H": [
+              3,
+              1234,
+              1
+            ],
+            "independent_C0_STR0_RESULT0_RESULT1_RESULTS0": [
+              431,
+              "OWN_NEST_KEEP",
+              0,
+              702,
+              "OWN_RESULTS_KEEP"
+            ],
+            "after_done": true,
+            "call_RETURN_863_attribution": "D4/D6 from CALL; not ENDNOSKIP mutation"
+          }
+        },
+        "native-02": {
+          "engine": "Emuera",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "started_utc": "2026-11-16T01:23:00.691290+00:00",
+          "receipt_sha256": "c2d620001ce9c552ccc0fcb66b1e9049e8c8d041705a1bce12fafadfb65a9e1c",
+          "exit_code": null,
+          "selected_observation": {
+            "direct_D0_to_D15": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 0,
+              "4": 863,
+              "5": 0,
+              "6": 863,
+              "7": 0,
+              "8": 991,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 1,
+              "13": 0,
+              "14": 1,
+              "15": 0
+            },
+            "helper_A_B_H": [
+              3,
+              1234,
+              1
+            ],
+            "independent_C0_STR0_RESULT0_RESULT1_RESULTS0": [
+              431,
+              "OWN_NEST_KEEP",
+              0,
+              702,
+              "OWN_RESULTS_KEEP"
+            ],
+            "after_done": true,
+            "call_RETURN_863_attribution": "D4/D6 from CALL; not ENDNOSKIP mutation"
+          }
+        },
+        "public-01": {
+          "engine": "PyEmuera",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "started_utc": "2026-11-16T01:22:47.471456+00:00",
+          "receipt_sha256": "0266e79ae300ab3b4fb9d819110044c839baf5a2205bd69f930dbfe2a3157524",
+          "exit_code": 0,
+          "selected_observation": {
+            "direct_D0_to_D15": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 0,
+              "4": 863,
+              "5": 0,
+              "6": 863,
+              "7": 1,
+              "8": 991,
+              "9": 1,
+              "10": 0,
+              "11": 0,
+              "12": 1,
+              "13": 0,
+              "14": 1,
+              "15": 0
+            },
+            "helper_A_B_H": [
+              2,
+              123,
+              1
+            ],
+            "independent_C0_STR0_RESULT0_RESULT1_RESULTS0": [
+              431,
+              "OWN_NEST_KEEP",
+              0,
+              702,
+              "OWN_RESULTS_KEEP"
+            ],
+            "after_done": true,
+            "call_RETURN_863_attribution": "D4/D6 from CALL; not ENDNOSKIP mutation"
+          }
+        }
+      },
+      "comparison_source_sha256": "b181eb0780f1280b68c69159d0b69eeec3cd6fcd8554cd7033f89615e356ab6a",
+      "accepted_product_replay": {
+        "candidate_pyz_sha256": "2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c",
+        "fixture_manifest_sha256": "b62bce773223351f8e9c185b98c2b8ac9be4059c5333e5830df6a297d49ada55",
+        "test": "test_survey_display_guards.SurveyDisplayGuards.test_guard_traces",
+        "test_run_log_sha256": "006c9323982864451ac3fb93dfdf8f16dacda04a476cbbaa8f90e55983e37e5e",
+        "outcome": "passed"
+      },
+      "comparison_rule": "Ordered output, D0–D15, helper and independent result cells."
+    },
+    "SKIPDISP_COMMAND_NESTING_BYPASS_PAIRED_END_20261116": {
+      "historical_verdict": "different_scoped",
+      "inputs": [
+        {
+          "file": "BYPASS_PAIRED_END/fixture/ERB/MAIN.ERB",
+          "sha256": "9f15300aa41e87f668884ad27c2710b2d338fa2fa13030b6f85416411210ef1c",
+          "role": "original archived input"
+        },
+        {
+          "file": "BYPASS_PAIRED_END/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original archived input"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "BYPASS_PAIRED_END/native-01/emuera.log",
+            "sha256": "9f91b72ca0e98945fe03dc61d93a33b2a5886b272ebd7bf8cbb7f0963ce2654a",
+            "role": "original engine log"
+          },
+          {
+            "file": "BYPASS_PAIRED_END/native-02/emuera.log",
+            "sha256": "9f91b72ca0e98945fe03dc61d93a33b2a5886b272ebd7bf8cbb7f0963ce2654a",
+            "role": "original engine log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "BYPASS_PAIRED_END/public-01/stdout.bin",
+            "sha256": "eb83f2ceafdfa619d5d5dd1cd2c488774cd6f2f00129af6ff9785f0ed6a5a3bc",
+            "role": "3.0.0 stdout"
+          },
+          {
+            "file": "BYPASS_PAIRED_END/public-01/stderr.bin",
+            "sha256": "52608866262b2037392167c61bc47c3fcda871c877bcd9890d5eeab448da7b29",
+            "role": "3.0.0 stderr"
+          }
+        ]
+      },
+      "runs": {
+        "native-01": {
+          "engine": "Emuera",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "started_utc": "2026-11-16T01:23:06.415377+00:00",
+          "receipt_sha256": "ebcae1c9a48ee38b2cdd24fb78c2cccc456790972da3a83895f2080117bb9998",
+          "exit_code": null,
+          "selected_observation": {
+            "RESULT0": 811,
+            "ISSKIP": 0,
+            "RESULT1": 812,
+            "RESULTS0": "OWN_BYPASS_RESULTS",
+            "C0": 431,
+            "STR0": "OWN_BYPASS_KEEP",
+            "after_done": true,
+            "line13_reach": "Passed to direct D0/D1 snapshots and AFTER; source-paired opener bypassed"
+          }
+        },
+        "native-02": {
+          "engine": "Emuera",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "started_utc": "2026-11-16T01:23:11.628415+00:00",
+          "receipt_sha256": "a8e826a51f7e5a96f06fea30aeb8b5acb3b27e24967781ba46d0d99b0295c6f3",
+          "exit_code": null,
+          "selected_observation": {
+            "RESULT0": 811,
+            "ISSKIP": 0,
+            "RESULT1": 812,
+            "RESULTS0": "OWN_BYPASS_RESULTS",
+            "C0": 431,
+            "STR0": "OWN_BYPASS_KEEP",
+            "after_done": true,
+            "line13_reach": "Passed to direct D0/D1 snapshots and AFTER; source-paired opener bypassed"
+          }
+        },
+        "public-01": {
+          "engine": "PyEmuera",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "started_utc": "2026-11-16T01:23:05.899977+00:00",
+          "receipt_sha256": "fb2032ec56f81ccdf72e6f8e8a30ac51491476f8f44f15970ac2f360793f6d10",
+          "exit_code": 1,
+          "selected_observation": {
+            "phase": "Runtime target line13 after BEFORE/GOTO; not setup or compile stop",
+            "fatal_afterstate": "UNKNOWN",
+            "RESULT_RESULTS_independent_slots": "UNKNOWN_AFTER_FATAL",
+            "after_done": false
+          }
+        }
+      },
+      "comparison_source_sha256": "b181eb0780f1280b68c69159d0b69eeec3cd6fcd8554cd7033f89615e356ab6a",
+      "accepted_product_replay": {
+        "candidate_pyz_sha256": "2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c",
+        "fixture_manifest_sha256": "b62bce773223351f8e9c185b98c2b8ac9be4059c5333e5830df6a297d49ada55",
+        "test": "test_survey_display_guards.SurveyDisplayGuards.test_guard_traces",
+        "test_run_log_sha256": "006c9323982864451ac3fb93dfdf8f16dacda04a476cbbaa8f90e55983e37e5e",
+        "outcome": "passed"
+      },
+      "comparison_rule": "Continuation through line 13 and DONE after bypassing the paired opener. Baseline CLI post-fault state is unavailable."
+    }
+  }
+}

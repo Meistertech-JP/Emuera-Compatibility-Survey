@@ -1,0 +1,142 @@
+{
+  "case_id": "BOUNDARY244_minimal_multiple_sources",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "4fc134fb9add5af582a7dd2cdecdad1743e5530dc6656cd745bbd4fe0b77fb99"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE244 N=1",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "AFTER244 N=3"
+    ],
+    "archived_inputs": {
+      "emuera.config": {
+        "path": "evidence/addcopy-minimal-boundary244-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/addcopy-minimal-boundary244-original-historical/inputs/594675a2c93b1c89dbc113bddf7db2080588ea7621a51887f6ef3730afce85e3/SEARCHBOUND01.ERB",
+        "sha256": "594675a2c93b1c89dbc113bddf7db2080588ea7621a51887f6ef3730afce85e3"
+      }
+    },
+    "archived_outputs": {
+      "native-01.log": {
+        "path": "evidence/addcopy-minimal-boundary244-original-historical/BOUNDARY244_minimal_multiple_sources/native-01.log",
+        "sha256": "0d08f9b803a53549aeb89fe3960db77eb56c9d6a052fd98627e78ea4e3b811f8",
+        "encoding": "utf-16"
+      },
+      "native-02.log": {
+        "path": "evidence/addcopy-minimal-boundary244-original-historical/BOUNDARY244_minimal_multiple_sources/native-02.log",
+        "sha256": "0d08f9b803a53549aeb89fe3960db77eb56c9d6a052fd98627e78ea4e3b811f8",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/addcopy-minimal-boundary244-original-historical/BOUNDARY244_minimal_multiple_sources/stdout.bin",
+        "sha256": "3579a52553510900323808452e650041382e06cd6614523a432d802a0a374dd4",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/addcopy-minimal-boundary244-original-historical/BOUNDARY244_minimal_multiple_sources/stderr.bin",
+        "sha256": "bf1df2492ab261d113815bebb5b655e898ddcb07af6850a8e0bccc7a986af8db",
+        "encoding": "cp932"
+      },
+      "pyemuera-emuera.log": {
+        "path": "evidence/addcopy-minimal-boundary244-original-historical/BOUNDARY244_minimal_multiple_sources/pyemuera-emuera.log",
+        "sha256": "faf18b5e0f94de67f99c22621c40db5079b5209ab45c8a2b4b2c762a370186f0",
+        "encoding": "utf-16"
+      }
+    },
+    "scope": "CSV-free ADDCOPYCHARA 0,0. Emuera shows roster count 1 then 3. PyEmuera 3.0.0 stops at line 5 with E_ARGUMENT.",
+    "native_observation_kind": "archived_native_log",
+    "native_natural_exit_observed": false,
+    "source_index": {
+      "path": "evidence/addcopy-minimal-boundary244-original-historical/index.json",
+      "sha256": "a3c73a27c5fdc67eeacc24756f99db96a7a9042c08dad7cd18d9343b4a06be4e"
+    },
+    "replay_inputs": {
+      "paths": [
+        "ERB/SEARCHBOUND01.ERB",
+        "emuera.config"
+      ],
+      "arguments": [
+        ".",
+        "--encoding",
+        "cp932",
+        "--no-wait"
+      ],
+      "python_flags": [],
+      "stdin_hex": ""
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_matches_native": false,
+        "stdout_lines": [
+          "Now Loading...",
+          "BEFORE244 N=1",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr_lines": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/SEARCHBOUND01.ERB:5: E_ARGUMENT: ADDCOPYCHARA: expected 1..1 arguments, got 2",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3579a52553510900323808452e650041382e06cd6614523a432d802a0a374dd4.bin",
+            "sha256": "3579a52553510900323808452e650041382e06cd6614523a432d802a0a374dd4",
+            "size": 89
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/bf1df2492ab261d113815bebb5b655e898ddcb07af6850a8e0bccc7a986af8db.bin",
+            "sha256": "bf1df2492ab261d113815bebb5b655e898ddcb07af6850a8e0bccc7a986af8db",
+            "size": 237
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/faf18b5e0f94de67f99c22621c40db5079b5209ab45c8a2b4b2c762a370186f0.bin",
+            "sha256": "faf18b5e0f94de67f99c22621c40db5079b5209ab45c8a2b4b2c762a370186f0",
+            "size": 64
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "selected_matches_native": true,
+        "stdout_lines": [
+          "Now Loading...",
+          "BEFORE244 N=1",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+          "AFTER244 N=3",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr_lines": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e576969ef75b7394454371f2e8b143f7447a85e007a340f57de5df8e400a3ccb.bin",
+            "sha256": "e576969ef75b7394454371f2e8b143f7447a85e007a340f57de5df8e400a3ccb",
+            "size": 161
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/0d08f9b803a53549aeb89fe3960db77eb56c9d6a052fd98627e78ea4e3b811f8.bin",
+            "sha256": "0d08f9b803a53549aeb89fe3960db77eb56c9d6a052fd98627e78ea4e3b811f8",
+            "size": 156
+          }
+        }
+      }
+    }
+  }
+}

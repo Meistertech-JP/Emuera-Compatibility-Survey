@@ -1,0 +1,1232 @@
+{
+  "archive": "PyEmuera-Compatibility-Bugs-20261201.zip",
+  "archive_sha256": "1ad6ec9e7ef0b637d962d2c39918ca639b2c87426458138663f926f6efa999c6",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "native_log": {
+    "member": "evidence/native_error.txt",
+    "sha256": "1d193a4f26e3ef3385b374d0fb53e22b757da3df8d5e4dec4daaaa7acf0abbac",
+    "excerpt": "native-diagnostic.txt",
+    "scope": "An archived GDRAWG call with a bare 2D matrix in the original program. Case-specific expected results below come from source analysis."
+  },
+  "engines": {
+    "V0": {
+      "sha256": "2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c",
+      "source_result_sha256": "a32d49371c87b3d97516625fbf6ef82a73f209d294f0ed6ad06aa1241519d6b0"
+    },
+    "V1": {
+      "sha256": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff",
+      "source_result_sha256": "197eb69880bc94a5c57ccefc6371027e092fe18aa5c7d54fd9260993171b79d6"
+    },
+    "V2": {
+      "sha256": "f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5",
+      "source_result_sha256": "153d76a23e5d4c1e44c28bb3690f0a96d6057d585355cc1875b54082de230469"
+    },
+    "GUI": {
+      "sha256": "f8f2f235d0e5466b905a89ac9d06e79ffa514bb90551938eb9d092c9bd0f2ef4",
+      "source_result_sha256": "14dfbcdbb835f8de86c528417fb0e2dfd81ea2e1146395b3d3db05defe11c360"
+    },
+    "current": {
+      "sha256": "ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081",
+      "python": "3.12.10",
+      "os": "Windows"
+    }
+  },
+  "cases": [
+    {
+      "id": "matrix_2d_explicit_origin",
+      "issues": [
+        "PYE-CM-02"
+      ],
+      "native_expected": {
+        "return": 1,
+        "argb": 4294901760
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "9fc01065572021a421343c49c1c5b5cc75b6545521192d54ea257901a62bbbc4",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_FUNCTION",
+            "message": "Unknown function @GCREATE",
+            "file": "ERB/PROBE.ERB",
+            "line": 9
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/38fad0c85e62a523ef0c8ffaff4a0b93386e73ea4103ad7706f8b033d39d679b.txt"
+        },
+        "V1": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt"
+        },
+        "V2": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt"
+        },
+        "GUI": {
+          "rc": 0,
+          "values": [
+            [
+              1,
+              4294901760
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt",
+          "stderr": "logs/37d5a0158834f426df9bf18dca1942924bbea854f068a3e9b4c127b829ee3584.txt"
+        }
+      }
+    },
+    {
+      "id": "matrix_2d_bare",
+      "issues": [
+        "PYE-CM-01"
+      ],
+      "native_expected": {
+        "error": "変数MATに必要な引数が不足しています"
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "4eeb705d5783777267908ff1ce30cd3bdc75822f61c4f7c6b00459cf59b9be55",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_FUNCTION",
+            "message": "Unknown function @GCREATE",
+            "file": "ERB/PROBE.ERB",
+            "line": 9
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/38fad0c85e62a523ef0c8ffaff4a0b93386e73ea4103ad7706f8b033d39d679b.txt"
+        },
+        "V1": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt"
+        },
+        "V2": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt"
+        },
+        "GUI": {
+          "rc": 0,
+          "values": [
+            [
+              1,
+              4294901760
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt",
+          "stderr": "logs/37d5a0158834f426df9bf18dca1942924bbea854f068a3e9b4c127b829ee3584.txt"
+        }
+      }
+    },
+    {
+      "id": "matrix_2d_partial",
+      "issues": [
+        "PYE-CM-01"
+      ],
+      "native_expected": {
+        "error": "二次元配列変数MATの引数は省略できません"
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "33da03b499223aa660ce81b92c0fe008cc73bb11d536ede7d47dda43a06815a1",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_FUNCTION",
+            "message": "Unknown function @GCREATE",
+            "file": "ERB/PROBE.ERB",
+            "line": 9
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/38fad0c85e62a523ef0c8ffaff4a0b93386e73ea4103ad7706f8b033d39d679b.txt"
+        },
+        "V1": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt"
+        },
+        "V2": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt"
+        },
+        "GUI": {
+          "rc": 0,
+          "values": [
+            [
+              1,
+              4294901760
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_INDEX",
+            "message": "二次元配列変数MATの引数は省略できません",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt",
+          "stderr": "logs/78b9b93ce16de7c9a599285f30476378c71997614d8fe862df7b77bd35d81786.txt"
+        }
+      }
+    },
+    {
+      "id": "matrix_2d_offset",
+      "issues": [
+        "PYE-CM-02"
+      ],
+      "native_expected": {
+        "return": 1,
+        "argb": 4278190335
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "6cc1c65e7dff63894ce7e4cf667a4c7a2dc8aee07d788db8f4b6089c6407bfde",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_FUNCTION",
+            "message": "Unknown function @GCREATE",
+            "file": "ERB/PROBE.ERB",
+            "line": 14
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/2fc3b5215eb6626a0a819077966d8299ccec2c6fd8cbb77ad3326f05e9776bcb.txt"
+        },
+        "V1": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 18
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt"
+        },
+        "V2": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 18
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt"
+        },
+        "GUI": {
+          "rc": 0,
+          "values": [
+            [
+              1,
+              4294901760
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 18
+          },
+          "stdout": "logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt",
+          "stderr": "logs/a8737356204aa78ae46b7507ee985e9619ed3a105f69e0944a3e28ca034c92a8.txt"
+        }
+      }
+    },
+    {
+      "id": "matrix_2d_window_out_of_bounds",
+      "issues": [
+        "PYE-CM-03"
+      ],
+      "native_expected": {
+        "error": "5x5 window outside array"
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "56e7910e1a8be090572c77555cf06cbb8ad4fda89e3726e8c14873a9320622f6",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_FUNCTION",
+            "message": "Unknown function @GCREATE",
+            "file": "ERB/PROBE.ERB",
+            "line": 9
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/38fad0c85e62a523ef0c8ffaff4a0b93386e73ea4103ad7706f8b033d39d679b.txt"
+        },
+        "V1": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt"
+        },
+        "V2": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt"
+        },
+        "GUI": {
+          "rc": 0,
+          "values": [
+            [
+              1,
+              4294901760
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt",
+          "stderr": "logs/37d5a0158834f426df9bf18dca1942924bbea854f068a3e9b4c127b829ee3584.txt"
+        }
+      }
+    },
+    {
+      "id": "matrix_3d_plane_control",
+      "issues": [
+        "PYE-CM-02"
+      ],
+      "native_expected": {
+        "return": 1,
+        "argb": 4278190335
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "d1ca0e4c91e8f1c139bc3ba8e870eafcd67eab510ae9ebadc455293819fe8933",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_FUNCTION",
+            "message": "Unknown function @GCREATE",
+            "file": "ERB/PROBE.ERB",
+            "line": 14
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/2fc3b5215eb6626a0a819077966d8299ccec2c6fd8cbb77ad3326f05e9776bcb.txt"
+        },
+        "V1": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 18
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt"
+        },
+        "V2": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 18
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt"
+        },
+        "GUI": {
+          "rc": 0,
+          "values": [
+            [
+              1,
+              4278190335
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/4f62942a573b6059bd4757b3ae90266d0e0bb830065fab0068349258be26c7ca.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 18
+          },
+          "stdout": "logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt",
+          "stderr": "logs/a8737356204aa78ae46b7507ee985e9619ed3a105f69e0944a3e28ca034c92a8.txt"
+        }
+      }
+    },
+    {
+      "id": "matrix_3d_bare",
+      "issues": [
+        "PYE-CM-01"
+      ],
+      "native_expected": {
+        "error": "変数MATに必要な引数が不足しています"
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "83ceb873be4d0f17b09aa1f4778c1495d39ee90c69ff4605bba922c4ae6daafe",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_FUNCTION",
+            "message": "Unknown function @GCREATE",
+            "file": "ERB/PROBE.ERB",
+            "line": 9
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/38fad0c85e62a523ef0c8ffaff4a0b93386e73ea4103ad7706f8b033d39d679b.txt"
+        },
+        "V1": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt"
+        },
+        "V2": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/eefd7d179b8e1f2a80b355573554226571033a722c44661692f72fef9e27978c.txt"
+        },
+        "GUI": {
+          "rc": 0,
+          "values": [
+            [
+              1,
+              4294901760
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 13
+          },
+          "stdout": "logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt",
+          "stderr": "logs/37d5a0158834f426df9bf18dca1942924bbea854f068a3e9b4c127b829ee3584.txt"
+        }
+      }
+    },
+    {
+      "id": "matrix_3d_partial",
+      "issues": [
+        "PYE-CM-01"
+      ],
+      "native_expected": {
+        "error": "三次元配列変数MATの引数は省略できません"
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "8d7a99741c2eb7d856bd9ff94bcdfb952baf52d436891378952a07c1e7e35c06",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_FUNCTION",
+            "message": "Unknown function @GCREATE",
+            "file": "ERB/PROBE.ERB",
+            "line": 14
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/2fc3b5215eb6626a0a819077966d8299ccec2c6fd8cbb77ad3326f05e9776bcb.txt"
+        },
+        "V1": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 18
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt"
+        },
+        "V2": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 18
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt"
+        },
+        "GUI": {
+          "rc": 0,
+          "values": [
+            [
+              1,
+              4278190335
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/4f62942a573b6059bd4757b3ae90266d0e0bb830065fab0068349258be26c7ca.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_INDEX",
+            "message": "三次元配列変数MATの引数は省略できません",
+            "file": "ERB/PROBE.ERB",
+            "line": 18
+          },
+          "stdout": "logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt",
+          "stderr": "logs/09f7f5864096ecfbe766c0e56d235d7a6bee6087e3f78b14b25a54187e95142e.txt"
+        }
+      }
+    },
+    {
+      "id": "matrix_3d_offset",
+      "issues": [
+        "PYE-CM-02"
+      ],
+      "native_expected": {
+        "return": 1,
+        "argb": 4278190335
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "198d00e2f9abf3c784f9fb6adcfba4e17f077f23a412b60a304e51bb033637b9",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_FUNCTION",
+            "message": "Unknown function @GCREATE",
+            "file": "ERB/PROBE.ERB",
+            "line": 14
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/2fc3b5215eb6626a0a819077966d8299ccec2c6fd8cbb77ad3326f05e9776bcb.txt"
+        },
+        "V1": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 18
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt"
+        },
+        "V2": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 18
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/859e7bb7f00dfa4b939b1877e0c6da5b214bfd34801d96d3f60e070e92d9f202.txt"
+        },
+        "GUI": {
+          "rc": 0,
+          "values": [
+            [
+              1,
+              4294901760
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 18
+          },
+          "stdout": "logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt",
+          "stderr": "logs/a8737356204aa78ae46b7507ee985e9619ed3a105f69e0944a3e28ca034c92a8.txt"
+        }
+      }
+    },
+    {
+      "id": "matrix_uncreated_images_small_matrix",
+      "issues": [
+        "PYE-CM-05"
+      ],
+      "native_expected": {
+        "return": 0,
+        "argb": -1
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "bb254ccaf735dce0cf7fbac3d25ae217412d3f1c769f52f67faea7f80cbb3ed8",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_FUNCTION",
+            "message": "Unknown function @GDRAWG",
+            "file": "ERB/PROBE.ERB",
+            "line": 4
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/d4560c0f0a94f66a928fab7de37ddad4b31c74df661eafb90c61bb5c43ed6f69.txt"
+        },
+        "V1": {
+          "rc": 0,
+          "values": [
+            [
+              0,
+              -1
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/bf3d27d310861ce76f229ed57ea5d53abfaa0bdc90574f4bdf6649798f0a3b4f.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "V2": {
+          "rc": 0,
+          "values": [
+            [
+              0,
+              -1
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/bf3d27d310861ce76f229ed57ea5d53abfaa0bdc90574f4bdf6649798f0a3b4f.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "GUI": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_REFERENCE",
+            "message": "ColorMatrix requires a 5x5 array",
+            "file": "ERB/PROBE.ERB",
+            "line": 4
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/19188b132d62b5e28ae6635518683acae687277d6f82185073540263bf76c713.txt"
+        },
+        "current": {
+          "rc": 0,
+          "values": [
+            [
+              0,
+              -1
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/c4c324066b1e6c09a90d001c814d08077cf7f3b7e1881f5af7828caf3c9329d0.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        }
+      }
+    },
+    {
+      "id": "matrix_character_2d_select_character",
+      "issues": [
+        "PYE-CM-04"
+      ],
+      "native_expected": {
+        "return": 1,
+        "argb": 4278190335
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "8f44c363d200035b89496f339f79104cdfa6ce99be447df40d4f13c17de95859",
+        "ERB/PROBE.ERH": "babde3620032883cd85c6f4b847aa2be2b422c9a0997699e5b539f60984443ea",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_FUNCTION",
+            "message": "Unknown function @GCREATE",
+            "file": "ERB/PROBE.ERB",
+            "line": 16
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/161760d623b975733d8b7ed80e4a84add91f8fb4fee76906839247290a3215ca.txt"
+        },
+        "V1": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 20
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/b7558cb60c8d19f2cfa68319b66c9e0b65b406dbfd057b541c2739ab744ec2b6.txt"
+        },
+        "V2": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 20
+          },
+          "stdout": "logs/1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c.txt",
+          "stderr": "logs/b7558cb60c8d19f2cfa68319b66c9e0b65b406dbfd057b541c2739ab744ec2b6.txt"
+        },
+        "GUI": {
+          "rc": 0,
+          "values": [
+            [
+              1,
+              4294901760
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/c03f10a8200e8daced05c265335d8196f877e1aac4ce74ba3c219faeeba9d72c.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "message": "GDRAWG requires the Emuera graphics host",
+            "file": "ERB/PROBE.ERB",
+            "line": 20
+          },
+          "stdout": "logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt",
+          "stderr": "logs/80f6b19554685965b1b5fd3b7cc269f986bb9099c7695097bf7eda1f0a76173a.txt"
+        }
+      }
+    },
+    {
+      "id": "core_2d_bare_scalar_read",
+      "issues": [
+        "PYE-REF-01"
+      ],
+      "native_expected": {
+        "error": "変数MATに必要な引数が不足しています"
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "3e5974d5b4a9b7b950d5c175f5cc460513b6501d292940a0e4d71a4526381890",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 0,
+          "values": [
+            [
+              77
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "V1": {
+          "rc": 0,
+          "values": [
+            [
+              77
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "V2": {
+          "rc": 0,
+          "values": [
+            [
+              77
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "GUI": {
+          "rc": 0,
+          "values": [
+            [
+              77
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_REFERENCE",
+            "message": "変数MATに必要な引数が不足しています",
+            "file": "ERB/PROBE.ERB",
+            "line": 5
+          },
+          "stdout": "logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt",
+          "stderr": "logs/901bb079d9cf215f572b85cb8d897fa8567c477bebb220a5331f009f1915f2ab.txt"
+        }
+      }
+    },
+    {
+      "id": "core_2d_partial_scalar_read",
+      "issues": [
+        "PYE-REF-01"
+      ],
+      "native_expected": {
+        "error": "二次元配列変数MATの引数は省略できません"
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "0c39cf9359a426097d2b48b53ddd938da2aaf3ee6b6e84ed45e42da1f23897b2",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 0,
+          "values": [
+            [
+              77
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "V1": {
+          "rc": 0,
+          "values": [
+            [
+              77
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "V2": {
+          "rc": 0,
+          "values": [
+            [
+              77
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "GUI": {
+          "rc": 0,
+          "values": [
+            [
+              77
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 1,
+          "values": [],
+          "completed": false,
+          "error": {
+            "code": "E_INDEX",
+            "message": "二次元配列変数MATの引数は省略できません",
+            "file": "ERB/PROBE.ERB",
+            "line": 5
+          },
+          "stdout": "logs/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.txt",
+          "stderr": "logs/647fcfb7ed1db6c215fab78457df538902290643980900369d109fd5b93515d2.txt"
+        }
+      }
+    },
+    {
+      "id": "control_complete_2d_scalar_read",
+      "issues": [
+        "PYE-REF-01"
+      ],
+      "native_expected": {
+        "scalar": 77
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "23b9616d68bc13e444db5623a66f1337816f2d0a9e8c0d5ca331dd4ac7592203",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 0,
+          "values": [
+            [
+              77
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "V1": {
+          "rc": 0,
+          "values": [
+            [
+              77
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "V2": {
+          "rc": 0,
+          "values": [
+            [
+              77
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/a7fbdc0689e795b0fef0c0f06a4505169684aa0f0e7d7a86bb7efd2a4733fbc0.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 0,
+          "values": [
+            [
+              77
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/5e53753f98b203309ff048cb4c5c995e9598f7203479f77a97f2878802ce9230.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        }
+      }
+    },
+    {
+      "id": "control_whole_array_varset",
+      "issues": [
+        "PYE-REF-01"
+      ],
+      "native_expected": {
+        "scalar": 31
+      },
+      "fixture": {
+        "CSV/GameBase.csv": "a1e585038090568f22711af217c14076393d7e90068020403e920ad218c8c9f4",
+        "ERB/PROBE.ERB": "a3a1e885c5f737f009f5d113e0b7bef51de94510ab0469949958ef2f1f22552b",
+        "emuera.config": "c850e83f77a7ecd21fd21a607d1dcc1850673af3e8c237e9378bcb61025e94fe"
+      },
+      "runs": {
+        "V0": {
+          "rc": 0,
+          "values": [
+            [
+              31
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/117b0a794a238381a13afc0741ebab8185194fa34ecab70849989c08708b2949.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "V1": {
+          "rc": 0,
+          "values": [
+            [
+              31
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/117b0a794a238381a13afc0741ebab8185194fa34ecab70849989c08708b2949.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "V2": {
+          "rc": 0,
+          "values": [
+            [
+              31
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/117b0a794a238381a13afc0741ebab8185194fa34ecab70849989c08708b2949.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        },
+        "current": {
+          "rc": 0,
+          "values": [
+            [
+              31
+            ]
+          ],
+          "completed": true,
+          "error": null,
+          "stdout": "logs/e37d6de84728acbd45212600eafa74ab586d2d010692920d7936a0c44c51845a.txt",
+          "stderr": "logs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt"
+        }
+      }
+    }
+  ],
+  "native_source": {
+    "archive": "../../vendor/emuera/Emuera1824-v24-with-notices.zip",
+    "archive_sha256": "b0c2bd639868728e8b0b591c3da3d323a4537209300fb74d3829def4837cea85",
+    "member": "Emuera1824+v24/src1824+v24/src1824/Emuera/GameData/Function/Creator.Method.cs",
+    "member_sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+    "line_ranges": {
+      "ReadColormatrix": [
+        2989,
+        3050
+      ],
+      "GDRAWG_argument_type_and_order": [
+        3568,
+        3593
+      ]
+    }
+  }
+}

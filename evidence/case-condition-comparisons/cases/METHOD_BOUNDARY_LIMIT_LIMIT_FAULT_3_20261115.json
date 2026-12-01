@@ -1,0 +1,135 @@
+{
+  "case_id": "METHOD_BOUNDARY_LIMIT_LIMIT_FAULT_3_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "release_launch": "limit-fault-3",
+    "archived_inputs": {
+      "ERB/ARRAY180.ERH": {
+        "path": "evidence/method-boundary-original-launches/streams/4dd362dcaf4ff8c57cff979af0fb77108d447a663207b5ef5d3eedb85145add4/ARRAY180.ERH",
+        "sha256": "4dd362dcaf4ff8c57cff979af0fb77108d447a663207b5ef5d3eedb85145add4",
+        "bytes": 64,
+        "label": "ERB/ARRAY180.ERH"
+      },
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/method-boundary-original-launches/streams/666439f073955336ba8087248a4fe9b84fe59361059b02e021397392e76819ac/SEARCHBOUND01.ERB",
+        "sha256": "666439f073955336ba8087248a4fe9b84fe59361059b02e021397392e76819ac",
+        "bytes": 684,
+        "label": "ERB/SEARCHBOUND01.ERB"
+      },
+      "emuera.config": {
+        "path": "evidence/method-boundary-original-launches/streams/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "bytes": 2164,
+        "label": "emuera.config"
+      }
+    },
+    "archived_outputs": {
+      "stdout": {
+        "path": "evidence/method-boundary-original-launches/streams/936659b52150e05ddd064328bd607fea7068172fbde05589fc6bc19214c6be0d/verified.stdout.bin",
+        "sha256": "936659b52150e05ddd064328bd607fea7068172fbde05589fc6bc19214c6be0d",
+        "bytes": 265,
+        "label": "PyEmuera 3.0.0 stdout"
+      },
+      "stderr": {
+        "path": "evidence/method-boundary-original-launches/streams/90e7280a1f9dfe4f281102b47f007debe54ebe8edd71992201748d69d09f8a89/verified.stderr.bin",
+        "sha256": "90e7280a1f9dfe4f281102b47f007debe54ebe8edd71992201748d69d09f8a89",
+        "bytes": 146,
+        "label": "PyEmuera 3.0.0 stderr"
+      }
+    },
+    "archived_native": [
+      {
+        "path": "evidence/nine-saved-observations-20261117/raw/2ec36fae65ba43c498f2b54d146b6fc6dbc15a95ad9a89fd2376d26278b0b88c.bin",
+        "sha256": "2ec36fae65ba43c498f2b54d146b6fc6dbc15a95ad9a89fd2376d26278b0b88c",
+        "bytes": 888
+      },
+      {
+        "path": "evidence/nine-saved-observations-20261117/raw/2ec36fae65ba43c498f2b54d146b6fc6dbc15a95ad9a89fd2376d26278b0b88c.bin",
+        "sha256": "2ec36fae65ba43c498f2b54d146b6fc6dbc15a95ad9a89fd2376d26278b0b88c",
+        "bytes": 888
+      }
+    ],
+    "native_lines": [
+      "BEGIN",
+      "BEFORE LIMIT_4_4_8",
+      "HELPER LIMIT_4_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+      "HELPER LIMIT_4_4_8 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+      "HELPER LIMIT_4_4_8 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]"
+    ],
+    "native_diagnostics": [
+      "SEARCHBOUND01.ERBの31行目でエラーが発生しました:Emuera1824+v24",
+      "エラー内容：0による除算が行なわれました"
+    ],
+    "native_stop_lines": [
+      31
+    ],
+    "native_natural_exit_observed": false,
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:31: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:8",
+          "  at @ZZ0H3 ERB/SEARCHBOUND01.ERB:31"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/936659b52150e05ddd064328bd607fea7068172fbde05589fc6bc19214c6be0d.bin",
+            "size": 265,
+            "sha256": "936659b52150e05ddd064328bd607fea7068172fbde05589fc6bc19214c6be0d"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/90e7280a1f9dfe4f281102b47f007debe54ebe8edd71992201748d69d09f8a89.bin",
+            "size": 146,
+            "sha256": "90e7280a1f9dfe4f281102b47f007debe54ebe8edd71992201748d69d09f8a89"
+          }
+        },
+        "selected_lines": [
+          "BEGIN",
+          "BEFORE LIMIT_4_4_8",
+          "HELPER LIMIT_4_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+          "HELPER LIMIT_4_4_8 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+          "HELPER LIMIT_4_4_8 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]"
+        ]
+      },
+      "candidate": {
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:31: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:8",
+          "  at @ZZ0H3 ERB/SEARCHBOUND01.ERB:31"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/936659b52150e05ddd064328bd607fea7068172fbde05589fc6bc19214c6be0d.bin",
+            "size": 265,
+            "sha256": "936659b52150e05ddd064328bd607fea7068172fbde05589fc6bc19214c6be0d"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/90e7280a1f9dfe4f281102b47f007debe54ebe8edd71992201748d69d09f8a89.bin",
+            "size": 146,
+            "sha256": "90e7280a1f9dfe4f281102b47f007debe54ebe8edd71992201748d69d09f8a89"
+          }
+        },
+        "selected_lines": [
+          "BEGIN",
+          "BEFORE LIMIT_4_4_8",
+          "HELPER LIMIT_4_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+          "HELPER LIMIT_4_4_8 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+          "HELPER LIMIT_4_4_8 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]"
+        ]
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Compare each target’s helper order, sentinel and result checkpoints, and the fault fixture line. Normal INRANGE and LIMIT are two views of the same launch. Native process exit and diagnostic wrappers are outside the comparison."
+  }
+}

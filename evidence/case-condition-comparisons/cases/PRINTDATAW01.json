@@ -1,0 +1,69 @@
+{
+  "case_id": "PRINTDATAW01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "bce40f82d551329050a589ba7507b00c08a57e1cd9910c58e27e9f82af9c1185",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/historical_scopes/PRINTDATAW01",
+        "value": "Py output shows ONLY_CHOICE and TRACE_BEFORE_WAIT while process remains alive; LF resumes to TRACE_AFTER_WAIT. Native candidate line ONLY_CHOICE observed in a 250x20 crop while the process was alive; four independent Native logs agree on BEFORE then AFTER following the isolated resume Enter."
+      },
+      {
+        "source_pointer": "/runs/PRINTDATAW01~13.0.0",
+        "value": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit": 0,
+          "stage_captures_hex": {
+            "before_input": {
+              "stdout": "4e6f77204c6f6164696e672e2e2e0d0a4f4e4c595f43484f4943450d0a3e20",
+              "stderr": "54524143455f4245464f52455f574149540d0a"
+            }
+          },
+          "stdin_chunk_hex": [
+            "0a"
+          ]
+        }
+      },
+      {
+        "source_pointer": "/runs/PRINTDATAW01~15ab5",
+        "value": {
+          "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+          "exit": 0,
+          "stage_captures_hex": {
+            "before_input": {
+              "stdout": "4e6f77204c6f6164696e672e2e2e0d0a4f4e4c595f43484f4943450d0a3e20",
+              "stderr": "54524143455f4245464f52455f574149540d0a"
+            }
+          },
+          "stdin_chunk_hex": [
+            "0a"
+          ]
+        }
+      },
+      {
+        "source_pointer": "/readback/PRINTDATAW01",
+        "value": {
+          "scope": "Native console traces show both sides of the wait and preserved screen evidence gives the single choice. CLI uses an empty Enter; Native close timing is unobserved.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_print_wait\": {\n    \"observations\": [\n      \"TRACE_BEFORE_WAIT\",\n      \"TRACE_AFTER_WAIT\"\n    ]\n  }\n}"
+          ],
+          "evidence_count": 5,
+          "condition_review": {
+            "saved_print_wait": {
+              "observations": [
+                "TRACE_BEFORE_WAIT",
+                "TRACE_AFTER_WAIT"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "case_id": "FINDCHARACMD01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "a1339305bd32f95166d3eec14fe218d91ba427004bd8c2826fca2b44560e3c61"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/phase2-crop-replay-inputs/FINDCHARACMD01/ERB/MAIN.ERB",
+        "sha256": "aa0aeaf67f6205a4ad5989bbd502a4ba4b712ab14f336dea792d266aeba6fe77",
+        "role": "historical_case_fixture"
+      },
+      "input-tape.txt": {
+        "path": "evidence/phase2-crop-replay-inputs/FINDCHARACMD01/input-tape.txt",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "role": "historical_input_tape"
+      },
+      "emuera.config": {
+        "path": "evidence/c2-native-order-phase2-194/FINDCHARACMD01/Native/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "saved Native configuration"
+      }
+    },
+    "options": [
+      ".",
+      "--wait",
+      "--inputs",
+      "input-tape.txt"
+    ],
+    "stdin_hex": "",
+    "archived_outputs": {
+      "native-output-region.png": {
+        "path": "evidence/phase2-crop-comparisons/FINDCHARACMD01/native-output-region.png",
+        "sha256": "cb54ef68d48efcfb2611aab1652845c8030ef75f3684d019d4c432e2983c94a5",
+        "encoding": null
+      },
+      "pyemuera-stdout.bin": {
+        "path": "evidence/phase2-crop-comparisons/FINDCHARACMD01/pyemuera-stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "utf-8-sig"
+      },
+      "pyemuera-stderr.txt": {
+        "path": "evidence/phase2-crop-comparisons/FINDCHARACMD01/pyemuera-stderr.txt",
+        "sha256": "0bc97a847eb3816dc46fb8d39bbb3b33ebbce140f434cf625f61bb185c850bbf",
+        "encoding": "utf-8"
+      }
+    },
+    "recorded_native_observation_scope": "Both Native and PyEmuera stop at command line 6 for invalid range before marker; compares method-as-command reachability and rejection axis.",
+    "cross_index_provenance": {
+      "basis": "same archived PyEmuera receipt and exact stdout member pin",
+      "verified_same_cli_run": true,
+      "checks": {
+        "same_archived_cli_receipt": true,
+        "same_cli_engine": true,
+        "same_cli_exit": true,
+        "same_stdout_sha256": true,
+        "same_stdout_path": true
+      },
+      "input_index_receipt_sha256": "a1c6ca573286b548b2167bd3d23b8bcf39d6f149ed83598a6b6d0543c8326ea9",
+      "output_index_receipt_sha256": "a1c6ca573286b548b2167bd3d23b8bcf39d6f149ed83598a6b6d0543c8326ea9",
+      "input_index_stdout": {
+        "path": "evidence/phase2-crop-comparisons/FINDCHARACMD01/pyemuera-stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      "output_index_stdout": {
+        "path": "evidence/phase2-crop-comparisons/FINDCHARACMD01/pyemuera-stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "utf-8-sig"
+      }
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "checks": {
+          "expected_exit_code": true,
+          "archived_stdout_byte_equal": true,
+          "stderr_matches_input_index": true,
+          "stderr_matches_output_index": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/0bc97a847eb3816dc46fb8d39bbb3b33ebbce140f434cf625f61bb185c850bbf.bin",
+            "sha256": "0bc97a847eb3816dc46fb8d39bbb3b33ebbce140f434cf625f61bb185c850bbf",
+            "size": 91
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "checks": {
+          "expected_exit_code": true,
+          "archived_stdout_byte_equal": true,
+          "stderr_matches_input_index": false,
+          "stderr_matches_output_index": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ea478c0c6899968cdcb6ed9fd2455bd711117e000c8eebbb551c1b35e082901d.bin",
+            "sha256": "ea478c0c6899968cdcb6ed9fd2455bd711117e000c8eebbb551c1b35e082901d",
+            "size": 107
+          }
+        },
+        "decoded_stderr": [
+          "ERB/MAIN.ERB:6: E_INDEX: 関数の第3引数(-1)はキャラクタ位置の範囲外です",
+          "  at @SYSTEM_TITLE ERB/MAIN.ERB:6"
+        ]
+      }
+    },
+    "native_crop_observation": {
+      "visible_lines": [
+        "Now Loading..."
+      ],
+      "stop_line": 6,
+      "diagnostic_body": "関数の第3引数(-1)はキャラクタ位置の範囲外です"
+    },
+    "native_natural_exit_observed": false,
+    "scope": "Replays the recovered CLI fixture and stdin tape. Compares the visible Native crop. The ignored method return value and the Native process exit remain unobserved."
+  }
+}

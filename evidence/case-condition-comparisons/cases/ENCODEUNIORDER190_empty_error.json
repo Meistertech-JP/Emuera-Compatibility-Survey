@@ -1,0 +1,126 @@
+{
+  "case_id": "ENCODEUNIORDER190_empty_error",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "inputs": [
+      {
+        "path": "evidence/encodeuniorder190-original-historical-07/ENCODEUNIORDER190_empty_error/input/SEARCHBOUND01.ERB",
+        "size": 272,
+        "sha256": "70690380c21f77e179e40c424f03244f2692ab6f9e2280f9d1cfcfeffab23703",
+        "role": "exact case-specific historical fixture",
+        "destination": "ERB/SEARCHBOUND01.ERB"
+      },
+      {
+        "path": "evidence/encodeuniorder190-original-historical-07/ENCODEUNIORDER190_empty_error/input/emuera.config",
+        "size": 2164,
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "exact case-specific historical configuration",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/encodeuniorder190-original-historical-07/ENCODEUNIORDER190_empty_error/output/native-01/emuera.log",
+          "size": 190,
+          "sha256": "8142298bf1cad13b8f37ebf2de6075efc93d190d693a67f828da8cc844668fb6",
+          "role": "historical Native OUTPUTLOG"
+        },
+        {
+          "path": "evidence/encodeuniorder190-original-historical-07/ENCODEUNIORDER190_empty_error/output/native-02/emuera.log",
+          "size": 190,
+          "sha256": "8142298bf1cad13b8f37ebf2de6075efc93d190d693a67f828da8cc844668fb6",
+          "role": "historical Native OUTPUTLOG"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/encodeuniorder190-original-historical-07/ENCODEUNIORDER190_empty_error/output/py/emuera.log",
+          "size": 50,
+          "sha256": "17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9",
+          "role": "historical PyEmuera OUTPUTLOG"
+        },
+        {
+          "path": "evidence/encodeuniorder190-original-historical-07/ENCODEUNIORDER190_empty_error/output/py/verified.stdout.bin",
+          "size": 82,
+          "sha256": "5b7538dba5513b16e88f14f01ff2649c3cd1c1ee3e58f18db3bde1b465fd1d55",
+          "role": "historical PyEmuera stdout"
+        },
+        {
+          "path": "evidence/encodeuniorder190-original-historical-07/ENCODEUNIORDER190_empty_error/output/py/verified.stderr.bin",
+          "size": 257,
+          "sha256": "62d44291bb59437204abea4b5162c786322e330a614300d7d6b9a5c85bc2ddf5",
+          "role": "historical PyEmuera stderr"
+        }
+      ]
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Independent empty_error: Native AFTER VALUE=-1 COUNT=1 ORDER=1; public None; public exit 1.",
+    "limitations": "Five independent expression cases; only empty string/BMP valid positions and one skipped argument arithmetic error. No supplementary/surrogate, nonempty out-of-range, omitted argument, parse/type timing or full Unicode-function closure. Error case public log is the BEFORE snapshot from OUTPUTLOG; no post-error mutable state is inferred. Native10 owned processes alive5s then helper cleanup; natural exit unobserved.",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE",
+      "AFTER VALUE=-1 COUNT=1 ORDER=1",
+      "DONE"
+    ],
+    "selected": {
+      "native_final_marker": "AFTER VALUE=-1 COUNT=1 ORDER=1"
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:45:20.316870+00:00",
+        "finished_utc": "2026-11-28T21:45:20.734159+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5b7538dba5513b16e88f14f01ff2649c3cd1c1ee3e58f18db3bde1b465fd1d55.bin",
+            "sha256": "5b7538dba5513b16e88f14f01ff2649c3cd1c1ee3e58f18db3bde1b465fd1d55",
+            "size": 82
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/62d44291bb59437204abea4b5162c786322e330a614300d7d6b9a5c85bc2ddf5.bin",
+            "sha256": "62d44291bb59437204abea4b5162c786322e330a614300d7d6b9a5c85bc2ddf5",
+            "size": 257
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9.bin",
+            "sha256": "17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9",
+            "size": 50
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:45:20.736200+00:00",
+        "finished_utc": "2026-11-28T21:45:21.222987+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9981dac1a137baf064aa30ceb0405f8edd5ea76f9de94e50f9a0167e85da3a3a.bin",
+            "sha256": "9981dac1a137baf064aa30ceb0405f8edd5ea76f9de94e50f9a0167e85da3a3a",
+            "size": 178
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/8142298bf1cad13b8f37ebf2de6075efc93d190d693a67f828da8cc844668fb6.bin",
+            "sha256": "8142298bf1cad13b8f37ebf2de6075efc93d190d693a67f828da8cc844668fb6",
+            "size": 190
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

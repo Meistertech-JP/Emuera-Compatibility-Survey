@@ -1,0 +1,81 @@
+{
+  "source": {
+    "case_id": "ABS_STOPPED_20261116_CONTROL",
+    "register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+    "archives": {
+      "native_readback_receipt": {
+        "archive_member": "evidence/stopped-state-execution-20261116/abs-control/native/READBACK.json",
+        "sha256": "ba16c7f46eae469de6b9030bfd1a18d9841a96d5968f76a85600e48751e76ce3"
+      },
+      "pyemuera_console_response": {
+        "archive_member": "evidence/stopped-state-execution-20261116/abs-control/public/STOPPED_STATE_RESPONSE.txt",
+        "sha256": "76b91e51ccbcfe4e85e56d178d9ea3cd3878e0e5a85b9cfbadcfb6dba75b72e5"
+      },
+      "pyemuera_full_pdb_transcript": {
+        "archive_member": "evidence/stopped-state-execution-20261116/abs-control/public/pdb-transcript.bin",
+        "sha256": "29c0a152fe756742d461fdf19885befb25123d030b2aec477519542aa45b66c6"
+      }
+    }
+  },
+  "method": "Take the named RESULT:0, RESULT:1 and RESULTS:0 observer data from the frozen scenario record.",
+  "public": {
+    "raw_read_excerpts": [
+      "('quit', 'quit', None, (1000,), {(0,): 7, (1,): 861116}, 0, (100,), {(0,): 'ABS_KEEP'}, '')\r\n(Pdb) ",
+      "('quit', 'quit', None, (1000,), {(0,): 7, (1,): 861116}, 0, (100,), {(0,): 'ABS_KEEP'}, '')\r\n(Pdb) "
+    ],
+    "selected_values": [
+      [
+        7,
+        861116,
+        "ABS_KEEP"
+      ],
+      [
+        7,
+        861116,
+        "ABS_KEEP"
+      ]
+    ],
+    "error": null
+  },
+  "native": {
+    "selected_values": [
+      [
+        761116,
+        861116,
+        "ABS_KEEP"
+      ],
+      [
+        7,
+        861116,
+        "ABS_KEEP"
+      ]
+    ],
+    "inspected_uia_markers": [
+      [
+        [
+          "761116",
+          "861116",
+          "ABS_KEEP"
+        ],
+        [
+          "761116",
+          "861116",
+          "ABS_KEEP"
+        ]
+      ],
+      [
+        [
+          "761116",
+          "861116",
+          "ABS_KEEP"
+        ],
+        [
+          "7",
+          "861116",
+          "ABS_KEEP"
+        ]
+      ]
+    ]
+  },
+  "scope": "Selected debugger reads at the observed boundary. The original Native and PyEmuera observers use different hosts."
+}

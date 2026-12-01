@@ -151,6 +151,13 @@ def inventory(roots, location):
         def walk(directory, prefix=''):
             with os.scandir(directory) as entries:
                 for entry in sorted(entries, key=lambda x: x.name):
+                    if not prefix and entry.name == '.git':
+                        path = Path(entry.path)
+                        info = path.lstat()
+                        require(not is_link(info), f'link or reparse point: {name}/.git')
+                        require(stat.S_ISDIR(info.st_mode) or stat.S_ISREG(info.st_mode),
+                                f'non-regular file: {name}/.git')
+                        continue
                     rel = safe_relative(prefix + entry.name)
                     key = collision_key(rel)
                     require(key not in seen, f'name collision in {name}: {seen.get(key)} / {rel}')

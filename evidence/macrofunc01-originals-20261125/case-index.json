@@ -1,0 +1,91 @@
+{
+  "case_id": "MACROFUNC01",
+  "historical_verdict": "different_scoped",
+  "frozen_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "collection": "macrofunc01-originals-20261125",
+  "original_input": {
+    "fixtures": [
+      {
+        "path": "evidence/macrofunc01-originals-20261125/fixture/ERB/Header.ERH",
+        "sha256": "cb7f5efab8e62f7295af14a9c73398a220bdd2a6d3f984771c61f70226b42150",
+        "size": 19,
+        "role": "original_erh_header",
+        "archive_member": "command-coverage-20261111/runs/isolated-native-ef18f413bab14fb689b70d3cbdd310de/ERB/Header.ERH"
+      },
+      {
+        "path": "evidence/macrofunc01-originals-20261125/fixture/ERB/MACROFUNC01.ERB",
+        "sha256": "8b7c76afef45440b8c60760aea17e596e1a86900e3f8d492d85e1520ca246ede",
+        "size": 52,
+        "role": "original_erb",
+        "archive_member": "command-coverage-20261111/runs/isolated-native-ef18f413bab14fb689b70d3cbdd310de/ERB/MACROFUNC01.ERB"
+      }
+    ],
+    "config_files": [
+      {
+        "path": "harness/fixtures/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "original_configuration",
+        "archive_member": "command-coverage-20261111/runs/isolated-native-ef18f413bab14fb689b70d3cbdd310de/emuera.config",
+        "note": "Same-byte reuse of the published harness fixture; the archived run member has this exact SHA-256."
+      }
+    ],
+    "data_files": []
+  },
+  "engine_outputs": {
+    "Emuera": [
+      {
+        "path": "evidence/macrofunc01-originals-20261125/native.log",
+        "sha256": "1fda50e9e8417d247e4d1e017266e7eacfdea649d25d8fea27bea780be90c345",
+        "size": 170,
+        "role": "native_history",
+        "archive_member": "command-coverage-20261111/runs/isolated-native-ef18f413bab14fb689b70d3cbdd310de/emuera.log",
+        "encoding": "utf-16",
+        "text": "Now Loading...\r\n警告Lv2:Header.ERH:1行目:関数型マクロは宣言できません\r\nERHの読み込み中にエラーが発生したため処理を終了しました\r\n"
+      }
+    ],
+    "PyEmuera": []
+  },
+  "probe_record": {
+    "published": false,
+    "archive_member": "command-coverage-20261111/runs/isolated-native-ef18f413bab14fb689b70d3cbdd310de/probe.json",
+    "sha256": "181d8937e3f224006523b178d91bab6a8dd9fad3da8a9fd916fe61bbc6f8c180",
+    "reason_not_published_ja": "probe.jsonのcapture_outputに実行時のローカル個人ディレクトリパスが含まれるため、原本は公開候補に収録しない。",
+    "reason_not_published_en": "The probe.json capture_output records local user directory paths, so the original file is not included in the public candidate.",
+    "publishable_facts": {
+      "mode": "native",
+      "pid": 229356,
+      "no_input_sent": true,
+      "input_sha256_before_after_equal": true,
+      "inputs_sha256": {
+        "ERB/Header.ERH": "cb7f5efab8e62f7295af14a9c73398a220bdd2a6d3f984771c61f70226b42150",
+        "ERB/MACROFUNC01.ERB": "8b7c76afef45440b8c60760aea17e596e1a86900e3f8d492d85e1520ca246ede"
+      },
+      "exe_sha256_before_after": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+      "config_sha256_before_after": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "capture_wrote_full_frame": "760x461 display BMP, 1,401,494 bytes; the full frame was not retained",
+      "retained_relevant_crop": {
+        "archive_member": "command-coverage-20261111/runs/native-MACROFUNC01-header-error-crop.png",
+        "sha256": "64b1bf0e9549bd46d80a92e9bf4667156d836742db8613e913b36f0dfef5c2aa",
+        "public_reference": "evidence/legacy226-restored/assets/U0624.json (function_like_reference)"
+      }
+    }
+  },
+  "natural_exit_observed": false,
+  "scope_ja": "読込時点の原Nativeログを凍結原票から回収し、原本ERB・ERHと同じバイトの設定とともに公開ケースへつないだ。読込出力は警告Lv2の1行とERH読込停止の1行のみで、他の読込警告は存在しない。設定は前後で同一SHA-256。自然終了・終了コードは未観測のまま（捕捉後にハーネスが終了させた）。本統合は元の判定・観測記録・他ケースを変更しない。",
+  "scope_en": "Recovered the load-time raw Native log from the frozen run and linked it to the public case with the original ERB/ERH and the same-byte configuration. The log contains only the level-2 warning line and the ERH load-stop line; no other load warnings exist. The configuration is byte-identical before and after the run. Natural exit and the exit code remain unobserved because the harness terminated the process after capture. This integration changes no historical verdict, observation record, or other case.",
+  "related_public_records": {
+    "saved_observation": {
+      "path": "evidence/saved-case-observations/observations.json",
+      "record_pointer": "/records/1064"
+    },
+    "function_like_reference": {
+      "path": "evidence/legacy226-restored/assets/U0624.json",
+      "view": "evidence/legacy226-restored/views/U0624.html",
+      "native_crop_sha256": "64b1bf0e9549bd46d80a92e9bf4667156d836742db8613e913b36f0dfef5c2aa",
+      "pyz_returncode": 1,
+      "pyz_stderr": "ERB/Header.ERH:1: E_UNSUPPORTED: Parameterized #DEFINE is not implemented\r\n"
+    }
+  },
+  "additional_observation_needed": "One run with the same inputs and config to record the natural exit and exit code; the load-time log comparison is already established by the recovered emuera.log."
+}

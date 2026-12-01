@@ -1,0 +1,106 @@
+{
+  "case_id": "MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "inputs": {
+      "ERB/ZZ257.ERB": {
+        "path": "evidence/parser-input-diagnostics-20261124/MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1/ZZ257.ERB",
+        "sha256": "9374249c25f862022e3e28cbbf76c63f2ef730f723a4ddb944b714ad3655129c",
+        "bytes": 919,
+        "label": "ERB/ZZ257.ERB"
+      },
+      "emuera.config": {
+        "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "bytes": 2164,
+        "label": "emuera.config"
+      }
+    },
+    "archived_native": [
+      {
+        "path": "evidence/parser-input-diagnostics-20261124/MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1/native-01.log",
+        "sha256": "42b9c551f4891873bcf238a01874b28ae149fa59263b46196bd88bf4e437b19b",
+        "bytes": 928,
+        "label": "保存証拠 / Saved evidence · log_sha256"
+      }
+    ],
+    "historical_input_strength": "byte_match_only",
+    "native_diagnostic": {
+      "file": "ZZ257.ERB",
+      "line": 38,
+      "body": "0による除算が行なわれました",
+      "current_function": "@ZZ257FAULTVALUE（ZZ257.ERBの28行目）"
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:17:40.985012+00:00",
+        "finished_utc": "2026-11-28T21:17:41.403971+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/937dc2b86beb134289e024c91cb0c81b77b1eb5cf8142b385b2481f12dc6edec.bin",
+            "sha256": "937dc2b86beb134289e024c91cb0c81b77b1eb5cf8142b385b2481f12dc6edec",
+            "size": 266
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6d805982c526d96effab262fb7cc75e322ddd0d0c33655596b051eb6db94bf9a.bin",
+            "sha256": "6d805982c526d96effab262fb7cc75e322ddd0d0c33655596b051eb6db94bf9a",
+            "size": 230
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/1701c8c149e3222fd2083da93d843ae925c71c5573829438591c3163e6636947.bin",
+            "sha256": "1701c8c149e3222fd2083da93d843ae925c71c5573829438591c3163e6636947",
+            "size": 366
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/ZZ257.ERB",
+          "line": 19,
+          "code": "E_INDEX",
+          "body": "GETBIT関数の第２引数(-1)が範囲(０～６３)を超えています",
+          "full": "ERB/ZZ257.ERB:19: E_INDEX: GETBIT関数の第２引数(-1)が範囲(０～６３)を超えています"
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:17:41.405971+00:00",
+        "finished_utc": "2026-11-28T21:17:41.869096+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/1437101e2d596fb8781763f3270cda4a39eb72aaf4f24e98c07c6511f19c3a7a.bin",
+            "sha256": "1437101e2d596fb8781763f3270cda4a39eb72aaf4f24e98c07c6511f19c3a7a",
+            "size": 342
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/fca0b8519f09a455ec0d962ca80e308a31c40b2353df2c20b38fb0aa53b9a285.bin",
+            "sha256": "fca0b8519f09a455ec0d962ca80e308a31c40b2353df2c20b38fb0aa53b9a285",
+            "size": 243
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/1701c8c149e3222fd2083da93d843ae925c71c5573829438591c3163e6636947.bin",
+            "sha256": "1701c8c149e3222fd2083da93d843ae925c71c5573829438591c3163e6636947",
+            "size": 366
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/ZZ257.ERB",
+          "line": 38,
+          "code": "E_ARITH",
+          "body": "0による除算が行なわれました",
+          "full": "ERB/ZZ257.ERB:38: E_ARITH: 0による除算が行なわれました"
+        }
+      }
+    },
+    "scope": "Runtime error line and diagnostic body. Native exit, call-stack equivalence and post-error VM state were not reobserved."
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "case_id": "UNICODE_EXPRESSION_BOUNDARY_000D_20261114",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "value": 13,
+    "form": "expression",
+    "frozen_case_root": "evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_EXPRESSION_BOUNDARY_000D_20261114",
+    "comparison_sha256": "74306f6027359ff8fed097c125f59495256cf7ccd2c6ca3208fcaf546aacdb90",
+    "native_history_sha256": "f00b453d066846cff7a58064be2e8d8381fe3fab30aa8aa1786379b5627be093",
+    "native_lines": [
+      "Now Loading...",
+      "CASE UNICODE_EXPRESSION_BOUNDARY_000D_20261114",
+      "BEFORE",
+      "HELPER A=1 B=1",
+      "AFTER VALUE=[",
+      "] N=1 A=1 B=1 RESULT=777 RESULTS0=[SENTINEL]",
+      "DONE"
+    ],
+    "native_exported_bracketed_value_code_points": [
+      [
+        13
+      ],
+      [
+        83,
+        69,
+        78,
+        84,
+        73,
+        78,
+        69,
+        76
+      ]
+    ],
+    "native_natural_exit_observed": false,
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "input_sha256": {
+      "ERB/SEARCHBOUND01.ERB": "1d5a5f6d621c304ade9be30d257f8a650fc8c623e33580e3aed05a01cdedae16",
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    },
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "history_byte_equal_to_native": false,
+        "exported_bracketed_value_code_points": [
+          [],
+          [
+            83,
+            69,
+            78,
+            84,
+            73,
+            78,
+            69,
+            76
+          ]
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2141651b931620cc85994424a89f960cd07d78cb7a7f6e23c730d8086a6ea52a.bin",
+            "size": 211,
+            "sha256": "2141651b931620cc85994424a89f960cd07d78cb7a7f6e23c730d8086a6ea52a"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/d4d1d0567c2ae762f9e28e871edf637e06db0fdfaff903af86edc9dd86998369.bin",
+            "size": 308,
+            "sha256": "d4d1d0567c2ae762f9e28e871edf637e06db0fdfaff903af86edc9dd86998369"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "history_byte_equal_to_native": true,
+        "exported_bracketed_value_code_points": [
+          [
+            13
+          ],
+          [
+            83,
+            69,
+            78,
+            84,
+            73,
+            78,
+            69,
+            76
+          ]
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2141651b931620cc85994424a89f960cd07d78cb7a7f6e23c730d8086a6ea52a.bin",
+            "size": 211,
+            "sha256": "2141651b931620cc85994424a89f960cd07d78cb7a7f6e23c730d8086a6ea52a"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/f00b453d066846cff7a58064be2e8d8381fe3fab30aa8aa1786379b5627be093.bin",
+            "size": 310,
+            "sha256": "f00b453d066846cff7a58064be2e8d8381fe3fab30aa8aa1786379b5627be093"
+          }
+        }
+      }
+    },
+    "scope": "Compare displayed rows, helper count, STRLENSU, sentinel and DONE. At U+000D retain separate code-point evidence for the bracketed fields because dropping CR changes the export. At U+D800 the display export shows U+FFFD, so it does not establish the internal UTF-16 code unit.",
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/encoding-search-original-historical/inputs/1d5a5f6d621c304ade9be30d257f8a650fc8c623e33580e3aed05a01cdedae16/SEARCHBOUND01.ERB",
+        "sha256": "1d5a5f6d621c304ade9be30d257f8a650fc8c623e33580e3aed05a01cdedae16",
+        "size": 374
+      },
+      "emuera.config": {
+        "path": "evidence/array-sort-split-upcheck-archived-observations/ARRAYSORTCOMMAND182/inputs/native-01/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164
+      }
+    },
+    "archived_outputs": {
+      "native-01": {
+        "path": "evidence/power-unicode-original-historical/UNICODE_EXPRESSION_BOUNDARY_000D_20261114/native.log",
+        "sha256": "f00b453d066846cff7a58064be2e8d8381fe3fab30aa8aa1786379b5627be093",
+        "size": 310
+      },
+      "native-02": {
+        "path": "evidence/power-unicode-original-historical/UNICODE_EXPRESSION_BOUNDARY_000D_20261114/native.log",
+        "sha256": "f00b453d066846cff7a58064be2e8d8381fe3fab30aa8aa1786379b5627be093",
+        "size": 310
+      },
+      "public raw stdout.bin": {
+        "path": "evidence/power-unicode-original-historical/UNICODE_EXPRESSION_BOUNDARY_000D_20261114/stdout.bin",
+        "sha256": "2141651b931620cc85994424a89f960cd07d78cb7a7f6e23c730d8086a6ea52a",
+        "size": 211
+      },
+      "public raw stderr.bin": {
+        "path": "evidence/array-sort-split-upcheck-archived-observations/ARRAYSORTCOMMAND182/outputs/public-01/verified.stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "size": 110
+      }
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "case_id": "LOOPCOND02",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "e5456003864cb94857b7c14d313f470f1d2357456a77c19ae6378a48d55f7ad2"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "scope": "Selected BODY lines, loop iteration or condition counts, and evaluation trace up to OUTPUTLOG. No claim about post-capture input or Native exit.",
+    "native_lines": [
+      "Now Loading...",
+      "BODY=1",
+      "BODY=3",
+      "ITER=3,CONDS=3,TRACE=123"
+    ],
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/LOOPCOND02.ERB": {
+        "path": "evidence/loop-continue-transcripts-historical/inputs/ea36b01f1630d891dcf26f1ae0eb01016bf96d4776bbbdfdc3b994bffc473c37/LOOPCOND02.ERB",
+        "sha256": "ea36b01f1630d891dcf26f1ae0eb01016bf96d4776bbbdfdc3b994bffc473c37"
+      }
+    },
+    "archived_outputs": {
+      "native-history-reconstructed.log": {
+        "path": "evidence/loop-continue-transcripts-historical/LOOPCOND02/native-history-reconstructed.log",
+        "sha256": "c64a30eeeeb59d7d3978b91e14bf4d1d9c3eb043a9578bebd598cc26b23fa7c1",
+        "encoding": "utf-16"
+      },
+      "py-history-reconstructed.log": {
+        "path": "evidence/loop-continue-transcripts-historical/LOOPCOND02/py-history-reconstructed.log",
+        "sha256": "c64a30eeeeb59d7d3978b91e14bf4d1d9c3eb043a9578bebd598cc26b23fa7c1",
+        "encoding": "utf-16"
+      },
+      "stderr.bin": {
+        "path": "evidence/loop-continue-transcripts-historical/LOOPCOND02/stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "encoding": "utf-8"
+      }
+    },
+    "engine_inputs": {
+      "pyemuera_replay_arguments": [
+        ".",
+        "--encoding",
+        "utf-8",
+        "--no-wait"
+      ],
+      "pyemuera_replay_stdin_hex": "300a",
+      "stdin_scope": "Numeric input follows OUTPUTLOG; the historical input value was not recovered."
+    },
+    "replay_inputs": {
+      "paths": [
+        "ERB/LOOPCOND02.ERB"
+      ],
+      "python_flags": [
+        "-X",
+        "utf8"
+      ],
+      "arguments": [
+        ".",
+        "--encoding",
+        "utf-8",
+        "--no-wait"
+      ],
+      "stdin_hex": "300a"
+    },
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "history_bytes_match_native": true,
+        "archived_cli_byte_matches": {
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/f0543c76a6ae5a2339c2767c511abfc0001d224c83445b7c96fed0dd2f034074.bin",
+            "sha256": "f0543c76a6ae5a2339c2767c511abfc0001d224c83445b7c96fed0dd2f034074",
+            "size": 147
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/c64a30eeeeb59d7d3978b91e14bf4d1d9c3eb043a9578bebd598cc26b23fa7c1.bin",
+            "sha256": "c64a30eeeeb59d7d3978b91e14bf4d1d9c3eb043a9578bebd598cc26b23fa7c1",
+            "size": 118
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "history_bytes_match_native": true,
+        "archived_cli_byte_matches": {
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/f0543c76a6ae5a2339c2767c511abfc0001d224c83445b7c96fed0dd2f034074.bin",
+            "sha256": "f0543c76a6ae5a2339c2767c511abfc0001d224c83445b7c96fed0dd2f034074",
+            "size": 147
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/c64a30eeeeb59d7d3978b91e14bf4d1d9c3eb043a9578bebd598cc26b23fa7c1.bin",
+            "sha256": "c64a30eeeeb59d7d3978b91e14bf4d1d9c3eb043a9578bebd598cc26b23fa7c1",
+            "size": 118
+          }
+        }
+      }
+    }
+  }
+}

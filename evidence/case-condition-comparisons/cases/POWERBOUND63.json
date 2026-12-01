@@ -1,0 +1,106 @@
+{
+  "case_id": "POWERBOUND63",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "native_lines": [
+      "Now Loading...",
+      "SEARCHBOUND01.ERBの3行目でエラーが発生しました:Emuera1824+v24",
+      "POWER A, 2, 63",
+      "エラー内容：累乗結果(9.22337203685478E+18)が64ビット符号付き整数の範囲外です",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_diagnostic": {
+      "line": 3,
+      "body": "累乗結果(9.22337203685478E+18)が64ビット符号付き整数の範囲外です"
+    },
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/power-unicode-original-historical/inputs/6da2a8729bc28497484d4cdf74c8c3e9570e715eb3ada92a2c4ca4835c180a25/SEARCHBOUND01.ERB",
+        "sha256": "6da2a8729bc28497484d4cdf74c8c3e9570e715eb3ada92a2c4ca4835c180a25"
+      },
+      "emuera.config": {
+        "path": "evidence/power-unicode-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/power-unicode-original-historical/POWERBOUND63/native.log",
+        "sha256": "50bde72f06cd3f0a9e6faa0e83e3a91b6569f50532def507da0d4b46faaf7f98",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/power-unicode-original-historical/POWERBOUND63/stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/power-unicode-original-historical/POWERBOUND63/stderr.bin",
+        "sha256": "30ddfe2a9da15cccd3c2aa4351746c10a85d8347c948c437fa3082c06a1ea5c5",
+        "encoding": "cp932"
+      }
+    },
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:3: E_ARITH: 累乗結果(9.22337203685478E+18)が64ビット符号付き整数の範囲外です",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3"
+        ],
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/30ddfe2a9da15cccd3c2aa4351746c10a85d8347c948c437fa3082c06a1ea5c5.bin",
+            "sha256": "30ddfe2a9da15cccd3c2aa4351746c10a85d8347c948c437fa3082c06a1ea5c5",
+            "size": 144
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:3: E_ARITH: 累乗結果(9.22337203685478E+18)が64ビット符号付き整数の範囲外です",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3"
+        ],
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/30ddfe2a9da15cccd3c2aa4351746c10a85d8347c948c437fa3082c06a1ea5c5.bin",
+            "sha256": "30ddfe2a9da15cccd3c2aa4351746c10a85d8347c948c437fa3082c06a1ea5c5",
+            "size": 144
+          }
+        }
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_natural_exit_observed": false,
+    "scope": "First diagnostic location and message, and output before it. After-fault state was not observed."
+  }
+}

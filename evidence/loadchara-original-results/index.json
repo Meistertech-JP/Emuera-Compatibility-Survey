@@ -1,0 +1,804 @@
+{
+  "cases": {
+    "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115": {
+      "historical_verdict": "different_scoped",
+      "conditions": {
+        "corrupt": {
+          "native": [
+            "Now Loading...",
+            "BEFORE=77|3|0|10|20",
+            "SEARCHBOUND01.ERBの7行目で予期しないエラーが発生しました:Emuera1824+v24",
+            "MinorShift.Emuera.Sub.FileEE:ファイルデータ型異常",
+            "   場所 MinorShift.Emuera.Sub.EraBinaryDataReader.EraBinaryDataReader1808.ReadFileType()",
+            "",
+            "   場所 MinorShift.Emuera.GameData.Variable.VariableEvaluator.LoadChara(String savename)",
+            "",
+            "   場所 MinorShift.Emuera.GameProc.Process.runScriptProc()",
+            "",
+            "   場所 MinorShift.Emuera.GameProc.Process.DoScript()"
+          ],
+          "public_3_0": [
+            "Now Loading...",
+            "BEFORE=77|3|0|10|20",
+            "AFTER=0|3|0|10|20",
+            "DONE_LOADCHARA_BOUNDARY"
+          ],
+          "candidate_layouts": {
+            "Emuera": {
+              "returncode": 1,
+              "markers": [
+                "BEFORE=77|3|0|10|20"
+              ],
+              "streams": {
+                "stdout": "evidence/loadchara-original-results/streams/53d0926360e722ecacbd7b1a4a32eb0d7a16a94e47941da1520c79464dbe9962.bin",
+                "stderr": "evidence/loadchara-original-results/streams/509e6f0d2fe0e59872c0a62bdebbdb29c67f7e070f1a11a065e70d0cbcb1c902.bin"
+              },
+              "diagnostics": [
+                "ERB/SEARCHBOUND01.ERB:7: E_SAVE_FORMAT: ファイルデータ型異常"
+              ]
+            },
+            "PyEmuera": {
+              "returncode": 1,
+              "markers": [
+                "BEFORE=77|3|0|10|20"
+              ],
+              "streams": {
+                "stdout": "evidence/loadchara-original-results/streams/53d0926360e722ecacbd7b1a4a32eb0d7a16a94e47941da1520c79464dbe9962.bin",
+                "stderr": "evidence/loadchara-original-results/streams/509e6f0d2fe0e59872c0a62bdebbdb29c67f7e070f1a11a065e70d0cbcb1c902.bin"
+              },
+              "diagnostics": [
+                "ERB/SEARCHBOUND01.ERB:7: E_SAVE_FORMAT: ファイルデータ型異常"
+              ]
+            }
+          }
+        },
+        "identity_mismatch": {
+          "native": [
+            "Now Loading...",
+            "BEFORE=77|3|0|10|20",
+            "AFTER=0|3|0|10|20",
+            "DONE_LOADCHARA_BOUNDARY"
+          ],
+          "public_3_0": [
+            "Now Loading...",
+            "BEFORE=77|3|0|10|20",
+            "AFTER=0|3|0|10|20",
+            "DONE_LOADCHARA_BOUNDARY"
+          ],
+          "candidate_layouts": {
+            "Emuera": {
+              "returncode": 0,
+              "markers": [
+                "BEFORE=77|3|0|10|20",
+                "AFTER=0|3|0|10|20",
+                "DONE_LOADCHARA_BOUNDARY"
+              ],
+              "streams": {
+                "stdout": "evidence/loadchara-original-results/streams/35e388844488c4c3a9e99fbc472e98e28ac7e33ebb00d9701ff429e16d2124b7.bin",
+                "stderr": "evidence/loadchara-original-results/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+                "internal_log": "evidence/loadchara-original-results/streams/12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694.bin"
+              },
+              "diagnostics": []
+            },
+            "PyEmuera": {
+              "returncode": 0,
+              "markers": [
+                "BEFORE=77|3|0|10|20",
+                "AFTER=0|3|0|10|20",
+                "DONE_LOADCHARA_BOUNDARY"
+              ],
+              "streams": {
+                "stdout": "evidence/loadchara-original-results/streams/35e388844488c4c3a9e99fbc472e98e28ac7e33ebb00d9701ff429e16d2124b7.bin",
+                "stderr": "evidence/loadchara-original-results/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+                "internal_log": "evidence/loadchara-original-results/streams/12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694.bin"
+              },
+              "diagnostics": []
+            }
+          }
+        },
+        "version_mismatch": {
+          "native": [
+            "Now Loading...",
+            "BEFORE=77|3|0|10|20",
+            "AFTER=0|3|0|10|20",
+            "DONE_LOADCHARA_BOUNDARY"
+          ],
+          "public_3_0": [
+            "Now Loading...",
+            "BEFORE=77|3|0|10|20",
+            "AFTER=0|3|0|10|20",
+            "DONE_LOADCHARA_BOUNDARY"
+          ],
+          "candidate_layouts": {
+            "Emuera": {
+              "returncode": 0,
+              "markers": [
+                "BEFORE=77|3|0|10|20",
+                "AFTER=0|3|0|10|20",
+                "DONE_LOADCHARA_BOUNDARY"
+              ],
+              "streams": {
+                "stdout": "evidence/loadchara-original-results/streams/35e388844488c4c3a9e99fbc472e98e28ac7e33ebb00d9701ff429e16d2124b7.bin",
+                "stderr": "evidence/loadchara-original-results/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+                "internal_log": "evidence/loadchara-original-results/streams/12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694.bin"
+              },
+              "diagnostics": []
+            },
+            "PyEmuera": {
+              "returncode": 0,
+              "markers": [
+                "BEFORE=77|3|0|10|20",
+                "AFTER=0|3|0|10|20",
+                "DONE_LOADCHARA_BOUNDARY"
+              ],
+              "streams": {
+                "stdout": "evidence/loadchara-original-results/streams/35e388844488c4c3a9e99fbc472e98e28ac7e33ebb00d9701ff429e16d2124b7.bin",
+                "stderr": "evidence/loadchara-original-results/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+                "internal_log": "evidence/loadchara-original-results/streams/12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694.bin"
+              },
+              "diagnostics": []
+            }
+          }
+        },
+        "filename_helper": {
+          "native": [
+            "Now Loading...",
+            "BEFORE=77|3|0|10|20",
+            "AFTER=0|3|0|10|20|CALLS=1",
+            "DONE_LOADCHARA_HELPER"
+          ],
+          "public_3_0": [
+            "Now Loading...",
+            "BEFORE=77|3|0|10|20",
+            "AFTER=0|3|0|10|20|CALLS=1",
+            "DONE_LOADCHARA_HELPER"
+          ],
+          "candidate_layouts": {
+            "Emuera": {
+              "returncode": 0,
+              "markers": [
+                "BEFORE=77|3|0|10|20",
+                "AFTER=0|3|0|10|20|CALLS=1",
+                "DONE_LOADCHARA_HELPER"
+              ],
+              "streams": {
+                "stdout": "evidence/loadchara-original-results/streams/c805f7396f419a44d5ef1a5cf905c4a82bf88d9e61f7b8b4a33e943385ebd31a.bin",
+                "stderr": "evidence/loadchara-original-results/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+                "internal_log": "evidence/loadchara-original-results/streams/f46dc33587f1df411de6d2f1f8bcdbbb9680301d37ff3bf6f233cb6b71512982.bin"
+              },
+              "diagnostics": []
+            },
+            "PyEmuera": {
+              "returncode": 0,
+              "markers": [
+                "BEFORE=77|3|0|10|20",
+                "AFTER=0|3|0|10|20|CALLS=1",
+                "DONE_LOADCHARA_HELPER"
+              ],
+              "streams": {
+                "stdout": "evidence/loadchara-original-results/streams/c805f7396f419a44d5ef1a5cf905c4a82bf88d9e61f7b8b4a33e943385ebd31a.bin",
+                "stderr": "evidence/loadchara-original-results/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+                "internal_log": "evidence/loadchara-original-results/streams/f46dc33587f1df411de6d2f1f8bcdbbb9680301d37ff3bf6f233cb6b71512982.bin"
+              },
+              "diagnostics": []
+            }
+          }
+        },
+        "filename_helper_result_order": {
+          "native": [
+            "Now Loading...",
+            "BEFORE=77|3|0|10|20",
+            "AFTER=0|3|0|10|20|CALLS=1|SEEN_RESULT=77",
+            "DONE_LOADCHARA_ORDER"
+          ],
+          "public_3_0": [
+            "Now Loading...",
+            "BEFORE=77|3|0|10|20",
+            "AFTER=0|3|0|10|20|CALLS=1|SEEN_RESULT=77",
+            "DONE_LOADCHARA_ORDER"
+          ],
+          "candidate_layouts": {
+            "Emuera": {
+              "returncode": 0,
+              "markers": [
+                "BEFORE=77|3|0|10|20",
+                "AFTER=0|3|0|10|20|CALLS=1|SEEN_RESULT=77",
+                "DONE_LOADCHARA_ORDER"
+              ],
+              "streams": {
+                "stdout": "evidence/loadchara-original-results/streams/cba32c047f1ae5813a25f8130c2163ab3f94a3823a86691d28fbc4610759bc6e.bin",
+                "stderr": "evidence/loadchara-original-results/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+                "internal_log": "evidence/loadchara-original-results/streams/eda9e70b1c84b070bab7aee2f433219c6b6a179c7dbe5fc60a42ca5aee4986a7.bin"
+              },
+              "diagnostics": []
+            },
+            "PyEmuera": {
+              "returncode": 0,
+              "markers": [
+                "BEFORE=77|3|0|10|20",
+                "AFTER=0|3|0|10|20|CALLS=1|SEEN_RESULT=77",
+                "DONE_LOADCHARA_ORDER"
+              ],
+              "streams": {
+                "stdout": "evidence/loadchara-original-results/streams/cba32c047f1ae5813a25f8130c2163ab3f94a3823a86691d28fbc4610759bc6e.bin",
+                "stderr": "evidence/loadchara-original-results/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+                "internal_log": "evidence/loadchara-original-results/streams/eda9e70b1c84b070bab7aee2f433219c6b6a179c7dbe5fc60a42ca5aee4986a7.bin"
+              },
+              "diagnostics": []
+            }
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/ERB/SEARCHBOUND01.ERB",
+          "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0",
+          "bytes": 266,
+          "label": "corrupt__Emuera: ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/csv/CHARA0.CSV",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+          "bytes": 33,
+          "label": "corrupt__Emuera: csv/CHARA0.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/csv/CHARA10.CSV",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+          "bytes": 36,
+          "label": "corrupt__Emuera: csv/CHARA10.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/csv/CHARA20.CSV",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+          "bytes": 36,
+          "label": "corrupt__Emuera: csv/CHARA20.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/csv/GAMEBASE.CSV",
+          "sha256": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+          "bytes": 30,
+          "label": "corrupt__Emuera: csv/GAMEBASE.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/dat/chara_loadchara-boundary.dat",
+          "sha256": "d1987e2cd254ed16105cf90ba297a3ae43a11e36f6d8956eeea8c8e8513603d6",
+          "bytes": 563,
+          "label": "corrupt__Emuera: dat/chara_loadchara-boundary.dat"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "corrupt__Emuera: emuera.config"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/.pyemuera/character-data/chara_loadchara-boundary.dat",
+          "sha256": "d7e1e77d17b21326a138a822b1d8ed16ae4d7c8950b5d3dd6b17f7bdef2359f0",
+          "bytes": 605,
+          "label": "corrupt__PyEmuera: .pyemuera/character-data/chara_loadchara-boundary.dat"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0",
+          "bytes": 266,
+          "label": "corrupt__PyEmuera: ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/csv/CHARA0.CSV",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+          "bytes": 33,
+          "label": "corrupt__PyEmuera: csv/CHARA0.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/csv/CHARA10.CSV",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+          "bytes": 36,
+          "label": "corrupt__PyEmuera: csv/CHARA10.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/csv/CHARA20.CSV",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+          "bytes": 36,
+          "label": "corrupt__PyEmuera: csv/CHARA20.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/csv/GAMEBASE.CSV",
+          "sha256": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+          "bytes": 30,
+          "label": "corrupt__PyEmuera: csv/GAMEBASE.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "corrupt__PyEmuera: emuera.config"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/ERB/SEARCHBOUND01.ERB",
+          "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0",
+          "bytes": 266,
+          "label": "identity_mismatch__Emuera: ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/csv/CHARA0.CSV",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+          "bytes": 33,
+          "label": "identity_mismatch__Emuera: csv/CHARA0.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/csv/CHARA10.CSV",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+          "bytes": 36,
+          "label": "identity_mismatch__Emuera: csv/CHARA10.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/csv/CHARA20.CSV",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+          "bytes": 36,
+          "label": "identity_mismatch__Emuera: csv/CHARA20.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/csv/GAMEBASE.CSV",
+          "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f",
+          "bytes": 30,
+          "label": "identity_mismatch__Emuera: csv/GAMEBASE.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/dat/chara_loadchara-boundary.dat",
+          "sha256": "9290979141fae446213fda93c11272025624e15b5330675b3211ef371a820e70",
+          "bytes": 563,
+          "label": "identity_mismatch__Emuera: dat/chara_loadchara-boundary.dat"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "identity_mismatch__Emuera: emuera.config"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/.pyemuera/character-data/chara_loadchara-boundary.dat",
+          "sha256": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981",
+          "bytes": 605,
+          "label": "identity_mismatch__PyEmuera: .pyemuera/character-data/chara_loadchara-boundary.dat"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0",
+          "bytes": 266,
+          "label": "identity_mismatch__PyEmuera: ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/csv/CHARA0.CSV",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+          "bytes": 33,
+          "label": "identity_mismatch__PyEmuera: csv/CHARA0.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/csv/CHARA10.CSV",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+          "bytes": 36,
+          "label": "identity_mismatch__PyEmuera: csv/CHARA10.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/csv/CHARA20.CSV",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+          "bytes": 36,
+          "label": "identity_mismatch__PyEmuera: csv/CHARA20.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/csv/GAMEBASE.CSV",
+          "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f",
+          "bytes": 30,
+          "label": "identity_mismatch__PyEmuera: csv/GAMEBASE.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "identity_mismatch__PyEmuera: emuera.config"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/ERB/SEARCHBOUND01.ERB",
+          "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0",
+          "bytes": 266,
+          "label": "version_mismatch__Emuera: ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/csv/CHARA0.CSV",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+          "bytes": 33,
+          "label": "version_mismatch__Emuera: csv/CHARA0.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/csv/CHARA10.CSV",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+          "bytes": 36,
+          "label": "version_mismatch__Emuera: csv/CHARA10.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/csv/CHARA20.CSV",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+          "bytes": 36,
+          "label": "version_mismatch__Emuera: csv/CHARA20.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/csv/GAMEBASE.CSV",
+          "sha256": "a823956dc4d08c1f08ce7ea9097b36f1ffef6b3111a610878d65a6159e0c2546",
+          "bytes": 57,
+          "label": "version_mismatch__Emuera: csv/GAMEBASE.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/dat/chara_loadchara-boundary.dat",
+          "sha256": "9290979141fae446213fda93c11272025624e15b5330675b3211ef371a820e70",
+          "bytes": 563,
+          "label": "version_mismatch__Emuera: dat/chara_loadchara-boundary.dat"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "version_mismatch__Emuera: emuera.config"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/.pyemuera/character-data/chara_loadchara-boundary.dat",
+          "sha256": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981",
+          "bytes": 605,
+          "label": "version_mismatch__PyEmuera: .pyemuera/character-data/chara_loadchara-boundary.dat"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0",
+          "bytes": 266,
+          "label": "version_mismatch__PyEmuera: ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/csv/CHARA0.CSV",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+          "bytes": 33,
+          "label": "version_mismatch__PyEmuera: csv/CHARA0.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/csv/CHARA10.CSV",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+          "bytes": 36,
+          "label": "version_mismatch__PyEmuera: csv/CHARA10.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/csv/CHARA20.CSV",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+          "bytes": 36,
+          "label": "version_mismatch__PyEmuera: csv/CHARA20.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/csv/GAMEBASE.CSV",
+          "sha256": "a823956dc4d08c1f08ce7ea9097b36f1ffef6b3111a610878d65a6159e0c2546",
+          "bytes": 57,
+          "label": "version_mismatch__PyEmuera: csv/GAMEBASE.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "version_mismatch__PyEmuera: emuera.config"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/ERB/SEARCHBOUND01.ERB",
+          "sha256": "93b639ea29b44ada37bd07080aa6f7050e3ee6a09b475baeeb13514b332391cc",
+          "bytes": 353,
+          "label": "filename_helper__Emuera: ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/csv/CHARA0.CSV",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+          "bytes": 33,
+          "label": "filename_helper__Emuera: csv/CHARA0.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/csv/CHARA10.CSV",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+          "bytes": 36,
+          "label": "filename_helper__Emuera: csv/CHARA10.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/csv/CHARA20.CSV",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+          "bytes": 36,
+          "label": "filename_helper__Emuera: csv/CHARA20.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/csv/GAMEBASE.CSV",
+          "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f",
+          "bytes": 30,
+          "label": "filename_helper__Emuera: csv/GAMEBASE.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/dat/chara_loadchara-boundary.dat",
+          "sha256": "9290979141fae446213fda93c11272025624e15b5330675b3211ef371a820e70",
+          "bytes": 563,
+          "label": "filename_helper__Emuera: dat/chara_loadchara-boundary.dat"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "filename_helper__Emuera: emuera.config"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/.pyemuera/character-data/chara_loadchara-boundary.dat",
+          "sha256": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981",
+          "bytes": 605,
+          "label": "filename_helper__PyEmuera: .pyemuera/character-data/chara_loadchara-boundary.dat"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "sha256": "93b639ea29b44ada37bd07080aa6f7050e3ee6a09b475baeeb13514b332391cc",
+          "bytes": 353,
+          "label": "filename_helper__PyEmuera: ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/csv/CHARA0.CSV",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+          "bytes": 33,
+          "label": "filename_helper__PyEmuera: csv/CHARA0.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/csv/CHARA10.CSV",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+          "bytes": 36,
+          "label": "filename_helper__PyEmuera: csv/CHARA10.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/csv/CHARA20.CSV",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+          "bytes": 36,
+          "label": "filename_helper__PyEmuera: csv/CHARA20.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/csv/GAMEBASE.CSV",
+          "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f",
+          "bytes": 30,
+          "label": "filename_helper__PyEmuera: csv/GAMEBASE.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "filename_helper__PyEmuera: emuera.config"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/ERB/SEARCHBOUND01.ERB",
+          "sha256": "490ba830237702b6867234558b0501df738ae9e93c3fa4c890386aadc5cdd44f",
+          "bytes": 406,
+          "label": "filename_helper_result_order__Emuera: ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/csv/CHARA0.CSV",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+          "bytes": 33,
+          "label": "filename_helper_result_order__Emuera: csv/CHARA0.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/csv/CHARA10.CSV",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+          "bytes": 36,
+          "label": "filename_helper_result_order__Emuera: csv/CHARA10.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/csv/CHARA20.CSV",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+          "bytes": 36,
+          "label": "filename_helper_result_order__Emuera: csv/CHARA20.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/csv/GAMEBASE.CSV",
+          "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f",
+          "bytes": 30,
+          "label": "filename_helper_result_order__Emuera: csv/GAMEBASE.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/dat/chara_loadchara-boundary.dat",
+          "sha256": "9290979141fae446213fda93c11272025624e15b5330675b3211ef371a820e70",
+          "bytes": 563,
+          "label": "filename_helper_result_order__Emuera: dat/chara_loadchara-boundary.dat"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "filename_helper_result_order__Emuera: emuera.config"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/.pyemuera/character-data/chara_loadchara-boundary.dat",
+          "sha256": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981",
+          "bytes": 605,
+          "label": "filename_helper_result_order__PyEmuera: .pyemuera/character-data/chara_loadchara-boundary.dat"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "sha256": "490ba830237702b6867234558b0501df738ae9e93c3fa4c890386aadc5cdd44f",
+          "bytes": 406,
+          "label": "filename_helper_result_order__PyEmuera: ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/csv/CHARA0.CSV",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+          "bytes": 33,
+          "label": "filename_helper_result_order__PyEmuera: csv/CHARA0.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/csv/CHARA10.CSV",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+          "bytes": 36,
+          "label": "filename_helper_result_order__PyEmuera: csv/CHARA10.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/csv/CHARA20.CSV",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+          "bytes": 36,
+          "label": "filename_helper_result_order__PyEmuera: csv/CHARA20.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/csv/GAMEBASE.CSV",
+          "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f",
+          "bytes": 30,
+          "label": "filename_helper_result_order__PyEmuera: csv/GAMEBASE.CSV"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "filename_helper_result_order__PyEmuera: emuera.config"
+        },
+        {
+          "path": "evidence/priority-savevar-corrupt-readback-20261124/assets/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/output/Emuera-emuera.log",
+          "sha256": "dbab7669fea0ab16d254172930c3639144c1bfda7c52089455a2cd6c8b53fd96",
+          "bytes": 846,
+          "label": "corrupt: native original log"
+        },
+        {
+          "path": "evidence/priority-savevar-corrupt-readback-20261124/assets/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/output/PyEmuera-3.0.0-emuera.log",
+          "sha256": "12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694",
+          "bytes": 164,
+          "label": "corrupt: public_3_0 original log"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/verified.stdout.bin",
+          "sha256": "a9faa73014fe54d4ad4b97d4745ca95d4b767cbfdddd79f379dc14d0c9b642d3",
+          "bytes": 139,
+          "label": "corrupt: 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/loadchara-original-results/streams/53d0926360e722ecacbd7b1a4a32eb0d7a16a94e47941da1520c79464dbe9962.bin",
+          "sha256": "53d0926360e722ecacbd7b1a4a32eb0d7a16a94e47941da1520c79464dbe9962",
+          "bytes": 37,
+          "label": "corrupt/Emuera: stdout"
+        },
+        {
+          "path": "evidence/loadchara-original-results/streams/509e6f0d2fe0e59872c0a62bdebbdb29c67f7e070f1a11a065e70d0cbcb1c902.bin",
+          "sha256": "509e6f0d2fe0e59872c0a62bdebbdb29c67f7e070f1a11a065e70d0cbcb1c902",
+          "bytes": 116,
+          "label": "corrupt/Emuera: stderr"
+        },
+        {
+          "path": "evidence/priority-savevar-corrupt-readback-20261124/assets/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/output/Emuera-emuera.log",
+          "sha256": "12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694",
+          "bytes": 164,
+          "label": "identity_mismatch: native original log"
+        },
+        {
+          "path": "evidence/priority-savevar-corrupt-readback-20261124/assets/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/output/PyEmuera-3.0.0-emuera.log",
+          "sha256": "12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694",
+          "bytes": 164,
+          "label": "identity_mismatch: public_3_0 original log"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/verified.stdout.bin",
+          "sha256": "a9faa73014fe54d4ad4b97d4745ca95d4b767cbfdddd79f379dc14d0c9b642d3",
+          "bytes": 139,
+          "label": "identity_mismatch: 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/loadchara-original-results/streams/35e388844488c4c3a9e99fbc472e98e28ac7e33ebb00d9701ff429e16d2124b7.bin",
+          "sha256": "35e388844488c4c3a9e99fbc472e98e28ac7e33ebb00d9701ff429e16d2124b7",
+          "bytes": 159,
+          "label": "identity_mismatch/Emuera: stdout"
+        },
+        {
+          "path": "evidence/loadchara-original-results/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "identity_mismatch/Emuera: stderr"
+        },
+        {
+          "path": "evidence/loadchara-original-results/streams/12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694.bin",
+          "sha256": "12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694",
+          "bytes": 164,
+          "label": "identity_mismatch/Emuera: internal_log"
+        },
+        {
+          "path": "evidence/priority-savevar-corrupt-readback-20261124/assets/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/output/Emuera-emuera.log",
+          "sha256": "12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694",
+          "bytes": 164,
+          "label": "version_mismatch: native original log"
+        },
+        {
+          "path": "evidence/priority-savevar-corrupt-readback-20261124/assets/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/output/PyEmuera-3.0.0-emuera.log",
+          "sha256": "12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694",
+          "bytes": 164,
+          "label": "version_mismatch: public_3_0 original log"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/verified.stdout.bin",
+          "sha256": "a9faa73014fe54d4ad4b97d4745ca95d4b767cbfdddd79f379dc14d0c9b642d3",
+          "bytes": 139,
+          "label": "version_mismatch: 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-savevar-corrupt-readback-20261124/assets/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/output/Emuera-emuera.log",
+          "sha256": "f46dc33587f1df411de6d2f1f8bcdbbb9680301d37ff3bf6f233cb6b71512982",
+          "bytes": 176,
+          "label": "filename_helper: native original log"
+        },
+        {
+          "path": "evidence/priority-savevar-corrupt-readback-20261124/assets/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/output/PyEmuera-3.0.0-emuera.log",
+          "sha256": "f46dc33587f1df411de6d2f1f8bcdbbb9680301d37ff3bf6f233cb6b71512982",
+          "bytes": 176,
+          "label": "filename_helper: public_3_0 original log"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/verified.stdout.bin",
+          "sha256": "728e1bb37479826aeb6ee5d7605a29c1abd80c9a13107d95bbd0e75c36f04aa1",
+          "bytes": 145,
+          "label": "filename_helper: 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/loadchara-original-results/streams/c805f7396f419a44d5ef1a5cf905c4a82bf88d9e61f7b8b4a33e943385ebd31a.bin",
+          "sha256": "c805f7396f419a44d5ef1a5cf905c4a82bf88d9e61f7b8b4a33e943385ebd31a",
+          "bytes": 165,
+          "label": "filename_helper/Emuera: stdout"
+        },
+        {
+          "path": "evidence/loadchara-original-results/streams/f46dc33587f1df411de6d2f1f8bcdbbb9680301d37ff3bf6f233cb6b71512982.bin",
+          "sha256": "f46dc33587f1df411de6d2f1f8bcdbbb9680301d37ff3bf6f233cb6b71512982",
+          "bytes": 176,
+          "label": "filename_helper/Emuera: internal_log"
+        },
+        {
+          "path": "evidence/priority-savevar-corrupt-readback-20261124/assets/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/output/Emuera-emuera.log",
+          "sha256": "eda9e70b1c84b070bab7aee2f433219c6b6a179c7dbe5fc60a42ca5aee4986a7",
+          "bytes": 204,
+          "label": "filename_helper_result_order: native original log"
+        },
+        {
+          "path": "evidence/priority-savevar-corrupt-readback-20261124/assets/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/output/PyEmuera-3.0.0-emuera.log",
+          "sha256": "eda9e70b1c84b070bab7aee2f433219c6b6a179c7dbe5fc60a42ca5aee4986a7",
+          "bytes": 204,
+          "label": "filename_helper_result_order: public_3_0 original log"
+        },
+        {
+          "path": "evidence/priority-multi-condition-inputs-176/LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/verified.stdout.bin",
+          "sha256": "18e2c9cb8815c63a88d1b95cdf5e70fcb2a8e93978a0704e2294c7511e63e4a6",
+          "bytes": 159,
+          "label": "filename_helper_result_order: 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/loadchara-original-results/streams/cba32c047f1ae5813a25f8130c2163ab3f94a3823a86691d28fbc4610759bc6e.bin",
+          "sha256": "cba32c047f1ae5813a25f8130c2163ab3f94a3823a86691d28fbc4610759bc6e",
+          "bytes": 179,
+          "label": "filename_helper_result_order/Emuera: stdout"
+        },
+        {
+          "path": "evidence/loadchara-original-results/streams/eda9e70b1c84b070bab7aee2f433219c6b6a179c7dbe5fc60a42ca5aee4986a7.bin",
+          "sha256": "eda9e70b1c84b070bab7aee2f433219c6b6a179c7dbe5fc60a42ca5aee4986a7",
+          "bytes": 204,
+          "label": "filename_helper_result_order/Emuera: internal_log"
+        }
+      ],
+      "preview": "corrupt\nBEFORE=77|3|0|10|20\nERB/SEARCHBOUND01.ERB:7: E_SAVE_FORMAT: ファイルデータ型異常\nidentity_mismatch\nBEFORE=77|3|0|10|20\nAFTER=0|3|0|10|20\nDONE_LOADCHARA_BOUNDARY\nversion_mismatch\nBEFORE=77|3|0|10|20\nAFTER=0|3|0|10|20\nDONE_LOADCHARA_BOUNDARY\nfilename_helper\nBEFORE=77|3|0|10|20\nAFTER=0|3|0|10|20|CALLS=1\nDONE_LOADCHARA_HELPER\nfilename_helper_result_order\nBEFORE=77|3|0|10|20\nAFTER=0|3|0|10|20|CALLS=1|SEEN_RESULT=77\nDONE_LOADCHARA_ORDER"
+    }
+  },
+  "candidate_pyz_sha256": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff",
+  "candidate_processes": 10,
+  "scope": "Archived Native and public 3.0.0 observations and new candidate-only replays of the ten input layouts."
+}

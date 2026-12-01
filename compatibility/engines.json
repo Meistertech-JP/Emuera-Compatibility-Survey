@@ -1,0 +1,128 @@
+{
+  "schema": "emuera-compatibility-engines/1",
+  "purpose": "Canonical engine identity for version-specific comparison/run rows. Engine is the grouping string used by compatibility/runs.jsonl; engine_sha256 plus engine_label distinguish individual builds.",
+  "engines": [
+    {
+      "engine": "Emuera1824+v24",
+      "kind": "native",
+      "builds": [
+        {
+          "sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "labels": [
+            "native",
+            "Native",
+            "Emuera1824+v24"
+          ],
+          "grounding": [
+            "manifests/environment.json native.sha256"
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "PyEmuera 3.0.0",
+      "kind": "pyemuera",
+      "builds": [
+        {
+          "sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "labels": [
+            "public",
+            "release",
+            "3.0.0",
+            "PyEmuera-3.0.0"
+          ],
+          "grounding": [
+            "manifests/environment.json comparison_engine.sha256"
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "PyEmuera 3.1.0.dev1",
+      "kind": "pyemuera",
+      "note": "Development audit candidate family published in the survey. Builds are grouped under this engine string and stay distinguishable by engine_sha256; some builds are labeled only candidate/current/development build in their sources.",
+      "builds": [
+        {
+          "sha256": "3db83247711c749795022a324c2d2237a882604450758be67b4cffd7f7c1b10b",
+          "labels": [
+            "candidate",
+            "current",
+            "3.1.0.dev1",
+            "PyEmuera-3.1.0"
+          ],
+          "grounding": [
+            "evidence/current-three-engine/index.json engine_sha256.candidate",
+            "evidence/case289-current-03/index.json cases/*/runs/3.1.0.dev1/engine_sha256",
+            "evidence/active-key-current-04/index.json engine_sha256.3.1.0.dev1"
+          ]
+        },
+        {
+          "sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "labels": [
+            "candidate",
+            "current"
+          ],
+          "grounding": [
+            "evidence/scoped-cli-current-103/README.md current 3.1.0.dev1",
+            "evidence/array-range-current-20/README.md development build 3.1.0.dev1",
+            "evidence/shared-cli-current-93/README.md current 3.1.0.dev1 candidate"
+          ]
+        },
+        {
+          "sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+          "labels": [
+            "3.1.0.dev1"
+          ],
+          "grounding": [
+            "evidence/case289-exact-replays-188/index.json cases/*/replay_versions/3.1.0.dev1/engine_sha256",
+            "evidence/case289-native-postfatal-followup/index.json cases/*/pyemuera/3.1.0.dev1/engine_sha256"
+          ]
+        },
+        {
+          "sha256": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff",
+          "labels": [
+            "candidate",
+            "development build c038bb81"
+          ],
+          "grounding": [
+            "evidence/case289-current-pyz/index.json candidate_pyz_sha256",
+            "evidence/alternate-evidence-replays-current/README.md development build c038bb81 with case previews labeled PyEmuera 3.1.0.dev1",
+            "evidence/direct-conditions-and-bounded-routes/README.md development build c038bb81"
+          ]
+        },
+        {
+          "sha256": "3e96fb8a7a532f3b85cdfae949baf186dd9f4ce50264b8e4746eaf6f799c2741",
+          "labels": [
+            "candidate"
+          ],
+          "grounding": [
+            "evidence/case-condition-comparisons/cases/PRINTDB15.json engines.candidate",
+            "evidence/case-condition-comparisons/cases/PRINTVKLC15.json engines.candidate"
+          ]
+        },
+        {
+          "sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+          "labels": [
+            "current-5ab5",
+            "candidate_5ab5",
+            "5ab5"
+          ],
+          "grounding": [
+            "evidence/case-condition-comparisons review observation values engine_sha256; build id 5ab5 (no in-repo version label beyond the review side names)"
+          ]
+        },
+        {
+          "sha256": "f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5",
+          "labels": [
+            "f034",
+            "PyEmuera 3.1.0.dev1"
+          ],
+          "grounding": [
+            "compatibility/loadglobal-truncation-f034.json engine_sha256",
+            "evidence/boundary-observations/req1539/header-corruption/readback.json engines.f034"
+          ]
+        }
+      ]
+    }
+  ]
+}

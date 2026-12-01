@@ -1,0 +1,77 @@
+{
+  "case_id": "FONTCLIENT223_client-command",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "862a0db148d5e6d3689823563d5b8e77775ffbfca16ac370109b43235b70df01",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/original_observations/FONTCLIENT223_client-command",
+        "value": {
+          "native": [
+            [
+              "width=760",
+              "height=461",
+              "width_repeat=760",
+              "height_repeat=461"
+            ],
+            [
+              "width=760",
+              "height=461",
+              "width_repeat=760",
+              "height_repeat=461"
+            ]
+          ],
+          "historical_verdict": "different_scoped",
+          "original_scope": "client-command: PUBLIC_E_LOAD_FORMAT_ONLY_NO_SEMANTIC_CREDIT. Native MainPicBox query returns760x461 in this environment. Public numeric value unavailable; unrelated subsequent labels do not receive coverage."
+        }
+      },
+      {
+        "source_pointer": "/replays/client-command~13.0.0",
+        "value": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "returncode": 1,
+          "files": {
+            "stdout": "replay/client-command/3.0.0/stdout.bin",
+            "stderr": "replay/client-command/3.0.0/stderr.bin"
+          },
+          "transport": "redirected stdin/out; no user input, foreground console or physical event injection"
+        }
+      },
+      {
+        "source_pointer": "/replays/client-command~15ab5",
+        "value": {
+          "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+          "returncode": 1,
+          "files": {
+            "stdout": "replay/client-command/5ab5/stdout.bin",
+            "stderr": "replay/client-command/5ab5/stderr.bin"
+          },
+          "transport": "redirected stdin/out; no user input, foreground console or physical event injection"
+        }
+      },
+      {
+        "source_pointer": "/readback/FONTCLIENT223_client-command",
+        "value": {
+          "scope": "Each engine reports its own drawing area. The CLI result was checked against the Win32 console rectangle.",
+          "actual_output_markers": [
+            "Emuera: {'width': 760, 'height': 461, 'width_repeat': 760, 'height_repeat': 461}",
+            "PyEmuera 3.0.0: E_LOAD, before dimension lookup",
+            "PyEmuera 3.1.0.dev1: {'width': 640, 'height': 450, 'width_repeat': 640, 'height_repeat': 450}"
+          ],
+          "cli_console_rect": [
+            0,
+            0,
+            640,
+            450
+          ],
+          "candidate_pyz_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05"
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

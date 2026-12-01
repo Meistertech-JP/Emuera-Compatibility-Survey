@@ -1,0 +1,122 @@
+{
+  "case_id": "COLORORDER02",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "4fc134fb9add5af582a7dd2cdecdad1743e5530dc6656cd745bbd4fe0b77fb99"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE",
+      "MAIN.ERBの3行目でエラーが発生しました:Emuera1824+v24",
+      "A=COLOR_FROMRGB(1,256,ZZ_VALUE())",
+      "エラー内容：第２引数が0から255の範囲外です",
+      "現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "archived_inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/expression-boundary-original-historical/inputs/0216ec88296be8edded786cb9bd59939d57f13204b277d8de74181f1a6e2de31/MAIN.ERB",
+        "sha256": "0216ec88296be8edded786cb9bd59939d57f13204b277d8de74181f1a6e2de31"
+      },
+      "emuera.config": {
+        "path": "evidence/expression-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "input-tape.txt": {
+        "path": "evidence/expression-boundary-original-historical/inputs/13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354/input-tape.txt",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/expression-boundary-original-historical/COLORORDER02/native.log",
+        "sha256": "72756240cf66db1331078cdaab1465809458adb0c161018d256f32d560d7170d",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/expression-boundary-original-historical/COLORORDER02/stdout.bin",
+        "sha256": "d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/expression-boundary-original-historical/COLORORDER02/stderr.bin",
+        "sha256": "a72ecc1989173edc1cb7bcce4a5ac3ffe0fe13364f2d89471685503262e00c00",
+        "encoding": "cp932"
+      }
+    },
+    "scope": "With component 2 set to 256, only PyEmuera 3.0.0 emits the third-argument side-effect marker.",
+    "native_observation_kind": "archived_native_log",
+    "native_natural_exit_observed": false,
+    "source_index": {
+      "path": "evidence/expression-boundary-original-historical/index.json",
+      "sha256": "51199cdf16be9fe5347e2baee0725d70d64ef7a991971a0e1c2072b108173733"
+    },
+    "replay_inputs": {
+      "paths": [
+        "ERB/MAIN.ERB"
+      ],
+      "arguments": [
+        "."
+      ],
+      "python_flags": [],
+      "stdin_hex": "300d0a"
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_matches_native": false,
+        "stdout_lines": [
+          "Now Loading...",
+          "BEFORE",
+          "VALUE_EVAL"
+        ],
+        "stderr_lines": [
+          "ERB/MAIN.ERB:3: E_ARGUMENT: RGB component outside 0..255",
+          "  at @SYSTEM_TITLE ERB/MAIN.ERB:3"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2.bin",
+            "sha256": "d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2",
+            "size": 36
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/a72ecc1989173edc1cb7bcce4a5ac3ffe0fe13364f2d89471685503262e00c00.bin",
+            "sha256": "a72ecc1989173edc1cb7bcce4a5ac3ffe0fe13364f2d89471685503262e00c00",
+            "size": 93
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_matches_native": true,
+        "stdout_lines": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "stderr_lines": [
+          "ERB/MAIN.ERB:3: E_ARGUMENT: 第２引数が0から255の範囲外です",
+          "  at @SYSTEM_TITLE ERB/MAIN.ERB:3"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "size": 24
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/46b65751bd1d26d528614217024506e115f013a99f54064c6b4a56fcf8dcc4f2.bin",
+            "sha256": "46b65751bd1d26d528614217024506e115f013a99f54064c6b4a56fcf8dcc4f2",
+            "size": 95
+          }
+        }
+      }
+    }
+  }
+}

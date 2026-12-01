@@ -1,0 +1,239 @@
+{
+  "cases": [
+    {
+      "case_id": "ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113",
+      "fixture": {
+        "path": "ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/ERB/SEARCHBOUND01.ERB",
+        "sha256": "26f6d974fea09e122f2c885f471fb81c1389daa94c041d7abcbb6f7d79094ab8",
+        "encoding": "cp932"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL CASE ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE",
+        "CALL ADD_OUTSIDE",
+        "PRINTFORML POSTCALL N={CHARANUM}",
+        "PRINTL DONE",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ADD_OUTSIDE",
+        "PRINTL HELPER BEFORE",
+        "ADDDEFCHARA",
+        "PRINTFORML HELPER AFTER N={CHARANUM}",
+        "RETURN"
+      ],
+      "additional_inputs": {
+        "csv/CHARA0.CSV": {
+          "path": "ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/csv/CHARA0.CSV",
+          "sha256": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+          "encoding": "cp932"
+        },
+        "csv/CHARA10.CSV": {
+          "path": "ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/csv/CHARA10.CSV",
+          "sha256": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+          "encoding": "cp932"
+        },
+        "csv/GAMEBASE.CSV": {
+          "path": "ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/csv/GAMEBASE.CSV",
+          "sha256": "465d684138a679b8f30dccfa2795694a02e42357a3cf648bb3e5a71083ecd241",
+          "encoding": "cp932"
+        },
+        "emuera.config": {
+          "path": "ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "encoding": "cp932"
+        }
+      },
+      "summary_ja": "@ADD_OUTSIDE内の10行目で停止。本家は関数宣言の8行目、公開版はエラーの10行目をスタックに表示。呼出元は両者とも3行目。 本家の自然終了とエラー後の状態は未観測。",
+      "summary_en": "Both stop at line 10 in @ADD_OUTSIDE. The Native stack identifies the declaration at line 8, while public 3.0.0 identifies the fault at line 10. Both identify the caller at line 3. Native natural exit and post-error state were unobserved.",
+      "outputs": [
+        {
+          "path": "ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/native-01-native_log.txt",
+          "sha256": "a20f6f28cdcf5efe80ce5b96f6f434db3b65b0b42dfacaa92e8604fe3ba468ea",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/native-02-native_log.txt",
+          "sha256": "a20f6f28cdcf5efe80ce5b96f6f434db3b65b0b42dfacaa92e8604fe3ba468ea",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/public-stdout.txt",
+          "sha256": "de8dc6d6660509cee93c80d0c5d679b9fdeed8e4552a0c40e04684972802a44c",
+          "encoding": "cp932",
+          "mode": "public",
+          "role": "stdout"
+        },
+        {
+          "path": "ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/public-stderr.txt",
+          "sha256": "6f5567aba47df9a1b5a1620992ecee6111ab672caca1780bfed6009c807618f1",
+          "encoding": "cp932",
+          "mode": "public",
+          "role": "stderr"
+        }
+      ]
+    },
+    {
+      "case_id": "ADDSPCHARA_NOARGS_20261114",
+      "fixture": {
+        "path": "ADDSPCHARA_NOARGS_20261114/ERB/SEARCHBOUND01.ERB",
+        "sha256": "8b65051f7248c2d154f03806f1a8ee52704ba2201cc256a58b484d40f0beaa79",
+        "encoding": "cp932"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL CASE ADDSPCHARA_NOARGS_20261114",
+        "PRINTFORML BEFORE N={CHARANUM}",
+        "ADDSPCHARA",
+        "PRINTFORML AFTER N={CHARANUM}",
+        "PRINTL DONE_ADDSPCHARA_NOARGS",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "additional_inputs": {
+        "csv/CHARA0.CSV": {
+          "path": "ADDSPCHARA_NOARGS_20261114/csv/CHARA0.CSV",
+          "sha256": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+          "encoding": "cp932"
+        },
+        "csv/CHARA10.CSV": {
+          "path": "ADDSPCHARA_NOARGS_20261114/csv/CHARA10.CSV",
+          "sha256": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+          "encoding": "cp932"
+        },
+        "csv/CHARA20.CSV": {
+          "path": "ADDSPCHARA_NOARGS_20261114/csv/CHARA20.CSV",
+          "sha256": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+          "encoding": "cp932"
+        },
+        "emuera.config": {
+          "path": "ADDSPCHARA_NOARGS_20261114/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "encoding": "cp932"
+        }
+      },
+      "summary_ja": "追加前のキャラクター数は0。引数なしで4行目に停止。本家の診断本文にはADDSPCHARA命令名があり、公開3.0.0では省略された。 本家の自然終了とエラー後の状態は未観測。",
+      "summary_en": "Zero characters before the call. Both stop at line 4 for the missing argument. The Native message names the command. Public 3.0.0 omits its name. Native natural exit and post-error state were unobserved.",
+      "outputs": [
+        {
+          "path": "ADDSPCHARA_NOARGS_20261114/native-01-native_log.txt",
+          "sha256": "a0a42fde73997175aa7a267d5d52fe649c72ea1291297002b9e82da8d0e4beda",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "ADDSPCHARA_NOARGS_20261114/native-02-native_log.txt",
+          "sha256": "a0a42fde73997175aa7a267d5d52fe649c72ea1291297002b9e82da8d0e4beda",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "ADDSPCHARA_NOARGS_20261114/public-stdout.txt",
+          "sha256": "1142ab7febe4b8eea1ad81d89e5473b23faa3cbfdc91282d4ae7b28b345ac968",
+          "encoding": "cp932",
+          "mode": "public",
+          "role": "stdout"
+        },
+        {
+          "path": "ADDSPCHARA_NOARGS_20261114/public-stderr.txt",
+          "sha256": "b8060f5b2e91fae5b8676a71e5fef0b0fedbb267b9755e96950839bed0640907",
+          "encoding": "cp932",
+          "mode": "public",
+          "role": "stderr"
+        }
+      ]
+    },
+    {
+      "case_id": "ADDSPCHARA_UNKNOWN_CSV_20261114",
+      "fixture": {
+        "path": "ADDSPCHARA_UNKNOWN_CSV_20261114/ERB/SEARCHBOUND01.ERB",
+        "sha256": "39d34fe6880bbcb496b85121d572224099270160ed59115efc8bea4ab999a966",
+        "encoding": "cp932"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL CASE ADDSPCHARA_UNKNOWN_CSV_20261114",
+        "PRINTFORML BEFORE N={CHARANUM}",
+        "ADDSPCHARA 9999",
+        "PRINTFORML AFTER N={CHARANUM}",
+        "PRINTL DONE_ADDSPCHARA_UNKNOWN",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "additional_inputs": {
+        "csv/CHARA0S0.CSV": {
+          "path": "ADDSPCHARA_UNKNOWN_CSV_20261114/csv/CHARA0S0.CSV",
+          "sha256": "32ee9eb46c1f99db012ca7b057b9211b6917ac0baf6cc1cf6a9767b26f8c564f",
+          "encoding": "cp932"
+        },
+        "csv/CHARA0S1.CSV": {
+          "path": "ADDSPCHARA_UNKNOWN_CSV_20261114/csv/CHARA0S1.CSV",
+          "sha256": "f4b20eff1431ca08c264d58b41526a4a690a3285cd793e97f09c938a76e16e6c",
+          "encoding": "cp932"
+        },
+        "csv/CHARA10S0.CSV": {
+          "path": "ADDSPCHARA_UNKNOWN_CSV_20261114/csv/CHARA10S0.CSV",
+          "sha256": "6c1b2b9736d45fdc3c86759fa3280d45479c7f430f2e7b35234fa61449bb7b77",
+          "encoding": "cp932"
+        },
+        "csv/CHARA10S1.CSV": {
+          "path": "ADDSPCHARA_UNKNOWN_CSV_20261114/csv/CHARA10S1.CSV",
+          "sha256": "a01e3f1a55c1485ad807e38ca762f6c213867839cd87a9ccd268cb7d53e2aafa",
+          "encoding": "cp932"
+        },
+        "csv/CHARA20S0.CSV": {
+          "path": "ADDSPCHARA_UNKNOWN_CSV_20261114/csv/CHARA20S0.CSV",
+          "sha256": "9afe327346f88677969f2c440620015244f2c4702ca3010218fc2bd5f1aa689e",
+          "encoding": "cp932"
+        },
+        "csv/CHARA20S1.CSV": {
+          "path": "ADDSPCHARA_UNKNOWN_CSV_20261114/csv/CHARA20S1.CSV",
+          "sha256": "0b1594989dd5d62c5300ef0fe3d86493dfcbd6679386de103dd01f7da93724d9",
+          "encoding": "cp932"
+        },
+        "emuera.config": {
+          "path": "ADDSPCHARA_UNKNOWN_CSV_20261114/emuera.config",
+          "sha256": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24",
+          "encoding": "cp932"
+        }
+      },
+      "summary_ja": "追加前のキャラクター数は0。SPキャラクターを有効にし、未定義番号9999を指定。両者とも4行目で停止し、同じ日本語の診断本文を出した。 本家の自然終了とエラー後の状態は未観測。",
+      "summary_en": "Zero characters before the call. With SP characters enabled, both stop at line 4 for undefined template 9999 with the same diagnostic message. Native natural exit and post-error state were unobserved.",
+      "outputs": [
+        {
+          "path": "ADDSPCHARA_UNKNOWN_CSV_20261114/native-01-native_log.txt",
+          "sha256": "502c4dca165fc7602be5e2ea95b5f7a4efee72453df8d815484a51cea244d555",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "ADDSPCHARA_UNKNOWN_CSV_20261114/native-02-native_log.txt",
+          "sha256": "502c4dca165fc7602be5e2ea95b5f7a4efee72453df8d815484a51cea244d555",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "ADDSPCHARA_UNKNOWN_CSV_20261114/public-stdout.txt",
+          "sha256": "eae2f5f281436f9326f5dc114a51430aea9da68fe7db1d302ae468b8b621e7a3",
+          "encoding": "cp932",
+          "mode": "public",
+          "role": "stdout"
+        },
+        {
+          "path": "ADDSPCHARA_UNKNOWN_CSV_20261114/public-stderr.txt",
+          "sha256": "ee18d216c5a935f192111cf4813ce12bd450f17cb4e93413bb05314d6f63e36e",
+          "encoding": "cp932",
+          "mode": "public",
+          "role": "stderr"
+        }
+      ]
+    }
+  ]
+}

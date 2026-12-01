@@ -1,0 +1,118 @@
+{
+  "case_id": "VARSIZE_EXPR_DIM_20261116_UNKNOWN_NAME",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": ""
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Normal returns or observed error stop and pre-stop helper events. Fatal final internal state remains unobserved.",
+    "native_output": [
+      "Now Loading...",
+      "PRE UNKNOWN_NAME CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+      "TARGET_BEFORE UNKNOWN_NAME",
+      "ARG NAME UNKNOWN_NAME N=1 M=0 O=1",
+      "ARG NAME UNKNOWN_NAME N=2 M=0 O=11"
+    ],
+    "native_stop_line": 15,
+    "native_layout_folds": 1,
+    "native_diagnostic_lines": [
+      "MAIN.ERBの15行目でエラーが発生しました:Emuera1824+v24",
+      "D:0=VARSIZE(ZZVSNAME(),ZZVSDIM())",
+      "エラー内容：VARSIZEの1番目の引数(\"ZZVS_MISSING_2\")が変数名ではありません",
+      "現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/varsize-dimensions-historical/inputs/6efa066b81759e3fc913eb3306274701c2d45f6936d25572fcf9c8c3edbc1a6f/MAIN.ERB",
+        "sha256": "6efa066b81759e3fc913eb3306274701c2d45f6936d25572fcf9c8c3edbc1a6f"
+      },
+      "ERB/VARS.ERH": {
+        "path": "evidence/varsize-dimensions-historical/inputs/fa8418d44bb95f0f37eb15295cec176ef963ac30a37bf90bf3e148003d01687d/VARS.ERH",
+        "sha256": "fa8418d44bb95f0f37eb15295cec176ef963ac30a37bf90bf3e148003d01687d"
+      },
+      "emuera.config": {
+        "path": "evidence/varsize-dimensions-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_UNKNOWN_NAME/native.log",
+        "sha256": "4a61ce9693e98e705f8fa7f0b9aa9c92636f2a72c952ec0fb5783523452d9785",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_UNKNOWN_NAME/stdout.bin",
+        "sha256": "b6f6ea0fc3b7adf521a5302e2ea0610a04ee64bde0a2cdf887bcdd55cc4cc580",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_UNKNOWN_NAME/stderr.bin",
+        "sha256": "fb60583bfd9c267db5461e2354a52aef6e77bab04ff6c04e47581fee935b1e99",
+        "encoding": "cp932"
+      }
+    },
+    "runs": {
+      "public": {
+        "exit": 1,
+        "selected_output": [
+          "Now Loading...",
+          "PRE UNKNOWN_NAME CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+          "TARGET_BEFORE UNKNOWN_NAME",
+          "ARG NAME UNKNOWN_NAME N=1 M=0 O=1",
+          "ARG DIM UNKNOWN_NAME N=1 M=1 O=12"
+        ],
+        "diagnostic": "ERB/MAIN.ERB:15: E_VARIABLE: Unknown variable ZZVS_MISSING_1",
+        "streams": {
+          "stdout.bin": {
+            "sha256": "b6f6ea0fc3b7adf521a5302e2ea0610a04ee64bde0a2cdf887bcdd55cc4cc580",
+            "path": "evidence/case-condition-comparisons/streams/b6f6ea0fc3b7adf521a5302e2ea0610a04ee64bde0a2cdf887bcdd55cc4cc580.bin"
+          },
+          "stderr.bin": {
+            "sha256": "fb60583bfd9c267db5461e2354a52aef6e77bab04ff6c04e47581fee935b1e99",
+            "path": "evidence/case-condition-comparisons/streams/fb60583bfd9c267db5461e2354a52aef6e77bab04ff6c04e47581fee935b1e99.bin"
+          },
+          "pyemuera-emuera.log": {
+            "sha256": "7f101877f44ae608b06277a836e6f588a14e047dd3b63ff5f389d2fee2e1a3c4",
+            "path": "evidence/case-condition-comparisons/streams/7f101877f44ae608b06277a836e6f588a14e047dd3b63ff5f389d2fee2e1a3c4.bin"
+          }
+        }
+      },
+      "candidate": {
+        "exit": 1,
+        "selected_output": [
+          "Now Loading...",
+          "PRE UNKNOWN_NAME CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+          "TARGET_BEFORE UNKNOWN_NAME",
+          "ARG NAME UNKNOWN_NAME N=1 M=0 O=1",
+          "ARG NAME UNKNOWN_NAME N=2 M=0 O=11"
+        ],
+        "diagnostic": "ERB/MAIN.ERB:15: E_VARIABLE: VARSIZEの1番目の引数(\"ZZVS_MISSING_2\")が変数名ではありません",
+        "streams": {
+          "stdout.bin": {
+            "sha256": "9f8f9c709bc53452d98b966d1f9903cbdab437e970e9c73960ed82e7da83ebcd",
+            "path": "evidence/case-condition-comparisons/streams/9f8f9c709bc53452d98b966d1f9903cbdab437e970e9c73960ed82e7da83ebcd.bin"
+          },
+          "stderr.bin": {
+            "sha256": "7dafea33e4a5e40083328d6a06597de417343efce587e40ced020b807ca84ebe",
+            "path": "evidence/case-condition-comparisons/streams/7dafea33e4a5e40083328d6a06597de417343efce587e40ced020b807ca84ebe.bin"
+          },
+          "pyemuera-emuera.log": {
+            "sha256": "7f101877f44ae608b06277a836e6f588a14e047dd3b63ff5f389d2fee2e1a3c4",
+            "path": "evidence/case-condition-comparisons/streams/7f101877f44ae608b06277a836e6f588a14e047dd3b63ff5f389d2fee2e1a3c4.bin"
+          }
+        }
+      }
+    }
+  }
+}

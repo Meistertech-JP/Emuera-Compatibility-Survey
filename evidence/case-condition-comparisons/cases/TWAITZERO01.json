@@ -1,0 +1,69 @@
+{
+  "case_id": "TWAITZERO01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "72c834a6d712319bda4c0beeeb69daa9a0d2275704dfbc8e71aff207e989cdd0",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/results/TWAITZERO01",
+        "value": {
+          "case": "TWAITZERO01",
+          "historical_verdict": "different_scoped",
+          "native_scope": "Original receipt records text 42 and Enter key events posted to the isolated window; identical crop after 3 seconds. The post is documented, but the original has no marker between ReadAnyKey and the zero-time Void request.",
+          "replays": {
+            "public-3.0.0": {
+              "transport": "Windows PTY with no input; separate empty-stdin CLI capture also stored",
+              "pty_exit_code": 1,
+              "stdout_sha256": "6d279949d790cfa12126f765a77ea705998b53ee015c341f19f87edfe372870c",
+              "stderr_sha256": "df032bf575d91fed268a7e56b205a84e54ba0ec6b2602d24a8053ecdc01eac05"
+            },
+            "5ab5": {
+              "transport": "Windows PTY with no input; separate empty-stdin CLI capture also stored",
+              "pty_exit_code": 1,
+              "stdout_sha256": "6d279949d790cfa12126f765a77ea705998b53ee015c341f19f87edfe372870c",
+              "stderr_sha256": "df032bf575d91fed268a7e56b205a84e54ba0ec6b2602d24a8053ecdc01eac05"
+            }
+          },
+          "comparison": "Both pins emit only BEFORE_TWAIT_ZERO then E_UNSUPPORTED (nonpositive TWAIT with input disabled would wait forever); stdout and stderr hashes match the archived public raw bytes exactly.",
+          "timing_limit": "Native crop does not show the eventual TWAIT outcome or any input event; no claim beyond the held pre-marker state."
+        }
+      },
+      {
+        "source_pointer": "/readback/TWAITZERO01",
+        "value": {
+          "scope": "Native crop does not show the eventual TWAIT outcome or any input event; no claim beyond the held pre-marker state.",
+          "actual_output_markers": [
+            "Saved Native crop shows BEFORE_TWAIT_ZERO before any post-TWAIT marker; the preserved input tape is empty.",
+            "Both pins emit only BEFORE_TWAIT_ZERO then E_UNSUPPORTED (nonpositive TWAIT with input disabled would wait forever); stdout and stderr hashes match the archived public raw bytes exactly."
+          ]
+        }
+      },
+      {
+        "source_pointer": "/runs",
+        "source_member": "comparison.json",
+        "observation_archive": "evidence/twaitzero-observation-20261117/controlled-evidence.zip",
+        "value": {
+          "scope": "Two supplementary same-duration fixtures, adding OUTPUTLOG checkpoints to the historical case. Each Native child received one targeted Enter and both were later stopped by the harness. Native 0,0 reached AFTER_TWAIT; Native 0,1 did not in the five-second observation after posting Enter. Duration 0,1 conclusions beyond this interval are source-derived.",
+          "native_markers": {
+            "0": [
+              "BEFORE_TWAIT",
+              "AFTER_TWAIT"
+            ],
+            "1": [
+              "BEFORE_TWAIT"
+            ]
+          },
+          "pyemuera_3_0_0": {
+            "0": "AFTER_TWAIT; exit 0",
+            "1": "E_UNSUPPORTED at line 4; exit 1"
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

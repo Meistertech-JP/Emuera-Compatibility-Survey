@@ -1,0 +1,115 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "TOOLTIP227_delay_negative": {
+      "historical_verdict": "matched_scoped",
+      "inputs": [
+        {
+          "file": "TOOLTIP227_delay_negative/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "40d3490e00f7461d6fbf783adc14eb4de45f9f470a2980cb0a7d5b5fc6454893",
+          "role": "original exact historical input"
+        },
+        {
+          "file": "TOOLTIP227_delay_negative/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original exact historical input"
+        }
+      ],
+      "archived_outputs": {
+        "Emuera": [
+          {
+            "file": "TOOLTIP227_delay_negative/native-01/emuera.log",
+            "sha256": "a11835c073971a59aee52e75a46a77be2321acb9ac8229a40f3fe838c18b7c91",
+            "role": "original Native OUTPUTLOG"
+          },
+          {
+            "file": "TOOLTIP227_delay_negative/native-02/emuera.log",
+            "sha256": "a11835c073971a59aee52e75a46a77be2321acb9ac8229a40f3fe838c18b7c91",
+            "role": "original Native OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "TOOLTIP227_delay_negative/py/verified.stdout.bin",
+            "sha256": "fdd27bd30a600b98958ba94948da80d572d5713a64652c1bda04a986f0935f63",
+            "role": "original PyEmuera process stdout"
+          },
+          {
+            "file": "TOOLTIP227_delay_negative/py/verified.stderr.bin",
+            "sha256": "2ceac32c3d6593451e9dc5e40558c46a9952661e5bebd2ac01a27763ae7c309e",
+            "role": "original PyEmuera process stderr"
+          }
+        ]
+      },
+      "archived_runs": {
+        "native-01": {
+          "receipt_sha256": "4dfa4458868c82b5707394ae21e79e21147cff7262c1fc330f1b0b5d78ebaec4",
+          "natural_exit_observed": false
+        },
+        "native-02": {
+          "receipt_sha256": "3a5b25d8cc63d700f05c8ae33c30468246f2bf0a552a1fa0c16445bd56c3ef98",
+          "natural_exit_observed": false
+        },
+        "py": {
+          "receipt_sha256": "ec8f14ef012b77379aa85a65a089f5b3de7e892426c47461c3e5d6823ef4f4fe",
+          "exit": 1
+        }
+      },
+      "historical_scope": "Both stop line7 with matching error body '引数の値が適切な範囲外です'; wrappers differ. Error-time helper state and GUI changes not observed.",
+      "observations": {
+        "public": {
+          "returncode": 1,
+          "started_utc": "2026-11-28T19:29:32.634819+00:00",
+          "finished_utc": "2026-11-28T19:29:33.032922+00:00",
+          "stop_line": 7,
+          "pre_fault": [
+            "Now Loading...",
+            "BEGIN227_delay_negative"
+          ],
+          "diagnostic": "ERB/SEARCHBOUND01.ERB:7: E_ARGUMENT: 引数の値が適切な範囲外です",
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/fdd27bd30a600b98958ba94948da80d572d5713a64652c1bda04a986f0935f63.bin",
+              "sha256": "fdd27bd30a600b98958ba94948da80d572d5713a64652c1bda04a986f0935f63"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/2ceac32c3d6593451e9dc5e40558c46a9952661e5bebd2ac01a27763ae7c309e.bin",
+              "sha256": "2ceac32c3d6593451e9dc5e40558c46a9952661e5bebd2ac01a27763ae7c309e"
+            }
+          }
+        },
+        "candidate": {
+          "returncode": 1,
+          "started_utc": "2026-11-28T19:29:33.033922+00:00",
+          "finished_utc": "2026-11-28T19:29:33.481988+00:00",
+          "stop_line": 7,
+          "pre_fault": [
+            "Now Loading...",
+            "BEGIN227_delay_negative"
+          ],
+          "diagnostic": "ERB/SEARCHBOUND01.ERB:7: E_ARGUMENT: 引数の値が適切な範囲外です",
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/fdd27bd30a600b98958ba94948da80d572d5713a64652c1bda04a986f0935f63.bin",
+              "sha256": "fdd27bd30a600b98958ba94948da80d572d5713a64652c1bda04a986f0935f63"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/2ceac32c3d6593451e9dc5e40558c46a9952661e5bebd2ac01a27763ae7c309e.bin",
+              "sha256": "2ceac32c3d6593451e9dc5e40558c46a9952661e5bebd2ac01a27763ae7c309e"
+            }
+          }
+        }
+      },
+      "gui_interaction": "unobserved"
+    }
+  }
+}

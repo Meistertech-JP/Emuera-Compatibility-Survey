@@ -1,0 +1,623 @@
+{
+  "cases": [
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_arity_two",
+      "fixture": {
+        "path": "SAVEVAR_PARSER_20261115_arity_two/SEARCHBOUND01.ERB",
+        "sha256": "66dbc7464b43c4cd5b83cf3c393847169a4723fd8bbd97613970831a9ce5e39c",
+        "encoding": "utf-8-sig"
+      },
+      "outputs": [
+        {
+          "path": "SAVEVAR_PARSER_20261115_arity_two/native.log",
+          "sha256": "bcbf0bd98b8694c02ab3a752a2c035092bc8f4e9cf38a64718fda1cc34cf5b9e",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_arity_two/public-stdout.txt",
+          "sha256": "53f7eaebda59bd59eac21dcaa31967b3707bf6627d47782a076137117890eec9",
+          "encoding": "utf-8",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_arity_two/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_ARITY_TWO",
+        "SAVEVAR \"case\", \"caption\"",
+        "PRINTL AFTER_ARITY_TWO",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "summary_ja": "エラー内容：SAVEVAR命令:引数が足りません。両者とも3行目で停止。公開3.0.0は SAVEVAR の未実装診断を出した。",
+      "summary_en": "Both stopped at line 3. Native reported the argument diagnostic in its log. Public 3.0.0 reported E_SOURCE_UNIMPLEMENTED."
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_filename_numeric",
+      "fixture": {
+        "path": "SAVEVAR_PARSER_20261115_filename_numeric/SEARCHBOUND01.ERB",
+        "sha256": "08281e89a2f10bcaf520b6f051c379488e1b6713a0cdf0e965b3323bcfb07c7c",
+        "encoding": "utf-8-sig"
+      },
+      "outputs": [
+        {
+          "path": "SAVEVAR_PARSER_20261115_filename_numeric/native.log",
+          "sha256": "834f182f533cb665200ac2d7b245a5f8bdc2cd569cafd936d4b662b216fce7c4",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_filename_numeric/public-stdout.txt",
+          "sha256": "e63d367d770f960eed92b0d3e3d0817edd0d80ffc193e6098a50c8c95e6812ca",
+          "encoding": "utf-8",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_filename_numeric/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_FILENAME_TYPE",
+        "SAVEVAR 17, \"caption\", ZZSV",
+        "PRINTL AFTER_FILENAME_TYPE",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "summary_ja": "エラー内容：SAVEVAR命令:第1引数の型が正しくありません。両者とも3行目で停止。公開3.0.0は SAVEVAR の未実装診断を出した。",
+      "summary_en": "Both stopped at line 3. Native reported the argument diagnostic in its log. Public 3.0.0 reported E_SOURCE_UNIMPLEMENTED."
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_caption_numeric",
+      "fixture": {
+        "path": "SAVEVAR_PARSER_20261115_caption_numeric/SEARCHBOUND01.ERB",
+        "sha256": "bc3f802e971eec14473c65d04ed04b5a30b9847449a1983398083f5d4f34c0dc",
+        "encoding": "utf-8-sig"
+      },
+      "outputs": [
+        {
+          "path": "SAVEVAR_PARSER_20261115_caption_numeric/native.log",
+          "sha256": "6ce01f47ec24d348de4511804ab74dabab932cdcdc1767c794001503a7fdcac2",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_caption_numeric/public-stdout.txt",
+          "sha256": "5c5f1de6000a62389a80f5aab8f4c3cb91e7552e9dbd04ffeaf9f835824ac0f1",
+          "encoding": "utf-8",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_caption_numeric/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_CAPTION_TYPE",
+        "SAVEVAR \"case\", 17, ZZSV",
+        "PRINTL AFTER_CAPTION_TYPE",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "summary_ja": "エラー内容：SAVEVAR命令:第2引数の型が正しくありません。両者とも3行目で停止。公開3.0.0は SAVEVAR の未実装診断を出した。",
+      "summary_en": "Both stopped at line 3. Native reported the argument diagnostic in its log. Public 3.0.0 reported E_SOURCE_UNIMPLEMENTED."
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_omitted_variable",
+      "fixture": {
+        "path": "SAVEVAR_PARSER_20261115_omitted_variable/SEARCHBOUND01.ERB",
+        "sha256": "3a1e2f685d2b5a298d56bca8cf06ef9b37547b0257277cbab8ce38b394ac8fd4",
+        "encoding": "utf-8-sig"
+      },
+      "outputs": [
+        {
+          "path": "SAVEVAR_PARSER_20261115_omitted_variable/native.log",
+          "sha256": "cce584198cba85f3916906ad681e7164381e6bb413d6c8832cf084b9a68c2044",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_omitted_variable/public-stdout.txt",
+          "sha256": "d6e863a810d2335928bc2f94a9088853e3cbc6b20ccb777c3326fab32e78d9bf",
+          "encoding": "utf-8",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_omitted_variable/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_OMITTED_VAR",
+        "SAVEVAR \"case\", \"caption\",, ZZSV",
+        "PRINTL AFTER_OMITTED_VAR",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "summary_ja": "エラー内容：SAVEVAR命令:第3引数を認識できません。両者とも3行目で停止。公開3.0.0は SAVEVAR の未実装診断を出した。",
+      "summary_en": "Both stopped at line 3. Native reported the argument diagnostic in its log. Public 3.0.0 reported E_SOURCE_UNIMPLEMENTED."
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_expression_variable",
+      "fixture": {
+        "path": "SAVEVAR_PARSER_20261115_expression_variable/SEARCHBOUND01.ERB",
+        "sha256": "f4c9522c7dcf7446a1738f41c2fb75010f4102888f54e20bbcf12092623f76c9",
+        "encoding": "utf-8-sig"
+      },
+      "outputs": [
+        {
+          "path": "SAVEVAR_PARSER_20261115_expression_variable/native.log",
+          "sha256": "67abd5cd32a513ec8612d7bcc36faeca0335296b3a68b8a4afe47b902a598946",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_expression_variable/public-stdout.txt",
+          "sha256": "2875d129c466cb7880cc5d0262927e715fd998f9900be41e06bbcfe3303afd81",
+          "encoding": "utf-8",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_expression_variable/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_EXPRESSION_VAR",
+        "SAVEVAR \"case\", \"caption\", 1+1",
+        "PRINTL AFTER_EXPRESSION_VAR",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "summary_ja": "エラー内容：SAVEVAR命令:第3引数に変数以外を指定することはできません。両者とも3行目で停止。公開3.0.0は SAVEVAR の未実装診断を出した。",
+      "summary_en": "Both stopped at line 3. Native reported the argument diagnostic in its log. Public 3.0.0 reported E_SOURCE_UNIMPLEMENTED."
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_character_variable",
+      "fixture": {
+        "path": "SAVEVAR_PARSER_20261115_character_variable/SEARCHBOUND01.ERB",
+        "sha256": "ca7691ac61ce61b7a9042d467e981ec075b080c415aebea405f6890a3ec011d5",
+        "encoding": "utf-8-sig"
+      },
+      "outputs": [
+        {
+          "path": "SAVEVAR_PARSER_20261115_character_variable/native.log",
+          "sha256": "a0f9bd17f62248e92d316236be195a7275e99729224ea5958592cf3096ca8d12",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_character_variable/public-stdout.txt",
+          "sha256": "eca9198bdf345742035cc702cd67a9e14369668ec23723fad3b8aaca09dcceed",
+          "encoding": "utf-8",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_character_variable/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_CHARACTER_VAR",
+        "SAVEVAR \"case\", \"caption\", CFLAG:0:1",
+        "PRINTL AFTER_CHARACTER_VAR",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "summary_ja": "エラー内容：SAVEVAR命令:キャラクタ変数CFLAGはセーブできません(キャラクタ変数のSAVEにはSAVECHARAを使用します)。両者とも3行目で停止。公開3.0.0は SAVEVAR の未実装診断を出した。",
+      "summary_en": "Both stopped at line 3. Native reported the argument diagnostic in its log. Public 3.0.0 reported E_SOURCE_UNIMPLEMENTED."
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_duplicate_variable",
+      "fixture": {
+        "path": "SAVEVAR_PARSER_20261115_duplicate_variable/SEARCHBOUND01.ERB",
+        "sha256": "5500036f9b28ca116756da2f196c25357294a484b32695ad58c3a5c57d723a43",
+        "encoding": "utf-8-sig"
+      },
+      "outputs": [
+        {
+          "path": "SAVEVAR_PARSER_20261115_duplicate_variable/native.log",
+          "sha256": "d4453a8cca43ea5cb0d5ac22be8ca5157e99eacd267d812404f57970ff1e15cb",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_duplicate_variable/public-stdout.txt",
+          "sha256": "ace2f996c1f09efaf0e63a73740298029eedb3edf3edd91220e33d8d7e9c5eff",
+          "encoding": "utf-8",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_duplicate_variable/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_DUPLICATE_VAR",
+        "SAVEVAR \"case\", \"caption\", ZZSV, ZZSV",
+        "PRINTL AFTER_DUPLICATE_VAR",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "summary_ja": "エラー内容：命令の引数解析中に特定できないエラーが発生。両者とも3行目で停止。公開3.0.0は SAVEVAR の未実装診断を出した。",
+      "summary_en": "Both stopped at line 3. Native reported the argument diagnostic in its log. Public 3.0.0 reported E_SOURCE_UNIMPLEMENTED."
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_calc_token_charanum",
+      "fixture": {
+        "path": "SAVEVAR_PARSER_20261115_calc_token_charanum/SEARCHBOUND01.ERB",
+        "sha256": "287f1c404f84f18f6e43b68bd95a4a54b7704f3896b582879f8f7cb964237521",
+        "encoding": "utf-8-sig"
+      },
+      "outputs": [
+        {
+          "path": "SAVEVAR_PARSER_20261115_calc_token_charanum/native.log",
+          "sha256": "23c7649bd196137ae8bd2348b7c60a70493176a07dc0712b8054fc9fabcada84",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_calc_token_charanum/public-stdout.txt",
+          "sha256": "8b8929361c3ceade83cf418cdb6039d48aa460adf9c3c62df4c7da7893b8caad",
+          "encoding": "utf-8",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_calc_token_charanum/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_CALC_TOKEN",
+        "SAVEVAR \"case\", \"caption\", CHARANUM",
+        "PRINTL AFTER_CALC_TOKEN",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "summary_ja": "エラー内容：SAVEVAR命令:第3引数に変更できない変数を指定することはできません。両者とも3行目で停止。公開3.0.0は SAVEVAR の未実装診断を出した。",
+      "summary_en": "Both stopped at line 3. Native reported the argument diagnostic in its log. Public 3.0.0 reported E_SOURCE_UNIMPLEMENTED."
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_local_token",
+      "fixture": {
+        "path": "SAVEVAR_PARSER_20261115_local_token/SEARCHBOUND01.ERB",
+        "sha256": "daf01f47cfc7dd2c151a4d862a35294a90befd855101db90f6e183b3bfad0f20",
+        "encoding": "utf-8-sig"
+      },
+      "outputs": [
+        {
+          "path": "SAVEVAR_PARSER_20261115_local_token/native.log",
+          "sha256": "19a0a715c41084e7a4796bd8aecea9cbe8c25d54dfbbf60199e5de5e3097eec5",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_local_token/public-stdout.txt",
+          "sha256": "7d0eb86b03333a38bf38197b20d20118d4476bb41c55d10faf065e328c462295",
+          "encoding": "utf-8",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_local_token/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_LOCAL_TOKEN",
+        "SAVEVAR \"case\", \"caption\", LOCAL:0",
+        "PRINTL AFTER_LOCAL_TOKEN",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "summary_ja": "エラー内容：SAVEVAR命令:ローカル変数LOCALはセーブできません。両者とも3行目で停止。公開3.0.0は SAVEVAR の未実装診断を出した。",
+      "summary_en": "Both stopped at line 3. Native reported the argument diagnostic in its log. Public 3.0.0 reported E_SOURCE_UNIMPLEMENTED."
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_calc_token_window_title",
+      "fixture": {
+        "path": "SAVEVAR_PARSER_20261115_calc_token_window_title/SEARCHBOUND01.ERB",
+        "sha256": "1d9c6a482c4fd94827c057ec920b9b59c3fdce656c2468f66074468e3602a5d5",
+        "encoding": "utf-8-sig"
+      },
+      "outputs": [
+        {
+          "path": "SAVEVAR_PARSER_20261115_calc_token_window_title/native.log",
+          "sha256": "a37a55123f8d67768b732dbf925f89285d6d9f26d21e1bf72ef797761e01067b",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_calc_token_window_title/public-stdout.txt",
+          "sha256": "8b8929361c3ceade83cf418cdb6039d48aa460adf9c3c62df4c7da7893b8caad",
+          "encoding": "utf-8",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "SAVEVAR_PARSER_20261115_calc_token_window_title/public-stderr.txt",
+          "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_CALC_TOKEN",
+        "SAVEVAR \"case\", \"caption\", WINDOW_TITLE",
+        "PRINTL AFTER_CALC_TOKEN",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "summary_ja": "エラー内容：SAVEVAR命令:疑似変数はセーブできません。両者とも3行目で停止。公開3.0.0は SAVEVAR の未実装診断を出した。",
+      "summary_en": "Both stopped at line 3. Native reported the argument diagnostic in its log. Public 3.0.0 reported E_SOURCE_UNIMPLEMENTED."
+    },
+    {
+      "case_id": "MATHSTATIC257_GETBIT_expression_reached_fault_value_literal_m1",
+      "fixture": {
+        "path": "MATHSTATIC257_GETBIT_expression_reached_fault_value_literal_m1/ZZ257.ERB",
+        "sha256": "3a0b08c9dccd5b9f3cf36c47f2cd6196a46688c672ca4e9a74ee06d0149694be",
+        "encoding": "utf-8-sig"
+      },
+      "outputs": [
+        {
+          "path": "MATHSTATIC257_GETBIT_expression_reached_fault_value_literal_m1/native-01.log",
+          "sha256": "8bff7b759a4a71040f6b13b677c1d5e68bcaf605e59f1664b1b57383e3f84bb4",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "MATHSTATIC257_GETBIT_expression_reached_fault_value_literal_m1/native-02.log",
+          "sha256": "8bff7b759a4a71040f6b13b677c1d5e68bcaf605e59f1664b1b57383e3f84bb4",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "MATHSTATIC257_GETBIT_expression_reached_fault_value_literal_m1/public-stdout.txt",
+          "sha256": "54163032fc6fed859f9e49f0e3d0bf2223fc49e4452240263cf146590c5f489a",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "MATHSTATIC257_GETBIT_expression_reached_fault_value_literal_m1/public-stderr.txt",
+          "sha256": "2d4dd8269ec3d9bdb131ed1afa0299fa15323cd03470ea134bcbfe6d01de7ee1",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "#DIM ZZ257V",
+        "#DIM ZZ257R0",
+        "#DIM ZZ257R1",
+        "#DIMS ZZ257S",
+        "A = 0",
+        "ZZ257V = 9257",
+        "RESULT:0 = 7257",
+        "RESULT:1 = 8257",
+        "RESULTS '= \"ZZ257_SENT\"",
+        "PRINTL BEGIN257 257E_GETBIT_F",
+        "ZZ257R0 = RESULT:0",
+        "ZZ257R1 = RESULT:1",
+        "ZZ257S '= RESULTS",
+        "PRINTFORML BEFORE257 257E_GETBIT_F V={ZZ257V} R0={ZZ257R0} R1={ZZ257R1} S=[%ZZ257S%] COUNT={A}",
+        "OUTPUTLOG",
+        "PRINTL TRACE257 257E_GETBIT_F TARGET_REACHED",
+        "OUTPUTLOG",
+        "ZZ257V = GETBIT(ZZ257FAULTVALUE(),-1)",
+        "ZZ257R0 = RESULT:0",
+        "ZZ257R1 = RESULT:1",
+        "ZZ257S '= RESULTS",
+        "PRINTFORML AFTER257 257E_GETBIT_F V={ZZ257V} R0={ZZ257R0} R1={ZZ257R1} S=[%ZZ257S%] COUNT={A}",
+        "PRINTL DONE257 257E_GETBIT_F",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ZZ257FAULTVALUE",
+        "#FUNCTION",
+        "#DIM ZZ257HR0",
+        "#DIM ZZ257HR1",
+        "#DIMS ZZ257HS",
+        "A += 1",
+        "ZZ257HR0 = RESULT:0",
+        "ZZ257HR1 = RESULT:1",
+        "ZZ257HS '= RESULTS",
+        "PRINTFORML TRACE257 257E_GETBIT_F HELPER_ENTER R0={ZZ257HR0} R1={ZZ257HR1} S=[%ZZ257HS%] COUNT={A}",
+        "RETURNF 1 / (A - 1)"
+      ],
+      "summary_ja": "式形式。両者とも第1引数を評価し、カウンタが1になり、37行目のゼロ除算で停止した。診断の表示形式に差がある。",
+      "summary_en": "Expression form. Both evaluated the first operand, incremented the counter to 1 and stopped on division by zero at line 37. Diagnostic formatting differs."
+    },
+    {
+      "case_id": "MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1",
+      "fixture": {
+        "path": "MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1/ZZ257.ERB",
+        "sha256": "9374249c25f862022e3e28cbbf76c63f2ef730f723a4ddb944b714ad3655129c",
+        "encoding": "utf-8-sig"
+      },
+      "outputs": [
+        {
+          "path": "MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1/native-01.log",
+          "sha256": "42b9c551f4891873bcf238a01874b28ae149fa59263b46196bd88bf4e437b19b",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1/native-02.log",
+          "sha256": "42b9c551f4891873bcf238a01874b28ae149fa59263b46196bd88bf4e437b19b",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1/public-stdout.txt",
+          "sha256": "937dc2b86beb134289e024c91cb0c81b77b1eb5cf8142b385b2481f12dc6edec",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1/public-stderr.txt",
+          "sha256": "6d805982c526d96effab262fb7cc75e322ddd0d0c33655596b051eb6db94bf9a",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ],
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "#DIM ZZ257V",
+        "#DIM ZZ257R0",
+        "#DIM ZZ257R1",
+        "#DIMS ZZ257S",
+        "A = 0",
+        "ZZ257V = 9257",
+        "RESULT:0 = 7257",
+        "RESULT:1 = 8257",
+        "RESULTS '= \"ZZ257_SENT\"",
+        "PRINTL BEGIN257 257M_GETBIT_F",
+        "ZZ257R0 = RESULT:0",
+        "ZZ257R1 = RESULT:1",
+        "ZZ257S '= RESULTS",
+        "PRINTFORML BEFORE257 257M_GETBIT_F V={ZZ257V} R0={ZZ257R0} R1={ZZ257R1} S=[%ZZ257S%] COUNT={A}",
+        "OUTPUTLOG",
+        "PRINTL TRACE257 257M_GETBIT_F TARGET_REACHED",
+        "OUTPUTLOG",
+        "GETBIT ZZ257FAULTVALUE(),-1",
+        "ZZ257V = RESULT:0",
+        "ZZ257R0 = RESULT:0",
+        "ZZ257R1 = RESULT:1",
+        "ZZ257S '= RESULTS",
+        "PRINTFORML AFTER257 257M_GETBIT_F V={ZZ257V} R0={ZZ257R0} R1={ZZ257R1} S=[%ZZ257S%] COUNT={A}",
+        "PRINTL DONE257 257M_GETBIT_F",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ZZ257FAULTVALUE",
+        "#FUNCTION",
+        "#DIM ZZ257HR0",
+        "#DIM ZZ257HR1",
+        "#DIMS ZZ257HS",
+        "A += 1",
+        "ZZ257HR0 = RESULT:0",
+        "ZZ257HR1 = RESULT:1",
+        "ZZ257HS '= RESULTS",
+        "PRINTFORML TRACE257 257M_GETBIT_F HELPER_ENTER R0={ZZ257HR0} R1={ZZ257HR1} S=[%ZZ257HS%] COUNT={A}",
+        "RETURNF 1 / (A - 1)"
+      ],
+      "summary_ja": "命令形式。本家は第1引数でカウンタを1にして38行目のゼロ除算で停止。公開3.0.0は関数に入る前に19行目でビット位置を拒否した。",
+      "summary_en": "Statement form. Native incremented the counter in the first operand and stopped at line 38 on division by zero. Public 3.0.0 rejected the index at line 19 before entering the helper."
+    },
+    {
+      "case_id": "TINPUTEMPTY01",
+      "fixture": {
+        "path": "TINPUTEMPTY01/TINPUTEMPTY01.ERB",
+        "sha256": "1577775c6cb48b9ed60b9f4c41130ff23b171f72d1adf3bd82ea2bff40b98cd0",
+        "encoding": "utf-8-sig"
+      },
+      "outputs": [
+        {
+          "path": "TINPUTEMPTY01/native-run01.log",
+          "sha256": "aa10cb0c95f236765944161a0ec4c3af0e148408f75977409adb33d6f42d7815",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-run01"
+        },
+        {
+          "path": "TINPUTEMPTY01/native-run02.log",
+          "sha256": "aa10cb0c95f236765944161a0ec4c3af0e148408f75977409adb33d6f42d7815",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-run02"
+        },
+        {
+          "path": "TINPUTEMPTY01/py-run01.log",
+          "sha256": "521a2c4434ae258b62f2303c59762f041c17fd8413399901535d3f35aa37b4f3",
+          "encoding": "utf-16",
+          "role": "emuera_log",
+          "mode": "py-run01"
+        },
+        {
+          "path": "TINPUTEMPTY01/py-run02.log",
+          "sha256": "521a2c4434ae258b62f2303c59762f041c17fd8413399901535d3f35aa37b4f3",
+          "encoding": "utf-16",
+          "role": "emuera_log",
+          "mode": "py-run02"
+        }
+      ],
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "RESULT=99",
+        "TINPUT 30000,42",
+        "PRINTFORM RESULT={RESULT}; AFTER_TINPUT_EMPTY",
+        "PRINTL",
+        "OUTPUTLOG",
+        "INPUT",
+        "QUIT"
+      ],
+      "summary_ja": "空Enterの後に0を入力。本家の2実行は0、公開3.0.0の2実行は空Enter直後に既定値42を記録し、ともに継続した。時間切れは観測していない。",
+      "summary_en": "Blank Enter followed by 0. Both Native runs recorded 0. Both public 3.0.0 runs recorded default 42 on Enter. Both reached the continuation marker. No timeout was observed."
+    }
+  ]
+}

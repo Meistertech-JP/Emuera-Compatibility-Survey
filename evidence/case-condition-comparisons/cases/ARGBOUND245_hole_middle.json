@@ -1,0 +1,146 @@
+{
+  "case_id": "ARGBOUND245_hole_middle",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "native_lines": [
+      "BEGIN245 hole_middle",
+      "BEFORE245 N=1 R=701"
+    ],
+    "native_diagnostic": {
+      "body": "ADDCOPYCHARA命令:第2引数を認識できません",
+      "line": 9
+    },
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "root": "repo",
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_hole_middle/fixture/SEARCHBOUND01.ERB",
+        "size": 374,
+        "sha256": "6cf3aee2cdb154756209e9da543233b936a7de4c9e9bf1f928e740da63d73e42"
+      },
+      "emuera.config": {
+        "root": "repo",
+        "path": "evidence/native-config-fixture-links-182/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "size": 2164,
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "comparison_record": {
+        "root": "repo",
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_hole_middle/record.json",
+        "size": 4206,
+        "sha256": "d5db76e94de84635485d8d6fc00189c3ec6f9456a74d5df808ac9ea807812b79"
+      },
+      "native-01": {
+        "root": "repo",
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_hole_middle/raw/native-01-emuera.log",
+        "size": 504,
+        "sha256": "a9dbc5de8f2d05e0dcac33e9fe1f76ad68994b5a20c3519890da50fca470dfb2"
+      },
+      "native-02": {
+        "root": "repo",
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_hole_middle/raw/native-02-emuera.log",
+        "size": 504,
+        "sha256": "a9dbc5de8f2d05e0dcac33e9fe1f76ad68994b5a20c3519890da50fca470dfb2"
+      },
+      "public": {
+        "root": "repo",
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_hole_middle/raw/public-stdout.bin",
+        "size": 117,
+        "sha256": "168675858b9f3d19dbce84840cf79295150b42d49f5355350010f3aa0cc82f7b"
+      },
+      "public_stderr": {
+        "root": "repo",
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_hole_middle/raw/public-stderr.bin",
+        "size": 219,
+        "sha256": "e319a40132558220daae96f0c76a93a7f7ef47601c7d87eb797fbcaa5a08b32b"
+      }
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "BEGIN245 hole_middle",
+          "BEFORE245 N=1 R=701"
+        ],
+        "diagnostic": {
+          "line": 9,
+          "code": "E_TYPE",
+          "body": "Integer required, got NoneType"
+        },
+        "matches_native_diagnostic_body": false,
+        "matches_native_selected_lines": true,
+        "saved_stream_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/168675858b9f3d19dbce84840cf79295150b42d49f5355350010f3aa0cc82f7b.bin",
+            "size": 117,
+            "sha256": "168675858b9f3d19dbce84840cf79295150b42d49f5355350010f3aa0cc82f7b"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e319a40132558220daae96f0c76a93a7f7ef47601c7d87eb797fbcaa5a08b32b.bin",
+            "size": 219,
+            "sha256": "e319a40132558220daae96f0c76a93a7f7ef47601c7d87eb797fbcaa5a08b32b"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/220be5e99a849dc9c16bd869e028c1c97653861e45917ec1a742a1b10f10ca6e.bin",
+            "size": 120,
+            "sha256": "220be5e99a849dc9c16bd869e028c1c97653861e45917ec1a742a1b10f10ca6e"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "BEGIN245 hole_middle",
+          "BEFORE245 N=1 R=701"
+        ],
+        "diagnostic": {
+          "line": 9,
+          "code": "E_ARGUMENT",
+          "body": "ADDCOPYCHARA命令:第2引数を認識できません"
+        },
+        "matches_native_diagnostic_body": true,
+        "matches_native_selected_lines": true,
+        "saved_stream_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/168675858b9f3d19dbce84840cf79295150b42d49f5355350010f3aa0cc82f7b.bin",
+            "size": 117,
+            "sha256": "168675858b9f3d19dbce84840cf79295150b42d49f5355350010f3aa0cc82f7b"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/fb791f63b9bf3cd33f7b305ea23399871c060a1d0fd6debc313392b0243b1c3f.bin",
+            "size": 233,
+            "sha256": "fb791f63b9bf3cd33f7b305ea23399871c060a1d0fd6debc313392b0243b1c3f"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/220be5e99a849dc9c16bd869e028c1c97653861e45917ec1a742a1b10f10ca6e.bin",
+            "size": 120,
+            "sha256": "220be5e99a849dc9c16bd869e028c1c97653861e45917ec1a742a1b10f10ca6e"
+          }
+        }
+      }
+    },
+    "scope": "No post-error hidden character state or all parser/builders generalization. Native exported log vs public stdout layouts kept distinct. Unexecuted-invalid cases only prove delayed rejection for these branches.",
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_natural_exit_observed": false,
+    "historical_comparison": "different_diagnostic_body_only_selected_state_stop_equal"
+  }
+}

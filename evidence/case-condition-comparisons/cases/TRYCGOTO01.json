@@ -1,0 +1,117 @@
+{
+  "case_id": "TRYCGOTO01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "a84516a36c34121c576ffec5ad550e18400b70c466311e571b69ca1d5dcddf0f"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "This comparison uses the recorded case with instrumented debug markers.",
+    "native_lines": [
+      "TRACE_BEFORE_TRYCGOTO",
+      "TRACE_AFTER_TRYCGOTO",
+      "TRACE_AFTER_ENDCATCH"
+    ],
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/TRYCGOTO01.ERB": {
+        "path": "evidence/try-flow-original-historical/inputs/f2ef17bb447978ecb2b6aae16f2ce33d0f95a295bebcbe0befb099ed03aae605/TRYCGOTO01.ERB",
+        "sha256": "f2ef17bb447978ecb2b6aae16f2ce33d0f95a295bebcbe0befb099ed03aae605"
+      },
+      "emuera.config": {
+        "path": "evidence/try-flow-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native-debug-console.log": {
+        "path": "evidence/try-flow-original-historical/TRYCGOTO01/native-debug-console.log",
+        "sha256": "ebd304bdc357f73625aee7c9a2a22f3491faed2c7ffa072a6a44245d9621078f",
+        "encoding": "utf-8"
+      },
+      "stdout.bin": {
+        "path": "evidence/try-flow-original-historical/TRYCGOTO01/stdout.bin",
+        "sha256": "18ffe3008dbb1d3912abb935cbec29edab1bbf153e49c826a333249555223aef",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/try-flow-original-historical/TRYCGOTO01/stderr.bin",
+        "sha256": "4c8948c6f9fa81bbc9f6259c32e8e34c7ad6620a49afd4b0a4be96369dfab949",
+        "encoding": "cp932"
+      }
+    },
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "checks": {
+          "no_catch_body_in_stdout": false,
+          "selected_matches_native": false
+        },
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE_TRYCGOTO",
+          "CATCH_BODY",
+          "AFTER_ENDCATCH"
+        ],
+        "diagnostics": [
+          "TRACE_BEFORE_TRYCGOTO",
+          "TRACE_CATCH_BODY",
+          "TRACE_AFTER_ENDCATCH"
+        ],
+        "selected_matches_native": false,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/18ffe3008dbb1d3912abb935cbec29edab1bbf153e49c826a333249555223aef.bin",
+            "size": 61,
+            "sha256": "18ffe3008dbb1d3912abb935cbec29edab1bbf153e49c826a333249555223aef"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/4c8948c6f9fa81bbc9f6259c32e8e34c7ad6620a49afd4b0a4be96369dfab949.bin",
+            "size": 63,
+            "sha256": "4c8948c6f9fa81bbc9f6259c32e8e34c7ad6620a49afd4b0a4be96369dfab949"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "checks": {
+          "no_catch_body_in_stdout": true,
+          "selected_matches_native": true
+        },
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE_TRYCGOTO",
+          "AFTER_TRYCGOTO",
+          "AFTER_ENDCATCH"
+        ],
+        "diagnostics": [
+          "TRACE_BEFORE_TRYCGOTO",
+          "TRACE_AFTER_TRYCGOTO",
+          "TRACE_AFTER_ENDCATCH"
+        ],
+        "selected_matches_native": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/1526cb7f4f3595716e889ec3910922ceb477ba48a6daa56c9614690b0337075b.bin",
+            "size": 65,
+            "sha256": "1526cb7f4f3595716e889ec3910922ceb477ba48a6daa56c9614690b0337075b"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ebd304bdc357f73625aee7c9a2a22f3491faed2c7ffa072a6a44245d9621078f.bin",
+            "size": 67,
+            "sha256": "ebd304bdc357f73625aee7c9a2a22f3491faed2c7ffa072a6a44245d9621078f"
+          }
+        }
+      }
+    }
+  }
+}

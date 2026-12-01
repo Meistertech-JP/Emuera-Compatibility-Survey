@@ -9,6 +9,13 @@ import sys
 import tempfile
 import unittest
 
+from tools.query import (
+    _ADDITIONAL_REPLAY_ENTRYPOINTS,
+    _ADDITIONAL_REPLAY_GROUPS,
+    _ADDITIONAL_REPLAY_README,
+    _build_additional_replay_routes,
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -17,6 +24,87 @@ class QueryTest(unittest.TestCase):
         result = subprocess.run([sys.executable, '-B', str(ROOT / 'tools/query.py'), term],
                                 capture_output=True, text=True, encoding='utf-8')
         return result.returncode, json.loads(result.stdout)
+
+    def case_evidence(self, case):
+        result = subprocess.run([sys.executable, '-I', '-B', str(ROOT / 'tools/query.py'),
+                                 '--case-evidence', case], cwd=ROOT, capture_output=True,
+                                text=True, encoding='utf-8', check=True)
+        return json.loads(result.stdout)
+
+    def test_found_saved_observation_command_accepts_exact_case(self):
+        case = 'CLOCKLIVE199_expression_function_GETTIME'
+        routes = self.case_evidence(case)['reproduction_routes']
+        saved = routes['stored_observation_check']
+        self.assertEqual(saved['argv'][-2:], ['--case', case])
+        result = subprocess.run([sys.executable, *saved['argv'][1:]], cwd=ROOT,
+                                capture_output=True, text=True, encoding='utf-8', check=True)
+        self.assertEqual(list(json.loads(result.stdout)['cases']), [case])
+
+    def test_times_destination_sideeffect_exposes_corrected_no_yes_conditions(self):
+        case = 'TIMES_DESTINATION_SIDE_EFFECT_20261114'
+        result = self.case_evidence(case)
+        self.assertEqual(result['historical_verdict'], 'different_scoped')
+        links = result['supplemental_evidence']
+        link = next(x for x in links if x.get('collection') == 'direct-conditions-and-bounded-routes')
+        self.assertEqual(link['sha256'], hashlib.sha256(
+            (ROOT / link['path']).read_bytes()).hexdigest())
+        record = link['case_record']
+        self.assertEqual([x['condition'] for x in record['observations']],
+                         ['TimesNotRigorousCalculation=NO', 'TimesNotRigorousCalculation=YES'])
+        self.assertEqual([x['input_sha256']['emuera.config'] for x in record['observations']], [
+            'f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc',
+            '3abb2ce84cc233a6300402bfba4d726c8b5cc5cc046c3e3917bc3ee19a700fa8'])
+        self.assertEqual(record['prior_bounded_c038_route']['condition'],
+                         'TimesNotRigorousCalculation=NO')
+
+    def test_specialized_replay_has_registered_scripts_and_case_pointer(self):
+        case = 'TRYJUMPFORM02'
+        replay = self.case_evidence(case)['reproduction_routes']['specialized_replay']
+        self.assertEqual(replay['procedure'], 'scoped_cli_103')
+        self.assertEqual(replay['index']['pointer'], '/cases/' + case)
+        self.assertEqual(replay['scripts'], ['evidence/scoped-cli-current-103/replay_from_survey.py'])
+
+    def test_additional_replay_selector_uses_four_indexes_and_precreated_directories(self):
+        indexes = {
+            group: json.loads((ROOT / 'evidence' / group / 'index.json').read_bytes())['cases']
+            for group in _ADDITIONAL_REPLAY_GROUPS
+        }
+        self.assertEqual([len(indexes[group]) for group in _ADDITIONAL_REPLAY_GROUPS],
+                         [20, 14, 13, 11])
+        available = {_ADDITIONAL_REPLAY_README}
+        for paths in _ADDITIONAL_REPLAY_ENTRYPOINTS.values():
+            available.update(paths)
+        routes = _build_additional_replay_routes(indexes, available)
+        self.assertEqual(len(routes), 58)
+        collisions = [case for case, route in routes.items() if route['mode'] == 'collisions']
+        self.assertEqual(set(collisions), {
+            'TEXTFILECOLLISION_LOADTEXTCMD',
+            'TEXTFILECOLLISION_LOADTEXTEXPR',
+            'TEXTFILECOLLISION_SAVETEXTCMD',
+            'TEXTFILECOLLISION_SAVETEXTEXPR',
+        })
+
+        collision = routes['TEXTFILECOLLISION_LOADTEXTCMD']
+        self.assertEqual(collision['group'], 'mixed-text-array-original-historical')
+        self.assertEqual(collision['precreated_directories'], [
+            'txt07.txt', '.pyemuera/text-root/txt07.txt',
+        ])
+        self.assertEqual(collision['replay'], _ADDITIONAL_REPLAY_ENTRYPOINTS['collisions'][0])
+        self.assertEqual(collision['verify'], _ADDITIONAL_REPLAY_ENTRYPOINTS['collisions'][1])
+
+        additional = routes['ENCODETOUNI_UTF16_SURROGATE_20261114']
+        self.assertEqual(additional['mode'], 'additional')
+        self.assertEqual(additional['group'], 'encoding-search-original-historical')
+        self.assertEqual(additional['replay'], _ADDITIONAL_REPLAY_ENTRYPOINTS['additional'][0])
+        self.assertEqual(additional['verify'], _ADDITIONAL_REPLAY_ENTRYPOINTS['additional'][1])
+        self.assertEqual(additional['documentation'], {
+            'ja': _ADDITIONAL_REPLAY_README,
+            'en': _ADDITIONAL_REPLAY_README,
+        })
+
+        # Bundles from before these entrypoints existed retain their old routes.
+        old_bundle_paths = {f'evidence/{group}/index.json' for group in _ADDITIONAL_REPLAY_GROUPS}
+        self.assertEqual(_build_additional_replay_routes(indexes, old_bundle_paths), {})
 
     def test_saved_printdata_roles_do_not_imply_execution(self):
         code, result = self.query('structural_syntax:PRINTDATA')

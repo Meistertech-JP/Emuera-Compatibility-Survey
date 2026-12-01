@@ -17,3 +17,15 @@ PyEmueraは [標準出力](raw/pyemuera-stdout.bin) に `BEFORE_TWAIT_ZERO` を�
 `manifest.json` には同梱ファイルのサイズとSHA-256を記録しています。これはファイルの整合性確認用であり、過去の実行や配布者の真正性の証明ではありません。
 
 [Emueraの原ライセンス](licenses/Emuera1824-v24-license-original.txt)、[PyEmueraのライセンス](licenses/PyEmuera-3.0.0-LICENSE.txt)、[PyEmueraの第三者表示](licenses/PyEmuera-3.0.0-THIRD-PARTY-NOTICES.md)は元のエンジン配布物に関する表示です。これらだけで画面、ログ、調査用fixtureのすべてに同じ条件が適用されることを意味しません。
+
+## 後続のゼロ秒待機対照
+
+後続試験では待機前後にログを保存し、同じ設定のもとで入力を許可する `TWAIT 0,0` と、入力を無効にする `TWAIT 0,1` を別々に実行しました。ハーネスは各試行で本家の所有ウィンドウにEnterを1回送りました。`0,0` では待機後のマーカーに到達し、`0,1` では送信後5秒の観測区間に到達しませんでした。どちらの本家プロセスもハーネスが終了しました。公開3.0.0と当時の開発候補5ab5は、`0,0` で継続して終了コード0、`0,1` で4行目の `E_UNSUPPORTED` と終了コード1でした。元試行で入力を受理した時点と、本家の自然終了は観測されていません。
+
+[対照のERB・設定・原ログ・比較票](controlled-evidence.zip)。同梱の実行票はプロセスIDを省いた派生票で、ERB・設定・出力14点は保存元と原バイトで一致します。調査ZIPの展開ルートから `python -I -B evidence/case-condition-comparisons/check.py .` で照合できます。
+
+## 本家v24ソースで確認できる待機の条件
+
+`TWAIT` は同じ命令の実行中に、`ReadAnyKey()` で一度設定した要求を `WaitInput(req)` で置き換えます。`ReadAnyKey()` 自体は入力を待つ呼び出しではありません。フラグ1の要求は `InputType.Void` となり、時間0ではタイマーを設定しません。通常のテキスト入力経路では `Void` の要求に対してERBを再開せずに戻ります。
+
+根拠は固定の `Emuera1824+v24.zip` 内の `Emuera/GameProc/Function/Instraction.Child.cs` 637–649行と、`Emuera/GameView/EmueraConsole.cs` 477–508行・843–856行です。これは通常入力とタイマーの経路の確認です。5秒間の実測から待機全体の長さを推定していません。元試行で送信したイベントが処理されたかどうかは画面の保存記録から確定できません。

@@ -1,0 +1,117 @@
+{
+  "case_id": "DEBUGPRINT01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "fixture_index": "evidence/misc-exact-archived-observations/index.json",
+    "inputs": [
+      {
+        "path": "evidence/misc-exact-archived-observations/DEBUGPRINT01/ERB/DEBUGPRINT01.ERB",
+        "sha256": "b21cb7a83c8d31d3065ff64e5b17624a9908c305f568e6907bc7a10a36e08665",
+        "size": 132,
+        "role": "historical_fixture",
+        "destination": "ERB/DEBUGPRINT01.ERB"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/misc-exact-archived-observations/DEBUGPRINT01/native-01.log",
+          "sha256": "7116120f08e5153841cf6ae2fa02ed5b27893e91e258593a89f565a4373d892b",
+          "size": 38,
+          "role": "historical_native_debug_log"
+        },
+        {
+          "path": "evidence/misc-exact-archived-observations/DEBUGPRINT01/native-02.log",
+          "sha256": "7116120f08e5153841cf6ae2fa02ed5b27893e91e258593a89f565a4373d892b",
+          "size": 38,
+          "role": "historical_native_debug_log"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/misc-exact-archived-observations/DEBUGPRINT01/py-py.stderr.bin",
+          "sha256": "7116120f08e5153841cf6ae2fa02ed5b27893e91e258593a89f565a4373d892b",
+          "size": 38,
+          "role": "historical_cli_output"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:00:01.813609+00:00",
+        "finished_utc": "2026-11-28T21:00:02.811438+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/a7a7ba0d9f19d8830e6918cf0448a47b0e588f64f157db6ca6978aa6d06c1740.bin",
+            "sha256": "a7a7ba0d9f19d8830e6918cf0448a47b0e588f64f157db6ca6978aa6d06c1740",
+            "size": 38
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/7116120f08e5153841cf6ae2fa02ed5b27893e91e258593a89f565a4373d892b.bin",
+            "sha256": "7116120f08e5153841cf6ae2fa02ed5b27893e91e258593a89f565a4373d892b",
+            "size": 38
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:00:02.811438+00:00",
+        "finished_utc": "2026-11-28T21:00:03.335706+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/a7a7ba0d9f19d8830e6918cf0448a47b0e588f64f157db6ca6978aa6d06c1740.bin",
+            "sha256": "a7a7ba0d9f19d8830e6918cf0448a47b0e588f64f157db6ca6978aa6d06c1740",
+            "size": 38
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/7116120f08e5153841cf6ae2fa02ed5b27893e91e258593a89f565a4373d892b.bin",
+            "sha256": "7116120f08e5153841cf6ae2fa02ed5b27893e91e258593a89f565a4373d892b",
+            "size": 38
+          }
+        }
+      }
+    },
+    "flags": [],
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "TRACE_DEBUG_VALUE=3",
+          "TRACE_DEBUG_END"
+        ],
+        "native": [
+          "TRACE_DEBUG_VALUE=3",
+          "TRACE_DEBUG_END"
+        ],
+        "recorded_channel": "stderr.bin",
+        "scope": "Native debug log x2 equals Py stderr after LF normalization; normal marker observed in Native crop and Py stdout.",
+        "limitations": "One formatted expression and newline form with debug enabled; disabled mode, raw/no-newline forms and side effects untested."
+      },
+      "candidate": {
+        "selected": [
+          "TRACE_DEBUG_VALUE=3",
+          "TRACE_DEBUG_END"
+        ],
+        "native": [
+          "TRACE_DEBUG_VALUE=3",
+          "TRACE_DEBUG_END"
+        ],
+        "recorded_channel": "stderr.bin",
+        "scope": "Native debug log x2 equals Py stderr after LF normalization; normal marker observed in Native crop and Py stdout.",
+        "limitations": "One formatted expression and newline form with debug enabled; disabled mode, raw/no-newline forms and side effects untested."
+      }
+    }
+  }
+}

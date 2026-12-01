@@ -1,0 +1,176 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "UIQUERY236_lifecycle-expr": {
+      "historical_verdict": "unverified",
+      "index": "uiquery236-original-historical",
+      "inputs": [
+        {
+          "file": "UIQUERY236_lifecycle-expr/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "bee9f4270bb8b368839df295a6482416be470cf5faefdb744156f586c5e12de1",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "UIQUERY236_lifecycle-expr/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "UIQUERY236_lifecycle-expr/outputs/Emuera/native-01/emuera.log",
+            "sha256": "4e10d3597581a371bfd849e5e0916486b1472e8cce627180f8ecac342cb10e53",
+            "role": "original Native OUTPUTLOG"
+          },
+          {
+            "file": "UIQUERY236_lifecycle-expr/outputs/Emuera/native-02/emuera.log",
+            "sha256": "4e10d3597581a371bfd849e5e0916486b1472e8cce627180f8ecac342cb10e53",
+            "role": "original Native OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": []
+      },
+      "native_lines": [
+        "Now Loading...",
+        "BEGIN236 lifecycle-expr",
+        "SETUP236 G=1",
+        "SETUP236 S=1",
+        "STEP236 CBGSETG V=1 R=701",
+        "STEP236 CBGSETSPRITE V=1 R=701",
+        "STEP236 CBGSETBMAPG V=1 R=701",
+        "STEP236 CBGSETBUTTONSPRITE V=1 R=701",
+        "STEP236 CBGREMOVERANGE V=1 R=701",
+        "STEP236 CBGCLEARBUTTON V=1 R=701",
+        "STEP236 CBGREMOVEBMAP V=1 R=701",
+        "STEP236 CBGCLEAR V=1 R=701",
+        "OBS236 V=1 R=701 A=0",
+        "DONE236"
+      ],
+      "native_terminal_marker": true,
+      "native_natural_exit": "unobserved",
+      "scope": {
+        "native_raw_repeats_identical": true,
+        "native_selected_rows": [
+          [
+            "SETUP236 G=1",
+            "SETUP236 S=1",
+            "STEP236 CBGSETG V=1 R=701",
+            "STEP236 CBGSETSPRITE V=1 R=701",
+            "STEP236 CBGSETBMAPG V=1 R=701",
+            "STEP236 CBGSETBUTTONSPRITE V=1 R=701",
+            "STEP236 CBGREMOVERANGE V=1 R=701",
+            "STEP236 CBGCLEARBUTTON V=1 R=701",
+            "STEP236 CBGREMOVEBMAP V=1 R=701",
+            "STEP236 CBGCLEAR V=1 R=701",
+            "OBS236 V=1 R=701 A=0",
+            "DONE236"
+          ],
+          [
+            "SETUP236 G=1",
+            "SETUP236 S=1",
+            "STEP236 CBGSETG V=1 R=701",
+            "STEP236 CBGSETSPRITE V=1 R=701",
+            "STEP236 CBGSETBMAPG V=1 R=701",
+            "STEP236 CBGSETBUTTONSPRITE V=1 R=701",
+            "STEP236 CBGREMOVERANGE V=1 R=701",
+            "STEP236 CBGCLEARBUTTON V=1 R=701",
+            "STEP236 CBGREMOVEBMAP V=1 R=701",
+            "STEP236 CBGCLEAR V=1 R=701",
+            "OBS236 V=1 R=701 A=0",
+            "DONE236"
+          ]
+        ],
+        "native_process_natural_exit_observed": false,
+        "pyemuera_target_observation": "absent: public CLI stopped at GCREATE setup before the CBG target",
+        "pyemuera_target_body_executed": false,
+        "gui_visual_state_observed": false,
+        "scope": "public setup/load stopped before CBG target; Native selected lifecycle returns only",
+        "limitations": "Native OUTPUTLOG captures selected returns and DONE marker; process was later cleaned up, so runner exit is not native natural-exit evidence. No GUI pixels/click/mouse/input were observed. PyEmuera lifecycle setup failure leaves CBG target behavior unverified."
+      },
+      "comparison_ignoring_outputlog_notice": "native_continues_candidate_requires_graphics_host",
+      "visual_gui_comparison": "unobserved",
+      "current_and_public": {
+        "public": {
+          "started_utc": "2026-11-28T19:31:38.738940+00:00",
+          "finished_utc": "2026-11-28T19:31:39.137989+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "7",
+            "E_FUNCTION",
+            "Unknown function @GCREATE"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN236 lifecycle-expr",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN236 lifecycle-expr"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/51c7511879088d54c53c6c9849ab86623545fe23f191b55bc3e66d05db366b1e.bin",
+              "sha256": "51c7511879088d54c53c6c9849ab86623545fe23f191b55bc3e66d05db366b1e"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/22882ebb7851429d399defe60319cb088d085268f1bc963e58518cc8ebd540a6.bin",
+              "sha256": "22882ebb7851429d399defe60319cb088d085268f1bc963e58518cc8ebd540a6"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/a122eab916d6c45dadae0df216c52fc8d2e64240c2d000feb095a5e3c034a24b.bin",
+              "sha256": "a122eab916d6c45dadae0df216c52fc8d2e64240c2d000feb095a5e3c034a24b"
+            }
+          }
+        },
+        "candidate": {
+          "started_utc": "2026-11-28T19:31:39.138991+00:00",
+          "finished_utc": "2026-11-28T19:31:39.589468+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "11",
+            "E_UNSUPPORTED",
+            "CBGSETG requires the Emuera graphics host"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN236 lifecycle-expr",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "SETUP236 G=1",
+            "SETUP236 S=1"
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN236 lifecycle-expr"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/100d7476452d9aa5a61e1b96fb8104c654529e039c3df3bacd85690eaab103f1.bin",
+              "sha256": "100d7476452d9aa5a61e1b96fb8104c654529e039c3df3bacd85690eaab103f1"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/613664d54920b39a73373b7597b6e9e58603cca9348a9f39cc0add300f4c8541.bin",
+              "sha256": "613664d54920b39a73373b7597b6e9e58603cca9348a9f39cc0add300f4c8541"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/a122eab916d6c45dadae0df216c52fc8d2e64240c2d000feb095a5e3c034a24b.bin",
+              "sha256": "a122eab916d6c45dadae0df216c52fc8d2e64240c2d000feb095a5e3c034a24b"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "case_id": "CALL_FAMILY_CURRENT_JUMPFORM_CALLEE_FAULT_20261116",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "comparison_source_survey_sha256": "a1339305bd32f95166d3eec14fe218d91ba427004bd8c2826fca2b44560e3c61"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE",
+      "ARG A=2 B=21",
+      "BODY_ENTER A=2 B=21 E=1",
+      "REVIEW.ERBの32行目でエラーが発生しました:Emuera1824+v24",
+      "C=1/(E-E)",
+      "エラー内容：0による除算が行なわれました",
+      "現在の関数：@RCALLEE（REVIEW.ERBの28行目）",
+      "関数呼び出しスタック：",
+      "↑REVIEW.ERBの36行目（関数@RWRAP内）",
+      "↑REVIEW.ERBの9行目（関数@SYSTEM_TITLE内）"
+    ],
+    "archived_inputs": {
+      "ERB/REVIEW.ERB": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/jumpform-callee-fault/fixture/ERB/REVIEW.ERB",
+        "size": 447,
+        "sha256": "d449eeb787294aa85ee3b6cc1f05f2ac016ae834918e4a763be5b620fcbd8bf1"
+      },
+      "emuera.config": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/jumpform-callee-fault/fixture/emuera.config",
+        "size": 2164,
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/jumpform-callee-fault/native.log",
+        "size": 628,
+        "sha256": "40a82836f4cee366a202a68f076cee7f0863385b3da3f4b394c3d2c630049ca8"
+      },
+      "public.stdout.bin": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/jumpform-callee-fault/public.stdout.bin",
+        "size": 179,
+        "sha256": "77e9a7244393e1ccf3996209d7da17a4e6b19a8a035ffd99a38c0b9b662dfede"
+      },
+      "public.stderr.bin": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/jumpform-callee-fault/public.stderr.bin",
+        "size": 237,
+        "sha256": "5d35dee41ac3adea37e1704f13dadd9689221d1ef85d077d7453ab00f71228c5"
+      }
+    },
+    "native_natural_exit_observed": false,
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE",
+          "ARG A=2 B=21",
+          "BODY_ENTER A=2 B=21 E=1"
+        ],
+        "diagnostics": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/REVIEW.ERB:32: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/REVIEW.ERB:9",
+          "  at @RCALLEE ERB/REVIEW.ERB:32"
+        ],
+        "checks": {
+          "pre_error_markers_match": true,
+          "error_location_and_message_match": true,
+          "wrapper_stack_frame_reported": false
+        },
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/77e9a7244393e1ccf3996209d7da17a4e6b19a8a035ffd99a38c0b9b662dfede.bin",
+            "sha256": "77e9a7244393e1ccf3996209d7da17a4e6b19a8a035ffd99a38c0b9b662dfede",
+            "size": 179
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5d35dee41ac3adea37e1704f13dadd9689221d1ef85d077d7453ab00f71228c5.bin",
+            "sha256": "5d35dee41ac3adea37e1704f13dadd9689221d1ef85d077d7453ab00f71228c5",
+            "size": 237
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/dbd6c4bfe90dd6922d39aa98de7781b641c77a6afc9d098d7f7f8d59129efe15.bin",
+            "sha256": "dbd6c4bfe90dd6922d39aa98de7781b641c77a6afc9d098d7f7f8d59129efe15",
+            "size": 192
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE",
+          "ARG A=2 B=21",
+          "BODY_ENTER A=2 B=21 E=1"
+        ],
+        "diagnostics": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/REVIEW.ERB:32: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/REVIEW.ERB:9",
+          "  at @RWRAP ERB/REVIEW.ERB:36",
+          "  at @RCALLEE ERB/REVIEW.ERB:32"
+        ],
+        "checks": {
+          "pre_error_markers_match": true,
+          "error_location_and_message_match": true,
+          "wrapper_stack_frame_reported": true
+        },
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/77e9a7244393e1ccf3996209d7da17a4e6b19a8a035ffd99a38c0b9b662dfede.bin",
+            "sha256": "77e9a7244393e1ccf3996209d7da17a4e6b19a8a035ffd99a38c0b9b662dfede",
+            "size": 179
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/282009ca2fe3bb213323a3bc179ff79e66dc76148cf8c2feb1164a1822b26835.bin",
+            "sha256": "282009ca2fe3bb213323a3bc179ff79e66dc76148cf8c2feb1164a1822b26835",
+            "size": 268
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/dbd6c4bfe90dd6922d39aa98de7781b641c77a6afc9d098d7f7f8d59129efe15.bin",
+            "sha256": "dbd6c4bfe90dd6922d39aa98de7781b641c77a6afc9d098d7f7f8d59129efe15",
+            "size": 192
+          }
+        }
+      }
+    },
+    "scope": "Compare markers before the failure, divide-by-zero line and message, and the presence of the RWRAP frame. After-error state is unobserved. Output-log notices were removed from the selected markers."
+  }
+}

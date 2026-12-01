@@ -1,0 +1,128 @@
+{
+  "case_id": "TONEINPUTSDEFAULTSIDEFX01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      ".",
+      "--no-wait"
+    ],
+    "stdin_hex": "300a",
+    "comparison_source_survey_sha256": "3bdeefd6e91cb1416a699a4c11d6ce96b205745b2d21a06a6cccaed9312b92f3",
+    "host_injection": "injected return values for Console._timed_read and _read_key",
+    "source_readback_sha256": "5063ecd6c3f76d565c4b43e7ae7fb71d6d75a195b1ca10fba12bb93da77d765d"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "ERB/TONEINPUTSDEFAULTSIDEFX01.ERB": {
+        "path": "evidence/timed-input-seven-original-historical/inputs/2d0dce7b17bef8976da7714cda51490e91fba576008a0cdb410fa2a66293d2db/TONEINPUTSDEFAULTSIDEFX01.ERB",
+        "sha256": "2d0dce7b17bef8976da7714cda51490e91fba576008a0cdb410fa2a66293d2db"
+      },
+      "emuera.config": {
+        "path": "evidence/timed-input-seven-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/timed-input-seven-original-historical/TONEINPUTSDEFAULTSIDEFX01/native.log",
+        "sha256": "0e1921108dc66569deb7520bae2d2be97ac63e7e989fe73c35b80df0ff82862e",
+        "encoding": "utf-16"
+      },
+      "pyemuera-emuera.log": {
+        "path": "evidence/timed-input-seven-original-historical/TONEINPUTSDEFAULTSIDEFX01/pyemuera-emuera.log",
+        "sha256": "b929bd0dcaa7f07ef81ee5f8aea6215d4f81af058093f428be4af4689bc93835",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/timed-input-seven-original-historical/TONEINPUTSDEFAULTSIDEFX01/stdout.bin",
+        "sha256": "43dbbe85ea99bcf61d0ec6e52b877fdbc1c64121e8e90aa1b8c94daf6d480c9f",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/timed-input-seven-original-historical/TONEINPUTSDEFAULTSIDEFX01/stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "encoding": "cp932"
+      }
+    },
+    "original_comparison_scope": "The 10-second timeout displays TIMEOUT_SENTINEL; the one-character default resolves to D. DEFAULTS() increments COUNT exactly once, RESULTS=[D], and both engines reach the following marker in native/public two-run repetitions.",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_TONEINPUTS_TIMEOUT",
+      "TIMEOUT_SENTINEL",
+      "D",
+      "RESULTS=[D]",
+      "DEFAULT_CALLS=1",
+      "AFTER_TONEINPUTS_TIMEOUT_SIDEFX"
+    ],
+    "native_natural_exit_observed": false,
+    "scope": "Compare saved Native timeout or retry observations to injected host-read returns. No keyboard-event timing or real deadline was measured in this replay.",
+    "host_values_requested": [
+      null
+    ],
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "history_byte_match": true,
+        "history_comparison": "archived public CLI",
+        "host_calls": [
+          {
+            "method": "_read_key",
+            "value": null
+          }
+        ],
+        "all_requested_actions_consumed": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3a3e013eae7c2efec97c76e05dff0ec9ee4c90f4f05524e1cd8135fca7cf049a.bin",
+            "size": 272,
+            "sha256": "3a3e013eae7c2efec97c76e05dff0ec9ee4c90f4f05524e1cd8135fca7cf049a"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/b929bd0dcaa7f07ef81ee5f8aea6215d4f81af058093f428be4af4689bc93835.bin",
+            "size": 250,
+            "sha256": "b929bd0dcaa7f07ef81ee5f8aea6215d4f81af058093f428be4af4689bc93835"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "history_byte_match": true,
+        "history_comparison": "archived Native",
+        "host_calls": [
+          {
+            "method": "_read_key",
+            "value": null
+          }
+        ],
+        "all_requested_actions_consumed": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/07d50a4f9a492851ec4cc363f8bf3927c90a3914cc165245804d813102243e36.bin",
+            "size": 275,
+            "sha256": "07d50a4f9a492851ec4cc363f8bf3927c90a3914cc165245804d813102243e36"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/0e1921108dc66569deb7520bae2d2be97ac63e7e989fe73c35b80df0ff82862e.bin",
+            "size": 256,
+            "sha256": "0e1921108dc66569deb7520bae2d2be97ac63e7e989fe73c35b80df0ff82862e"
+          }
+        }
+      }
+    }
+  }
+}

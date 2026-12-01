@@ -1,0 +1,131 @@
+{
+  "schema": "arraymutation180-public-invocation/v1",
+  "origin": "Selected fields from the historical PyEmuera 3.0.0 invocation and its verified input and output record.",
+  "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "original_records": {
+    "invocation.json": {
+      "archive_member": "command-coverage-20261111/evidence/array-mutation-20261113-180/py/invocation.json",
+      "bytes": 441,
+      "sha256": "f4adc57deac65df1ce3226c48ae55e9a9b872d2223316674cd0fdc648fc3171b"
+    },
+    "verified-public-pyz.json": {
+      "archive_member": "command-coverage-20261111/evidence/array-mutation-20261113-180/py/verified-public-pyz.json",
+      "bytes": 1826,
+      "sha256": "8e4744c604229a0a3abc43badbc7fe80ed8f70a926da00f242ab207cfd30db9d"
+    },
+    "verified.stderr.bin": {
+      "archive_member": "command-coverage-20261111/evidence/array-mutation-20261113-180/py/verified.stderr.bin",
+      "bytes": 110,
+      "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    }
+  },
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "started_utc": "2026-11-13T02:37:17.992911+00:00",
+    "argv_after_pyz": [
+      "--debug",
+      "."
+    ],
+    "returncode": 0
+  },
+  "case_inputs_and_outputs": {
+    "ERB/ARRAY180.ERH": {
+      "path": "evidence/legacy226-restored/assets/S0001.ERH",
+      "bytes": 64,
+      "sha256": "4dd362dcaf4ff8c57cff979af0fb77108d447a663207b5ef5d3eedb85145add4"
+    },
+    "ERB/SEARCHBOUND01.ERB": {
+      "path": "evidence/legacy226-restored/assets/U0164.ERB",
+      "bytes": 7972,
+      "sha256": "9dcb43b683089e05424e48762406fb76a15d50b5e718a129f720105924a007b7"
+    },
+    "emuera.config": {
+      "path": "evidence/compound-assignment-10-20261117/assets/native-01/emuera.config",
+      "bytes": 2164,
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    },
+    "verified.stdout.bin": {
+      "path": "evidence/legacy226-restored/assets/U0165.bin",
+      "bytes": 905,
+      "sha256": "7387d5258b05e477b926e0a5b95aed59afdac6415bf537d3f9ac8d62b07f5b35"
+    },
+    ".pyemuera/logs/emuera.log": {
+      "path": "evidence/legacy226-restored/assets/U0163.log",
+      "bytes": 1696,
+      "sha256": "4f9364085ebec8c4d3aafa0ae10d0b9f44dbc731b5cad65f5f347e587e0f7c3e"
+    }
+  },
+  "historical_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+  "replay": {
+    "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "stdin_hex": "",
+    "expected_exit_code": 0,
+    "streams_sha256": {
+      "stdout": "7387d5258b05e477b926e0a5b95aed59afdac6415bf537d3f9ac8d62b07f5b35",
+      "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "log": "4f9364085ebec8c4d3aafa0ae10d0b9f44dbc731b5cad65f5f347e587e0f7c3e"
+    },
+    "candidate_engine_sha256": "f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5"
+  },
+  "cases": {
+    "ARRAYMUTATION180_ARRAYSHIFT": {
+      "historical_verdict": "different_scoped",
+      "native_and_candidate": [
+        "MUT0 DATA=[0,1,2,3,4] COUNT=5 ORDER=12453",
+        "MUT1 DATA=[3,4,5,0,0] COUNT=5 ORDER=12453",
+        "MUT2 DATA=[1,2,3,4,5] COUNT=2 ORDER=12",
+        "MUT3 DATA=[1,2,3,4,5] COUNT=4 ORDER=1245",
+        "MUT4 DATA=[1,0,2,3,5] COUNT=5 ORDER=12453",
+        "MUT7 DATA=[X,S1,S2,S3,S4] COUNT=5 ORDER=12453",
+        "MUT8 DATA=[S3,S4,S5,X,X] COUNT=5 ORDER=12453",
+        "MUT9 DATA=[S1,S2,S3,S4,S5] COUNT=2 ORDER=12",
+        "MUT10 DATA=[S1,S2,S3,S4,S5] COUNT=4 ORDER=1245",
+        "MUT11 DATA=[S1,X,S2,S3,S5] COUNT=5 ORDER=12453"
+      ],
+      "historical_public": [
+        "MUT0 DATA=[0,1,2,3,4] COUNT=5 ORDER=12345",
+        "MUT1 DATA=[3,4,5,0,0] COUNT=5 ORDER=12345",
+        "MUT2 DATA=[1,2,3,4,5] COUNT=5 ORDER=12345",
+        "MUT3 DATA=[1,2,3,4,5] COUNT=5 ORDER=12345",
+        "MUT4 DATA=[1,0,2,3,5] COUNT=5 ORDER=12345",
+        "MUT7 DATA=[X,S1,S2,S3,S4] COUNT=5 ORDER=12345",
+        "MUT8 DATA=[S3,S4,S5,X,X] COUNT=5 ORDER=12345",
+        "MUT9 DATA=[S1,S2,S3,S4,S5] COUNT=5 ORDER=12345",
+        "MUT10 DATA=[S1,S2,S3,S4,S5] COUNT=5 ORDER=12345",
+        "MUT11 DATA=[S1,X,S2,S3,S5] COUNT=5 ORDER=12345"
+      ]
+    },
+    "ARRAYMUTATION180_ARRAYREMOVE": {
+      "historical_verdict": "matched_scoped",
+      "native_and_candidate": [
+        "MUT5 DATA=[1,4,5,0,0] COUNT=3 ORDER=123",
+        "MUT6 DATA=[1,2,3,4,5] COUNT=3 ORDER=123",
+        "MUT12 DATA=[S1,S4,S5,,] COUNT=3 ORDER=123",
+        "MUT13 DATA=[S1,S2,S3,S4,S5] COUNT=3 ORDER=123"
+      ],
+      "historical_public": [
+        "MUT5 DATA=[1,4,5,0,0] COUNT=3 ORDER=123",
+        "MUT6 DATA=[1,2,3,4,5] COUNT=3 ORDER=123",
+        "MUT12 DATA=[S1,S4,S5,,] COUNT=3 ORDER=123",
+        "MUT13 DATA=[S1,S2,S3,S4,S5] COUNT=3 ORDER=123"
+      ]
+    },
+    "ARRAYMUTATION180_ARRAYCOPY": {
+      "historical_verdict": "matched_scoped",
+      "native_and_candidate": [
+        "MUT14 DEST=[1,2,3,4,5,99,99] COUNT=0 ORDER=0",
+        "MUT15 DEST=[1,2,3,4,5,99,99] COUNT=2 ORDER=12",
+        "MUT16 DEST=[S1,S2,S3,S4,S5,OLD,OLD] COUNT=0 ORDER=0",
+        "MUT17 DEST=[S1,S2,S3,S4,S5,OLD,OLD] COUNT=2 ORDER=12"
+      ],
+      "historical_public": [
+        "MUT14 DEST=[1,2,3,4,5,99,99] COUNT=0 ORDER=0",
+        "MUT15 DEST=[1,2,3,4,5,99,99] COUNT=2 ORDER=12",
+        "MUT16 DEST=[S1,S2,S3,S4,S5,OLD,OLD] COUNT=0 ORDER=0",
+        "MUT17 DEST=[S1,S2,S3,S4,S5,OLD,OLD] COUNT=2 ORDER=12"
+      ]
+    }
+  }
+}

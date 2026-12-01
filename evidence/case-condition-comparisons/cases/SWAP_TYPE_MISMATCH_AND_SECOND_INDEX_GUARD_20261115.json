@@ -1,0 +1,270 @@
+{
+  "case_id": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "7ed84b17c5bb21af1b73d3944146b89bbd00363f51e4f0f7393b52d764705d88"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "conditions": {
+      "type-mismatch": {
+        "historical_verdict": "matched_scoped",
+        "scope": "Two distinct exact fixtures/configs and output boundaries: cross-type SWAP A,STR:0 vs second index out-of-range. Compare BEFORE, first/second index evaluation order, stop at line 5, absence of AFTER. No post-error variable values asserted; shared-counter success condition is excluded because its exact source files are outside this case registration.",
+        "native_markers": [
+          "BEFORE A=11|S=[\"22\"]"
+        ],
+        "native_stop_line": 5,
+        "native_comparison_rule": "Match the registered marker window. Join the C=701 A=0 / B=0 wrapping only in the assignment control.",
+        "archived_inputs": {
+          "native": {
+            "ERB/SEARCHBOUND01.ERB": {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/type-mismatch/native/SEARCHBOUND01.ERB",
+              "sha256": "ff3339362fd5948b004cf391576d0c6d8e6bc2433988d61e60faacb9f5ef3212",
+              "role": "historical_fixture",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/type-mismatch/native/SEARCHBOUND01.ERB"
+            },
+            "emuera.config": {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/type-mismatch/native/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "historical_config",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/type-mismatch/native/emuera.config"
+            }
+          },
+          "public": {
+            "ERB/SEARCHBOUND01.ERB": {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/type-mismatch/public/SEARCHBOUND01.ERB",
+              "sha256": "ff3339362fd5948b004cf391576d0c6d8e6bc2433988d61e60faacb9f5ef3212",
+              "role": "historical_fixture",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/type-mismatch/public/SEARCHBOUND01.ERB"
+            },
+            "emuera.config": {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/type-mismatch/public/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "historical_config",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/type-mismatch/public/emuera.config"
+            }
+          }
+        },
+        "archived_outputs": {
+          "Emuera": [
+            {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/type-mismatch/native/emuera.log",
+              "sha256": "c5e3554cf4fb87e2449087f4437e106c0d4ba6ad8b355b173bece462bc65e2ca",
+              "role": "native_saved_log",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/type-mismatch/native/emuera.log"
+            }
+          ],
+          "PyEmuera": [
+            {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/type-mismatch/public/stdout.bin",
+              "sha256": "e27c48ced2f67b27684d640a22cf54abc6b02ae73d5f8f21e6603f5364f7639a",
+              "role": "historical_cli_output",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/type-mismatch/public/stdout.bin"
+            },
+            {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/type-mismatch/public/stderr.bin",
+              "sha256": "e08ad99b7ba3ff33088484f542e2e972068e11ec2c3fcc4f9813ff95f0f911c9",
+              "role": "historical_cli_diagnostic",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/type-mismatch/public/stderr.bin"
+            }
+          ]
+        },
+        "native_natural_exit_observed": false,
+        "options": [
+          "."
+        ],
+        "stdin_hex": "",
+        "runs": {
+          "public": {
+            "exit_code": 1,
+            "selected_lines": [
+              "BEFORE A=11|S=[\"22\"]"
+            ],
+            "selected_matches_native": true,
+            "diagnostics": [
+              "ERB/SEARCHBOUND01.ERB:5: E_TYPE: SWAP type mismatch",
+              "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5"
+            ],
+            "archived_cli_bytes_equal": {
+              "stdout.bin": true,
+              "stderr.bin": true
+            },
+            "streams": {
+              "stdout.bin": {
+                "path": "evidence/case-condition-comparisons/streams/e27c48ced2f67b27684d640a22cf54abc6b02ae73d5f8f21e6603f5364f7639a.bin",
+                "sha256": "e27c48ced2f67b27684d640a22cf54abc6b02ae73d5f8f21e6603f5364f7639a",
+                "size": 38
+              },
+              "stderr.bin": {
+                "path": "evidence/case-condition-comparisons/streams/e08ad99b7ba3ff33088484f542e2e972068e11ec2c3fcc4f9813ff95f0f911c9.bin",
+                "sha256": "e08ad99b7ba3ff33088484f542e2e972068e11ec2c3fcc4f9813ff95f0f911c9",
+                "size": 97
+              }
+            }
+          },
+          "candidate": {
+            "exit_code": 1,
+            "selected_lines": [
+              "BEFORE A=11|S=[\"22\"]"
+            ],
+            "selected_matches_native": true,
+            "diagnostics": [
+              "ERB/SEARCHBOUND01.ERB:5: E_TYPE: SWAP type mismatch",
+              "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5"
+            ],
+            "archived_cli_bytes_equal": {
+              "stdout.bin": true,
+              "stderr.bin": true
+            },
+            "streams": {
+              "stdout.bin": {
+                "path": "evidence/case-condition-comparisons/streams/e27c48ced2f67b27684d640a22cf54abc6b02ae73d5f8f21e6603f5364f7639a.bin",
+                "sha256": "e27c48ced2f67b27684d640a22cf54abc6b02ae73d5f8f21e6603f5364f7639a",
+                "size": 38
+              },
+              "stderr.bin": {
+                "path": "evidence/case-condition-comparisons/streams/e08ad99b7ba3ff33088484f542e2e972068e11ec2c3fcc4f9813ff95f0f911c9.bin",
+                "sha256": "e08ad99b7ba3ff33088484f542e2e972068e11ec2c3fcc4f9813ff95f0f911c9",
+                "size": 97
+              }
+            }
+          }
+        }
+      },
+      "invalid-second-index": {
+        "historical_verdict": "matched_scoped",
+        "scope": "Two distinct exact fixtures/configs and output boundaries: cross-type SWAP A,STR:0 vs second index out-of-range. Compare BEFORE, first/second index evaluation order, stop at line 5, absence of AFTER. No post-error variable values asserted; shared-counter success condition is excluded because its exact source files are outside this case registration.",
+        "native_markers": [
+          "BEFORE D0=11|D1=22",
+          "FIRST_INDEX_EVALUATED",
+          "SECOND_INDEX_EVALUATED"
+        ],
+        "native_stop_line": 5,
+        "native_comparison_rule": "Match the registered marker window. Join the C=701 A=0 / B=0 wrapping only in the assignment control.",
+        "archived_inputs": {
+          "native": {
+            "ERB/SEARCHBOUND01.ERB": {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/invalid-second-index/native/SEARCHBOUND01.ERB",
+              "sha256": "5473faedb9686320f64e79c99a5653e73b2dfc81a34dd413e00b953d337ddf8a",
+              "role": "historical_fixture",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/invalid-second-index/native/SEARCHBOUND01.ERB"
+            },
+            "emuera.config": {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/invalid-second-index/native/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "historical_config",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/invalid-second-index/native/emuera.config"
+            }
+          },
+          "public": {
+            "ERB/SEARCHBOUND01.ERB": {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/invalid-second-index/public/SEARCHBOUND01.ERB",
+              "sha256": "5473faedb9686320f64e79c99a5653e73b2dfc81a34dd413e00b953d337ddf8a",
+              "role": "historical_fixture",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/invalid-second-index/public/SEARCHBOUND01.ERB"
+            },
+            "emuera.config": {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/invalid-second-index/public/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "historical_config",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/inputs/invalid-second-index/public/emuera.config"
+            }
+          }
+        },
+        "archived_outputs": {
+          "Emuera": [
+            {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/invalid-second-index/native/emuera.log",
+              "sha256": "30d755e6db3053e203f7159527db8681ae13ea6d4d65d844acd6dfb0c5441b38",
+              "role": "native_saved_log",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/invalid-second-index/native/emuera.log"
+            }
+          ],
+          "PyEmuera": [
+            {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/invalid-second-index/public/stdout.bin",
+              "sha256": "5c7fdc6dd0791a210274c5fe54184b7b179d54fa41c84a3e0a672e81e85e3111",
+              "role": "historical_cli_output",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/invalid-second-index/public/stdout.bin"
+            },
+            {
+              "file": "SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/invalid-second-index/public/stderr.bin",
+              "sha256": "b25317d1c11995b8f7871cf4fc9debd5d449b43676ddb1444012dfa40cd4fefd",
+              "role": "historical_cli_diagnostic",
+              "path": "evidence/bounded-expression-archived-observations/SWAP_TYPE_MISMATCH_AND_SECOND_INDEX_GUARD_20261115/invalid-second-index/public/stderr.bin"
+            }
+          ]
+        },
+        "native_natural_exit_observed": false,
+        "options": [
+          "."
+        ],
+        "stdin_hex": "",
+        "runs": {
+          "public": {
+            "exit_code": 1,
+            "selected_lines": [
+              "BEFORE D0=11|D1=22",
+              "FIRST_INDEX_EVALUATED",
+              "SECOND_INDEX_EVALUATED"
+            ],
+            "selected_matches_native": true,
+            "diagnostics": [
+              "ERB/SEARCHBOUND01.ERB:5: E_INDEX: 配列変数Dの第１引数(1000000)は配列の範囲外です",
+              "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5"
+            ],
+            "archived_cli_bytes_equal": {
+              "stdout.bin": true,
+              "stderr.bin": true
+            },
+            "streams": {
+              "stdout.bin": {
+                "path": "evidence/case-condition-comparisons/streams/5c7fdc6dd0791a210274c5fe54184b7b179d54fa41c84a3e0a672e81e85e3111.bin",
+                "sha256": "5c7fdc6dd0791a210274c5fe54184b7b179d54fa41c84a3e0a672e81e85e3111",
+                "size": 83
+              },
+              "stderr.bin": {
+                "path": "evidence/case-condition-comparisons/streams/b25317d1c11995b8f7871cf4fc9debd5d449b43676ddb1444012dfa40cd4fefd.bin",
+                "sha256": "b25317d1c11995b8f7871cf4fc9debd5d449b43676ddb1444012dfa40cd4fefd",
+                "size": 126
+              }
+            }
+          },
+          "candidate": {
+            "exit_code": 1,
+            "selected_lines": [
+              "BEFORE D0=11|D1=22",
+              "FIRST_INDEX_EVALUATED",
+              "SECOND_INDEX_EVALUATED"
+            ],
+            "selected_matches_native": true,
+            "diagnostics": [
+              "ERB/SEARCHBOUND01.ERB:5: E_INDEX: 配列変数Dの第１引数(1000000)は配列の範囲外です",
+              "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5"
+            ],
+            "archived_cli_bytes_equal": {
+              "stdout.bin": true,
+              "stderr.bin": true
+            },
+            "streams": {
+              "stdout.bin": {
+                "path": "evidence/case-condition-comparisons/streams/5c7fdc6dd0791a210274c5fe54184b7b179d54fa41c84a3e0a672e81e85e3111.bin",
+                "sha256": "5c7fdc6dd0791a210274c5fe54184b7b179d54fa41c84a3e0a672e81e85e3111",
+                "size": 83
+              },
+              "stderr.bin": {
+                "path": "evidence/case-condition-comparisons/streams/b25317d1c11995b8f7871cf4fc9debd5d449b43676ddb1444012dfa40cd4fefd.bin",
+                "sha256": "b25317d1c11995b8f7871cf4fc9debd5d449b43676ddb1444012dfa40cd4fefd",
+                "size": 126
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

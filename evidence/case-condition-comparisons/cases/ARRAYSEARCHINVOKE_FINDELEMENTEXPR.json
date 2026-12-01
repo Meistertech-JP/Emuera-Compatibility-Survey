@@ -1,0 +1,135 @@
+{
+  "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTEXPR",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "fixture_index": "evidence/arraysearchinvoke-original-historical/index.json",
+    "inputs": [
+      {
+        "path": "evidence/arraysearchinvoke-original-historical/shared/inputs/SEARCHBOUND01.ERB",
+        "sha256": "e82929109bf3a172a71da261f4f9800f10585d9c99030b3509bff411e232289b",
+        "size": 16527,
+        "role": "exact historical ERB fixture",
+        "destination": "ERB/SEARCHBOUND01.ERB"
+      },
+      {
+        "path": "evidence/arraysearchinvoke-original-historical/shared/inputs/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "exact historical runtime config",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/outputs/Emuera/native-01/emuera.log",
+          "sha256": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+          "size": 4802,
+          "role": "original Native OUTPUTLOG"
+        },
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/outputs/Emuera/native-02/emuera.log",
+          "sha256": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+          "size": 4802,
+          "role": "original Native OUTPUTLOG"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/outputs/PyEmuera/py/emuera.log",
+          "sha256": "f275276beda2ec16309c0c64b9005dd603e25882bb294ecbf59813cb98357119",
+          "size": 4802,
+          "role": "original PyEmuera OUTPUTLOG"
+        },
+        {
+          "path": "evidence/arraysearchinvoke-original-historical/shared/outputs/PyEmuera/saved-outputlog.txt",
+          "sha256": "fbac4f76d827d37e43e2c15ed9f836a54a65f9dd5431a9666fb90e1985e5f189",
+          "size": 2434,
+          "role": "original PyEmuera saved OUTPUTLOG"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T20:41:44.913149+00:00",
+        "finished_utc": "2026-11-28T20:41:45.422836+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/867feb54cba7743f8c0c98d3f2d86ac829c2f6f0746282901af9c3970018f9a5.bin",
+            "sha256": "867feb54cba7743f8c0c98d3f2d86ac829c2f6f0746282901af9c3970018f9a5",
+            "size": 2458
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/f275276beda2ec16309c0c64b9005dd603e25882bb294ecbf59813cb98357119.bin",
+            "sha256": "f275276beda2ec16309c0c64b9005dd603e25882bb294ecbf59813cb98357119",
+            "size": 4802
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T20:41:45.422836+00:00",
+        "finished_utc": "2026-11-28T20:41:45.982711+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/7004df36b1a9bd50a99811b1a782fb5bbc80c4d6c53647d99a00be492c0f4480.bin",
+            "sha256": "7004df36b1a9bd50a99811b1a782fb5bbc80c4d6c53647d99a00be492c0f4480",
+            "size": 2458
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f.bin",
+            "sha256": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+            "size": 4802
+          }
+        }
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "ARRAY12 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "ARRAY14 INT=1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "ARRAY16 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "ARRAY18 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "ARRAY20 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0",
+          "ARRAY22 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        ],
+        "scope": "All36 return values equal; ERB helper side-effect order differs Native3412/Py1234; helper count4 each."
+      },
+      "candidate": {
+        "selected": [
+          "ARRAY12 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "ARRAY14 INT=1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "ARRAY16 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "ARRAY18 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "ARRAY20 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "ARRAY22 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0"
+        ],
+        "scope": "All36 return values equal; ERB helper side-effect order differs Native3412/Py1234; helper count4 each."
+      }
+    }
+  }
+}

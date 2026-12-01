@@ -1,0 +1,120 @@
+{
+  "case_id": "PRINTK01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "843ad3d2224174a799213cd6019a2c87a140a93e10044b9bac800830a790b819"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "erb": {
+        "file": "PRINTK01/evidence/printk-command-20261113-114/variants/PRINTK01/ERB/PRINTK01.ERB",
+        "registered_path": "evidence/printk-command-20261113-114/variants/PRINTK01/ERB/PRINTK01.ERB",
+        "role": "registered Native/PyEmuera ERB fixture",
+        "sha256": "2ba39d69e455e3277c2486d7ab9316ca19fd258ba23184cbf9816b25d7eeeb01",
+        "path": "evidence/older-cli-streams-historical/PRINTK01/evidence/printk-command-20261113-114/variants/PRINTK01/ERB/PRINTK01.ERB"
+      }
+    },
+    "archived_outputs": {
+      "Native": [
+        {
+          "registered_path": "evidence/printk-command-20261113-114/native-printk-crop-isolated-PRINTK01-dbb5ce69.png",
+          "role": "indexed Native pairing reference; source bytes not staged",
+          "sha256": "e8f1a42b00444ca19fd186377b82364ffc73215a123fbc1290da23fc989c8d1d",
+          "path": "evidence/native-screen-counterparts-20261124/PRINTK01/native-printk-crop-isolated-PRINTK01-dbb5ce69.png"
+        },
+        {
+          "registered_path": "evidence/printk-command-20261113-114/native-printk-crop-isolated-PRINTK01-e1a191c2.png",
+          "role": "indexed Native pairing reference; source bytes not staged",
+          "sha256": "e8f1a42b00444ca19fd186377b82364ffc73215a123fbc1290da23fc989c8d1d",
+          "path": "evidence/native-screen-counterparts-20261124/PRINTK01/native-printk-crop-isolated-PRINTK01-dbb5ce69.png"
+        }
+      ],
+      "PyEmuera": {
+        "stdout.bin": {
+          "file": "PRINTK01/evidence/printk-command-20261113-114/py.stdout.bin",
+          "registered_path": "evidence/printk-command-20261113-114/py.stdout.bin",
+          "role": "historical PyEmuera stdout",
+          "sha256": "165ec350977b4ed1e14812d09fada5f028b53a9ff9d8008aca3171229c8827f5",
+          "path": "evidence/older-cli-streams-historical/PRINTK01/evidence/printk-command-20261113-114/py.stdout.bin"
+        },
+        "stderr.bin": {
+          "file": "PRINTK01/evidence/printk-command-20261113-114/py.stderr.bin",
+          "registered_path": "evidence/printk-command-20261113-114/py.stderr.bin",
+          "role": "historical PyEmuera stderr",
+          "sha256": "b64ab8e78e500f552ac85a6903b33dc5fb43a03d717c92ed88b7a06ec353ea76",
+          "path": "evidence/older-cli-streams-historical/PRINTK01/evidence/printk-command-20261113-114/py.stderr.bin"
+        }
+      }
+    },
+    "native_markers": [
+      "あアｱ A<PRINTK_END>"
+    ],
+    "native_natural_exit_observed_in_saved_receipt": false,
+    "native_reexecuted": false,
+    "original_comparison_scope": "Py exits 0 and CP932 output contains あアｱ A<PRINTK_END>; two distinct Native PID/desktop probes each record their own cropped output path and SHA. Visual output/adjacency agrees.",
+    "options": [
+      ".",
+      "--inputs",
+      "replay-input.txt",
+      "--debug"
+    ],
+    "stdin_hex": "",
+    "replay_tape_hex": "34320a",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "selected_native_markers_match": true,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "debug_trace": [
+          "TRACE_BEFORE_PRINTK",
+          "TRACE_AFTER_PRINTK"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/165ec350977b4ed1e14812d09fada5f028b53a9ff9d8008aca3171229c8827f5.bin",
+            "size": 41,
+            "sha256": "165ec350977b4ed1e14812d09fada5f028b53a9ff9d8008aca3171229c8827f5"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b64ab8e78e500f552ac85a6903b33dc5fb43a03d717c92ed88b7a06ec353ea76.bin",
+            "size": 147,
+            "sha256": "b64ab8e78e500f552ac85a6903b33dc5fb43a03d717c92ed88b7a06ec353ea76"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "selected_native_markers_match": true,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": false
+        },
+        "debug_trace": [
+          "TRACE_BEFORE_PRINTK",
+          "TRACE_AFTER_PRINTK"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/165ec350977b4ed1e14812d09fada5f028b53a9ff9d8008aca3171229c8827f5.bin",
+            "size": 41,
+            "sha256": "165ec350977b4ed1e14812d09fada5f028b53a9ff9d8008aca3171229c8827f5"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/149f2c9798a13b5ee9801b7948582fff02c589af2144305dba95480411d99de8.bin",
+            "size": 41,
+            "sha256": "149f2c9798a13b5ee9801b7948582fff02c589af2144305dba95480411d99de8"
+          }
+        }
+      }
+    },
+    "scope": "Compare the selected markers in the archived Native crop and current CLI streams. Identical archived crop bytes can be stored once while keeping both source member names."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "case_id": "COVCONVERT02",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "flags": [
+      "-X",
+      "utf8"
+    ],
+    "options": [
+      ".",
+      "--layout",
+      "raw",
+      "--encoding",
+      "auto"
+    ]
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_files": [
+      {
+        "path": "evidence/convert-order-historical/COVCONVERT02/fixture/ERB/COVCONVERT02.ERB",
+        "sha256": "44cffb8e817675bbad25c5fcac4ec50671d9653de7ea227ced049858ac7fcc60",
+        "bytes": 206,
+        "label": "ERB/COVCONVERT02.ERB"
+      },
+      {
+        "path": "evidence/convert-order-historical/COVCONVERT02/native/emuera.log",
+        "sha256": "11478f79d086562bf32e08fbe6fd42a6db6f802d550ca3b2f9aa863cff418a26",
+        "bytes": 466,
+        "label": "Native archived display history"
+      },
+      {
+        "path": "evidence/convert-order-historical/COVCONVERT02/pyemuera/stdout.bin",
+        "sha256": "8df5e7fba1c5918bad838ab0a4a60ddcd44e730eec2934c6070eefbb9a6072b9",
+        "bytes": 47,
+        "label": "PyEmuera 3.0.0 stdout"
+      },
+      {
+        "path": "evidence/priority42-raw-recovered/streams/9b1bcb49cf0880baeeb3990579f3771eb193816cb579d28df9a111b3029d82c7.bin",
+        "sha256": "9b1bcb49cf0880baeeb3990579f3771eb193816cb579d28df9a111b3029d82c7",
+        "bytes": 35,
+        "label": "PyEmuera replay 806a53a8 stdout"
+      },
+      {
+        "path": "evidence/convert-order-historical/COVCONVERT02/pyemuera/stderr.bin",
+        "sha256": "9ea68032374689d4c2cec3677a68a7a63f8e8e1e628489afaf2d1b211634f55d",
+        "bytes": 111,
+        "label": "PyEmuera 3.0.0 stderr"
+      },
+      {
+        "path": "evidence/priority42-raw-recovered/streams/95b13cf116b2481f6a1f26c4e815ef27fdb385829e7d29e753a0069eb6f8ddfa.bin",
+        "sha256": "95b13cf116b2481f6a1f26c4e815ef27fdb385829e7d29e753a0069eb6f8ddfa",
+        "bytes": 169,
+        "label": "PyEmuera replay 806a53a8 stderr"
+      }
+    ],
+    "inputs": {
+      "native": {
+        "ERB/COVCONVERT02.ERB": {
+          "path": "evidence/convert-order-historical/COVCONVERT02/fixture/ERB/COVCONVERT02.ERB",
+          "sha256": "44cffb8e817675bbad25c5fcac4ec50671d9653de7ea227ced049858ac7fcc60",
+          "bytes": 206,
+          "label": "ERB/COVCONVERT02.ERB"
+        },
+        "emuera.config": {
+          "root": "repo",
+          "path": "harness/fixtures/emuera.config",
+          "size": 2164,
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "cli": {
+        "ERB/COVCONVERT02.ERB": {
+          "path": "evidence/convert-order-historical/COVCONVERT02/fixture/ERB/COVCONVERT02.ERB",
+          "sha256": "44cffb8e817675bbad25c5fcac4ec50671d9653de7ea227ced049858ac7fcc60",
+          "bytes": 206,
+          "label": "ERB/COVCONVERT02.ERB"
+        }
+      }
+    },
+    "saved_comparison": {
+      "case_kind": "runtime_diagnostic",
+      "native_prefix": [
+        "Now Loading...",
+        "BEFORE",
+        "BASE_EVAL"
+      ],
+      "native_error_file": "COVCONVERT02.ERB",
+      "native_error_line": 3,
+      "native_diagnostic_body": "CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません",
+      "candidate_error_code": "E_ARGUMENT"
+    },
+    "candidate_comparison": {
+      "case_kind": "runtime_diagnostic",
+      "native_prefix": [
+        "Now Loading...",
+        "BEFORE",
+        "BASE_EVAL"
+      ],
+      "native_error_file": "COVCONVERT02.ERB",
+      "native_error_line": 3,
+      "native_diagnostic_body": "CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません",
+      "candidate_error_code": "E_ARGUMENT"
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "stdin_hex": "",
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8df5e7fba1c5918bad838ab0a4a60ddcd44e730eec2934c6070eefbb9a6072b9.bin",
+            "sha256": "8df5e7fba1c5918bad838ab0a4a60ddcd44e730eec2934c6070eefbb9a6072b9"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9ea68032374689d4c2cec3677a68a7a63f8e8e1e628489afaf2d1b211634f55d.bin",
+            "sha256": "9ea68032374689d4c2cec3677a68a7a63f8e8e1e628489afaf2d1b211634f55d"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "stdin_hex": "300a",
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9b1bcb49cf0880baeeb3990579f3771eb193816cb579d28df9a111b3029d82c7.bin",
+            "sha256": "9b1bcb49cf0880baeeb3990579f3771eb193816cb579d28df9a111b3029d82c7"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/95b13cf116b2481f6a1f26c4e815ef27fdb385829e7d29e753a0069eb6f8ddfa.bin",
+            "sha256": "95b13cf116b2481f6a1f26c4e815ef27fdb385829e7d29e753a0069eb6f8ddfa"
+          }
+        }
+      }
+    },
+    "native_natural_exit": "unobserved",
+    "replay_condition_differences": {
+      "stdin_hex": {
+        "public": "",
+        "candidate": "300a"
+      }
+    },
+    "replay_condition_note": "以下の起動条件の差を保持しています。比較は保存記録と対応した停止までの範囲です。 / The engine-specific launch conditions are preserved below. The comparison is scoped to the recorded stopping boundary."
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "GRAPHICS232_gsave-method-positive": {
+      "historical_verdict": "different_scoped",
+      "index": "graphics232-observed-historical",
+      "inputs": [
+        {
+          "file": "GRAPHICS232_gsave-method-positive/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "bda331fcaf2c32f223f97fbcc7343dc602ef934da60debd874c0e67592e984db",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "GRAPHICS232_gsave-method-positive/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config"
+        },
+        {
+          "file": "GRAPHICS232_gsave-method-positive/inputs/resources/PIX232.BMP",
+          "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+          "role": "exact authored BMP fixture copied from case221 donor"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "GRAPHICS232_gsave-method-positive/outputs/Emuera/native-01/emuera.log",
+            "sha256": "e4ece5f960261a44c2526106d81e531cb91cb9a67c087007b8301904e6c68792",
+            "role": "original Native OUTPUTLOG"
+          },
+          {
+            "file": "GRAPHICS232_gsave-method-positive/outputs/Emuera/native-02/emuera.log",
+            "sha256": "e4ece5f960261a44c2526106d81e531cb91cb9a67c087007b8301904e6c68792",
+            "role": "original Native OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "GRAPHICS232_gsave-method-positive/outputs/PyEmuera/cli.stdout.bin",
+            "sha256": "89a3ffee7930f8c8a0b2356c819d68775b82278b0f29697f59bb199864702e9d",
+            "role": "original PyEmuera CLI stdout; target-resolution/loader stop scope"
+          },
+          {
+            "file": "GRAPHICS232_gsave-method-positive/outputs/PyEmuera/cli.stderr.bin",
+            "sha256": "e799e99ed24151b0edb523dae888e108188ac7dc250757b22780ab9b49a25832",
+            "role": "original PyEmuera CLI stderr; target-resolution/loader stop scope"
+          }
+        ]
+      },
+      "native_lines": [
+        "Now Loading...",
+        "BEGIN232 gsave-method-positive",
+        "SETUP_CREATE",
+        "SETUP_CREATE_RET=1",
+        "ENTER_SAVE",
+        "OBS_SAVE",
+        "RET=1",
+        "R=1",
+        "RS=sentinel232",
+        "EVAL=12",
+        "EXISTS=1",
+        "W=4",
+        "H=3",
+        "P00=4281640448",
+        "P32=4283891853",
+        "END_SAVE",
+        "ENTER_NEGATIVE_SLOT",
+        "OBS_NEGATIVE_SLOT",
+        "RET=0",
+        "R=0",
+        "RS=sentinel232",
+        "EVAL=12",
+        "EXISTS=1",
+        "W=4",
+        "H=3",
+        "P00=4281640448",
+        "P32=4283891853",
+        "END_NEGATIVE_SLOT",
+        "ENTER_OVER_SLOT",
+        "OBS_OVER_SLOT",
+        "RET=0",
+        "R=0",
+        "RS=sentinel232",
+        "EVAL=12",
+        "EXISTS=1",
+        "W=4",
+        "H=3",
+        "P00=4281640448",
+        "P32=4283891853",
+        "END_OVER_SLOT",
+        "DONE232"
+      ],
+      "native_terminal_marker": true,
+      "native_natural_exit": "unobserved",
+      "scope": {
+        "same_fixture_input_identity_all_three_routes": true,
+        "native_repeat_logs_byte_identical": true,
+        "native_done_marker_but_natural_exit_not_observed": true,
+        "pyemuera_target_body_executed": false,
+        "gui_observation": "unobserved; no screenshot evidence",
+        "native_error_diagnostic": "not exported in saved OUTPUTLOG; do not infer absence of fatal state",
+        "case_scope": "Native selected behavior vs public target availability",
+        "axes": {
+          "output": "raw Native repeats equal; cross-engine diagnostic/output differs",
+          "state": "Native selected return/RESULT/RESULTS/existence/dimensions/pixels captured only for returning cases; public unavailable",
+          "evaluation": "Native helper sequence captured only after returning calls; public post-error sequence unobserved",
+          "exception": "Native invalid-ID error predicted by exact source; runtime diagnostic not exported; public code/location captured",
+          "GUI": "unobserved; no screenshots"
+        },
+        "scenario": "positive",
+        "target": "method_as_command:GSAVE",
+        "limitations": "Native saved OUTPUTLOG observations only; native runtime diagnostic and GUI not observed. PyEmuera evidence is CLI resolution/load behavior only; post-error state and GUI unobserved."
+      },
+      "comparison_ignoring_outputlog_notice": "selected_output_and_continuation_match",
+      "visual_gui_comparison": "unobserved",
+      "current_and_public": {
+        "public": {
+          "started_utc": "2026-11-28T19:31:42.181070+00:00",
+          "finished_utc": "2026-11-28T19:31:42.518893+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "19",
+            "E_LOAD",
+            "ERBコードに解釈不可能な行があるためEmueraを終了します"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "警告Lv2:SEARCHBOUND01.ERB:19行目:解釈できない行です",
+            "GSAVE ZZ232ID(232),ZZ232SLOT(232)",
+            "警告Lv2:SEARCHBOUND01.ERB:36行目:解釈できない行です",
+            "GSAVE ZZ232ID(232),ZZ232SLOT(-1)",
+            "警告Lv2:SEARCHBOUND01.ERB:53行目:解釈できない行です",
+            "GSAVE ZZ232ID(232),ZZ232SLOT(2147483648)",
+            "ERBコードに解釈不可能な行があるためEmueraを終了します"
+          ],
+          "outputlog_lines": null,
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/89a3ffee7930f8c8a0b2356c819d68775b82278b0f29697f59bb199864702e9d.bin",
+              "sha256": "89a3ffee7930f8c8a0b2356c819d68775b82278b0f29697f59bb199864702e9d"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/e799e99ed24151b0edb523dae888e108188ac7dc250757b22780ab9b49a25832.bin",
+              "sha256": "e799e99ed24151b0edb523dae888e108188ac7dc250757b22780ab9b49a25832"
+            }
+          }
+        },
+        "candidate": {
+          "started_utc": "2026-11-28T19:31:42.518893+00:00",
+          "finished_utc": "2026-11-28T19:31:43.065004+00:00",
+          "exit_code": 0,
+          "diagnostic": null,
+          "done": true,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN232 gsave-method-positive",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "SETUP_CREATE",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "SETUP_CREATE_RET=1",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "ENTER_SAVE",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "OBS_SAVE",
+            "RET=1",
+            "R=1",
+            "RS=sentinel232",
+            "EVAL=12",
+            "EXISTS=1",
+            "W=4",
+            "H=3",
+            "P00=4281640448",
+            "P32=4283891853",
+            "END_SAVE",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "ENTER_NEGATIVE_SLOT",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "OBS_NEGATIVE_SLOT",
+            "RET=0",
+            "R=0",
+            "RS=sentinel232",
+            "EVAL=12",
+            "EXISTS=1",
+            "W=4",
+            "H=3",
+            "P00=4281640448",
+            "P32=4283891853",
+            "END_NEGATIVE_SLOT",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "ENTER_OVER_SLOT",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "OBS_OVER_SLOT",
+            "RET=0",
+            "R=0",
+            "RS=sentinel232",
+            "EVAL=12",
+            "EXISTS=1",
+            "W=4",
+            "H=3",
+            "P00=4281640448",
+            "P32=4283891853",
+            "END_OVER_SLOT",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "DONE232",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN232 gsave-method-positive",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "SETUP_CREATE",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "SETUP_CREATE_RET=1",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "ENTER_SAVE",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "OBS_SAVE",
+            "RET=1",
+            "R=1",
+            "RS=sentinel232",
+            "EVAL=12",
+            "EXISTS=1",
+            "W=4",
+            "H=3",
+            "P00=4281640448",
+            "P32=4283891853",
+            "END_SAVE",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "ENTER_NEGATIVE_SLOT",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "OBS_NEGATIVE_SLOT",
+            "RET=0",
+            "R=0",
+            "RS=sentinel232",
+            "EVAL=12",
+            "EXISTS=1",
+            "W=4",
+            "H=3",
+            "P00=4281640448",
+            "P32=4283891853",
+            "END_NEGATIVE_SLOT",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "ENTER_OVER_SLOT",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "OBS_OVER_SLOT",
+            "RET=0",
+            "R=0",
+            "RS=sentinel232",
+            "EVAL=12",
+            "EXISTS=1",
+            "W=4",
+            "H=3",
+            "P00=4281640448",
+            "P32=4283891853",
+            "END_OVER_SLOT",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "DONE232"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/dfd508d507a6b79997e147b0775e33a668b03eae16af06d32dfbd607cc063f34.bin",
+              "sha256": "dfd508d507a6b79997e147b0775e33a668b03eae16af06d32dfbd607cc063f34"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+              "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/e4ece5f960261a44c2526106d81e531cb91cb9a67c087007b8301904e6c68792.bin",
+              "sha256": "e4ece5f960261a44c2526106d81e531cb91cb9a67c087007b8301904e6c68792"
+            }
+          }
+        }
+      }
+    }
+  }
+}

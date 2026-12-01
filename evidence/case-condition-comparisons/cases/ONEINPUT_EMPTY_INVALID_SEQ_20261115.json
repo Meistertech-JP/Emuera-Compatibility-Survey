@@ -1,0 +1,61 @@
+{
+  "case_id": "ONEINPUT_EMPTY_INVALID_SEQ_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "0439f3f88797e7a2b39905ae52b61d268b084ff6e2391d5e6f0e87028afdaff7",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/historical_case_scope/ONEINPUT_EMPTY_INVALID_SEQ_20261115",
+        "value": {
+          "invocation": "Pinned Native Emuera1824+v24 on an owned isolated Desktop without global keyboard events; pinned public 3.0.0 pyz executed isolated.",
+          "fixtures_and_initial_state": "Same ONEINPUTEMPTY.ERB bytes; input sequence empty, ABC, 8; Native exe/config/public pyz hashes pinned in COMPARISON.json.",
+          "observation_points_and_comparison": "Native x2 and public pyz x2 each reach RESULT=8 and AFTER_ONEINPUT; scoped functional outcome matched. Screen diagnostic/prompt/echo equivalence is not claimed.",
+          "scenario_verdict": "matched_scoped",
+          "limitations": "Finite retry sequence only; native GUI text was not captured, process natural exit unobserved, and timed variants are separate targets."
+        }
+      },
+      {
+        "source_pointer": "/candidate_recipe/ONEINPUT_EMPTY_INVALID_SEQ_20261115",
+        "value": {
+          "transport": "Windows PTY via tool session",
+          "process_exit_code": 0,
+          "inputs_in_order": [
+            "empty",
+            "ABC",
+            "8"
+          ],
+          "timing_scope": {
+            "input_submission": "separate sequential writes in rapid succession; no explicit sleeps",
+            "key_send_timestamps": "not captured as monotonic timestamps",
+            "comparison_limit": "Input tape comes from archived scoped comparison; exact native key timing and retry prompt cadence are unobserved.",
+            "rapid_write_observation": "Inputs sent in consecutive calls with no intentional delay; tool-call wall time was about 0.3-0.4 seconds, not exact key-event timestamps."
+          }
+        }
+      },
+      {
+        "source_pointer": "/readback/ONEINPUT_EMPTY_INVALID_SEQ_20261115",
+        "value": {
+          "scope": "Documented empty, ABC, 8 order; compare only functional result and continuation.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_log\": {\n    \"observed_markers\": [\n      \"ONE_RESULT=8\",\n      \"AFTER_ONEINPUT\"\n    ]\n  }\n}"
+          ],
+          "evidence_count": 4,
+          "condition_review": {
+            "saved_log": {
+              "observed_markers": [
+                "ONE_RESULT=8",
+                "AFTER_ONEINPUT"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

@@ -242,6 +242,10 @@ Selected Native readbacks: `STEP236 CBGSETG V=1 R=1`; `STEP236 CBGSETSPRITE V=1 
 
 ## Boundaries
 
+For C21 and C22, the accepted two-argument call to `GSETPEN` on a created image reached `IndexOutOfRangeException` at ERB line 21 in both forms. In Native v24, line 3185 of `Creator.Method.cs` declares two arguments, and line 3196 accesses the third argument before line 3197 sets the pen. With these inputs the post-setting pixel and state checks are unreachable. A separate three-argument control stops with an argument-count diagnostic. [Saved two- and three-argument observations](../graphics-native-saved-20261117/OBSERVATIONS.en.md)
+
+In C37 and C38, the original placement is outside the drawing area. A separate visible placement distinguishes map removal from full background clear in both call forms. [Saved background observations and replay](../uiquery236-native-lifecycle/NATIVE_LIFECYCLE.md)
+
 The two subsequent GCLEAR runs are separate from the historical runs even where log bytes match. Their crops were taken after screen downscaling and are not original-resolution pixel evidence. The follow-up records report owned-process cleanup; natural exit and post-error values were not observed. No new PyEmuera run or cross-engine verdict is claimed.
 
 Rights, privacy and distribution terms for the included material remain unresolved; inclusion here is not approval to publish.

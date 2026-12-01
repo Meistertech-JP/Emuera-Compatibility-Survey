@@ -1,0 +1,99 @@
+{
+  "case_id": "METHODSTYLECHECK_TOFULLMISSING",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "a84516a36c34121c576ffec5ad550e18400b70c466311e571b69ca1d5dcddf0f"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Native ERB-directory analysis versus public static check. No gameplay execution is observed.",
+    "native_lines": [
+      "Now Loading...",
+      "<RUN>\\ERB\\SEARCHBOUND01.ERB読み込み中・・・",
+      "　",
+      "@SYSTEM_TITLE             ",
+      "警告Lv2:<RUN>\\ERB\\SEARCHBOUND01.ERB:2行目:TOFULL関数:引数の数が間違っています",
+      "ファイル解析終了：Analysis.logに出力します"
+    ],
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/methodstyle135-original-historical/inputs/a9413b9bd7a0e66a50d4a662b6cff4a53978c538305fb949bd76ef7c692add6a/SEARCHBOUND01.ERB",
+        "sha256": "a9413b9bd7a0e66a50d4a662b6cff4a53978c538305fb949bd76ef7c692add6a"
+      },
+      "emuera.config": {
+        "path": "evidence/methodstyle135-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native-analysis-normalized.log": {
+        "path": "evidence/methodstyle135-original-historical/METHODSTYLECHECK_TOFULLMISSING/native-analysis-normalized.log",
+        "sha256": "fc9e9f84f07cbcd5a70d0306b6586ecc3a68a6763dca8446d2e2b0e732b2318c",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/methodstyle135-original-historical/METHODSTYLECHECK_TOFULLMISSING/stdout.bin",
+        "sha256": "76747feaf32136e46e9ca8fe428e734a3f1356f3401d911b5f09d7047462ef3a",
+        "encoding": "utf-8"
+      },
+      "stderr.bin": {
+        "path": "evidence/methodstyle135-original-historical/METHODSTYLECHECK_TOFULLMISSING/stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoding": "utf-8"
+      }
+    },
+    "options": [
+      "--check",
+      "."
+    ],
+    "stdin_hex": "",
+    "normalization": "Only the two occurrences of each exact Native case run-directory prefix are replaced by <RUN>. UTF-16LE BOM, CRLF and all diagnostic content are preserved. The normalized pair agrees.",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "sha256": "76747feaf32136e46e9ca8fe428e734a3f1356f3401d911b5f09d7047462ef3a",
+            "size": 371,
+            "path": "evidence/case-condition-comparisons/streams/76747feaf32136e46e9ca8fe428e734a3f1356f3401d911b5f09d7047462ef3a.bin"
+          },
+          "stderr.bin": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0,
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin"
+          }
+        },
+        "historical_public_stream_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "static_diagnostic_matches_native_condition": false
+      },
+      "candidate": {
+        "exit_code": 2,
+        "streams": {
+          "stdout.bin": {
+            "sha256": "f6098bc9e1b1db966eb7546909d432a08e54b0d9ca91756d7090a68726c1cc4d",
+            "size": 450,
+            "path": "evidence/case-condition-comparisons/streams/f6098bc9e1b1db966eb7546909d432a08e54b0d9ca91756d7090a68726c1cc4d.bin"
+          },
+          "stderr.bin": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0,
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin"
+          }
+        },
+        "historical_public_stream_matches": {
+          "stdout.bin": false,
+          "stderr.bin": true
+        },
+        "static_diagnostic_matches_native_condition": true
+      }
+    }
+  }
+}

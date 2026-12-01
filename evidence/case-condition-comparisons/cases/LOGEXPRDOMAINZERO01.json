@@ -1,0 +1,130 @@
+{
+  "case_id": "LOGEXPRDOMAINZERO01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/log-domain-original-historical/inputs/bfb9cb7cbc37f6aae600cf81c9f45d1e5c8996ac428f6f708bcbe56f9ec373e5/MAIN.ERB",
+        "sha256": "bfb9cb7cbc37f6aae600cf81c9f45d1e5c8996ac428f6f708bcbe56f9ec373e5"
+      },
+      "emuera.config": {
+        "path": "evidence/log-domain-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/log-domain-original-historical/LOGEXPRDOMAINZERO01/native.log",
+        "sha256": "a04b12cbe19e9ebba12aa2233e7705f91f9ba94584ab86e6c1e0e3a5dfb36e70",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/log-domain-original-historical/LOGEXPRDOMAINZERO01/stdout.bin",
+        "sha256": "d114f3f5553d4e66f05f38404c5be56f7c883c482954113e3c1b76be56b64549",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/log-domain-original-historical/LOGEXPRDOMAINZERO01/stderr.bin",
+        "sha256": "e783623aa147bb75cb6f645db6c030dc2bac4104d639173bf93e5fbe98c4fd93",
+        "encoding": "cp932"
+      }
+    },
+    "native_input_names": [
+      "ERB/MAIN.ERB",
+      "emuera.config"
+    ],
+    "cli_input_names": [
+      "ERB/MAIN.ERB"
+    ],
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "native_prefix": [
+      "Now Loading...",
+      "BEFORE R0=701 R1=702 S0=\"S0\" S1=\"S1\"",
+      "HELPER_ENTRY COUNT=1 R0=701 R1=702 S0=\"S0\" S1=\"S1\""
+    ],
+    "native_diagnostic": {
+      "file": "MAIN.ERB",
+      "line": 8,
+      "body": "対数関数の引数に0以下の値が指定されました"
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:34:41.394109+00:00",
+        "finished_utc": "2026-11-28T21:34:41.792514+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d114f3f5553d4e66f05f38404c5be56f7c883c482954113e3c1b76be56b64549.bin",
+            "sha256": "d114f3f5553d4e66f05f38404c5be56f7c883c482954113e3c1b76be56b64549",
+            "size": 106
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e783623aa147bb75cb6f645db6c030dc2bac4104d639173bf93e5fbe98c4fd93.bin",
+            "sha256": "e783623aa147bb75cb6f645db6c030dc2bac4104d639173bf93e5fbe98c4fd93",
+            "size": 79
+          }
+        },
+        "trace": [
+          "Now Loading...",
+          "BEFORE R0=701 R1=702 S0=\"S0\" S1=\"S1\"",
+          "HELPER_ENTRY COUNT=1 R0=701 R1=702 S0=\"S0\" S1=\"S1\""
+        ],
+        "diagnostic": {
+          "file": "MAIN.ERB",
+          "line": 8,
+          "body": "Math domain error",
+          "code": "E_ARITH"
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:34:41.793515+00:00",
+        "finished_utc": "2026-11-28T21:34:42.253359+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d114f3f5553d4e66f05f38404c5be56f7c883c482954113e3c1b76be56b64549.bin",
+            "sha256": "d114f3f5553d4e66f05f38404c5be56f7c883c482954113e3c1b76be56b64549",
+            "size": 106
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/1410f46096d263982957acb854bdbe71b4fa2853500e23ef84ddd471f1d466fe.bin",
+            "sha256": "1410f46096d263982957acb854bdbe71b4fa2853500e23ef84ddd471f1d466fe",
+            "size": 103
+          }
+        },
+        "trace": [
+          "Now Loading...",
+          "BEFORE R0=701 R1=702 S0=\"S0\" S1=\"S1\"",
+          "HELPER_ENTRY COUNT=1 R0=701 R1=702 S0=\"S0\" S1=\"S1\""
+        ],
+        "diagnostic": {
+          "file": "MAIN.ERB",
+          "line": 8,
+          "body": "対数関数の引数に0以下の値が指定されました",
+          "code": "E_ARITH"
+        }
+      }
+    },
+    "comparison": {
+      "public": {
+        "prefix_matches_native": true,
+        "fault_matches_native": false
+      },
+      "candidate": {
+        "prefix_matches_native": true,
+        "fault_matches_native": true
+      }
+    },
+    "scope": "Case-bound Native text; compare execution prefix and diagnostic body/line, excluding only OUTPUTLOG notices. Native natural exit and unprinted state were not observed."
+  }
+}

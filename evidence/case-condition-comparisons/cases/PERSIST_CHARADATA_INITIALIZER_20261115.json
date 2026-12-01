@@ -1,0 +1,98 @@
+{
+  "case_id": "PERSIST_CHARADATA_INITIALIZER_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": ""
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "harvest_index": "event-persist-original-historical",
+    "native_rows": [
+      "Now Loading...",
+      "警告Lv2:PROBE.ERH:1行目:キャラ型変数には初期値を設定できません",
+      "ERHの読み込み中にエラーが発生したため処理を終了しました"
+    ],
+    "archived_files": {
+      "native.log": {
+        "path": "evidence/event-persist-original-historical/PERSIST_CHARADATA_INITIALIZER_20261115/native.log",
+        "sha256": "21f305f626b6fbecc91f697c6bcadcf1034bd3ed016b78c1d7b13201b65342b5",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/event-persist-original-historical/PERSIST_CHARADATA_INITIALIZER_20261115/stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/event-persist-original-historical/PERSIST_CHARADATA_INITIALIZER_20261115/stderr.bin",
+        "sha256": "edfedc117e67869d0bfb777b0b1b7b36807408419ced7777e5595125d63f44dc",
+        "encoding": "cp932"
+      }
+    },
+    "inputs": {
+      "emuera.config": {
+        "path": "evidence/event-persist-original-historical/inputs/366cb6a014c912fda0745ca67bd5c312039bfe8af494a07694abbe88e39fcdbe/emuera.config",
+        "sha256": "366cb6a014c912fda0745ca67bd5c312039bfe8af494a07694abbe88e39fcdbe"
+      },
+      "csv/_fixed.config": {
+        "path": "evidence/event-persist-original-historical/inputs/a1b1f411089f012d154f0c677925b7a650ac9fcfc2ee572c45dcb3e0560cf7f3/_fixed.config",
+        "sha256": "a1b1f411089f012d154f0c677925b7a650ac9fcfc2ee572c45dcb3e0560cf7f3"
+      },
+      "ERB/PROBE.ERB": {
+        "path": "evidence/event-persist-original-historical/inputs/cd82e5b0f72ee769c1147b8d313f44842a4c77e8695a6da7c3c0f6d598ff6b78/PROBE.ERB",
+        "sha256": "cd82e5b0f72ee769c1147b8d313f44842a4c77e8695a6da7c3c0f6d598ff6b78"
+      },
+      "ERB/PROBE.ERH": {
+        "path": "evidence/event-persist-original-historical/inputs/62ec0894e572fbfc8ddfcb8476f61f64fe39b761bad7689b77a5a8998007c6f4/PROBE.ERH",
+        "sha256": "62ec0894e572fbfc8ddfcb8476f61f64fe39b761bad7689b77a5a8998007c6f4"
+      }
+    },
+    "historical_scope": null,
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "comparison": {
+          "error_at_native_location": "ERB/PROBE.ERH:1: E_UNSUPPORTED: CHARADATA initializers",
+          "native_diagnostic_body_match": false,
+          "body_reached": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/edfedc117e67869d0bfb777b0b1b7b36807408419ced7777e5595125d63f44dc.bin",
+            "sha256": "edfedc117e67869d0bfb777b0b1b7b36807408419ced7777e5595125d63f44dc"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "comparison": {
+          "error_at_native_location": "ERB/PROBE.ERH:1: E_DECLARATION: キャラ型変数には初期値を設定できません",
+          "native_diagnostic_body_match": true,
+          "body_reached": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/34e503b1722d9c7bc3a69a9099735c09763a16eeba20cc44f403a96a8fe5e6e0.bin",
+            "sha256": "34e503b1722d9c7bc3a69a9099735c09763a16eeba20cc44f403a96a8fe5e6e0"
+          }
+        }
+      }
+    }
+  }
+}

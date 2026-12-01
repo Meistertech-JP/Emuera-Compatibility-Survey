@@ -1,0 +1,83 @@
+{
+  "case_id": "FUNCTIONS_TO_FUNCTION_CONFLICT",
+  "targets": [
+    {
+      "kind": "declaration",
+      "name": "#FUNCTION"
+    },
+    {
+      "kind": "declaration",
+      "name": "#FUNCTIONS"
+    }
+  ],
+  "condition": "FUNCTIONS_TO_FUNCTION_CONFLICT",
+  "verdict": "different_scoped",
+  "configuration": {
+    "same_config_for_all_engines": true,
+    "compatibility_error_line": "YES",
+    "config_sha256": "ef034f63a782c8dd7464a4c8a6f2e1cb2971e0e48357f4b10665d5de5b18e052"
+  },
+  "fixture": {
+    "path": "FUNCTIONS_TO_FUNCTION_CONFLICT/fixture.ERB",
+    "sha256": "9036524972f8845243c2af73eb1ea5cebb4a7db0fd1dc96adc0d1f4fb1135b70",
+    "encoding": "UTF-8 with BOM, CRLF"
+  },
+  "native": {
+    "executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "runs": [
+      {
+        "name": "native-compat-01",
+        "log_path": "FUNCTIONS_TO_FUNCTION_CONFLICT/native-compat-01/emuera.log",
+        "log_sha256": "7e4f74358716abd729aabcb4a080e33150b8d4b4e356e74c1c2c21d1a29529e0",
+        "process_created": true,
+        "process_exited_after_5s": false,
+        "cleanup_terminate_ok": true,
+        "synthetic_keyboard_events_sent": false
+      },
+      {
+        "name": "native-compat-02",
+        "log_path": "FUNCTIONS_TO_FUNCTION_CONFLICT/native-compat-02/emuera.log",
+        "log_sha256": "7e4f74358716abd729aabcb4a080e33150b8d4b4e356e74c1c2c21d1a29529e0",
+        "process_created": true,
+        "process_exited_after_5s": false,
+        "cleanup_terminate_ok": true,
+        "synthetic_keyboard_events_sent": false
+      }
+    ],
+    "repeat_log_bytes_equal": true,
+    "log_lines": [
+      "Now Loading...",
+      "警告Lv2:SEARCHBOUND01.ERB:10行目:関数FSCONFLICTにはすでに#FUNCTIONSが宣言されています",
+      "#FUNCTION",
+      "BEFORE_FS_CONFLICT",
+      "RET=kept",
+      "AFTER_FS_CONFLICT"
+    ]
+  },
+  "public_pyz": {
+    "sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "returncode": 0,
+    "input_hashes_unchanged": true,
+    "log_path": "FUNCTIONS_TO_FUNCTION_CONFLICT/py-compat/.pyemuera/logs/emuera.log",
+    "log_sha256": "810795015fd1e332f2b22f0d6866828dc2bc4140b4fb603c3c2e37b4590ce095",
+    "log_lines": [
+      "Now Loading...",
+      "BEFORE_FS_CONFLICT",
+      "RET=kept",
+      "AFTER_FS_CONFLICT"
+    ],
+    "stdout_sha256": "d912d44e9d72f1a64ff574b19f89c5988a46919f41fd78676a7d9a18cd9af935",
+    "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+    "stderr_lines": [
+      "偛䕹畭牥⁡慷湲湩嵧传呕啐䱔䝏眠楲整⁳桴⁥潢湵敤⁤整瑸栠獩潴祲甠摮牥⸠祰浥敵慲氯杯㭳爠癥敩⁷瑩戠晥牯⁥桳牡湩⹧਍"
+    ]
+  },
+  "finding": "Native warns that #FUNCTIONS already exists, ignores conflicting #FUNCTION and returns string kept; public returns kept but emits no corresponding warning.",
+  "limitations": [
+    "Two Native runs and one public-pyz run per condition; Native did not exit naturally within the five-second runner interval and was terminated by its isolated runner.",
+    "No screenshots or GUI-pixel equivalence claimed.",
+    "Only the named fixture and specific output, warning, return, and stop location are compared."
+  ],
+  "product_or_public_artifacts_modified": false
+}

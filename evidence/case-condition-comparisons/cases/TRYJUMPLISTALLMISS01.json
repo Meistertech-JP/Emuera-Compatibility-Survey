@@ -1,0 +1,118 @@
+{
+  "case_id": "TRYJUMPLISTALLMISS01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "fixture_index": "evidence/misc-exact-archived-observations/index.json",
+    "inputs": [
+      {
+        "path": "evidence/misc-exact-archived-observations/TRYJUMPLISTALLMISS01/ERB/TRYJUMPLISTALLMISS01.ERB",
+        "sha256": "a03e540589e35a66288592246a2dc9fb02af33476d43d55cabb2a4ce05edef71",
+        "size": 230,
+        "role": "historical_fixture",
+        "destination": "ERB/TRYJUMPLISTALLMISS01.ERB"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/misc-exact-archived-observations/TRYJUMPLISTALLMISS01/native-01.log",
+          "sha256": "6b0dd919f9966b946f9bbee01675b2af06fc8e2e872d04bd80fd91cb3dd9ebd5",
+          "size": 51,
+          "role": "historical_native_debug_log"
+        },
+        {
+          "path": "evidence/misc-exact-archived-observations/TRYJUMPLISTALLMISS01/native-02.log",
+          "sha256": "6b0dd919f9966b946f9bbee01675b2af06fc8e2e872d04bd80fd91cb3dd9ebd5",
+          "size": 51,
+          "role": "historical_native_debug_log"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/misc-exact-archived-observations/TRYJUMPLISTALLMISS01/py-py.stdout.bin",
+          "sha256": "db51c9bcc2f267d4e24d79621fea20f87cd79e7e673b4638878b158e259e5c8d",
+          "size": 55,
+          "role": "historical_cli_output"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:00:01.813609+00:00",
+        "finished_utc": "2026-11-28T21:00:02.314051+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/db51c9bcc2f267d4e24d79621fea20f87cd79e7e673b4638878b158e259e5c8d.bin",
+            "sha256": "db51c9bcc2f267d4e24d79621fea20f87cd79e7e673b4638878b158e259e5c8d",
+            "size": 55
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:00:02.314051+00:00",
+        "finished_utc": "2026-11-28T21:00:02.831517+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/db51c9bcc2f267d4e24d79621fea20f87cd79e7e673b4638878b158e259e5c8d.bin",
+            "sha256": "db51c9bcc2f267d4e24d79621fea20f87cd79e7e673b4638878b158e259e5c8d",
+            "size": 55
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "Now Loading...",
+          "BEFORE_TRYJUMPLIST",
+          "AFTER_TRYJUMPLIST"
+        ],
+        "native": [
+          "TRACE_BEFORE_TRYJUMPLIST",
+          "TRACE_AFTER_TRYJUMPLIST"
+        ],
+        "recorded_channel": "stdout.bin",
+        "scope": "Both Native runs exit 0 and log TRACE_BEFORE_TRYJUMPLIST then TRACE_AFTER_TRYJUMPLIST; public pyz exits 0 with empty stderr and displays BEFORE_TRYJUMPLIST then AFTER_TRYJUMPLIST. The no-hit list continues after the command in this finite condition.",
+        "limitations": "Exactly two absent candidates and no args, on the normal @MAIN path. Does not cover unchosen argument side effects, multiple valid members, nested lists, dynamic names or all FUNC/ENDFUNC structural forms. This observation does not by itself complete either target."
+      },
+      "candidate": {
+        "selected": [
+          "Now Loading...",
+          "BEFORE_TRYJUMPLIST",
+          "AFTER_TRYJUMPLIST"
+        ],
+        "native": [
+          "TRACE_BEFORE_TRYJUMPLIST",
+          "TRACE_AFTER_TRYJUMPLIST"
+        ],
+        "recorded_channel": "stdout.bin",
+        "scope": "Both Native runs exit 0 and log TRACE_BEFORE_TRYJUMPLIST then TRACE_AFTER_TRYJUMPLIST; public pyz exits 0 with empty stderr and displays BEFORE_TRYJUMPLIST then AFTER_TRYJUMPLIST. The no-hit list continues after the command in this finite condition.",
+        "limitations": "Exactly two absent candidates and no args, on the normal @MAIN path. Does not cover unchosen argument side effects, multiple valid members, nested lists, dynamic names or all FUNC/ENDFUNC structural forms. This observation does not by itself complete either target."
+      }
+    }
+  }
+}

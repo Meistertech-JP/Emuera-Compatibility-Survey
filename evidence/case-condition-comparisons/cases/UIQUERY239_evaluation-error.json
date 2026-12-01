@@ -1,0 +1,190 @@
+{
+  "case_id": "UIQUERY239_evaluation-error",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "147955aaa5aa74417e6a73a62bf501400f4ac5bf9dc8a06e703b84bec4bf33ca",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/cases/UIQUERY239_evaluation-error",
+        "value": {
+          "historical_verdict": "different_scoped",
+          "native_selected": [
+            "BEGIN239 evaluation-error"
+          ],
+          "source_index": {
+            "path": "evidence/input239-evaluation-error-replay/index.json",
+            "sha256": "4fa510aaac3c1aec1fe7ff171ffd49e969366fc97392b9efb593d6161feacc36"
+          },
+          "input_refs": {
+            "ERB/SEARCHBOUND01.ERB": {
+              "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_evaluation-error/fixture/ERB/SEARCHBOUND01.ERB",
+              "size": 514,
+              "sha256": "11683b77df3c84b5ce483b076ae041b9dd17505008db72d29b26b147b87eb9e4"
+            },
+            "emuera.config": {
+              "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_evaluation-error/fixture/emuera.config",
+              "size": 2164,
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            }
+          },
+          "native_ref": {
+            "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_evaluation-error/native.log",
+            "size": 456,
+            "sha256": "89bea4c413ac6d6f9f47f2513169f5e7261b4dfc778fa0be324ac0ba31cd2cf4"
+          },
+          "archived_public": {
+            "stdout": {
+              "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_evaluation-error/public.stdout.bin",
+              "size": 147,
+              "sha256": "64b277fe72758c36aee707b3ffcde1438cc2165a8fc73ec143dbd6feb06735d2"
+            },
+            "stderr": {
+              "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_evaluation-error/public.stderr.bin",
+              "size": 89,
+              "sha256": "a37ec99a616c66d89705e156485f2b228629b315f4c01764000b62ff1750ad1e"
+            }
+          },
+          "args": [
+            "."
+          ],
+          "stdin_hex": "",
+          "runs": {
+            "public": {
+              "exit_code": 1,
+              "python_flags": [],
+              "selected_matches_native": false,
+              "streams": {
+                "stdout.bin": {
+                  "path": "UIQUERY239_evaluation-error/public/stdout.bin",
+                  "sha256": "64b277fe72758c36aee707b3ffcde1438cc2165a8fc73ec143dbd6feb06735d2",
+                  "size": 147
+                },
+                "stderr.bin": {
+                  "path": "UIQUERY239_evaluation-error/public/stderr.bin",
+                  "sha256": "a37ec99a616c66d89705e156485f2b228629b315f4c01764000b62ff1750ad1e",
+                  "size": 89
+                }
+              },
+              "stdout_lines": [
+                "Now Loading...",
+                "警告Lv2:SEARCHBOUND01.ERB:12行目:解釈できない行です",
+                "INPUTMOUSEKEY 1/(A-A)",
+                "ERBコードに解釈不可能な行があるためEmueraを終了します"
+              ],
+              "stderr_lines": [
+                "ERB/SEARCHBOUND01.ERB:12: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します"
+              ],
+              "streams_equal_to_former_candidate": {
+                "stdout": false,
+                "stderr": false
+              }
+            },
+            "candidate": {
+              "exit_code": 1,
+              "python_flags": [
+                "-X",
+                "utf8"
+              ],
+              "selected_matches_native": true,
+              "streams": {
+                "stdout.bin": {
+                  "path": "UIQUERY239_evaluation-error/candidate/stdout.bin",
+                  "sha256": "e72c81cc7fde8fbdeddb518859c077c7bd5a6aa48bfa17d08705db197c04dd42",
+                  "size": 121
+                },
+                "stderr.bin": {
+                  "path": "UIQUERY239_evaluation-error/candidate/stderr.bin",
+                  "sha256": "1b211088a1eb4d3fa9fdb3ce71a474f71dbf5c7cf0240aedcb8c05cec1aadb03",
+                  "size": 232
+                },
+                "pyemuera-emuera.log": {
+                  "path": "UIQUERY239_evaluation-error/candidate/pyemuera-emuera.log",
+                  "sha256": "a11f2ac9becfc367da1bc3aadaca37ddede6e77ff99a5be1b333054e3e617fc6",
+                  "size": 88
+                }
+              },
+              "stdout_lines": [
+                "Now Loading...",
+                "BEGIN239 evaluation-error",
+                "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+              ],
+              "stderr_lines": [
+                "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+                "ERB/SEARCHBOUND01.ERB:12: E_ARITH: 0による除算が行なわれました",
+                "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:12"
+              ],
+              "streams_equal_to_former_candidate": {
+                "stdout": true,
+                "stderr": true
+              }
+            },
+            "current": {
+              "exit_code": 1,
+              "python_flags": [
+                "-X",
+                "utf8"
+              ],
+              "selected_matches_native": true,
+              "streams": {
+                "stdout.bin": {
+                  "path": "UIQUERY239_evaluation-error/current/stdout.bin",
+                  "sha256": "e72c81cc7fde8fbdeddb518859c077c7bd5a6aa48bfa17d08705db197c04dd42",
+                  "size": 121
+                },
+                "stderr.bin": {
+                  "path": "UIQUERY239_evaluation-error/current/stderr.bin",
+                  "sha256": "1b211088a1eb4d3fa9fdb3ce71a474f71dbf5c7cf0240aedcb8c05cec1aadb03",
+                  "size": 232
+                },
+                "pyemuera-emuera.log": {
+                  "path": "UIQUERY239_evaluation-error/current/pyemuera-emuera.log",
+                  "sha256": "a11f2ac9becfc367da1bc3aadaca37ddede6e77ff99a5be1b333054e3e617fc6",
+                  "size": 88
+                }
+              },
+              "stdout_lines": [
+                "Now Loading...",
+                "BEGIN239 evaluation-error",
+                "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+              ],
+              "stderr_lines": [
+                "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+                "ERB/SEARCHBOUND01.ERB:12: E_ARITH: 0による除算が行なわれました",
+                "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:12"
+              ],
+              "streams_equal_to_former_candidate": {
+                "stdout": true,
+                "stderr": true
+              }
+            }
+          },
+          "scope": "Original no-input timeout, skip or pre-invocation fault. No physical events replayed. The current CLI host refusal for the three expiry cases is a recorded 3.1.0 difference, separate from archived case evidence."
+        }
+      },
+      {
+        "source_pointer": "/readback/UIQUERY239_evaluation-error",
+        "value": {
+          "scope": "Prefault marker and argument fault; this observation supplies no pointer events.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_boundary\": {\n    \"observed_native_markers\": [\n      \"BEGIN239 evaluation-error\"\n    ],\n    \"recorded_current_selected_match\": true\n  }\n}"
+          ],
+          "evidence_count": 6,
+          "condition_review": {
+            "saved_boundary": {
+              "observed_native_markers": [
+                "BEGIN239 evaluation-error"
+              ],
+              "recorded_current_selected_match": true
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

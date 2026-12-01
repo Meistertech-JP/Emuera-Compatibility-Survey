@@ -1,0 +1,502 @@
+{
+  "case_id": "TRAINLIFE220_stop-active-guard",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": ""
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "inputs": [
+      {
+        "file": "stop-active-guard/inputs/ERB/SEARCHBOUND01.ERB",
+        "sha256": "d2be1568fc8eeb8bf8c0745b452d58af409549da54de79379dd0a5b26666c340",
+        "role": "exact original run fixture/config",
+        "path": "evidence/trainlife220-queue-copy-observed-historical/stop-active-guard/inputs/ERB/SEARCHBOUND01.ERB"
+      },
+      {
+        "file": "stop-active-guard/inputs/csv/CHARA0.CSV",
+        "sha256": "f461f62f5648ded4e3691064ead25c540ab52872ec7b6f2b101a6490934a7b21",
+        "role": "exact original run fixture/config",
+        "path": "evidence/trainlife220-queue-copy-observed-historical/stop-active-guard/inputs/csv/CHARA0.CSV"
+      },
+      {
+        "file": "stop-active-guard/inputs/csv/TRAIN.CSV",
+        "sha256": "343d692064e178eac3bc296b1394281893660e873a32412279e73f70dfe79025",
+        "role": "exact original run fixture/config",
+        "path": "evidence/trainlife220-queue-copy-observed-historical/stop-active-guard/inputs/csv/TRAIN.CSV"
+      },
+      {
+        "file": "stop-active-guard/inputs/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "exact original run fixture/config",
+        "path": "evidence/trainlife220-queue-copy-observed-historical/stop-active-guard/inputs/emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "file": "stop-active-guard/outputs/Emuera/native-01/emuera.log",
+          "sha256": "3a859915577cd5a620783eb356017c03b8f8d54bfd5dedd4701c1b207431fc23",
+          "role": "original Native OUTPUTLOG",
+          "path": "evidence/trainlife220-queue-copy-observed-historical/stop-active-guard/outputs/Emuera/native-01/emuera.log"
+        },
+        {
+          "file": "stop-active-guard/outputs/Emuera/native-02/emuera.log",
+          "sha256": "3a859915577cd5a620783eb356017c03b8f8d54bfd5dedd4701c1b207431fc23",
+          "role": "original Native OUTPUTLOG",
+          "path": "evidence/trainlife220-queue-copy-observed-historical/stop-active-guard/outputs/Emuera/native-02/emuera.log"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "file": "stop-active-guard/outputs/PyEmuera/emuera.log",
+          "sha256": "e161ec88debfd21e6dd3be59f481d1ce58d2d33ded0befbdfa6c7cedbdc23665",
+          "role": "original PyEmuera OUTPUTLOG",
+          "path": "evidence/trainlife220-queue-copy-observed-historical/stop-active-guard/outputs/PyEmuera/emuera.log"
+        },
+        {
+          "file": "stop-active-guard/outputs/PyEmuera/verified.stdout.bin",
+          "sha256": "f386835f7fd42f68de7273611736fe4f833e3e1d045858f7e3272f4a1d3ce971",
+          "role": "original PyEmuera CLI stdout",
+          "path": "evidence/trainlife220-queue-copy-observed-historical/stop-active-guard/outputs/PyEmuera/verified.stdout.bin"
+        },
+        {
+          "file": "stop-active-guard/outputs/PyEmuera/verified.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "role": "original PyEmuera CLI stderr",
+          "path": "evidence/trainlife220-queue-copy-observed-historical/stop-active-guard/outputs/PyEmuera/verified.stderr.bin"
+        }
+      ]
+    },
+    "archived_conditions": {
+      "description": "STOPCALLTRAIN invokes end handler; explicit handler QUIT prevents return crash, no resumption claim"
+    },
+    "native_trace": [
+      {
+        "label": "EVENTTRAIN",
+        "N": 0,
+        "S": 0,
+        "H": 0,
+        "E": 0,
+        "SEL": 0,
+        "P": -1,
+        "NEXT": -1,
+        "R": 701,
+        "SKIP": 0,
+        "UP": 0,
+        "DOWN": 0,
+        "CUP": 0,
+        "NOW": 0,
+        "SRC": 0
+      },
+      {
+        "label": "AFTER_CALLTRAIN",
+        "N": 0,
+        "S": 0,
+        "H": 0,
+        "E": 1,
+        "SEL": 99,
+        "P": -1,
+        "NEXT": -1,
+        "R": 0,
+        "SKIP": 0,
+        "UP": 0,
+        "DOWN": 0,
+        "CUP": 0,
+        "NOW": 0,
+        "SRC": 0
+      },
+      {
+        "label": "SHOW_STATUS",
+        "N": 0,
+        "S": 1,
+        "H": 0,
+        "E": 1,
+        "SEL": 99,
+        "P": -1,
+        "NEXT": -1,
+        "R": 0,
+        "SKIP": 1,
+        "UP": 0,
+        "DOWN": 0,
+        "CUP": 0,
+        "NOW": 0,
+        "SRC": 0
+      },
+      {
+        "label": "SHOW_USERCOM",
+        "N": 0,
+        "S": 1,
+        "H": 0,
+        "E": 1,
+        "SEL": 99,
+        "P": -1,
+        "NEXT": -1,
+        "R": 1,
+        "SKIP": 1,
+        "UP": 0,
+        "DOWN": 0,
+        "CUP": 0,
+        "NOW": 0,
+        "SRC": 0
+      },
+      {
+        "label": "EVENTCOM",
+        "N": 0,
+        "S": 1,
+        "H": 0,
+        "E": 1,
+        "SEL": 0,
+        "P": -1,
+        "NEXT": -1,
+        "R": 0,
+        "SKIP": 0,
+        "UP": 0,
+        "DOWN": 0,
+        "CUP": 0,
+        "NOW": 0,
+        "SRC": 85
+      },
+      {
+        "label": "COM0",
+        "N": 1,
+        "S": 1,
+        "H": 0,
+        "E": 1,
+        "SEL": 0,
+        "P": -1,
+        "NEXT": -1,
+        "R": 0,
+        "SKIP": 0,
+        "UP": 0,
+        "DOWN": 0,
+        "CUP": 0,
+        "NOW": 0,
+        "SRC": 85
+      },
+      {
+        "label": "CALLTRAINEND",
+        "N": 1,
+        "S": 1,
+        "H": 1,
+        "E": 1,
+        "SEL": 0,
+        "P": -1,
+        "NEXT": -1,
+        "R": 0,
+        "SKIP": 0,
+        "UP": 0,
+        "DOWN": 0,
+        "CUP": 0,
+        "NOW": 0,
+        "SRC": 85
+      }
+    ],
+    "native_progress": [
+      "＜コマンド連続実行：1/2＞"
+    ],
+    "native_done": true,
+    "native_runtime_diagnostic": [],
+    "native_natural_exit": "unobserved",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "trace": [
+          {
+            "label": "EVENTTRAIN",
+            "N": 0,
+            "S": 0,
+            "H": 0,
+            "E": 0,
+            "SEL": 0,
+            "P": -1,
+            "NEXT": -1,
+            "R": 0,
+            "SKIP": 0,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 0,
+            "NOW": 0,
+            "SRC": 0
+          },
+          {
+            "label": "AFTER_CALLTRAIN",
+            "N": 0,
+            "S": 0,
+            "H": 0,
+            "E": 1,
+            "SEL": 99,
+            "P": -1,
+            "NEXT": -1,
+            "R": 0,
+            "SKIP": 0,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 0,
+            "NOW": 0,
+            "SRC": 0
+          },
+          {
+            "label": "SHOW_STATUS",
+            "N": 0,
+            "S": 1,
+            "H": 0,
+            "E": 1,
+            "SEL": 99,
+            "P": -1,
+            "NEXT": -1,
+            "R": 0,
+            "SKIP": 1,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 0,
+            "NOW": 0,
+            "SRC": 0
+          },
+          {
+            "label": "SHOW_USERCOM",
+            "N": 0,
+            "S": 1,
+            "H": 0,
+            "E": 1,
+            "SEL": 99,
+            "P": -1,
+            "NEXT": -1,
+            "R": 1,
+            "SKIP": 1,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 0,
+            "NOW": 0,
+            "SRC": 0
+          },
+          {
+            "label": "EVENTCOM",
+            "N": 0,
+            "S": 1,
+            "H": 0,
+            "E": 1,
+            "SEL": 0,
+            "P": -1,
+            "NEXT": -1,
+            "R": 0,
+            "SKIP": 0,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 83,
+            "NOW": 0,
+            "SRC": 85
+          },
+          {
+            "label": "COM0",
+            "N": 1,
+            "S": 1,
+            "H": 0,
+            "E": 1,
+            "SEL": 0,
+            "P": -1,
+            "NEXT": -1,
+            "R": 0,
+            "SKIP": 0,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 83,
+            "NOW": 0,
+            "SRC": 85
+          },
+          {
+            "label": "CALLTRAINEND",
+            "N": 1,
+            "S": 1,
+            "H": 1,
+            "E": 1,
+            "SEL": 0,
+            "P": -1,
+            "NEXT": -1,
+            "R": 0,
+            "SKIP": 0,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 83,
+            "NOW": 0,
+            "SRC": 85
+          }
+        ],
+        "trace_matches_native": false,
+        "progress": [
+          "＜コマンド連続実行：1/2＞"
+        ],
+        "progress_matches_native": true,
+        "done": true,
+        "diagnostics": [],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/f386835f7fd42f68de7273611736fe4f833e3e1d045858f7e3272f4a1d3ce971.bin",
+            "sha256": "f386835f7fd42f68de7273611736fe4f833e3e1d045858f7e3272f4a1d3ce971"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/e161ec88debfd21e6dd3be59f481d1ce58d2d33ded0befbdfa6c7cedbdc23665.bin",
+            "sha256": "e161ec88debfd21e6dd3be59f481d1ce58d2d33ded0befbdfa6c7cedbdc23665"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "trace": [
+          {
+            "label": "EVENTTRAIN",
+            "N": 0,
+            "S": 0,
+            "H": 0,
+            "E": 0,
+            "SEL": 0,
+            "P": -1,
+            "NEXT": -1,
+            "R": 701,
+            "SKIP": 0,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 0,
+            "NOW": 0,
+            "SRC": 0
+          },
+          {
+            "label": "AFTER_CALLTRAIN",
+            "N": 0,
+            "S": 0,
+            "H": 0,
+            "E": 1,
+            "SEL": 99,
+            "P": -1,
+            "NEXT": -1,
+            "R": 0,
+            "SKIP": 0,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 0,
+            "NOW": 0,
+            "SRC": 0
+          },
+          {
+            "label": "SHOW_STATUS",
+            "N": 0,
+            "S": 1,
+            "H": 0,
+            "E": 1,
+            "SEL": 99,
+            "P": -1,
+            "NEXT": -1,
+            "R": 0,
+            "SKIP": 1,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 0,
+            "NOW": 0,
+            "SRC": 0
+          },
+          {
+            "label": "SHOW_USERCOM",
+            "N": 0,
+            "S": 1,
+            "H": 0,
+            "E": 1,
+            "SEL": 99,
+            "P": -1,
+            "NEXT": -1,
+            "R": 1,
+            "SKIP": 1,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 0,
+            "NOW": 0,
+            "SRC": 0
+          },
+          {
+            "label": "EVENTCOM",
+            "N": 0,
+            "S": 1,
+            "H": 0,
+            "E": 1,
+            "SEL": 0,
+            "P": -1,
+            "NEXT": -1,
+            "R": 0,
+            "SKIP": 0,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 0,
+            "NOW": 0,
+            "SRC": 85
+          },
+          {
+            "label": "COM0",
+            "N": 1,
+            "S": 1,
+            "H": 0,
+            "E": 1,
+            "SEL": 0,
+            "P": -1,
+            "NEXT": -1,
+            "R": 0,
+            "SKIP": 0,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 0,
+            "NOW": 0,
+            "SRC": 85
+          },
+          {
+            "label": "CALLTRAINEND",
+            "N": 1,
+            "S": 1,
+            "H": 1,
+            "E": 1,
+            "SEL": 0,
+            "P": -1,
+            "NEXT": -1,
+            "R": 0,
+            "SKIP": 0,
+            "UP": 0,
+            "DOWN": 0,
+            "CUP": 0,
+            "NOW": 0,
+            "SRC": 85
+          }
+        ],
+        "trace_matches_native": true,
+        "progress": [
+          "＜コマンド連続実行：1/2＞"
+        ],
+        "progress_matches_native": true,
+        "done": true,
+        "diagnostics": [],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/46ef92c81e831aaa3e2f17b527568446bb327b66a1c83d294b83baac6a4e8dea.bin",
+            "sha256": "46ef92c81e831aaa3e2f17b527568446bb327b66a1c83d294b83baac6a4e8dea"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/504953366945e9610982814bb02445dbe51945430d6d03de49647bbeedb50edd.bin",
+            "sha256": "504953366945e9610982814bb02445dbe51945430d6d03de49647bbeedb50edd"
+          }
+        }
+      }
+    }
+  }
+}

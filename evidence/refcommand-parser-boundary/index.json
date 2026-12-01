@@ -1,0 +1,691 @@
+{
+  "guard": {
+    "survey_sha256": "a26e2bcde1d58b6b177c849313c573154fd2303976bac9ee593ea2216d0e9d7f",
+    "native_zip_sha256": "fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
+    "source": [
+      {
+        "member": "Emuera1824+v24/src1824+v24/src1824/Emuera/GameProc/Function/FunctionIdentifier.cs",
+        "sha256": "027e88946fe95accc7025224956d246721eedb412df7f97df1194929fad3e334",
+        "lines": {
+          "368": "FunctionCode.REF, new REF_Instruction(false)",
+          "369": "FunctionCode.REFBYNAME, new REF_Instruction(true)"
+        }
+      },
+      {
+        "member": "Emuera1824+v24/src1824+v24/src1824/Emuera/GameProc/Function/Instraction.Child.cs",
+        "sha256": "c5f2284eb16409e4b6319b14eb009ceaa6520367e9f5aa5cba533828a732fce4",
+        "lines": {
+          "1516": "FunctionArgType.SP_REFBYNAME",
+          "1518": "FunctionArgType.SP_REF",
+          "1525": "override void DoInstruction",
+          "1527": "throw new NotImplCodeEE()"
+        }
+      },
+      {
+        "member": "Emuera1824+v24/src1824+v24/src1824/Emuera/GameProc/Function/ArgumentBuilder.cs",
+        "sha256": "3df8f94f041dcee9e703f3f170cc48ad82d1d3016ce96b7f87a06ec5bba3ace9",
+        "lines": {
+          "1740": "wc.ShiftNext()",
+          "1741": "!(wc.Current is IdentifierWord id) || wc.Current.Type != ','",
+          "1742": "warn(\"書式が間違っています\", line, 2, false); return null;"
+        }
+      },
+      {
+        "member": "Emuera1824+v24/src1824+v24/src1824/Emuera/Sub/Word.cs",
+        "sha256": "45f746bea848ae3270823e062ce869969f94e5d8e75928a39bb40e99578c3014",
+        "lines": {
+          "28": "sealed class IdentifierWord",
+          "33": "override char Type { get { return 'A'; } }"
+        }
+      },
+      {
+        "member": "Emuera1824+v24/src1824+v24/src1824/Emuera/Sub/WordCollection.cs",
+        "sha256": "0ddb46f7a3120c1fa4ab3a78959b1e423b5411811479305f75b5d95675f4f24f",
+        "lines": {
+          "31": "ShiftNext() { Pointer++; }",
+          "36": "if (Pointer >= Collection.Count)",
+          "37": "return nullToken",
+          "38": "return Collection[Pointer];"
+        }
+      }
+    ],
+    "case_index_sha256": "435c54cc27c88930e34e7b3469d3e848fdd86536c7f6bbc0ab348ccb106f9af2",
+    "aggregate_case": "REFCOMMAND210_UNREACHED_REBIND",
+    "historical_verdict": "unverified",
+    "cases": {
+      "REFCOMMAND210_01": {
+        "input_sha256": {
+          "shared/inputs/REF210-fd069543726c.ERH": "fd069543726ca6fefe2764bc652141585c342fa6f07b584597c2531b02514eb3",
+          "shared/inputs/REFCOMMAND210_01/SEARCHBOUND01.ERB": "40a062d2693b6adb2e00641093ade8bdcd54d323e019def7aa4eec0b6ff29b72",
+          "shared/inputs/emuera-f08f478f133f.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "outputs": {
+          "Emuera": {
+            "markers": [
+              "CASE210_01_BEGIN",
+              "BEFORE|A=11|B=22|R=11|COUNT=0",
+              "CONTROL_WRITE|A=33|B=22|R=33|COUNT=0",
+              "CASE210_01_DONE"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_01/Emuera/native-01/emuera.log": "d785e7aa43344d82b5240c606b585644a2bbb2927f32071375374cbc2e59822d",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_01/Emuera/native-02/emuera.log": "d785e7aa43344d82b5240c606b585644a2bbb2927f32071375374cbc2e59822d"
+            }
+          },
+          "PyEmuera": {
+            "markers": [
+              "CASE210_01_BEGIN",
+              "BEFORE|A=11|B=22|R=11|COUNT=0",
+              "CONTROL_WRITE|A=33|B=22|R=33|COUNT=0",
+              "CASE210_01_DONE"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_01/PyEmuera/emuera.log": "d785e7aa43344d82b5240c606b585644a2bbb2927f32071375374cbc2e59822d",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_01/PyEmuera/verified.stdout.bin": "5c18f437f9223448957d2adb49ea9caf44d00543d2d9b64baec6e92a0020b0f3",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_01/PyEmuera/verified.stderr.bin": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+            }
+          }
+        },
+        "observation": "CALL reference argument write-through"
+      },
+      "REFCOMMAND210_02": {
+        "input_sha256": {
+          "shared/inputs/REF210-c9d6aa30e4cc.ERH": "c9d6aa30e4ccf54967e9691f5cec69a88428a542b8d025bce40db00712ef0098",
+          "shared/inputs/REFCOMMAND210_02/SEARCHBOUND01.ERB": "50903fdeb61214843f6d819d28b30b49cfbcfee91adfb044b4d8fccae5e52b85",
+          "shared/inputs/emuera-f08f478f133f.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "outputs": {
+          "Emuera": {
+            "markers": [
+              "CASE210_02_BEGIN",
+              "BEFORE|A=s11|B=s22|R=s11|COUNT=0",
+              "CONTROL_WRITE|A=s33|B=s22|R=s33|COUNT=0",
+              "CASE210_02_DONE"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_02/Emuera/native-01/emuera.log": "84c2e2be832c1247b7ae0c21a61b8a12bcc91dcbb4332602c15e4dc13b40ac94",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_02/Emuera/native-02/emuera.log": "84c2e2be832c1247b7ae0c21a61b8a12bcc91dcbb4332602c15e4dc13b40ac94"
+            }
+          },
+          "PyEmuera": {
+            "markers": [
+              "CASE210_02_BEGIN",
+              "BEFORE|A=s11|B=s22|R=s11|COUNT=0",
+              "CONTROL_WRITE|A=s33|B=s22|R=s33|COUNT=0",
+              "CASE210_02_DONE"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_02/PyEmuera/emuera.log": "84c2e2be832c1247b7ae0c21a61b8a12bcc91dcbb4332602c15e4dc13b40ac94",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_02/PyEmuera/verified.stdout.bin": "79888ac48ec712bc524889dcf4ae64160a194533a9e18aa4cbfa00186aa3e2a5",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_02/PyEmuera/verified.stderr.bin": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+            }
+          }
+        },
+        "observation": "CALL reference argument write-through"
+      },
+      "REFCOMMAND210_03": {
+        "input_sha256": {
+          "shared/inputs/REF210-fd069543726c.ERH": "fd069543726ca6fefe2764bc652141585c342fa6f07b584597c2531b02514eb3",
+          "shared/inputs/REFCOMMAND210_03/SEARCHBOUND01.ERB": "6a29b4847335e4e3467f9d6f8ce2ef0725c3f89a987356226247965b27ca2590",
+          "shared/inputs/emuera-f08f478f133f.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "outputs": {
+          "Emuera": {
+            "markers": [
+              "CASE210_03_BEGIN",
+              "BEFORE|A=11|B=22|R=11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_03/Emuera/native-01/emuera.log": "1ef3705bc3ed826d5da157a34857d2c22f84ecdfd0a9f9f6534afcc094ff300d",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_03/Emuera/native-02/emuera.log": "1ef3705bc3ed826d5da157a34857d2c22f84ecdfd0a9f9f6534afcc094ff300d"
+            }
+          },
+          "PyEmuera": {
+            "markers": [
+              "CASE210_03_BEGIN",
+              "BEFORE|A=11|B=22|R=11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_03/PyEmuera/emuera.log": "9ed59b817c19bc3ad9399bffc2614cdfd039b94a1122c09c2b40d26cdd7942dc",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_03/PyEmuera/verified.stdout.bin": "3f3024140bbf008cf8f60d6be8ffd14363b92104aa5a381d192fe42eb655676a",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_03/PyEmuera/verified.stderr.bin": "163e4f6a5ed532048ed37c4c786647398148be11a0759c76bdd7843148305580"
+            }
+          }
+        },
+        "observation": "command rejected before rebind"
+      },
+      "REFCOMMAND210_04": {
+        "input_sha256": {
+          "shared/inputs/REF210-c9d6aa30e4cc.ERH": "c9d6aa30e4ccf54967e9691f5cec69a88428a542b8d025bce40db00712ef0098",
+          "shared/inputs/REFCOMMAND210_04/SEARCHBOUND01.ERB": "8d1cebf5b41bdf31362eaa6ef2a2eb9fc21d4c03a589266aac35f3353c25ebb4",
+          "shared/inputs/emuera-f08f478f133f.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "outputs": {
+          "Emuera": {
+            "markers": [
+              "CASE210_04_BEGIN",
+              "BEFORE|A=s11|B=s22|R=s11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_04/Emuera/native-01/emuera.log": "691c20e14facb1672250f8eb251cab8c5a3be2e54bf1aa52a46158d5c26ec59e",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_04/Emuera/native-02/emuera.log": "691c20e14facb1672250f8eb251cab8c5a3be2e54bf1aa52a46158d5c26ec59e"
+            }
+          },
+          "PyEmuera": {
+            "markers": [
+              "CASE210_04_BEGIN",
+              "BEFORE|A=s11|B=s22|R=s11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_04/PyEmuera/emuera.log": "455216be7b81997863fd28a1cf80e5d5536995e56336461003a867d047ad2d0c",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_04/PyEmuera/verified.stdout.bin": "d40705c115de348d0be0a32ba4dad9cf1eb66054676dc7c09a8cf5b9bd0b30b0",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_04/PyEmuera/verified.stderr.bin": "163e4f6a5ed532048ed37c4c786647398148be11a0759c76bdd7843148305580"
+            }
+          }
+        },
+        "observation": "command rejected before rebind"
+      },
+      "REFCOMMAND210_05": {
+        "input_sha256": {
+          "shared/inputs/REF210-fd069543726c.ERH": "fd069543726ca6fefe2764bc652141585c342fa6f07b584597c2531b02514eb3",
+          "shared/inputs/REFCOMMAND210_05/SEARCHBOUND01.ERB": "553a24818fc1ca4eb58d7883c327df65a045661c3fab9751b4523d6ecef12d78",
+          "shared/inputs/emuera-f08f478f133f.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "outputs": {
+          "Emuera": {
+            "markers": [
+              "CASE210_05_BEGIN",
+              "BEFORE|A=11|B=22|R=11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_05/Emuera/native-01/emuera.log": "86a852992e1c0b7ea12a1c3cc027b80c18a0d5aafae30c5fd8ccc5da8dc9a440",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_05/Emuera/native-02/emuera.log": "86a852992e1c0b7ea12a1c3cc027b80c18a0d5aafae30c5fd8ccc5da8dc9a440"
+            }
+          },
+          "PyEmuera": {
+            "markers": [
+              "CASE210_05_BEGIN",
+              "BEFORE|A=11|B=22|R=11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_05/PyEmuera/emuera.log": "b87782a0ff375944b86f7bd93448a07025bf2b6247989db63f0ebbb48e132569",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_05/PyEmuera/verified.stdout.bin": "0c6907c7e2b5e286adeba9b313e9e731cef5af9f70c763557e9d6f5414208e4a",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_05/PyEmuera/verified.stderr.bin": "d509ae680e18909dfe9e7f3c2863cc8a26852cf2144f5f1796b47db128e2e0d5"
+            }
+          }
+        },
+        "observation": "command rejected before rebind"
+      },
+      "REFCOMMAND210_06": {
+        "input_sha256": {
+          "shared/inputs/REF210-c9d6aa30e4cc.ERH": "c9d6aa30e4ccf54967e9691f5cec69a88428a542b8d025bce40db00712ef0098",
+          "shared/inputs/REFCOMMAND210_06/SEARCHBOUND01.ERB": "c183404a6c6978c442758d20369fd5f68bad05c0d98188167a026d2f9ac3666f",
+          "shared/inputs/emuera-f08f478f133f.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "outputs": {
+          "Emuera": {
+            "markers": [
+              "CASE210_06_BEGIN",
+              "BEFORE|A=s11|B=s22|R=s11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_06/Emuera/native-01/emuera.log": "09e26a46012a72de1c926a634edc65cdd80d247c18b34c51333669a3531e8222",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_06/Emuera/native-02/emuera.log": "09e26a46012a72de1c926a634edc65cdd80d247c18b34c51333669a3531e8222"
+            }
+          },
+          "PyEmuera": {
+            "markers": [
+              "CASE210_06_BEGIN",
+              "BEFORE|A=s11|B=s22|R=s11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_06/PyEmuera/emuera.log": "2865918d7ecaa2a2200068c66291637bcfeccf9efb03b4813883e31efbc2b5bd",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_06/PyEmuera/verified.stdout.bin": "d269bb8f80218f37b994b2db6d5f2645cf8cff307ba389c985f9260b44f08445",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_06/PyEmuera/verified.stderr.bin": "d509ae680e18909dfe9e7f3c2863cc8a26852cf2144f5f1796b47db128e2e0d5"
+            }
+          }
+        },
+        "observation": "command rejected before rebind"
+      },
+      "REFCOMMAND210_07": {
+        "input_sha256": {
+          "shared/inputs/REF210-fd069543726c.ERH": "fd069543726ca6fefe2764bc652141585c342fa6f07b584597c2531b02514eb3",
+          "shared/inputs/REFCOMMAND210_07/SEARCHBOUND01.ERB": "a1a56cd083a768112445459ede733d14dcad48eac3b7f68ee0db3b56a8167846",
+          "shared/inputs/emuera-f08f478f133f.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "outputs": {
+          "Emuera": {
+            "markers": [
+              "CASE210_07_BEGIN",
+              "BEFORE|A=11|B=22|R=11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_07/Emuera/native-01/emuera.log": "131a12afad298feb78d865894ecb05076a15e81b8057d15ea97ce41f19c3b199",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_07/Emuera/native-02/emuera.log": "131a12afad298feb78d865894ecb05076a15e81b8057d15ea97ce41f19c3b199"
+            }
+          },
+          "PyEmuera": {
+            "markers": [
+              "CASE210_07_BEGIN",
+              "BEFORE|A=11|B=22|R=11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_07/PyEmuera/emuera.log": "933711694a5ee8884eb38fe194340a8fc979c32682d188b3e470b5595ad70e83",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_07/PyEmuera/verified.stdout.bin": "798083bfb12192ee210fe174f458cb946649f5da6e895abad9f8b6b486810b5a",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_07/PyEmuera/verified.stderr.bin": "d509ae680e18909dfe9e7f3c2863cc8a26852cf2144f5f1796b47db128e2e0d5"
+            }
+          }
+        },
+        "observation": "command rejected before rebind"
+      },
+      "REFCOMMAND210_08": {
+        "input_sha256": {
+          "shared/inputs/REF210-c9d6aa30e4cc.ERH": "c9d6aa30e4ccf54967e9691f5cec69a88428a542b8d025bce40db00712ef0098",
+          "shared/inputs/REFCOMMAND210_08/SEARCHBOUND01.ERB": "4b80529c7d0d3b0f4a938532d946ba660ab88db7315752af8788d6f63b967965",
+          "shared/inputs/emuera-f08f478f133f.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "outputs": {
+          "Emuera": {
+            "markers": [
+              "CASE210_08_BEGIN",
+              "BEFORE|A=s11|B=s22|R=s11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_08/Emuera/native-01/emuera.log": "eab5797ca9a7a8a635d8184fa37995601fb95a32009429e31a1521570d4904b6",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_08/Emuera/native-02/emuera.log": "eab5797ca9a7a8a635d8184fa37995601fb95a32009429e31a1521570d4904b6"
+            }
+          },
+          "PyEmuera": {
+            "markers": [
+              "CASE210_08_BEGIN",
+              "BEFORE|A=s11|B=s22|R=s11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_08/PyEmuera/emuera.log": "fab8f125f57c08ab70ca756927763ae906b8480bf2bea382eb7dc3efab9db1c0",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_08/PyEmuera/verified.stdout.bin": "65a519f6da616792bf3241d20b9cdfa5e3a862e8c24fa9b6cf1b792ad547393d",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_08/PyEmuera/verified.stderr.bin": "d509ae680e18909dfe9e7f3c2863cc8a26852cf2144f5f1796b47db128e2e0d5"
+            }
+          }
+        },
+        "observation": "command rejected before rebind"
+      },
+      "REFCOMMAND210_09": {
+        "input_sha256": {
+          "shared/inputs/REF210-953ae58d1d3c.ERH": "953ae58d1d3c460efae2b308a097e56962304c9406a2439840b0b517067dcfeb",
+          "shared/inputs/REFCOMMAND210_09/SEARCHBOUND01.ERB": "676f9d9c9c9998fff6f379008536175b1455469cd836fa6d20d21e4765a7834c",
+          "shared/inputs/emuera-f08f478f133f.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "outputs": {
+          "Emuera": {
+            "markers": [
+              "CASE210_09_BEGIN",
+              "BEFORE|A=11|B=22|R=11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_09/Emuera/native-01/emuera.log": "9ad56d5b3ce7b2b88db87c4ea4e3897d16a9bb1ecc77612a244bf84bdf5be799",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_09/Emuera/native-02/emuera.log": "9ad56d5b3ce7b2b88db87c4ea4e3897d16a9bb1ecc77612a244bf84bdf5be799"
+            }
+          },
+          "PyEmuera": {
+            "markers": [
+              "CASE210_09_BEGIN",
+              "BEFORE|A=11|B=22|R=11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_09/PyEmuera/emuera.log": "593a6580f8907bf3c6167db7c2a738cea03c4472f8751c65fc1711de102ad579",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_09/PyEmuera/verified.stdout.bin": "34d13f4c4d20ac10c99f43672e86a88431c1e1b8afd0d0a12c90f79cd0288a40",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_09/PyEmuera/verified.stderr.bin": "163e4f6a5ed532048ed37c4c786647398148be11a0759c76bdd7843148305580"
+            }
+          }
+        },
+        "observation": "command rejected before rebind"
+      },
+      "REFCOMMAND210_10": {
+        "input_sha256": {
+          "shared/inputs/REF210-f7e4d7a27a78.ERH": "f7e4d7a27a78f7bf8bb8e94c3f31dfc2835221ef80b5bd49418f5dba37d2cada",
+          "shared/inputs/REFCOMMAND210_10/SEARCHBOUND01.ERB": "81552988ee029a3fecdb034cf162abbf1db9621b93557f90a7d7f65f44e3cc9f",
+          "shared/inputs/emuera-f08f478f133f.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "outputs": {
+          "Emuera": {
+            "markers": [
+              "CASE210_10_BEGIN",
+              "BEFORE|A=s11|B=s22|R=s11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_10/Emuera/native-01/emuera.log": "1fb215a01dc6043b6b59f4824e3c7b21423354f581b7431e0c0cc48acbfaaf89",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_10/Emuera/native-02/emuera.log": "1fb215a01dc6043b6b59f4824e3c7b21423354f581b7431e0c0cc48acbfaaf89"
+            }
+          },
+          "PyEmuera": {
+            "markers": [
+              "CASE210_10_BEGIN",
+              "BEFORE|A=s11|B=s22|R=s11|COUNT=0"
+            ],
+            "files": {
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_10/PyEmuera/emuera.log": "1411b163621c87a83f934f2088672265ee9fa8d70f51996d66c7b00200c4226c",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_10/PyEmuera/verified.stdout.bin": "dcf0f6d873ba85367f54c59fc54e2855ec3cda0c92ea76fb3f18915d5034aca3",
+              "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_10/PyEmuera/verified.stderr.bin": "163e4f6a5ed532048ed37c4c786647398148be11a0759c76bdd7843148305580"
+            }
+          }
+        },
+        "observation": "command rejected before rebind"
+      }
+    },
+    "scope": "The same immutable Current token cannot be both the sealed IdentifierWord whose Type is 'A' and have Type ','. Stock argument parsing rejects both commands before binding. The instruction body itself starts with NotImplCodeEE. The passed CALL controls use a different path. Eight stored rejection outputs support the parse guard; no Native post-rebind write exists in this source path."
+  },
+  "cases": {
+    "REFCOMMAND210_UNREACHED_REBIND": {
+      "historical_verdict": "unverified",
+      "files": [
+        {
+          "path": "evidence/refcommand210-observed-historical/index.json",
+          "sha256": "435c54cc27c88930e34e7b3469d3e848fdd86536c7f6bbc0ab348ccb106f9af2",
+          "bytes": 52785,
+          "label": "保存原票の索引 / Archived observation index"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_01/Emuera/native-01/emuera.log",
+          "sha256": "d785e7aa43344d82b5240c606b585644a2bbb2927f32071375374cbc2e59822d",
+          "bytes": 370,
+          "label": "REFCOMMAND210_01 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_01/Emuera/native-02/emuera.log",
+          "sha256": "d785e7aa43344d82b5240c606b585644a2bbb2927f32071375374cbc2e59822d",
+          "bytes": 370,
+          "label": "REFCOMMAND210_01 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_01/PyEmuera/emuera.log",
+          "sha256": "d785e7aa43344d82b5240c606b585644a2bbb2927f32071375374cbc2e59822d",
+          "bytes": 370,
+          "label": "REFCOMMAND210_01 · PyEmuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_01/PyEmuera/verified.stdout.bin",
+          "sha256": "5c18f437f9223448957d2adb49ea9caf44d00543d2d9b64baec6e92a0020b0f3",
+          "bytes": 294,
+          "label": "REFCOMMAND210_01 · PyEmuera · verified.stdout.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_01/PyEmuera/verified.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "REFCOMMAND210_01 · PyEmuera · verified.stderr.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_02/Emuera/native-01/emuera.log",
+          "sha256": "84c2e2be832c1247b7ae0c21a61b8a12bcc91dcbb4332602c15e4dc13b40ac94",
+          "bytes": 382,
+          "label": "REFCOMMAND210_02 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_02/Emuera/native-02/emuera.log",
+          "sha256": "84c2e2be832c1247b7ae0c21a61b8a12bcc91dcbb4332602c15e4dc13b40ac94",
+          "bytes": 382,
+          "label": "REFCOMMAND210_02 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_02/PyEmuera/emuera.log",
+          "sha256": "84c2e2be832c1247b7ae0c21a61b8a12bcc91dcbb4332602c15e4dc13b40ac94",
+          "bytes": 382,
+          "label": "REFCOMMAND210_02 · PyEmuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_02/PyEmuera/verified.stdout.bin",
+          "sha256": "79888ac48ec712bc524889dcf4ae64160a194533a9e18aa4cbfa00186aa3e2a5",
+          "bytes": 300,
+          "label": "REFCOMMAND210_02 · PyEmuera · verified.stdout.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_02/PyEmuera/verified.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "REFCOMMAND210_02 · PyEmuera · verified.stderr.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_03/Emuera/native-01/emuera.log",
+          "sha256": "1ef3705bc3ed826d5da157a34857d2c22f84ecdfd0a9f9f6534afcc094ff300d",
+          "bytes": 578,
+          "label": "REFCOMMAND210_03 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_03/Emuera/native-02/emuera.log",
+          "sha256": "1ef3705bc3ed826d5da157a34857d2c22f84ecdfd0a9f9f6534afcc094ff300d",
+          "bytes": 578,
+          "label": "REFCOMMAND210_03 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_03/PyEmuera/emuera.log",
+          "sha256": "9ed59b817c19bc3ad9399bffc2614cdfd039b94a1122c09c2b40d26cdd7942dc",
+          "bytes": 132,
+          "label": "REFCOMMAND210_03 · PyEmuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_03/PyEmuera/verified.stdout.bin",
+          "sha256": "3f3024140bbf008cf8f60d6be8ffd14363b92104aa5a381d192fe42eb655676a",
+          "bytes": 123,
+          "label": "REFCOMMAND210_03 · PyEmuera · verified.stdout.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_03/PyEmuera/verified.stderr.bin",
+          "sha256": "163e4f6a5ed532048ed37c4c786647398148be11a0759c76bdd7843148305580",
+          "bytes": 264,
+          "label": "REFCOMMAND210_03 · PyEmuera · verified.stderr.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_04/Emuera/native-01/emuera.log",
+          "sha256": "691c20e14facb1672250f8eb251cab8c5a3be2e54bf1aa52a46158d5c26ec59e",
+          "bytes": 584,
+          "label": "REFCOMMAND210_04 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_04/Emuera/native-02/emuera.log",
+          "sha256": "691c20e14facb1672250f8eb251cab8c5a3be2e54bf1aa52a46158d5c26ec59e",
+          "bytes": 584,
+          "label": "REFCOMMAND210_04 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_04/PyEmuera/emuera.log",
+          "sha256": "455216be7b81997863fd28a1cf80e5d5536995e56336461003a867d047ad2d0c",
+          "bytes": 138,
+          "label": "REFCOMMAND210_04 · PyEmuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_04/PyEmuera/verified.stdout.bin",
+          "sha256": "d40705c115de348d0be0a32ba4dad9cf1eb66054676dc7c09a8cf5b9bd0b30b0",
+          "bytes": 126,
+          "label": "REFCOMMAND210_04 · PyEmuera · verified.stdout.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_04/PyEmuera/verified.stderr.bin",
+          "sha256": "163e4f6a5ed532048ed37c4c786647398148be11a0759c76bdd7843148305580",
+          "bytes": 264,
+          "label": "REFCOMMAND210_04 · PyEmuera · verified.stderr.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_05/Emuera/native-01/emuera.log",
+          "sha256": "86a852992e1c0b7ea12a1c3cc027b80c18a0d5aafae30c5fd8ccc5da8dc9a440",
+          "bytes": 606,
+          "label": "REFCOMMAND210_05 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_05/Emuera/native-02/emuera.log",
+          "sha256": "86a852992e1c0b7ea12a1c3cc027b80c18a0d5aafae30c5fd8ccc5da8dc9a440",
+          "bytes": 606,
+          "label": "REFCOMMAND210_05 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_05/PyEmuera/emuera.log",
+          "sha256": "b87782a0ff375944b86f7bd93448a07025bf2b6247989db63f0ebbb48e132569",
+          "bytes": 132,
+          "label": "REFCOMMAND210_05 · PyEmuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_05/PyEmuera/verified.stdout.bin",
+          "sha256": "0c6907c7e2b5e286adeba9b313e9e731cef5af9f70c763557e9d6f5414208e4a",
+          "bytes": 123,
+          "label": "REFCOMMAND210_05 · PyEmuera · verified.stdout.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_05/PyEmuera/verified.stderr.bin",
+          "sha256": "d509ae680e18909dfe9e7f3c2863cc8a26852cf2144f5f1796b47db128e2e0d5",
+          "bytes": 270,
+          "label": "REFCOMMAND210_05 · PyEmuera · verified.stderr.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_06/Emuera/native-01/emuera.log",
+          "sha256": "09e26a46012a72de1c926a634edc65cdd80d247c18b34c51333669a3531e8222",
+          "bytes": 612,
+          "label": "REFCOMMAND210_06 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_06/Emuera/native-02/emuera.log",
+          "sha256": "09e26a46012a72de1c926a634edc65cdd80d247c18b34c51333669a3531e8222",
+          "bytes": 612,
+          "label": "REFCOMMAND210_06 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_06/PyEmuera/emuera.log",
+          "sha256": "2865918d7ecaa2a2200068c66291637bcfeccf9efb03b4813883e31efbc2b5bd",
+          "bytes": 138,
+          "label": "REFCOMMAND210_06 · PyEmuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_06/PyEmuera/verified.stdout.bin",
+          "sha256": "d269bb8f80218f37b994b2db6d5f2645cf8cff307ba389c985f9260b44f08445",
+          "bytes": 126,
+          "label": "REFCOMMAND210_06 · PyEmuera · verified.stdout.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_06/PyEmuera/verified.stderr.bin",
+          "sha256": "d509ae680e18909dfe9e7f3c2863cc8a26852cf2144f5f1796b47db128e2e0d5",
+          "bytes": 270,
+          "label": "REFCOMMAND210_06 · PyEmuera · verified.stderr.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_07/Emuera/native-01/emuera.log",
+          "sha256": "131a12afad298feb78d865894ecb05076a15e81b8057d15ea97ce41f19c3b199",
+          "bytes": 628,
+          "label": "REFCOMMAND210_07 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_07/Emuera/native-02/emuera.log",
+          "sha256": "131a12afad298feb78d865894ecb05076a15e81b8057d15ea97ce41f19c3b199",
+          "bytes": 628,
+          "label": "REFCOMMAND210_07 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_07/PyEmuera/emuera.log",
+          "sha256": "933711694a5ee8884eb38fe194340a8fc979c32682d188b3e470b5595ad70e83",
+          "bytes": 132,
+          "label": "REFCOMMAND210_07 · PyEmuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_07/PyEmuera/verified.stdout.bin",
+          "sha256": "798083bfb12192ee210fe174f458cb946649f5da6e895abad9f8b6b486810b5a",
+          "bytes": 123,
+          "label": "REFCOMMAND210_07 · PyEmuera · verified.stdout.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_07/PyEmuera/verified.stderr.bin",
+          "sha256": "d509ae680e18909dfe9e7f3c2863cc8a26852cf2144f5f1796b47db128e2e0d5",
+          "bytes": 270,
+          "label": "REFCOMMAND210_07 · PyEmuera · verified.stderr.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_08/Emuera/native-01/emuera.log",
+          "sha256": "eab5797ca9a7a8a635d8184fa37995601fb95a32009429e31a1521570d4904b6",
+          "bytes": 634,
+          "label": "REFCOMMAND210_08 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_08/Emuera/native-02/emuera.log",
+          "sha256": "eab5797ca9a7a8a635d8184fa37995601fb95a32009429e31a1521570d4904b6",
+          "bytes": 634,
+          "label": "REFCOMMAND210_08 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_08/PyEmuera/emuera.log",
+          "sha256": "fab8f125f57c08ab70ca756927763ae906b8480bf2bea382eb7dc3efab9db1c0",
+          "bytes": 138,
+          "label": "REFCOMMAND210_08 · PyEmuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_08/PyEmuera/verified.stdout.bin",
+          "sha256": "65a519f6da616792bf3241d20b9cdfa5e3a862e8c24fa9b6cf1b792ad547393d",
+          "bytes": 126,
+          "label": "REFCOMMAND210_08 · PyEmuera · verified.stdout.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_08/PyEmuera/verified.stderr.bin",
+          "sha256": "d509ae680e18909dfe9e7f3c2863cc8a26852cf2144f5f1796b47db128e2e0d5",
+          "bytes": 270,
+          "label": "REFCOMMAND210_08 · PyEmuera · verified.stderr.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_09/Emuera/native-01/emuera.log",
+          "sha256": "9ad56d5b3ce7b2b88db87c4ea4e3897d16a9bb1ecc77612a244bf84bdf5be799",
+          "bytes": 578,
+          "label": "REFCOMMAND210_09 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_09/Emuera/native-02/emuera.log",
+          "sha256": "9ad56d5b3ce7b2b88db87c4ea4e3897d16a9bb1ecc77612a244bf84bdf5be799",
+          "bytes": 578,
+          "label": "REFCOMMAND210_09 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_09/PyEmuera/emuera.log",
+          "sha256": "593a6580f8907bf3c6167db7c2a738cea03c4472f8751c65fc1711de102ad579",
+          "bytes": 132,
+          "label": "REFCOMMAND210_09 · PyEmuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_09/PyEmuera/verified.stdout.bin",
+          "sha256": "34d13f4c4d20ac10c99f43672e86a88431c1e1b8afd0d0a12c90f79cd0288a40",
+          "bytes": 123,
+          "label": "REFCOMMAND210_09 · PyEmuera · verified.stdout.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_09/PyEmuera/verified.stderr.bin",
+          "sha256": "163e4f6a5ed532048ed37c4c786647398148be11a0759c76bdd7843148305580",
+          "bytes": 264,
+          "label": "REFCOMMAND210_09 · PyEmuera · verified.stderr.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_10/Emuera/native-01/emuera.log",
+          "sha256": "1fb215a01dc6043b6b59f4824e3c7b21423354f581b7431e0c0cc48acbfaaf89",
+          "bytes": 584,
+          "label": "REFCOMMAND210_10 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_10/Emuera/native-02/emuera.log",
+          "sha256": "1fb215a01dc6043b6b59f4824e3c7b21423354f581b7431e0c0cc48acbfaaf89",
+          "bytes": 584,
+          "label": "REFCOMMAND210_10 · Emuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_10/PyEmuera/emuera.log",
+          "sha256": "1411b163621c87a83f934f2088672265ee9fa8d70f51996d66c7b00200c4226c",
+          "bytes": 138,
+          "label": "REFCOMMAND210_10 · PyEmuera · emuera.log"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_10/PyEmuera/verified.stdout.bin",
+          "sha256": "dcf0f6d873ba85367f54c59fc54e2855ec3cda0c92ea76fb3f18915d5034aca3",
+          "bytes": 126,
+          "label": "REFCOMMAND210_10 · PyEmuera · verified.stdout.bin"
+        },
+        {
+          "path": "evidence/refcommand210-observed-historical/shared/outputs/REFCOMMAND210_10/PyEmuera/verified.stderr.bin",
+          "sha256": "163e4f6a5ed532048ed37c4c786647398148be11a0759c76bdd7843148305580",
+          "bytes": 264,
+          "label": "REFCOMMAND210_10 · PyEmuera · verified.stderr.bin"
+        }
+      ],
+      "preview": "本家と公開3.0.0で8件が14行目で停止。CALL対照2件は参照先に書き込んだ。\nAll eight rebind cases stop at line 14 in Native and public 3.0.0. Both CALL controls write through the reference.\n再束縛後の書き込みは未観測。 / Writes after rebinding remain unobserved."
+    }
+  }
+}

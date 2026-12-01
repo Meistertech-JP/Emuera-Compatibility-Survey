@@ -1,0 +1,106 @@
+{
+  "case_id": "METHODCMD13",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "843ad3d2224174a799213cd6019a2c87a140a93e10044b9bac800830a790b819"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "ERB/METHODCMD13.ERB": {
+        "path": "evidence/pilot-archived-outputs-and-whitespace/inputs/4ca19efbb54d271910f3bc3b32b79e83f434ee1fb94d9ea0655390bcfc5e983f/METHODCMD13.ERB",
+        "sha256": "4ca19efbb54d271910f3bc3b32b79e83f434ee1fb94d9ea0655390bcfc5e983f"
+      }
+    },
+    "archived_outputs": {
+      "native-reviewed-observation.txt": {
+        "path": "evidence/pilot-archived-outputs-and-whitespace/METHODCMD13/native-reviewed-observation.txt",
+        "sha256": "5ee966dc767cafca01fdb2c02a136f7425a856cd3d89f4bb8288359c189ba0ef",
+        "encoding": "utf-8"
+      },
+      "pyemuera-stdout.bin": {
+        "path": "evidence/pilot-archived-outputs-and-whitespace/METHODCMD13/pyemuera-stdout.bin",
+        "sha256": "4b0b50c0a064184af0dd012397dd767ad223fb05689f4c5f53320ff5d03b58b8",
+        "encoding": "utf-8-sig"
+      }
+    },
+    "native_lines": [
+      "Now Loading...",
+      "ISNUMERIC=1",
+      "TOUPPER=ABC",
+      "TOLOWER=xyz",
+      "GETBIT=1",
+      "STRCOUNT=3",
+      "DONE"
+    ],
+    "native_natural_exit_observed": false,
+    "original_comparison_scope": "compare each named output and DONE",
+    "options": [
+      "."
+    ],
+    "stdin_hex": "300a",
+    "scope": "Compare the reviewed Native value and ordering or the exported Native history through the registered observation boundary. Replay uses a fresh CLI fixture directory.",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "native_observation_matches": true,
+        "history_byte_equal_to_native": null,
+        "archived_stdout_byte_equal": true,
+        "stdout_lines": [
+          "Now Loading...",
+          "ISNUMERIC=1",
+          "TOUPPER=ABC",
+          "TOLOWER=xyz",
+          "GETBIT=1",
+          "STRCOUNT=3",
+          "DONE",
+          "> 0"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/4b0b50c0a064184af0dd012397dd767ad223fb05689f4c5f53320ff5d03b58b8.bin",
+            "size": 88,
+            "sha256": "4b0b50c0a064184af0dd012397dd767ad223fb05689f4c5f53320ff5d03b58b8"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "native_observation_matches": true,
+        "history_byte_equal_to_native": null,
+        "archived_stdout_byte_equal": true,
+        "stdout_lines": [
+          "Now Loading...",
+          "ISNUMERIC=1",
+          "TOUPPER=ABC",
+          "TOLOWER=xyz",
+          "GETBIT=1",
+          "STRCOUNT=3",
+          "DONE",
+          "> 0"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/4b0b50c0a064184af0dd012397dd767ad223fb05689f4c5f53320ff5d03b58b8.bin",
+            "size": 88,
+            "sha256": "4b0b50c0a064184af0dd012397dd767ad223fb05689f4c5f53320ff5d03b58b8"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    }
+  }
+}

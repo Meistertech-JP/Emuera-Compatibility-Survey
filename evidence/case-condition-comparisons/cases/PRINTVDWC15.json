@@ -1,0 +1,77 @@
+{
+  "case_id": "PRINTVDWC15",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "unverified",
+    "observations": [
+      {
+        "source_pointer": "/followup/PRINTVDWC15",
+        "value": {
+          "scope_ja": "空Enter後に7行目でゼロ除算。固定候補の待機行は本家履歴と同じ半角スペース1文字。",
+          "scope_en": "After Enter, division by zero stopped line 7. The pinned terminal's wait line has one ASCII space, as in Native display history.",
+          "receipt_sha256": "98c360f010fbd15fc589b8a51496611ac5dc95bf4f69bd1cd60bddd15de08da9",
+          "observation": {
+            "run_id": "c15-exact-01",
+            "pins": {
+              "survey": "d42032dd504083bb67c3003fd6df0762af2b5226f9d8097d866b4052477cc2fb",
+              "3.0.0": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+              "3.1.0.dev1": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05"
+            },
+            "historical_verdict": "unverified",
+            "fixture_sha256": "ab7c764d8eec97fb9d5dab821e8a8209b2279bd9882a6b2ea15e953c3f53afd7",
+            "settings_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "native_history_sha256": "18d2c7e3aecb6493c549a9d1fa335c42e456602765c3149bc5e82f5f7a014f39",
+            "native_blank": " ",
+            "native_stop_line": 7,
+            "native_rerun": false,
+            "runs": {
+              "3.0.0-enter": {
+                "stdin_hex": "0a",
+                "exit": 1,
+                "blank": "",
+                "markers": [
+                  "BEFORE_EMPTY_PRINTVDW",
+                  "AFTER_EMPTY_PRINTVDW",
+                  "BEFORE_FAULT_PRINTVDW",
+                  "FIRST_TERM_SIDE_EFFECT"
+                ],
+                "stderr": "ERB/PRINTVDWC15.ERB:7: E_ARITH: 0による除算が行なわれました\r\n  at @SYSTEM_TITLE ERB/PRINTVDWC15.ERB:7\r\n"
+              },
+              "3.0.0-eof": {
+                "stdin_hex": "",
+                "exit": 1,
+                "blank": "",
+                "markers": [
+                  "BEFORE_EMPTY_PRINTVDW"
+                ],
+                "stderr": "ERB/PRINTVDWC15.ERB:4: E_INPUT_EOF: Input ended. Supply more --inputs or use an interactive terminal.\r\n  at @SYSTEM_TITLE ERB/PRINTVDWC15.ERB:4\r\n"
+              },
+              "3.1.0.dev1-enter": {
+                "stdin_hex": "0a",
+                "exit": 1,
+                "blank": " ",
+                "markers": [
+                  "BEFORE_EMPTY_PRINTVDW",
+                  "AFTER_EMPTY_PRINTVDW",
+                  "BEFORE_FAULT_PRINTVDW",
+                  "FIRST_TERM_SIDE_EFFECT"
+                ],
+                "stderr": "ERB/PRINTVDWC15.ERB:7: E_ARITH: 0による除算が行なわれました\r\n  at @SYSTEM_TITLE ERB/PRINTVDWC15.ERB:7\r\n"
+              },
+              "3.1.0.dev1-eof": {
+                "stdin_hex": "",
+                "exit": 1,
+                "blank": " ",
+                "markers": [
+                  "BEFORE_EMPTY_PRINTVDW"
+                ],
+                "stderr": "ERB/PRINTVDWC15.ERB:4: E_INPUT_EOF: Input ended. Supply more --inputs or use an interactive terminal.\r\n  at @SYSTEM_TITLE ERB/PRINTVDWC15.ERB:4\r\n"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,961 @@
+{
+  "requirements": {
+    "REQ1978": {
+      "case_id": "TEXTIO_PARENT_NORMAL_SAVETEXT_EXPR_20261116",
+      "typed_key": {
+        "kind": "expression_function",
+        "name": "SAVETEXT"
+      },
+      "original_text_sha256": "f2893797c044ff81f144b64ffa97254da656725ab0210f72bebd87a2757bc87a",
+      "historical_verdict": "matched_scoped",
+      "record": "evidence/case-condition-comparisons/cases/TEXTIO_PARENT_NORMAL_SAVETEXT_EXPR_20261116.json",
+      "conditions": [
+        {
+          "encoding": 0,
+          "fixture": {
+            "line": 14,
+            "invocation": "C=SAVETEXT(ZZH0X1(),ZZH5X2(),ZZH10X3(),ZZH15X4())",
+            "observation": "PRINTFORML AFTER SAVETEXT_EXPR_E0 C={C} INT={RESULT} STR=[%RESULTS%] OUT=[%ZZOUT%] COUNT={A} ORDER={B}"
+          },
+          "native_raw": [
+            "AFTER SAVETEXT_EXPR_E0 C=1 INT=777 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1",
+            "234"
+          ],
+          "line": "AFTER SAVETEXT_EXPR_E0 C=1 INT=777 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1234"
+        },
+        {
+          "encoding": 1,
+          "fixture": {
+            "line": 62,
+            "invocation": "C=SAVETEXT(ZZH70X1(),ZZH75X2(),ZZH80X3(),ZZH85X4())",
+            "observation": "PRINTFORML AFTER SAVETEXT_EXPR_E1 C={C} INT={RESULT} STR=[%RESULTS%] OUT=[%ZZOUT%] COUNT={A} ORDER={B}"
+          },
+          "native_raw": [
+            "AFTER SAVETEXT_EXPR_E1 C=1 INT=777 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1",
+            "234"
+          ],
+          "line": "AFTER SAVETEXT_EXPR_E1 C=1 INT=777 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1234"
+        }
+      ],
+      "engines": {
+        "native": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+      },
+      "saved_file_hex": "efbbbf4153434949",
+      "continuation": "DONE NORMAL_GATE_V2",
+      "native_natural_exit_observed": false
+    },
+    "REQ2748": {
+      "case_id": "TEXTIO_PARENT_NORMAL_SAVETEXT_CMD_20261116",
+      "typed_key": {
+        "kind": "method_as_command",
+        "name": "SAVETEXT"
+      },
+      "original_text_sha256": "f2893797c044ff81f144b64ffa97254da656725ab0210f72bebd87a2757bc87a",
+      "historical_verdict": "matched_scoped",
+      "record": "evidence/case-condition-comparisons/cases/TEXTIO_PARENT_NORMAL_SAVETEXT_CMD_20261116.json",
+      "conditions": [
+        {
+          "encoding": 0,
+          "fixture": {
+            "line": 38,
+            "invocation": "SAVETEXT ZZH35X1(),ZZH40X2(),ZZH45X3(),ZZH50X4()",
+            "observation": "PRINTFORML AFTER SAVETEXT_CMD_E0 C={C} INT={RESULT} STR=[%RESULTS%] OUT=[%ZZOUT%] COUNT={A} ORDER={B}"
+          },
+          "native_raw": [
+            "AFTER SAVETEXT_CMD_E0 C=-999 INT=1 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1",
+            "234"
+          ],
+          "line": "AFTER SAVETEXT_CMD_E0 C=-999 INT=1 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1234"
+        },
+        {
+          "encoding": 1,
+          "fixture": {
+            "line": 86,
+            "invocation": "SAVETEXT ZZH105X1(),ZZH110X2(),ZZH115X3(),ZZH120X4()",
+            "observation": "PRINTFORML AFTER SAVETEXT_CMD_E1 C={C} INT={RESULT} STR=[%RESULTS%] OUT=[%ZZOUT%] COUNT={A} ORDER={B}"
+          },
+          "native_raw": [
+            "AFTER SAVETEXT_CMD_E1 C=-999 INT=1 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1",
+            "234"
+          ],
+          "line": "AFTER SAVETEXT_CMD_E1 C=-999 INT=1 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1234"
+        }
+      ],
+      "engines": {
+        "native": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+      },
+      "saved_file_hex": "efbbbf4153434949",
+      "continuation": "DONE NORMAL_GATE_V2",
+      "native_natural_exit_observed": false
+    },
+    "REQ2613": {
+      "case_id": "CONVERT_FINAL_CONVERT_ROUTING_RADICES_SAFE_MIN_20261116_20261116",
+      "typed_key": {
+        "kind": "method_as_command",
+        "name": "CONVERT"
+      },
+      "original_text_sha256": "f2893797c044ff81f144b64ffa97254da656725ab0210f72bebd87a2757bc87a",
+      "historical_verdict": "different_scoped",
+      "record": "evidence/observed-boundary-original-historical/index.json",
+      "conditions": [
+        {
+          "value": "10",
+          "radix": 2,
+          "fixture": {
+            "line": 22,
+            "invocation": "CONVERT CVVAL(),CVBASE()",
+            "observation": "PRINTFORML CV0_METHOD OUT=[%STR:0%] R={RESULT} RS=[%RESULTS%] A={A} B={B} C={C}"
+          },
+          "native": "CV0_METHOD OUT=[HOLD] R=777 RS=[1010] A=2 B=21 C=71",
+          "public": "CV0_METHOD OUT=[HOLD] R=777 RS=[1010] A=2 B=12 C=71"
+        },
+        {
+          "value": "10",
+          "radix": 10,
+          "fixture": {
+            "line": 44,
+            "invocation": "CONVERT CVVAL(),CVBASE()",
+            "observation": "PRINTFORML CV1_METHOD OUT=[%STR:0%] R={RESULT} RS=[%RESULTS%] A={A} B={B} C={C}"
+          },
+          "native": "CV1_METHOD OUT=[HOLD] R=777 RS=[10] A=2 B=21 C=71",
+          "public": "CV1_METHOD OUT=[HOLD] R=777 RS=[10] A=2 B=12 C=71"
+        },
+        {
+          "value": "10",
+          "radix": 16,
+          "fixture": {
+            "line": 66,
+            "invocation": "CONVERT CVVAL(),CVBASE()",
+            "observation": "PRINTFORML CV2_METHOD OUT=[%STR:0%] R={RESULT} RS=[%RESULTS%] A={A} B={B} C={C}"
+          },
+          "native": "CV2_METHOD OUT=[HOLD] R=777 RS=[a] A=2 B=21 C=71",
+          "public": "CV2_METHOD OUT=[HOLD] R=777 RS=[a] A=2 B=12 C=71"
+        },
+        {
+          "value": "-9223372036854775807-1",
+          "radix": 16,
+          "fixture": {
+            "line": 88,
+            "invocation": "CONVERT CVVAL(),CVBASE()",
+            "observation": "PRINTFORML CV3_METHOD OUT=[%STR:0%] R={RESULT} RS=[%RESULTS%] A={A} B={B} C={C}"
+          },
+          "native": "CV3_METHOD OUT=[HOLD] R=777 RS=[8000000000000000] A=2 B=21 C=71",
+          "public": "CV3_METHOD OUT=[HOLD] R=777 RS=[8000000000000000] A=2 B=12 C=71"
+        }
+      ],
+      "engines": {
+        "native": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      },
+      "continuation": "DONE_CONVERT_ROUTING",
+      "native_natural_exit_observed": false
+    },
+    "REQ2328": {
+      "cases": [
+        {
+          "case": "CHARQUERY226_01",
+          "record": "evidence/case-condition-comparisons/cases/CHARQUERY226_01.json",
+          "condition": {
+            "id": "01",
+            "label": "missing_before",
+            "command": "CHKCHARADATA \"absent226\"",
+            "command_line": 20,
+            "expected_D": [
+              "1",
+              "1226",
+              "-2226"
+            ],
+            "expected_S": [
+              "----",
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "expected_search_members": null,
+            "ordering_contract": "exact selected values"
+          }
+        },
+        {
+          "case": "CHARQUERY226_03",
+          "record": "evidence/case-condition-comparisons/cases/CHARQUERY226_03.json",
+          "condition": {
+            "id": "03",
+            "label": "valid_metadata",
+            "command": "CHKCHARADATA \"case226pick_z\"",
+            "command_line": 49,
+            "expected_D": [
+              "0",
+              "1226",
+              "-2226"
+            ],
+            "expected_S": [
+              "meta226-z",
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "expected_search_members": null,
+            "ordering_contract": "exact selected values"
+          }
+        },
+        {
+          "case": "CHARQUERY226_04",
+          "record": "evidence/case-condition-comparisons/cases/CHARQUERY226_04.json",
+          "condition": {
+            "id": "04",
+            "label": "empty_metadata",
+            "command": "CHKCHARADATA \"case226pick_a\"",
+            "command_line": 61,
+            "expected_D": [
+              "0",
+              "1226",
+              "-2226"
+            ],
+            "expected_S": [
+              "",
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "expected_search_members": null,
+            "ordering_contract": "exact selected values"
+          }
+        },
+        {
+          "case": "CHARQUERY226_05",
+          "record": "evidence/case-condition-comparisons/cases/CHARQUERY226_05.json",
+          "condition": {
+            "id": "05",
+            "label": "missing_after",
+            "command": "CHKCHARADATA \"absent226\"",
+            "command_line": 73,
+            "expected_D": [
+              "1",
+              "1226",
+              "-2226"
+            ],
+            "expected_S": [
+              "----",
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "expected_search_members": null,
+            "ordering_contract": "exact selected values"
+          }
+        },
+        {
+          "case": "CHARQUERY226_11",
+          "record": "evidence/case-condition-comparisons/cases/CHARQUERY226_11.json",
+          "condition": {
+            "id": "11",
+            "label": "metadata_after_search",
+            "command": "CHKCHARADATA \"case226pick_z\"",
+            "command_line": 145,
+            "expected_D": [
+              "0",
+              "1226",
+              "-2226"
+            ],
+            "expected_S": [
+              "meta226-z",
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "expected_search_members": null,
+            "ordering_contract": "exact selected values"
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "3066cd62eb5ee053c6a26e36abb8e87deb769c924fe194a80dcb9e53adfdcf60"
+        },
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/inputs/csv/CHARA0.CSV",
+          "sha256": "ef39075ccf3e23b154d829e93d8f3974aa056b631e4d0adb829a470a0201f849"
+        },
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/inputs/csv/CHARA10.CSV",
+          "sha256": "919a2a05731f99155e45b6212f4ac13c1b7fc721b2acc3725eea85f01a73430f"
+        },
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/inputs/csv/CHARA20.CSV",
+          "sha256": "e6ed3e246c890d17a4cfd6b5ef10c2c959a06bd2ea153cd9c657e52ec62e0074"
+        }
+      ],
+      "native_logs": [
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/outputs/Emuera/native-01/emuera.log",
+          "sha256": "005cbce8e5a7d3cc79390d014e1ee1afb33da951a02d4e072084ad226516700c"
+        },
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/outputs/Emuera/native-02/emuera.log",
+          "sha256": "005cbce8e5a7d3cc79390d014e1ee1afb33da951a02d4e072084ad226516700c"
+        }
+      ],
+      "public_streams": [
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/outputs/PyEmuera/verified.stdout.bin",
+          "sha256": "b8a00c0b1cbb9acea7b95916454762f148fd68f5d07aeaed3bde61bdf13afaae"
+        },
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/outputs/PyEmuera/verified.stderr.bin",
+          "sha256": "fff07a00a015abd527c3801b0ead1920bac6c547479f6905979498ce4a77dcf8"
+        }
+      ]
+    },
+    "REQ2333": {
+      "cases": [
+        {
+          "case": "CHARQUERY226_02",
+          "record": "evidence/case-condition-comparisons/cases/CHARQUERY226_02.json",
+          "condition": {
+            "id": "02",
+            "label": "find_before",
+            "command": "FIND_CHARADATA \"absent226*\"",
+            "command_line": 32,
+            "expected_D": [
+              "0",
+              "1226",
+              "-2226"
+            ],
+            "expected_S": [
+              "S0",
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "expected_search_members": null,
+            "ordering_contract": "exact selected values"
+          }
+        },
+        {
+          "case": "CHARQUERY226_06",
+          "record": "evidence/case-condition-comparisons/cases/CHARQUERY226_06.json",
+          "condition": {
+            "id": "06",
+            "label": "find_exact",
+            "command": "FIND_CHARADATA \"case226pick_z\"",
+            "command_line": 85,
+            "expected_D": [
+              "1",
+              "1226",
+              "-2226"
+            ],
+            "expected_S": [
+              "case226pick_z",
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "expected_search_members": null,
+            "ordering_contract": "exact selected values"
+          }
+        },
+        {
+          "case": "CHARQUERY226_07",
+          "record": "evidence/case-condition-comparisons/cases/CHARQUERY226_07.json",
+          "condition": {
+            "id": "07",
+            "label": "find_two",
+            "command": "FIND_CHARADATA \"case226pick_*\"",
+            "command_line": 97,
+            "expected_D": [
+              "2",
+              "1226",
+              "-2226"
+            ],
+            "expected_S": null,
+            "expected_search_members": [
+              "case226pick_a",
+              "case226pick_z"
+            ],
+            "ordering_contract": "preserve source enumeration; no global sorting guarantee"
+          }
+        },
+        {
+          "case": "CHARQUERY226_08",
+          "record": "evidence/case-condition-comparisons/cases/CHARQUERY226_08.json",
+          "condition": {
+            "id": "08",
+            "label": "find_one_wildcard",
+            "command": "FIND_CHARADATA \"case226pick_a*\"",
+            "command_line": 109,
+            "expected_D": [
+              "1",
+              "1226",
+              "-2226"
+            ],
+            "expected_S": [
+              "case226pick_a",
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "expected_search_members": null,
+            "ordering_contract": "exact selected values"
+          }
+        },
+        {
+          "case": "CHARQUERY226_09",
+          "record": "evidence/case-condition-comparisons/cases/CHARQUERY226_09.json",
+          "condition": {
+            "id": "09",
+            "label": "find_zero_after",
+            "command": "FIND_CHARADATA \"absent226*\"",
+            "command_line": 121,
+            "expected_D": [
+              "0",
+              "1226",
+              "-2226"
+            ],
+            "expected_S": [
+              "S0",
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "expected_search_members": null,
+            "ordering_contract": "exact selected values"
+          }
+        },
+        {
+          "case": "CHARQUERY226_10",
+          "record": "evidence/case-condition-comparisons/cases/CHARQUERY226_10.json",
+          "condition": {
+            "id": "10",
+            "label": "find_default",
+            "command": "FIND_CHARADATA",
+            "command_line": 133,
+            "expected_D": [
+              "3",
+              "1226",
+              "-2226"
+            ],
+            "expected_S": null,
+            "expected_search_members": [
+              "case226other",
+              "case226pick_a",
+              "case226pick_z"
+            ],
+            "ordering_contract": "preserve source enumeration; no global sorting guarantee"
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "3066cd62eb5ee053c6a26e36abb8e87deb769c924fe194a80dcb9e53adfdcf60"
+        },
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/inputs/csv/CHARA0.CSV",
+          "sha256": "ef39075ccf3e23b154d829e93d8f3974aa056b631e4d0adb829a470a0201f849"
+        },
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/inputs/csv/CHARA10.CSV",
+          "sha256": "919a2a05731f99155e45b6212f4ac13c1b7fc721b2acc3725eea85f01a73430f"
+        },
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/inputs/csv/CHARA20.CSV",
+          "sha256": "e6ed3e246c890d17a4cfd6b5ef10c2c959a06bd2ea153cd9c657e52ec62e0074"
+        }
+      ],
+      "native_logs": [
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/outputs/Emuera/native-01/emuera.log",
+          "sha256": "005cbce8e5a7d3cc79390d014e1ee1afb33da951a02d4e072084ad226516700c"
+        },
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/outputs/Emuera/native-02/emuera.log",
+          "sha256": "005cbce8e5a7d3cc79390d014e1ee1afb33da951a02d4e072084ad226516700c"
+        }
+      ],
+      "public_streams": [
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/outputs/PyEmuera/verified.stdout.bin",
+          "sha256": "b8a00c0b1cbb9acea7b95916454762f148fd68f5d07aeaed3bde61bdf13afaae"
+        },
+        {
+          "member": "evidence/charquery226-01-original-historical/shared/outputs/PyEmuera/verified.stderr.bin",
+          "sha256": "fff07a00a015abd527c3801b0ead1920bac6c547479f6905979498ce4a77dcf8"
+        }
+      ]
+    },
+    "REQ1433": {
+      "case": "FONTCLIENT223_font-expression",
+      "record": "evidence/case-condition-comparisons/cases/FONTCLIENT223_font-expression.json",
+      "syntax": [
+        "LOCAL:0 = CHKFONT(\"Arial\")",
+        "LOCAL:0 = CHKFONT(\"__PyEmuera_C223_no_font_7eac019b__\")",
+        "LOCAL:0 = CHKFONT(\"\")",
+        "LOCAL:0 = CHKFONT(C223FONT())",
+        "LOCAL:0 = CHKFONT(C223FONT())",
+        "LOCAL:0 = CHKFONT(C223FONT())"
+      ],
+      "members": [
+        "evidence/font-client-223-originals-20261113/font-expression/fixture/ERB/SEARCHBOUND01.ERB",
+        "evidence/font-client-223-originals-20261113/font-expression/fixture/emuera.config",
+        "evidence/case-condition-comparisons/cases/FONTCLIENT223_font-expression.json",
+        "evidence/font-client-223-originals-20261113/font-expression/native.log",
+        "evidence/font-client-223-originals-20261113/font-expression/public.stdout.bin",
+        "evidence/font-client-223-originals-20261113/font-expression/public.stderr.bin",
+        "evidence/case-condition-comparisons/streams/ae9128f41c18bcc587cf0537045e9b3cae7cd3c2a16b912c5c66281537c7efac.bin"
+      ]
+    },
+    "REQ2243": {
+      "case": "FONTCLIENT223_font-command",
+      "record": "evidence/case-condition-comparisons/cases/FONTCLIENT223_font-command.json",
+      "syntax": [
+        "CHKFONT \"Arial\"",
+        "CHKFONT \"__PyEmuera_C223_no_font_7eac019b__\"",
+        "CHKFONT \"\"",
+        "CHKFONT C223FONT()",
+        "CHKFONT C223FONT()",
+        "CHKFONT C223FONT()"
+      ],
+      "members": [
+        "evidence/font-client-223-originals-20261113/font-command/fixture/ERB/SEARCHBOUND01.ERB",
+        "evidence/font-client-223-originals-20261113/font-command/fixture/emuera.config",
+        "evidence/case-condition-comparisons/cases/FONTCLIENT223_font-command.json",
+        "evidence/font-client-223-originals-20261113/font-command/native.log",
+        "evidence/font-client-223-originals-20261113/font-command/public.stdout.bin",
+        "evidence/font-client-223-originals-20261113/font-command/public.stderr.bin",
+        "evidence/case-condition-comparisons/streams/26ef6024fec16995e02e852de9f1aa9aa373fbcf6bcb82dafd16277cb862aed5.bin"
+      ]
+    },
+    "REQ1943": {
+      "case": "FONTCLIENT223_client-expression",
+      "record": "evidence/case-condition-comparisons/cases/FONTCLIENT223_client-expression.json",
+      "syntax": [
+        "LOCAL:0 = CLIENTWIDTH()",
+        "LOCAL:0 = CLIENTWIDTH()"
+      ],
+      "members": [
+        "evidence/fontclient223-expressions-originals/client-expression/ERB/SEARCHBOUND01.ERB",
+        "evidence/fontclient223-expressions-originals/client-expression/emuera.config",
+        "evidence/case-condition-comparisons/cases/FONTCLIENT223_client-expression.json",
+        "evidence/fontclient223-expressions-originals/client-expression/native-01.log",
+        "evidence/fontclient223-expressions-originals/client-expression/native-02.log",
+        "evidence/fontclient223-expressions-originals/client-expression/public-stdout.bin",
+        "evidence/fontclient223-expressions-originals/client-expression/public-stderr.bin"
+      ]
+    },
+    "REQ1948": {
+      "case": "FONTCLIENT223_height-expression",
+      "record": "evidence/case-condition-comparisons/cases/FONTCLIENT223_height-expression.json",
+      "syntax": [
+        "LOCAL:0 = CLIENTHEIGHT()",
+        "LOCAL:0 = CLIENTHEIGHT()"
+      ],
+      "members": [
+        "evidence/fontclient223-expressions-originals/height-expression/ERB/SEARCHBOUND01.ERB",
+        "evidence/fontclient223-expressions-originals/height-expression/emuera.config",
+        "evidence/case-condition-comparisons/cases/FONTCLIENT223_height-expression.json",
+        "evidence/fontclient223-expressions-originals/height-expression/native-01.log",
+        "evidence/fontclient223-expressions-originals/height-expression/native-02.log",
+        "evidence/fontclient223-expressions-originals/height-expression/public-stdout.bin",
+        "evidence/fontclient223-expressions-originals/height-expression/public-stderr.bin"
+      ]
+    },
+    "REQ2713": {
+      "case": "FONTCLIENT223_client-command",
+      "record": "evidence/case-condition-comparisons/cases/FONTCLIENT223_client-command.json",
+      "syntax": [
+        "CLIENTWIDTH",
+        "CLIENTWIDTH"
+      ],
+      "members": [
+        "evidence/font-client-223-originals-20261113/client-command/fixture/ERB/SEARCHBOUND01.ERB",
+        "evidence/font-client-223-originals-20261113/client-command/fixture/emuera.config",
+        "evidence/case-condition-comparisons/cases/FONTCLIENT223_client-command.json",
+        "evidence/font-client-223-originals-20261113/client-command/native.log",
+        "evidence/font-client-223-originals-20261113/client-command/public.stdout.bin",
+        "evidence/font-client-223-originals-20261113/client-command/public.stderr.bin"
+      ]
+    },
+    "REQ2718": {
+      "case": "FONTCLIENT223_height-command",
+      "record": "evidence/case-condition-comparisons/cases/FONTCLIENT223_height-command.json",
+      "syntax": [
+        "CLIENTHEIGHT",
+        "CLIENTHEIGHT"
+      ],
+      "members": [
+        "evidence/font-client-223-originals-20261113/height-command/fixture/ERB/SEARCHBOUND01.ERB",
+        "evidence/font-client-223-originals-20261113/height-command/fixture/emuera.config",
+        "evidence/case-condition-comparisons/cases/FONTCLIENT223_height-command.json",
+        "evidence/font-client-223-originals-20261113/height-command/native.log",
+        "evidence/font-client-223-originals-20261113/height-command/public.stdout.bin",
+        "evidence/font-client-223-originals-20261113/height-command/public.stderr.bin"
+      ]
+    },
+    "REQ2723": {
+      "case": "UIQUERY237_getkey_method_normal",
+      "record": "evidence/case-condition-comparisons/cases/UIQUERY237_getkey_method_normal.json",
+      "syntax": [
+        "GETKEY PROBE237()",
+        "GETKEY PROBE237()"
+      ],
+      "members": [
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_getkey_method_normal/SEARCHBOUND01.ERB",
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_getkey_method_normal/emuera.config",
+        "evidence/case-condition-comparisons/cases/UIQUERY237_getkey_method_normal.json",
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_getkey_method_normal/native-01.log",
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_getkey_method_normal/historical-py-stdout.bin",
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_getkey_method_normal/historical-py-stderr.bin",
+        "evidence/uiquery237-foreground/objects/10aba64acc1502ae5526a9b5244fc921dd78ba7453526839d75d57b98660bd32.bin"
+      ]
+    },
+    "REQ2728": {
+      "case": "UIQUERY237_getkeytriggered_method_normal",
+      "record": "evidence/case-condition-comparisons/cases/UIQUERY237_getkeytriggered_method_normal.json",
+      "syntax": [
+        "GETKEYTRIGGERED PROBE237()",
+        "GETKEYTRIGGERED PROBE237()"
+      ],
+      "members": [
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_getkeytriggered_method_normal/SEARCHBOUND01.ERB",
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_getkeytriggered_method_normal/emuera.config",
+        "evidence/case-condition-comparisons/cases/UIQUERY237_getkeytriggered_method_normal.json",
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_getkeytriggered_method_normal/native-01.log",
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_getkeytriggered_method_normal/historical-py-stdout.bin",
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_getkeytriggered_method_normal/historical-py-stderr.bin",
+        "evidence/uiquery237-foreground/objects/6c490ee0bde5a7c85d138a5e138d9db3ff9b35665014388a8841ca251d0f8cf8.bin"
+      ]
+    },
+    "REQ2743": {
+      "case": "UIQUERY237_isactive_method_normal",
+      "record": "evidence/case-condition-comparisons/cases/UIQUERY237_isactive_method_normal.json",
+      "syntax": [
+        "ISACTIVE",
+        "ISACTIVE"
+      ],
+      "members": [
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_isactive_method_normal/SEARCHBOUND01.ERB",
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_isactive_method_normal/emuera.config",
+        "evidence/case-condition-comparisons/cases/UIQUERY237_isactive_method_normal.json",
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_isactive_method_normal/native-01.log",
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_isactive_method_normal/historical-py-stdout.bin",
+        "evidence/control-flow-input-originals-20261125/UIQUERY237_isactive_method_normal/historical-py-stderr.bin",
+        "evidence/uiquery237-foreground/objects/a8aa494a0a491a0088b576d393584a72c82523d62121efc84b4464d64c8877fb.bin"
+      ]
+    },
+    "REQ1418": {
+      "case": "CHARLOOKUPINVOKE_FINDLASTCHARAEXPR",
+      "record": "evidence/config-lookup-method-original-historical/index.json",
+      "fixture": "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-01/ERB/SEARCHBOUND01.ERB",
+      "conditions": [
+        {
+          "line": 85,
+          "invocation": "RESULT=FINDLASTCHARA(CFLAG:0:ZZH12X1(),ZZH12X2(),ZZH12X3(),ZZH12X4())",
+          "observation": "PRINTFORML LOOKUP12 INT={RESULT} STR=[%RESULTS%] COUNT={A} ORDER={B} CHARS={CHARANUM}"
+        },
+        {
+          "line": 97,
+          "invocation": "RESULT=FINDLASTCHARA(CFLAG:0:ZZH14X1(),ZZH14X2(),ZZH14X3(),ZZH14X4())",
+          "observation": "PRINTFORML LOOKUP14 INT={RESULT} STR=[%RESULTS%] COUNT={A} ORDER={B} CHARS={CHARANUM}"
+        },
+        {
+          "line": 109,
+          "invocation": "RESULT=FINDLASTCHARA(CFLAG:0:ZZH16X1(),ZZH16X2(),ZZH16X3(),ZZH16X4())",
+          "observation": "PRINTFORML LOOKUP16 INT={RESULT} STR=[%RESULTS%] COUNT={A} ORDER={B} CHARS={CHARANUM}"
+        },
+        {
+          "line": 121,
+          "invocation": "RESULT=FINDLASTCHARA(CFLAG:0:ZZH18X1(),ZZH18X2(),ZZH18X3(),ZZH18X4())",
+          "observation": "PRINTFORML LOOKUP18 INT={RESULT} STR=[%RESULTS%] COUNT={A} ORDER={B} CHARS={CHARANUM}"
+        },
+        {
+          "line": 133,
+          "invocation": "RESULT=FINDLASTCHARA(CFLAG:0:ZZH20X1(),ZZH20X2(),ZZH20X3(),ZZH20X4())",
+          "observation": "PRINTFORML LOOKUP20 INT={RESULT} STR=[%RESULTS%] COUNT={A} ORDER={B} CHARS={CHARANUM}"
+        }
+      ],
+      "native_logs": [
+        "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-01/emuera.log",
+        "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-02/emuera.log"
+      ],
+      "public": "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/py/.pyemuera/logs/emuera.log"
+    },
+    "REQ2233": {
+      "case": "CHARLOOKUPINVOKE_FINDLASTCHARACMD",
+      "record": "evidence/config-lookup-method-original-historical/index.json",
+      "fixture": "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-01/ERB/SEARCHBOUND01.ERB",
+      "conditions": [
+        {
+          "line": 91,
+          "invocation": "FINDLASTCHARA CFLAG:0:ZZH13X1(),ZZH13X2(),ZZH13X3(),ZZH13X4()",
+          "observation": "PRINTFORML LOOKUP13 INT={RESULT} STR=[%RESULTS%] COUNT={A} ORDER={B} CHARS={CHARANUM}"
+        },
+        {
+          "line": 103,
+          "invocation": "FINDLASTCHARA CFLAG:0:ZZH15X1(),ZZH15X2(),ZZH15X3(),ZZH15X4()",
+          "observation": "PRINTFORML LOOKUP15 INT={RESULT} STR=[%RESULTS%] COUNT={A} ORDER={B} CHARS={CHARANUM}"
+        },
+        {
+          "line": 115,
+          "invocation": "FINDLASTCHARA CFLAG:0:ZZH17X1(),ZZH17X2(),ZZH17X3(),ZZH17X4()",
+          "observation": "PRINTFORML LOOKUP17 INT={RESULT} STR=[%RESULTS%] COUNT={A} ORDER={B} CHARS={CHARANUM}"
+        },
+        {
+          "line": 127,
+          "invocation": "FINDLASTCHARA CFLAG:0:ZZH19X1(),ZZH19X2(),ZZH19X3(),ZZH19X4()",
+          "observation": "PRINTFORML LOOKUP19 INT={RESULT} STR=[%RESULTS%] COUNT={A} ORDER={B} CHARS={CHARANUM}"
+        },
+        {
+          "line": 139,
+          "invocation": "FINDLASTCHARA CFLAG:0:ZZH21X1(),ZZH21X2(),ZZH21X3(),ZZH21X4()",
+          "observation": "PRINTFORML LOOKUP21 INT={RESULT} STR=[%RESULTS%] COUNT={A} ORDER={B} CHARS={CHARANUM}"
+        }
+      ],
+      "native_logs": [
+        "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-01/emuera.log",
+        "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-02/emuera.log"
+      ],
+      "public": "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/py/.pyemuera/logs/emuera.log"
+    },
+    "REQ1413": {
+      "case": "FIND_BOUNDARY_NORMAL_20261115",
+      "inputs_and_logs": [
+        "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/ERB/SEARCHBOUND01.ERB",
+        "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/native-01/emuera.log",
+        "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/native-02/emuera.log",
+        "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/public-01/stdout.bin",
+        "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/public-01/stderr.bin"
+      ],
+      "conditions": [
+        {
+          "line": 13,
+          "invocation": "A=FINDCHARA(CFLAG:0,4,0,3)",
+          "observation": "PRINTFORML OBS_FINDCHARA_NUMERIC_HIT RET={A} RESULT={RESULT} RESULTS=[%RESULTS%]"
+        },
+        {
+          "line": 20,
+          "invocation": "A=FINDCHARA(CFLAG:0,99,0,3)",
+          "observation": "PRINTFORML OBS_FINDCHARA_NUMERIC_ABSENT RET={A} RESULT={RESULT} RESULTS=[%RESULTS%]"
+        },
+        {
+          "line": 27,
+          "invocation": "A=FINDCHARA(CFLAG:0,4,1,1)",
+          "observation": "PRINTFORML OBS_FINDCHARA_NUMERIC_EMPTY RET={A} RESULT={RESULT} RESULTS=[%RESULTS%]"
+        },
+        {
+          "line": 34,
+          "invocation": "A=FINDCHARA(CFLAG:0,4,2,1)",
+          "observation": "PRINTFORML OBS_FINDCHARA_NUMERIC_REVERSE RET={A} RESULT={RESULT} RESULTS=[%RESULTS%]"
+        },
+        {
+          "line": 41,
+          "invocation": "A=FINDCHARA(NAME,\"NAME10\",0,3)",
+          "observation": "PRINTFORML OBS_FINDCHARA_NAME_HIT RET={A} RESULT={RESULT} RESULTS=[%RESULTS%]"
+        },
+        {
+          "line": 48,
+          "invocation": "A=FINDCHARA(NAME,\"NAME20\",0,3)",
+          "observation": "PRINTFORML OBS_FINDCHARA_NAME_MIDDLE RET={A} RESULT={RESULT} RESULTS=[%RESULTS%]"
+        },
+        {
+          "line": 55,
+          "invocation": "A=FINDCHARA(NAME,\"ABSENT_NAME\",0,3)",
+          "observation": "PRINTFORML OBS_FINDCHARA_NAME_ABSENT RET={A} RESULT={RESULT} RESULTS=[%RESULTS%]"
+        }
+      ]
+    },
+    "REQ1783": {
+      "case": "SRCORDER01",
+      "fixture": {
+        "path": "evidence/priority-order-savevar-run-inputs-169/SRCORDER01/ERB/SRCORDER01.ERB",
+        "sha256": "9e5748a246d4b9c8239454dafc823adcdb4acd79e28f000a5ee875e50ad281d6",
+        "bytes": 220,
+        "encoding": "utf-8-sig",
+        "selected_lines": [
+          {
+            "line": 2,
+            "text": "A=0"
+          },
+          {
+            "line": 3,
+            "text": "B=STRCOUNT(ZZ_TEXT(),ZZ_PATTERN())"
+          },
+          {
+            "line": 5,
+            "text": "OUTPUTLOG"
+          },
+          {
+            "line": 10,
+            "text": "#FUNCTIONS"
+          },
+          {
+            "line": 14,
+            "text": "#FUNCTIONS"
+          }
+        ]
+      },
+      "native_saved_output": {
+        "path": "evidence/regex-order-five/SRCORDER01/native.log",
+        "sha256": "1a6e9eae5c517dddf16937f1825ece9d6c78fb6561f3d5a5c501df786d50194c",
+        "bytes": 72,
+        "encoding": "utf-16",
+        "selected_lines": [
+          {
+            "line": 1,
+            "text": "Now Loading..."
+          },
+          {
+            "line": 2,
+            "text": "RESULT=2,ORDER=21"
+          }
+        ]
+      },
+      "public_cli_saved_output": {
+        "path": "evidence/regex-order-five/SRCORDER01/pyemuera.stdout",
+        "sha256": "d73d81ed7212d54b0b44354cdf4fd1017ae577a4257e809f627f5f033b99f1b3",
+        "bytes": 118,
+        "encoding": "utf-8-sig",
+        "selected_lines": [
+          {
+            "line": 1,
+            "text": "Now Loading..."
+          },
+          {
+            "line": 2,
+            "text": "RESULT=2,ORDER=12"
+          },
+          {
+            "line": 4,
+            "text": "DONE"
+          }
+        ]
+      }
+    }
+  },
+  "asset_sha256": {
+    "evidence/case-condition-comparisons/cases/TEXTIO_PARENT_NORMAL_SAVETEXT_EXPR_20261116.json": "cb5843fa827c74dd0d341f0ada5182136ee65adfbedf463cb86d45e2fecee4a7",
+    "evidence/textio-gate-readback-historical/ERB/TEXTIO.ERB": "a66fb0b303e9ae42f0eee3a8a38e6f240b983dba24f4a5197cde9a23af1f7ef5",
+    "evidence/textio-gate-readback-historical/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/textio-gate-readback-historical/native-01/emuera.log": "724b526dd91cc3515cbcfc163167d7d58837a024a0b130de784bf4e210f7a327",
+    "evidence/textio-gate-readback-historical/native-01/txt07.txt": "3c3d758dba3e30091e3aa6aa0491c96fb38a39d239a7d53c5a47f2cb169650d5",
+    "evidence/textio-gate-readback-historical/native-02/emuera.log": "724b526dd91cc3515cbcfc163167d7d58837a024a0b130de784bf4e210f7a327",
+    "evidence/textio-gate-readback-historical/native-02/txt07.txt": "3c3d758dba3e30091e3aa6aa0491c96fb38a39d239a7d53c5a47f2cb169650d5",
+    "evidence/case-condition-comparisons/streams/d9a1e37e9e8c4046bec225c1ee7c3d1bc21f8363f33dbc682ffc2c3aa49743c1.bin": "d9a1e37e9e8c4046bec225c1ee7c3d1bc21f8363f33dbc682ffc2c3aa49743c1",
+    "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+    "evidence/case-condition-comparisons/streams/53b42b58ed71e1be663bbfbf076f0d72fe628efdae7b3bd8f60ce1e62afc1f85.bin": "53b42b58ed71e1be663bbfbf076f0d72fe628efdae7b3bd8f60ce1e62afc1f85",
+    "evidence/case-condition-comparisons/streams/3c3d758dba3e30091e3aa6aa0491c96fb38a39d239a7d53c5a47f2cb169650d5.bin": "3c3d758dba3e30091e3aa6aa0491c96fb38a39d239a7d53c5a47f2cb169650d5",
+    "evidence/case-condition-comparisons/cases/TEXTIO_PARENT_NORMAL_SAVETEXT_CMD_20261116.json": "6c7b00bc5deac03f625fbcc9cdf7d88ea992698127083cecb2cb3ca61338755a",
+    "evidence/observed-boundary-original-historical/index.json": "ba9576f78807e4cfbe8a6f39dada79c2382d71c8f64175cc7843f000fc04883f",
+    "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/observed-boundary-original-historical/inputs/9073fca1146acd6eecb3edcc7bc7989bc29b80effe80b8bb4ba4551e96ce68ed/MAIN.ERB": "9073fca1146acd6eecb3edcc7bc7989bc29b80effe80b8bb4ba4551e96ce68ed",
+    "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_ROUTING_RADICES_SAFE_MIN_20261116_20261116/0/native.log": "01429516de40ecac361d389ecad4d8c741044015d738453dba1d47e9bd42c0fa",
+    "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_ROUTING_RADICES_SAFE_MIN_20261116_20261116/0/stdout.bin": "9d54acf48c54690aceaaec16a0cff5265aec935dc9d09bb10ad6e051acb2e0d8",
+    "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_ROUTING_RADICES_SAFE_MIN_20261116_20261116/0/stderr.bin": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+    "evidence/charquery226-01-original-historical/shared/outputs/Emuera/native-01/emuera.log": "005cbce8e5a7d3cc79390d014e1ee1afb33da951a02d4e072084ad226516700c",
+    "evidence/charquery226-01-original-historical/shared/outputs/Emuera/native-02/emuera.log": "005cbce8e5a7d3cc79390d014e1ee1afb33da951a02d4e072084ad226516700c",
+    "evidence/charquery226-01-original-historical/shared/inputs/ERB/SEARCHBOUND01.ERB": "3066cd62eb5ee053c6a26e36abb8e87deb769c924fe194a80dcb9e53adfdcf60",
+    "evidence/charquery226-01-original-historical/shared/inputs/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/charquery226-01-original-historical/shared/inputs/csv/CHARA0.CSV": "ef39075ccf3e23b154d829e93d8f3974aa056b631e4d0adb829a470a0201f849",
+    "evidence/charquery226-01-original-historical/shared/inputs/csv/CHARA10.CSV": "919a2a05731f99155e45b6212f4ac13c1b7fc721b2acc3725eea85f01a73430f",
+    "evidence/charquery226-01-original-historical/shared/inputs/csv/CHARA20.CSV": "e6ed3e246c890d17a4cfd6b5ef10c2c959a06bd2ea153cd9c657e52ec62e0074",
+    "evidence/charquery226-01-original-historical/shared/outputs/PyEmuera/verified.stdout.bin": "b8a00c0b1cbb9acea7b95916454762f148fd68f5d07aeaed3bde61bdf13afaae",
+    "evidence/charquery226-01-original-historical/shared/outputs/PyEmuera/verified.stderr.bin": "fff07a00a015abd527c3801b0ead1920bac6c547479f6905979498ce4a77dcf8",
+    "evidence/case-condition-comparisons/cases/CHARQUERY226_01.json": "ffd59203b6f6b3b6073a0cf2c83528c100e4ac30720b8c495890eed0ed998f9f",
+    "evidence/case-condition-comparisons/cases/CHARQUERY226_03.json": "9cc63e39d46d66671326aa61f1291a3377990791d90cbf131181b93b1f899ef4",
+    "evidence/case-condition-comparisons/cases/CHARQUERY226_04.json": "38e2780222b0efeaaca090deec3b018a8f041fa459ac35e1a725f7fc1d6246e1",
+    "evidence/case-condition-comparisons/cases/CHARQUERY226_05.json": "245fd4b3f55c28cc10b12d0bf58c5b007b4434d64ace1da0ca3e75f3dabc1644",
+    "evidence/case-condition-comparisons/cases/CHARQUERY226_11.json": "0c87f5045ff7278c88b82112e7f6962ca0a4fa86346ed1153923a0c8c58b288e",
+    "evidence/case-condition-comparisons/cases/CHARQUERY226_02.json": "8c636686979507ddbfaa75204131bee44910d1ce2853962c802586598b187a4d",
+    "evidence/case-condition-comparisons/cases/CHARQUERY226_06.json": "61860693140270d0fb5585f2eaa18d48c6c3e56af63647cc59a5f1f8ce111239",
+    "evidence/case-condition-comparisons/cases/CHARQUERY226_07.json": "57410e184d86ab7291fcac5885fb2cc2c6323e9d6d204543324bdd5595c5fb91",
+    "evidence/case-condition-comparisons/cases/CHARQUERY226_08.json": "a060bf938303f06871fd95b186e9914813df1f72eab49417d519bf673e9e689f",
+    "evidence/case-condition-comparisons/cases/CHARQUERY226_09.json": "17b230de87a6b6d949dd34262a3a3577cb321ff63981150ef14053070d625ed5",
+    "evidence/case-condition-comparisons/cases/CHARQUERY226_10.json": "f9136a4b625f9d4f50b1073fce70565844fcdf409d264f54784ba85382387eb3",
+    "evidence/font-client-223-originals-20261113/font-expression/fixture/ERB/SEARCHBOUND01.ERB": "56f640914ad099aebd65cba6fb556ef9352b7d34ce6f6588ef82579f97ccb4e0",
+    "evidence/font-client-223-originals-20261113/font-expression/fixture/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/case-condition-comparisons/cases/FONTCLIENT223_font-expression.json": "8be362a3823582d018447b60fa469b7e78191a995e339329f658c1856a87d3d4",
+    "evidence/font-client-223-originals-20261113/font-expression/native.log": "90fa0f183bcffb48efd18b6f117f27985e16a30b2287984f60ce579a294c91e6",
+    "evidence/font-client-223-originals-20261113/font-expression/public.stdout.bin": "8f3e44f179d22f7e1ffb9a0fa2d5467bc787cc0b252f6fc71684728990aa13d7",
+    "evidence/font-client-223-originals-20261113/font-expression/public.stderr.bin": "7cca3298986011a3c688162a91a2ef4b61df2187d89a9464ad6393c72f04689b",
+    "evidence/case-condition-comparisons/streams/ae9128f41c18bcc587cf0537045e9b3cae7cd3c2a16b912c5c66281537c7efac.bin": "ae9128f41c18bcc587cf0537045e9b3cae7cd3c2a16b912c5c66281537c7efac",
+    "evidence/font-client-223-originals-20261113/font-command/fixture/ERB/SEARCHBOUND01.ERB": "112e4a51bdc0f93b5203892fec87c1dcfb67606b2ccccfd18d8bccf95d90b1c6",
+    "evidence/font-client-223-originals-20261113/font-command/fixture/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/case-condition-comparisons/cases/FONTCLIENT223_font-command.json": "e428df363463e6055014ffc339449d72d39c1dc5d7e4ccace81e0e9f23b416d8",
+    "evidence/font-client-223-originals-20261113/font-command/native.log": "f92a52d6617877f3ba0f72238f83da5f662f0b2c0b54c1b57b4cf06e8647907f",
+    "evidence/font-client-223-originals-20261113/font-command/public.stdout.bin": "f96a5343bc4369d51aaaae04f5057de77f3b81ee44e2872bbeb7639647c65ba0",
+    "evidence/font-client-223-originals-20261113/font-command/public.stderr.bin": "7cca3298986011a3c688162a91a2ef4b61df2187d89a9464ad6393c72f04689b",
+    "evidence/case-condition-comparisons/streams/26ef6024fec16995e02e852de9f1aa9aa373fbcf6bcb82dafd16277cb862aed5.bin": "26ef6024fec16995e02e852de9f1aa9aa373fbcf6bcb82dafd16277cb862aed5",
+    "evidence/fontclient223-expressions-originals/client-expression/ERB/SEARCHBOUND01.ERB": "f26b75085187e0ceb5d0438b7f4bf8f0e5351b8c1635a3c5197e6b04a99602e3",
+    "evidence/fontclient223-expressions-originals/client-expression/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/case-condition-comparisons/cases/FONTCLIENT223_client-expression.json": "f8eb895d66997ceb4f77971aa4bcca1b023ebd5edecb4dc12777dcacc48c69f2",
+    "evidence/fontclient223-expressions-originals/client-expression/native-01.log": "14aade38b3a061fabc3280ff283f734e26394cb470b4df4daecfc3aebe801956",
+    "evidence/fontclient223-expressions-originals/client-expression/native-02.log": "14aade38b3a061fabc3280ff283f734e26394cb470b4df4daecfc3aebe801956",
+    "evidence/fontclient223-expressions-originals/client-expression/public-stdout.bin": "896788239b06019e409d8efaba18d4b99d188e19cbffa75cabbcafc55d9d968e",
+    "evidence/fontclient223-expressions-originals/client-expression/public-stderr.bin": "567c51fe3b736b778bcac03b9a19dc5edcde7725b0e61c4eae5f2b823b307d9a",
+    "evidence/fontclient223-expressions-originals/height-expression/ERB/SEARCHBOUND01.ERB": "ebe53e08a91021e73b90a60cebda1b5a642d15b8710e2c33e17b56e2fd1d52c0",
+    "evidence/fontclient223-expressions-originals/height-expression/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/case-condition-comparisons/cases/FONTCLIENT223_height-expression.json": "06f8be67cc01f63738aeae41630eae305e90ef3957e9db72c0544c2d6547ab1a",
+    "evidence/fontclient223-expressions-originals/height-expression/native-01.log": "581a9e24eb5801e83cb15ac8f6939afe7cab4b719d607b46a77aa4339969de3d",
+    "evidence/fontclient223-expressions-originals/height-expression/native-02.log": "581a9e24eb5801e83cb15ac8f6939afe7cab4b719d607b46a77aa4339969de3d",
+    "evidence/fontclient223-expressions-originals/height-expression/public-stdout.bin": "635fcd0db65bc10b2e2fc769857dc300464b5cf834f1811e21b72200697a4cb8",
+    "evidence/fontclient223-expressions-originals/height-expression/public-stderr.bin": "567c51fe3b736b778bcac03b9a19dc5edcde7725b0e61c4eae5f2b823b307d9a",
+    "evidence/font-client-223-originals-20261113/client-command/fixture/ERB/SEARCHBOUND01.ERB": "d08163febc5e3f4aa532cf5744a9fb31b9de219c56478f4614c29c5953f4c8d4",
+    "evidence/font-client-223-originals-20261113/client-command/fixture/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/case-condition-comparisons/cases/FONTCLIENT223_client-command.json": "1042186fe7e3fcb28aa7aed2c1d5f338335f3311dce9c6cc98e32b77d1d29c08",
+    "evidence/font-client-223-originals-20261113/client-command/native.log": "289d98021d0c2c042234bf44d848dc6584b3b163995a37e81eab02a9a799c525",
+    "evidence/font-client-223-originals-20261113/client-command/public.stdout.bin": "e28073ceb936c506121fca021f6e4d6d7440c9c40ff5734c2ccabb3c87653bcd",
+    "evidence/font-client-223-originals-20261113/client-command/public.stderr.bin": "80e741ea4fc0a3f6d07435ab2910533271b4e38d5627b55bddceec4981e3b9e4",
+    "evidence/font-client-223-originals-20261113/height-command/fixture/ERB/SEARCHBOUND01.ERB": "1bab9566d0418828b77e812e837ae1b75efc31ca21a297d11127fb5588c7fbf7",
+    "evidence/font-client-223-originals-20261113/height-command/fixture/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/case-condition-comparisons/cases/FONTCLIENT223_height-command.json": "025424dec7adfddc14e83522a29ff63197345da3ede0bb68e1b19a69ec2ec8a3",
+    "evidence/font-client-223-originals-20261113/height-command/native.log": "8e46f5cac6a887caf23c9cb2250f4b1ca24df93d97775db31f64ed3476f72426",
+    "evidence/font-client-223-originals-20261113/height-command/public.stdout.bin": "723fc4863436c3d4b5ad266366505083bc979b124642b344e79a9a51317d076d",
+    "evidence/font-client-223-originals-20261113/height-command/public.stderr.bin": "80e741ea4fc0a3f6d07435ab2910533271b4e38d5627b55bddceec4981e3b9e4",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_getkey_method_normal/SEARCHBOUND01.ERB": "cc677a54d272aeaedd91a30ea61a5d5ca4c62c226d4f2d4fb053d4a1235bcedc",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_getkey_method_normal/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/case-condition-comparisons/cases/UIQUERY237_getkey_method_normal.json": "cbb25feebdef7657e900cb6c7350e8a77023f5d70047aaa205f0277399cc3c51",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_getkey_method_normal/native-01.log": "df5b2fa5fc395c4707b1e5592dd6b23bca793043f1e9f6273ae87a5230b81f4b",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_getkey_method_normal/historical-py-stdout.bin": "4388e0809575295e032632ac9c7f38828cc32e307605aa4d77fb37c29e91d20a",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_getkey_method_normal/historical-py-stderr.bin": "94c6b777f74ee96d4839e526b4123b17fed53d41240037fc418fe2b1bea83720",
+    "evidence/uiquery237-foreground/objects/10aba64acc1502ae5526a9b5244fc921dd78ba7453526839d75d57b98660bd32.bin": "10aba64acc1502ae5526a9b5244fc921dd78ba7453526839d75d57b98660bd32",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_getkeytriggered_method_normal/SEARCHBOUND01.ERB": "c670acc2410ebeadc8ce410c3535abec591ccee6974e4387b85f03a6a6ac9f67",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_getkeytriggered_method_normal/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/case-condition-comparisons/cases/UIQUERY237_getkeytriggered_method_normal.json": "2f3de99ca9e375c053985971c64eaf802bbe2b8ec356be65f071ec60c0df03dc",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_getkeytriggered_method_normal/native-01.log": "a083b9cff97d907a3a99e2a2c59dc4c5dc06db7d254db49ec8dd7206af18b35c",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_getkeytriggered_method_normal/historical-py-stdout.bin": "32367e7ca6be70a691ae0960cad52a18e4cf9476ceac1592c4895c163269d247",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_getkeytriggered_method_normal/historical-py-stderr.bin": "94c6b777f74ee96d4839e526b4123b17fed53d41240037fc418fe2b1bea83720",
+    "evidence/uiquery237-foreground/objects/6c490ee0bde5a7c85d138a5e138d9db3ff9b35665014388a8841ca251d0f8cf8.bin": "6c490ee0bde5a7c85d138a5e138d9db3ff9b35665014388a8841ca251d0f8cf8",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_isactive_method_normal/SEARCHBOUND01.ERB": "3bfee4842ec6f4cb60668e41fa9a306135f90535a12912c966b4ebeda4395b31",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_isactive_method_normal/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/case-condition-comparisons/cases/UIQUERY237_isactive_method_normal.json": "d6e5267a49f7db38d4697c7a2eb3b5eaa947e7480008b969a5ec8bef928753e5",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_isactive_method_normal/native-01.log": "4c5a06f0694d5d1c1528dfcb059d3d58dc5f7e5e8bf9df1ba2261848ea3b0d34",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_isactive_method_normal/historical-py-stdout.bin": "8e68f8dbfac0e3e7c3903275a9b8531efda0887810331739179a2b797a1dfb53",
+    "evidence/control-flow-input-originals-20261125/UIQUERY237_isactive_method_normal/historical-py-stderr.bin": "94c6b777f74ee96d4839e526b4123b17fed53d41240037fc418fe2b1bea83720",
+    "evidence/uiquery237-foreground/objects/a8aa494a0a491a0088b576d393584a72c82523d62121efc84b4464d64c8877fb.bin": "a8aa494a0a491a0088b576d393584a72c82523d62121efc84b4464d64c8877fb",
+    "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-01/emuera.log": "5ea935e8544d67b39c9cd31e805d1a877cd4d8ab9b1a0cc98e825e2345174f00",
+    "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-02/emuera.log": "5ea935e8544d67b39c9cd31e805d1a877cd4d8ab9b1a0cc98e825e2345174f00",
+    "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/py/.pyemuera/logs/emuera.log": "d0387ec721e01e1edf3c16c9428964cb0a8062b561bcd9c242ee9a70b399e47f",
+    "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-01/ERB/SEARCHBOUND01.ERB": "a4e53e30e47e131f95fcab53c98a1d09069699e201ce4a4b48c3d521d533c705",
+    "evidence/config-lookup-method-original-historical/index.json": "dcb623659f8fc6c35067eda6f07cb4f4cdcb61921ea2f34cd858c82710fae302",
+    "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/ERB/SEARCHBOUND01.ERB": "af5206195485f22697442a2cb7f9e9ed37aab05bf63042f1f9a87b2b4937d2b2",
+    "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/native-01/emuera.log": "4fb92207b261f8cb7fdd0ecc69616487d00568c06946c1e30568669cf4bc51c9",
+    "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/native-02/emuera.log": "4fb92207b261f8cb7fdd0ecc69616487d00568c06946c1e30568669cf4bc51c9",
+    "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/public-01/stdout.bin": "2452c9bfc023e16f4a72ca728e3708cb5caf112c56d6e0f0d19850bff3938283",
+    "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/public-01/stderr.bin": "1c4e79fd6128a97487e86be83fa6518d67bc42b65f801b9211c3190807db677b",
+    "evidence/priority-order-savevar-run-inputs-169/SRCORDER01/ERB/SRCORDER01.ERB": "9e5748a246d4b9c8239454dafc823adcdb4acd79e28f000a5ee875e50ad281d6",
+    "evidence/regex-order-five/SRCORDER01/native.log": "1a6e9eae5c517dddf16937f1825ece9d6c78fb6561f3d5a5c501df786d50194c",
+    "evidence/regex-order-five/SRCORDER01/pyemuera.stdout": "d73d81ed7212d54b0b44354cdf4fd1017ae577a4257e809f627f5f033b99f1b3"
+  }
+}

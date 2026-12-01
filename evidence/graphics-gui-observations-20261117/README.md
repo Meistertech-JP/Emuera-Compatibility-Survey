@@ -1,5 +1,7 @@
 # Native Emuera GUI: saved finite observations
 
+[Image button and animation replays](../graphics-interaction-20261126/README.md). See the later runs using the same fixtures and configuration.
+
 [日本語](README.ja.md) · [Machine-readable index](cases.json)
 
 These nine Native-only saved conditions use fixtures distinct from the earlier 38 cases; their configuration file is shared. They do not change those case verdicts, establish PyEmuera agreement, or prove complete functionality. The table links each ERB, configuration, UTF-16 Native history, and image crops. Neither the engine nor the original ZIP is included.

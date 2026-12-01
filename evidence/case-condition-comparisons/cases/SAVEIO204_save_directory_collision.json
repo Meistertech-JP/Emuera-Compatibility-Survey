@@ -1,0 +1,147 @@
+{
+  "case_id": "SAVEIO204_save_directory_collision",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "50837c5566c339b8b040b6d3176269b00fa33a94f91b9e1b95325f86fc5b8e27"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Compare the appropriate save/load diagnostic, reached markers and stopping line under the archived fault conditions. Native natural exit was not observed.",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "SAVEDATA命令によるセーブ中に予期しないエラーが発生しました",
+      "AFTER"
+    ],
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/saveio-faults-original-historical/inputs/f686b004162125aaa8af1752c30f549afce1c0d5b284a2146c5d512eef3920ff/SEARCHBOUND01.ERB",
+        "sha256": "f686b004162125aaa8af1752c30f549afce1c0d5b284a2146c5d512eef3920ff"
+      },
+      "emuera.config": {
+        "path": "evidence/saveio-faults-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native-01/initial-filesystem-fault.json": {
+        "path": "evidence/saveio-faults-original-historical/inputs/c1717aaa7169bf6b8a525cb0fb092bd761b8ccc232ac81759447d0644e02f648/initial-filesystem-fault.json",
+        "sha256": "c1717aaa7169bf6b8a525cb0fb092bd761b8ccc232ac81759447d0644e02f648"
+      },
+      "native-02/initial-filesystem-fault.json": {
+        "path": "evidence/saveio-faults-original-historical/inputs/c1717aaa7169bf6b8a525cb0fb092bd761b8ccc232ac81759447d0644e02f648/initial-filesystem-fault.json",
+        "sha256": "c1717aaa7169bf6b8a525cb0fb092bd761b8ccc232ac81759447d0644e02f648"
+      },
+      "py/initial-filesystem-fault.json": {
+        "path": "evidence/saveio-faults-original-historical/inputs/bc9018fc55dfad8a6a54b1b946054eefc010c1b3e98e5a5db3477ae55527f836/initial-filesystem-fault.json",
+        "sha256": "bc9018fc55dfad8a6a54b1b946054eefc010c1b3e98e5a5db3477ae55527f836"
+      }
+    },
+    "archived_outputs": {
+      "native-01/emuera.log": {
+        "path": "evidence/saveio-faults-original-historical/SAVEIO204_save_directory_collision/native-01/emuera.log",
+        "sha256": "70a627fbcd431b6e4a1259dddbba119714e4c9b4e94e6d70595433ce13696897",
+        "encoding": "utf-16"
+      },
+      "native-02/emuera.log": {
+        "path": "evidence/saveio-faults-original-historical/SAVEIO204_save_directory_collision/native-02/emuera.log",
+        "sha256": "70a627fbcd431b6e4a1259dddbba119714e4c9b4e94e6d70595433ce13696897",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/saveio-faults-original-historical/SAVEIO204_save_directory_collision/stdout.bin",
+        "sha256": "5b7538dba5513b16e88f14f01ff2649c3cd1c1ee3e58f18db3bde1b465fd1d55",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/saveio-faults-original-historical/SAVEIO204_save_directory_collision/stderr.bin",
+        "sha256": "ac34d84983adf703eb16515299509eebc8d48739935670cd881e4d8bba63b489",
+        "encoding": "cp932"
+      },
+      "pyemuera-emuera.log": {
+        "path": "evidence/saveio-faults-original-historical/SAVEIO204_save_directory_collision/pyemuera-emuera.log",
+        "sha256": "17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9",
+        "encoding": "utf-16"
+      }
+    },
+    "original_setup": {
+      "kind": "directory_at_slot_path",
+      "engine_relative_slot_path": ".pyemuera/saves/3.json",
+      "initial_exists": true,
+      "initial_type": "directory"
+    },
+    "source_index": {
+      "path": "evidence/saveio-faults-original-historical/index.json",
+      "sha256": "5f656341f2732003177dc4df64cca699a010cd196e86c5c0208f9a1aa414f554"
+    },
+    "replay_inputs": {
+      "paths": [
+        "ERB/SEARCHBOUND01.ERB",
+        "emuera.config"
+      ],
+      "python_flags": [],
+      "arguments": [
+        "--debug",
+        "."
+      ],
+      "stdin_hex": "",
+      "initial_empty_directories": [
+        ".pyemuera/saves/3.json"
+      ]
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_matches_native": false,
+        "before": true,
+        "after": false,
+        "slot_state_after": "empty_directory",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5b7538dba5513b16e88f14f01ff2649c3cd1c1ee3e58f18db3bde1b465fd1d55.bin",
+            "sha256": "5b7538dba5513b16e88f14f01ff2649c3cd1c1ee3e58f18db3bde1b465fd1d55",
+            "size": 82
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ac34d84983adf703eb16515299509eebc8d48739935670cd881e4d8bba63b489.bin",
+            "sha256": "ac34d84983adf703eb16515299509eebc8d48739935670cd881e4d8bba63b489",
+            "size": 297
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9.bin",
+            "sha256": "17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9",
+            "size": 50
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "selected_matches_native": true,
+        "before": true,
+        "after": true,
+        "slot_state_after": "empty_directory",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/1fc8b3f319cc7d2dec5c6d00f00f0fc1cbee1b3489994de0fb2dcd6f5a184a21.bin",
+            "sha256": "1fc8b3f319cc7d2dec5c6d00f00f0fc1cbee1b3489994de0fb2dcd6f5a184a21",
+            "size": 147
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/be1fab737eefa2d405b9ee548a683869b11b20a495bf33a15cd989e59801f80c.bin",
+            "sha256": "be1fab737eefa2d405b9ee548a683869b11b20a495bf33a15cd989e59801f80c",
+            "size": 189
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/eef96befc443c4ea7d1a700e9585bbd153df5317e39038a612180a92de240b89.bin",
+            "sha256": "eef96befc443c4ea7d1a700e9585bbd153df5317e39038a612180a92de240b89",
+            "size": 128
+          }
+        }
+      }
+    }
+  }
+}

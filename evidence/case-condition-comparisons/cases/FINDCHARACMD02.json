@@ -1,0 +1,127 @@
+{
+  "case_id": "FINDCHARACMD02",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "a1339305bd32f95166d3eec14fe218d91ba427004bd8c2826fca2b44560e3c61"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/phase2-crop-replay-inputs/FINDCHARACMD02/ERB/MAIN.ERB",
+        "sha256": "4ddce38b5faee403ffb14cdbc166bb0d01f54d166301b284499e00c768796c31",
+        "role": "historical_case_fixture"
+      },
+      "input-tape.txt": {
+        "path": "evidence/phase2-crop-replay-inputs/FINDCHARACMD02/input-tape.txt",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "role": "historical_input_tape"
+      },
+      "emuera.config": {
+        "path": "evidence/c2-native-order-phase2-194/FINDCHARACMD02/Native/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "saved Native configuration"
+      }
+    },
+    "options": [
+      ".",
+      "--wait",
+      "--inputs",
+      "input-tape.txt"
+    ],
+    "stdin_hex": "",
+    "archived_outputs": {
+      "native-output-region.png": {
+        "path": "evidence/phase2-crop-comparisons/FINDCHARACMD02/native-output-region.png",
+        "sha256": "224d41477ebe788b1cb1992cf4f9f025430d5399e26b9617137f85beb6290e75",
+        "encoding": null
+      },
+      "pyemuera-stdout.bin": {
+        "path": "evidence/phase2-crop-comparisons/FINDCHARACMD02/pyemuera-stdout.bin",
+        "sha256": "2bb463a9d1e1d94812cebe6216b5378d99ded6462c5baae39d08fa1e0348591a",
+        "encoding": "utf-8-sig"
+      }
+    },
+    "recorded_native_observation_scope": "Native initial output crop and Py stdout both show post-call marker; return value is discarded and not compared.",
+    "cross_index_provenance": {
+      "basis": "same archived PyEmuera receipt and exact stdout member pin",
+      "verified_same_cli_run": true,
+      "checks": {
+        "same_archived_cli_receipt": true,
+        "same_cli_engine": true,
+        "same_cli_exit": true,
+        "same_stdout_sha256": true,
+        "same_stdout_path": true
+      },
+      "input_index_receipt_sha256": "ac18621da15d21194754c9a22508f6b708edec5050fe0e9b62382ea003183568",
+      "output_index_receipt_sha256": "ac18621da15d21194754c9a22508f6b708edec5050fe0e9b62382ea003183568",
+      "input_index_stdout": {
+        "path": "evidence/phase2-crop-comparisons/FINDCHARACMD02/pyemuera-stdout.bin",
+        "sha256": "2bb463a9d1e1d94812cebe6216b5378d99ded6462c5baae39d08fa1e0348591a"
+      },
+      "output_index_stdout": {
+        "path": "evidence/phase2-crop-comparisons/FINDCHARACMD02/pyemuera-stdout.bin",
+        "sha256": "2bb463a9d1e1d94812cebe6216b5378d99ded6462c5baae39d08fa1e0348591a",
+        "encoding": "utf-8-sig"
+      }
+    },
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "checks": {
+          "expected_exit_code": true,
+          "archived_stdout_byte_equal": true,
+          "stderr_matches_input_index": true,
+          "stderr_matches_output_index": null
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2bb463a9d1e1d94812cebe6216b5378d99ded6462c5baae39d08fa1e0348591a.bin",
+            "sha256": "2bb463a9d1e1d94812cebe6216b5378d99ded6462c5baae39d08fa1e0348591a",
+            "size": 44
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "checks": {
+          "expected_exit_code": true,
+          "archived_stdout_byte_equal": true,
+          "stderr_matches_input_index": true,
+          "stderr_matches_output_index": null
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2bb463a9d1e1d94812cebe6216b5378d99ded6462c5baae39d08fa1e0348591a.bin",
+            "sha256": "2bb463a9d1e1d94812cebe6216b5378d99ded6462c5baae39d08fa1e0348591a",
+            "size": 44
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        },
+        "decoded_stderr": []
+      }
+    },
+    "native_crop_observation": {
+      "visible_lines": [
+        "Now Loading...",
+        "AFTER_FINDCHARA_COMMAND"
+      ],
+      "return_value_observed": false
+    },
+    "native_natural_exit_observed": false,
+    "scope": "Replays the recovered CLI fixture and stdin tape. Compares the visible Native crop. The ignored method return value and the Native process exit remain unobserved."
+  }
+}

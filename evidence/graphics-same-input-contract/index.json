@@ -1,0 +1,3369 @@
+{
+  "cases": {
+    "GMUTATE231_gclear-expr-missing-invalid-color": {
+      "status": "argument_diagnostic_matches",
+      "native_history_sha256": "e79c6366645b066b6035249e69ff0eeeb1dc71eb5482bdf3fb8d4876eda30bcb",
+      "candidate_stdout_sha256": "ad8b1c905f9d2f4c93d728194e60c568db6330df7f908dd5d4c5f844968e40c1",
+      "candidate_stderr_sha256": "82d67d02fa333d1fafcc3fcd86486b5b1c21362d5b97a44cfa5ad88188b4c0d7",
+      "selected": [
+        "ERB/GRAPHICS231.ERB:4: E_ARGUMENT: GCLEAR関数:ColorARGB引数に不適切な値(0x100000000)が指定されました"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS231.ERB:4: E_FUNCTION: Unknown function @GCLEAR",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/25ffa72d95ae96076b0914df3093b5b2b3ed597ed3cdbba3f78733dfdf5beffd.bin",
+          "sha256": "25ffa72d95ae96076b0914df3093b5b2b3ed597ed3cdbba3f78733dfdf5beffd",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS231.ERB",
+          "bytes": 143
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/e79c6366645b066b6035249e69ff0eeeb1dc71eb5482bdf3fb8d4876eda30bcb.bin",
+          "size": 558,
+          "sha256": "e79c6366645b066b6035249e69ff0eeeb1dc71eb5482bdf3fb8d4876eda30bcb",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 558
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/dd8f3f28b38084dc50fc313e5de02270c221ac68976ed49f0ff542ac3a7a8570.bin",
+          "size": 116,
+          "sha256": "dd8f3f28b38084dc50fc313e5de02270c221ac68976ed49f0ff542ac3a7a8570",
+          "role": "public-01 history",
+          "label": "public-01 history",
+          "bytes": 116
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/ad8b1c905f9d2f4c93d728194e60c568db6330df7f908dd5d4c5f844968e40c1.bin",
+          "size": 115,
+          "sha256": "ad8b1c905f9d2f4c93d728194e60c568db6330df7f908dd5d4c5f844968e40c1",
+          "role": "public-01 stdout",
+          "label": "public-01 stdout",
+          "bytes": 115
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/7318cb5c45a7fd5ea9ca35e82b21314f4f124e690ee9abd3af4caf743caf208c.bin",
+          "size": 213,
+          "sha256": "7318cb5c45a7fd5ea9ca35e82b21314f4f124e690ee9abd3af4caf743caf208c",
+          "role": "public-01 stderr",
+          "label": "public-01 stderr",
+          "bytes": 213
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/51f89f32c238e0381bceff8dcb4a10f551c98fb7e4c87523da118980892c8498.bin",
+          "size": 127,
+          "sha256": "51f89f32c238e0381bceff8dcb4a10f551c98fb7e4c87523da118980892c8498",
+          "role": "public-01 outputlog",
+          "label": "public-01 outputlog",
+          "bytes": 127
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/ad8b1c905f9d2f4c93d728194e60c568db6330df7f908dd5d4c5f844968e40c1.bin",
+          "sha256": "ad8b1c905f9d2f4c93d728194e60c568db6330df7f908dd5d4c5f844968e40c1",
+          "bytes": 115,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/82d67d02fa333d1fafcc3fcd86486b5b1c21362d5b97a44cfa5ad88188b4c0d7.bin",
+          "sha256": "82d67d02fa333d1fafcc3fcd86486b5b1c21362d5b97a44cfa5ad88188b4c0d7",
+          "bytes": 254,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "停止位置と引数診断本文を照合 / Stop location and argument diagnostic agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS231.ERB:4: E_FUNCTION: Unknown function @GCLEAR\n比較した出力 / Compared observation\nERB/GRAPHICS231.ERB:4: E_ARGUMENT: GCLEAR関数:ColorARGB引数に不適切な値(0x100000000)が指定されました"
+    },
+    "GMUTATE231_gclear-expr-positive": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "350f0b5abfc601797cb4366dab0fcc539fe21a524480cac9e11351a168bcbaa9",
+      "candidate_stdout_sha256": "2c5506bc7f8969ed424d3964883c46a5428196110c330240580c91fbc80ab46c",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN_gclear-expr-positive",
+        "BEFORE_GCREATE",
+        "CREATE=1",
+        "CREATED_STATE=1,3,2",
+        "INITIAL_PIXELS=0,0,0",
+        "CLEAR_OPAQUE=1",
+        "OPAQUE_PIXELS=4279312947,4279312947,4279312947",
+        "CLEAR_REPEAT=1",
+        "REPEAT_PIXELS=4279312947,4279312947,4279312947",
+        "CLEAR_TRANSPARENT=1",
+        "TRANSPARENT_PIXELS=0,0,0",
+        "FINAL_STATE=1,3,2",
+        "DONE"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS231.ERB:6: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/cd6a452a066e305f47fe7fb57ac8efc1273387698db51378829dbb9fa648a886.bin",
+          "sha256": "cd6a452a066e305f47fe7fb57ac8efc1273387698db51378829dbb9fa648a886",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS231.ERB",
+          "bytes": 988
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/350f0b5abfc601797cb4366dab0fcc539fe21a524480cac9e11351a168bcbaa9.bin",
+          "size": 1396,
+          "sha256": "350f0b5abfc601797cb4366dab0fcc539fe21a524480cac9e11351a168bcbaa9",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 1396
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/6943a06a9fc9648f9be02f8e9c7310014eaa4fe42bc40b12ba034218ecb733c8.bin",
+          "size": 138,
+          "sha256": "6943a06a9fc9648f9be02f8e9c7310014eaa4fe42bc40b12ba034218ecb733c8",
+          "role": "public-01 stdout",
+          "label": "public-01 stdout",
+          "bytes": 138
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/18c496200a64651806c4d63d20ef4ab85ccd02797e57caebae603fc8953477ce.bin",
+          "size": 86,
+          "sha256": "18c496200a64651806c4d63d20ef4ab85ccd02797e57caebae603fc8953477ce",
+          "role": "public-01 stderr",
+          "label": "public-01 stderr",
+          "bytes": 86
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/2c5506bc7f8969ed424d3964883c46a5428196110c330240580c91fbc80ab46c.bin",
+          "sha256": "2c5506bc7f8969ed424d3964883c46a5428196110c330240580c91fbc80ab46c",
+          "bytes": 1067,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS231.ERB:6: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nBEGIN_gclear-expr-positive\nBEFORE_GCREATE\nCREATE=1\nCREATED_STATE=1,3,2\nINITIAL_PIXELS=0,0,0\nCLEAR_OPAQUE=1\nOPAQUE_PIXELS=4279312947,4279312947,4279312947\nCLEAR_REPEAT=1\nREPEAT_PIXELS=4279312947,4279312947,4279312947\nCLEAR_TRANSPARENT=1\nTRANSPARENT_PIXELS=0,0,0\nFINAL_STATE=1,3,2\nDONE"
+    },
+    "GMUTATE231_gclear-method-missing-invalid-color": {
+      "status": "argument_diagnostic_matches",
+      "native_history_sha256": "51c9eeb2ffcee4220ec3e4a72a76bb60cf8aadd0df7fa54c7057af6ae899d919",
+      "candidate_stdout_sha256": "54024f0892fc7ea15ebb95d752e831fb1a2382a42c76f54f131391a79d82de54",
+      "candidate_stderr_sha256": "82d67d02fa333d1fafcc3fcd86486b5b1c21362d5b97a44cfa5ad88188b4c0d7",
+      "selected": [
+        "ERB/GRAPHICS231.ERB:4: E_ARGUMENT: GCLEAR関数:ColorARGB引数に不適切な値(0x100000000)が指定されました"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS231.ERB:4: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/1b83bd68165d7b12898fe7a77d1f01b2a2522429ef84a22fd327c28f2ae694d4.bin",
+          "sha256": "1b83bd68165d7b12898fe7a77d1f01b2a2522429ef84a22fd327c28f2ae694d4",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS231.ERB",
+          "bytes": 136
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/51c9eeb2ffcee4220ec3e4a72a76bb60cf8aadd0df7fa54c7057af6ae899d919.bin",
+          "size": 544,
+          "sha256": "51c9eeb2ffcee4220ec3e4a72a76bb60cf8aadd0df7fa54c7057af6ae899d919",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 544
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/144fe0011de3a8fbf063943119e6c56a749ce41d6ae25217a301a2e10b544c03.bin",
+          "size": 144,
+          "sha256": "144fe0011de3a8fbf063943119e6c56a749ce41d6ae25217a301a2e10b544c03",
+          "role": "public-01 stdout",
+          "label": "public-01 stdout",
+          "bytes": 144
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/a94769672d4d9b30bd853d2af1d38df42abfa9e9c25c789a4f69638d2226d1c2.bin",
+          "size": 86,
+          "sha256": "a94769672d4d9b30bd853d2af1d38df42abfa9e9c25c789a4f69638d2226d1c2",
+          "role": "public-01 stderr",
+          "label": "public-01 stderr",
+          "bytes": 86
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/54024f0892fc7ea15ebb95d752e831fb1a2382a42c76f54f131391a79d82de54.bin",
+          "sha256": "54024f0892fc7ea15ebb95d752e831fb1a2382a42c76f54f131391a79d82de54",
+          "bytes": 117,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/82d67d02fa333d1fafcc3fcd86486b5b1c21362d5b97a44cfa5ad88188b4c0d7.bin",
+          "sha256": "82d67d02fa333d1fafcc3fcd86486b5b1c21362d5b97a44cfa5ad88188b4c0d7",
+          "bytes": 254,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "停止位置と引数診断本文を照合 / Stop location and argument diagnostic agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS231.ERB:4: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nERB/GRAPHICS231.ERB:4: E_ARGUMENT: GCLEAR関数:ColorARGB引数に不適切な値(0x100000000)が指定されました"
+    },
+    "GMUTATE231_gclear-method-positive": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "8fdbef08ce20e6bb32b8675d7e8f80141ceaf2a76a12343cf529cf89e82ad4bd",
+      "candidate_stdout_sha256": "9a568b81e1aa20abebbe91bcf225ce9791b00cb70d77ecf42f81c624aba95a6d",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN_gclear-method-positive",
+        "BEFORE_GCREATE",
+        "CREATE=1",
+        "CREATED_STATE=1,3,2",
+        "INITIAL_PIXELS=0,0,0",
+        "CLEAR_OPAQUE=1",
+        "OPAQUE_PIXELS=4279312947,4279312947,4279312947",
+        "CLEAR_REPEAT=1",
+        "REPEAT_PIXELS=4279312947,4279312947,4279312947",
+        "CLEAR_TRANSPARENT=1",
+        "TRANSPARENT_PIXELS=0,0,0",
+        "FINAL_STATE=1,3,2",
+        "DONE"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS231.ERB:6: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/03497d732f08ca4b2db8c003ef0074daf57c9b55f0c399e6537edf656a9e0517.bin",
+          "sha256": "03497d732f08ca4b2db8c003ef0074daf57c9b55f0c399e6537edf656a9e0517",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS231.ERB",
+          "bytes": 1056
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/8fdbef08ce20e6bb32b8675d7e8f80141ceaf2a76a12343cf529cf89e82ad4bd.bin",
+          "size": 1400,
+          "sha256": "8fdbef08ce20e6bb32b8675d7e8f80141ceaf2a76a12343cf529cf89e82ad4bd",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 1400
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/17bc5ca541864935cafcf85a6a80e608fc97e5de6beebf4a73dd60dda8fc236a.bin",
+          "size": 351,
+          "sha256": "17bc5ca541864935cafcf85a6a80e608fc97e5de6beebf4a73dd60dda8fc236a",
+          "role": "public-01 stdout",
+          "label": "public-01 stdout",
+          "bytes": 351
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/18c496200a64651806c4d63d20ef4ab85ccd02797e57caebae603fc8953477ce.bin",
+          "size": 86,
+          "sha256": "18c496200a64651806c4d63d20ef4ab85ccd02797e57caebae603fc8953477ce",
+          "role": "public-01 stderr",
+          "label": "public-01 stderr",
+          "bytes": 86
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/9a568b81e1aa20abebbe91bcf225ce9791b00cb70d77ecf42f81c624aba95a6d.bin",
+          "sha256": "9a568b81e1aa20abebbe91bcf225ce9791b00cb70d77ecf42f81c624aba95a6d",
+          "bytes": 1069,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS231.ERB:6: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nBEGIN_gclear-method-positive\nBEFORE_GCREATE\nCREATE=1\nCREATED_STATE=1,3,2\nINITIAL_PIXELS=0,0,0\nCLEAR_OPAQUE=1\nOPAQUE_PIXELS=4279312947,4279312947,4279312947\nCLEAR_REPEAT=1\nREPEAT_PIXELS=4279312947,4279312947,4279312947\nCLEAR_TRANSPARENT=1\nTRANSPARENT_PIXELS=0,0,0\nFINAL_STATE=1,3,2\nDONE"
+    },
+    "GMUTATE231_gdispose-expr-positive": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "4245b14a198cd400aa3e69a12b36dd5864f005838bb954874746f8867c49c9bb",
+      "candidate_stdout_sha256": "11893f63f886abef685a7d7440c99c821ea759d89c2bdd17c126f6e62fad181d",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN_gdispose-expr-positive",
+        "BEFORE_GCREATE",
+        "CREATE=1",
+        "CREATED_STATE=1,3,2",
+        "DISPOSE=1",
+        "AFTER_DISPOSE_STATE=0,0,0",
+        "REPEAT=0",
+        "AFTER_REPEAT_STATE=0,0,0",
+        "RECREATE=1",
+        "RECREATED_STATE=1,2,1",
+        "DISPOSE_RECREATED=1",
+        "FINAL_STATE=0,0,0",
+        "DONE"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS231.ERB:6: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/902167c2d4affae81246a27b89f978fca3405931805c33341a797c0a8c469bf1.bin",
+          "sha256": "902167c2d4affae81246a27b89f978fca3405931805c33341a797c0a8c469bf1",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS231.ERB",
+          "bytes": 880
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/4245b14a198cd400aa3e69a12b36dd5864f005838bb954874746f8867c49c9bb.bin",
+          "size": 1266,
+          "sha256": "4245b14a198cd400aa3e69a12b36dd5864f005838bb954874746f8867c49c9bb",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 1266
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/6943a06a9fc9648f9be02f8e9c7310014eaa4fe42bc40b12ba034218ecb733c8.bin",
+          "size": 138,
+          "sha256": "6943a06a9fc9648f9be02f8e9c7310014eaa4fe42bc40b12ba034218ecb733c8",
+          "role": "public-01 stdout",
+          "label": "public-01 stdout",
+          "bytes": 138
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/18c496200a64651806c4d63d20ef4ab85ccd02797e57caebae603fc8953477ce.bin",
+          "size": 86,
+          "sha256": "18c496200a64651806c4d63d20ef4ab85ccd02797e57caebae603fc8953477ce",
+          "role": "public-01 stderr",
+          "label": "public-01 stderr",
+          "bytes": 86
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/11893f63f886abef685a7d7440c99c821ea759d89c2bdd17c126f6e62fad181d.bin",
+          "sha256": "11893f63f886abef685a7d7440c99c821ea759d89c2bdd17c126f6e62fad181d",
+          "bytes": 1002,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS231.ERB:6: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nBEGIN_gdispose-expr-positive\nBEFORE_GCREATE\nCREATE=1\nCREATED_STATE=1,3,2\nDISPOSE=1\nAFTER_DISPOSE_STATE=0,0,0\nREPEAT=0\nAFTER_REPEAT_STATE=0,0,0\nRECREATE=1\nRECREATED_STATE=1,2,1\nDISPOSE_RECREATED=1\nFINAL_STATE=0,0,0\nDONE"
+    },
+    "GMUTATE231_gdispose-method-positive": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "f0bf37a24f3891dd1301c33161b667d2c76926ba76388a2591fd4b898dcec7e6",
+      "candidate_stdout_sha256": "838552971c555e0858b094005c14aec4cfea4d88230466d789a2c88dee44b996",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN_gdispose-method-positive",
+        "BEFORE_GCREATE",
+        "CREATE=1",
+        "CREATED_STATE=1,3,2",
+        "DISPOSE=1",
+        "AFTER_DISPOSE_STATE=0,0,0",
+        "REPEAT=0",
+        "AFTER_REPEAT_STATE=0,0,0",
+        "RECREATE=1",
+        "RECREATED_STATE=1,2,1",
+        "DISPOSE_RECREATED=1",
+        "FINAL_STATE=0,0,0",
+        "DONE"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS231.ERB:6: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/820633ab6b758e22c781018aec37b5befc63eec89ccee5432881f744c0e1e322.bin",
+          "sha256": "820633ab6b758e22c781018aec37b5befc63eec89ccee5432881f744c0e1e322",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS231.ERB",
+          "bytes": 948
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f0bf37a24f3891dd1301c33161b667d2c76926ba76388a2591fd4b898dcec7e6.bin",
+          "size": 1270,
+          "sha256": "f0bf37a24f3891dd1301c33161b667d2c76926ba76388a2591fd4b898dcec7e6",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 1270
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/b4e7655a3b5805e351c76616f98ed495026b7013ac2bd348daacfab770e8e345.bin",
+          "size": 333,
+          "sha256": "b4e7655a3b5805e351c76616f98ed495026b7013ac2bd348daacfab770e8e345",
+          "role": "public-01 stdout",
+          "label": "public-01 stdout",
+          "bytes": 333
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/18c496200a64651806c4d63d20ef4ab85ccd02797e57caebae603fc8953477ce.bin",
+          "size": 86,
+          "sha256": "18c496200a64651806c4d63d20ef4ab85ccd02797e57caebae603fc8953477ce",
+          "role": "public-01 stderr",
+          "label": "public-01 stderr",
+          "bytes": 86
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/838552971c555e0858b094005c14aec4cfea4d88230466d789a2c88dee44b996.bin",
+          "sha256": "838552971c555e0858b094005c14aec4cfea4d88230466d789a2c88dee44b996",
+          "bytes": 1004,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS231.ERB:6: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nBEGIN_gdispose-method-positive\nBEFORE_GCREATE\nCREATE=1\nCREATED_STATE=1,3,2\nDISPOSE=1\nAFTER_DISPOSE_STATE=0,0,0\nREPEAT=0\nAFTER_REPEAT_STATE=0,0,0\nRECREATE=1\nRECREATED_STATE=1,2,1\nDISPOSE_RECREATED=1\nFINAL_STATE=0,0,0\nDONE"
+    },
+    "GMUTATE231_gsetcolor-expr-positive": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "469418c1e5ae6c9a064f898259e24647e4c092dee32fb24ccb4475b4e9b6db90",
+      "candidate_stdout_sha256": "c1e26dc244ba93af88704e86ad6271b30f05fe049fc0d313e3f8a0d2ed736dff",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN_gsetcolor-expr-positive",
+        "BEFORE_GCREATE",
+        "CREATE=1",
+        "CREATED_STATE=1,3,2",
+        "INITIAL_PIXELS=0,0,0",
+        "SET=1",
+        "SET_PIXELS=0,4279312947,0",
+        "REPEAT=1",
+        "REPEAT_PIXELS=0,4294967295,0",
+        "X_NEG=0",
+        "X_WIDTH=0",
+        "Y_HEIGHT=0",
+        "AFTER_BOUNDS_PIXELS=0,4294967295,0",
+        "FINAL_STATE=1,3,2",
+        "DONE"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS231.ERB:6: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/c837caafe13d29dc48a5148b973bf9de32ef6fd1cd048d60d081fbebcb2976d2.bin",
+          "sha256": "c837caafe13d29dc48a5148b973bf9de32ef6fd1cd048d60d081fbebcb2976d2",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS231.ERB",
+          "bytes": 1123
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/469418c1e5ae6c9a064f898259e24647e4c092dee32fb24ccb4475b4e9b6db90.bin",
+          "size": 1464,
+          "sha256": "469418c1e5ae6c9a064f898259e24647e4c092dee32fb24ccb4475b4e9b6db90",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 1464
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/6943a06a9fc9648f9be02f8e9c7310014eaa4fe42bc40b12ba034218ecb733c8.bin",
+          "size": 138,
+          "sha256": "6943a06a9fc9648f9be02f8e9c7310014eaa4fe42bc40b12ba034218ecb733c8",
+          "role": "public-01 stdout",
+          "label": "public-01 stdout",
+          "bytes": 138
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/18c496200a64651806c4d63d20ef4ab85ccd02797e57caebae603fc8953477ce.bin",
+          "size": 86,
+          "sha256": "18c496200a64651806c4d63d20ef4ab85ccd02797e57caebae603fc8953477ce",
+          "role": "public-01 stderr",
+          "label": "public-01 stderr",
+          "bytes": 86
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/c1e26dc244ba93af88704e86ad6271b30f05fe049fc0d313e3f8a0d2ed736dff.bin",
+          "sha256": "c1e26dc244ba93af88704e86ad6271b30f05fe049fc0d313e3f8a0d2ed736dff",
+          "bytes": 1153,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS231.ERB:6: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nBEGIN_gsetcolor-expr-positive\nBEFORE_GCREATE\nCREATE=1\nCREATED_STATE=1,3,2\nINITIAL_PIXELS=0,0,0\nSET=1\nSET_PIXELS=0,4279312947,0\nREPEAT=1\nREPEAT_PIXELS=0,4294967295,0\nX_NEG=0\nX_WIDTH=0\nY_HEIGHT=0\nAFTER_BOUNDS_PIXELS=0,4294967295,0\nFINAL_STATE=1,3,2\nDONE"
+    },
+    "GMUTATE231_gsetcolor-method-positive": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "f21418de3d655a3085d851e2a99bcf0e63a24017f08a5cafcd582709717e41f4",
+      "candidate_stdout_sha256": "a7cfea93bf0738b132aff80a0317a8f00ed01ed0007b33c07a196d7d4c997752",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN_gsetcolor-method-positive",
+        "BEFORE_GCREATE",
+        "CREATE=1",
+        "CREATED_STATE=1,3,2",
+        "INITIAL_PIXELS=0,0,0",
+        "SET=1",
+        "SET_PIXELS=0,4279312947,0",
+        "REPEAT=1",
+        "REPEAT_PIXELS=0,4294967295,0",
+        "X_NEG=0",
+        "X_WIDTH=0",
+        "Y_HEIGHT=0",
+        "AFTER_BOUNDS_PIXELS=0,4294967295,0",
+        "FINAL_STATE=1,3,2",
+        "DONE"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS231.ERB:6: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/19e9580046d26fcabd44a11c3ad365695142b145cd1a2efb2bd17df7676d4daf.bin",
+          "sha256": "19e9580046d26fcabd44a11c3ad365695142b145cd1a2efb2bd17df7676d4daf",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS231.ERB",
+          "bytes": 1235
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f21418de3d655a3085d851e2a99bcf0e63a24017f08a5cafcd582709717e41f4.bin",
+          "size": 1468,
+          "sha256": "f21418de3d655a3085d851e2a99bcf0e63a24017f08a5cafcd582709717e41f4",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 1468
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/7469b5ce5a6415d2603164f7e5f68747c31175dd41bcb6b29e55bd2de4bea246.bin",
+          "size": 517,
+          "sha256": "7469b5ce5a6415d2603164f7e5f68747c31175dd41bcb6b29e55bd2de4bea246",
+          "role": "public-01 stdout",
+          "label": "public-01 stdout",
+          "bytes": 517
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/18c496200a64651806c4d63d20ef4ab85ccd02797e57caebae603fc8953477ce.bin",
+          "size": 86,
+          "sha256": "18c496200a64651806c4d63d20ef4ab85ccd02797e57caebae603fc8953477ce",
+          "role": "public-01 stderr",
+          "label": "public-01 stderr",
+          "bytes": 86
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/a7cfea93bf0738b132aff80a0317a8f00ed01ed0007b33c07a196d7d4c997752.bin",
+          "sha256": "a7cfea93bf0738b132aff80a0317a8f00ed01ed0007b33c07a196d7d4c997752",
+          "bytes": 1155,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS231.ERB:6: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nBEGIN_gsetcolor-method-positive\nBEFORE_GCREATE\nCREATE=1\nCREATED_STATE=1,3,2\nINITIAL_PIXELS=0,0,0\nSET=1\nSET_PIXELS=0,4279312947,0\nREPEAT=1\nREPEAT_PIXELS=0,4294967295,0\nX_NEG=0\nX_WIDTH=0\nY_HEIGHT=0\nAFTER_BOUNDS_PIXELS=0,4294967295,0\nFINAL_STATE=1,3,2\nDONE"
+    },
+    "GQUERY230_graphics-expression-created": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "10902f96a1327dd068872553074d223e03ae7fbe291ccf74ae3c683ace1c7705",
+      "candidate_stdout_sha256": "b95d9c25eaff0384da83f7fb41aad12b0ae9a788bbaa8ef56962830d50bb6df6",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN230 graphics-expression-created",
+        "SETUP230 CREATE=1",
+        "SETUP230 CLEAR=1",
+        "BEFORE230 1 GWIDTH width_created",
+        "OBS230 1 width_created VALUE=4 RESULT=701 RESULTS=[sentinel230] EVAL=1",
+        "BEFORE230 2 GHEIGHT height_created",
+        "OBS230 2 height_created VALUE=3 RESULT=701 RESULTS=[sentinel230] EVAL=1",
+        "BEFORE230 3 GGETCOLOR fill_origin",
+        "OBS230 3 fill_origin VALUE=4279312947 RESULT=701 RESULTS=[sentinel230] EVAL=123",
+        "BEFORE230 4 GGETCOLOR fill_last",
+        "OBS230 4 fill_last VALUE=4279312947 RESULT=701 RESULTS=[sentinel230] EVAL=123",
+        "BEFORE230 5 GGETCOLOR x_negative",
+        "OBS230 5 x_negative VALUE=-1 RESULT=701 RESULTS=[sentinel230] EVAL=123",
+        "BEFORE230 6 GGETCOLOR x_equal_width",
+        "OBS230 6 x_equal_width VALUE=-1 RESULT=701 RESULTS=[sentinel230] EVAL=123",
+        "BEFORE230 7 GGETCOLOR y_equal_height",
+        "OBS230 7 y_equal_height VALUE=-1 RESULT=701 RESULTS=[sentinel230] EVAL=123",
+        "DONE230"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/d13453c5010382fdf43bc2fe4c7a858829fdfa7f98dd13b0eb8ffbc52b6f9cf3.bin",
+          "sha256": "d13453c5010382fdf43bc2fe4c7a858829fdfa7f98dd13b0eb8ffbc52b6f9cf3",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 1803
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/10902f96a1327dd068872553074d223e03ae7fbe291ccf74ae3c683ace1c7705.bin",
+          "size": 2968,
+          "sha256": "10902f96a1327dd068872553074d223e03ae7fbe291ccf74ae3c683ace1c7705",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 2968
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/64c20bcce4ad047e52cf6d2df581a182f0f6687ab6e4ce1c020240348e5ae1e4.bin",
+          "size": 110,
+          "sha256": "64c20bcce4ad047e52cf6d2df581a182f0f6687ab6e4ce1c020240348e5ae1e4",
+          "role": "public history",
+          "label": "public history",
+          "bytes": 110
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/d8ef21d6cb5b4aa0e182c39c9e0db7fcd96123388bd22a8ecfc497cfd7090bf9.bin",
+          "size": 112,
+          "sha256": "d8ef21d6cb5b4aa0e182c39c9e0db7fcd96123388bd22a8ecfc497cfd7090bf9",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 112
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc.bin",
+          "size": 218,
+          "sha256": "fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 218
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/2349041583f300c28a2eaece2c52d819e49e13c94ca89efbc0289eabe6c272df.bin",
+          "size": 124,
+          "sha256": "2349041583f300c28a2eaece2c52d819e49e13c94ca89efbc0289eabe6c272df",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 124
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/b95d9c25eaff0384da83f7fb41aad12b0ae9a788bbaa8ef56962830d50bb6df6.bin",
+          "sha256": "b95d9c25eaff0384da83f7fb41aad12b0ae9a788bbaa8ef56962830d50bb6df6",
+          "bytes": 2035,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE\n比較した出力 / Compared observation\nBEGIN230 graphics-expression-created\nSETUP230 CREATE=1\nSETUP230 CLEAR=1\nBEFORE230 1 GWIDTH width_created\nOBS230 1 width_created VALUE=4 RESULT=701 RESULTS=[sentinel230] EVAL=1\nBEFORE230 2 GHEIGHT height_created\nOBS230 2 height_created VALUE=3 RESULT=701 RESULTS=[sentinel230] EVAL=1\nBEFORE230 3 GGETCOLOR fill_origin\nOBS230 3 fill_origin VALUE=4279312947 RESULT=701 RESULTS=[sentinel230] EVAL=123\nBEFORE230 4 GGETCOLOR fill_last\nOBS230 4 fill_last VALUE=4279312947 RESULT=701 RESULTS=[sentinel230] EVAL=123\nBEFORE230 5 GGETCOLOR x_negative\nOBS230 5 x_negative VALUE=-1 RESULT=701 RESULTS=[sentinel230] EVAL=123\nBEFORE230 6 GGETCOLOR x_equal_width\nOBS230 6 x_equal_width VALUE=-1 RESULT=701 RESULTS=[sentinel230] EVAL=123\nBEFORE230 7 GGETCOLOR y_equal_height\nOBS230 7 y_equal_height VALUE=-1 RESULT=701 RESULTS=[sentinel230] EVAL=123\nDONE230"
+    },
+    "GQUERY230_graphics-method-created": {
+      "status": "value_trace_matches_after_recorded_wrap",
+      "native_history_sha256": "7f2d236eb32c32aa29b042c4d1dece1b23f89397850899d43240345c009071ba",
+      "candidate_stdout_sha256": "355e4085b32cc1cd729783da01894c5a5cb3ee1320de19d1ef8cd186da611a32",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN230 graphics-method-created",
+        "SETUP230 CREATE=1",
+        "SETUP230 CLEAR=1",
+        "BEFORE230 1 GWIDTH width_created",
+        "OBS230 1 width_created VALUE=4 RESULT=4 RESULTS=[sentinel230] EVAL=1",
+        "BEFORE230 2 GHEIGHT height_created",
+        "OBS230 2 height_created VALUE=3 RESULT=3 RESULTS=[sentinel230] EVAL=1",
+        "BEFORE230 3 GGETCOLOR fill_origin",
+        "OBS230 3 fill_origin VALUE=4279312947 RESULT=4279312947 RESULTS=[sentinel230] EVAL=123",
+        "BEFORE230 4 GGETCOLOR fill_last",
+        "OBS230 4 fill_last VALUE=4279312947 RESULT=4279312947 RESULTS=[sentinel230] EVAL=123",
+        "BEFORE230 5 GGETCOLOR x_negative",
+        "OBS230 5 x_negative VALUE=-1 RESULT=-1 RESULTS=[sentinel230] EVAL=123",
+        "BEFORE230 6 GGETCOLOR x_equal_width",
+        "OBS230 6 x_equal_width VALUE=-1 RESULT=-1 RESULTS=[sentinel230] EVAL=123",
+        "BEFORE230 7 GGETCOLOR y_equal_height",
+        "OBS230 7 y_equal_height VALUE=-1 RESULT=-1 RESULTS=[sentinel230] EVAL=123",
+        "DONE230"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:17: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/4cb7df549f2cb9e9e5c9cf37f27dbad06248c15fbf7af1df68c85d769623315d.bin",
+          "sha256": "4cb7df549f2cb9e9e5c9cf37f27dbad06248c15fbf7af1df68c85d769623315d",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 1848
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/7f2d236eb32c32aa29b042c4d1dece1b23f89397850899d43240345c009071ba.bin",
+          "size": 2978,
+          "sha256": "7f2d236eb32c32aa29b042c4d1dece1b23f89397850899d43240345c009071ba",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 2978
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/868a37bf3e47269641aea4fdfd5fad715bf2e1552d674849769b11254027d125.bin",
+          "size": 638,
+          "sha256": "868a37bf3e47269641aea4fdfd5fad715bf2e1552d674849769b11254027d125",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 638
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/2ba121a119ed3bf9ff61d890e14f83c54d8e155dd1769070ef5cb63343d9146d.bin",
+          "size": 89,
+          "sha256": "2ba121a119ed3bf9ff61d890e14f83c54d8e155dd1769070ef5cb63343d9146d",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 89
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/355e4085b32cc1cd729783da01894c5a5cb3ee1320de19d1ef8cd186da611a32.bin",
+          "sha256": "355e4085b32cc1cd729783da01894c5a5cb3ee1320de19d1ef8cd186da611a32",
+          "bytes": 2038,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "折り返し箇所を連結して値を照合 / Values agree after joining the recorded display wrap\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:17: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nBEGIN230 graphics-method-created\nSETUP230 CREATE=1\nSETUP230 CLEAR=1\nBEFORE230 1 GWIDTH width_created\nOBS230 1 width_created VALUE=4 RESULT=4 RESULTS=[sentinel230] EVAL=1\nBEFORE230 2 GHEIGHT height_created\nOBS230 2 height_created VALUE=3 RESULT=3 RESULTS=[sentinel230] EVAL=1\nBEFORE230 3 GGETCOLOR fill_origin\nOBS230 3 fill_origin VALUE=4279312947 RESULT=4279312947 RESULTS=[sentinel230] EVAL=123\nBEFORE230 4 GGETCOLOR fill_last\nOBS230 4 fill_last VALUE=4279312947 RESULT=4279312947 RESULTS=[sentinel230] EVAL=123\nBEFORE230 5 GGETCOLOR x_negative\nOBS230 5 x_negative VALUE=-1 RESULT=-1 RESULTS=[sentinel230] EVAL=123\nBEFORE230 6 GGETCOLOR x_equal_width\nOBS230 6 x_equal_width VALUE=-1 RESULT=-1 RESULTS=[sentinel230] EVAL=123\nBEFORE230 7 GGETCOLOR y_equal_height\nOBS230 7 y_equal_height VALUE=-1 RESULT=-1 RESULTS=[sentinel230] EVAL=123\nDONE230"
+    },
+    "GRAPHICS233_gfillrectangle-expr-positive": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "cdfdde955a929a71d093727dcb3f9fd49f1d7641095722de43cbc6154afa1c41",
+      "candidate_stdout_sha256": "ad0a3effc7f3a692044b3981674ca6820d03a5924ff977e1ca36b404d829f808",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN_gfillrectangle-expr-positive",
+        "BEFORE_GCREATE",
+        "OBS_CREATE=1",
+        "ENDOBS",
+        "OBS_STATE_BEFORE=1,4,3",
+        "ENDOBS",
+        "OBS_PIX_BEFORE=0,0,0,0",
+        "ENDOBS",
+        "BEFORE_FILL_DEFAULT",
+        "OBS_FILL_DEFAULT=1|701|\"sentinel233\"|12345",
+        "ENDOBS",
+        "OBS_PIX_DEFAULT=0,4278190080,4278190080,0",
+        "ENDOBS",
+        "OBS_BRUSH_SETUP=1",
+        "ENDOBS",
+        "BEFORE_FILL",
+        "OBS_FILL=1|701|\"sentinel233\"|12345",
+        "ENDOBS",
+        "OBS_PIX_FILL=0,4279312947,4279312947,0",
+        "ENDOBS",
+        "BEFORE_CLIP_NEG_X",
+        "OBS_CLIP_NEG_X=1|701|\"sentinel233\"|0",
+        "ENDOBS",
+        "OBS_PIX_CLIP=4279312947,4279312947,4279312947,0",
+        "ENDOBS",
+        "OBS_STATE_FINAL=1,4,3",
+        "ENDOBS",
+        "DONE"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS233.ERB:6: E_FUNCTION: Unknown function @GCREATE",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/d3d91061553b2a0aeccdcf7cc813be3ece25663a11b64acf0c916c47a11f59aa.bin",
+          "sha256": "d3d91061553b2a0aeccdcf7cc813be3ece25663a11b64acf0c916c47a11f59aa",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS233.ERB",
+          "bytes": 1860
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/cdfdde955a929a71d093727dcb3f9fd49f1d7641095722de43cbc6154afa1c41.bin",
+          "size": 2308,
+          "sha256": "cdfdde955a929a71d093727dcb3f9fd49f1d7641095722de43cbc6154afa1c41",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 2308
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/91f8d68ddda8b0e8ba4f2fc13191fe50c1f5972bd0b7bf0ad984f48bb8040948.bin",
+          "size": 275,
+          "sha256": "91f8d68ddda8b0e8ba4f2fc13191fe50c1f5972bd0b7bf0ad984f48bb8040948",
+          "role": "public-01 stdout",
+          "label": "public-01 stdout",
+          "bytes": 275
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/5c432283630c4c16f390ac055bf9b71234df199724c7298717c2a9cf22385271.bin",
+          "size": 214,
+          "sha256": "5c432283630c4c16f390ac055bf9b71234df199724c7298717c2a9cf22385271",
+          "role": "public-01 stderr",
+          "label": "public-01 stderr",
+          "bytes": 214
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/ea8afbbc12149c2bb618a3743dee7b91b1dc3e602fe9988188ed39ad91ababa2.bin",
+          "size": 230,
+          "sha256": "ea8afbbc12149c2bb618a3743dee7b91b1dc3e602fe9988188ed39ad91ababa2",
+          "role": "public-01 outputlog",
+          "label": "public-01 outputlog",
+          "bytes": 230
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/31f518cc0ba4da6bf2a4dcdfbf6934843a9f85258f3b9a9213004538acffd40a.bin",
+          "size": 316,
+          "sha256": "31f518cc0ba4da6bf2a4dcdfbf6934843a9f85258f3b9a9213004538acffd40a",
+          "role": "public-01 outputlog",
+          "label": "public-01 outputlog",
+          "bytes": 316
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/ad0a3effc7f3a692044b3981674ca6820d03a5924ff977e1ca36b404d829f808.bin",
+          "sha256": "ad0a3effc7f3a692044b3981674ca6820d03a5924ff977e1ca36b404d829f808",
+          "bytes": 1646,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS233.ERB:6: E_FUNCTION: Unknown function @GCREATE\n比較した出力 / Compared observation\nBEGIN_gfillrectangle-expr-positive\nBEFORE_GCREATE\nOBS_CREATE=1\nENDOBS\nOBS_STATE_BEFORE=1,4,3\nENDOBS\nOBS_PIX_BEFORE=0,0,0,0\nENDOBS\nBEFORE_FILL_DEFAULT\nOBS_FILL_DEFAULT=1|701|\"sentinel233\"|12345\nENDOBS\nOBS_PIX_DEFAULT=0,4278190080,4278190080,0\nENDOBS\nOBS_BRUSH_SETUP=1\nENDOBS\nBEFORE_FILL\nOBS_FILL=1|701|\"sentinel233\"|12345\nENDOBS\nOBS_PIX_FILL=0,4279312947,4279312947,0\nENDOBS\nBEFORE_CLIP_NEG_X\nOBS_CLIP_NEG_X=1|701|\"sentinel233\"|0\nENDOBS\nOBS_PIX_CLIP=4279312947,4279312947,4279312947,0\nENDOBS\nOBS_STATE_FINAL=1,4,3\nENDOBS\nDONE"
+    },
+    "GRAPHICS233_gfillrectangle-expr-zero-width": {
+      "status": "argument_diagnostic_matches",
+      "native_history_sha256": "5fd6a446cb63c604a838cf5e92f369be33db0321a781ebf2e785dd0dd34b55f0",
+      "candidate_stdout_sha256": "d4304f4e942209aed29093c7224b418145a9126bf395e6640f8ab07a69319462",
+      "candidate_stderr_sha256": "106ea61b4b2cf057d9530c735008c9c14295cd2229074fed63c42f88c24638bd",
+      "selected": [
+        "ERB/GRAPHICS233.ERB:21: E_ARGUMENT: GFILLRECTANGLE関数:第4引数に不適切な値(0)が指定されました"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS233.ERB:6: E_FUNCTION: Unknown function @GCREATE",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/eda491015ad776c424f21286acc8c32a96e67f9c93768c8a25663a66010a62b4.bin",
+          "sha256": "eda491015ad776c424f21286acc8c32a96e67f9c93768c8a25663a66010a62b4",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS233.ERB",
+          "bytes": 888
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/5fd6a446cb63c604a838cf5e92f369be33db0321a781ebf2e785dd0dd34b55f0.bin",
+          "size": 1332,
+          "sha256": "5fd6a446cb63c604a838cf5e92f369be33db0321a781ebf2e785dd0dd34b55f0",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 1332
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/9b08f0266d938afdd66ee80f33d0b9847513a3cb8df1f3f05c785e0fb99ca145.bin",
+          "size": 277,
+          "sha256": "9b08f0266d938afdd66ee80f33d0b9847513a3cb8df1f3f05c785e0fb99ca145",
+          "role": "public-01 stdout",
+          "label": "public-01 stdout",
+          "bytes": 277
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/5c432283630c4c16f390ac055bf9b71234df199724c7298717c2a9cf22385271.bin",
+          "size": 214,
+          "sha256": "5c432283630c4c16f390ac055bf9b71234df199724c7298717c2a9cf22385271",
+          "role": "public-01 stderr",
+          "label": "public-01 stderr",
+          "bytes": 214
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f503c9b00f4985492b1d92ce6c4dcaad1264f62489b5ec7b00d8e2334772d4a0.bin",
+          "size": 232,
+          "sha256": "f503c9b00f4985492b1d92ce6c4dcaad1264f62489b5ec7b00d8e2334772d4a0",
+          "role": "public-01 outputlog",
+          "label": "public-01 outputlog",
+          "bytes": 232
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/738adff979ee93d44bf92c8d4c416c85cce5d4c181c9d43ea67e13d3df59bcd1.bin",
+          "size": 318,
+          "sha256": "738adff979ee93d44bf92c8d4c416c85cce5d4c181c9d43ea67e13d3df59bcd1",
+          "role": "public-01 outputlog",
+          "label": "public-01 outputlog",
+          "bytes": 318
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/d4304f4e942209aed29093c7224b418145a9126bf395e6640f8ab07a69319462.bin",
+          "sha256": "d4304f4e942209aed29093c7224b418145a9126bf395e6640f8ab07a69319462",
+          "bytes": 614,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/106ea61b4b2cf057d9530c735008c9c14295cd2229074fed63c42f88c24638bd.bin",
+          "sha256": "106ea61b4b2cf057d9530c735008c9c14295cd2229074fed63c42f88c24638bd",
+          "bytes": 248,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "停止位置と引数診断本文を照合 / Stop location and argument diagnostic agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS233.ERB:6: E_FUNCTION: Unknown function @GCREATE\n比較した出力 / Compared observation\nERB/GRAPHICS233.ERB:21: E_ARGUMENT: GFILLRECTANGLE関数:第4引数に不適切な値(0)が指定されました"
+    },
+    "GRAPHICS233_gfillrectangle-method-positive": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "3d71c5cca12a626346c3fa3ca52726f98afc27d034d050c7d20c181d6933cf13",
+      "candidate_stdout_sha256": "21b86b04381b4ecdaf0b76d22cebdc9e4a61e61729604d1715957d545df439a7",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN_gfillrectangle-method-positive",
+        "BEFORE_GCREATE",
+        "OBS_CREATE=1",
+        "ENDOBS",
+        "OBS_STATE_BEFORE=1,4,3",
+        "ENDOBS",
+        "OBS_PIX_BEFORE=0,0,0,0",
+        "ENDOBS",
+        "BEFORE_FILL_DEFAULT",
+        "OBS_FILL_DEFAULT=1|1|\"sentinel233\"|12345",
+        "ENDOBS",
+        "OBS_PIX_DEFAULT=0,4278190080,4278190080,0",
+        "ENDOBS",
+        "OBS_BRUSH_SETUP=1",
+        "ENDOBS",
+        "BEFORE_FILL",
+        "OBS_FILL=1|1|\"sentinel233\"|12345",
+        "ENDOBS",
+        "OBS_PIX_FILL=0,4279312947,4279312947,0",
+        "ENDOBS",
+        "BEFORE_CLIP_NEG_X",
+        "OBS_CLIP_NEG_X=1|1|\"sentinel233\"|0",
+        "ENDOBS",
+        "OBS_PIX_CLIP=4279312947,4279312947,4279312947,0",
+        "ENDOBS",
+        "OBS_STATE_FINAL=1,4,3",
+        "ENDOBS",
+        "DONE"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS233.ERB:21: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/adfc7d244c5e912ccc8ade3d2228839d69bd6956f96710a3d28cc7e7f4d2455f.bin",
+          "sha256": "adfc7d244c5e912ccc8ade3d2228839d69bd6956f96710a3d28cc7e7f4d2455f",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS233.ERB",
+          "bytes": 1883
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/3d71c5cca12a626346c3fa3ca52726f98afc27d034d050c7d20c181d6933cf13.bin",
+          "size": 2300,
+          "sha256": "3d71c5cca12a626346c3fa3ca52726f98afc27d034d050c7d20c181d6933cf13",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 2300
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/096fd8a7793d7c92c4ccab1b104785ca08337a4c69725379496e80fde4769a7c.bin",
+          "size": 480,
+          "sha256": "096fd8a7793d7c92c4ccab1b104785ca08337a4c69725379496e80fde4769a7c",
+          "role": "public-01 stdout",
+          "label": "public-01 stdout",
+          "bytes": 480
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/eee54d41e57f5f366eeb4837a5b4649a9bc72113a3c07b5ae766eb2c165764f0.bin",
+          "size": 87,
+          "sha256": "eee54d41e57f5f366eeb4837a5b4649a9bc72113a3c07b5ae766eb2c165764f0",
+          "role": "public-01 stderr",
+          "label": "public-01 stderr",
+          "bytes": 87
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/21b86b04381b4ecdaf0b76d22cebdc9e4a61e61729604d1715957d545df439a7.bin",
+          "sha256": "21b86b04381b4ecdaf0b76d22cebdc9e4a61e61729604d1715957d545df439a7",
+          "bytes": 1642,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS233.ERB:21: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nBEGIN_gfillrectangle-method-positive\nBEFORE_GCREATE\nOBS_CREATE=1\nENDOBS\nOBS_STATE_BEFORE=1,4,3\nENDOBS\nOBS_PIX_BEFORE=0,0,0,0\nENDOBS\nBEFORE_FILL_DEFAULT\nOBS_FILL_DEFAULT=1|1|\"sentinel233\"|12345\nENDOBS\nOBS_PIX_DEFAULT=0,4278190080,4278190080,0\nENDOBS\nOBS_BRUSH_SETUP=1\nENDOBS\nBEFORE_FILL\nOBS_FILL=1|1|\"sentinel233\"|12345\nENDOBS\nOBS_PIX_FILL=0,4279312947,4279312947,0\nENDOBS\nBEFORE_CLIP_NEG_X\nOBS_CLIP_NEG_X=1|1|\"sentinel233\"|0\nENDOBS\nOBS_PIX_CLIP=4279312947,4279312947,4279312947,0\nENDOBS\nOBS_STATE_FINAL=1,4,3\nENDOBS\nDONE"
+    },
+    "GRAPHICS233_gfillrectangle-method-zero-width": {
+      "status": "argument_diagnostic_matches",
+      "native_history_sha256": "95b90ebc93abb5b4dc2c12f6ed32fbc0e1c61214e783b35e700f1d3bb3c4a2f4",
+      "candidate_stdout_sha256": "8e3eb64b8278033d948daa74bc145d4723607b344904208cbc9afbfca807809c",
+      "candidate_stderr_sha256": "106ea61b4b2cf057d9530c735008c9c14295cd2229074fed63c42f88c24638bd",
+      "selected": [
+        "ERB/GRAPHICS233.ERB:21: E_ARGUMENT: GFILLRECTANGLE関数:第4引数に不適切な値(0)が指定されました"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS233.ERB:21: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/84e465f059fc9bfb8386ce471dd1ccda5080eda25a4d3d28563fff527f83762e.bin",
+          "sha256": "84e465f059fc9bfb8386ce471dd1ccda5080eda25a4d3d28563fff527f83762e",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS233.ERB",
+          "bytes": 897
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/95b90ebc93abb5b4dc2c12f6ed32fbc0e1c61214e783b35e700f1d3bb3c4a2f4.bin",
+          "size": 1318,
+          "sha256": "95b90ebc93abb5b4dc2c12f6ed32fbc0e1c61214e783b35e700f1d3bb3c4a2f4",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 1318
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/78fc4ac60da8d95fbd53faaded578fbbaa6002161512effd0509b2c364a4e7c9.bin",
+          "size": 281,
+          "sha256": "78fc4ac60da8d95fbd53faaded578fbbaa6002161512effd0509b2c364a4e7c9",
+          "role": "public-01 stdout",
+          "label": "public-01 stdout",
+          "bytes": 281
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/eee54d41e57f5f366eeb4837a5b4649a9bc72113a3c07b5ae766eb2c165764f0.bin",
+          "size": 87,
+          "sha256": "eee54d41e57f5f366eeb4837a5b4649a9bc72113a3c07b5ae766eb2c165764f0",
+          "role": "public-01 stderr",
+          "label": "public-01 stderr",
+          "bytes": 87
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/8e3eb64b8278033d948daa74bc145d4723607b344904208cbc9afbfca807809c.bin",
+          "sha256": "8e3eb64b8278033d948daa74bc145d4723607b344904208cbc9afbfca807809c",
+          "bytes": 616,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/106ea61b4b2cf057d9530c735008c9c14295cd2229074fed63c42f88c24638bd.bin",
+          "sha256": "106ea61b4b2cf057d9530c735008c9c14295cd2229074fed63c42f88c24638bd",
+          "bytes": 248,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "停止位置と引数診断本文を照合 / Stop location and argument diagnostic agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS233.ERB:21: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nERB/GRAPHICS233.ERB:21: E_ARGUMENT: GFILLRECTANGLE関数:第4引数に不適切な値(0)が指定されました"
+    },
+    "GRAPHICS233_gsetbrush-expr-positive": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "6eb07dde41cd23466fe559dad33c5edf900628dfb15e37318c463f9da70e0490",
+      "candidate_stdout_sha256": "f961a7dec25853fed068584cbca84bd2be1fa008a862114a4640937140f36818",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN_gsetbrush-expr-positive",
+        "BEFORE_GCREATE",
+        "OBS_CREATE=1",
+        "ENDOBS",
+        "OBS_STATE_BEFORE=1,4,3",
+        "ENDOBS",
+        "OBS_PIX_BEFORE=0,0,0,0",
+        "ENDOBS",
+        "BEFORE_SET_BRUSH",
+        "OBS_SET_BRUSH=1|701|\"sentinel233\"|12",
+        "ENDOBS",
+        "OBS_PIX_AFTER_SET=0,0,0,0",
+        "ENDOBS",
+        "OBS_FILL_SETUP=1",
+        "ENDOBS",
+        "OBS_PIX_FILL=0,4279312947,4279312947,0",
+        "ENDOBS",
+        "BEFORE_REPLACE_BRUSH",
+        "OBS_REPLACE_BRUSH=1|701|\"sentinel233\"|12",
+        "ENDOBS",
+        "OBS_PIX_REPLACED=4294967295,4279312947,4279312947,0",
+        "ENDOBS",
+        "OBS_STATE_FINAL=1,4,3",
+        "ENDOBS",
+        "DONE"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS233.ERB:6: E_FUNCTION: Unknown function @GCREATE",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/131dac9fe3b89585e2df4f4853c67ee8c5edc1f724aceae81198a5c6eab9d3d5.bin",
+          "sha256": "131dac9fe3b89585e2df4f4853c67ee8c5edc1f724aceae81198a5c6eab9d3d5",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS233.ERB",
+          "bytes": 1640
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/6eb07dde41cd23466fe559dad33c5edf900628dfb15e37318c463f9da70e0490.bin",
+          "size": 2026,
+          "sha256": "6eb07dde41cd23466fe559dad33c5edf900628dfb15e37318c463f9da70e0490",
+          "role": "native-01-retry01 history",
+          "label": "native-01-retry01 history",
+          "bytes": 2026
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/1797b1e682cfe7a3f3fd5ece54f2502a1530c74680c52dd927d32cdac55f8b3e.bin",
+          "size": 270,
+          "sha256": "1797b1e682cfe7a3f3fd5ece54f2502a1530c74680c52dd927d32cdac55f8b3e",
+          "role": "public-01-retry01 stdout",
+          "label": "public-01-retry01 stdout",
+          "bytes": 270
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/5c432283630c4c16f390ac055bf9b71234df199724c7298717c2a9cf22385271.bin",
+          "size": 214,
+          "sha256": "5c432283630c4c16f390ac055bf9b71234df199724c7298717c2a9cf22385271",
+          "role": "public-01-retry01 stderr",
+          "label": "public-01-retry01 stderr",
+          "bytes": 214
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/5f41d93cb27cda7d01b6b5f0b6af857ed3091c897bd7e7382e84e1f9faf523d1.bin",
+          "size": 225,
+          "sha256": "5f41d93cb27cda7d01b6b5f0b6af857ed3091c897bd7e7382e84e1f9faf523d1",
+          "role": "public-01-retry01 outputlog",
+          "label": "public-01-retry01 outputlog",
+          "bytes": 225
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/589732b0c25da0c958c0fa7cd2da7922afd7547e57ffa4e6eab9ae128eacbbc8.bin",
+          "size": 311,
+          "sha256": "589732b0c25da0c958c0fa7cd2da7922afd7547e57ffa4e6eab9ae128eacbbc8",
+          "role": "public-01-retry01 outputlog",
+          "label": "public-01-retry01 outputlog",
+          "bytes": 311
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/f961a7dec25853fed068584cbca84bd2be1fa008a862114a4640937140f36818.bin",
+          "sha256": "f961a7dec25853fed068584cbca84bd2be1fa008a862114a4640937140f36818",
+          "bytes": 1453,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS233.ERB:6: E_FUNCTION: Unknown function @GCREATE\n比較した出力 / Compared observation\nBEGIN_gsetbrush-expr-positive\nBEFORE_GCREATE\nOBS_CREATE=1\nENDOBS\nOBS_STATE_BEFORE=1,4,3\nENDOBS\nOBS_PIX_BEFORE=0,0,0,0\nENDOBS\nBEFORE_SET_BRUSH\nOBS_SET_BRUSH=1|701|\"sentinel233\"|12\nENDOBS\nOBS_PIX_AFTER_SET=0,0,0,0\nENDOBS\nOBS_FILL_SETUP=1\nENDOBS\nOBS_PIX_FILL=0,4279312947,4279312947,0\nENDOBS\nBEFORE_REPLACE_BRUSH\nOBS_REPLACE_BRUSH=1|701|\"sentinel233\"|12\nENDOBS\nOBS_PIX_REPLACED=4294967295,4279312947,4279312947,0\nENDOBS\nOBS_STATE_FINAL=1,4,3\nENDOBS\nDONE"
+    },
+    "GRAPHICS233_gsetbrush-method-positive": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "d56e822488a9614c7071d67ef2592a8a8df665f1c9a16ee27e5d6d03d2e4c586",
+      "candidate_stdout_sha256": "3c5e123212c59cab6f8cf76fec4acb1888a019b90bc0c4dbc78f6666e5088b6a",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN_gsetbrush-method-positive",
+        "BEFORE_GCREATE",
+        "OBS_CREATE=1",
+        "ENDOBS",
+        "OBS_STATE_BEFORE=1,4,3",
+        "ENDOBS",
+        "OBS_PIX_BEFORE=0,0,0,0",
+        "ENDOBS",
+        "BEFORE_SET_BRUSH",
+        "OBS_SET_BRUSH=1|1|\"sentinel233\"|12",
+        "ENDOBS",
+        "OBS_PIX_AFTER_SET=0,0,0,0",
+        "ENDOBS",
+        "OBS_FILL_SETUP=1",
+        "ENDOBS",
+        "OBS_PIX_FILL=0,4279312947,4279312947,0",
+        "ENDOBS",
+        "BEFORE_REPLACE_BRUSH",
+        "OBS_REPLACE_BRUSH=1|1|\"sentinel233\"|12",
+        "ENDOBS",
+        "OBS_PIX_REPLACED=4294967295,4279312947,4279312947,0",
+        "ENDOBS",
+        "OBS_STATE_FINAL=1,4,3",
+        "ENDOBS",
+        "DONE"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS233.ERB:21: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/bba5acff258bc6c2bd0f9bccffd66426ddb50b5ccaa675682748706a246a3354.bin",
+          "sha256": "bba5acff258bc6c2bd0f9bccffd66426ddb50b5ccaa675682748706a246a3354",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS233.ERB",
+          "bytes": 1656
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/d56e822488a9614c7071d67ef2592a8a8df665f1c9a16ee27e5d6d03d2e4c586.bin",
+          "size": 2022,
+          "sha256": "d56e822488a9614c7071d67ef2592a8a8df665f1c9a16ee27e5d6d03d2e4c586",
+          "role": "native-01-retry01 history",
+          "label": "native-01-retry01 history",
+          "bytes": 2022
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/7fb048c5f2d5727735a279ccc975afeaf14498b6990bbb2cb34665409ead1f29.bin",
+          "size": 348,
+          "sha256": "7fb048c5f2d5727735a279ccc975afeaf14498b6990bbb2cb34665409ead1f29",
+          "role": "public-01-retry01 stdout",
+          "label": "public-01-retry01 stdout",
+          "bytes": 348
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/eee54d41e57f5f366eeb4837a5b4649a9bc72113a3c07b5ae766eb2c165764f0.bin",
+          "size": 87,
+          "sha256": "eee54d41e57f5f366eeb4837a5b4649a9bc72113a3c07b5ae766eb2c165764f0",
+          "role": "public-01-retry01 stderr",
+          "label": "public-01-retry01 stderr",
+          "bytes": 87
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/3c5e123212c59cab6f8cf76fec4acb1888a019b90bc0c4dbc78f6666e5088b6a.bin",
+          "sha256": "3c5e123212c59cab6f8cf76fec4acb1888a019b90bc0c4dbc78f6666e5088b6a",
+          "bytes": 1451,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS233.ERB:21: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nBEGIN_gsetbrush-method-positive\nBEFORE_GCREATE\nOBS_CREATE=1\nENDOBS\nOBS_STATE_BEFORE=1,4,3\nENDOBS\nOBS_PIX_BEFORE=0,0,0,0\nENDOBS\nBEFORE_SET_BRUSH\nOBS_SET_BRUSH=1|1|\"sentinel233\"|12\nENDOBS\nOBS_PIX_AFTER_SET=0,0,0,0\nENDOBS\nOBS_FILL_SETUP=1\nENDOBS\nOBS_PIX_FILL=0,4279312947,4279312947,0\nENDOBS\nBEFORE_REPLACE_BRUSH\nOBS_REPLACE_BRUSH=1|1|\"sentinel233\"|12\nENDOBS\nOBS_PIX_REPLACED=4294967295,4279312947,4279312947,0\nENDOBS\nOBS_STATE_FINAL=1,4,3\nENDOBS\nDONE"
+    },
+    "GRAPHICS233_gsetfont-expr-positive": {
+      "status": "requires_graphics_host",
+      "native_history_sha256": "fee160eeee3d991655666290d0d0f00e7c7e1b6c8ebb93b0ad01158a3edc5644",
+      "candidate_stdout_sha256": "5bd70e62b1cc1cc57e2a224ce7e13234dc9fa590530a0dbf322527be984b53e9",
+      "candidate_stderr_sha256": "629e34083722c0843cce6da53423499bc1d1efbbd3c7e83560336f6b7309509f",
+      "selected": [
+        "ERB/GRAPHICS233.ERB:21: E_UNSUPPORTED: GSETFONT requires the Emuera graphics host"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS233.ERB:6: E_FUNCTION: Unknown function @GCREATE",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/5239b1e28ae059faeb667cf875e03955ed07f17b41ac41c1b5c5d76b40e1c25a.bin",
+          "sha256": "5239b1e28ae059faeb667cf875e03955ed07f17b41ac41c1b5c5d76b40e1c25a",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS233.ERB",
+          "bytes": 1780
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/fee160eeee3d991655666290d0d0f00e7c7e1b6c8ebb93b0ad01158a3edc5644.bin",
+          "size": 2208,
+          "sha256": "fee160eeee3d991655666290d0d0f00e7c7e1b6c8ebb93b0ad01158a3edc5644",
+          "role": "native-01-retry01 history",
+          "label": "native-01-retry01 history",
+          "bytes": 2208
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/89da0b0ea1c968fcc9bb095db6888d45c6a3d43bef3a54c677bd095caf38c660.bin",
+          "size": 269,
+          "sha256": "89da0b0ea1c968fcc9bb095db6888d45c6a3d43bef3a54c677bd095caf38c660",
+          "role": "public-01-retry01 stdout",
+          "label": "public-01-retry01 stdout",
+          "bytes": 269
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/5c432283630c4c16f390ac055bf9b71234df199724c7298717c2a9cf22385271.bin",
+          "size": 214,
+          "sha256": "5c432283630c4c16f390ac055bf9b71234df199724c7298717c2a9cf22385271",
+          "role": "public-01-retry01 stderr",
+          "label": "public-01-retry01 stderr",
+          "bytes": 214
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/e1b18fc510800a49e029cad79f68adcb78036b9de7f0e4bfe1ba88a4259dd58c.bin",
+          "size": 224,
+          "sha256": "e1b18fc510800a49e029cad79f68adcb78036b9de7f0e4bfe1ba88a4259dd58c",
+          "role": "public-01-retry01 outputlog",
+          "label": "public-01-retry01 outputlog",
+          "bytes": 224
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/e1bd21ec5cde996633900fc74aeaaaf4a34d6bf2501544e6584229c7d54fc34c.bin",
+          "size": 310,
+          "sha256": "e1bd21ec5cde996633900fc74aeaaaf4a34d6bf2501544e6584229c7d54fc34c",
+          "role": "public-01-retry01 outputlog",
+          "label": "public-01-retry01 outputlog",
+          "bytes": 310
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/5bd70e62b1cc1cc57e2a224ce7e13234dc9fa590530a0dbf322527be984b53e9.bin",
+          "sha256": "5bd70e62b1cc1cc57e2a224ce7e13234dc9fa590530a0dbf322527be984b53e9",
+          "bytes": 604,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/629e34083722c0843cce6da53423499bc1d1efbbd3c7e83560336f6b7309509f.bin",
+          "sha256": "629e34083722c0843cce6da53423499bc1d1efbbd3c7e83560336f6b7309509f",
+          "bytes": 236,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "本家は描画を続行。CLIはGUIホストを必要とする箇所で停止。 / Native continues drawing; the CLI stops at the graphics host boundary.\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS233.ERB:6: E_FUNCTION: Unknown function @GCREATE\n比較した出力 / Compared observation\nERB/GRAPHICS233.ERB:21: E_UNSUPPORTED: GSETFONT requires the Emuera graphics host"
+    },
+    "GRAPHICS233_gsetfont-method-positive": {
+      "status": "requires_graphics_host",
+      "native_history_sha256": "7c4bb619237a1db0da1bb4ea6b250916facf5679aed3860ce917f68f4fe02c7c",
+      "candidate_stdout_sha256": "d7aef40161036d6ed4f618bc95023394ba1867dceaf6bd40c8be90ae0beb0c35",
+      "candidate_stderr_sha256": "629e34083722c0843cce6da53423499bc1d1efbbd3c7e83560336f6b7309509f",
+      "selected": [
+        "ERB/GRAPHICS233.ERB:21: E_UNSUPPORTED: GSETFONT requires the Emuera graphics host"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS233.ERB:21: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/854c852afdf353b681474344a82545d4f62fd21d6271ba7ce25466c2a2cb642c.bin",
+          "sha256": "854c852afdf353b681474344a82545d4f62fd21d6271ba7ce25466c2a2cb642c",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS233.ERB",
+          "bytes": 1810
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/7c4bb619237a1db0da1bb4ea6b250916facf5679aed3860ce917f68f4fe02c7c.bin",
+          "size": 2196,
+          "sha256": "7c4bb619237a1db0da1bb4ea6b250916facf5679aed3860ce917f68f4fe02c7c",
+          "role": "native-01-retry01 history",
+          "label": "native-01-retry01 history",
+          "bytes": 2196
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/323830646b7822e01af3d8cd7d92554351a69543929e4c099e8e7ceba2e0b615.bin",
+          "size": 481,
+          "sha256": "323830646b7822e01af3d8cd7d92554351a69543929e4c099e8e7ceba2e0b615",
+          "role": "public-01-retry01 stdout",
+          "label": "public-01-retry01 stdout",
+          "bytes": 481
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/eee54d41e57f5f366eeb4837a5b4649a9bc72113a3c07b5ae766eb2c165764f0.bin",
+          "size": 87,
+          "sha256": "eee54d41e57f5f366eeb4837a5b4649a9bc72113a3c07b5ae766eb2c165764f0",
+          "role": "public-01-retry01 stderr",
+          "label": "public-01-retry01 stderr",
+          "bytes": 87
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/d7aef40161036d6ed4f618bc95023394ba1867dceaf6bd40c8be90ae0beb0c35.bin",
+          "sha256": "d7aef40161036d6ed4f618bc95023394ba1867dceaf6bd40c8be90ae0beb0c35",
+          "bytes": 606,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/629e34083722c0843cce6da53423499bc1d1efbbd3c7e83560336f6b7309509f.bin",
+          "sha256": "629e34083722c0843cce6da53423499bc1d1efbbd3c7e83560336f6b7309509f",
+          "bytes": 236,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "本家は描画を続行。CLIはGUIホストを必要とする箇所で停止。 / Native continues drawing; the CLI stops at the graphics host boundary.\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS233.ERB:21: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nERB/GRAPHICS233.ERB:21: E_UNSUPPORTED: GSETFONT requires the Emuera graphics host"
+    },
+    "GRAPHICS233_gsetpen-expr-positive": {
+      "status": "native_unexpected_stop_matches",
+      "native_history_sha256": "799dbff33c53d22e73ccadca5226f2c62da33c322ba04d91b4927fd0df3bca38",
+      "candidate_stdout_sha256": "a3f53b1db82137e2af1617c004d7e6a77fbf0d65eed8eb4eaa1225ea241eb6fd",
+      "candidate_stderr_sha256": "bccb525da5db4bc6e319f9779495499e32cdb78e9d70d3aedfc7f78fbcd923fa",
+      "selected": [
+        "GRAPHICS233.ERBの21行目で予期しないエラーが発生しました:Emuera1824+v24",
+        "System.IndexOutOfRangeException:インデックスが配列の境界外です。"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS233.ERB:6: E_FUNCTION: Unknown function @GCREATE",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/b19cf28513562061160e8ce8c07fade3a50d0e2ff5d397af89c96d83c8716e58.bin",
+          "sha256": "b19cf28513562061160e8ce8c07fade3a50d0e2ff5d397af89c96d83c8716e58",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS233.ERB",
+          "bytes": 993
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/799dbff33c53d22e73ccadca5226f2c62da33c322ba04d91b4927fd0df3bca38.bin",
+          "size": 1910,
+          "sha256": "799dbff33c53d22e73ccadca5226f2c62da33c322ba04d91b4927fd0df3bca38",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 1910
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/4c89e942a92bc9e539b45c3359f5822d7ca9f7bf8140c718501691c00d3c8f8e.bin",
+          "size": 268,
+          "sha256": "4c89e942a92bc9e539b45c3359f5822d7ca9f7bf8140c718501691c00d3c8f8e",
+          "role": "public-01 stdout",
+          "label": "public-01 stdout",
+          "bytes": 268
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/5c432283630c4c16f390ac055bf9b71234df199724c7298717c2a9cf22385271.bin",
+          "size": 214,
+          "sha256": "5c432283630c4c16f390ac055bf9b71234df199724c7298717c2a9cf22385271",
+          "role": "public-01 stderr",
+          "label": "public-01 stderr",
+          "bytes": 214
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/6bd1fbd4550ccf8c66a504be25141520ca145fe3ba1497effcb697a72f411b15.bin",
+          "size": 223,
+          "sha256": "6bd1fbd4550ccf8c66a504be25141520ca145fe3ba1497effcb697a72f411b15",
+          "role": "public-01 outputlog",
+          "label": "public-01 outputlog",
+          "bytes": 223
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/125143be8251143d3d190202e109ec02e7ecd7bedea2a3f8763f6166d41f7291.bin",
+          "size": 309,
+          "sha256": "125143be8251143d3d190202e109ec02e7ecd7bedea2a3f8763f6166d41f7291",
+          "role": "public-01 outputlog",
+          "label": "public-01 outputlog",
+          "bytes": 309
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/a3f53b1db82137e2af1617c004d7e6a77fbf0d65eed8eb4eaa1225ea241eb6fd.bin",
+          "sha256": "a3f53b1db82137e2af1617c004d7e6a77fbf0d65eed8eb4eaa1225ea241eb6fd",
+          "bytes": 606,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/bccb525da5db4bc6e319f9779495499e32cdb78e9d70d3aedfc7f78fbcd923fa.bin",
+          "sha256": "bccb525da5db4bc6e319f9779495499e32cdb78e9d70d3aedfc7f78fbcd923fa",
+          "bytes": 291,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "本家固有の停止位置と例外文を照合 / Native stop location and exception agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS233.ERB:6: E_FUNCTION: Unknown function @GCREATE\n比較した出力 / Compared observation\nGRAPHICS233.ERBの21行目で予期しないエラーが発生しました:Emuera1824+v24\nSystem.IndexOutOfRangeException:インデックスが配列の境界外です。"
+    },
+    "GRAPHICS233_gsetpen-method-positive": {
+      "status": "native_unexpected_stop_matches",
+      "native_history_sha256": "7e382260e322d10f9ed68cc5e0db7ab685833dbe415d5025fcf6c17b21aeafec",
+      "candidate_stdout_sha256": "d29cc5a641ce1dc063201fa47c55d8060c8c4690230217d454fa6c260b2bb2e0",
+      "candidate_stderr_sha256": "bccb525da5db4bc6e319f9779495499e32cdb78e9d70d3aedfc7f78fbcd923fa",
+      "selected": [
+        "GRAPHICS233.ERBの21行目で予期しないエラーが発生しました:Emuera1824+v24",
+        "System.IndexOutOfRangeException:インデックスが配列の境界外です。"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/GRAPHICS233.ERB:21: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/9defe6872e26c61db43018ae0ad4a99ab659bc3db887ca62b519596ba2b2a57a.bin",
+          "sha256": "9defe6872e26c61db43018ae0ad4a99ab659bc3db887ca62b519596ba2b2a57a",
+          "label": "本家の入力 / Native input · ERB/GRAPHICS233.ERB",
+          "bytes": 1002
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/7e382260e322d10f9ed68cc5e0db7ab685833dbe415d5025fcf6c17b21aeafec.bin",
+          "size": 1920,
+          "sha256": "7e382260e322d10f9ed68cc5e0db7ab685833dbe415d5025fcf6c17b21aeafec",
+          "role": "native-01-retry01 history",
+          "label": "native-01-retry01 history",
+          "bytes": 1920
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/34570f7e8ec978ab938408dd78c290d847d8b92daee9a270b0446b76970a7beb.bin",
+          "size": 253,
+          "sha256": "34570f7e8ec978ab938408dd78c290d847d8b92daee9a270b0446b76970a7beb",
+          "role": "public-01-retry01 stdout",
+          "label": "public-01-retry01 stdout",
+          "bytes": 253
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/eee54d41e57f5f366eeb4837a5b4649a9bc72113a3c07b5ae766eb2c165764f0.bin",
+          "size": 87,
+          "sha256": "eee54d41e57f5f366eeb4837a5b4649a9bc72113a3c07b5ae766eb2c165764f0",
+          "role": "public-01-retry01 stderr",
+          "label": "public-01-retry01 stderr",
+          "bytes": 87
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/d29cc5a641ce1dc063201fa47c55d8060c8c4690230217d454fa6c260b2bb2e0.bin",
+          "sha256": "d29cc5a641ce1dc063201fa47c55d8060c8c4690230217d454fa6c260b2bb2e0",
+          "bytes": 608,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/bccb525da5db4bc6e319f9779495499e32cdb78e9d70d3aedfc7f78fbcd923fa.bin",
+          "sha256": "bccb525da5db4bc6e319f9779495499e32cdb78e9d70d3aedfc7f78fbcd923fa",
+          "bytes": 291,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "本家固有の停止位置と例外文を照合 / Native stop location and exception agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/GRAPHICS233.ERB:21: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nGRAPHICS233.ERBの21行目で予期しないエラーが発生しました:Emuera1824+v24\nSystem.IndexOutOfRangeException:インデックスが配列の境界外です。"
+    },
+    "GRAPHICS234_lifecycle-expression-positive": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "edccbd49ea6f82119e015a1b02c78be9cd929941ef747acb74858ee085d3e7e7",
+      "candidate_stdout_sha256": "1015acc6591445c58b8e0ac85aa4a3ca93e424bfed87e9bc09dc984d62b3516e",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN234",
+        "SETUPG=1",
+        "B234 1 create_full",
+        "O234 1",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=12",
+        "ENDOBS234",
+        "B234 2 spritecreated",
+        "O234 2",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 3 spritewidth",
+        "O234 3",
+        "V=4",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 4 spriteheight",
+        "O234 4",
+        "V=3",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 5 repeat",
+        "O234 5",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 6 dispose",
+        "O234 6",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 7 after_dispose",
+        "O234 7",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 8 dispose_again",
+        "O234 8",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 9 crop_recreate",
+        "O234 9",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=123456",
+        "ENDOBS234",
+        "B234 10 crop_width",
+        "O234 10",
+        "V=2",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 11 crop_height",
+        "O234 11",
+        "V=2",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 12 crop_dispose",
+        "O234 12",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 13 anime_create",
+        "O234 13",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=123",
+        "ENDOBS234",
+        "B234 14 spritecreated",
+        "O234 14",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 15 spritewidth",
+        "O234 15",
+        "V=4",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 16 spriteheight",
+        "O234 16",
+        "V=3",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 17 anime_repeat",
+        "O234 17",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 18 frame1",
+        "O234 18",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=123456789",
+        "ENDOBS234",
+        "B234 19 frame2",
+        "O234 19",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=123456789",
+        "ENDOBS234",
+        "B234 20 delay_zero",
+        "O234 20",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=123456789",
+        "ENDOBS234",
+        "B234 21 rect_outside",
+        "O234 21",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=123456",
+        "ENDOBS234",
+        "B234 22 missing_graph",
+        "O234 22",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=12",
+        "ENDOBS234",
+        "B234 23 post_frames_spritecreated",
+        "O234 23",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 24 post_frames_spritewidth",
+        "O234 24",
+        "V=4",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 25 post_frames_spriteheight",
+        "O234 25",
+        "V=3",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 26 timer_enable",
+        "O234 26",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 27 timer_disable",
+        "O234 27",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 28 anime_dispose",
+        "O234 28",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 29 anime_after_dispose",
+        "O234 29",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 30 anime_dispose_again",
+        "O234 30",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "DONE234"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/580dc1a21324c709f4dc8a677afdbe7a3d928b11307d86e14f4db7b2408f75de.bin",
+          "sha256": "580dc1a21324c709f4dc8a677afdbe7a3d928b11307d86e14f4db7b2408f75de",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 6917
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/edccbd49ea6f82119e015a1b02c78be9cd929941ef747acb74858ee085d3e7e7.bin",
+          "size": 8418,
+          "sha256": "edccbd49ea6f82119e015a1b02c78be9cd929941ef747acb74858ee085d3e7e7",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 8418
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f16cf4b1bb1e211b20b7c3ca485fae1031126cc9923ce12978a19b1e7bdc354a.bin",
+          "size": 54,
+          "sha256": "f16cf4b1bb1e211b20b7c3ca485fae1031126cc9923ce12978a19b1e7bdc354a",
+          "role": "public history",
+          "label": "public history",
+          "bytes": 54
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/3c24acb8fc160366702bdc46ee2bb7ef611a35ed05a008a8c29d674d0dcd2da0.bin",
+          "size": 84,
+          "sha256": "3c24acb8fc160366702bdc46ee2bb7ef611a35ed05a008a8c29d674d0dcd2da0",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 84
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc.bin",
+          "size": 218,
+          "sha256": "fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 218
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/ad8ed9f6858732c39eaf200d0b6c8f5b42ae1d07859be096eaff1c54da898d7b.bin",
+          "size": 96,
+          "sha256": "ad8ed9f6858732c39eaf200d0b6c8f5b42ae1d07859be096eaff1c54da898d7b",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 96
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/1015acc6591445c58b8e0ac85aa4a3ca93e424bfed87e9bc09dc984d62b3516e.bin",
+          "sha256": "1015acc6591445c58b8e0ac85aa4a3ca93e424bfed87e9bc09dc984d62b3516e",
+          "bytes": 5904,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE\n比較した出力 / Compared observation\nBEGIN234\nSETUPG=1\nB234 1 create_full\nO234 1\nV=1\nR=701\nS=sent234\nE=12\nENDOBS234\nB234 2 spritecreated\nO234 2\nV=1\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 3 spritewidth\nO234 3\nV=4\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 4 spriteheight\nO234 4\nV=3\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 5 repeat\nO234 5\nV=0\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 6 dispose\nO234 6\nV=1\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 7 after_dispose\nO234 7\nV=0\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 8 dispose_again\nO234 8\nV=0\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 9 crop_recreate\nO234 9\nV=1\nR=701\nS=sent234\nE=123456\nENDOBS234\nB234 10 crop_width\nO234 10\nV=2\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 11 crop_height\nO234 11\nV=2\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 12 crop_dispose\nO234 12\nV=1\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 13 anime_create\nO234 13\nV=1\nR=701\nS=sent234\nE=123\nENDOBS234\nB234 14 spritecreated\nO234 14\nV=1\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 15 spritewidth\nO234 15\nV=4\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 16 spriteheight\nO234 16\nV=3\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 17 anime_repeat\nO234 17\nV=0\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 18 frame1\nO234 18\nV=1\nR=701\nS=sent234\nE=123456789\nENDOBS234\nB234 19 frame2\nO234 19\nV=1\nR=701\nS=sent234\nE=123456789\nENDOBS234\nB234 20 delay_zero\nO234 20\nV=0\nR=701\nS=sent234\nE=123456789\nENDOBS234\nB234 21 rect_outside\nO234 21\nV=0\nR=701\nS=sent234\nE=123456\nENDOBS234\nB234 22 missing_graph\nO234 22\nV=0\nR=701\nS=sent234\nE=12\nENDOBS234\nB234 23 post_frames_spritecreated\nO234 23\nV=1\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 24 post_frames_spritewidth\nO234 24\nV=4\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 25 post_frames_spriteheight\nO234 25\nV=3\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 26 timer_enable\nO234 26\nV=1\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 27 timer_disable\nO234 27\nV=1\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 28 anime_dispose\nO234 28\nV=1\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 29 anime_after_dispose\nO234 29\nV=0\nR=701\nS=sent234\nE=1\nENDOBS234\nB234 30 anime_dispose_again\nO234 30\nV=0\nR=701\nS=sent234\nE=1\nENDOBS234\nDONE234"
+    },
+    "GRAPHICS234_lifecycle-method-positive": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "bda435585e47dbeeca15ba0f97f4b42b35a3fa862994b226dab93f22ca584596",
+      "candidate_stdout_sha256": "e67342ae760cfec53139e11acb332384991f751fd1b6f6fcbce704eecc7adcee",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN234",
+        "SETUPG=1",
+        "B234 1 create_full",
+        "O234 1",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=12",
+        "ENDOBS234",
+        "B234 2 spritecreated",
+        "O234 2",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 3 spritewidth",
+        "O234 3",
+        "V=4",
+        "R=4",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 4 spriteheight",
+        "O234 4",
+        "V=3",
+        "R=3",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 5 repeat",
+        "O234 5",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 6 dispose",
+        "O234 6",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 7 after_dispose",
+        "O234 7",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 8 dispose_again",
+        "O234 8",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 9 crop_recreate",
+        "O234 9",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=123456",
+        "ENDOBS234",
+        "B234 10 crop_width",
+        "O234 10",
+        "V=2",
+        "R=2",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 11 crop_height",
+        "O234 11",
+        "V=2",
+        "R=2",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 12 crop_dispose",
+        "O234 12",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 13 anime_create",
+        "O234 13",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=123",
+        "ENDOBS234",
+        "B234 14 spritecreated",
+        "O234 14",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 15 spritewidth",
+        "O234 15",
+        "V=4",
+        "R=4",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 16 spriteheight",
+        "O234 16",
+        "V=3",
+        "R=3",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 17 anime_repeat",
+        "O234 17",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 18 frame1",
+        "O234 18",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=123456789",
+        "ENDOBS234",
+        "B234 19 frame2",
+        "O234 19",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=123456789",
+        "ENDOBS234",
+        "B234 20 delay_zero",
+        "O234 20",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=123456789",
+        "ENDOBS234",
+        "B234 21 rect_outside",
+        "O234 21",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=123456",
+        "ENDOBS234",
+        "B234 22 missing_graph",
+        "O234 22",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=12",
+        "ENDOBS234",
+        "B234 23 post_frames_spritecreated",
+        "O234 23",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 24 post_frames_spritewidth",
+        "O234 24",
+        "V=4",
+        "R=4",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 25 post_frames_spriteheight",
+        "O234 25",
+        "V=3",
+        "R=3",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 26 timer_enable",
+        "O234 26",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 27 timer_disable",
+        "O234 27",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 28 anime_dispose",
+        "O234 28",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 29 anime_after_dispose",
+        "O234 29",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "B234 30 anime_dispose_again",
+        "O234 30",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "DONE234"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:13: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-101-20261117/assets/196a15fbfa736c6e99a6ed40dc4dc2aff9dd31973eff134ed7e8f2c21ad9bad2.bin",
+          "sha256": "196a15fbfa736c6e99a6ed40dc4dc2aff9dd31973eff134ed7e8f2c21ad9bad2",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 7127
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/index.json",
+          "size": 444042,
+          "sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 444042
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/bda435585e47dbeeca15ba0f97f4b42b35a3fa862994b226dab93f22ca584596.bin",
+          "size": 8298,
+          "sha256": "bda435585e47dbeeca15ba0f97f4b42b35a3fa862994b226dab93f22ca584596",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 8298
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/d87d8da6253eb5964ec84c79fd4aee64debd98ac1798e150ef270bcbf8499b97.bin",
+          "size": 2616,
+          "sha256": "d87d8da6253eb5964ec84c79fd4aee64debd98ac1798e150ef270bcbf8499b97",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 2616
+        },
+        {
+          "path": "evidence/multi-group-101-20261117/assets/fd40f5b8bf34e800e25a89b75ad3eb7258b517e24706a5804d9b0144ef6a6e5b.bin",
+          "size": 89,
+          "sha256": "fd40f5b8bf34e800e25a89b75ad3eb7258b517e24706a5804d9b0144ef6a6e5b",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 89
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/e67342ae760cfec53139e11acb332384991f751fd1b6f6fcbce704eecc7adcee.bin",
+          "sha256": "e67342ae760cfec53139e11acb332384991f751fd1b6f6fcbce704eecc7adcee",
+          "bytes": 5844,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:13: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nBEGIN234\nSETUPG=1\nB234 1 create_full\nO234 1\nV=1\nR=1\nS=sent234\nE=12\nENDOBS234\nB234 2 spritecreated\nO234 2\nV=1\nR=1\nS=sent234\nE=1\nENDOBS234\nB234 3 spritewidth\nO234 3\nV=4\nR=4\nS=sent234\nE=1\nENDOBS234\nB234 4 spriteheight\nO234 4\nV=3\nR=3\nS=sent234\nE=1\nENDOBS234\nB234 5 repeat\nO234 5\nV=0\nR=0\nS=sent234\nE=1\nENDOBS234\nB234 6 dispose\nO234 6\nV=1\nR=1\nS=sent234\nE=1\nENDOBS234\nB234 7 after_dispose\nO234 7\nV=0\nR=0\nS=sent234\nE=1\nENDOBS234\nB234 8 dispose_again\nO234 8\nV=0\nR=0\nS=sent234\nE=1\nENDOBS234\nB234 9 crop_recreate\nO234 9\nV=1\nR=1\nS=sent234\nE=123456\nENDOBS234\nB234 10 crop_width\nO234 10\nV=2\nR=2\nS=sent234\nE=1\nENDOBS234\nB234 11 crop_height\nO234 11\nV=2\nR=2\nS=sent234\nE=1\nENDOBS234\nB234 12 crop_dispose\nO234 12\nV=1\nR=1\nS=sent234\nE=1\nENDOBS234\nB234 13 anime_create\nO234 13\nV=1\nR=1\nS=sent234\nE=123\nENDOBS234\nB234 14 spritecreated\nO234 14\nV=1\nR=1\nS=sent234\nE=1\nENDOBS234\nB234 15 spritewidth\nO234 15\nV=4\nR=4\nS=sent234\nE=1\nENDOBS234\nB234 16 spriteheight\nO234 16\nV=3\nR=3\nS=sent234\nE=1\nENDOBS234\nB234 17 anime_repeat\nO234 17\nV=0\nR=0\nS=sent234\nE=1\nENDOBS234\nB234 18 frame1\nO234 18\nV=1\nR=1\nS=sent234\nE=123456789\nENDOBS234\nB234 19 frame2\nO234 19\nV=1\nR=1\nS=sent234\nE=123456789\nENDOBS234\nB234 20 delay_zero\nO234 20\nV=0\nR=0\nS=sent234\nE=123456789\nENDOBS234\nB234 21 rect_outside\nO234 21\nV=0\nR=0\nS=sent234\nE=123456\nENDOBS234\nB234 22 missing_graph\nO234 22\nV=0\nR=0\nS=sent234\nE=12\nENDOBS234\nB234 23 post_frames_spritecreated\nO234 23\nV=1\nR=1\nS=sent234\nE=1\nENDOBS234\nB234 24 post_frames_spritewidth\nO234 24\nV=4\nR=4\nS=sent234\nE=1\nENDOBS234\nB234 25 post_frames_spriteheight\nO234 25\nV=3\nR=3\nS=sent234\nE=1\nENDOBS234\nB234 26 timer_enable\nO234 26\nV=1\nR=1\nS=sent234\nE=1\nENDOBS234\nB234 27 timer_disable\nO234 27\nV=1\nR=1\nS=sent234\nE=1\nENDOBS234\nB234 28 anime_dispose\nO234 28\nV=1\nR=1\nS=sent234\nE=1\nENDOBS234\nB234 29 anime_after_dispose\nO234 29\nV=0\nR=0\nS=sent234\nE=1\nENDOBS234\nB234 30 anime_dispose_again\nO234 30\nV=0\nR=0\nS=sent234\nE=1\nENDOBS234\nDONE234"
+    },
+    "GRAPHICS235_gdrawg-expression-missing-source": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "fb2d047bdb8cc0f87f3ef035470c5b1e0ce89977fcbdbca0f15460d16be699f7",
+      "candidate_stdout_sha256": "35ae74042926654e794048c52b3ce3b5d6db859430d707bb9620f358fa22e897",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN235 gdrawg-expression-missing-source",
+        "SETUP_DEST",
+        "TARGET235",
+        "OBS235",
+        "RET=0",
+        "RESULT=701",
+        "RESULTS=sentinel235",
+        "EVAL=12",
+        "P00=4278190080",
+        "P32=4278190080",
+        "ENDOBS235",
+        "DONE235"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/27274a26059392e838aa84c890a8c6a12a42788b9449a695ff0c1add5df5ce3f.bin",
+          "sha256": "27274a26059392e838aa84c890a8c6a12a42788b9449a695ff0c1add5df5ce3f",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 768
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/fb2d047bdb8cc0f87f3ef035470c5b1e0ce89977fcbdbca0f15460d16be699f7.bin",
+          "size": 640,
+          "sha256": "fb2d047bdb8cc0f87f3ef035470c5b1e0ce89977fcbdbca0f15460d16be699f7",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 640
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/23fe1419dd888d148bd3418103e94cd93002af87fae9a1c4fc3ed7ba0f251a50.bin",
+          "size": 208,
+          "sha256": "23fe1419dd888d148bd3418103e94cd93002af87fae9a1c4fc3ed7ba0f251a50",
+          "role": "public history",
+          "label": "public history",
+          "bytes": 208
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/7ae9acc8971de9290d4dd5d5e0859415e2070eca7e7d91ae76941aaab9341b38.bin",
+          "size": 187,
+          "sha256": "7ae9acc8971de9290d4dd5d5e0859415e2070eca7e7d91ae76941aaab9341b38",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 187
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc.bin",
+          "size": 218,
+          "sha256": "fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 218
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/9483795a240f95a3d83818d13664d7ca995945abceb0de293b53fda3eace7935.bin",
+          "size": 129,
+          "sha256": "9483795a240f95a3d83818d13664d7ca995945abceb0de293b53fda3eace7935",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 129
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/7d44016c4547fa9f027e43a529a70ce5a4c7c0078f9352eb8310c320d3e6c5bd.bin",
+          "size": 211,
+          "sha256": "7d44016c4547fa9f027e43a529a70ce5a4c7c0078f9352eb8310c320d3e6c5bd",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 211
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/35ae74042926654e794048c52b3ce3b5d6db859430d707bb9620f358fa22e897.bin",
+          "sha256": "35ae74042926654e794048c52b3ce3b5d6db859430d707bb9620f358fa22e897",
+          "bytes": 481,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE\n比較した出力 / Compared observation\nBEGIN235 gdrawg-expression-missing-source\nSETUP_DEST\nTARGET235\nOBS235\nRET=0\nRESULT=701\nRESULTS=sentinel235\nEVAL=12\nP00=4278190080\nP32=4278190080\nENDOBS235\nDONE235"
+    },
+    "GRAPHICS235_gdrawg-expression-positive": {
+      "status": "requires_graphics_host",
+      "native_history_sha256": "a47bb15ae4f87450562e3c4dbfee65cc0b2d41f4d58535920f49bcf689b837cc",
+      "candidate_stdout_sha256": "aed59aa85c53928f400e476a2ab4f7ee0dd76eda6e465e3db02f20c8cb371ee1",
+      "candidate_stderr_sha256": "eeacc8e03d51bb171e5455adc74d5ff7b8c112e11b77a9b31166bfd9c21d8599",
+      "selected": [
+        "ERB/SEARCHBOUND01.ERB:15: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/306f7e7b8e1096fe66fb7adcf613535f575b47bf0e8814524da044d27ca7d0c1.bin",
+          "sha256": "306f7e7b8e1096fe66fb7adcf613535f575b47bf0e8814524da044d27ca7d0c1",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 808
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/a47bb15ae4f87450562e3c4dbfee65cc0b2d41f4d58535920f49bcf689b837cc.bin",
+          "size": 628,
+          "sha256": "a47bb15ae4f87450562e3c4dbfee65cc0b2d41f4d58535920f49bcf689b837cc",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 628
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/62b33e0b6d4c2912311e35d0b9aa5674771019d5f1d6ad40738f405b1f2dd4fa.bin",
+          "size": 196,
+          "sha256": "62b33e0b6d4c2912311e35d0b9aa5674771019d5f1d6ad40738f405b1f2dd4fa",
+          "role": "public history",
+          "label": "public history",
+          "bytes": 196
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/dbf846cf213656c9d6b03fbe01891cb17cd30f9b1e6c30318ba4441b4532c1bc.bin",
+          "size": 181,
+          "sha256": "dbf846cf213656c9d6b03fbe01891cb17cd30f9b1e6c30318ba4441b4532c1bc",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 181
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc.bin",
+          "size": 218,
+          "sha256": "fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 218
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/cff3e77958ecd02fa55446ce3195a031ab6434f0f7f1de391a1f5b8cac87ff47.bin",
+          "size": 123,
+          "sha256": "cff3e77958ecd02fa55446ce3195a031ab6434f0f7f1de391a1f5b8cac87ff47",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 123
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/053649f31313da15ec61e488d569a942a7f787611911b75a93ffdfefd34cf0c9.bin",
+          "size": 205,
+          "sha256": "053649f31313da15ec61e488d569a942a7f787611911b75a93ffdfefd34cf0c9",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 205
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/aed59aa85c53928f400e476a2ab4f7ee0dd76eda6e465e3db02f20c8cb371ee1.bin",
+          "sha256": "aed59aa85c53928f400e476a2ab4f7ee0dd76eda6e465e3db02f20c8cb371ee1",
+          "bytes": 250,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/eeacc8e03d51bb171e5455adc74d5ff7b8c112e11b77a9b31166bfd9c21d8599.bin",
+          "sha256": "eeacc8e03d51bb171e5455adc74d5ff7b8c112e11b77a9b31166bfd9c21d8599",
+          "bytes": 238,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "本家は描画を続行。CLIはGUIホストを必要とする箇所で停止。 / Native continues drawing; the CLI stops at the graphics host boundary.\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE\n比較した出力 / Compared observation\nERB/SEARCHBOUND01.ERB:15: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host"
+    },
+    "GRAPHICS235_gdrawg-method-missing-source": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "7e17b35c93d9d967185773e64b631af2925064387f28683d330bb902f5c26568",
+      "candidate_stdout_sha256": "5af91e66c045c191b7952a593057e51c26b7121b732d52ff9a5b482f23cdfaf4",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN235 gdrawg-method-missing-source",
+        "SETUP_DEST",
+        "TARGET235",
+        "OBS235",
+        "RET=0",
+        "RESULT=0",
+        "RESULTS=sentinel235",
+        "EVAL=12",
+        "P00=4278190080",
+        "P32=4278190080",
+        "ENDOBS235",
+        "DONE235"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:13: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/566b5655846d7e165ef1d53b08ed78f56892edd8e618c76a7245c9a82eb06c76.bin",
+          "sha256": "566b5655846d7e165ef1d53b08ed78f56892edd8e618c76a7245c9a82eb06c76",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 771
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/7e17b35c93d9d967185773e64b631af2925064387f28683d330bb902f5c26568.bin",
+          "size": 628,
+          "sha256": "7e17b35c93d9d967185773e64b631af2925064387f28683d330bb902f5c26568",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 628
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/b0309210615dc136b789e523c43e64dc7eb10512b45e494a4eeb62778c22a3c7.bin",
+          "size": 172,
+          "sha256": "b0309210615dc136b789e523c43e64dc7eb10512b45e494a4eeb62778c22a3c7",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 172
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/fd40f5b8bf34e800e25a89b75ad3eb7258b517e24706a5804d9b0144ef6a6e5b.bin",
+          "size": 89,
+          "sha256": "fd40f5b8bf34e800e25a89b75ad3eb7258b517e24706a5804d9b0144ef6a6e5b",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 89
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/5af91e66c045c191b7952a593057e51c26b7121b732d52ff9a5b482f23cdfaf4.bin",
+          "sha256": "5af91e66c045c191b7952a593057e51c26b7121b732d52ff9a5b482f23cdfaf4",
+          "bytes": 475,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:13: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nBEGIN235 gdrawg-method-missing-source\nSETUP_DEST\nTARGET235\nOBS235\nRET=0\nRESULT=0\nRESULTS=sentinel235\nEVAL=12\nP00=4278190080\nP32=4278190080\nENDOBS235\nDONE235"
+    },
+    "GRAPHICS235_gdrawg-method-positive": {
+      "status": "requires_graphics_host",
+      "native_history_sha256": "57f2dd704e80e4c0eb07353f31f42329eaf8067f857852c72778987c928fe990",
+      "candidate_stdout_sha256": "bc6ab7c08552b1f90a0cce7a335a70141bd0e1d0cb176a6068208834a4ec1684",
+      "candidate_stderr_sha256": "eeacc8e03d51bb171e5455adc74d5ff7b8c112e11b77a9b31166bfd9c21d8599",
+      "selected": [
+        "ERB/SEARCHBOUND01.ERB:15: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:15: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/0ce11d3843467b55fa8016cb1ba0c993a5fd29147bef5c5f217ccb6a559fb7d5.bin",
+          "sha256": "0ce11d3843467b55fa8016cb1ba0c993a5fd29147bef5c5f217ccb6a559fb7d5",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 811
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/57f2dd704e80e4c0eb07353f31f42329eaf8067f857852c72778987c928fe990.bin",
+          "size": 616,
+          "sha256": "57f2dd704e80e4c0eb07353f31f42329eaf8067f857852c72778987c928fe990",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 616
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/35f4122047db48adeb74ffa10b98b25d20ed157370f7705e52a4801acab8dea9.bin",
+          "size": 172,
+          "sha256": "35f4122047db48adeb74ffa10b98b25d20ed157370f7705e52a4801acab8dea9",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 172
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/b3d045d77cd049036196c3c8d5b8025536292adc67ffb230c24954003c0375bb.bin",
+          "size": 89,
+          "sha256": "b3d045d77cd049036196c3c8d5b8025536292adc67ffb230c24954003c0375bb",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 89
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/bc6ab7c08552b1f90a0cce7a335a70141bd0e1d0cb176a6068208834a4ec1684.bin",
+          "sha256": "bc6ab7c08552b1f90a0cce7a335a70141bd0e1d0cb176a6068208834a4ec1684",
+          "bytes": 246,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/eeacc8e03d51bb171e5455adc74d5ff7b8c112e11b77a9b31166bfd9c21d8599.bin",
+          "sha256": "eeacc8e03d51bb171e5455adc74d5ff7b8c112e11b77a9b31166bfd9c21d8599",
+          "bytes": 238,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "本家は描画を続行。CLIはGUIホストを必要とする箇所で停止。 / Native continues drawing; the CLI stops at the graphics host boundary.\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:15: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nERB/SEARCHBOUND01.ERB:15: E_UNSUPPORTED: GDRAWG requires the Emuera graphics host"
+    },
+    "GRAPHICS235_gdrawgwithmask-expression-missing-source": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "d18ff113397d20cce5572def7676fb1e7cae0ebc5ecabd5c5386b33c6876ed71",
+      "candidate_stdout_sha256": "95e38ab68a168f8fe38be8b393942f12ba2f4475ac4e4c2cf395cec8a988d138",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN235 gdrawgwithmask-expression-missing-source",
+        "SETUP_DEST",
+        "TARGET235",
+        "OBS235",
+        "RET=0",
+        "RESULT=701",
+        "RESULTS=sentinel235",
+        "EVAL=12",
+        "P00=4278190080",
+        "P32=4278190080",
+        "ENDOBS235",
+        "DONE235"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/50705b223041cfd962f8a325ff46b8a0bc87550fb350ccf1b0a8e5825ab1a273.bin",
+          "sha256": "50705b223041cfd962f8a325ff46b8a0bc87550fb350ccf1b0a8e5825ab1a273",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 792
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/d18ff113397d20cce5572def7676fb1e7cae0ebc5ecabd5c5386b33c6876ed71.bin",
+          "size": 656,
+          "sha256": "d18ff113397d20cce5572def7676fb1e7cae0ebc5ecabd5c5386b33c6876ed71",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 656
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/c24764b89c949f75b222aa3ecddd40d52b04f4a2397bff01e828ade0396c6e78.bin",
+          "size": 224,
+          "sha256": "c24764b89c949f75b222aa3ecddd40d52b04f4a2397bff01e828ade0396c6e78",
+          "role": "public history",
+          "label": "public history",
+          "bytes": 224
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/efe19ad2b175e538a40a9b76487fcf237f131a45731cd76930ad6f2fb5f9032d.bin",
+          "size": 195,
+          "sha256": "efe19ad2b175e538a40a9b76487fcf237f131a45731cd76930ad6f2fb5f9032d",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 195
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc.bin",
+          "size": 218,
+          "sha256": "fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 218
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/9c749537494f362dbe876bb88c209b8d58debddca4676a7661a589b9ab4e62e8.bin",
+          "size": 137,
+          "sha256": "9c749537494f362dbe876bb88c209b8d58debddca4676a7661a589b9ab4e62e8",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 137
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/797106e94adf52816197bd4dd4746972b4ae6558d06499508b6e8a3d979f0ece.bin",
+          "size": 219,
+          "sha256": "797106e94adf52816197bd4dd4746972b4ae6558d06499508b6e8a3d979f0ece",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 219
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/95e38ab68a168f8fe38be8b393942f12ba2f4475ac4e4c2cf395cec8a988d138.bin",
+          "sha256": "95e38ab68a168f8fe38be8b393942f12ba2f4475ac4e4c2cf395cec8a988d138",
+          "bytes": 489,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE\n比較した出力 / Compared observation\nBEGIN235 gdrawgwithmask-expression-missing-source\nSETUP_DEST\nTARGET235\nOBS235\nRET=0\nRESULT=701\nRESULTS=sentinel235\nEVAL=12\nP00=4278190080\nP32=4278190080\nENDOBS235\nDONE235"
+    },
+    "GRAPHICS235_gdrawgwithmask-expression-positive": {
+      "status": "requires_graphics_host",
+      "native_history_sha256": "169f74f6441c082bec39f6900fa4ff1bf7fe7d061f5225952fa5ef2a207c4e19",
+      "candidate_stdout_sha256": "228738a916d6231b6f6192a2eb6dc522035121942205c17e9b9e9f102136654a",
+      "candidate_stderr_sha256": "cb066c3007dd24cb8d98a43f5224bc345170f87087bbfa61a82848a157bec214",
+      "selected": [
+        "ERB/SEARCHBOUND01.ERB:17: E_UNSUPPORTED: GDRAWGWITHMASK requires the Emuera graphics host"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/74fc4de0aab5e1305c95afd4399abc5d32113e6553de1e6b63cdc0356989505d.bin",
+          "sha256": "74fc4de0aab5e1305c95afd4399abc5d32113e6553de1e6b63cdc0356989505d",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 878
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/169f74f6441c082bec39f6900fa4ff1bf7fe7d061f5225952fa5ef2a207c4e19.bin",
+          "size": 648,
+          "sha256": "169f74f6441c082bec39f6900fa4ff1bf7fe7d061f5225952fa5ef2a207c4e19",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 648
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/7a1062d313046bf37bec03b6587e05f9833d05862a4932037c14f36c5db7ba81.bin",
+          "size": 212,
+          "sha256": "7a1062d313046bf37bec03b6587e05f9833d05862a4932037c14f36c5db7ba81",
+          "role": "public history",
+          "label": "public history",
+          "bytes": 212
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/c3e37595ea4ee2d6a6dff9ad0bbd5b488584a896cac8331c1bda5fef6b01d190.bin",
+          "size": 189,
+          "sha256": "c3e37595ea4ee2d6a6dff9ad0bbd5b488584a896cac8331c1bda5fef6b01d190",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 189
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc.bin",
+          "size": 218,
+          "sha256": "fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 218
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/6449905a48d9ec317c7723543897fac16d258be74126104f4ef1180e3acaead3.bin",
+          "size": 131,
+          "sha256": "6449905a48d9ec317c7723543897fac16d258be74126104f4ef1180e3acaead3",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 131
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/358719e62358b74aefe078c55201f9c96bb70b01d4052c5451041f2d15314750.bin",
+          "size": 213,
+          "sha256": "358719e62358b74aefe078c55201f9c96bb70b01d4052c5451041f2d15314750",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 213
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/228738a916d6231b6f6192a2eb6dc522035121942205c17e9b9e9f102136654a.bin",
+          "sha256": "228738a916d6231b6f6192a2eb6dc522035121942205c17e9b9e9f102136654a",
+          "bytes": 258,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/cb066c3007dd24cb8d98a43f5224bc345170f87087bbfa61a82848a157bec214.bin",
+          "sha256": "cb066c3007dd24cb8d98a43f5224bc345170f87087bbfa61a82848a157bec214",
+          "bytes": 246,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "本家は描画を続行。CLIはGUIホストを必要とする箇所で停止。 / Native continues drawing; the CLI stops at the graphics host boundary.\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE\n比較した出力 / Compared observation\nERB/SEARCHBOUND01.ERB:17: E_UNSUPPORTED: GDRAWGWITHMASK requires the Emuera graphics host"
+    },
+    "GRAPHICS235_gdrawgwithmask-method-missing-source": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "2e44c46f6f2fc5bb4e08e7546ee0e7138a733a3da968b56346fad1b4d4e9ac79",
+      "candidate_stdout_sha256": "a6f84033fe3862659b3b66248b7db81f7fe35eca12990f30edefacfa74d50c30",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN235 gdrawgwithmask-method-missing-source",
+        "SETUP_DEST",
+        "TARGET235",
+        "OBS235",
+        "RET=0",
+        "RESULT=0",
+        "RESULTS=sentinel235",
+        "EVAL=12",
+        "P00=4278190080",
+        "P32=4278190080",
+        "ENDOBS235",
+        "DONE235"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:13: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/869fef12787a1c75bf3ffe9fd3461887099a445f9989151bf887d9b8651a46e8.bin",
+          "sha256": "869fef12787a1c75bf3ffe9fd3461887099a445f9989151bf887d9b8651a46e8",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 795
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/2e44c46f6f2fc5bb4e08e7546ee0e7138a733a3da968b56346fad1b4d4e9ac79.bin",
+          "size": 644,
+          "sha256": "2e44c46f6f2fc5bb4e08e7546ee0e7138a733a3da968b56346fad1b4d4e9ac79",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 644
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/6884f9f1b295636a8194bf1df56111b4daf279514612fc55f9470fa703f8cb26.bin",
+          "size": 188,
+          "sha256": "6884f9f1b295636a8194bf1df56111b4daf279514612fc55f9470fa703f8cb26",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 188
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/fd40f5b8bf34e800e25a89b75ad3eb7258b517e24706a5804d9b0144ef6a6e5b.bin",
+          "size": 89,
+          "sha256": "fd40f5b8bf34e800e25a89b75ad3eb7258b517e24706a5804d9b0144ef6a6e5b",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 89
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/a6f84033fe3862659b3b66248b7db81f7fe35eca12990f30edefacfa74d50c30.bin",
+          "sha256": "a6f84033fe3862659b3b66248b7db81f7fe35eca12990f30edefacfa74d50c30",
+          "bytes": 483,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:13: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nBEGIN235 gdrawgwithmask-method-missing-source\nSETUP_DEST\nTARGET235\nOBS235\nRET=0\nRESULT=0\nRESULTS=sentinel235\nEVAL=12\nP00=4278190080\nP32=4278190080\nENDOBS235\nDONE235"
+    },
+    "GRAPHICS235_gdrawgwithmask-method-positive": {
+      "status": "requires_graphics_host",
+      "native_history_sha256": "f47f739c021373f8bdbc2a685ec760ad0839e9621e75854d93fd829a2a5d88fb",
+      "candidate_stdout_sha256": "a345fe88c04effa16de769e6bc73f749d97ae7b6548249d6a2b35d80feaeb78c",
+      "candidate_stderr_sha256": "cb066c3007dd24cb8d98a43f5224bc345170f87087bbfa61a82848a157bec214",
+      "selected": [
+        "ERB/SEARCHBOUND01.ERB:17: E_UNSUPPORTED: GDRAWGWITHMASK requires the Emuera graphics host"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:17: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/9cfdaceb7e3ea9c937a59a3a6994a428f34430e41ab36d6a0453e34950517556.bin",
+          "sha256": "9cfdaceb7e3ea9c937a59a3a6994a428f34430e41ab36d6a0453e34950517556",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 881
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f47f739c021373f8bdbc2a685ec760ad0839e9621e75854d93fd829a2a5d88fb.bin",
+          "size": 636,
+          "sha256": "f47f739c021373f8bdbc2a685ec760ad0839e9621e75854d93fd829a2a5d88fb",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 636
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/4d5a068f9e6baf5a3a31466f1e07693603ce6ef6dd599475ca2346ee353c1bcc.bin",
+          "size": 188,
+          "sha256": "4d5a068f9e6baf5a3a31466f1e07693603ce6ef6dd599475ca2346ee353c1bcc",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 188
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/2ba121a119ed3bf9ff61d890e14f83c54d8e155dd1769070ef5cb63343d9146d.bin",
+          "size": 89,
+          "sha256": "2ba121a119ed3bf9ff61d890e14f83c54d8e155dd1769070ef5cb63343d9146d",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 89
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/a345fe88c04effa16de769e6bc73f749d97ae7b6548249d6a2b35d80feaeb78c.bin",
+          "sha256": "a345fe88c04effa16de769e6bc73f749d97ae7b6548249d6a2b35d80feaeb78c",
+          "bytes": 254,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/cb066c3007dd24cb8d98a43f5224bc345170f87087bbfa61a82848a157bec214.bin",
+          "sha256": "cb066c3007dd24cb8d98a43f5224bc345170f87087bbfa61a82848a157bec214",
+          "bytes": 246,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "本家は描画を続行。CLIはGUIホストを必要とする箇所で停止。 / Native continues drawing; the CLI stops at the graphics host boundary.\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:17: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nERB/SEARCHBOUND01.ERB:17: E_UNSUPPORTED: GDRAWGWITHMASK requires the Emuera graphics host"
+    },
+    "GRAPHICS235_gdrawsprite-expression-missing-source": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "2d0ed88f61b759af2fd36a4d71670ce061f138a53e8ab443f1c8731ab5da0ef6",
+      "candidate_stdout_sha256": "687458d659dfaaf1c53eda93c5b7e13e5373e4652d22743585ed95f6b42a7359",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN235 gdrawsprite-expression-missing-source",
+        "SETUP_DEST",
+        "TARGET235",
+        "OBS235",
+        "RET=0",
+        "RESULT=701",
+        "RESULTS=sentinel235",
+        "EVAL=12",
+        "P00=4278190080",
+        "P32=4278190080",
+        "ENDOBS235",
+        "DONE235"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/b9a86611b27f624dc5d44b3f7938dc7cefa09afe2e35ec0eda08c7f12420c4fb.bin",
+          "sha256": "b9a86611b27f624dc5d44b3f7938dc7cefa09afe2e35ec0eda08c7f12420c4fb",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 783
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/2d0ed88f61b759af2fd36a4d71670ce061f138a53e8ab443f1c8731ab5da0ef6.bin",
+          "size": 650,
+          "sha256": "2d0ed88f61b759af2fd36a4d71670ce061f138a53e8ab443f1c8731ab5da0ef6",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 650
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/0b896725bcf5512af6e138580f3b7ba1b9b87a5240f12ad3e1a20a9d5d7238e8.bin",
+          "size": 218,
+          "sha256": "0b896725bcf5512af6e138580f3b7ba1b9b87a5240f12ad3e1a20a9d5d7238e8",
+          "role": "public history",
+          "label": "public history",
+          "bytes": 218
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/ff9f316cb4a69349c0c2245f6b301fbc6c824bc6088da11f654daa27d1d318eb.bin",
+          "size": 192,
+          "sha256": "ff9f316cb4a69349c0c2245f6b301fbc6c824bc6088da11f654daa27d1d318eb",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 192
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc.bin",
+          "size": 218,
+          "sha256": "fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 218
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/9db7fbf9e446f85e581f321f0f15c94b48caeb5af365c08320471b004c610d6d.bin",
+          "size": 134,
+          "sha256": "9db7fbf9e446f85e581f321f0f15c94b48caeb5af365c08320471b004c610d6d",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 134
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/66a635e42249b7376142f30657fda0756ad34d470055e209740e19ab8c990621.bin",
+          "size": 216,
+          "sha256": "66a635e42249b7376142f30657fda0756ad34d470055e209740e19ab8c990621",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 216
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/687458d659dfaaf1c53eda93c5b7e13e5373e4652d22743585ed95f6b42a7359.bin",
+          "sha256": "687458d659dfaaf1c53eda93c5b7e13e5373e4652d22743585ed95f6b42a7359",
+          "bytes": 486,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE\n比較した出力 / Compared observation\nBEGIN235 gdrawsprite-expression-missing-source\nSETUP_DEST\nTARGET235\nOBS235\nRET=0\nRESULT=701\nRESULTS=sentinel235\nEVAL=12\nP00=4278190080\nP32=4278190080\nENDOBS235\nDONE235"
+    },
+    "GRAPHICS235_gdrawsprite-expression-positive": {
+      "status": "requires_graphics_host",
+      "native_history_sha256": "25580ca9737efd63ec92786164f6707aae89cf5da7c06fe15182cf3beca302fc",
+      "candidate_stdout_sha256": "7a9b30ba194920a979770c35ed7f6086ab961812b9ccb5d3817e2fae8c00cd51",
+      "candidate_stderr_sha256": "6f6a2eb1aa88e7a4dcf3842635e8022d472d55714d0c78e6235be5246dd4ee8c",
+      "selected": [
+        "ERB/SEARCHBOUND01.ERB:16: E_UNSUPPORTED: GDRAWSPRITE requires the Emuera graphics host"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/825aef8a5fc6a4d8ea2384094048288b657e4af50f5b65a572bc3bc4b2ea18fa.bin",
+          "sha256": "825aef8a5fc6a4d8ea2384094048288b657e4af50f5b65a572bc3bc4b2ea18fa",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 853
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/25580ca9737efd63ec92786164f6707aae89cf5da7c06fe15182cf3beca302fc.bin",
+          "size": 640,
+          "sha256": "25580ca9737efd63ec92786164f6707aae89cf5da7c06fe15182cf3beca302fc",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 640
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/92c278b9f618b966f166bba224fd15eb7c1672ebef458ac2bd7b2ba997dcccf9.bin",
+          "size": 206,
+          "sha256": "92c278b9f618b966f166bba224fd15eb7c1672ebef458ac2bd7b2ba997dcccf9",
+          "role": "public history",
+          "label": "public history",
+          "bytes": 206
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/a96e391d3c0f2c12ffcb3360a5768db4326d95f9e987dd784d94378825fb995f.bin",
+          "size": 186,
+          "sha256": "a96e391d3c0f2c12ffcb3360a5768db4326d95f9e987dd784d94378825fb995f",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 186
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc.bin",
+          "size": 218,
+          "sha256": "fb46d5c9ad062fe3ab46f1bd9f1705edf1f46ebee8faaa3a360e9d959bab35dc",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 218
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/c8a84d6c6a5e4cac0caef376df01eabd704dc6c5797e45305bbe8c6193d4ce8c.bin",
+          "size": 128,
+          "sha256": "c8a84d6c6a5e4cac0caef376df01eabd704dc6c5797e45305bbe8c6193d4ce8c",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 128
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/ba18362e47f4256b267204078ee95fd2f4c4fe02343787863063a17fbf3b748b.bin",
+          "size": 210,
+          "sha256": "ba18362e47f4256b267204078ee95fd2f4c4fe02343787863063a17fbf3b748b",
+          "role": "public outputlog",
+          "label": "public outputlog",
+          "bytes": 210
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/7a9b30ba194920a979770c35ed7f6086ab961812b9ccb5d3817e2fae8c00cd51.bin",
+          "sha256": "7a9b30ba194920a979770c35ed7f6086ab961812b9ccb5d3817e2fae8c00cd51",
+          "bytes": 255,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/6f6a2eb1aa88e7a4dcf3842635e8022d472d55714d0c78e6235be5246dd4ee8c.bin",
+          "sha256": "6f6a2eb1aa88e7a4dcf3842635e8022d472d55714d0c78e6235be5246dd4ee8c",
+          "bytes": 243,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "本家は描画を続行。CLIはGUIホストを必要とする箇所で停止。 / Native continues drawing; the CLI stops at the graphics host boundary.\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:6: E_FUNCTION: Unknown function @GCREATE\n比較した出力 / Compared observation\nERB/SEARCHBOUND01.ERB:16: E_UNSUPPORTED: GDRAWSPRITE requires the Emuera graphics host"
+    },
+    "GRAPHICS235_gdrawsprite-method-missing-source": {
+      "status": "value_trace_matches",
+      "native_history_sha256": "f788122c8babfec9e66440587342bc4c2caf4fd13f9f7dd345cc54aa489281f9",
+      "candidate_stdout_sha256": "c73e29e5644db843f0ff7fbd8d51fe5adcf174f82f6b308c9983d68fe5275565",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "selected": [
+        "BEGIN235 gdrawsprite-method-missing-source",
+        "SETUP_DEST",
+        "TARGET235",
+        "OBS235",
+        "RET=0",
+        "RESULT=0",
+        "RESULTS=sentinel235",
+        "EVAL=12",
+        "P00=4278190080",
+        "P32=4278190080",
+        "ENDOBS235",
+        "DONE235"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:13: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/6b13f3f9a04a3556c38d3d4513a6d2fbf1cfb584ae3f45b0834ce7b84fdb3bcd.bin",
+          "sha256": "6b13f3f9a04a3556c38d3d4513a6d2fbf1cfb584ae3f45b0834ce7b84fdb3bcd",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 786
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f788122c8babfec9e66440587342bc4c2caf4fd13f9f7dd345cc54aa489281f9.bin",
+          "size": 638,
+          "sha256": "f788122c8babfec9e66440587342bc4c2caf4fd13f9f7dd345cc54aa489281f9",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 638
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/20a70d188776f1f15a47b312b922a8ce052778c5b0e4f0959bd9d4a42725a327.bin",
+          "size": 182,
+          "sha256": "20a70d188776f1f15a47b312b922a8ce052778c5b0e4f0959bd9d4a42725a327",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 182
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/fd40f5b8bf34e800e25a89b75ad3eb7258b517e24706a5804d9b0144ef6a6e5b.bin",
+          "size": 89,
+          "sha256": "fd40f5b8bf34e800e25a89b75ad3eb7258b517e24706a5804d9b0144ef6a6e5b",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 89
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/c73e29e5644db843f0ff7fbd8d51fe5adcf174f82f6b308c9983d68fe5275565.bin",
+          "sha256": "c73e29e5644db843f0ff7fbd8d51fe5adcf174f82f6b308c9983d68fe5275565",
+          "bytes": 480,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "値・評価・完了を照合 / Value, evaluation trace and completion agree\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:13: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nBEGIN235 gdrawsprite-method-missing-source\nSETUP_DEST\nTARGET235\nOBS235\nRET=0\nRESULT=0\nRESULTS=sentinel235\nEVAL=12\nP00=4278190080\nP32=4278190080\nENDOBS235\nDONE235"
+    },
+    "GRAPHICS235_gdrawsprite-method-positive": {
+      "status": "requires_graphics_host",
+      "native_history_sha256": "0a0d0512e2cf15630df96c8ce80bcc3312170a7e727c4e6692d9e6897745eaf2",
+      "candidate_stdout_sha256": "33acf73d43904b74cbef10454bae8f8caa51a82d3191adac868d8f15add1641f",
+      "candidate_stderr_sha256": "6f6a2eb1aa88e7a4dcf3842635e8022d472d55714d0c78e6235be5246dd4ee8c",
+      "selected": [
+        "ERB/SEARCHBOUND01.ERB:16: E_UNSUPPORTED: GDRAWSPRITE requires the Emuera graphics host"
+      ],
+      "historical_verdict": "unverified",
+      "public_3_0_0_diagnostic": "ERB/SEARCHBOUND01.ERB:16: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "files": [
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/27664fd6d230cf8f1777ab755a4e83a19c806db9335b448b16b82b64a0835474.bin",
+          "sha256": "27664fd6d230cf8f1777ab755a4e83a19c806db9335b448b16b82b64a0835474",
+          "label": "本家の入力 / Native input · ERB/SEARCHBOUND01.ERB",
+          "bytes": 856
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "本家の入力 / Native input · emuera.config",
+          "bytes": 2164
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/index.json",
+          "size": 263608,
+          "sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+          "role": "Archived batch and case record",
+          "label": "Archived batch and case record",
+          "bytes": 263608
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/0a0d0512e2cf15630df96c8ce80bcc3312170a7e727c4e6692d9e6897745eaf2.bin",
+          "size": 628,
+          "sha256": "0a0d0512e2cf15630df96c8ce80bcc3312170a7e727c4e6692d9e6897745eaf2",
+          "role": "native-01 history",
+          "label": "native-01 history",
+          "bytes": 628
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/e06959b40aeae79be15cc72eaa4a3715cfac6f1d10eaf2fb2287dd94f6198fe7.bin",
+          "size": 182,
+          "sha256": "e06959b40aeae79be15cc72eaa4a3715cfac6f1d10eaf2fb2287dd94f6198fe7",
+          "role": "public stdout",
+          "label": "public stdout",
+          "bytes": 182
+        },
+        {
+          "path": "evidence/multi-group-second-72-20261117/assets/0ead2fb9ca7be984d63bb91c64bd9836817c1c21670c71bccbcad02af2e75459.bin",
+          "size": 89,
+          "sha256": "0ead2fb9ca7be984d63bb91c64bd9836817c1c21670c71bccbcad02af2e75459",
+          "role": "public stderr",
+          "label": "public stderr",
+          "bytes": 89
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/33acf73d43904b74cbef10454bae8f8caa51a82d3191adac868d8f15add1641f.bin",
+          "sha256": "33acf73d43904b74cbef10454bae8f8caa51a82d3191adac868d8f15add1641f",
+          "bytes": 251,
+          "label": "c038bb81 stdout"
+        },
+        {
+          "path": "evidence/graphics-same-input-contract/streams/6f6a2eb1aa88e7a4dcf3842635e8022d472d55714d0c78e6235be5246dd4ee8c.bin",
+          "sha256": "6f6a2eb1aa88e7a4dcf3842635e8022d472d55714d0c78e6235be5246dd4ee8c",
+          "bytes": 243,
+          "label": "c038bb81 stderr"
+        }
+      ],
+      "preview": "本家は描画を続行。CLIはGUIホストを必要とする箇所で停止。 / Native continues drawing; the CLI stops at the graphics host boundary.\n公開3.0.0の診断 / Public 3.0.0 diagnostic\nERB/SEARCHBOUND01.ERB:16: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します\n比較した出力 / Compared observation\nERB/SEARCHBOUND01.ERB:16: E_UNSUPPORTED: GDRAWSPRITE requires the Emuera graphics host"
+    }
+  },
+  "candidate_pyz_sha256": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff",
+  "counts": {
+    "argument_diagnostic_matches": 4,
+    "value_trace_matches": 19,
+    "value_trace_matches_after_recorded_wrap": 1,
+    "requires_graphics_host": 8,
+    "native_unexpected_stop_matches": 2
+  },
+  "scope": "Current process and saved Native observation under the same inputs. Historical verdicts stay intact."
+}

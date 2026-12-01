@@ -1,0 +1,122 @@
+{
+  "ORDER02_DIAGNOSTIC": {
+    "reason_en": "Diagnostic representation differs; stop/prior-output agreement registered separately. Zero divisor: BEFORE/RIGHT_CALLED, no LEFT_CALLED/AFTER; line3 stop matches. Individual record lacks historical pyz and Native artifact before/after SHA. Native natural process exit was unobserved.",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nPRINTL BEFORE\r\nA=ZZ_LHS()/ZZ_ZERO()\r\nPRINTL AFTER\r\nQUIT\r\n@ZZ_LHS\r\n#FUNCTION\r\nPRINTL LEFT_CALLED\r\nRETURNF 6\r\n@ZZ_ZERO\r\n#FUNCTION\r\nPRINTL RIGHT_CALLED\r\nRETURNF 0\r\n",
+        "source_sha256": "9b02786d35a282ab4cbc0cd8658583a0959f9d009629f8d58feb20cf7cf07310"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nBEFORE\r\nRIGHT_CALLED\r\nORDER02.ERBの3行目でエラーが発生しました:Emuera1824+v24\r\nA=ZZ_LHS()/ZZ_ZERO()\r\nエラー内容：0による除算が行なわれました\r\n現在の関数：@SYSTEM_TITLE（ORDER02.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "94adb8bf9cbd6b867108046971e0ec5c67cc6694273d0db25f0e432139619c20"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "cp932",
+        "text": "Now Loading...\r\nBEFORE\r\nRIGHT_CALLED\r\n",
+        "source_sha256": "8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "cp932",
+        "text": "ERB/ORDER02.ERB:3: E_ARITH: 0による除算が行なわれました\r\n  at @SYSTEM_TITLE ERB/ORDER02.ERB:3\r\n",
+        "source_sha256": "209c79cd537eb1a1bbd3f83fe287aaed698d49252f3c5fc889061d761bc95ab6"
+      }
+    ],
+    "reason_ja": "除数0では、両者が右辺の評価印を表示し、左辺を評価する前に3行目で停止。本家は画面に除算エラーを表示し、3.0.0は標準エラーに E_ARITH を出した。当時の実行ファイルの前後ハッシュは個票に未記録。 本家プロセスの自然終了は未観測。"
+  },
+  "ORDER03_DIAGNOSTIC": {
+    "reason_en": "Diagnostic representation differs; stop/prior-output agreement registered separately. Zero divisor: BEFORE/RIGHT_CALLED, no LEFT_CALLED/AFTER; line3 stop matches. Individual record lacks historical pyz and Native artifact before/after SHA. Native natural process exit was unobserved.",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nPRINTL BEFORE\r\nA=ZZ_LHS()%ZZ_ZERO()\r\nPRINTL AFTER\r\nQUIT\r\n@ZZ_LHS\r\n#FUNCTION\r\nPRINTL LEFT_CALLED\r\nRETURNF 6\r\n@ZZ_ZERO\r\n#FUNCTION\r\nPRINTL RIGHT_CALLED\r\nRETURNF 0\r\n",
+        "source_sha256": "0574b8c6f4900e6068387b225aef3f4ed19c2d28817b252609a6a35688211cd0"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nBEFORE\r\nRIGHT_CALLED\r\nORDER03.ERBの3行目でエラーが発生しました:Emuera1824+v24\r\nA=ZZ_LHS()%ZZ_ZERO()\r\nエラー内容：0による除算が行なわれました\r\n現在の関数：@SYSTEM_TITLE（ORDER03.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "faab014035df07c5bd5cf88fa89aaf9516a3b638febdd048142d40381b7fe0e9"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "cp932",
+        "text": "Now Loading...\r\nBEFORE\r\nRIGHT_CALLED\r\n",
+        "source_sha256": "8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "cp932",
+        "text": "ERB/ORDER03.ERB:3: E_ARITH: 0による除算が行なわれました\r\n  at @SYSTEM_TITLE ERB/ORDER03.ERB:3\r\n",
+        "source_sha256": "6020bebf226b47f716c638673f450ceab4258c73df842c52560232d874462766"
+      }
+    ],
+    "reason_ja": "除数0では、両者が右辺の評価印を表示し、左辺を評価する前に3行目で停止。本家は画面に除算エラーを表示し、3.0.0は標準エラーに E_ARITH を出した。当時の実行ファイルの前後ハッシュは個票に未記録。 本家プロセスの自然終了は未観測。"
+  },
+  "DIVMIN01_DIAGNOSTIC": {
+    "reason_en": "Diagnostic representation differs; stop/prior-output agreement registered separately. Retained ERB confirms MinValue and-1. Both stop at line5 after BEFORE; no RESULT/DONE. Native OverflowException vs Py E_ARITH; historical input/artifact/pyz hashes verified. Native natural process exit was unobserved.",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nA=-9223372036854775807-1\r\nB=-1\r\nPRINTL BEFORE\r\nC=A / B\r\nPRINTFORML RESULT={C}\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "source_sha256": "57c78f10d31dd91268bbf073a4db88d6744a1224030c7088583d7383bd359bf0"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nBEFORE\r\nDIVMIN01.ERBの5行目で予期しないエラーが発生しました:Emuera1824+v24\r\nSystem.OverflowException:算術演算の結果オーバーフローが発生しました。\r\n   場所 MinorShift.Emuera.GameData.Expression.OperatorMethodManager.DivIntInt.GetIntValue(ExpressionMediator exm, IOperandTerm[] arguments)\r\r\n   場所 MinorShift.Emuera.GameProc.Function.FunctionIdentifier.SET_Instruction.DoInstruction(ExpressionMediator exm, InstructionLine func, ProcessState state)\r\r\n   場所 MinorShift.Emuera.GameProc.Process.runScriptProc()\r\r\n   場所 MinorShift.Emuera.GameProc.Process.DoScript()\r\n",
+        "source_sha256": "b54c68cac9a479a856df9c64e11902fca4fe3ae1b609a4db1e1dfc65f2b5aa56"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "cp932",
+        "text": "Now Loading...\r\nBEFORE\r\n",
+        "source_sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "cp932",
+        "text": "ERB/DIVMIN01.ERB:5: E_ARITH: Int64 division overflow\r\n  at @SYSTEM_TITLE ERB/DIVMIN01.ERB:5\r\n",
+        "source_sha256": "3123be14aab2ec81874f044fbcb6fd821672234a716f2d2e6712b4b29db5bec3"
+      }
+    ],
+    "reason_ja": "Int64最小値と−1で、両者とも BEFORE の後、5行目で停止。本家は OverflowException を表示し、3.0.0は E_ARITH を出した。本家実行ファイルと設定、3.0.0のpyzは実行前後のハッシュが記録されている。 本家プロセスの自然終了は未観測。"
+  },
+  "DIVMIN02_DIAGNOSTIC": {
+    "reason_en": "Diagnostic representation differs; stop/prior-output agreement registered separately. Retained ERB confirms MinValue and-1. Both stop at line5 after BEFORE; no RESULT/DONE. Native OverflowException vs Py E_ARITH; historical input/artifact/pyz hashes verified. Native natural process exit was unobserved.",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nA=-9223372036854775807-1\r\nB=-1\r\nPRINTL BEFORE\r\nC=A % B\r\nPRINTFORML RESULT={C}\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "source_sha256": "f818a30f3d3477aac63f1d12ce318676f39b39efe5f41391be99353ec59c9c8d"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nBEFORE\r\nDIVMIN02.ERBの5行目で予期しないエラーが発生しました:Emuera1824+v24\r\nSystem.OverflowException:算術演算の結果オーバーフローが発生しました。\r\n   場所 MinorShift.Emuera.GameData.Expression.OperatorMethodManager.ModIntInt.GetIntValue(ExpressionMediator exm, IOperandTerm[] arguments)\r\r\n   場所 MinorShift.Emuera.GameProc.Function.FunctionIdentifier.SET_Instruction.DoInstruction(ExpressionMediator exm, InstructionLine func, ProcessState state)\r\r\n   場所 MinorShift.Emuera.GameProc.Process.runScriptProc()\r\r\n   場所 MinorShift.Emuera.GameProc.Process.DoScript()\r\n",
+        "source_sha256": "e39a097facd3fdf414b2a09a9c9d7afa5bd5ebd32d55e228720c1fdf6e0ed78d"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "cp932",
+        "text": "Now Loading...\r\nBEFORE\r\n",
+        "source_sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "cp932",
+        "text": "ERB/DIVMIN02.ERB:5: E_ARITH: Int64 division overflow\r\n  at @SYSTEM_TITLE ERB/DIVMIN02.ERB:5\r\n",
+        "source_sha256": "a2354992784d3bfe801afc7b4c13085387c1497b9c967392e817c1ed5d805cd0"
+      }
+    ],
+    "reason_ja": "Int64最小値と−1で、両者とも BEFORE の後、5行目で停止。本家は OverflowException を表示し、3.0.0は E_ARITH を出した。本家実行ファイルと設定、3.0.0のpyzは実行前後のハッシュが記録されている。 本家プロセスの自然終了は未観測。"
+  }
+}

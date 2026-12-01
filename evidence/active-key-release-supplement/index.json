@@ -1,0 +1,97 @@
+{
+  "schema": "apply_verified_bundle",
+  "cases": {
+    "ACTIVE_NATIVE_PARTIAL_GETKEY_RELEASED65_20261115": {
+      "historical_verdict": "unverified",
+      "inputs": [],
+      "outputs": {
+        "Emuera": [],
+        "PyEmuera": []
+      },
+      "verification_condition": {
+        "original": "active window and key 65 released throughout the call/run; exact original fixtures were GETKEY_ACTIVE_RELEASED01 and GETKEYTRIGGERED_ACTIVE_RELEASED01.",
+        "later": "distinct COLD.ERB protocol; key 65 is initially released, then VK_A is sent; only post-positive release-phase blocks 41 and 42 are credited."
+      },
+      "observed_later": {
+        "run": "active-key-held-release-followup-20261116 public-01 (separate run)",
+        "markers": [
+          "HELD_BLOCK I=41 AP=1 AQ=1 V0=0 V1=0 V2=0 V3=0 H=176",
+          "HELD_BLOCK I=42 AP=1 AQ=1 V0=0 V1=0 V2=0 V3=0 H=180"
+        ],
+        "meaning": "GETKEY and GETKEYTRIGGERED both returned 0 in two active post-positive release blocks; valid supplementary release-phase observation only."
+      },
+      "unobserved": [
+        "original released-throughout condition as a complete separate run",
+        "later Native counterpart under valid active scope",
+        "whether the earlier transition or history priming affects these values"
+      ],
+      "followup_inputs": [
+        {
+          "file": "shared/later-run-COLD.ERB",
+          "sha256": "93670bea075ac5128a88be6030453f6856f3f70f557c6ea6cd85e749271730bf",
+          "role": "later run fixture; distinct protocol"
+        },
+        {
+          "file": "shared/later-run-emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "later run config"
+        }
+      ],
+      "followup_outputs": {
+        "PyEmuera": [
+          {
+            "file": "shared/later-public-01-emuera.log",
+            "sha256": "3e6ec804d450a059a73106a818e2e2674db40c9f5f9e2cd64beb16e1d86607e7",
+            "role": "later public raw log; release-phase observation"
+          }
+        ]
+      }
+    },
+    "ACTIVE_NATIVE_PARTIAL_GETKEYTRIGGERED_RELEASED65_20261115": {
+      "historical_verdict": "unverified",
+      "inputs": [],
+      "outputs": {
+        "Emuera": [],
+        "PyEmuera": []
+      },
+      "verification_condition": {
+        "original": "active window and key 65 released throughout the call/run; exact original fixtures were GETKEY_ACTIVE_RELEASED01 and GETKEYTRIGGERED_ACTIVE_RELEASED01.",
+        "later": "distinct COLD.ERB protocol; key 65 is initially released, then VK_A is sent; only post-positive release-phase blocks 41 and 42 are credited."
+      },
+      "observed_later": {
+        "run": "active-key-held-release-followup-20261116 public-01 (separate run)",
+        "markers": [
+          "HELD_BLOCK I=41 AP=1 AQ=1 V0=0 V1=0 V2=0 V3=0 H=176",
+          "HELD_BLOCK I=42 AP=1 AQ=1 V0=0 V1=0 V2=0 V3=0 H=180"
+        ],
+        "meaning": "GETKEY and GETKEYTRIGGERED both returned 0 in two active post-positive release blocks; valid supplementary release-phase observation only."
+      },
+      "unobserved": [
+        "original released-throughout condition as a complete separate run",
+        "later Native counterpart under valid active scope",
+        "whether the earlier transition or history priming affects these values"
+      ],
+      "followup_inputs": [
+        {
+          "file": "shared/later-run-COLD.ERB",
+          "sha256": "93670bea075ac5128a88be6030453f6856f3f70f557c6ea6cd85e749271730bf",
+          "role": "later run fixture; distinct protocol"
+        },
+        {
+          "file": "shared/later-run-emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "later run config"
+        }
+      ],
+      "followup_outputs": {
+        "PyEmuera": [
+          {
+            "file": "shared/later-public-01-emuera.log",
+            "sha256": "3e6ec804d450a059a73106a818e2e2674db40c9f5f9e2cd64beb16e1d86607e7",
+            "role": "later public raw log; release-phase observation"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "case_id": "RENAMEEDGE01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": {
+      "emuera.config": {
+        "path": "evidence/c2-native-probe-configs-192/RENAMEEDGE01/Native/emuera.config",
+        "sha256": "b438652889c06623fdad6e5629263cb38d29e596e70c3f5d00707ad1dd01c614"
+      },
+      "csv/_fixed.config": {
+        "path": "evidence/c2-native-probe-configs-192/RENAMEEDGE01/Native/csv/_fixed.config",
+        "sha256": "69aef6c4d06809f1a8e1993f8cdef57011239106757b4a28931ff50a441e58fe"
+      },
+      "csv/_Rename.csv": {
+        "path": "evidence/c2-native-probe-configs-192/RENAMEEDGE01/Native/csv/_Rename.csv",
+        "sha256": "af388648e14d7306c8834ab439ed603c361e4b63cd5182df8a663ac2dcbda14c"
+      },
+      "ERB/RENAMEEDGE.ERB": {
+        "path": "evidence/older-cli-streams-historical/RENAMEEDGE01/evidence/rename-edge-luna-20261112/pilot/variants/RENAMEEDGE/ERB/RENAMEEDGE.ERB",
+        "sha256": "03429cbd3cd1f4d5153313ee13ef7ad086d283f7be2b656e9971ef5a08ee0aba"
+      }
+    },
+    "archived_outputs": [
+      {
+        "path": "evidence/older-cli-streams-historical/RENAMEEDGE01/evidence/rename-edge-luna-20261112/py.stdout.txt",
+        "sha256": "beb702585399f143a5a4f94f162e04ff2957d85db5518366f68bd28e6997bab4"
+      },
+      {
+        "path": "evidence/older-cli-streams-historical/RENAMEEDGE01/evidence/rename-edge-luna-20261112/py.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/native-screen-counterparts-20261124/RENAMEEDGE01/native-relevant-crop.png",
+        "sha256": "c987bc34be2d86500ee4a1d6bcf290ab3be3433e7ff266a25679fd19262f0c9a"
+      }
+    ],
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "native_recorded_value": "SECOND",
+    "options": [
+      "."
+    ],
+    "stdin_hex": "0a",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "started_utc": "2026-11-28T21:37:38.052883+00:00",
+        "finished_utc": "2026-11-28T21:37:38.429668+00:00",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/beb702585399f143a5a4f94f162e04ff2957d85db5518366f68bd28e6997bab4.bin",
+            "sha256": "beb702585399f143a5a4f94f162e04ff2957d85db5518366f68bd28e6997bab4",
+            "size": 28
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        },
+        "observed_value": "SECOND"
+      },
+      "candidate": {
+        "exit_code": 0,
+        "started_utc": "2026-11-28T21:37:38.430667+00:00",
+        "finished_utc": "2026-11-28T21:37:38.856174+00:00",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/beb702585399f143a5a4f94f162e04ff2957d85db5518366f68bd28e6997bab4.bin",
+            "sha256": "beb702585399f143a5a4f94f162e04ff2957d85db5518366f68bd28e6997bab4",
+            "size": 28
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        },
+        "observed_value": "SECOND"
+      }
+    },
+    "scope": "Case-linked Native fixture and recorded screen observation. Both CLI builds reproduced archived streams with one LF. Archived PyEmuera config provenance is unspecified, so the replay confirms this fixed Native fixture only."
+  }
+}

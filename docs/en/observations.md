@@ -157,3 +157,7 @@ These saved records invoke each target in a separate fixture with no image resou
 All 12 later PyEmuera runs stopped before returning a target value. Expression forms produced `E_FUNCTION`; command forms were rejected at load with `E_LOAD`. Neither `AFTER` nor `DONE` appeared. This is not a numeric comparison of PyEmuera values with the native 0 or 1. Case IDs follow `RECEIPT252_expression_function_<target>` or `RECEIPT252_method_as_command_<target>`.
 
 Behavior with existing image resources, pixel or complete GUI equivalence, and native natural termination are outside the observations. Original logs, fixtures, and receipts for this section are not included. The [38 graphics cases](../../evidence/graphics-38-cases-20261117/README.md) cover separate conditions.
+
+## Reading the native screen alongside the output log
+
+Open the saved execution results tab in the [offline browser](../survey-browser.html) and search for a case such as `gui-cbgsetg-01`. Expand the additional saved results and the output, diagnostics and screen section to read the native log and view the captured images for that case. The [index of nine cases](../../evidence/graphics-gui-observations-20261117/cases.json) gives the relative path and SHA-256 of each log and image for checking the original files.

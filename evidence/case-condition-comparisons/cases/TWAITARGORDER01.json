@@ -1,0 +1,48 @@
+{
+  "case_id": "TWAITARGORDER01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "72c834a6d712319bda4c0beeeb69daa9a0d2275704dfbc8e71aff207e989cdd0",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/results/TWAITARGORDER01",
+        "value": {
+          "case": "TWAITARGORDER01",
+          "historical_verdict": "matched_scoped",
+          "native_scope": "Before/after Native crops show TIME_ARG_EVALUATED then FLAG_ARG_EVALUATED before 41 and AFTER_TWAIT. Fixture: TWAIT TIME_ARG(), FLAG_ARG(); helpers return 100 and 1.",
+          "replays": {
+            "public-3.0.0": {
+              "transport": "isolated CLI, redirected stdin with exact saved bytes 41 0d 0a",
+              "exit_code": 0,
+              "stdout_sha256": "57b197d40eb4bbe866ba7604b5e9b66283c6e59c944f2f516b2c56b801191c1f",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "5ab5": {
+              "transport": "isolated CLI, redirected stdin with exact saved bytes 41 0d 0a",
+              "exit_code": 0,
+              "stdout_sha256": "57b197d40eb4bbe866ba7604b5e9b66283c6e59c944f2f516b2c56b801191c1f",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "comparison": "Both pins emit byte-identical stdout SHA 57b197d40eb4bbe866ba7604b5e9b66283c6e59c944f2f516b2c56b801191c1f matching the archived Py raw ticket; stderr empty. Marker order is TIME_ARG then FLAG_ARG then AFTER_TWAIT.",
+          "timing_limit": "The 100 ms Native key-event timestamp is not recoverable. CLI stdin replay validates helper evaluation order only; it does not prove PTY timing or Native wait-release parity."
+        }
+      },
+      {
+        "source_pointer": "/readback/TWAITARGORDER01",
+        "value": {
+          "scope": "The 100 ms Native key-event timestamp is not recoverable. CLI stdin replay validates helper evaluation order only; it does not prove PTY timing or Native wait-release parity.",
+          "actual_output_markers": [
+            "Before/after Native crops show TIME_ARG_EVALUATED then FLAG_ARG_EVALUATED before 41 and AFTER_TWAIT. Fixture: TWAIT TIME_ARG(), FLAG_ARG(); helpers return 100 and 1.",
+            "Both pins emit byte-identical stdout SHA 57b197d40eb4bbe866ba7604b5e9b66283c6e59c944f2f516b2c56b801191c1f matching the archived Py raw ticket; stderr empty. Marker order is TIME_ARG then FLAG_ARG then AFTER_TWAIT."
+          ]
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "case_id": "ADDSPCHARA_UNKNOWN_CSV_20261114",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/character-add-diagnostics-20261124/ADDSPCHARA_UNKNOWN_CSV_20261114/ERB/SEARCHBOUND01.ERB",
+        "sha256": "39d34fe6880bbcb496b85121d572224099270160ed59115efc8bea4ab999a966",
+        "bytes": 189,
+        "label": "ERB/SEARCHBOUND01.ERB"
+      },
+      "emuera.config": {
+        "path": "evidence/character-add-diagnostics-20261124/ADDSPCHARA_UNKNOWN_CSV_20261114/emuera.config",
+        "sha256": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24",
+        "bytes": 2165,
+        "label": "emuera.config"
+      }
+    },
+    "archived_native": [
+      {
+        "path": "evidence/character-add-diagnostics-20261124/ADDSPCHARA_UNKNOWN_CSV_20261114/native-01-native_log.txt",
+        "sha256": "502c4dca165fc7602be5e2ea95b5f7a4efee72453df8d815484a51cea244d555",
+        "bytes": 442,
+        "label": "保存証拠 / Saved evidence · log_sha256"
+      }
+    ],
+    "historical_input_strength": "byte_match_only",
+    "native_diagnostic": {
+      "file": "SEARCHBOUND01.ERB",
+      "line": 4,
+      "body": "定義していないキャラクタを作成しようとしました",
+      "current_function": "@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）"
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:17:40.111877+00:00",
+        "finished_utc": "2026-11-28T21:17:40.532967+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/eae2f5f281436f9326f5dc114a51430aea9da68fe7db1d302ae468b8b621e7a3.bin",
+            "sha256": "eae2f5f281436f9326f5dc114a51430aea9da68fe7db1d302ae468b8b621e7a3",
+            "size": 66
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ee18d216c5a935f192111cf4813ce12bd450f17cb4e93413bb05314d6f63e36e.bin",
+            "sha256": "ee18d216c5a935f192111cf4813ce12bd450f17cb4e93413bb05314d6f63e36e",
+            "size": 124
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/SEARCHBOUND01.ERB",
+          "line": 4,
+          "code": "E_CSV",
+          "body": "定義していないキャラクタを作成しようとしました",
+          "full": "ERB/SEARCHBOUND01.ERB:4: E_CSV: 定義していないキャラクタを作成しようとしました"
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:17:40.533969+00:00",
+        "finished_utc": "2026-11-28T21:17:40.997048+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/eae2f5f281436f9326f5dc114a51430aea9da68fe7db1d302ae468b8b621e7a3.bin",
+            "sha256": "eae2f5f281436f9326f5dc114a51430aea9da68fe7db1d302ae468b8b621e7a3",
+            "size": 66
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ee18d216c5a935f192111cf4813ce12bd450f17cb4e93413bb05314d6f63e36e.bin",
+            "sha256": "ee18d216c5a935f192111cf4813ce12bd450f17cb4e93413bb05314d6f63e36e",
+            "size": 124
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/SEARCHBOUND01.ERB",
+          "line": 4,
+          "code": "E_CSV",
+          "body": "定義していないキャラクタを作成しようとしました",
+          "full": "ERB/SEARCHBOUND01.ERB:4: E_CSV: 定義していないキャラクタを作成しようとしました"
+        }
+      }
+    },
+    "scope": "Runtime error line and diagnostic body. Native exit, call-stack equivalence and post-error VM state were not reobserved."
+  }
+}

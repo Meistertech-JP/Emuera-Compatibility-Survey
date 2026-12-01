@@ -15,3 +15,5 @@ python -I -B file_set_manifest.py verify --manifest manifest.json --root evidenc
 ```
 
 manifestの一致は真正性・公開許可・意味監査ではありません。別の信頼経路によるmanifest SHAが必要です。
+
+収録した原fixtureは、Windowsで固定した本家実行ファイルを使って再実行できます。[再実行手順](../../harness/README.ja.md#グラフィック38ケースの本家ログを再現する)

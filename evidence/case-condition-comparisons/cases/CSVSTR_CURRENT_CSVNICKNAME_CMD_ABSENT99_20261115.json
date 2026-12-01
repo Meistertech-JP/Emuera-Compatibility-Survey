@@ -1,0 +1,151 @@
+{
+  "case_id": "CSVSTR_CURRENT_CSVNICKNAME_CMD_ABSENT99_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "emuera.config": {
+        "file": "evidence/arrayordereffect-matchexpr-original-historical/shared/inputs/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "path": "evidence/arrayordereffect-matchexpr-original-historical/shared/inputs/emuera.config"
+      },
+      "csv/CHARA10.CSV": {
+        "file": "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-01/csv/CHARA10.CSV",
+        "sha256": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "path": "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-01/csv/CHARA10.CSV"
+      },
+      "csv/CHARA20.CSV": {
+        "file": "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-01/csv/CHARA20.CSV",
+        "sha256": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "path": "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-01/csv/CHARA20.CSV"
+      },
+      "ERB/SEARCHBOUND01.ERB": {
+        "file": "evidence/csv-absent99-original-historical/CSVNICKNAME_CMD_ABSENT99/SEARCHBOUND01.ERB",
+        "sha256": "fac97333333e80ab6438591450e11afd71694ac5a09384efb5da234a28c2856d",
+        "encoding": "ascii",
+        "path": "evidence/csv-absent99-original-historical/CSVNICKNAME_CMD_ABSENT99/SEARCHBOUND01.ERB"
+      }
+    },
+    "native_lines": [
+      "Now Loading...",
+      "CS_BE Q0 I=0 F=0 R=777 S=[SENTINEL]",
+      "CS_ID I=1 F=0 R=777 S=[SENTINEL]",
+      "CS_FLAG I=1 F=1 R=777 S=[SENTINEL]"
+    ],
+    "native_diagnostics": [
+      "SEARCHBOUND01.ERBの11行目でエラーが発生しました:Emuera1824+v24",
+      "CSVNICKNAME CS_ID(),CS_FLAG()",
+      "エラー内容：定義していないキャラクタを参照しようとしました",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "archived_outputs": {
+      "native": {
+        "file": "evidence/csv-absent99-original-historical/CSVNICKNAME_CMD_ABSENT99/native-emuera.log",
+        "sha256": "016c7e55833afc9bdb4c5df8776205088e8633301cadb56b17f1cd9ff09f81e3",
+        "encoding": "utf-16",
+        "path": "evidence/csv-absent99-original-historical/CSVNICKNAME_CMD_ABSENT99/native-emuera.log"
+      },
+      "public": {
+        "file": "evidence/csv-absent99-original-historical/CSVNICKNAME_CMD_ABSENT99/pyemuera-stdout.bin",
+        "sha256": "23fc98446c290b837c2d84bf09883b4d1d2cc5d66259f0f506ad74371a14af56",
+        "encoding": "cp932",
+        "path": "evidence/csv-absent99-original-historical/CSVNICKNAME_CMD_ABSENT99/pyemuera-stdout.bin"
+      },
+      "diagnostic": {
+        "file": "evidence/csv-absent99-original-historical/CSVNICKNAME_CMD_ABSENT99/pyemuera-stderr.bin",
+        "sha256": "7c57207e31b9a5c86c724f7b35c7f21e4d13401b5115211df86a6af4374cf6aa",
+        "encoding": "cp932",
+        "path": "evidence/csv-absent99-original-historical/CSVNICKNAME_CMD_ABSENT99/pyemuera-stderr.bin"
+      }
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "CS_BE Q0 I=0 F=0 R=777 S=[SENTINEL]",
+          "CS_ID I=1 F=0 R=777 S=[SENTINEL]",
+          "CS_FLAG I=1 F=1 R=777 S=[SENTINEL]"
+        ],
+        "error_line": 11,
+        "matches_native_diagnostic_body": false,
+        "archived_streams_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "diagnostic": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/SEARCHBOUND01.ERB:11: E_CSV: No Chara CSV for ID 99 (SP=0)",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:11"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/23fc98446c290b837c2d84bf09883b4d1d2cc5d66259f0f506ad74371a14af56.bin",
+            "size": 181,
+            "sha256": "23fc98446c290b837c2d84bf09883b4d1d2cc5d66259f0f506ad74371a14af56"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/7c57207e31b9a5c86c724f7b35c7f21e4d13401b5115211df86a6af4374cf6aa.bin",
+            "size": 219,
+            "sha256": "7c57207e31b9a5c86c724f7b35c7f21e4d13401b5115211df86a6af4374cf6aa"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/7c45d848801cd82bed786fd5bf57db2817f82e9b3cacc04039944c45f732559a.bin",
+            "size": 108,
+            "sha256": "7c45d848801cd82bed786fd5bf57db2817f82e9b3cacc04039944c45f732559a"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "CS_BE Q0 I=0 F=0 R=777 S=[SENTINEL]",
+          "CS_ID I=1 F=0 R=777 S=[SENTINEL]",
+          "CS_FLAG I=1 F=1 R=777 S=[SENTINEL]"
+        ],
+        "error_line": 11,
+        "matches_native_diagnostic_body": true,
+        "archived_streams_equal": {
+          "stdout.bin": true,
+          "stderr.bin": false
+        },
+        "diagnostic": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/SEARCHBOUND01.ERB:11: E_CSV: 定義していないキャラクタを参照しようとしました",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:11"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/23fc98446c290b837c2d84bf09883b4d1d2cc5d66259f0f506ad74371a14af56.bin",
+            "size": 181,
+            "sha256": "23fc98446c290b837c2d84bf09883b4d1d2cc5d66259f0f506ad74371a14af56"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5133db2de6f5a149f76fde0de8e2dfcd710a41eecc2b2f8311f10cdac9822f96.bin",
+            "size": 236,
+            "sha256": "5133db2de6f5a149f76fde0de8e2dfcd710a41eecc2b2f8311f10cdac9822f96"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/7c45d848801cd82bed786fd5bf57db2817f82e9b3cacc04039944c45f732559a.bin",
+            "size": 108,
+            "sha256": "7c45d848801cd82bed786fd5bf57db2817f82e9b3cacc04039944c45f732559a"
+          }
+        }
+      }
+    },
+    "stdin_hex": "",
+    "options": [
+      "."
+    ],
+    "native_natural_exit_observed": false,
+    "scope": "Two character CSVs with IDs 10 and 20. At ID 99, compare argument side-effect order, stopping line and missing-character error. Preserve the diagnostic literals separately."
+  }
+}

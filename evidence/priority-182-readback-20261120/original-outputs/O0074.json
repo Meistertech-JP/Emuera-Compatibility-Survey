@@ -1,0 +1,80 @@
+{
+  "case_id": "FUNCTION_METHOD_UNSAFE_OUTPUTLOG",
+  "targets": [
+    {
+      "kind": "declaration",
+      "name": "#FUNCTION"
+    }
+  ],
+  "condition": "FUNCTION_METHOD_UNSAFE_OUTPUTLOG",
+  "verdict": "different_scoped",
+  "configuration": {
+    "same_config_for_all_engines": true,
+    "compatibility_error_line": "YES",
+    "config_sha256": "ef034f63a782c8dd7464a4c8a6f2e1cb2971e0e48357f4b10665d5de5b18e052"
+  },
+  "fixture": {
+    "path": "FUNCTION_METHOD_UNSAFE_OUTPUTLOG/fixture.ERB",
+    "sha256": "5311ec9958cb7a51785289428d40957f5c93ed05a8a3feb5334d4dce412f62f2",
+    "encoding": "UTF-8 with BOM, CRLF"
+  },
+  "native": {
+    "executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "runs": [
+      {
+        "name": "native-01",
+        "log_path": "FUNCTION_METHOD_UNSAFE_OUTPUTLOG/native-01/emuera.log",
+        "log_sha256": "d2831ab54581dd12b689c62c842cf9af1bacc40c5b47402151cb1d22c50245fb",
+        "process_created": true,
+        "process_exited_after_5s": false,
+        "cleanup_terminate_ok": true,
+        "synthetic_keyboard_events_sent": false
+      },
+      {
+        "name": "native-02",
+        "log_path": "FUNCTION_METHOD_UNSAFE_OUTPUTLOG/native-02/emuera.log",
+        "log_sha256": "d2831ab54581dd12b689c62c842cf9af1bacc40c5b47402151cb1d22c50245fb",
+        "process_created": true,
+        "process_exited_after_5s": false,
+        "cleanup_terminate_ok": true,
+        "synthetic_keyboard_events_sent": false
+      }
+    ],
+    "repeat_log_bytes_equal": true,
+    "log_lines": [
+      "Now Loading...",
+      "警告Lv2:SEARCHBOUND01.ERB:11行目:OUTPUTLOG命令は#FUNCTION中で使うことはできません",
+      "OUTPUTLOG",
+      "BEFORE_F_OUTLOG",
+      "SEARCHBOUND01.ERBの11行目でエラーが発生しました:Emuera1824+v24",
+      "OUTPUTLOG",
+      "エラー内容：OUTPUTLOG命令は#FUNCTION中で使うことはできません",
+      "現在の関数：@FOUTLOG（SEARCHBOUND01.ERBの8行目）",
+      "関数呼び出しスタック：",
+      "↑SEARCHBOUND01.ERBの3行目（関数@SYSTEM_TITLE内）"
+    ]
+  },
+  "public_pyz": {
+    "sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "returncode": 1,
+    "input_hashes_unchanged": true,
+    "log_path": null,
+    "log_sha256": null,
+    "log_lines": [],
+    "stdout_sha256": "5b0d10d35c25d30bcf54a23fcb8e7a0a4a02876b27e1ffb1aafe2840bb4c8251",
+    "stderr_sha256": "a5f60d8c574290d0209c18f1257f8ee67f23cf60b705a0e581b49e4b4326e06e",
+    "stderr_lines": [
+      "ERB/SEARCHBOUND01.ERB:11: E_METHOD_CONTEXT: OUTPUTLOG命令は#FUNCTION中で使うことはできません",
+      "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+      "  at @FOUTLOG ERB/SEARCHBOUND01.ERB:11"
+    ]
+  },
+  "finding": "Native rejects OUTPUTLOG inside #FUNCTION at line 11 after BEFORE; public raises E_METHOD_CONTEXT at the same line. AFTER is absent in both.",
+  "limitations": [
+    "Two Native runs and one public-pyz run per condition; Native did not exit naturally within the five-second runner interval and was terminated by its isolated runner.",
+    "No screenshots or GUI-pixel equivalence claimed.",
+    "Only the named fixture and specific output, warning, return, and stop location are compared."
+  ],
+  "product_or_public_artifacts_modified": false
+}

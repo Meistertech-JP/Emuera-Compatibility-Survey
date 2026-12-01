@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools/survey_browser'))
@@ -121,9 +122,22 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(len(self.data['legacy']),226)
 
     def test_browser_regeneration_uses_only_public_inputs(self):
-        from build_survey_browser import build, read
-        observations=json.loads(read(ROOT/'evidence/saved-case-observations/observations.json'))
-        self.assertEqual(build(ROOT,observations),(ROOT/'docs/survey-browser.html').read_bytes())
+        from build_survey_browser import build
+
+        manifest = json.loads((ROOT / 'manifests/public-file-set.json').read_bytes())
+        public_files = {row['path'] for row in manifest['files'] if row['root'] == 'repo'}
+        expected = (ROOT / 'docs/survey-browser.html').read_bytes()
+        original_open = Path.open
+
+        def open_public(path, *args, **kwargs):
+            resolved = path.resolve(strict=True)
+            self.assertTrue(resolved.is_relative_to(ROOT), f'External browser input: {path}')
+            self.assertIn(resolved.relative_to(ROOT).as_posix(), public_files)
+            return original_open(path, *args, **kwargs)
+
+        with patch.object(Path, 'open', open_public):
+            generated = build(ROOT)
+        self.assertEqual(generated, expected)
 
     def test_historical_requirement_notes_do_not_replace_source_fields(self):
         notes=json.loads((ROOT/'reference/requirement-notes.json').read_bytes())['notes']

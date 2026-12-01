@@ -1,0 +1,118 @@
+{
+  "case_id": "LOADVAR_PARSER_NUMERIC_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/noskip-loadvar-original-historical/inputs/d27f5ed29593cd57ab9ea03788a5864499ad639e84f712736a08fbbb0e602fb3/SEARCHBOUND01.ERB",
+        "sha256": "d27f5ed29593cd57ab9ea03788a5864499ad639e84f712736a08fbbb0e602fb3"
+      },
+      "emuera.config": {
+        "path": "evidence/noskip-loadvar-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/noskip-loadvar-original-historical/LOADVAR_PARSER_NUMERIC_20261115/native.log",
+        "sha256": "33eda63e724bb2c24c3ea04d7e9412d4964611b5e8fc2260708438c9faf659aa",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/noskip-loadvar-original-historical/LOADVAR_PARSER_NUMERIC_20261115/stdout.bin",
+        "sha256": "b07fb28b87e6a7e403f4ef696a9e2314246cd4d77cd2caff6d53b69d962e3978",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/noskip-loadvar-original-historical/LOADVAR_PARSER_NUMERIC_20261115/stderr.bin",
+        "sha256": "37ff6942b8feff535a2274e0d06a9fb7a7c743873bb90acbcf653ead970a51c9",
+        "encoding": "cp932"
+      }
+    },
+    "cli_input_names": [
+      "ERB/SEARCHBOUND01.ERB",
+      "emuera.config"
+    ],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_LOADVAR",
+      "SEARCHBOUND01.ERBの3行目でエラーが発生しました:Emuera1824+v24",
+      "LOADVAR 1",
+      "エラー内容：LOADVAR命令:第1引数の型が正しくありません",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_diagnostic": {
+      "line": "3",
+      "body": "LOADVAR命令:第1引数の型が正しくありません"
+    },
+    "scope": "Diagnostic body, stopping line and prefix for this invalid argument only.",
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:58:06.396544+00:00",
+        "finished_utc": "2026-11-28T21:58:06.765216+00:00",
+        "exit_code": 1,
+        "observed_rows": [
+          "Now Loading...",
+          "BEFORE_LOADVAR"
+        ],
+        "diagnostic": {
+          "file": "ERB/SEARCHBOUND01.ERB",
+          "line": "3",
+          "code": "E_SOURCE_UNIMPLEMENTED",
+          "body": "LOADVAR is NotImplCodeEE in the supplied src1824; no fake success implementation"
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b07fb28b87e6a7e403f4ef696a9e2314246cd4d77cd2caff6d53b69d962e3978.bin",
+            "sha256": "b07fb28b87e6a7e403f4ef696a9e2314246cd4d77cd2caff6d53b69d962e3978",
+            "size": 32
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/37ff6942b8feff535a2274e0d06a9fb7a7c743873bb90acbcf653ead970a51c9.bin",
+            "sha256": "37ff6942b8feff535a2274e0d06a9fb7a7c743873bb90acbcf653ead970a51c9",
+            "size": 175
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:58:06.767218+00:00",
+        "finished_utc": "2026-11-28T21:58:07.180564+00:00",
+        "exit_code": 1,
+        "observed_rows": [
+          "Now Loading...",
+          "BEFORE_LOADVAR"
+        ],
+        "diagnostic": {
+          "file": "ERB/SEARCHBOUND01.ERB",
+          "line": "3",
+          "code": "E_TYPE",
+          "body": "LOADVAR命令:第1引数の型が正しくありません"
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b07fb28b87e6a7e403f4ef696a9e2314246cd4d77cd2caff6d53b69d962e3978.bin",
+            "sha256": "b07fb28b87e6a7e403f4ef696a9e2314246cd4d77cd2caff6d53b69d962e3978",
+            "size": 32
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/4e67d0806f84ac9efddf6f388dbf690e3e8c8bd1b7fc511363ba47f85943078d.bin",
+            "sha256": "4e67d0806f84ac9efddf6f388dbf690e3e8c8bd1b7fc511363ba47f85943078d",
+            "size": 120
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

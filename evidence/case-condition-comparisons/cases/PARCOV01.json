@@ -1,0 +1,125 @@
+{
+  "case_id": "PARCOV01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "36d985a3f85e1e1a333259307ee832a8b9327437edc4f672fc20ea90981a017e",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/native_selected_observations/PARCOV01",
+        "value": "Crop shows the printed 17 on its own line before wait input is sent, with no AFTERWAIT visible."
+      },
+      {
+        "source_pointer": "/runs/PARCOV01~13.0.0",
+        "value": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit": 0,
+          "argv": [
+            "python",
+            "-I",
+            "PyEmuera-3.0.0.pyz",
+            "--inputs",
+            "replay-inputs.txt",
+            "."
+          ],
+          "stdout_bytes_match_original": true
+        }
+      },
+      {
+        "source_pointer": "/runs/PARCOV01~15ab5",
+        "value": {
+          "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+          "exit": 0,
+          "argv": [
+            "python",
+            "-I",
+            "PyEmuera-3.1.0.dev1.pyz",
+            "--inputs",
+            "replay-inputs.txt",
+            "."
+          ],
+          "stdout_bytes_match_original": true
+        }
+      },
+      {
+        "source_pointer": "/readback/PARCOV01",
+        "value": {
+          "scope": "Native continuation after this crop is unobserved. The saved CLI input is a bounded replay only.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"final_readback\": {\n    \"observations\": [\n      \"Native crop: 17 before wait release\",\n      \"CLI replay: printed value 17\"\n    ],\n    \"historical_verdict\": \"matched_scoped\"\n  },\n  \"run_readback\": {\n    \"observations\": [\n      \"Native crop: 17 before wait release\",\n      \"CLI replay: printed value 17\"\n    ],\n    \"historical_verdict\": \"matched_scoped\"\n  }\n}"
+          ],
+          "evidence_count": 5,
+          "condition_review": {
+            "final_readback": {
+              "observations": [
+                "Native crop: 17 before wait release",
+                "CLI replay: printed value 17"
+              ],
+              "historical_verdict": "matched_scoped"
+            },
+            "run_readback": {
+              "observations": [
+                "Native crop: 17 before wait release",
+                "CLI replay: printed value 17"
+              ],
+              "historical_verdict": "matched_scoped"
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/followup/PARCOV01",
+        "value": {
+          "scope_ja": "本家でEnter後のAFTERWAITを確認。末尾の数値入力・自然終了は未観測。",
+          "scope_en": "Native displayed AFTERWAIT after Enter. Trailing numeric input and natural exit were unobserved.",
+          "receipt_sha256": "d17734834bba0e6a202b9c553164479a31998405052b1c5113c05a063e760c1c",
+          "observation": {
+            "case_id": "PARCOV01",
+            "historical_survey_sha256": "d42032dd504083bb67c3003fd6df0762af2b5226f9d8097d866b4052477cc2fb",
+            "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+            "observer": {
+              "desktop_created": true,
+              "process_created": true,
+              "input_sent": true,
+              "outcome": "forced_termination",
+              "exit_code": null,
+              "desktop_closed": true
+            },
+            "inputs": {
+              "ERB/PARCOV01.ERB": "9e86c11b7a912c288f726fa07ff0cdfc584dba981befbf21deeaf60b56bb35fb",
+              "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            },
+            "scope": "Original fixture and pinned config. Fresh Native run captures release via an isolated Enter. CLI saved tape also contains trailing 42; only the continuation marker is compared. Native trailing INPUT and natural exit remain unobserved.",
+            "cli_replays": {
+              "3.0.0": {
+                "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+                "exit_code": 0,
+                "stdout_equals_historical": true
+              },
+              "5ab5": {
+                "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+                "exit_code": 0,
+                "stdout_equals_historical": true
+              }
+            },
+            "historical_verdict": "matched_scoped",
+            "new_native_visible_before": [
+              "Now Loading...",
+              "17"
+            ],
+            "new_native_visible_after": [
+              "Now Loading...",
+              "17",
+              "AFTERWAIT"
+            ]
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

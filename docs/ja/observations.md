@@ -157,3 +157,7 @@ ELSEIFは評価された条件、ENDIFは対応する構造と後続到達とし
 後続PyEmuera実行は12形式すべてで対象の値を返す前に停止しました。式形式は `E_FUNCTION`、命令形式は読込時の `E_LOAD` で、`AFTER`・`DONE` は出ていません。PyEmueraの戻り値を本家の0・1と比較した結果ではありません。各case IDは `RECEIPT252_expression_function_対象名` または `RECEIPT252_method_as_command_対象名` です。
 
 画像が存在する場合の動作や画素・GUI全体の一致は対象外で、本家の自然終了も未観測です。この節の原ログ・fixture・receiptは非同梱です。別条件の[画像系38ケース](../../evidence/graphics-38-cases-20261117/README.ja.md)も参照できます。
+
+## 本家の画面と出力ログを並べて読む
+
+[オフライン閲覧版](../survey-browser.html)の保存実行結果タブで、例えば `gui-cbgsetg-01` を検索します。「追加の保存実行結果」を開き、「出力・診断・画面」を展開すると、そのケースの本家ログと画面画像を読めます。[9ケースの一覧](../../evidence/graphics-gui-observations-20261117/cases.json)にはログと画像の相対パス、SHA-256があり、それぞれの原ファイルを照合できます。

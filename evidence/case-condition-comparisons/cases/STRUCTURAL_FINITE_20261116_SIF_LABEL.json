@@ -1,0 +1,146 @@
+{
+  "case_id": "STRUCTURAL_FINITE_20261116_SIF_LABEL",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_LABEL/MAIN.ERB",
+        "sha256": "adab1a7957ca90cc6bb5f39ec5f0c284a83fb3cd87828ea483d7df7603b5b7f0",
+        "size": 182,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_LABEL/native-01/ERB/MAIN.ERB",
+        "role": "original_erb"
+      },
+      "emuera.config": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_LABEL/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_LABEL/native-01/emuera.config",
+        "role": "original_settings"
+      }
+    },
+    "archived_outputs": {
+      "historical_native_log": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_LABEL/native-01.log",
+        "sha256": "f4308d3e9aa3c548a2517ad729f24831ad571ea51792555a6b3da6a50a2d7a7c",
+        "size": 496,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_LABEL/native-01/emuera.log",
+        "role": "historical_native_log",
+        "engine": "Emuera"
+      },
+      "historical_py_stdout": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_LABEL/historical-py-stdout.bin",
+        "sha256": "4d4ac9c3c9579d928dc97bf81ad62b934d494378be7a87f3bb5b9034b3887021",
+        "size": 167,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_LABEL/public-01/stdout.bin",
+        "role": "historical_py_stdout",
+        "engine": "PyEmuera"
+      },
+      "historical_py_stderr": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_LABEL/historical-py-stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "size": 110,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_LABEL/public-01/stderr.bin",
+        "role": "historical_py_stderr",
+        "engine": "PyEmuera"
+      }
+    },
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE SIF_LABEL"
+    ],
+    "native_stop": {
+      "fixture": "MAIN.ERB",
+      "line": 10
+    },
+    "native_warnings": [
+      "警告Lv2:MAIN.ERB:10行目:SIF文の次の行をラベル行にすることはできません"
+    ],
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE SIF_LABEL"
+        ],
+        "recorded_stop": null,
+        "warning_fixture_lines": [],
+        "diagnostic": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "matches_native_selected_boundary": false,
+        "archived_streams_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/4d4ac9c3c9579d928dc97bf81ad62b934d494378be7a87f3bb5b9034b3887021.bin",
+            "size": 167,
+            "sha256": "4d4ac9c3c9579d928dc97bf81ad62b934d494378be7a87f3bb5b9034b3887021"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/a49c66b25d235f5ba6a1970231828ccd75cd68e2da45d43ccfcb7c3d98c0fa4b.bin",
+            "size": 168,
+            "sha256": "a49c66b25d235f5ba6a1970231828ccd75cd68e2da45d43ccfcb7c3d98c0fa4b"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE SIF_LABEL"
+        ],
+        "recorded_stop": {
+          "fixture": "MAIN.ERB",
+          "line": 10
+        },
+        "warning_fixture_lines": [],
+        "diagnostic": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/MAIN.ERB:10: E_SYNTAX: SIF文の次の行をラベル行にすることはできません",
+          "  at @SYSTEM_TITLE ERB/MAIN.ERB:10"
+        ],
+        "matches_native_selected_boundary": true,
+        "archived_streams_equal": {
+          "stdout.bin": false,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e42be947dee2ab63644ed66cc2381713ba0b3d3ffc586e28feef9821cdf595be.bin",
+            "size": 170,
+            "sha256": "e42be947dee2ab63644ed66cc2381713ba0b3d3ffc586e28feef9821cdf595be"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/29c83362f05881f0fa14507db835446e688df193f1f53f2bd534b82295461b37.bin",
+            "size": 220,
+            "sha256": "29c83362f05881f0fa14507db835446e688df193f1f53f2bd534b82295461b37"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/f747ce2d7d23937a1fcd4c26d23c2147638b2a7be66b0446d585a2bc4aa14b8a.bin",
+            "size": 176,
+            "sha256": "f747ce2d7d23937a1fcd4c26d23c2147638b2a7be66b0446d585a2bc4aa14b8a"
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false,
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Compare the selected before/after markers, semantic checkpoints and fixture stop line. For assignment warnings compare both source locations. Host warnings and diagnostic text remain recorded."
+  }
+}

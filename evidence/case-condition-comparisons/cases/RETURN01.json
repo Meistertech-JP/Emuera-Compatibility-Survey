@@ -1,0 +1,100 @@
+{
+  "case_id": "RETURN01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "comparison_source_survey_sha256": "85ffe4975759e5d39b53303aa3f912b6a7b69464b06e3d6e6246681898bda565"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": [
+      {
+        "file": "RETURN01/ERB/RETURN01.ERB",
+        "sha256": "d203e399918688e53cad44305170f3909a213313be5987705f24c24b2b4c459f",
+        "role": "historical_fixture",
+        "archive_member": "evidence/return-multivalue-20261113-68/native-cases/RETURN01-89a8adc5/ERB/RETURN01.ERB",
+        "path": "evidence/flow-visible-crops-archived-observations/RETURN01/ERB/RETURN01.ERB"
+      },
+      {
+        "file": "RETURN01/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "historical_config",
+        "archive_member": "evidence/return-multivalue-20261113-68/native-cases/RETURN01-89a8adc5/emuera.config",
+        "path": "evidence/flow-visible-crops-archived-observations/RETURN01/emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "native_crops": [
+        {
+          "file": "RETURN01/display.png",
+          "sha256": "17796e90b23444f860f3d264ae43ac82f535c812d0e7245942ae2d2fef8c39f0",
+          "role": "historical Native output crop",
+          "archive_member": "runs/native-fresh-RETURN01-e6445aac-display.png",
+          "path": "evidence/flow-visible-crops-archived-observations/RETURN01/display.png"
+        }
+      ],
+      "public_cli": [
+        {
+          "file": "RETURN01/stdout.bin",
+          "sha256": "366fdf2fa0079fe8f762db6a21a7653c3d0996d51d2fb4d0be548d2f6ffa81f6",
+          "role": "historical_cli_output",
+          "archive_member": "evidence/return-multivalue-20261113-68/py-RETURN01.stdout.bin",
+          "path": "evidence/flow-visible-crops-archived-observations/RETURN01/stdout.bin"
+        }
+      ]
+    },
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_RETURN",
+      "FIRST=12",
+      "SECOND=13",
+      "AFTER_RETURN"
+    ],
+    "native_natural_exit_observed": false,
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "archived_stdout_byte_equal": true,
+        "native_visible_lines_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/366fdf2fa0079fe8f762db6a21a7653c3d0996d51d2fb4d0be548d2f6ffa81f6.bin",
+            "sha256": "366fdf2fa0079fe8f762db6a21a7653c3d0996d51d2fb4d0be548d2f6ffa81f6",
+            "size": 66
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "archived_stdout_byte_equal": true,
+        "native_visible_lines_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/366fdf2fa0079fe8f762db6a21a7653c3d0996d51d2fb4d0be548d2f6ffa81f6.bin",
+            "sha256": "366fdf2fa0079fe8f762db6a21a7653c3d0996d51d2fb4d0be548d2f6ffa81f6",
+            "size": 66
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      }
+    },
+    "scope": "Compare the visible Native crop through the last printed marker and archived CLI stdout. Only CLI exit codes were independently observed in the replay."
+  }
+}

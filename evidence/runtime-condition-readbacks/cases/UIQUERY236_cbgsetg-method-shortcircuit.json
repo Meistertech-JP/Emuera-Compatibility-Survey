@@ -1,0 +1,151 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "UIQUERY236_cbgsetg-method-shortcircuit": {
+      "historical_verdict": "different_scoped",
+      "index": "uiquery236-original-historical",
+      "inputs": [
+        {
+          "file": "UIQUERY236_cbgsetg-method-shortcircuit/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "8dd4eb35634fd4941201fe32cd8dbe4d292a992e6778868c460a707075af6b61",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "UIQUERY236_cbgsetg-method-shortcircuit/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "UIQUERY236_cbgsetg-method-shortcircuit/outputs/Emuera/native-01/emuera.log",
+            "sha256": "3280261b10fde4a5e492541d4297568342bb08cf2b1f28b98a0ad47888ccf637",
+            "role": "original Native OUTPUTLOG"
+          },
+          {
+            "file": "UIQUERY236_cbgsetg-method-shortcircuit/outputs/Emuera/native-02/emuera.log",
+            "sha256": "3280261b10fde4a5e492541d4297568342bb08cf2b1f28b98a0ad47888ccf637",
+            "role": "original Native OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "UIQUERY236_cbgsetg-method-shortcircuit/outputs/PyEmuera/cli.stdout.bin",
+            "sha256": "b94613af91a84f12adaca93e5e4ab479e39a8eeca88b2fb233b1eb24974e6361",
+            "role": "original PyEmuera CLI stdout; target resolution/loader observation"
+          },
+          {
+            "file": "UIQUERY236_cbgsetg-method-shortcircuit/outputs/PyEmuera/cli.stderr.bin",
+            "sha256": "f974ab57ab4f622c99f9cbc8067def4f3a495c7b59645a2bdb158a0aa2a7fe97",
+            "role": "original PyEmuera CLI stderr; target resolution/loader observation"
+          }
+        ]
+      },
+      "native_lines": [
+        "Now Loading...",
+        "BEGIN236 cbgsetg-method-shortcircuit",
+        "OBS236 V=702 R=0 A=0",
+        "DONE236"
+      ],
+      "native_terminal_marker": true,
+      "native_natural_exit": "unobserved",
+      "scope": {
+        "native_raw_repeats_identical": true,
+        "native_selected_rows": [
+          [
+            "OBS236 V=702 R=0 A=0",
+            "DONE236"
+          ],
+          [
+            "OBS236 V=702 R=0 A=0",
+            "DONE236"
+          ]
+        ],
+        "native_process_natural_exit_observed": false,
+        "pyemuera_target_observation": "E_FUNCTION/E_LOAD recognition or loader rejection",
+        "pyemuera_target_body_executed": false,
+        "gui_visual_state_observed": false,
+        "scope": "public target resolution unavailable; Native selected return and continuation observed",
+        "limitations": "CLI proves target recognition/loader rejection only; target body and GUI state were not observed."
+      },
+      "comparison_ignoring_outputlog_notice": "selected_output_and_continuation_match",
+      "visual_gui_comparison": "unobserved",
+      "current_and_public": {
+        "public": {
+          "started_utc": "2026-11-28T19:31:38.857200+00:00",
+          "finished_utc": "2026-11-28T19:31:39.188623+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "7",
+            "E_LOAD",
+            "ERBコードに解釈不可能な行があるためEmueraを終了します"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "警告Lv2:SEARCHBOUND01.ERB:7行目:解釈できない行です",
+            "CBGSETG 93236,1/(A-A),2,0",
+            "ERBコードに解釈不可能な行があるためEmueraを終了します"
+          ],
+          "outputlog_lines": null,
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/b94613af91a84f12adaca93e5e4ab479e39a8eeca88b2fb233b1eb24974e6361.bin",
+              "sha256": "b94613af91a84f12adaca93e5e4ab479e39a8eeca88b2fb233b1eb24974e6361"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/f974ab57ab4f622c99f9cbc8067def4f3a495c7b59645a2bdb158a0aa2a7fe97.bin",
+              "sha256": "f974ab57ab4f622c99f9cbc8067def4f3a495c7b59645a2bdb158a0aa2a7fe97"
+            }
+          }
+        },
+        "candidate": {
+          "started_utc": "2026-11-28T19:31:39.189625+00:00",
+          "finished_utc": "2026-11-28T19:31:39.638585+00:00",
+          "exit_code": 0,
+          "diagnostic": null,
+          "done": true,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgsetg-method-shortcircuit",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "OBS236 V=702 R=0 A=0",
+            "DONE236",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgsetg-method-shortcircuit",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "OBS236 V=702 R=0 A=0",
+            "DONE236"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/b15116c4a77849a5507cc613331be1753c7ab4056d75c6d49a260039473f8de0.bin",
+              "sha256": "b15116c4a77849a5507cc613331be1753c7ab4056d75c6d49a260039473f8de0"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+              "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/3280261b10fde4a5e492541d4297568342bb08cf2b1f28b98a0ad47888ccf637.bin",
+              "sha256": "3280261b10fde4a5e492541d4297568342bb08cf2b1f28b98a0ad47888ccf637"
+            }
+          }
+        }
+      }
+    }
+  }
+}

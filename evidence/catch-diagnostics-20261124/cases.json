@@ -1,0 +1,107 @@
+{
+  "cases": [
+    {
+      "case_id": "CATCH_REQUIRED_MISSING_ENDCATCH_20261115",
+      "fixture": {
+        "path": "CATCH_REQUIRED_MISSING_ENDCATCH_20261115/CASE.ERB",
+        "sha256": "3bd25c4647473368652d1577232db81ce2bd695b8d620bc201f0ac6dc21fa466",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "FLAG:0 = 0",
+        "PRINTL BEFORE_MISSING_ENDCATCH",
+        "TRYCCALL MISSING_INNER",
+        "PRINTL AFTER_TRY",
+        "CATCH",
+        "PRINTL MISSING_CLOSER_CATCH_BODY",
+        "PRINTL AFTER_BODY_WITHOUT_CLOSER",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "historical_verdict": "different_scoped",
+      "summary_ja": "本家2回は6行目CATCHの未対応ENDCATCH警告後に実行へ進み、CATCH本体とAFTER_BODY_WITHOUT_CLOSERまで出力した。公開3.0.0は読込時に4行目TRYCCALLのE_SYNTAX: Unclosed CATCHで停止し、BEFOREより前のstdoutにとどまる。Owned runnerは5秒で観測終了。本家の自然終了は未観測。",
+      "summary_en": "Both native runs continued after a missing-ENDCATCH warning at CATCH line 6 and logged the catch body through AFTER_BODY_WITHOUT_CLOSER. Public 3.0.0 rejected the file while loading with E_SYNTAX: Unclosed CATCH at the opening TRYCCALL on line 4, before BEFORE appeared. The owned runner observation ended after five seconds; the original engine natural exit was not observed.",
+      "outputs": [
+        {
+          "path": "CATCH_REQUIRED_MISSING_ENDCATCH_20261115/native-01.log",
+          "sha256": "e1e408664f9cf804f0da103b40a4421ad685758ff3796cf6db1be2a2194a1815",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "CATCH_REQUIRED_MISSING_ENDCATCH_20261115/native-02.log",
+          "sha256": "e1e408664f9cf804f0da103b40a4421ad685758ff3796cf6db1be2a2194a1815",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "CATCH_REQUIRED_MISSING_ENDCATCH_20261115/public-stdout.txt",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "encoding": "utf-8",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "CATCH_REQUIRED_MISSING_ENDCATCH_20261115/public-stderr.txt",
+          "sha256": "bef53733c1ef4b94d81212909829fe77fe40d1be29a060760537b357726951ba",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ]
+    },
+    {
+      "case_id": "CATCH_REQUIRED_ORPHAN_ENDCATCH_20261115",
+      "fixture": {
+        "path": "CATCH_REQUIRED_ORPHAN_ENDCATCH_20261115/CASE.ERB",
+        "sha256": "1c5d6831ea952eed06a9ab900044f3b7cdc3c4893e254db456d20b40b96428fc",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "FLAG:0 = 0",
+        "PRINTL BEFORE_ORPHAN_ENDCATCH",
+        "ENDCATCH",
+        "PRINTL AFTER_ORPHAN_ENDCATCH",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "historical_verdict": "different_scoped",
+      "summary_ja": "本家2回は4行目ENDCATCHの未対応警告後にBEFOREを出し、同じ4行目で実行時エラーとなってAFTER前に停止した。公開3.0.0は読込時にE_SYNTAX: Unmatched ENDCATCHを4行目で出し、BEFOREより前に停止した。同じ行番号でも停止段階は異なる。Owned runnerは5秒で観測終了。本家の自然終了は未観測。",
+      "summary_en": "Both native runs logged an unmatched-ENDCATCH warning at line 4, printed BEFORE_ORPHAN_ENDCATCH, then raised a runtime error on line 4 before AFTER. Public 3.0.0 rejected loading with E_SYNTAX: Unmatched ENDCATCH at line 4 before BEFORE appeared. The line number matches, but the stopping stage differs. The owned runner observation ended after five seconds; the original engine natural exit was not observed.",
+      "outputs": [
+        {
+          "path": "CATCH_REQUIRED_ORPHAN_ENDCATCH_20261115/native-01.log",
+          "sha256": "5bf5cc87fc78148dbb964fdff36d5c19a959899ed658951cd5b81b08d1714740",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-01"
+        },
+        {
+          "path": "CATCH_REQUIRED_ORPHAN_ENDCATCH_20261115/native-02.log",
+          "sha256": "5bf5cc87fc78148dbb964fdff36d5c19a959899ed658951cd5b81b08d1714740",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native-02"
+        },
+        {
+          "path": "CATCH_REQUIRED_ORPHAN_ENDCATCH_20261115/public-stdout.txt",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "encoding": "utf-8",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "CATCH_REQUIRED_ORPHAN_ENDCATCH_20261115/public-stderr.txt",
+          "sha256": "306f3994e6f2a93ec1d543f41f984dc35bed11e30d69f3b44eb1b0c4c9191e42",
+          "encoding": "utf-8",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ]
+    }
+  ]
+}

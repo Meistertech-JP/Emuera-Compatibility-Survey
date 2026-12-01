@@ -1,0 +1,133 @@
+{
+  "case_id": "SIFEDGE02",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "family": "parser-timing",
+    "archived_inputs": {
+      "ERB/SIFEDGE02.ERB": {
+        "path": "evidence/parser-timing-original-historical/inputs/97f1e42dda18e723ca80378fe80da52b0fdbd5b1409324260d05b2bab5dd9351/SIFEDGE02.ERB",
+        "sha256": "97f1e42dda18e723ca80378fe80da52b0fdbd5b1409324260d05b2bab5dd9351"
+      },
+      "emuera.config": {
+        "path": "evidence/parser-timing-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/parser-timing-original-historical/SIFEDGE02/native.log",
+        "sha256": "42596eb83a79713e78ae8e3e41294781219d10ef6d1e83ed993ee46455ce133b",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/parser-timing-original-historical/SIFEDGE02/stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/parser-timing-original-historical/SIFEDGE02/stderr.bin",
+        "sha256": "2734c66dec8cc1373087f6ef6eb530b5637ad5133cb03676e96364a434363a3f",
+        "encoding": "cp932"
+      }
+    },
+    "native_input_names": [
+      "ERB/SIFEDGE02.ERB",
+      "emuera.config"
+    ],
+    "cli_input_names": [
+      "ERB/SIFEDGE02.ERB",
+      "emuera.config"
+    ],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_prefix": [
+      "Now Loading...",
+      "警告Lv2:SIFEDGE02.ERB:3行目:SIF文の次の行がありません",
+      "SIF 0",
+      "BEFORE"
+    ],
+    "native_diagnostic": {
+      "file": "SIFEDGE02.ERB",
+      "line": 3,
+      "body": "SIF文の次の行がありません"
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:40:07.541733+00:00",
+        "finished_utc": "2026-11-28T21:40:07.818303+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2734c66dec8cc1373087f6ef6eb530b5637ad5133cb03676e96364a434363a3f.bin",
+            "sha256": "2734c66dec8cc1373087f6ef6eb530b5637ad5133cb03676e96364a434363a3f",
+            "size": 54
+          }
+        },
+        "trace": [
+          "Now Loading..."
+        ],
+        "diagnostic": {
+          "file": "SIFEDGE02.ERB",
+          "line": 3,
+          "body": "SIF without statement",
+          "code": "E_SYNTAX"
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:40:07.819302+00:00",
+        "finished_utc": "2026-11-28T21:40:08.237281+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/0aba9f42f9fd382fb5f8ab70c49c96c7e7728dffa15f785df94edce1c1c25c2d.bin",
+            "sha256": "0aba9f42f9fd382fb5f8ab70c49c96c7e7728dffa15f785df94edce1c1c25c2d",
+            "size": 86
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3f69d10d4cd7568987f77cd339927972dbf47f6cbab36eb91dc61cb9e6e5e4c0.bin",
+            "sha256": "3f69d10d4cd7568987f77cd339927972dbf47f6cbab36eb91dc61cb9e6e5e4c0",
+            "size": 98
+          }
+        },
+        "trace": [
+          "Now Loading...",
+          "警告Lv2:SIFEDGE02.ERB:3行目:SIF文の次の行がありません",
+          "SIF 0",
+          "BEFORE"
+        ],
+        "diagnostic": {
+          "file": "SIFEDGE02.ERB",
+          "line": 3,
+          "body": "SIF文の次の行がありません",
+          "code": "E_SYNTAX"
+        }
+      }
+    },
+    "comparison": {
+      "public": {
+        "prefix_matches_native": false,
+        "physical_lines_match_native": false,
+        "fault_matches_native": false
+      },
+      "candidate": {
+        "prefix_matches_native": true,
+        "physical_lines_match_native": true,
+        "fault_matches_native": true
+      }
+    },
+    "scope": "Compare case-bound archived Native text to the CLI output through the recorded boundary. Only OUTPUTLOG notices are removed; CSVCSTR long rows are also compared after concatenation. Data-query save inputs are format-specific. Native natural exit and unprinted state were not observed."
+  }
+}

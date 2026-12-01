@@ -1,0 +1,133 @@
+{
+  "case_id": "STRLENSU01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "fixture_index": "evidence/misc-exact-archived-observations/index.json",
+    "inputs": [
+      {
+        "path": "evidence/misc-exact-archived-observations/STRLENSU01/ERB/STRLENSU01.ERB",
+        "sha256": "c4b39bc283c0b14276df45a2cc827b72f4b05a1c4849b6040c76cec59150f492",
+        "size": 98,
+        "role": "historical_fixture",
+        "destination": "ERB/STRLENSU01.ERB"
+      },
+      {
+        "path": "evidence/misc-exact-archived-observations/STRLENSU01/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "historical_config",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/misc-exact-archived-observations/STRLENSU01/native-01.log",
+          "sha256": "80de17d55c33993f17dde6a76f5a3134e7211434c5e08fa1926041247929a1d9",
+          "size": 78,
+          "role": "historical_saved_log"
+        },
+        {
+          "path": "evidence/misc-exact-archived-observations/STRLENSU01/native-02.log",
+          "sha256": "80de17d55c33993f17dde6a76f5a3134e7211434c5e08fa1926041247929a1d9",
+          "size": 78,
+          "role": "historical_saved_log"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/misc-exact-archived-observations/STRLENSU01/py.log",
+          "sha256": "80de17d55c33993f17dde6a76f5a3134e7211434c5e08fa1926041247929a1d9",
+          "size": 78,
+          "role": "historical_saved_log"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:00:02.833556+00:00",
+        "finished_utc": "2026-11-28T21:00:03.373905+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6793b336c2e005763203cd14bc7d5f009581d01fa01e81ba2f1df29c1c6189aa.bin",
+            "sha256": "6793b336c2e005763203cd14bc7d5f009581d01fa01e81ba2f1df29c1c6189aa",
+            "size": 96
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/80de17d55c33993f17dde6a76f5a3134e7211434c5e08fa1926041247929a1d9.bin",
+            "sha256": "80de17d55c33993f17dde6a76f5a3134e7211434c5e08fa1926041247929a1d9",
+            "size": 78
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:00:03.373905+00:00",
+        "finished_utc": "2026-11-28T21:00:03.942478+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6793b336c2e005763203cd14bc7d5f009581d01fa01e81ba2f1df29c1c6189aa.bin",
+            "sha256": "6793b336c2e005763203cd14bc7d5f009581d01fa01e81ba2f1df29c1c6189aa",
+            "size": 96
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/80de17d55c33993f17dde6a76f5a3134e7211434c5e08fa1926041247929a1d9.bin",
+            "sha256": "80de17d55c33993f17dde6a76f5a3134e7211434c5e08fa1926041247929a1d9",
+            "size": 78
+          }
+        }
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "Now Loading...",
+          "STRLENS=4,STRLENSU=3"
+        ],
+        "native": [
+          "Now Loading...",
+          "STRLENS=4,STRLENSU=3"
+        ],
+        "recorded_channel": "pyemuera-emuera.log",
+        "scope": "Native two runs and Py log are byte-identical UTF-16LE, SHA-256 80de17d55c33993f17dde6a76f5a3134e7211434c5e08fa1926041247929a1d9, output STRLENS=4,STRLENSU=3. Py exit 0. Native processes remained alive after 5 seconds and were terminated after output collection; natural exit code unobserved.",
+        "limitations": "One mixed-width string only. Empty, whitespace, Unicode boundaries, surrogate pairs, invalid cases, full command coverage and Native natural exit are unverified."
+      },
+      "candidate": {
+        "selected": [
+          "Now Loading...",
+          "STRLENS=4,STRLENSU=3"
+        ],
+        "native": [
+          "Now Loading...",
+          "STRLENS=4,STRLENSU=3"
+        ],
+        "recorded_channel": "pyemuera-emuera.log",
+        "scope": "Native two runs and Py log are byte-identical UTF-16LE, SHA-256 80de17d55c33993f17dde6a76f5a3134e7211434c5e08fa1926041247929a1d9, output STRLENS=4,STRLENSU=3. Py exit 0. Native processes remained alive after 5 seconds and were terminated after output collection; natural exit code unobserved.",
+        "limitations": "One mixed-width string only. Empty, whitespace, Unicode boundaries, surrogate pairs, invalid cases, full command coverage and Native natural exit are unverified."
+      }
+    }
+  }
+}

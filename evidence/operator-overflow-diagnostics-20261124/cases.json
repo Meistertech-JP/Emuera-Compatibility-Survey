@@ -1,0 +1,522 @@
+{
+  "cases": [
+    {
+      "case_id": "NUMOVER06_TOINT_I64_OVERFLOW",
+      "fixture": {
+        "path": "NUMOVER06_TOINT_I64_OVERFLOW/SEARCHBOUND01.ERB",
+        "sha256": "6f9f4b99973a9e515655c2eae3f09abcea661b278f990c4b41f7cc646fe4431a",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "#DIM ZZNO06VALUE",
+        "PRINTL SETUP06 NUMOVER06_TOINT_I64_OVERFLOW",
+        "LOCALS:0 '= \"9223372036854775808\"",
+        "ZZNO06VALUE=906",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"ERR06_SENT\"",
+        "PRINTFORML BEFORE06 INPUT=[%LOCALS:0%] VALUE={ZZNO06VALUE} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS:0%]",
+        "OUTPUTLOG",
+        "LOCALS:0 '= \"9223372036854775808\"",
+        "ZZNO06VALUE=906",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"ERR06_SENT\"",
+        "ZZNO06VALUE=TOINT(LOCALS:0)",
+        "QUIT"
+      ],
+      "outputs": [
+        {
+          "path": "NUMOVER06_TOINT_I64_OVERFLOW/native-01.log",
+          "sha256": "3f625e5354b3177b35b1717d604b08157e3b32255fd45124eeb6d10fa1875deb",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "NUMOVER06_TOINT_I64_OVERFLOW/native-02.log",
+          "sha256": "3f625e5354b3177b35b1717d604b08157e3b32255fd45124eeb6d10fa1875deb",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "NUMOVER06_TOINT_I64_OVERFLOW/stdout.bin",
+          "sha256": "5942ea7bf5d0a82775211f7e9b3b979510adf073116e946cc78a24fb0a8dea82",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "NUMOVER06_TOINT_I64_OVERFLOW/stderr.bin",
+          "sha256": "08df4a7226725377987cd9fb81d7992d6b58d75c4f33cd33f048d3b6a806f856",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ],
+      "historical_verdict": "different_scoped",
+      "summary_ja": "異常停止に至る経路。本家2回のログは原バイトで一致。公開3.0.0の標準出力と診断を収録。終了コード 1。",
+      "summary_en": "Fault path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 1."
+    },
+    {
+      "case_id": "NUMOVER06_ISNUMERIC_I64_OVERFLOW",
+      "fixture": {
+        "path": "NUMOVER06_ISNUMERIC_I64_OVERFLOW/SEARCHBOUND01.ERB",
+        "sha256": "014a44964e1b2315a38ba78c2d64f0487cbf0f7c1afee8da7bd690fb85072e00",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "#DIM ZZNO06VALUE",
+        "PRINTL SETUP06 NUMOVER06_ISNUMERIC_I64_OVERFLOW",
+        "LOCALS:0 '= \"9223372036854775808\"",
+        "ZZNO06VALUE=906",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"ERR06_SENT\"",
+        "PRINTFORML BEFORE06 INPUT=[%LOCALS:0%] VALUE={ZZNO06VALUE} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS:0%]",
+        "OUTPUTLOG",
+        "LOCALS:0 '= \"9223372036854775808\"",
+        "ZZNO06VALUE=906",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"ERR06_SENT\"",
+        "ZZNO06VALUE=ISNUMERIC(LOCALS:0)",
+        "QUIT"
+      ],
+      "outputs": [
+        {
+          "path": "NUMOVER06_ISNUMERIC_I64_OVERFLOW/native-01.log",
+          "sha256": "eff67de7daeed88e4287981548bccb881af4622447edb88f3f62c114c46374df",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "NUMOVER06_ISNUMERIC_I64_OVERFLOW/native-02.log",
+          "sha256": "eff67de7daeed88e4287981548bccb881af4622447edb88f3f62c114c46374df",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "NUMOVER06_ISNUMERIC_I64_OVERFLOW/stdout.bin",
+          "sha256": "5cc0d472ad3d5163a73154a759d0361f84862a59764ef34215b052df7db96e99",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "NUMOVER06_ISNUMERIC_I64_OVERFLOW/stderr.bin",
+          "sha256": "08df4a7226725377987cd9fb81d7992d6b58d75c4f33cd33f048d3b6a806f856",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ],
+      "historical_verdict": "different_scoped",
+      "summary_ja": "異常停止に至る経路。本家2回のログは原バイトで一致。公開3.0.0の標準出力と診断を収録。終了コード 1。",
+      "summary_en": "Fault path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 1."
+    },
+    {
+      "case_id": "OPTYPE07_DIV_MIXED_REACHED_NO",
+      "fixture": {
+        "path": "OPTYPE07_DIV_MIXED_REACHED_NO/SEARCHBOUND01.ERB",
+        "sha256": "64579acdc6cdea25fd47f4f5dde1fb6e877ceaa38fb48d2d20032aabea1c2d4e",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "C=701",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"OP07_SENT\"",
+        "PRINTL OPTYPE07_DIV_MIXED_REACHED_NO_BEFORE",
+        "PRINTFORML OPTYPE07_DIV_MIXED_REACHED_NO_PRE C={C} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS:0%]",
+        "OUTPUTLOG",
+        "C=701",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"OP07_SENT\"",
+        "C=\"x\"/1",
+        "LOCAL:0=C",
+        "LOCAL:1=RESULT:0",
+        "LOCAL:2=RESULT:1",
+        "LOCALS:0 '= RESULTS:0",
+        "PRINTFORML OPTYPE07_DIV_MIXED_REACHED_NO_AFTER C={LOCAL:0} R0={LOCAL:1} R1={LOCAL:2} S=[%LOCALS:0%]",
+        "PRINTL OPTYPE07_DIV_MIXED_REACHED_NO_DONE",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "outputs": [
+        {
+          "path": "OPTYPE07_DIV_MIXED_REACHED_NO/native-01.log",
+          "sha256": "2929fb313852f1f4e911c6ab13f9f2edb6765ea6d3aaf35b7a0362b88ba95a29",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "OPTYPE07_DIV_MIXED_REACHED_NO/native-02.log",
+          "sha256": "2929fb313852f1f4e911c6ab13f9f2edb6765ea6d3aaf35b7a0362b88ba95a29",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "OPTYPE07_DIV_MIXED_REACHED_NO/stdout.bin",
+          "sha256": "7d0e03b65a4e6fef15ce7fa0ea97338a7a9d8e102c6161f3912480a5c51e4136",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "OPTYPE07_DIV_MIXED_REACHED_NO/stderr.bin",
+          "sha256": "1bc0f5ed66401476e7378ac85d68b23d09e4935d6704072799917fe6a9b6c101",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ],
+      "historical_verdict": "different_scoped",
+      "summary_ja": "異常停止に至る経路。本家2回のログは原バイトで一致。公開3.0.0の標準出力と診断を収録。終了コード 1。",
+      "summary_en": "Fault path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 1."
+    },
+    {
+      "case_id": "OPTYPE07_DIV_STRSTR_REACHED_NO",
+      "fixture": {
+        "path": "OPTYPE07_DIV_STRSTR_REACHED_NO/SEARCHBOUND01.ERB",
+        "sha256": "0e2140cc9788b9ea06b25e05eb591b26385696d3137d45ffcd17c14cad2ad84c",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "C=701",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"OP07_SENT\"",
+        "PRINTL OPTYPE07_DIV_STRSTR_REACHED_NO_BEFORE",
+        "PRINTFORML OPTYPE07_DIV_STRSTR_REACHED_NO_PRE C={C} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS:0%]",
+        "OUTPUTLOG",
+        "C=701",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"OP07_SENT\"",
+        "C=\"x\"/\"y\"",
+        "LOCAL:0=C",
+        "LOCAL:1=RESULT:0",
+        "LOCAL:2=RESULT:1",
+        "LOCALS:0 '= RESULTS:0",
+        "PRINTFORML OPTYPE07_DIV_STRSTR_REACHED_NO_AFTER C={LOCAL:0} R0={LOCAL:1} R1={LOCAL:2} S=[%LOCALS:0%]",
+        "PRINTL OPTYPE07_DIV_STRSTR_REACHED_NO_DONE",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "outputs": [
+        {
+          "path": "OPTYPE07_DIV_STRSTR_REACHED_NO/native-01.log",
+          "sha256": "7b7b98e55e017bf3e7dbf7d3aded4833e1a5ed233b2f6681ed977864ab45e24f",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "OPTYPE07_DIV_STRSTR_REACHED_NO/native-02.log",
+          "sha256": "7b7b98e55e017bf3e7dbf7d3aded4833e1a5ed233b2f6681ed977864ab45e24f",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "OPTYPE07_DIV_STRSTR_REACHED_NO/stdout.bin",
+          "sha256": "bd9fb51ce1e3abe11e64028919d456cdc99c8b0a424ac2fbe5c00cb9cc54be03",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "OPTYPE07_DIV_STRSTR_REACHED_NO/stderr.bin",
+          "sha256": "1bc0f5ed66401476e7378ac85d68b23d09e4935d6704072799917fe6a9b6c101",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ],
+      "historical_verdict": "different_scoped",
+      "summary_ja": "異常停止に至る経路。本家2回のログは原バイトで一致。公開3.0.0の標準出力と診断を収録。終了コード 1。",
+      "summary_en": "Fault path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 1."
+    },
+    {
+      "case_id": "OPTYPE07_DIV_UNCALLED_BOTH_NO",
+      "fixture": {
+        "path": "OPTYPE07_DIV_UNCALLED_BOTH_NO/SEARCHBOUND01.ERB",
+        "sha256": "caaa749309f17cf1176e606faed2a2d90082176d88e5fb3e20e864a00bf99af7",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "C=701",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"OP07_SENT\"",
+        "PRINTL OPTYPE07_DIV_UNCALLED_BOTH_NO_BEFORE",
+        "PRINTFORML OPTYPE07_DIV_UNCALLED_BOTH_NO_PRE C={C} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS:0%]",
+        "OUTPUTLOG",
+        "C=701",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"OP07_SENT\"",
+        "LOCAL:0=C",
+        "LOCAL:1=RESULT:0",
+        "LOCAL:2=RESULT:1",
+        "LOCALS:0 '= RESULTS:0",
+        "PRINTFORML OPTYPE07_DIV_UNCALLED_BOTH_NO_AFTER C={LOCAL:0} R0={LOCAL:1} R1={LOCAL:2} S=[%LOCALS:0%]",
+        "PRINTL OPTYPE07_DIV_UNCALLED_BOTH_NO_DONE",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ZZOP07_DIV_MIXED_UNUSED",
+        "PRINTL OPTYPE07_DIV_UNCALLED_BOTH_NO_MIXED_UNEXPECTED_ENTRY",
+        "C=\"x\"/1",
+        "RETURN",
+        "@ZZOP07_DIV_STRSTR_UNUSED",
+        "PRINTL OPTYPE07_DIV_UNCALLED_BOTH_NO_STRSTR_UNEXPECTED_ENTRY",
+        "C=\"x\"/\"y\"",
+        "RETURN"
+      ],
+      "outputs": [
+        {
+          "path": "OPTYPE07_DIV_UNCALLED_BOTH_NO/native-01.log",
+          "sha256": "0614cee74a4612a16f82b9133d4d3fe218f206968fef867dac8295e812957e33",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "OPTYPE07_DIV_UNCALLED_BOTH_NO/native-02.log",
+          "sha256": "0614cee74a4612a16f82b9133d4d3fe218f206968fef867dac8295e812957e33",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "OPTYPE07_DIV_UNCALLED_BOTH_NO/stdout.bin",
+          "sha256": "1b6122058b877709e8ff41f05199ba8b621c1990e9e5bec0bc705b6e27d41740",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "OPTYPE07_DIV_UNCALLED_BOTH_NO/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ],
+      "historical_verdict": "matched_scoped",
+      "summary_ja": "未呼出しの関数を含む経路。本家2回のログは原バイトで一致。公開3.0.0の標準出力と診断を収録。終了コード 0。",
+      "summary_en": "Uncalled function path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 0."
+    },
+    {
+      "case_id": "OPTYPE07_MOD_MIXED_REACHED_NO",
+      "fixture": {
+        "path": "OPTYPE07_MOD_MIXED_REACHED_NO/SEARCHBOUND01.ERB",
+        "sha256": "e6e5b231951263fc06cf00c2595f94bbe9556527a8b3bd927bfb30c2061ddf66",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "C=701",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"OP07_SENT\"",
+        "PRINTL OPTYPE07_MOD_MIXED_REACHED_NO_BEFORE",
+        "PRINTFORML OPTYPE07_MOD_MIXED_REACHED_NO_PRE C={C} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS:0%]",
+        "OUTPUTLOG",
+        "C=701",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"OP07_SENT\"",
+        "C=\"x\"%1",
+        "LOCAL:0=C",
+        "LOCAL:1=RESULT:0",
+        "LOCAL:2=RESULT:1",
+        "LOCALS:0 '= RESULTS:0",
+        "PRINTFORML OPTYPE07_MOD_MIXED_REACHED_NO_AFTER C={LOCAL:0} R0={LOCAL:1} R1={LOCAL:2} S=[%LOCALS:0%]",
+        "PRINTL OPTYPE07_MOD_MIXED_REACHED_NO_DONE",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "outputs": [
+        {
+          "path": "OPTYPE07_MOD_MIXED_REACHED_NO/native-01.log",
+          "sha256": "71a2c27549fa379432908a2ead8e94779673e6e8bedfdc29b8620724b52dd458",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "OPTYPE07_MOD_MIXED_REACHED_NO/native-02.log",
+          "sha256": "71a2c27549fa379432908a2ead8e94779673e6e8bedfdc29b8620724b52dd458",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "OPTYPE07_MOD_MIXED_REACHED_NO/stdout.bin",
+          "sha256": "6f64235f8736577c47d4f5ab739a4c0bd766c817a9651b049f7e03d1a587e683",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "OPTYPE07_MOD_MIXED_REACHED_NO/stderr.bin",
+          "sha256": "1bc0f5ed66401476e7378ac85d68b23d09e4935d6704072799917fe6a9b6c101",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ],
+      "historical_verdict": "different_scoped",
+      "summary_ja": "異常停止に至る経路。本家2回のログは原バイトで一致。公開3.0.0の標準出力と診断を収録。終了コード 1。",
+      "summary_en": "Fault path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 1."
+    },
+    {
+      "case_id": "OPTYPE07_MOD_STRSTR_REACHED_NO",
+      "fixture": {
+        "path": "OPTYPE07_MOD_STRSTR_REACHED_NO/SEARCHBOUND01.ERB",
+        "sha256": "d4130bd79a38731ca07b3a4617f477de54211b10bd9d4b54ca58adf6bbdd1bed",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "C=701",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"OP07_SENT\"",
+        "PRINTL OPTYPE07_MOD_STRSTR_REACHED_NO_BEFORE",
+        "PRINTFORML OPTYPE07_MOD_STRSTR_REACHED_NO_PRE C={C} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS:0%]",
+        "OUTPUTLOG",
+        "C=701",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"OP07_SENT\"",
+        "C=\"x\"%\"y\"",
+        "LOCAL:0=C",
+        "LOCAL:1=RESULT:0",
+        "LOCAL:2=RESULT:1",
+        "LOCALS:0 '= RESULTS:0",
+        "PRINTFORML OPTYPE07_MOD_STRSTR_REACHED_NO_AFTER C={LOCAL:0} R0={LOCAL:1} R1={LOCAL:2} S=[%LOCALS:0%]",
+        "PRINTL OPTYPE07_MOD_STRSTR_REACHED_NO_DONE",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "outputs": [
+        {
+          "path": "OPTYPE07_MOD_STRSTR_REACHED_NO/native-01.log",
+          "sha256": "1bcd55793ad51c0e9d06c6bd8e47029bfac65b6738f9b1cee9c78d7950f0486c",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "OPTYPE07_MOD_STRSTR_REACHED_NO/native-02.log",
+          "sha256": "1bcd55793ad51c0e9d06c6bd8e47029bfac65b6738f9b1cee9c78d7950f0486c",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "OPTYPE07_MOD_STRSTR_REACHED_NO/stdout.bin",
+          "sha256": "ab3dedad01f7b73d6458df24fcd5b408debce913f458f838a751460cb0b9fff6",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "OPTYPE07_MOD_STRSTR_REACHED_NO/stderr.bin",
+          "sha256": "1bc0f5ed66401476e7378ac85d68b23d09e4935d6704072799917fe6a9b6c101",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ],
+      "historical_verdict": "different_scoped",
+      "summary_ja": "異常停止に至る経路。本家2回のログは原バイトで一致。公開3.0.0の標準出力と診断を収録。終了コード 1。",
+      "summary_en": "Fault path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 1."
+    },
+    {
+      "case_id": "OPTYPE07_MOD_UNCALLED_BOTH_NO",
+      "fixture": {
+        "path": "OPTYPE07_MOD_UNCALLED_BOTH_NO/SEARCHBOUND01.ERB",
+        "sha256": "434dbfccb4db2c1fce6ba08f10d390e20e917d1671090563d9e0072cd3029e0c",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "C=701",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"OP07_SENT\"",
+        "PRINTL OPTYPE07_MOD_UNCALLED_BOTH_NO_BEFORE",
+        "PRINTFORML OPTYPE07_MOD_UNCALLED_BOTH_NO_PRE C={C} R0={RESULT:0} R1={RESULT:1} S=[%RESULTS:0%]",
+        "OUTPUTLOG",
+        "C=701",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS:0 '= \"OP07_SENT\"",
+        "LOCAL:0=C",
+        "LOCAL:1=RESULT:0",
+        "LOCAL:2=RESULT:1",
+        "LOCALS:0 '= RESULTS:0",
+        "PRINTFORML OPTYPE07_MOD_UNCALLED_BOTH_NO_AFTER C={LOCAL:0} R0={LOCAL:1} R1={LOCAL:2} S=[%LOCALS:0%]",
+        "PRINTL OPTYPE07_MOD_UNCALLED_BOTH_NO_DONE",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ZZOP07_MOD_MIXED_UNUSED",
+        "PRINTL OPTYPE07_MOD_UNCALLED_BOTH_NO_MIXED_UNEXPECTED_ENTRY",
+        "C=\"x\"%1",
+        "RETURN",
+        "@ZZOP07_MOD_STRSTR_UNUSED",
+        "PRINTL OPTYPE07_MOD_UNCALLED_BOTH_NO_STRSTR_UNEXPECTED_ENTRY",
+        "C=\"x\"%\"y\"",
+        "RETURN"
+      ],
+      "outputs": [
+        {
+          "path": "OPTYPE07_MOD_UNCALLED_BOTH_NO/native-01.log",
+          "sha256": "99c0e32f3bca0091bd175eaf06cbefabe69268cb38e5bc8d6c2bda48b2aa8d89",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "OPTYPE07_MOD_UNCALLED_BOTH_NO/native-02.log",
+          "sha256": "99c0e32f3bca0091bd175eaf06cbefabe69268cb38e5bc8d6c2bda48b2aa8d89",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "OPTYPE07_MOD_UNCALLED_BOTH_NO/stdout.bin",
+          "sha256": "b8175730b4a2cfffb2e1c9357a6454e798495d5f6ec88d5b28a8eddf5ac70007",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "OPTYPE07_MOD_UNCALLED_BOTH_NO/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ],
+      "historical_verdict": "matched_scoped",
+      "summary_ja": "未呼出しの関数を含む経路。本家2回のログは原バイトで一致。公開3.0.0の標準出力と診断を収録。終了コード 0。",
+      "summary_en": "Uncalled function path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 0."
+    }
+  ]
+}

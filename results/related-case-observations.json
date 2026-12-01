@@ -1,0 +1,2193 @@
+{
+  "P37_LIVE_CLOCK_FORMAT_20261112": {
+    "source": "evidence/pilot-archived-outputs-and-whitespace/index.json",
+    "source_sha256": "6dbef60ac3784bf2c4d246423bded18982bf0d7925dc8c8cf3efd250ee9ce7bb",
+    "cases": [],
+    "ja": "保存画面とCLI出力は、同期されていない別々の実時計における表示形式の比較で、時刻値の一致は範囲外。履歴readbackでは、NativeとPyEmueraのどちらにも試験fixture設定を供給していない（fixture_config_supplied=false）。ただし、過去のプロセス記録がなく、実際に読み込まれた全設定は確定できない。",
+    "en": "Archived screen and CLI output compare display formats from separate, unsynchronized live-clock runs; exact time equality is outside scope. The historical launch readback records that neither Native nor PyEmuera was supplied a fixture config (fixture_config_supplied=false). This does not establish every setting actually loaded; no historical process receipt is available.",
+    "scope_records": [
+      {
+        "path": "evidence/p37-clock-replay-evidence-197/historical-launch-readback.json",
+        "sha256": "26f8ed2e7bc173a6d5f492101bf77cbe6adbabd42ccb7b9d6ee94d7eded97f85",
+        "ja": "元の起動条件と適用設定の照合",
+        "en": "Historical launch and configuration readback"
+      },
+      {
+        "path": "evidence/p37-clock-replay-evidence-197/README.md",
+        "sha256": "0f593a6ae0664baebe36c1e3940ef0815ab56376d236e08d248dffa0c4c9967b",
+        "ja": "後続の実時計試験と再実行手順",
+        "en": "Later live-clock observations and replay instructions"
+      }
+    ]
+  },
+  "VARSAVE207_UNREACHED_PLAN": {
+    "source": "evidence/varsave207-original-historical/index.json",
+    "source_sha256": "80ed2d5db600d89fa6b5453daf29337f5291059fc7f177df7c8d4a759f2f3996",
+    "cases": [
+      "VARSAVE207_SAVEVAR_STOP",
+      "VARSAVE207_LOADVAR_STOP"
+    ],
+    "ja": "元の集約ケースは未検証。本家v24の子ケース2件では、SAVEVAR・LOADVARはいずれもSEARCHBOUND01.ERBの15行目で未実装エラーになった。両命令の本体はNotImplCodeEEを送出する。この経路では保存・再読込が成功する地点に達せず、結果変数・番兵、反復読込、存在しない保存先を含む予定の20項目は実行されない。",
+    "en": "The original aggregate case remains unverified. In both native v24 child cases, SAVEVAR and LOADVAR stopped at SEARCHBOUND01.ERB line 15 with an unimplemented-instruction diagnostic. Both instruction bodies throw NotImplCodeEE. Neither route reaches a successful save or load. The 20 planned observations, including result variables, sentinels, repeated loads and a missing slot, are unreachable on these inputs.",
+    "scope_records": [
+      {
+        "path": "evidence/varsave-ref-stop-replays-198/index.json",
+        "sha256": "da49a48a39d321d5292b895c83aa9bd24e1091424fae923a449eaa9f17c4d485",
+        "ja": "停止原票と未到達20項目",
+        "en": "Stop records and 20 unreached observations"
+      },
+      {
+        "path": "evidence/direct-conditions-and-bounded-routes/README.md",
+        "sha256": "1affeb9b7daf1eb175c737b38a9da0a1ee724770ceae3ae497af7bcd7670e0af",
+        "ja": "保存観測の照合・CLI再実行",
+        "en": "Verify archived observations and rerun the CLI"
+      }
+    ]
+  },
+  "REFCOMMAND210_UNREACHED_REBIND": {
+    "source": "evidence/refcommand210-observed-historical/index.json",
+    "source_sha256": "435c54cc27c88930e34e7b3469d3e848fdd86536c7f6bbc0ab348ccb106f9af2",
+    "cases": [
+      "REFCOMMAND210_03",
+      "REFCOMMAND210_04",
+      "REFCOMMAND210_05",
+      "REFCOMMAND210_06",
+      "REFCOMMAND210_07",
+      "REFCOMMAND210_08",
+      "REFCOMMAND210_09",
+      "REFCOMMAND210_10"
+    ],
+    "ja": "本家v24は元の8形式すべてを14行目のREF／REFBYNAMEの引数解析で拒否した。命令本体もNotImplCodeEEを送出するため、この経路で再束縛は成立せず、その参照への書き込みと書き込み後の配列状態には到達しない。別のCALL対照2件では、呼出し時に束縛された参照を通じて書き込めることを確認した。",
+    "en": "Native v24 rejected all eight original REF/REFBYNAME forms during argument parsing at line 14. The instruction body also throws NotImplCodeEE. These routes never establish a new binding, so a write through the rebound reference and the resulting array state are unreachable. Two separate CALL controls demonstrated binding on call entry and writing through that reference.",
+    "scope_records": [
+      {
+        "path": "evidence/refcommand-parser-boundary/index.json",
+        "sha256": "01adafd67cd4770759bec14177864eb1d0a7e9d9da202c5a2acd1bf327c2eabb",
+        "ja": "本家ソース・停止8条件・CALL対照2件",
+        "en": "Native source, eight stops and two CALL controls"
+      },
+      {
+        "path": "evidence/refcommand-parser-boundary/README.md",
+        "sha256": "e164d631deaba12117e7903b093ecadc5fdfb43378746b118d9eea39244c406e",
+        "ja": "停止範囲の照合と再実行",
+        "en": "Verify and replay the stop boundary"
+      }
+    ]
+  },
+  "CASE289_ABORT_DEC_NONLVALUE_RAW_TEXT_SERIALIZATION": {
+    "source": "evidence/operator264-265-historical/index.json",
+    "source_sha256": "ce2d3d2e696f1abc8430635345e3711f474859950e9fc68beaa25e880b6e4b23",
+    "cases": [
+      "OPISOLATED264_dec-nonlvalue"
+    ],
+    "ja": "元試行はWAITの解除前に中断した。後続の固定入力では、本家v24はREVIEW.ERBの20行目で非左辺値へのデクリメント（--）を拒否した。停止時に本家デバッガーで読んだ値は A:0=0、B:0=0、C:0=701、ZZREVD:0=6、ZZREVD:1=99。比較したPyEmueraのVMでも5値は一致した。致命停止により21～26行目は実行されず、そこに記述された状態表示と末尾のOUTPUTLOGからは結果を取得できない。別fixtureの関連ケースは12行目で停止した。",
+    "en": "The original attempt stopped before WAIT was released. With the later fixed input, native v24 rejected a decrement (--) of a non-lvalue at REVIEW.ERB line 20. The native debugger read A:0=0, B:0=0, C:0=701, ZZREVD:0=6 and ZZREVD:1=99 at the stop; the PyEmuera VM returned the same five values. The fatal stop prevents lines 21–26 from executing, including the state prints and final OUTPUTLOG. The related case using a separate fixture stopped at line 12.",
+    "scope_records": [
+      {
+        "path": "evidence/case289-current-03/index.json",
+        "sha256": "cad1c7946879632b28dbb43298889e563b131139a3c75d64a6feecb211d3ec71",
+        "ja": "固定入力・停止行・デバッガーの5値",
+        "en": "Fixed input, stop location and five debugger values"
+      },
+      {
+        "path": "evidence/case289-current-03/README.md",
+        "sha256": "47d3be23dcb00c06f21f5a928cfcd623c3984a1a613c2400bf00aa23e6006dc1",
+        "ja": "保存観測の照合とVM再実行",
+        "en": "Verify archived observations and replay the VM"
+      }
+    ]
+  },
+  "CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116": {
+    "source": "evidence/observed-boundary-original-historical/index.json",
+    "source_sha256": "ba9576f78807e4cfbe8a6f39dada79c2382d71c8f64175cc7843f000fc04883f",
+    "cases": [
+      "CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116"
+    ],
+    "ja": "元試行では本家が第2引数、公開3.0.0が第1引数を評価した後、観測関数内のOUTPUTLOGで停止しました。 観測関数内のOUTPUTLOGを外した別の試行では、無効な基数1を指定すると、本家は第2引数だけを、PyEmuera 3.0.0は第1・第2引数を順に評価してから停止しました。 基数1による停止直後を追加観測し、本家・公開3.0.0・3.1.0候補の3版で RESULT=777、RESULTS=SENTINEL を確認しました。引数評価の記録は本家と3.1.0候補がA=1、B=2、公開3.0.0がA=2、B=12です。",
+    "en": "In the original trial, Native evaluated argument 2 and public 3.0.0 evaluated argument 1 before OUTPUTLOG stopped each run. A later trial removed OUTPUTLOG from the observer functions. With invalid radix 1, Native Emuera evaluated argument 2 only, while PyEmuera 3.0.0 evaluated arguments 1 and 2 before stopping. The new post-error control found RESULT=777 and RESULTS=SENTINEL on all three engines. The operand side effects were A=1 and B=2 on Native Emuera and the 3.1.0 candidate, versus A=2 and B=12 on public 3.0.0.",
+    "scope_records": [
+      {
+        "path": "evidence/successor-boundary-followups/f034-readback.json",
+        "sha256": "04b8dfe35a48d6c8e5251c9e4424282fa0ed24e3de75c226cd15b0760ef46c91",
+        "ja": "候補f034での後続ケース再生",
+        "en": "Successor replay on candidate f034"
+      },
+      {
+        "path": "evidence/successor-boundary-followups/README.md",
+        "sha256": "1f6353161f6e72681f03d8d3c3e9d2ca991143b877cdc07e9313bdafdb99c9e8",
+        "ja": "保存原票の照合と再生手順",
+        "en": "Verify archived outputs and rerun"
+      },
+      {
+        "path": "evidence/blocked-historical-inputs-20261127/original-observer-stops.json",
+        "sha256": "009ec421218a913cfa5086a31650477c7ead68a071209502400292ce8fda037a",
+        "ja": "元試行で観測した値・停止位置と保存原出力",
+        "en": "Observed values, stop positions and original archived output"
+      },
+      {
+        "path": "evidence/convert-postfatal-followup-20261201/readback.json",
+        "sha256": "bc5329360cb4b56819f0a07cd99c7ffb07fa8d97005592676181871c90f66d2e",
+        "ja": "停止後の比較と原票SHA",
+        "en": "Post-error comparison and evidence hashes"
+      },
+      {
+        "path": "evidence/convert-postfatal-followup-20261201/README.ja.md",
+        "sha256": "8604c2dca3cd142f695e99d5b0381d5ccec24b3fe3b831c8ade329e1269c3b0d",
+        "ja": "観測条件・原ログ・再実行手順",
+        "en": "Conditions, raw logs and replay (Japanese)"
+      },
+      {
+        "path": "evidence/convert-postfatal-followup-20261201/README.md",
+        "sha256": "66cbbe4cda008e12298ed0854a2aba4d92d53b052a2ac4d1719ca4cbc6d9db09",
+        "ja": "観測条件・原ログ・再実行手順（英語）",
+        "en": "Conditions, raw logs and replay"
+      }
+    ]
+  },
+  "CONVERT_EXPLORATORY_ROUTING_LITERAL_FAILURE_20261116": {
+    "source": "evidence/historical-partial-observations/index.json",
+    "source_sha256": "40046fa610583096edbcb7021a63cb9003090ed59696fe5de267960b3bccabf8",
+    "cases": [
+      "CONVERT_FINAL_CONVERT_EXPR_MINVALUE_20261116",
+      "CONVERT_FINAL_CONVERT_METHOD_MINVALUE_20261116"
+    ],
+    "ja": "元の一括試行は71行目の範囲外リテラルで停止し、CV3には到達しませんでした。別の式形式・命令形式のケースでは、最小64ビット整数を (-9223372036854775807-1) で作り、基数16で変換しました。変換結果は各版で 8000000000000000。引数評価順は本家とf034が2→1、公開3.0.0が1→2でした。本家とf034ではRESULT、論理行数、HTMLから読み戻した行に対する検索と等値判定も一致しました。",
+    "en": "The original combined trial stopped at the out-of-range literal on line 71 before CV3. Separate expression and command cases formed the minimum signed 64-bit integer as (-9223372036854775807-1) and converted it to base 16. All versions produced 8000000000000000. Native and f034 evaluated arguments 2 then 1, while public 3.0.0 evaluated 1 then 2. Native and f034 also agreed on RESULT, the logical line count, and search and equality checks on the line read back from HTML.",
+    "scope_records": [
+      {
+        "path": "evidence/followup-output-and-shared/index.json",
+        "sha256": "d592925fa4846057193ece4dffa5401b2736d1b450ccf7e7730be774d8f41fa5",
+        "ja": "式形式・命令形式の固定入力と本家・公開3.0.0原票",
+        "en": "Pinned expression and command inputs with Native and public 3.0.0 captures"
+      },
+      {
+        "path": "evidence/successor-boundary-followups/convert-minvalue-f034.zip",
+        "sha256": "7c3a4fbc2401458f046a49f4e7f83a814e9701c3a273e6fbd018d6dce2a42030",
+        "ja": "f034の同一入力再実行と比較結果",
+        "en": "f034 replays of the same inputs and comparison results"
+      }
+    ]
+  },
+  "UNICODE_UNIT_REGEX_OBSERVER_INVALID_STRLENU_20261116": {
+    "source": "evidence/bounded-expression-archived-observations/index.json",
+    "source_sha256": "ede0f7d8df1112145f68a4d17ae50475cb6f7490f6616fcd44a6fd34be317063",
+    "cases": [
+      "UNICODE_UNIT_REGEX_OBSERVER_20261116",
+      "SUBSTRINGU_EXPR_UTF16_HIGH",
+      "SUBSTRINGU_EXPR_UTF16_LOW",
+      "SUBSTRINGU_METHOD_UTF16_HIGH",
+      "SUBSTRINGU_METHOD_UTF16_LOW",
+      "SUBSTRING_EXPR_UTF16_HIGH",
+      "SUBSTRING_EXPR_UTF16_LOW",
+      "SUBSTRING_METHOD_UTF16_HIGH",
+      "SUBSTRING_METHOD_UTF16_LOW"
+    ],
+    "ja": "元試行では両版がCTRL_A=1とCTRL_B=0を表示し、12行目のSTRLENUで停止しました。 STRLENUを外した別の試行では、SUBSTRINGとSUBSTRINGUが返すサロゲート単位を正規表現で照合し、双方の結果が一致しました。元のSTRLENU条件の判定は保留です。 分割命令の結果変数は、独立した8件の保存原票で確認できます。 追加観測では、STRLENFORMUの前にRESULTとRESULTS:0を読み、本家・公開3.0.0・3.1.0候補すべてで4つの抽出式が両変数を保持することを確認しました。",
+    "en": "In the original trial, both engines displayed CTRL_A=1 and CTRL_B=0 and then stopped at STRLENU on line 12. A later trial omitted STRLENU. Both engines produced matching regex counts for surrogate units returned by SUBSTRING and SUBSTRINGU. The original STRLENU condition remains unresolved. Eight separate saved cases document the slice result variables. A further observation read RESULT and RESULTS:0 before STRLENFORMU. All four extraction expressions preserved the two variables on Native, public 3.0.0, and the 3.1.0 candidate.",
+    "scope_records": [
+      {
+        "path": "evidence/successor-boundary-followups/f034-readback.json",
+        "sha256": "04b8dfe35a48d6c8e5251c9e4424282fa0ed24e3de75c226cd15b0760ef46c91",
+        "ja": "候補f034での後続ケース再生",
+        "en": "Successor replay on candidate f034"
+      },
+      {
+        "path": "evidence/successor-boundary-followups/README.md",
+        "sha256": "1f6353161f6e72681f03d8d3c3e9d2ca991143b877cdc07e9313bdafdb99c9e8",
+        "ja": "保存原票の照合と再生手順",
+        "en": "Verify archived outputs and rerun"
+      },
+      {
+        "path": "evidence/blocked-historical-inputs-20261127/original-observer-stops.json",
+        "sha256": "009ec421218a913cfa5086a31650477c7ead68a071209502400292ce8fda037a",
+        "ja": "元試行で観測した値・停止位置と保存原出力",
+        "en": "Observed values, stop positions and original archived output"
+      },
+      {
+        "path": "evidence/slice-utf16-frozen/index.json",
+        "sha256": "178723072255711a16ed66d9b94c19f8cf154c3b496c84d10440d84c7393ead4",
+        "ja": "分割命令の結果変数とサロゲート単位の実測",
+        "en": "Saved slice result variables and surrogate-unit observations"
+      },
+      {
+        "path": "evidence/method-result-sentinels/README.ja.md",
+        "sha256": "9c222746ef7671076fc324d59945d07f43805e9e1ef7edb0a00906c0a77c55e6",
+        "ja": "STRCOUNTの独立した結果変数の観測",
+        "en": "Independent STRCOUNT result-variable observation"
+      },
+      {
+        "path": "evidence/unicode-result-preservation-20261201/readback.json",
+        "sha256": "b1269a6886315be2002144f9f97232ca6a7f32d649b88b180117b89bcfd8097c",
+        "ja": "部分文字列抽出後の結果変数と原票SHA",
+        "en": "Result variables after extraction and evidence hashes"
+      },
+      {
+        "path": "evidence/unicode-result-preservation-20261201/README.md",
+        "sha256": "927adec5fdcfbf1e9f328bb2de4defeaa84b10489e97df0f6c3e054660b04fa4",
+        "ja": "原出力・日英の再実行手順",
+        "en": "Raw outputs and bilingual replay instructions"
+      }
+    ]
+  },
+  "OPCONT262_repeat-str-int-0": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_repeat-str-int-0"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_repeat-str-int-2": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_repeat-str-int-2"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_repeat-str-int-9999": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_repeat-str-int-9999"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_strcmp-eq": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_strcmp-eq"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_strcmp-ne": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_strcmp-ne"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_strcmp-gt": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_strcmp-gt"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_strcmp-lt": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_strcmp-lt"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_strcmp-ge": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_strcmp-ge"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で差異あり」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found difference within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_strcmp-le": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_strcmp-le"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で差異あり」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found difference within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_unary-effect-not": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_unary-effect-not"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_unary-effect-complement": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_unary-effect-complement"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_shift-narrow-left": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_shift-narrow-left"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_shift-narrow-right": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_shift-narrow-right"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_ternary-nested": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_ternary-nested"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_inc-edge-pre": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_inc-edge-pre"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_inc-edge-post": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_inc-edge-post"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_dec-edge-pre": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_dec-edge-pre"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_dec-edge-post": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_dec-edge-post"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_vector-num-0": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_vector-num-0"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_vector-num-constant": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_vector-num-constant"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_vector-str-0": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_vector-str-0"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_vector-str-constant": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_vector-str-constant"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_raw-form-comma": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_raw-form-comma"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_compound-edge-add": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_compound-edge-add"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_compound-edge-sub": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_compound-edge-sub"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_compound-edge-mul": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_compound-edge-mul"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_compound-edge-shl": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_compound-edge-shl"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_compound-edge-shr": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_compound-edge-shr"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_compound-edge-or": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_compound-edge-or"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_compound-edge-and": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_compound-edge-and"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_compound-edge-xor": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_compound-edge-xor"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_compound-string-add": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_compound-string-add"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPCONT262_compound-string-mul": {
+    "source": "evidence/opcont268-historical/index.json",
+    "source_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+    "cases": [
+      "OPCONT268_compound-string-mul"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPISOLATED263_type-mixed-uncalled": {
+    "source": "evidence/opretry267-historical/index.json",
+    "source_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+    "cases": [
+      "OPRETRY267_type-mixed-uncalled"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。観測範囲は関数の外側で実行された経路です。呼び出していない関数本体の挙動は未観測です。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The observations cover the path executed outside the uncalled function. Its body remains unobserved. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPISOLATED263_type-strstr-uncalled": {
+    "source": "evidence/opretry267-historical/index.json",
+    "source_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+    "cases": [
+      "OPRETRY267_type-strstr-uncalled"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。観測範囲は関数の外側で実行された経路です。呼び出していない関数本体の挙動は未観測です。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The observations cover the path executed outside the uncalled function. Its body remains unobserved. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPISOLATED263_type-unary-uncalled": {
+    "source": "evidence/opretry267-historical/index.json",
+    "source_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+    "cases": [
+      "OPRETRY267_type-unary-uncalled"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。観測範囲は関数の外側で実行された経路です。呼び出していない関数本体の挙動は未観測です。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The observations cover the path executed outside the uncalled function. Its body remains unobserved. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPISOLATED263_repeat-str-int-10000": {
+    "source": "evidence/opretry267-historical/index.json",
+    "source_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+    "cases": [
+      "OPRETRY267_repeat-str-int-10000"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で差異あり」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found difference within the observed scope. The original case retains its historical verdict."
+  },
+  "OPISOLATED263_repeat-int-str-2": {
+    "source": "evidence/opretry267-historical/index.json",
+    "source_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+    "cases": [
+      "OPRETRY267_repeat-int-str-2"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で差異あり」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found difference within the observed scope. The original case retains its historical verdict."
+  },
+  "OPISOLATED263_repeat-empty-10000": {
+    "source": "evidence/opretry267-historical/index.json",
+    "source_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+    "cases": [
+      "OPRETRY267_repeat-empty-10000"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で差異あり」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found difference within the observed scope. The original case retains its historical verdict."
+  },
+  "OPISOLATED263_concat-public-limit": {
+    "source": "evidence/opretry267-historical/index.json",
+    "source_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+    "cases": [
+      "OPRETRY267_concat-public-limit"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で差異あり」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found difference within the observed scope. The original case retains its historical verdict."
+  },
+  "OPISOLATED263_ternary-mixed-reached": {
+    "source": "evidence/opretry267-historical/index.json",
+    "source_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+    "cases": [
+      "OPRETRY267_ternary-mixed-reached"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。対象に到達し、ケースに記録された値・副作用・停止または継続の観測を比較しました。 後続試行の判定は「観測範囲で差異あり」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The probe reached the target condition and compared the recorded values, effects and stop or continuation. The follow-up found difference within the observed scope. The original case retains its historical verdict."
+  },
+  "OPISOLATED263_ternary-mixed-uncalled": {
+    "source": "evidence/opretry267-historical/index.json",
+    "source_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+    "cases": [
+      "OPRETRY267_ternary-mixed-uncalled"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。観測範囲は関数の外側で実行された経路です。呼び出していない関数本体の挙動は未観測です。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The observations cover the path executed outside the uncalled function. Its body remains unobserved. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "OPISOLATED263_ternary-missing-uncalled": {
+    "source": "evidence/opretry267-historical/index.json",
+    "source_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+    "cases": [
+      "OPRETRY267_ternary-missing-uncalled"
+    ],
+    "ja": "観測コードの STRLENU を STRLENSU に修正した後続試行です。観測範囲は関数の外側で実行された経路です。呼び出していない関数本体の挙動は未観測です。 後続試行の判定は「観測範囲で一致」です。元の試行には元の判定が残ります。",
+    "en": "The follow-up changes STRLENU to STRLENSU in the observer. The observations cover the path executed outside the uncalled function. Its body remains unobserved. The follow-up found agreement within the observed scope. The original case retains its historical verdict."
+  },
+  "CLICONSOLE228_PRECONDITION": {
+    "source": "evidence/console-host-observations-originals/index.json",
+    "source_sha256": "ed59c51752c9003efee44a0167406ccb3746ca94c91cedbfb63cd9719fb79f1c",
+    "cases": [
+      "HOST247_explicit_conhost"
+    ],
+    "ja": "元試行は可視のクラシックコンソールがなく、5行目のWIDTHで停止した。同じERB・設定による後続観測では本家GUIが760×461、PyEmuera両版は明示conhostで自身の実測640×450を返し、リダイレクト時は5行目でE_PLATFORM。寸法はホスト依存。",
+    "en": "The original attempt had no visible classic console and stopped at WIDTH on line 5. Follow-ups using the same ERB and settings reported 760×461 on the Native GUI and the measured 640×450 on explicit conhost for both PyEmuera builds; redirected runs stopped with E_PLATFORM on line 5. Dimensions depend on the host.",
+    "scope_records": [
+      {
+        "path": "evidence/cliconsole228-current/index.json",
+        "sha256": "dc332f75eb0a97fd2ce043c3abb4c01ed57411b293fa21888cfc321cb3656e93",
+        "ja": "同じfixtureでのホスト別観測",
+        "en": "Same-fixture observations by host"
+      },
+      {
+        "path": "evidence/cliconsole228-host-replay-followup/README.ja.md",
+        "sha256": "0c8de3f98a2b32d79d4a7ce82d929eb560b50f4d58ccb7c8c770ac7afdecaa0b",
+        "ja": "Windowsでホスト別に再実行",
+        "en": "Replay the host conditions on Windows"
+      }
+    ]
+  },
+  "CSVNUM_RECORDED_CSVCSTR_EXPR_OPTIONAL_ON_20261116": {
+    "source": "evidence/paired-launch-replays-20261127/index.json",
+    "source_sha256": "77ab8197fd2386dba58a02a795bc8f6b9402742a2630b4be6e57d8ac5d953272",
+    "cases": [
+      "CSVNUM_RECORDED_CSVCSTR_EXPR_OPTIONAL_ON_NORMAL_SP_SEPARATED_20261116"
+    ],
+    "ja": "原条件は、本家とPyEmuera両版で通常キャラID 10の参照時に15行目で停止しました。ERBと設定を保ち、CHARA10.CSVとCHARA30.CSVだけを変更した後続ケースでは、3条件の値・評価順・完了マーカーを比較できました。原条件の歴史判定は未検証のままです。",
+    "en": "Native and both PyEmuera builds stopped at line 15 in the original layout when looking up normal character ID 10. The successor keeps the ERB and configuration and changes only CHARA10.CSV and CHARA30.CSV. It records values, evaluation order and completion for all three conditions. The original historical verdict remains unverified.",
+    "scope_records": [
+      {
+        "path": "evidence/csvnum-original-results/README.md",
+        "sha256": "cac2d65e546eae21a0d0567cef46b144012932ec1e15bd3c8b0395afda28eaa7",
+        "ja": "原条件とCSVを直した条件の再実行手順",
+        "en": "Replay the original and corrected CSV layouts"
+      }
+    ]
+  },
+  "CSVNUM_RECORDED_CSVCSTR_CMD_OPTIONAL_ON_20261116": {
+    "source": "evidence/paired-launch-replays-20261127/index.json",
+    "source_sha256": "77ab8197fd2386dba58a02a795bc8f6b9402742a2630b4be6e57d8ac5d953272",
+    "cases": [
+      "CSVNUM_RECORDED_CSVCSTR_CMD_OPTIONAL_ON_NORMAL_SP_SEPARATED_20261116"
+    ],
+    "ja": "原条件は、本家とPyEmuera両版で通常キャラID 10の参照時に15行目で停止しました。ERBと設定を保ち、CHARA10.CSVとCHARA30.CSVだけを変更した後続ケースでは、3条件の値・評価順・完了マーカーを比較できました。原条件の歴史判定は未検証のままです。",
+    "en": "Native and both PyEmuera builds stopped at line 15 in the original layout when looking up normal character ID 10. The successor keeps the ERB and configuration and changes only CHARA10.CSV and CHARA30.CSV. It records values, evaluation order and completion for all three conditions. The original historical verdict remains unverified.",
+    "scope_records": [
+      {
+        "path": "evidence/csvnum-original-results/README.md",
+        "sha256": "cac2d65e546eae21a0d0567cef46b144012932ec1e15bd3c8b0395afda28eaa7",
+        "ja": "原条件とCSVを直した条件の再実行手順",
+        "en": "Replay the original and corrected CSV layouts"
+      }
+    ]
+  },
+  "CSVNUM_RECORDED_CSVBASE_EXPR_OPTIONAL_ON_20261116": {
+    "source": "evidence/paired-launch-replays-20261127/index.json",
+    "source_sha256": "77ab8197fd2386dba58a02a795bc8f6b9402742a2630b4be6e57d8ac5d953272",
+    "cases": [
+      "CSVNUM_RECORDED_CSVBASE_EXPR_OPTIONAL_ON_NORMAL_SP_SEPARATED_20261116"
+    ],
+    "ja": "原条件は、本家とPyEmuera両版で通常キャラID 10の参照時に15行目で停止しました。ERBと設定を保ち、CHARA10.CSVとCHARA30.CSVだけを変更した後続ケースでは、3条件の値・評価順・完了マーカーを比較できました。原条件の歴史判定は未検証のままです。",
+    "en": "Native and both PyEmuera builds stopped at line 15 in the original layout when looking up normal character ID 10. The successor keeps the ERB and configuration and changes only CHARA10.CSV and CHARA30.CSV. It records values, evaluation order and completion for all three conditions. The original historical verdict remains unverified.",
+    "scope_records": [
+      {
+        "path": "evidence/csvnum-original-results/README.md",
+        "sha256": "cac2d65e546eae21a0d0567cef46b144012932ec1e15bd3c8b0395afda28eaa7",
+        "ja": "原条件とCSVを直した条件の再実行手順",
+        "en": "Replay the original and corrected CSV layouts"
+      }
+    ]
+  },
+  "CSVNUM_RECORDED_CSVBASE_CMD_OPTIONAL_ON_20261116": {
+    "source": "evidence/paired-launch-replays-20261127/index.json",
+    "source_sha256": "77ab8197fd2386dba58a02a795bc8f6b9402742a2630b4be6e57d8ac5d953272",
+    "cases": [
+      "CSVNUM_RECORDED_CSVBASE_CMD_OPTIONAL_ON_NORMAL_SP_SEPARATED_20261116"
+    ],
+    "ja": "原条件は、本家とPyEmuera両版で通常キャラID 10の参照時に15行目で停止しました。ERBと設定を保ち、CHARA10.CSVとCHARA30.CSVだけを変更した後続ケースでは、3条件の値・評価順・完了マーカーを比較できました。原条件の歴史判定は未検証のままです。",
+    "en": "Native and both PyEmuera builds stopped at line 15 in the original layout when looking up normal character ID 10. The successor keeps the ERB and configuration and changes only CHARA10.CSV and CHARA30.CSV. It records values, evaluation order and completion for all three conditions. The original historical verdict remains unverified.",
+    "scope_records": [
+      {
+        "path": "evidence/csvnum-original-results/README.md",
+        "sha256": "cac2d65e546eae21a0d0567cef46b144012932ec1e15bd3c8b0395afda28eaa7",
+        "ja": "原条件とCSVを直した条件の再実行手順",
+        "en": "Replay the original and corrected CSV layouts"
+      }
+    ]
+  },
+  "CONFIG_METHOD_STOP_GETCONFIGS_CMD_DISALLOWED_20261116": {
+    "source": "evidence/frozen-original-readback-20261130/debugger-and-readonly-save.json",
+    "source_sha256": "b9bd0e359f57bbdb789f009387083ae273381f38f4c088572cec4b6d472775a5",
+    "cases": [],
+    "ja": "停止時に本家とPyEmuera 3.0.0が同じ値を記録しました（RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]）。各エンジンで同一実行の停止点を2回読み取りました。本家の自然終了は未観測です。",
+    "en": "Native Emuera and PyEmuera 3.0.0 recorded the same stopped values (RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]). Each engine was read twice at the stop in one execution. Natural termination was unobserved on Native Emuera."
+  },
+  "CONFIG_METHOD_STOP_GETCONFIGS_CMD_EMPTY_20261116": {
+    "source": "evidence/frozen-original-readback-20261130/debugger-and-readonly-save.json",
+    "source_sha256": "b9bd0e359f57bbdb789f009387083ae273381f38f4c088572cec4b6d472775a5",
+    "cases": [],
+    "ja": "停止時に本家とPyEmuera 3.0.0が同じ値を記録しました（RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]）。各エンジンで同一実行の停止点を2回読み取りました。本家の自然終了は未観測です。",
+    "en": "Native Emuera and PyEmuera 3.0.0 recorded the same stopped values (RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]). Each engine was read twice at the stop in one execution. Natural termination was unobserved on Native Emuera."
+  },
+  "CONFIG_METHOD_STOP_GETCONFIGS_CMD_OPPOSITE_20261116": {
+    "source": "evidence/frozen-original-readback-20261130/debugger-and-readonly-save.json",
+    "source_sha256": "b9bd0e359f57bbdb789f009387083ae273381f38f4c088572cec4b6d472775a5",
+    "cases": [],
+    "ja": "停止時に本家とPyEmuera 3.0.0が同じ値を記録しました（RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]）。各エンジンで同一実行の停止点を2回読み取りました。本家の自然終了は未観測です。",
+    "en": "Native Emuera and PyEmuera 3.0.0 recorded the same stopped values (RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]). Each engine was read twice at the stop in one execution. Natural termination was unobserved on Native Emuera."
+  },
+  "CONFIG_METHOD_STOP_GETCONFIGS_CMD_UNKNOWN_20261116": {
+    "source": "evidence/frozen-original-readback-20261130/debugger-and-readonly-save.json",
+    "source_sha256": "b9bd0e359f57bbdb789f009387083ae273381f38f4c088572cec4b6d472775a5",
+    "cases": [],
+    "ja": "停止時に本家とPyEmuera 3.0.0が同じ値を記録しました（RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]）。各エンジンで同一実行の停止点を2回読み取りました。本家の自然終了は未観測です。",
+    "en": "Native Emuera and PyEmuera 3.0.0 recorded the same stopped values (RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]). Each engine was read twice at the stop in one execution. Natural termination was unobserved on Native Emuera."
+  },
+  "CONFIG_METHOD_STOP_GETCONFIGS_CONTROL_20261116": {
+    "source": "evidence/frozen-original-readback-20261130/debugger-and-readonly-save.json",
+    "source_sha256": "b9bd0e359f57bbdb789f009387083ae273381f38f4c088572cec4b6d472775a5",
+    "cases": [],
+    "ja": "停止時に本家とPyEmuera 3.0.0が同じ値を記録しました（RESULT:0=701, RESULT:1=861116, RESULTS:0=[ＭＳ ゴシック]）。各エンジンで同一実行の停止点を2回読み取りました。本家の自然終了は未観測です。",
+    "en": "Native Emuera and PyEmuera 3.0.0 recorded the same stopped values (RESULT:0=701, RESULT:1=861116, RESULTS:0=[ＭＳ ゴシック]). Each engine was read twice at the stop in one execution. Natural termination was unobserved on Native Emuera."
+  },
+  "CONFIG_METHOD_STOP_GETCONFIG_CMD_DISALLOWED_20261116": {
+    "source": "evidence/frozen-original-readback-20261130/debugger-and-readonly-save.json",
+    "source_sha256": "b9bd0e359f57bbdb789f009387083ae273381f38f4c088572cec4b6d472775a5",
+    "cases": [],
+    "ja": "停止時に本家とPyEmuera 3.0.0が同じ値を記録しました（RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]）。各エンジンで同一実行の停止点を2回読み取りました。本家の自然終了は未観測です。",
+    "en": "Native Emuera and PyEmuera 3.0.0 recorded the same stopped values (RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]). Each engine was read twice at the stop in one execution. Natural termination was unobserved on Native Emuera."
+  },
+  "CONFIG_METHOD_STOP_GETCONFIG_CMD_EMPTY_20261116": {
+    "source": "evidence/frozen-original-readback-20261130/debugger-and-readonly-save.json",
+    "source_sha256": "b9bd0e359f57bbdb789f009387083ae273381f38f4c088572cec4b6d472775a5",
+    "cases": [],
+    "ja": "停止時に本家とPyEmuera 3.0.0が同じ値を記録しました（RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]）。各エンジンで同一実行の停止点を2回読み取りました。本家の自然終了は未観測です。",
+    "en": "Native Emuera and PyEmuera 3.0.0 recorded the same stopped values (RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]). Each engine was read twice at the stop in one execution. Natural termination was unobserved on Native Emuera."
+  },
+  "CONFIG_METHOD_STOP_GETCONFIG_CMD_OPPOSITE_20261116": {
+    "source": "evidence/frozen-original-readback-20261130/debugger-and-readonly-save.json",
+    "source_sha256": "b9bd0e359f57bbdb789f009387083ae273381f38f4c088572cec4b6d472775a5",
+    "cases": [],
+    "ja": "停止時に本家とPyEmuera 3.0.0が同じ値を記録しました（RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]）。各エンジンで同一実行の停止点を2回読み取りました。本家の自然終了は未観測です。",
+    "en": "Native Emuera and PyEmuera 3.0.0 recorded the same stopped values (RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]). Each engine was read twice at the stop in one execution. Natural termination was unobserved on Native Emuera."
+  },
+  "CONFIG_METHOD_STOP_GETCONFIG_CMD_UNKNOWN_20261116": {
+    "source": "evidence/frozen-original-readback-20261130/debugger-and-readonly-save.json",
+    "source_sha256": "b9bd0e359f57bbdb789f009387083ae273381f38f4c088572cec4b6d472775a5",
+    "cases": [],
+    "ja": "停止時に本家とPyEmuera 3.0.0が同じ値を記録しました（RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]）。各エンジンで同一実行の停止点を2回読み取りました。本家の自然終了は未観測です。",
+    "en": "Native Emuera and PyEmuera 3.0.0 recorded the same stopped values (RESULT:0=777, RESULT:1=0, RESULTS:0=[SENTINEL]). Each engine was read twice at the stop in one execution. Natural termination was unobserved on Native Emuera."
+  },
+  "CONFIG_METHOD_STOP_GETCONFIG_CONTROL_20261116": {
+    "source": "evidence/frozen-original-readback-20261130/debugger-and-readonly-save.json",
+    "source_sha256": "b9bd0e359f57bbdb789f009387083ae273381f38f4c088572cec4b6d472775a5",
+    "cases": [],
+    "ja": "停止時に本家とPyEmuera 3.0.0が同じ値を記録しました（RESULT:0=3, RESULT:1=861116, RESULTS:0=[KEEP]）。各エンジンで同一実行の停止点を2回読み取りました。本家の自然終了は未観測です。",
+    "en": "Native Emuera and PyEmuera 3.0.0 recorded the same stopped values (RESULT:0=3, RESULT:1=861116, RESULTS:0=[KEEP]). Each engine was read twice at the stop in one execution. Natural termination was unobserved on Native Emuera."
+  },
+  "SAVEIO204_delete_readonly": {
+    "source": "evidence/frozen-original-readback-20261130/debugger-and-readonly-save.json",
+    "source_sha256": "b9bd0e359f57bbdb789f009387083ae273381f38f4c088572cec4b6d472775a5",
+    "cases": [],
+    "ja": "本家は5行目のDELDATAで読み取り専用スロットの削除を拒否しました。公開3.0.0の専用領域に当時と同じ読み取り専用スロットを置くと、同じ5行目でE_INTERNALが出て終了しました。旧stdout・stderr・履歴と原バイトで一致しました。3.1.0候補は同じ位置でE_SAVE_IOを返しました。",
+    "en": "Native Emuera rejected deletion of the read-only slot at DELDATA on line 5. When the original read-only slot was staged in the public 3.0.0 private save area, it stopped on the same line with E_INTERNAL, with byte-identical historical stdout, stderr and history. The 3.1.0 candidate reported E_SAVE_IO at the same position.",
+    "scope_records": [
+      {
+        "path": "evidence/frozen-original-readback-20261130/readonly-save-replay.json",
+        "sha256": "dbed1c82320e881f96fb0a4eb263e30ae38101a13b8b553107b8e9be6537e57f",
+        "ja": "同一入力の実行記録",
+        "en": "Same-input replay record"
+      },
+      {
+        "path": "evidence/frozen-original-readback-20261130/public-3.0.0-stdout.bin",
+        "sha256": "5b7538dba5513b16e88f14f01ff2649c3cd1c1ee3e58f18db3bde1b465fd1d55",
+        "ja": "公開3.0.0の原stdout（CP932）",
+        "en": "Original public 3.0.0 stdout (CP932)"
+      },
+      {
+        "path": "evidence/frozen-original-readback-20261130/public-3.0.0-stderr.bin",
+        "sha256": "a527d56ad71de578686adc9826fd763c23349b0ecf6b19124017667f91cbc0d6",
+        "ja": "公開3.0.0の原stderr（CP932）",
+        "en": "Original public 3.0.0 stderr (CP932)"
+      },
+      {
+        "path": "evidence/frozen-original-readback-20261130/f034-stderr.bin",
+        "sha256": "e64aa6dce5ca85160ff7e4422fbc43a661512eec47590d79213474cf64624c25",
+        "ja": "3.1.0候補の再実行stderr（CP932）",
+        "en": "3.1.0 candidate replay stderr (CP932)"
+      }
+    ]
+  },
+  "P25MIN01": {
+    "source": "evidence/frozen-original-readback-20261130/pilot-crop-provenance.json",
+    "source_sha256": "eb699873db645274f279d07d3955f5b5214dfc1b08aa5379414d480f51950ab4",
+    "cases": [],
+    "ja": "本家はBEFOREを表示し、4行目のB=ABS(A)でオーバーフローを報告しました。",
+    "en": "Native Emuera showed BEFORE and reported overflow at B=ABS(A) on line 4.",
+    "scope_records": [
+      {
+        "path": "evidence/frozen-original-readback-20261130/P25MIN01.png",
+        "sha256": "ffcec2b2260575332a06d4a3204f5575acc335b8a38d1e24bd48064df176cab2",
+        "ja": "本家の画面クロップ",
+        "en": "Native display crop"
+      }
+    ]
+  },
+  "SIFNORMAL01": {
+    "source": "evidence/frozen-original-readback-20261130/pilot-crop-provenance.json",
+    "source_sha256": "eb699873db645274f279d07d3955f5b5214dfc1b08aa5379414d480f51950ab4",
+    "cases": [],
+    "ja": "本家の画面でA=3とDONEを確認しました。画面単体から終了状態は判断できません。",
+    "en": "Native Emuera displayed A=3 and DONE. The crop alone does not show termination.",
+    "scope_records": [
+      {
+        "path": "evidence/frozen-original-readback-20261130/SIFNORMAL01.png",
+        "sha256": "b314c5b15a5d10b9e00b0b388f086a373200b2a52b7de74a61cdd0fbcec88a06",
+        "ja": "本家の画面クロップ",
+        "en": "Native display crop"
+      }
+    ]
+  },
+  "SIFBLANK01": {
+    "source": "evidence/frozen-original-readback-20261130/pilot-crop-provenance.json",
+    "source_sha256": "eb699873db645274f279d07d3955f5b5214dfc1b08aa5379414d480f51950ab4",
+    "cases": [],
+    "ja": "本家の保存画面にはBEFOREがあり、AFTERは画面クロップ内にありません。",
+    "en": "The saved Native Emuera crop shows BEFORE. AFTER is absent from the cropped area.",
+    "scope_records": [
+      {
+        "path": "evidence/frozen-original-readback-20261130/SIFBLANK01.png",
+        "sha256": "2f791121fa4803bb7c9799b6638a8702c39d66272905aa3d4e3eb2f258a65c6a",
+        "ja": "本家の画面クロップ",
+        "en": "Native display crop"
+      }
+    ]
+  },
+  "PRINTW01": {
+    "source": "evidence/frozen-original-readback-20261130/pilot-crop-provenance.json",
+    "source_sha256": "eb699873db645274f279d07d3955f5b5214dfc1b08aa5379414d480f51950ab4",
+    "cases": [],
+    "ja": "本家の入力前の画面はWAITMARKまで、入力後の画面はABCのエコーとAFTERWAITまでを表示しています。",
+    "en": "The Native Emuera crop shows WAITMARK before input, then the ABC echo and AFTERWAIT after input.",
+    "scope_records": [
+      {
+        "path": "evidence/frozen-original-readback-20261130/PRINTW01-before.png",
+        "sha256": "1996db0499138bff4d3950d5ca716687da6543e136bf736ca9ebe1c00af0d6ea",
+        "ja": "本家の画面クロップ（入力前）",
+        "en": "Native display crop before input"
+      },
+      {
+        "path": "evidence/frozen-original-readback-20261130/PRINTW01-after.png",
+        "sha256": "afaa9a83afe017e3eedb20b40a368291e908625238f96df114f5fc14d193ce51",
+        "ja": "本家の画面クロップ（入力後）",
+        "en": "Native display crop after input"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/pilot-native-receipt-readback.json",
+        "sha256": "b8e3dcf917c2f4ec3ef3b9d536d61a874bda4f7c6b765668c23413435acf8a98",
+        "ja": "起動票の照合と入力待ちの追加観測",
+        "en": "Launch receipt check and staged input replay"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/README.md",
+        "sha256": "7bf1ed589a2913a54e2fbdd4d93d7168c4a34e5f37fa6d3c029dc0b4696d66a5",
+        "ja": "設定・入力・比較範囲",
+        "en": "Configuration, input and comparison scope"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/index.json",
+        "sha256": "2a8c639ddf917e286cc2366ab037db23110c473dda65e3b4d180c3c23f78d122",
+        "ja": "回収設定を固定した本家追試",
+        "en": "Native follow-up with the recovered configuration"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/PRINTW01/native.log",
+        "sha256": "e1394ffea023d81e271aac58a5647002bdd8cb7af29ab956d91236e1a18b62d2",
+        "ja": "本家の観測ログ",
+        "en": "Native observation log"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/PRINTW01/before.png",
+        "sha256": "0475d582c9e9f2b057dc606f300461d35e0d88d9463fb4aa56939079ddc4ddc9",
+        "ja": "追試の入力前画面",
+        "en": "Follow-up display before input"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/PRINTW01/after.png",
+        "sha256": "2234412cd9873c74a664ccf1b03ae4a1a729dfc157649791ae6ac2745998c169",
+        "ja": "追試の入力後画面",
+        "en": "Follow-up display after input"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/README.md",
+        "sha256": "65c452a6bcc264068d85ceebea848418cd353812054bb93d41e978b3d0322037",
+        "ja": "追試の比較範囲と検証手順",
+        "en": "Follow-up comparison scope and verification"
+      }
+    ]
+  },
+  "CONFIGQUERY_PUBLIC_NORMAL_GATE_20261116": {
+    "source": "evidence/configquery-normal-gate-replay/readback.json",
+    "source_sha256": "543519dd754da5fba8a3fdf005671ed8ee1804c7eee63fd17a3190c136e299c6",
+    "cases": [],
+    "ja": "公開3.0.0の当初試行と同じERB・設定で後続比較しました。本家2走と公開3.0.0の1走で、4つの呼出し形式の戻り値、評価順、番兵値を含む18行が一致し、保存ログは原バイトで一致しました。",
+    "en": "A later comparison used the same ERB and configuration as the historical public 3.0.0 run. Two Native runs and one public 3.0.0 run matched all 18 markers, including values, evaluation order and sentinels for four call forms. The saved histories were byte-identical.",
+    "scope_records": [
+      {
+        "path": "evidence/configquery-normal-gate-replay/history.bin",
+        "sha256": "9a5b8c204d6d191d064a0d560a422f5f9aa5d4a60f440733f56d12c361ac84e5",
+        "ja": "両エンジンの保存ログ",
+        "en": "Saved history shared by both engines"
+      },
+      {
+        "path": "evidence/configquery-normal-gate-replay/README.md",
+        "sha256": "650b349b7ea7d0a3b8800bd2fb2409adb8c930d0b1b876a459a45676a7ad3dcc",
+        "ja": "再実行手順",
+        "en": "Replay instructions"
+      }
+    ]
+  },
+  "FONTCLIENT223_client-expression": {
+    "source": "evidence/fontclient223-expressions-originals/index.json",
+    "source_sha256": "d979f96b3c2ebd75c883228cbca314b2db2607b094be19dd0744346a41aefd7d",
+    "cases": [],
+    "ja": "元と同じ入力で本家は幅760・高さ461を返し、独立計測と一致した。表示可能なクラシックコンソールを用いた別の追試では公開3.0.0が自身のクライアント領域に一致する値を返した。元のE_PLATFORMとblocked判定を維持する。",
+    "en": "On the original inputs, Native returned width 760 and height 461, matching the independent measurement. In the separate visible classic console follow-up, public 3.0.0 reported values matching its own client area. The original E_PLATFORM result and blocked verdict are retained.",
+    "scope_records": [
+      {
+        "path": "evidence/fontclient223-expressions-originals/README.md",
+        "sha256": "f10ee8e3c414dd4968e7114674dd4b04c9470792805e5fed28c6abc5750241a3",
+        "ja": "再観測と手順",
+        "en": "Follow-up and replay instructions"
+      },
+      {
+        "path": "evidence/fontclient223-expressions-originals/native-geometry.zip",
+        "sha256": "dc48b1f81821478106ddb7aa5c840f7f3e15bfebc1bf644cbe97a15646b780b0",
+        "ja": "本家の原票とWin32実測",
+        "en": "Native logs and Win32 measurement"
+      },
+      {
+        "path": "evidence/paired-launch-replays-20261127/index.json",
+        "sha256": "77ab8197fd2386dba58a02a795bc8f6b9402742a2630b4be6e57d8ac5d953272",
+        "ja": "元fixtureでのクラシックコンソール追試",
+        "en": "Classic console follow-up on original fixture"
+      }
+    ]
+  },
+  "FONTCLIENT223_height-expression": {
+    "source": "evidence/fontclient223-expressions-originals/index.json",
+    "source_sha256": "d979f96b3c2ebd75c883228cbca314b2db2607b094be19dd0744346a41aefd7d",
+    "cases": [],
+    "ja": "元と同じ入力で本家は高さ461を返し、独立計測と一致した。表示可能なクラシックコンソールを用いた別の追試では公開3.0.0が自身のクライアント領域に一致する値を返した。元のE_PLATFORMとblocked判定を維持する。",
+    "en": "On the original inputs, Native returned height 461, matching the independent measurement. In the separate visible classic console follow-up, public 3.0.0 reported values matching its own client area. The original E_PLATFORM result and blocked verdict are retained.",
+    "scope_records": [
+      {
+        "path": "evidence/fontclient223-expressions-originals/README.md",
+        "sha256": "f10ee8e3c414dd4968e7114674dd4b04c9470792805e5fed28c6abc5750241a3",
+        "ja": "再観測と手順",
+        "en": "Follow-up and replay instructions"
+      },
+      {
+        "path": "evidence/fontclient223-expressions-originals/native-geometry.zip",
+        "sha256": "dc48b1f81821478106ddb7aa5c840f7f3e15bfebc1bf644cbe97a15646b780b0",
+        "ja": "本家の原票とWin32実測",
+        "en": "Native logs and Win32 measurement"
+      },
+      {
+        "path": "evidence/paired-launch-replays-20261127/index.json",
+        "sha256": "77ab8197fd2386dba58a02a795bc8f6b9402742a2630b4be6e57d8ac5d953272",
+        "ja": "元fixtureでのクラシックコンソール追試",
+        "en": "Classic console follow-up on original fixture"
+      }
+    ]
+  },
+  "PRINTVKWC15": {
+    "source": "evidence/printwait-resumption-followup/index.json",
+    "source_sha256": "b6f5a219675a5baaa04de11f3b226628ad381fcc0837872a404035ad08364d23",
+    "cases": [],
+    "ja": "元のERBで、空Enterの後に処理が続行し、第1項の副作用と7行目のゼロ除算を観測した。本家の保存履歴とf034の標準出力には空白1個があり、公開3.0.0の標準出力では0文字。元の判定は未検証のまま。",
+    "en": "On the original ERB, empty Enter was followed by continuation, the first operand side effect and division by zero on line 7. Native history and f034 stdout contain one space, while public 3.0.0 stdout contains an empty line. The original verdict remains unverified.",
+    "scope_records": [
+      {
+        "path": "evidence/printwait-resumption-followup/ORIGINAL_FIXTURE_REPLAY.md",
+        "sha256": "e6d0faf9d6708aee9c252ceec134f787aafc8205566a41a748e4c7380e9ba2e0",
+        "ja": "元ERBでの観測と手順",
+        "en": "Original-fixture observations and replay guide"
+      },
+      {
+        "path": "evidence/printwait-resumption-followup/original-fixture-replay.zip",
+        "sha256": "e015cb8ca1a83fda8b3675b942c08d4e58039cd3cdf920c32e1d1d4953db6703",
+        "ja": "前後の画面・本家の原ログ・両CLI版の原出力",
+        "en": "Before/after crops, Native history and raw CLI streams"
+      }
+    ]
+  },
+  "PRINTVDWC15": {
+    "source": "evidence/printwait-resumption-followup/index.json",
+    "source_sha256": "b6f5a219675a5baaa04de11f3b226628ad381fcc0837872a404035ad08364d23",
+    "cases": [],
+    "ja": "元のERBで、空Enterの後に処理が続行し、第1項の副作用と7行目のゼロ除算を観測した。本家の保存履歴とf034の標準出力には空白1個があり、公開3.0.0の標準出力では0文字。元の判定は未検証のまま。",
+    "en": "On the original ERB, empty Enter was followed by continuation, the first operand side effect and division by zero on line 7. Native history and f034 stdout contain one space, while public 3.0.0 stdout contains an empty line. The original verdict remains unverified.",
+    "scope_records": [
+      {
+        "path": "evidence/printwait-resumption-followup/ORIGINAL_FIXTURE_REPLAY.md",
+        "sha256": "e6d0faf9d6708aee9c252ceec134f787aafc8205566a41a748e4c7380e9ba2e0",
+        "ja": "元ERBでの観測と手順",
+        "en": "Original-fixture observations and replay guide"
+      },
+      {
+        "path": "evidence/printwait-resumption-followup/original-fixture-replay.zip",
+        "sha256": "e015cb8ca1a83fda8b3675b942c08d4e58039cd3cdf920c32e1d1d4953db6703",
+        "ja": "前後の画面・本家の原ログ・両CLI版の原出力",
+        "en": "Before/after crops, Native history and raw CLI streams"
+      }
+    ]
+  },
+  "ACTIVE_NATIVE_PARTIAL_GETKEY_RELEASED65_20261115": {
+    "source": "evidence/active-key-foreground/index.json",
+    "source_sha256": "bf6ee634816e327f5d5206c4bb597bb0ca76190ccc839912ef950b2de1cfb0a7",
+    "cases": [
+      "ACTIVE_REAL_20261116_GETKEY_65"
+    ],
+    "ja": "元のERB・設定で本家の所有ウィンドウが前面の間にキー65を299回採取し、すべて非押下。DONEまで到達し、保存本家ログは原バイトで一致しました。",
+    "en": "The original inputs reached DONE. All 299 foreground Native samples showed key 65 released, and the Native log matches the archived bytes.",
+    "scope_records": [
+      {
+        "path": "evidence/active-key-foreground/NATIVE_KEY65_SAMPLING.md",
+        "sha256": "9a6b5c59c3ee2f68c892d55714de64b5b1f9a4dfcb6895ca50dadf28a91e160b",
+        "ja": "元fixtureと採取範囲",
+        "en": "Original fixture and observation scope"
+      },
+      {
+        "path": "evidence/active-key-foreground/native-key65-sampling.json",
+        "sha256": "383c28f0c433e18e86f0c2b66952f2209d25514afc982425d479cd07d5edfa8a",
+        "ja": "キー65の全サンプル",
+        "en": "All key 65 samples"
+      },
+      {
+        "path": "evidence/active-key-foreground/verify_native_key65.py",
+        "sha256": "f90c3e0aaac2d55b7f155454e005b2f337a1659aebca389ad9983844c726ea13",
+        "ja": "保存観測の検証器",
+        "en": "Saved-observation verifier"
+      },
+      {
+        "path": "evidence/active-real-original-historical/index.json",
+        "sha256": "6e51655ff3e682eebefc2645c01000405a7ad022d1e8661ca4ec14615932572d",
+        "ja": "比較に関連する後続ケースの元入力と両側の観測",
+        "en": "Original inputs and both observations for the related follow-up cases"
+      }
+    ]
+  },
+  "ACTIVE_NATIVE_PARTIAL_GETKEYTRIGGERED_RELEASED65_20261115": {
+    "source": "evidence/active-key-foreground/index.json",
+    "source_sha256": "bf6ee634816e327f5d5206c4bb597bb0ca76190ccc839912ef950b2de1cfb0a7",
+    "cases": [
+      "ACTIVE_REAL_20261116_GETKEYTRIGGERED_65"
+    ],
+    "ja": "元のERB・設定で本家の所有ウィンドウが前面の間にキー65を303回採取し、すべて非押下。DONEまで到達し、保存本家ログは原バイトで一致しました。",
+    "en": "The original inputs reached DONE. All 303 foreground Native samples showed key 65 released, and the Native log matches the archived bytes.",
+    "scope_records": [
+      {
+        "path": "evidence/active-key-foreground/NATIVE_KEY65_SAMPLING.md",
+        "sha256": "9a6b5c59c3ee2f68c892d55714de64b5b1f9a4dfcb6895ca50dadf28a91e160b",
+        "ja": "元fixtureと採取範囲",
+        "en": "Original fixture and observation scope"
+      },
+      {
+        "path": "evidence/active-key-foreground/native-key65-sampling.json",
+        "sha256": "383c28f0c433e18e86f0c2b66952f2209d25514afc982425d479cd07d5edfa8a",
+        "ja": "キー65の全サンプル",
+        "en": "All key 65 samples"
+      },
+      {
+        "path": "evidence/active-key-foreground/verify_native_key65.py",
+        "sha256": "f90c3e0aaac2d55b7f155454e005b2f337a1659aebca389ad9983844c726ea13",
+        "ja": "保存観測の検証器",
+        "en": "Saved-observation verifier"
+      },
+      {
+        "path": "evidence/active-real-original-historical/index.json",
+        "sha256": "6e51655ff3e682eebefc2645c01000405a7ad022d1e8661ca4ec14615932572d",
+        "ja": "比較に関連する後続ケースの元入力と両側の観測",
+        "en": "Original inputs and both observations for the related follow-up cases"
+      }
+    ]
+  },
+  "UIQUERY236_lifecycle-expr": {
+    "source": "evidence/uiquery236-native-lifecycle/index.json",
+    "source_sha256": "296e08056804291d3a9afc2162ec6bfd3dce3b0c5d0dcadc7c11663692838e52",
+    "cases": [],
+    "ja": "元の配置で8段階の戻り値が保存原票と一致。座標を変えた対照では描画・ボタン選択・クリックによる待機解除・消去を観測。",
+    "en": "All eight Native return checkpoints match the saved records at the original placements. A separate visible control observed rendering, button selection, click continuation and removal.",
+    "scope_records": [
+      {
+        "path": "evidence/uiquery236-native-lifecycle/NATIVE_LIFECYCLE.md",
+        "sha256": "0f4be0403cfb320e440f3ec3492a3b9d112f9be93962fce76f83e293ef9b55f5",
+        "ja": "本家GUI観測の範囲と座標の根拠",
+        "en": "Native GUI observations and coordinate basis"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/observations.zip",
+        "sha256": "357558a9b5c4b25df7cb692ddbef38fb58498cf38bffebf5021f5d723562dca2",
+        "ja": "隔離ウィンドウのクロップ・ログ・fixture",
+        "en": "Isolated window crops, logs, and fixtures"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/replay_native_lifecycle.py",
+        "sha256": "30d0d9f28d93d38c0f9eeb04a1cd7e35f5a9512ac1e93cb519b6581672718a05",
+        "ja": "隔離ウィンドウの再実行スクリプト",
+        "en": "Isolated-window replay script"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/result-guards/index.json",
+        "sha256": "2c3706b0a76884c2720c87d308b92e8deb9786df3fe5a1a9a5628cd4172f1a5a",
+        "ja": "結果変数の本家実測と対応要件",
+        "en": "Native result-variable observations and requirement IDs"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/result-guards/UIQUERY236_lifecycle-expr/native-01.log",
+        "sha256": "3f5c771e925bb019d01c7e4c9645efafcff2f95d1e6c3fe940f9371764450939",
+        "ja": "結果変数の本家ログ",
+        "en": "Native result-variable log"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/result-guards/README.ja.md",
+        "sha256": "496eea1699d5c30b15b963ed08cc7807d7c2fb07ff2a56d6bee59d5043fe09c8",
+        "ja": "結果変数の観測範囲と検証手順",
+        "en": "Result-variable scope and verification (Japanese)"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/result-guards/README.md",
+        "sha256": "1df45ace926700470c69f000f11ec27a0f28e63c77b11d8d8bdac19b5bc23401",
+        "ja": "結果変数の観測範囲と検証手順（英語）",
+        "en": "Result-variable scope and verification"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/visible-removal.zip",
+        "sha256": "ecd1672bbd1b8d1967ae7e14fb0b0669d4a9fdffa690fc2c640f6f9fb15e93c7",
+        "ja": "マップ除去と全消去の対照観測（クロップと原ログ）",
+        "en": "Visible control for map removal and full clear (crops and logs)"
+      }
+    ]
+  },
+  "UIQUERY236_lifecycle-method": {
+    "source": "evidence/uiquery236-native-lifecycle/index.json",
+    "source_sha256": "296e08056804291d3a9afc2162ec6bfd3dce3b0c5d0dcadc7c11663692838e52",
+    "cases": [],
+    "ja": "元の配置で8段階の戻り値が保存原票と一致。座標を変えた対照では描画・ボタン選択・クリックによる待機解除・消去を観測。",
+    "en": "All eight Native return checkpoints match the saved records at the original placements. A separate visible control observed rendering, button selection, click continuation and removal.",
+    "scope_records": [
+      {
+        "path": "evidence/uiquery236-native-lifecycle/NATIVE_LIFECYCLE.md",
+        "sha256": "0f4be0403cfb320e440f3ec3492a3b9d112f9be93962fce76f83e293ef9b55f5",
+        "ja": "本家GUI観測の範囲と座標の根拠",
+        "en": "Native GUI observations and coordinate basis"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/observations.zip",
+        "sha256": "357558a9b5c4b25df7cb692ddbef38fb58498cf38bffebf5021f5d723562dca2",
+        "ja": "隔離ウィンドウのクロップ・ログ・fixture",
+        "en": "Isolated window crops, logs, and fixtures"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/replay_native_lifecycle.py",
+        "sha256": "30d0d9f28d93d38c0f9eeb04a1cd7e35f5a9512ac1e93cb519b6581672718a05",
+        "ja": "隔離ウィンドウの再実行スクリプト",
+        "en": "Isolated-window replay script"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/result-guards/index.json",
+        "sha256": "2c3706b0a76884c2720c87d308b92e8deb9786df3fe5a1a9a5628cd4172f1a5a",
+        "ja": "結果変数の本家実測と対応要件",
+        "en": "Native result-variable observations and requirement IDs"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/result-guards/UIQUERY236_lifecycle-method/native-01.log",
+        "sha256": "d8c1ef1dd19a3100426fe3bd7a4877e1ef3d04aa88ac931a517ddf1252b0b853",
+        "ja": "結果変数の本家ログ",
+        "en": "Native result-variable log"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/result-guards/README.ja.md",
+        "sha256": "496eea1699d5c30b15b963ed08cc7807d7c2fb07ff2a56d6bee59d5043fe09c8",
+        "ja": "結果変数の観測範囲と検証手順",
+        "en": "Result-variable scope and verification (Japanese)"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/result-guards/README.md",
+        "sha256": "1df45ace926700470c69f000f11ec27a0f28e63c77b11d8d8bdac19b5bc23401",
+        "ja": "結果変数の観測範囲と検証手順（英語）",
+        "en": "Result-variable scope and verification"
+      },
+      {
+        "path": "evidence/uiquery236-native-lifecycle/visible-removal.zip",
+        "sha256": "ecd1672bbd1b8d1967ae7e14fb0b0669d4a9fdffa690fc2c640f6f9fb15e93c7",
+        "ja": "マップ除去と全消去の対照観測（クロップと原ログ）",
+        "en": "Visible control for map removal and full clear (crops and logs)"
+      }
+    ]
+  },
+  "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115": {
+    "source": "evidence/priority-multi-condition-inputs-176/setcolor-original-launches.json",
+    "source_sha256": "47a38eb62f77c65bc482ee604591f925f8d014f662805b74a13881dd22af003d",
+    "cases": [],
+    "ja": "色の設定・取得15条件を、当時の本家起動記録と公開3.0.0の保存出力から追跡できます。",
+    "en": "The 15 color setter and getter conditions are traceable to the original Native launch records and public 3.0.0 outputs.",
+    "scope_records": [
+      {
+        "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_README.md",
+        "sha256": "7ff1da3ea4a862a171afe1a3567fc222f5f2a7d1bd754a4c31acb32d6fa695a5",
+        "ja": "元の起動条件と保存結果の照合手順",
+        "en": "How to check the original launch conditions and stored results"
+      }
+    ]
+  },
+  "HOST247_default_host_show4": {
+    "source": "evidence/console-host-observations-originals/host247-original-launches.json",
+    "source_sha256": "d58136080b6f929bf503ab72a291f797155882c27214f2783264c71165f48437",
+    "cases": [],
+    "ja": "既定ホストでの公開3.0.0の0×0は、同じコンソールに接続した35サンプルの実測値と一致しました。本家は760×461を出力しました。",
+    "en": "Public 3.0.0 returned 0×0 under the default host, matching all 35 samples of its attached console. Native reported 760×461."
+  },
+  "HOST247_explicit_conhost": {
+    "source": "evidence/console-host-observations-originals/host247-original-launches.json",
+    "source_sha256": "d58136080b6f929bf503ab72a291f797155882c27214f2783264c71165f48437",
+    "cases": [],
+    "ja": "明示的なconhostでの公開3.0.0の640×450は、22サンプルの実測値と一致しました。本家はソース上の描画領域に対応するウィンドウを2走とも760×461と測定しました。",
+    "en": "Public 3.0.0 returned 640×450 in explicit conhost, matching 22 console samples. The Native window component mapped to the drawing surface measured 760×461 in both runs."
+  },
+  "SETFONT_NONINSTALLED_FONT_FALLBACK_20261115": {
+    "source": "evidence/input-font-shape-originals-20261113-15/setfont-req0704-readback.json",
+    "source_sha256": "517ee66091628f5305dac513385f8486e43f2c8d4d1040c4860cee15f827dde7",
+    "cases": [],
+    "ja": "REQ0704では、保存ログの指定名と続行、v24の設定・描画経路、別プロセスでのフォント代替を確認できます。",
+    "en": "REQ0704 covers stored-name and continuation logs, the v24 setter and rendering path, and the separate font substitution probe."
+  },
+  "PRINTMODE_A_RAW_EMPTY_20261115": {
+    "source": "evidence/print-mode-outputlog-20261124/f034-original-inputs.json",
+    "source_sha256": "4e95e099632ad9bdf3a16b86ac6b30d8b5ada20f60242f3517564388008d4435",
+    "cases": [],
+    "ja": "当時のCSVをSHA-256で照合して復元した。公開3.0.0の両出力は保存値とバイト一致。開発版は保存済み本家ログと、半角スペースだけの行が一致した。",
+    "en": "The recovered CSV files match the historical input hashes. Both released 3.0.0 streams match the archive byte for byte. The development build agrees with the archived Native log on lines containing one ASCII space.",
+    "scope_records": [
+      {
+        "path": "evidence/print-mode-outputlog-20261124/README.md",
+        "sha256": "75f496010a908fb544d3475154d35ab70635a512b6776cfb1556b7667f4717af",
+        "ja": "保存ログ照合・原入力での再実行手順",
+        "en": "Verify archived logs and replay the original inputs"
+      }
+    ]
+  },
+  "PRINTMODE_A_FORM_EMPTY_FAULT_20261115": {
+    "source": "evidence/print-mode-outputlog-20261124/f034-original-inputs.json",
+    "source_sha256": "4e95e099632ad9bdf3a16b86ac6b30d8b5ada20f60242f3517564388008d4435",
+    "cases": [],
+    "ja": "当時のCSVをSHA-256で照合して復元した。公開3.0.0の両出力は保存値とバイト一致。開発版は保存済み本家ログと、半角スペースだけの行が一致した。",
+    "en": "The recovered CSV files match the historical input hashes. Both released 3.0.0 streams match the archive byte for byte. The development build agrees with the archived Native log on lines containing one ASCII space.",
+    "scope_records": [
+      {
+        "path": "evidence/print-mode-outputlog-20261124/README.md",
+        "sha256": "75f496010a908fb544d3475154d35ab70635a512b6776cfb1556b7667f4717af",
+        "ja": "保存ログ照合・原入力での再実行手順",
+        "en": "Verify archived logs and replay the original inputs"
+      }
+    ]
+  },
+  "PRINTMODE_A_S_EMPTY_TYPE_20261115": {
+    "source": "evidence/print-mode-outputlog-20261124/f034-original-inputs.json",
+    "source_sha256": "4e95e099632ad9bdf3a16b86ac6b30d8b5ada20f60242f3517564388008d4435",
+    "cases": [],
+    "ja": "当時のCSVをSHA-256で照合して復元した。公開3.0.0の両出力は保存値とバイト一致。開発版は保存済み本家ログと、半角スペースだけの行が一致した。",
+    "en": "The recovered CSV files match the historical input hashes. Both released 3.0.0 streams match the archive byte for byte. The development build agrees with the archived Native log on lines containing one ASCII space.",
+    "scope_records": [
+      {
+        "path": "evidence/print-mode-outputlog-20261124/README.md",
+        "sha256": "75f496010a908fb544d3475154d35ab70635a512b6776cfb1556b7667f4717af",
+        "ja": "保存ログ照合・原入力での再実行手順",
+        "en": "Verify archived logs and replay the original inputs"
+      }
+    ]
+  },
+  "PRINTMODE_A_FORMS_RUNTIME_FORM_20261115": {
+    "source": "evidence/print-mode-outputlog-20261124/f034-original-inputs.json",
+    "source_sha256": "4e95e099632ad9bdf3a16b86ac6b30d8b5ada20f60242f3517564388008d4435",
+    "cases": [],
+    "ja": "当時のCSVをSHA-256で照合して復元した。公開3.0.0の両出力は保存値とバイト一致。開発版は保存済み本家ログと、半角スペースだけの行が一致した。",
+    "en": "The recovered CSV files match the historical input hashes. Both released 3.0.0 streams match the archive byte for byte. The development build agrees with the archived Native log on lines containing one ASCII space.",
+    "scope_records": [
+      {
+        "path": "evidence/print-mode-outputlog-20261124/README.md",
+        "sha256": "75f496010a908fb544d3475154d35ab70635a512b6776cfb1556b7667f4717af",
+        "ja": "保存ログ照合・原入力での再実行手順",
+        "en": "Verify archived logs and replay the original inputs"
+      }
+    ]
+  },
+  "SAVELOADDELETE203_command_or_syntax_DELDATA": {
+    "source": "evidence/save-rand-string-original-historical/save203-mirror-readback/index.json",
+    "source_sha256": "04b875800b4fa1e8757a544baac08d179bc4c74219f4d0190295a3d6c9d80adb",
+    "cases": [],
+    "ja": "元の保存・再読込試験の条件表と、生成されたスロット4のファイルを確認できます。",
+    "en": "View the original save and load conditions and the generated slot 4 outputs.",
+    "scope_records": [
+      {
+        "path": "evidence/save-rand-string-original-historical/save203-mirror-readback/README.md",
+        "sha256": "0295c7ed37db2e0904f36359e53571eb46921cea020d7ea72f0868714e865761",
+        "ja": "初期配置・観測範囲・原票",
+        "en": "Setup, observation scope and archived records"
+      }
+    ]
+  },
+  "SAVELOADDELETE203_command_or_syntax_LOADDATA": {
+    "source": "evidence/save-rand-string-original-historical/save203-mirror-readback/index.json",
+    "source_sha256": "04b875800b4fa1e8757a544baac08d179bc4c74219f4d0190295a3d6c9d80adb",
+    "cases": [],
+    "ja": "元の保存・再読込試験の条件表と、生成されたスロット4のファイルを確認できます。",
+    "en": "View the original save and load conditions and the generated slot 4 outputs.",
+    "scope_records": [
+      {
+        "path": "evidence/save-rand-string-original-historical/save203-mirror-readback/README.md",
+        "sha256": "0295c7ed37db2e0904f36359e53571eb46921cea020d7ea72f0868714e865761",
+        "ja": "初期配置・観測範囲・原票",
+        "en": "Setup, observation scope and archived records"
+      }
+    ]
+  },
+  "SAVELOADDELETE203_command_or_syntax_SAVEDATA": {
+    "source": "evidence/save-rand-string-original-historical/save203-mirror-readback/index.json",
+    "source_sha256": "04b875800b4fa1e8757a544baac08d179bc4c74219f4d0190295a3d6c9d80adb",
+    "cases": [],
+    "ja": "元の保存・再読込試験の条件表と、生成されたスロット4のファイルを確認できます。",
+    "en": "View the original save and load conditions and the generated slot 4 outputs.",
+    "scope_records": [
+      {
+        "path": "evidence/save-rand-string-original-historical/save203-mirror-readback/README.md",
+        "sha256": "0295c7ed37db2e0904f36359e53571eb46921cea020d7ea72f0868714e865761",
+        "ja": "初期配置・観測範囲・原票",
+        "en": "Setup, observation scope and archived records"
+      }
+    ]
+  },
+  "SAVELOADDELETE203_expression_function_CHKDATA": {
+    "source": "evidence/save-rand-string-original-historical/save203-mirror-readback/index.json",
+    "source_sha256": "04b875800b4fa1e8757a544baac08d179bc4c74219f4d0190295a3d6c9d80adb",
+    "cases": [],
+    "ja": "元の保存・再読込試験の条件表と、生成されたスロット4のファイルを確認できます。",
+    "en": "View the original save and load conditions and the generated slot 4 outputs.",
+    "scope_records": [
+      {
+        "path": "evidence/save-rand-string-original-historical/save203-mirror-readback/README.md",
+        "sha256": "0295c7ed37db2e0904f36359e53571eb46921cea020d7ea72f0868714e865761",
+        "ja": "初期配置・観測範囲・原票",
+        "en": "Setup, observation scope and archived records"
+      }
+    ]
+  },
+  "SAVELOADDELETE203_method_as_command_CHKDATA": {
+    "source": "evidence/save-rand-string-original-historical/save203-mirror-readback/index.json",
+    "source_sha256": "04b875800b4fa1e8757a544baac08d179bc4c74219f4d0190295a3d6c9d80adb",
+    "cases": [],
+    "ja": "元の保存・再読込試験の条件表と、生成されたスロット4のファイルを確認できます。",
+    "en": "View the original save and load conditions and the generated slot 4 outputs.",
+    "scope_records": [
+      {
+        "path": "evidence/save-rand-string-original-historical/save203-mirror-readback/README.md",
+        "sha256": "0295c7ed37db2e0904f36359e53571eb46921cea020d7ea72f0868714e865761",
+        "ja": "初期配置・観測範囲・原票",
+        "en": "Setup, observation scope and archived records"
+      }
+    ]
+  },
+  "E143F": {
+    "source": "evidence/c2-initial-native-configs-196/pilot-native-receipt-readback.json",
+    "source_sha256": "b8e3dcf917c2f4ec3ef3b9d536d61a874bda4f7c6b765668c23413435acf8a98",
+    "cases": [],
+    "ja": "当時の本家起動票と、回収設定を使った公開3.0.0の観測です。",
+    "en": "Original Native launch receipt and a public 3.0.0 run with the recovered configuration.",
+    "scope_records": [
+      {
+        "path": "evidence/c2-initial-native-configs-196/README.md",
+        "sha256": "7bf1ed589a2913a54e2fbdd4d93d7168c4a34e5f37fa6d3c029dc0b4696d66a5",
+        "ja": "設定・入力・比較範囲",
+        "en": "Configuration, input and comparison scope"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/index.json",
+        "sha256": "2a8c639ddf917e286cc2366ab037db23110c473dda65e3b4d180c3c23f78d122",
+        "ja": "回収設定を固定した本家追試",
+        "en": "Native follow-up with the recovered configuration"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/E143F/native.log",
+        "sha256": "33d912ed9c3b964a119c7243ce10c88186f45abfb0717ddce67db8e1c0b2d7da",
+        "ja": "本家の観測ログ",
+        "en": "Native observation log"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/README.md",
+        "sha256": "65c452a6bcc264068d85ceebea848418cd353812054bb93d41e978b3d0322037",
+        "ja": "追試の比較範囲と検証手順",
+        "en": "Follow-up comparison scope and verification"
+      }
+    ]
+  },
+  "TERNARY01": {
+    "source": "evidence/c2-initial-native-configs-196/pilot-native-receipt-readback.json",
+    "source_sha256": "b8e3dcf917c2f4ec3ef3b9d536d61a874bda4f7c6b765668c23413435acf8a98",
+    "cases": [],
+    "ja": "当時の本家起動票と、回収設定を使った公開3.0.0の観測です。",
+    "en": "Original Native launch receipt and a public 3.0.0 run with the recovered configuration.",
+    "scope_records": [
+      {
+        "path": "evidence/c2-initial-native-configs-196/README.md",
+        "sha256": "7bf1ed589a2913a54e2fbdd4d93d7168c4a34e5f37fa6d3c029dc0b4696d66a5",
+        "ja": "設定・入力・比較範囲",
+        "en": "Configuration, input and comparison scope"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/index.json",
+        "sha256": "2a8c639ddf917e286cc2366ab037db23110c473dda65e3b4d180c3c23f78d122",
+        "ja": "回収設定を固定した本家追試",
+        "en": "Native follow-up with the recovered configuration"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/TERNARY01/native.log",
+        "sha256": "ab7aea38e3ee70f79e2c3ece4d759afd7486cc7291a3271cf655777b1ddbc7b6",
+        "ja": "本家の観測ログ",
+        "en": "Native observation log"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/README.md",
+        "sha256": "65c452a6bcc264068d85ceebea848418cd353812054bb93d41e978b3d0322037",
+        "ja": "追試の比較範囲と検証手順",
+        "en": "Follow-up comparison scope and verification"
+      }
+    ]
+  },
+  "ORDER01": {
+    "source": "evidence/c2-initial-native-configs-196/pilot-native-receipt-readback.json",
+    "source_sha256": "b8e3dcf917c2f4ec3ef3b9d536d61a874bda4f7c6b765668c23413435acf8a98",
+    "cases": [],
+    "ja": "当時の本家起動票と、回収設定を使った公開3.0.0の観測です。",
+    "en": "Original Native launch receipt and a public 3.0.0 run with the recovered configuration.",
+    "scope_records": [
+      {
+        "path": "evidence/c2-initial-native-configs-196/README.md",
+        "sha256": "7bf1ed589a2913a54e2fbdd4d93d7168c4a34e5f37fa6d3c029dc0b4696d66a5",
+        "ja": "設定・入力・比較範囲",
+        "en": "Configuration, input and comparison scope"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/index.json",
+        "sha256": "2a8c639ddf917e286cc2366ab037db23110c473dda65e3b4d180c3c23f78d122",
+        "ja": "回収設定を固定した本家追試",
+        "en": "Native follow-up with the recovered configuration"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/ORDER01/native.log",
+        "sha256": "873abaee47585e60c4ef6668859220d080668e08db61d55c39734fb0a59cd5ca",
+        "ja": "本家の観測ログ",
+        "en": "Native observation log"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/README.md",
+        "sha256": "65c452a6bcc264068d85ceebea848418cd353812054bb93d41e978b3d0322037",
+        "ja": "追試の比較範囲と検証手順",
+        "en": "Follow-up comparison scope and verification"
+      }
+    ]
+  },
+  "METHODCMD13": {
+    "source": "evidence/c2-initial-native-configs-196/pilot-native-receipt-readback.json",
+    "source_sha256": "b8e3dcf917c2f4ec3ef3b9d536d61a874bda4f7c6b765668c23413435acf8a98",
+    "cases": [],
+    "ja": "当時の本家起動票と、回収設定を使った公開3.0.0の観測です。",
+    "en": "Original Native launch receipt and a public 3.0.0 run with the recovered configuration.",
+    "scope_records": [
+      {
+        "path": "evidence/c2-initial-native-configs-196/README.md",
+        "sha256": "7bf1ed589a2913a54e2fbdd4d93d7168c4a34e5f37fa6d3c029dc0b4696d66a5",
+        "ja": "設定・入力・比較範囲",
+        "en": "Configuration, input and comparison scope"
+      }
+    ]
+  },
+  "DECL10": {
+    "source": "evidence/c2-initial-native-configs-196/pilot-native-receipt-readback.json",
+    "source_sha256": "b8e3dcf917c2f4ec3ef3b9d536d61a874bda4f7c6b765668c23413435acf8a98",
+    "cases": [],
+    "ja": "当時の本家起動票と、回収設定を使った公開3.0.0の観測です。",
+    "en": "Original Native launch receipt and a public 3.0.0 run with the recovered configuration.",
+    "scope_records": [
+      {
+        "path": "evidence/c2-initial-native-configs-196/README.md",
+        "sha256": "7bf1ed589a2913a54e2fbdd4d93d7168c4a34e5f37fa6d3c029dc0b4696d66a5",
+        "ja": "設定・入力・比較範囲",
+        "en": "Configuration, input and comparison scope"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/index.json",
+        "sha256": "2a8c639ddf917e286cc2366ab037db23110c473dda65e3b4d180c3c23f78d122",
+        "ja": "回収設定を固定した本家追試",
+        "en": "Native follow-up with the recovered configuration"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/DECL10/native.log",
+        "sha256": "be711540b7dbe3bd369d3781dea3019766846170ab5463102f837293364c2587",
+        "ja": "本家の観測ログ",
+        "en": "Native observation log"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/README.md",
+        "sha256": "65c452a6bcc264068d85ceebea848418cd353812054bb93d41e978b3d0322037",
+        "ja": "追試の比較範囲と検証手順",
+        "en": "Follow-up comparison scope and verification"
+      }
+    ]
+  },
+  "GLOBAL03": {
+    "source": "evidence/c2-initial-native-configs-196/pilot-native-receipt-readback.json",
+    "source_sha256": "b8e3dcf917c2f4ec3ef3b9d536d61a874bda4f7c6b765668c23413435acf8a98",
+    "cases": [],
+    "ja": "当時の本家起動票と、回収設定を使った公開3.0.0の観測です。",
+    "en": "Original Native launch receipt and a public 3.0.0 run with the recovered configuration.",
+    "scope_records": [
+      {
+        "path": "evidence/c2-initial-native-configs-196/README.md",
+        "sha256": "7bf1ed589a2913a54e2fbdd4d93d7168c4a34e5f37fa6d3c029dc0b4696d66a5",
+        "ja": "設定・入力・比較範囲",
+        "en": "Configuration, input and comparison scope"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/index.json",
+        "sha256": "2a8c639ddf917e286cc2366ab037db23110c473dda65e3b4d180c3c23f78d122",
+        "ja": "回収設定を固定した本家追試",
+        "en": "Native follow-up with the recovered configuration"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/GLOBAL03/native.log",
+        "sha256": "4a300e3ce2a645ebd6322908d4385d98f75eac5aa6c435097f867b48d4a39c2c",
+        "ja": "本家の観測ログ",
+        "en": "Native observation log"
+      },
+      {
+        "path": "evidence/c2-initial-native-configs-196/native-followup/README.md",
+        "sha256": "65c452a6bcc264068d85ceebea848418cd353812054bb93d41e978b3d0322037",
+        "ja": "追試の比較範囲と検証手順",
+        "en": "Follow-up comparison scope and verification"
+      }
+    ]
+  },
+  "TRYJUMPFORM02": {
+    "source": "evidence/tryjumpform-valid-20261113-82/function-end-readback.json",
+    "source_sha256": "82c0f4a551cacca52f38523078ce4ea6739b8aa228185d434301e786ae7d1b99",
+    "cases": [],
+    "ja": "分岐先への到達と、後続処理に進む前のスクリプト終端診断を照合しました。公開3.0.0では診断1行目の名称表記に差があり、開発候補f034では診断2行とも本家と一致しました。",
+    "en": "The target runs before the unexpected-script-end diagnostic. Public 3.0.0 differs in the engine name on the first line. Candidate f034 matches both diagnostic lines."
+  },
+  "RAND_LIVE_PARENT_20261116_EXPR_MAXVALUE": {
+    "source": "evidence/rand-live-original-historical/state-readback.json",
+    "source_sha256": "4558d8b994efbe95ac5fcbb3c97c9fc75427ea5f3b64f865cb2934e146183ce3",
+    "cases": [],
+    "ja": "固定シードと乱数状態625要素の照合",
+    "en": "Fixed seed and 625-slot RNG comparison"
+  },
+  "RAND_LIVE_PARENT_20261116_EXPR_NEGONE": {
+    "source": "evidence/rand-live-original-historical/state-readback.json",
+    "source_sha256": "4558d8b994efbe95ac5fcbb3c97c9fc75427ea5f3b64f865cb2934e146183ce3",
+    "cases": [],
+    "ja": "固定シードと乱数状態625要素の照合",
+    "en": "Fixed seed and 625-slot RNG comparison"
+  },
+  "RAND_LIVE_PARENT_20261116_EXPR_ZERO": {
+    "source": "evidence/rand-live-original-historical/state-readback.json",
+    "source_sha256": "4558d8b994efbe95ac5fcbb3c97c9fc75427ea5f3b64f865cb2934e146183ce3",
+    "cases": [],
+    "ja": "固定シードと乱数状態625要素の照合",
+    "en": "Fixed seed and 625-slot RNG comparison"
+  },
+  "RAND_LIVE_PARENT_20261116_METHOD_MAXVALUE": {
+    "source": "evidence/rand-live-original-historical/state-readback.json",
+    "source_sha256": "4558d8b994efbe95ac5fcbb3c97c9fc75427ea5f3b64f865cb2934e146183ce3",
+    "cases": [],
+    "ja": "固定シードと乱数状態625要素の照合",
+    "en": "Fixed seed and 625-slot RNG comparison"
+  },
+  "RAND_LIVE_PARENT_20261116_METHOD_NEGONE": {
+    "source": "evidence/rand-live-original-historical/state-readback.json",
+    "source_sha256": "4558d8b994efbe95ac5fcbb3c97c9fc75427ea5f3b64f865cb2934e146183ce3",
+    "cases": [],
+    "ja": "固定シードと乱数状態625要素の照合",
+    "en": "Fixed seed and 625-slot RNG comparison"
+  },
+  "RAND_LIVE_PARENT_20261116_METHOD_ZERO": {
+    "source": "evidence/rand-live-original-historical/state-readback.json",
+    "source_sha256": "4558d8b994efbe95ac5fcbb3c97c9fc75427ea5f3b64f865cb2934e146183ce3",
+    "cases": [],
+    "ja": "固定シードと乱数状態625要素の照合",
+    "en": "Fixed seed and 625-slot RNG comparison"
+  },
+  "PERSIST_PROCESS_TWOCHAR_20261115": {
+    "source": "evidence/persistent-roundtrip-historical/source-condition-readback/index.json",
+    "source_sha256": "7a1564941297c34ff2c0b8d0745a1c871513439806b0e555d4e4c0e1d41693a8",
+    "cases": [],
+    "ja": "書き出し・別プロセス読込の初期スロットと観測値",
+    "en": "Writer and fresh reader save-slot transfers and observed values"
+  },
+  "LOADGLOBAL_CORRUPT_TRUNCATION_20261115": {
+    "source": "evidence/persistent-roundtrip-historical/source-condition-readback/index.json",
+    "source_sha256": "7a1564941297c34ff2c0b8d0745a1c871513439806b0e555d4e4c0e1d41693a8",
+    "cases": [],
+    "ja": "正常な原本から破損入力への変更と実行後の変数",
+    "en": "Valid source, exact mutation, and resulting variable values"
+  },
+  "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115": {
+    "source": "evidence/persistent-roundtrip-historical/source-condition-readback/index.json",
+    "source_sha256": "7a1564941297c34ff2c0b8d0745a1c871513439806b0e555d4e4c0e1d41693a8",
+    "cases": [],
+    "ja": "正常な原本から破損入力への変更と実行後の変数",
+    "en": "Valid source, exact mutation, and resulting variable values"
+  },
+  "CLOCKLIVE199_expression_function_GETTIME": {
+    "source": "evidence/clock-convert-original-historical/clock-launch-readback.json",
+    "source_sha256": "9350184bda931b487b0b18735a1ffed70997d05eb9a33b5126c0be09f4982458",
+    "cases": [],
+    "ja": "元の起動票・実時計範囲・照合した値",
+    "en": "Original launch receipts, clock bounds and verified values"
+  },
+  "CLOCKLIVE199_expression_function_GETTIMES": {
+    "source": "evidence/clock-convert-original-historical/clock-launch-readback.json",
+    "source_sha256": "9350184bda931b487b0b18735a1ffed70997d05eb9a33b5126c0be09f4982458",
+    "cases": [],
+    "ja": "元の起動票・実時計範囲・照合した値",
+    "en": "Original launch receipts, clock bounds and verified values"
+  },
+  "CLOCKLIVE199_method_as_command_GETTIMES": {
+    "source": "evidence/clock-convert-original-historical/clock-launch-readback.json",
+    "source_sha256": "9350184bda931b487b0b18735a1ffed70997d05eb9a33b5126c0be09f4982458",
+    "cases": [],
+    "ja": "元の起動票・実時計範囲・照合した値",
+    "en": "Original launch receipts, clock bounds and verified values"
+  },
+  "CLOCKLIVE199_expression_function_GETMILLISECOND": {
+    "source": "evidence/clock-convert-original-historical/clock-launch-readback.json",
+    "source_sha256": "9350184bda931b487b0b18735a1ffed70997d05eb9a33b5126c0be09f4982458",
+    "cases": [],
+    "ja": "元の起動票・実時計範囲・照合した値",
+    "en": "Original launch receipts, clock bounds and verified values"
+  },
+  "CLOCKLIVE199_method_as_command_GETMILLISECOND": {
+    "source": "evidence/clock-convert-original-historical/clock-launch-readback.json",
+    "source_sha256": "9350184bda931b487b0b18735a1ffed70997d05eb9a33b5126c0be09f4982458",
+    "cases": [],
+    "ja": "元の起動票・実時計範囲・照合した値",
+    "en": "Original launch receipts, clock bounds and verified values"
+  },
+  "CLOCKLIVE199_expression_function_GETSECOND": {
+    "source": "evidence/clock-convert-original-historical/clock-launch-readback.json",
+    "source_sha256": "9350184bda931b487b0b18735a1ffed70997d05eb9a33b5126c0be09f4982458",
+    "cases": [],
+    "ja": "元の起動票・実時計範囲・照合した値",
+    "en": "Original launch receipts, clock bounds and verified values"
+  },
+  "CLOCKLIVE199_method_as_command_GETSECOND": {
+    "source": "evidence/clock-convert-original-historical/clock-launch-readback.json",
+    "source_sha256": "9350184bda931b487b0b18735a1ffed70997d05eb9a33b5126c0be09f4982458",
+    "cases": [],
+    "ja": "元の起動票・実時計範囲・照合した値",
+    "en": "Original launch receipts, clock bounds and verified values"
+  },
+  "GETTIME_INTERVAL_SENTINELS_20261114": {
+    "source": "evidence/clock-convert-original-historical/clock-launch-readback.json",
+    "source_sha256": "9350184bda931b487b0b18735a1ffed70997d05eb9a33b5126c0be09f4982458",
+    "cases": [],
+    "ja": "元の起動票・実時計範囲・照合した値",
+    "en": "Original launch receipts, clock bounds and verified values"
+  },
+  "UIQUERY239_no-timeout-zero": {
+    "source": "evidence/input239-current-02/f034/index.json",
+    "source_sha256": "45cbeff7f5268f3c01254f75e5ed864d891142be050fa879df7a6b025961a390",
+    "cases": [],
+    "ja": "本家では保存した無入力区間の後、クリックで再開しました。公開3.0.0と固定候補f034のCLIは12行目で停止しました。",
+    "en": "Saved Native runs resumed after a click following the bounded no-input interval. The public 3.0.0 and pinned f034 CLI runs stopped on line 12.",
+    "scope_records": [
+      {
+        "path": "evidence/input239-current-02/f034/index.json",
+        "sha256": "45cbeff7f5268f3c01254f75e5ed864d891142be050fa879df7a6b025961a390",
+        "ja": "クリック前後とf034の照合記録",
+        "en": "Native click and pinned f034 comparison"
+      },
+      {
+        "path": "evidence/input239-current-02/f034/UIQUERY239_no-timeout-zero/stderr.bin",
+        "sha256": "e2c560736924b676729fb002927c2b2477d0ac9e769863e18ab70a66ac7ddfec",
+        "ja": "f034のCLI診断",
+        "en": "f034 CLI diagnostic"
+      }
+    ]
+  },
+  "UIQUERY239_no-timeout-negative": {
+    "source": "evidence/input239-current-02/f034/index.json",
+    "source_sha256": "45cbeff7f5268f3c01254f75e5ed864d891142be050fa879df7a6b025961a390",
+    "cases": [],
+    "ja": "本家では保存した無入力区間の後、クリックで再開しました。公開3.0.0と固定候補f034のCLIは12行目で停止しました。",
+    "en": "Saved Native runs resumed after a click following the bounded no-input interval. The public 3.0.0 and pinned f034 CLI runs stopped on line 12.",
+    "scope_records": [
+      {
+        "path": "evidence/input239-current-02/f034/index.json",
+        "sha256": "45cbeff7f5268f3c01254f75e5ed864d891142be050fa879df7a6b025961a390",
+        "ja": "クリック前後とf034の照合記録",
+        "en": "Native click and pinned f034 comparison"
+      },
+      {
+        "path": "evidence/input239-current-02/f034/UIQUERY239_no-timeout-negative/stderr.bin",
+        "sha256": "e2c560736924b676729fb002927c2b2477d0ac9e769863e18ab70a66ac7ddfec",
+        "ja": "f034のCLI診断",
+        "en": "f034 CLI diagnostic"
+      }
+    ]
+  },
+  "CHARQUERY226_01": {
+    "source": "evidence/charquery226-01-original-historical/index.json",
+    "source_sha256": "d248b288bbc6cf0e80e27bfb8fd0dc4188390b1b06f3e0fc039e517ae42eb7cf",
+    "cases": [
+      "CHARQUERY226_02",
+      "CHARQUERY226_03",
+      "CHARQUERY226_04",
+      "CHARQUERY226_05",
+      "CHARQUERY226_06",
+      "CHARQUERY226_07",
+      "CHARQUERY226_08",
+      "CHARQUERY226_09",
+      "CHARQUERY226_10",
+      "CHARQUERY226_11"
+    ],
+    "ja": "公開3.0.0の元試行は厳格設定で最初の命令形CHKCHARADATAを読み込み拒否しました。固定pyzの登録と元11行を照合し、両命令形の実行前拒否と照会結果の未観測を確認しました。",
+    "en": "Public 3.0.0 refused the first command-form CHKCHARADATA during strict loading. Registry and source-line evidence covers both command names and all eleven original conditions. The public query results were unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/charquery226-command-registration-20261201/readback.json",
+        "sha256": "4a61eff42ccfe5ec19e73670382acfaf2e5c35b5ed5dc9b5cd00ac2f03045b2b",
+        "ja": "11条件と証拠SHA",
+        "en": "Eleven conditions and evidence hashes"
+      },
+      {
+        "path": "evidence/charquery226-command-registration-20261201/README.md",
+        "sha256": "4f5beb2726e51fe9c1015424aac648a6bf07a4d17c472f1c489ae07e0cf91582",
+        "ja": "命令登録と単独追試（日英）",
+        "en": "Command registration and standalone probe"
+      }
+    ]
+  },
+  "CHARQUERY226_02": {
+    "source": "evidence/charquery226-01-original-historical/index.json",
+    "source_sha256": "d248b288bbc6cf0e80e27bfb8fd0dc4188390b1b06f3e0fc039e517ae42eb7cf",
+    "cases": [
+      "CHARQUERY226_01",
+      "CHARQUERY226_03",
+      "CHARQUERY226_04",
+      "CHARQUERY226_05",
+      "CHARQUERY226_06",
+      "CHARQUERY226_07",
+      "CHARQUERY226_08",
+      "CHARQUERY226_09",
+      "CHARQUERY226_10",
+      "CHARQUERY226_11"
+    ],
+    "ja": "公開3.0.0の元試行は厳格設定で最初の命令形CHKCHARADATAを読み込み拒否しました。固定pyzの登録と元11行を照合し、両命令形の実行前拒否と照会結果の未観測を確認しました。",
+    "en": "Public 3.0.0 refused the first command-form CHKCHARADATA during strict loading. Registry and source-line evidence covers both command names and all eleven original conditions. The public query results were unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/charquery226-command-registration-20261201/readback.json",
+        "sha256": "4a61eff42ccfe5ec19e73670382acfaf2e5c35b5ed5dc9b5cd00ac2f03045b2b",
+        "ja": "11条件と証拠SHA",
+        "en": "Eleven conditions and evidence hashes"
+      },
+      {
+        "path": "evidence/charquery226-command-registration-20261201/README.md",
+        "sha256": "4f5beb2726e51fe9c1015424aac648a6bf07a4d17c472f1c489ae07e0cf91582",
+        "ja": "命令登録と単独追試（日英）",
+        "en": "Command registration and standalone probe"
+      }
+    ]
+  },
+  "CHARQUERY226_03": {
+    "source": "evidence/charquery226-01-original-historical/index.json",
+    "source_sha256": "d248b288bbc6cf0e80e27bfb8fd0dc4188390b1b06f3e0fc039e517ae42eb7cf",
+    "cases": [
+      "CHARQUERY226_01",
+      "CHARQUERY226_02",
+      "CHARQUERY226_04",
+      "CHARQUERY226_05",
+      "CHARQUERY226_06",
+      "CHARQUERY226_07",
+      "CHARQUERY226_08",
+      "CHARQUERY226_09",
+      "CHARQUERY226_10",
+      "CHARQUERY226_11"
+    ],
+    "ja": "公開3.0.0の元試行は厳格設定で最初の命令形CHKCHARADATAを読み込み拒否しました。固定pyzの登録と元11行を照合し、両命令形の実行前拒否と照会結果の未観測を確認しました。",
+    "en": "Public 3.0.0 refused the first command-form CHKCHARADATA during strict loading. Registry and source-line evidence covers both command names and all eleven original conditions. The public query results were unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/charquery226-command-registration-20261201/readback.json",
+        "sha256": "4a61eff42ccfe5ec19e73670382acfaf2e5c35b5ed5dc9b5cd00ac2f03045b2b",
+        "ja": "11条件と証拠SHA",
+        "en": "Eleven conditions and evidence hashes"
+      },
+      {
+        "path": "evidence/charquery226-command-registration-20261201/README.md",
+        "sha256": "4f5beb2726e51fe9c1015424aac648a6bf07a4d17c472f1c489ae07e0cf91582",
+        "ja": "命令登録と単独追試（日英）",
+        "en": "Command registration and standalone probe"
+      }
+    ]
+  },
+  "CHARQUERY226_04": {
+    "source": "evidence/charquery226-01-original-historical/index.json",
+    "source_sha256": "d248b288bbc6cf0e80e27bfb8fd0dc4188390b1b06f3e0fc039e517ae42eb7cf",
+    "cases": [
+      "CHARQUERY226_01",
+      "CHARQUERY226_02",
+      "CHARQUERY226_03",
+      "CHARQUERY226_05",
+      "CHARQUERY226_06",
+      "CHARQUERY226_07",
+      "CHARQUERY226_08",
+      "CHARQUERY226_09",
+      "CHARQUERY226_10",
+      "CHARQUERY226_11"
+    ],
+    "ja": "公開3.0.0の元試行は厳格設定で最初の命令形CHKCHARADATAを読み込み拒否しました。固定pyzの登録と元11行を照合し、両命令形の実行前拒否と照会結果の未観測を確認しました。",
+    "en": "Public 3.0.0 refused the first command-form CHKCHARADATA during strict loading. Registry and source-line evidence covers both command names and all eleven original conditions. The public query results were unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/charquery226-command-registration-20261201/readback.json",
+        "sha256": "4a61eff42ccfe5ec19e73670382acfaf2e5c35b5ed5dc9b5cd00ac2f03045b2b",
+        "ja": "11条件と証拠SHA",
+        "en": "Eleven conditions and evidence hashes"
+      },
+      {
+        "path": "evidence/charquery226-command-registration-20261201/README.md",
+        "sha256": "4f5beb2726e51fe9c1015424aac648a6bf07a4d17c472f1c489ae07e0cf91582",
+        "ja": "命令登録と単独追試（日英）",
+        "en": "Command registration and standalone probe"
+      }
+    ]
+  },
+  "CHARQUERY226_05": {
+    "source": "evidence/charquery226-01-original-historical/index.json",
+    "source_sha256": "d248b288bbc6cf0e80e27bfb8fd0dc4188390b1b06f3e0fc039e517ae42eb7cf",
+    "cases": [
+      "CHARQUERY226_01",
+      "CHARQUERY226_02",
+      "CHARQUERY226_03",
+      "CHARQUERY226_04",
+      "CHARQUERY226_06",
+      "CHARQUERY226_07",
+      "CHARQUERY226_08",
+      "CHARQUERY226_09",
+      "CHARQUERY226_10",
+      "CHARQUERY226_11"
+    ],
+    "ja": "公開3.0.0の元試行は厳格設定で最初の命令形CHKCHARADATAを読み込み拒否しました。固定pyzの登録と元11行を照合し、両命令形の実行前拒否と照会結果の未観測を確認しました。",
+    "en": "Public 3.0.0 refused the first command-form CHKCHARADATA during strict loading. Registry and source-line evidence covers both command names and all eleven original conditions. The public query results were unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/charquery226-command-registration-20261201/readback.json",
+        "sha256": "4a61eff42ccfe5ec19e73670382acfaf2e5c35b5ed5dc9b5cd00ac2f03045b2b",
+        "ja": "11条件と証拠SHA",
+        "en": "Eleven conditions and evidence hashes"
+      },
+      {
+        "path": "evidence/charquery226-command-registration-20261201/README.md",
+        "sha256": "4f5beb2726e51fe9c1015424aac648a6bf07a4d17c472f1c489ae07e0cf91582",
+        "ja": "命令登録と単独追試（日英）",
+        "en": "Command registration and standalone probe"
+      }
+    ]
+  },
+  "CHARQUERY226_06": {
+    "source": "evidence/charquery226-01-original-historical/index.json",
+    "source_sha256": "d248b288bbc6cf0e80e27bfb8fd0dc4188390b1b06f3e0fc039e517ae42eb7cf",
+    "cases": [
+      "CHARQUERY226_01",
+      "CHARQUERY226_02",
+      "CHARQUERY226_03",
+      "CHARQUERY226_04",
+      "CHARQUERY226_05",
+      "CHARQUERY226_07",
+      "CHARQUERY226_08",
+      "CHARQUERY226_09",
+      "CHARQUERY226_10",
+      "CHARQUERY226_11"
+    ],
+    "ja": "公開3.0.0の元試行は厳格設定で最初の命令形CHKCHARADATAを読み込み拒否しました。固定pyzの登録と元11行を照合し、両命令形の実行前拒否と照会結果の未観測を確認しました。",
+    "en": "Public 3.0.0 refused the first command-form CHKCHARADATA during strict loading. Registry and source-line evidence covers both command names and all eleven original conditions. The public query results were unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/charquery226-command-registration-20261201/readback.json",
+        "sha256": "4a61eff42ccfe5ec19e73670382acfaf2e5c35b5ed5dc9b5cd00ac2f03045b2b",
+        "ja": "11条件と証拠SHA",
+        "en": "Eleven conditions and evidence hashes"
+      },
+      {
+        "path": "evidence/charquery226-command-registration-20261201/README.md",
+        "sha256": "4f5beb2726e51fe9c1015424aac648a6bf07a4d17c472f1c489ae07e0cf91582",
+        "ja": "命令登録と単独追試（日英）",
+        "en": "Command registration and standalone probe"
+      }
+    ]
+  },
+  "CHARQUERY226_07": {
+    "source": "evidence/charquery226-01-original-historical/index.json",
+    "source_sha256": "d248b288bbc6cf0e80e27bfb8fd0dc4188390b1b06f3e0fc039e517ae42eb7cf",
+    "cases": [
+      "CHARQUERY226_01",
+      "CHARQUERY226_02",
+      "CHARQUERY226_03",
+      "CHARQUERY226_04",
+      "CHARQUERY226_05",
+      "CHARQUERY226_06",
+      "CHARQUERY226_08",
+      "CHARQUERY226_09",
+      "CHARQUERY226_10",
+      "CHARQUERY226_11"
+    ],
+    "ja": "公開3.0.0の元試行は厳格設定で最初の命令形CHKCHARADATAを読み込み拒否しました。固定pyzの登録と元11行を照合し、両命令形の実行前拒否と照会結果の未観測を確認しました。",
+    "en": "Public 3.0.0 refused the first command-form CHKCHARADATA during strict loading. Registry and source-line evidence covers both command names and all eleven original conditions. The public query results were unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/charquery226-command-registration-20261201/readback.json",
+        "sha256": "4a61eff42ccfe5ec19e73670382acfaf2e5c35b5ed5dc9b5cd00ac2f03045b2b",
+        "ja": "11条件と証拠SHA",
+        "en": "Eleven conditions and evidence hashes"
+      },
+      {
+        "path": "evidence/charquery226-command-registration-20261201/README.md",
+        "sha256": "4f5beb2726e51fe9c1015424aac648a6bf07a4d17c472f1c489ae07e0cf91582",
+        "ja": "命令登録と単独追試（日英）",
+        "en": "Command registration and standalone probe"
+      }
+    ]
+  },
+  "CHARQUERY226_08": {
+    "source": "evidence/charquery226-01-original-historical/index.json",
+    "source_sha256": "d248b288bbc6cf0e80e27bfb8fd0dc4188390b1b06f3e0fc039e517ae42eb7cf",
+    "cases": [
+      "CHARQUERY226_01",
+      "CHARQUERY226_02",
+      "CHARQUERY226_03",
+      "CHARQUERY226_04",
+      "CHARQUERY226_05",
+      "CHARQUERY226_06",
+      "CHARQUERY226_07",
+      "CHARQUERY226_09",
+      "CHARQUERY226_10",
+      "CHARQUERY226_11"
+    ],
+    "ja": "公開3.0.0の元試行は厳格設定で最初の命令形CHKCHARADATAを読み込み拒否しました。固定pyzの登録と元11行を照合し、両命令形の実行前拒否と照会結果の未観測を確認しました。",
+    "en": "Public 3.0.0 refused the first command-form CHKCHARADATA during strict loading. Registry and source-line evidence covers both command names and all eleven original conditions. The public query results were unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/charquery226-command-registration-20261201/readback.json",
+        "sha256": "4a61eff42ccfe5ec19e73670382acfaf2e5c35b5ed5dc9b5cd00ac2f03045b2b",
+        "ja": "11条件と証拠SHA",
+        "en": "Eleven conditions and evidence hashes"
+      },
+      {
+        "path": "evidence/charquery226-command-registration-20261201/README.md",
+        "sha256": "4f5beb2726e51fe9c1015424aac648a6bf07a4d17c472f1c489ae07e0cf91582",
+        "ja": "命令登録と単独追試（日英）",
+        "en": "Command registration and standalone probe"
+      }
+    ]
+  },
+  "CHARQUERY226_09": {
+    "source": "evidence/charquery226-01-original-historical/index.json",
+    "source_sha256": "d248b288bbc6cf0e80e27bfb8fd0dc4188390b1b06f3e0fc039e517ae42eb7cf",
+    "cases": [
+      "CHARQUERY226_01",
+      "CHARQUERY226_02",
+      "CHARQUERY226_03",
+      "CHARQUERY226_04",
+      "CHARQUERY226_05",
+      "CHARQUERY226_06",
+      "CHARQUERY226_07",
+      "CHARQUERY226_08",
+      "CHARQUERY226_10",
+      "CHARQUERY226_11"
+    ],
+    "ja": "公開3.0.0の元試行は厳格設定で最初の命令形CHKCHARADATAを読み込み拒否しました。固定pyzの登録と元11行を照合し、両命令形の実行前拒否と照会結果の未観測を確認しました。",
+    "en": "Public 3.0.0 refused the first command-form CHKCHARADATA during strict loading. Registry and source-line evidence covers both command names and all eleven original conditions. The public query results were unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/charquery226-command-registration-20261201/readback.json",
+        "sha256": "4a61eff42ccfe5ec19e73670382acfaf2e5c35b5ed5dc9b5cd00ac2f03045b2b",
+        "ja": "11条件と証拠SHA",
+        "en": "Eleven conditions and evidence hashes"
+      },
+      {
+        "path": "evidence/charquery226-command-registration-20261201/README.md",
+        "sha256": "4f5beb2726e51fe9c1015424aac648a6bf07a4d17c472f1c489ae07e0cf91582",
+        "ja": "命令登録と単独追試（日英）",
+        "en": "Command registration and standalone probe"
+      }
+    ]
+  },
+  "CHARQUERY226_10": {
+    "source": "evidence/charquery226-01-original-historical/index.json",
+    "source_sha256": "d248b288bbc6cf0e80e27bfb8fd0dc4188390b1b06f3e0fc039e517ae42eb7cf",
+    "cases": [
+      "CHARQUERY226_01",
+      "CHARQUERY226_02",
+      "CHARQUERY226_03",
+      "CHARQUERY226_04",
+      "CHARQUERY226_05",
+      "CHARQUERY226_06",
+      "CHARQUERY226_07",
+      "CHARQUERY226_08",
+      "CHARQUERY226_09",
+      "CHARQUERY226_11"
+    ],
+    "ja": "公開3.0.0の元試行は厳格設定で最初の命令形CHKCHARADATAを読み込み拒否しました。固定pyzの登録と元11行を照合し、両命令形の実行前拒否と照会結果の未観測を確認しました。",
+    "en": "Public 3.0.0 refused the first command-form CHKCHARADATA during strict loading. Registry and source-line evidence covers both command names and all eleven original conditions. The public query results were unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/charquery226-command-registration-20261201/readback.json",
+        "sha256": "4a61eff42ccfe5ec19e73670382acfaf2e5c35b5ed5dc9b5cd00ac2f03045b2b",
+        "ja": "11条件と証拠SHA",
+        "en": "Eleven conditions and evidence hashes"
+      },
+      {
+        "path": "evidence/charquery226-command-registration-20261201/README.md",
+        "sha256": "4f5beb2726e51fe9c1015424aac648a6bf07a4d17c472f1c489ae07e0cf91582",
+        "ja": "命令登録と単独追試（日英）",
+        "en": "Command registration and standalone probe"
+      }
+    ]
+  },
+  "CHARQUERY226_11": {
+    "source": "evidence/charquery226-01-original-historical/index.json",
+    "source_sha256": "d248b288bbc6cf0e80e27bfb8fd0dc4188390b1b06f3e0fc039e517ae42eb7cf",
+    "cases": [
+      "CHARQUERY226_01",
+      "CHARQUERY226_02",
+      "CHARQUERY226_03",
+      "CHARQUERY226_04",
+      "CHARQUERY226_05",
+      "CHARQUERY226_06",
+      "CHARQUERY226_07",
+      "CHARQUERY226_08",
+      "CHARQUERY226_09",
+      "CHARQUERY226_10"
+    ],
+    "ja": "公開3.0.0の元試行は厳格設定で最初の命令形CHKCHARADATAを読み込み拒否しました。固定pyzの登録と元11行を照合し、両命令形の実行前拒否と照会結果の未観測を確認しました。",
+    "en": "Public 3.0.0 refused the first command-form CHKCHARADATA during strict loading. Registry and source-line evidence covers both command names and all eleven original conditions. The public query results were unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/charquery226-command-registration-20261201/readback.json",
+        "sha256": "4a61eff42ccfe5ec19e73670382acfaf2e5c35b5ed5dc9b5cd00ac2f03045b2b",
+        "ja": "11条件と証拠SHA",
+        "en": "Eleven conditions and evidence hashes"
+      },
+      {
+        "path": "evidence/charquery226-command-registration-20261201/README.md",
+        "sha256": "4f5beb2726e51fe9c1015424aac648a6bf07a4d17c472f1c489ae07e0cf91582",
+        "ja": "命令登録と単独追試（日英）",
+        "en": "Command registration and standalone probe"
+      }
+    ]
+  },
+  "GRAPHICS233_gsetpen-expr-positive": {
+    "source": "evidence/graphics-operator-and-regex-replays-current/index.json",
+    "source_sha256": "d0b7af161c2d6cc24bc9a441c0a72cecb352949ad4f79cb43492349c1cee8fd4",
+    "cases": [
+      "GRAPHICS233_gsetpen-expr-arity3",
+      "GRAPHICS233_gsetpen-method-positive",
+      "GRAPHICS233_gsetpen-method-arity3"
+    ],
+    "ja": "元の本家ログ、引数個数の対照、本家ソースと最新CLIの停止を同じ入力条件に対応付けました。ペン設定後は未観測です。",
+    "en": "Retained Native stops, arity controls, the pinned source and new CLI stops are linked to the original input conditions. Post-assignment state is unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/gsetpen-stop-boundary-20261201/readback.json",
+        "sha256": "ac8e2ee2d92fcf86d0a771593aca8ef82614143345bf0adae364bdcf71d1d047",
+        "ja": "4条件の原票とSHA",
+        "en": "Receipts for the four conditions"
+      },
+      {
+        "path": "evidence/gsetpen-stop-boundary-20261201/README.md",
+        "sha256": "de31e8da9c025cba7edca0b83d08b279d8f16520b0aa26cf141314da746b7ed3",
+        "ja": "日英説明と再実行条件",
+        "en": "Bilingual explanation and replay conditions"
+      }
+    ]
+  },
+  "GRAPHICS233_gsetpen-expr-arity3": {
+    "source": "evidence/graphics-operator-and-regex-replays-current/index.json",
+    "source_sha256": "d0b7af161c2d6cc24bc9a441c0a72cecb352949ad4f79cb43492349c1cee8fd4",
+    "cases": [
+      "GRAPHICS233_gsetpen-expr-positive",
+      "GRAPHICS233_gsetpen-method-positive",
+      "GRAPHICS233_gsetpen-method-arity3"
+    ],
+    "ja": "元の本家ログ、引数個数の対照、本家ソースと最新CLIの停止を同じ入力条件に対応付けました。ペン設定後は未観測です。",
+    "en": "Retained Native stops, arity controls, the pinned source and new CLI stops are linked to the original input conditions. Post-assignment state is unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/gsetpen-stop-boundary-20261201/readback.json",
+        "sha256": "ac8e2ee2d92fcf86d0a771593aca8ef82614143345bf0adae364bdcf71d1d047",
+        "ja": "4条件の原票とSHA",
+        "en": "Receipts for the four conditions"
+      },
+      {
+        "path": "evidence/gsetpen-stop-boundary-20261201/README.md",
+        "sha256": "de31e8da9c025cba7edca0b83d08b279d8f16520b0aa26cf141314da746b7ed3",
+        "ja": "日英説明と再実行条件",
+        "en": "Bilingual explanation and replay conditions"
+      }
+    ]
+  },
+  "GRAPHICS233_gsetpen-method-positive": {
+    "source": "evidence/graphics-operator-and-regex-replays-current/index.json",
+    "source_sha256": "d0b7af161c2d6cc24bc9a441c0a72cecb352949ad4f79cb43492349c1cee8fd4",
+    "cases": [
+      "GRAPHICS233_gsetpen-expr-positive",
+      "GRAPHICS233_gsetpen-expr-arity3",
+      "GRAPHICS233_gsetpen-method-arity3"
+    ],
+    "ja": "元の本家ログ、引数個数の対照、本家ソースと最新CLIの停止を同じ入力条件に対応付けました。ペン設定後は未観測です。",
+    "en": "Retained Native stops, arity controls, the pinned source and new CLI stops are linked to the original input conditions. Post-assignment state is unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/gsetpen-stop-boundary-20261201/readback.json",
+        "sha256": "ac8e2ee2d92fcf86d0a771593aca8ef82614143345bf0adae364bdcf71d1d047",
+        "ja": "4条件の原票とSHA",
+        "en": "Receipts for the four conditions"
+      },
+      {
+        "path": "evidence/gsetpen-stop-boundary-20261201/README.md",
+        "sha256": "de31e8da9c025cba7edca0b83d08b279d8f16520b0aa26cf141314da746b7ed3",
+        "ja": "日英説明と再実行条件",
+        "en": "Bilingual explanation and replay conditions"
+      }
+    ]
+  },
+  "GRAPHICS233_gsetpen-method-arity3": {
+    "source": "evidence/graphics-operator-and-regex-replays-current/index.json",
+    "source_sha256": "d0b7af161c2d6cc24bc9a441c0a72cecb352949ad4f79cb43492349c1cee8fd4",
+    "cases": [
+      "GRAPHICS233_gsetpen-expr-positive",
+      "GRAPHICS233_gsetpen-expr-arity3",
+      "GRAPHICS233_gsetpen-method-positive"
+    ],
+    "ja": "元の本家ログ、引数個数の対照、本家ソースと最新CLIの停止を同じ入力条件に対応付けました。ペン設定後は未観測です。",
+    "en": "Retained Native stops, arity controls, the pinned source and new CLI stops are linked to the original input conditions. Post-assignment state is unobserved.",
+    "scope_records": [
+      {
+        "path": "evidence/gsetpen-stop-boundary-20261201/readback.json",
+        "sha256": "ac8e2ee2d92fcf86d0a771593aca8ef82614143345bf0adae364bdcf71d1d047",
+        "ja": "4条件の原票とSHA",
+        "en": "Receipts for the four conditions"
+      },
+      {
+        "path": "evidence/gsetpen-stop-boundary-20261201/README.md",
+        "sha256": "de31e8da9c025cba7edca0b83d08b279d8f16520b0aa26cf141314da746b7ed3",
+        "ja": "日英説明と再実行条件",
+        "en": "Bilingual explanation and replay conditions"
+      }
+    ]
+  }
+}

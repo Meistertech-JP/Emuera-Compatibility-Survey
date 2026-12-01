@@ -1,0 +1,77 @@
+{
+  "case_id": "TRYJUMPLIST01",
+  "targets": [
+    {
+      "kind": "command_or_syntax",
+      "name": "TRYJUMPLIST"
+    },
+    {
+      "kind": "structural_syntax",
+      "name": "TRYJUMPLIST"
+    }
+  ],
+  "scenario_verdict": "different_scoped",
+  "fixture_sha256": "83f2e9f5217ae6b96e2b1f7658cde81566c8a139f9d10c8b412d499898a25d6d",
+  "public_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+  "py_result": {
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "argv": [
+      "python",
+      "-I",
+      "<fixture>/PyEmuera-3.0.0.pyz",
+      "."
+    ],
+    "cwd": "variants/TRYJUMPLISTDBG01",
+    "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "fixture_sha256": "83f2e9f5217ae6b96e2b1f7658cde81566c8a139f9d10c8b412d499898a25d6d",
+    "returncode": 1,
+    "stdout_sha256": "1979a097f412b786bdc6a76e00d8ae20725595ea53588e5c07ea23403de9bbdd",
+    "stderr_sha256": "255ed0d3b4bc1a257cb42106f21986cfc68b6313b0aa5261b7ff238d7603baa1",
+    "stdout_bytes": 36,
+    "stderr_bytes": 164,
+    "stdout": "Now Loading...\r\nBEFORE_TRYJUMPLIST\r\n",
+    "stderr": "ERB/TRYJUMPLISTDBG01.ERB:15: E_UNCALLED: 呼び出されないはずの関数が呼ばれた\r\n  at @SYSTEM_TITLE ERB/TRYJUMPLISTDBG01.ERB:2\r\n  at @GOOD ERB/TRYJUMPLISTDBG01.ERB:15\r\n"
+  },
+  "native_runs": [
+    {
+      "probe": "evidence/tryjumplist-then-defined-confirm-20261113-102/native-cases/TRYJUMPLISTDBG01-05145e4f/probe.json",
+      "probe_sha256": "4c13b6b1a2bf779d805359e8e5cc3f732b336a3528b9ee50b6381ee1d985472b",
+      "console_log": "evidence/tryjumplist-then-defined-confirm-20261113-102/native-run1-console.log",
+      "console_log_sha256": "9f252113b5b54705ff5297d6eed2cb1e26d33723dbd921fee3562dec667671e0",
+      "trace_sequence": [
+        "TRACE_BEFORE_TRYJUMPLIST",
+        "TRACE_GOOD_ENTRY",
+        "TRACE_AFTER_GOOD_PRINT"
+      ],
+      "process_exit_code": 0,
+      "native_artifact_hashes_unchanged": true,
+      "fixture_hashes_unchanged": true
+    },
+    {
+      "probe": "evidence/tryjumplist-then-defined-confirm-20261113-102/native-cases/TRYJUMPLISTDBG01-5e22d29b/probe.json",
+      "probe_sha256": "6ac7afe6554d823884fd774addf3217319d0fe714c2ce59eb8b7480723d61195",
+      "console_log": "evidence/tryjumplist-then-defined-confirm-20261113-102/native-run2-console.log",
+      "console_log_sha256": "9f252113b5b54705ff5297d6eed2cb1e26d33723dbd921fee3562dec667671e0",
+      "trace_sequence": [
+        "TRACE_BEFORE_TRYJUMPLIST",
+        "TRACE_GOOD_ENTRY",
+        "TRACE_AFTER_GOOD_PRINT"
+      ],
+      "process_exit_code": 0,
+      "native_artifact_hashes_unchanged": true,
+      "fixture_hashes_unchanged": true
+    }
+  ],
+  "native_input": "@DEBUG only, sent to isolated Native input surface",
+  "py_ordered_stdout_markers": [
+    "BEFORE_TRYJUMPLIST"
+  ],
+  "py_error": "E_UNCALLED at @GOOD first source line; GOOD_BODY and after-list marker not reached",
+  "likely_static_cause": "Native marks TRYJUMPLIST as call-form use. PyEmuera runtime dispatch handles TRYJUMPLIST, but static uncalled reachability does not expand FUNC members of family=structural/try_list before applying its E_UNCALLED entry guard. This source-level explanation is consistent with the observed diagnostic.",
+  "limitations": [
+    "first missing candidate then one defined candidate only",
+    "no all-missing or multiple-valid target case",
+    "no args, dynamic target names, or nested lists",
+    "FUNC/ENDFUNC not independently exhaustive"
+  ]
+}

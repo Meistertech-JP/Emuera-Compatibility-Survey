@@ -1,0 +1,2308 @@
+{
+  "scope": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.",
+  "base_survey_sha256": "3034410b71565dcc2bef1ad15ddc644c9ff341d67fd1b2ff379b7e237b53ef6f",
+  "cases": {
+    "OPDEC_20261115_dec-double-post": {
+      "family": "decrement",
+      "historical_verdict": "different_scoped",
+      "filename": "REVIEW.ERB",
+      "target_line": 18,
+      "original_inputs": {
+        "ERB/REVIEW.ERB": "4c945adda11917eb4a4bf9d2873a64d64f4398ee0dd190f1a972af98316879b3",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-double-post/ERB/REVIEW.ERB",
+          "label": "ERB/REVIEW.ERB",
+          "sha256": "b06301721737b07cf09d4028c9616d93398f0839a95e27b86cc275bbabbcd0ac",
+          "size": 637
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-double-post/ERB/REVIEW.ERH",
+          "label": "ERB/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+          "size": 29
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-double-post/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-double-post/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "db880e3ad34bbbbee12a110f1c1cc1ab6537947272e7cd94720a524c83a2a19d",
+          "size": 510
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-double-post/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "f39ed94f355c5eb94b13234ae2baa4ed42a75202b0c3f22faf25278ad231da16",
+          "size": 108
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-double-post/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "f29b417f5804262bfd81fa76d44c5129072af89ba8d173273780d6d4077da3b5",
+          "size": 126
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-double-post/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "659aa82ef0a7b370acdaa2caded12b3cc2324e6584ef93903c02d66ba7557bf7",
+          "size": 123
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-double-post/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "f29b417f5804262bfd81fa76d44c5129072af89ba8d173273780d6d4077da3b5",
+          "size": 126
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 32,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-double-post/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 32,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-double-post/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 32,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-double-post/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=32 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=32 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=32 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+    },
+    "OPDEC_20261115_dec-nonlvalue": {
+      "family": "decrement",
+      "historical_verdict": "different_scoped",
+      "filename": "REVIEW.ERB",
+      "target_line": 18,
+      "original_inputs": {
+        "ERB/REVIEW.ERB": "e42ac5f8f3a38700344831e405401938d74d1c1fbb2a7f52bb17877af660a845",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-nonlvalue/ERB/REVIEW.ERB",
+          "label": "ERB/REVIEW.ERB",
+          "sha256": "7c68afec272b691a03b4aaba5d82c4b4ec047277502e6729a2b5c2bc0d0b4531",
+          "size": 629
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-nonlvalue/ERB/REVIEW.ERH",
+          "label": "ERB/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+          "size": 29
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-nonlvalue/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-nonlvalue/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "7ce74e409a35e26654e1aada4061c32219c6dde133b9e0a19399787482a88713",
+          "size": 512
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-nonlvalue/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "3be773a3b5cc37e2484f329f4066c62571be79533975ec839f35ad99d63519d2",
+          "size": 110
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-nonlvalue/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "674f5185e6493e22747b12578d7f6dbbea02efdda4bd64d712a170ca5f8fd5c6",
+          "size": 121
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-nonlvalue/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "dab4a81ee9b34d08cf317b75df50d359359becf9e40e940d2ae0f326825f8195",
+          "size": 138
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-nonlvalue/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "674f5185e6493e22747b12578d7f6dbbea02efdda4bd64d712a170ca5f8fd5c6",
+          "size": 121
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 27,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-nonlvalue/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 27,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-nonlvalue/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 27,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-nonlvalue/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=27 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=27 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=27 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+    },
+    "OPDEC_20261115_dec-post-nonlvalue": {
+      "family": "decrement",
+      "historical_verdict": "different_scoped",
+      "filename": "REVIEW.ERB",
+      "target_line": 18,
+      "original_inputs": {
+        "ERB/REVIEW.ERB": "08663c5c0b159b6da9752cf3e4034e604e2c680a9384f3471cd706c3fba1a069",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-nonlvalue/ERB/REVIEW.ERB",
+          "label": "ERB/REVIEW.ERB",
+          "sha256": "fcba543523a62b630331248267636fae63b4aa7e41301267ea544e1a34bb187f",
+          "size": 645
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-nonlvalue/ERB/REVIEW.ERH",
+          "label": "ERB/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+          "size": 29
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-nonlvalue/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-nonlvalue/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "c5d9f841fc5a5e5917bcd3bd469586e5be88117f5c26c0f712b8e312be03816b",
+          "size": 528
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-nonlvalue/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "3be773a3b5cc37e2484f329f4066c62571be79533975ec839f35ad99d63519d2",
+          "size": 110
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-nonlvalue/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "319b3e535670513337e14f05c905ed3e14ed1bd29351a6a69551d289684e8484",
+          "size": 129
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-nonlvalue/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "dab4a81ee9b34d08cf317b75df50d359359becf9e40e940d2ae0f326825f8195",
+          "size": 138
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-nonlvalue/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "319b3e535670513337e14f05c905ed3e14ed1bd29351a6a69551d289684e8484",
+          "size": 129
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 35,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-post-nonlvalue/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 35,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-post-nonlvalue/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 35,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-post-nonlvalue/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=35 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=35 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=35 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+    },
+    "OPDEC_20261115_dec-pre-and-post": {
+      "family": "decrement",
+      "historical_verdict": "different_scoped",
+      "filename": "REVIEW.ERB",
+      "target_line": 18,
+      "original_inputs": {
+        "ERB/REVIEW.ERB": "f00ddc178ddfb538b25a1b5a3b12ffe90c47fc6df27d40e3b6055a14973628d1",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/ERB/REVIEW.ERB",
+          "label": "ERB/REVIEW.ERB",
+          "sha256": "b60859ca89a72501549ff5cae2659c57e8e74417617e927087fa00a7b16acef3",
+          "size": 639
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/ERB/REVIEW.ERH",
+          "label": "ERB/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+          "size": 29
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "fdafdf59210c403d96224594d445472a38f004370737fa9d001d03b06c129542",
+          "size": 546
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "3be773a3b5cc37e2484f329f4066c62571be79533975ec839f35ad99d63519d2",
+          "size": 110
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "8b7a7ccca0376c4085ad9b6cde98d4259d090a2a5526a596c5b720b90057976e",
+          "size": 127
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "23061078b6c8af36f0ba8f4e68a6c52973362ff9711034b66159f9ff92bbc839",
+          "size": 177
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "8b7a7ccca0376c4085ad9b6cde98d4259d090a2a5526a596c5b720b90057976e",
+          "size": 127
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 33,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 33,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 33,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=33 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=33 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=33 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+    },
+    "OPDEC_20261115_dec-stmt-tail": {
+      "family": "decrement",
+      "historical_verdict": "different_scoped",
+      "filename": "REVIEW.ERB",
+      "target_line": 18,
+      "original_inputs": {
+        "ERB/REVIEW.ERB": "3098cdeb0079aace7c6d3820a9f649d42ce125198d63d74c94eb9f5e57eb3da0",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-tail/ERB/REVIEW.ERB",
+          "label": "ERB/REVIEW.ERB",
+          "sha256": "32913375bbc0aa29facab162cc4728d60b9abc3d44e25c6a7b369d0c43fbec03",
+          "size": 625
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-tail/ERB/REVIEW.ERH",
+          "label": "ERB/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+          "size": 29
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-tail/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-tail/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "8044724757b7ebdb9d6dcc9951fe50e8832c683bd50e6d54d85af39702318fa6",
+          "size": 496
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-tail/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "b013566cf27aca9a2040599c700226c56045112db5288496f4a6368a692ab5c7",
+          "size": 69
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-tail/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "size": 16
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-tail/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "6e4b73c87c77f541f7411997867382eb588930c2060853df055d771bd701ae70",
+          "size": 117
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-tail/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "33997b476f9a75995221b5176f3d1ab547039e6b4c840523ac6a68761bf1b51a",
+          "size": 121
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 27,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-tail/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": null,
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-tail/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 27,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-tail/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=27 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.0.0\nObserver not reached in this engine.\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=27 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+    },
+    "OPDEC_20261115_dec-post-readonly": {
+      "family": "decrement",
+      "historical_verdict": "different_scoped",
+      "filename": "REVIEW.ERB",
+      "target_line": 18,
+      "original_inputs": {
+        "ERB/REVIEW.ERB": "6ffe29aa398c68db6b8772d68c60af662f8025ceeeca49760cffd6ab3ec6f308",
+        "ERB/REVIEW.ERH": "a6256c0fa106838651fd76cf92a159745f6ba38317b969440fd212604552c4df",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-readonly/ERB/REVIEW.ERB",
+          "label": "ERB/REVIEW.ERB",
+          "sha256": "fef87145059a109f8ce698c8a2ce366f9a424c37d109e8695f5615f1ae29878b",
+          "size": 645
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-readonly/ERB/REVIEW.ERH",
+          "label": "ERB/REVIEW.ERH",
+          "sha256": "a6256c0fa106838651fd76cf92a159745f6ba38317b969440fd212604552c4df",
+          "size": 51
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-readonly/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-readonly/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "aa87ff3ebf81eff46f24114314f1988bb3ce776b5efdcd50e6fa8cd29600ea8c",
+          "size": 538
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-readonly/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "ef827c0ff5fbafbe4b218b4dc2b856b68ea1adeb188681fa86a17a3e42f1bed5",
+          "size": 91
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-readonly/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "4e49db0f17d45f5c77384381ba31feb72264d9bd505127600dc6aa26dca713c9",
+          "size": 128
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-readonly/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "b5786aac0681129969f0b397473e92244702f33849a2c93e9c272b79cf1769bf",
+          "size": 149
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-readonly/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "4e49db0f17d45f5c77384381ba31feb72264d9bd505127600dc6aa26dca713c9",
+          "size": 128
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 34,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-post-readonly/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 34,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-post-readonly/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 34,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-post-readonly/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=34 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=34 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=34 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+    },
+    "OPDEC_20261115_dec-post-string-type": {
+      "family": "decrement",
+      "historical_verdict": "different_scoped",
+      "filename": "REVIEW.ERB",
+      "target_line": 18,
+      "original_inputs": {
+        "ERB/REVIEW.ERB": "0b226cda69a5ca7f2e777de0d29cfafe454d3a61c13b35d7534f5898e0d31337",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-string-type/ERB/REVIEW.ERB",
+          "label": "ERB/REVIEW.ERB",
+          "sha256": "bb7b9d96ed5abeba9aa00be264739d86e6304e67875f7214c8512ea211b03c08",
+          "size": 650
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-string-type/ERB/REVIEW.ERH",
+          "label": "ERB/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+          "size": 29
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-string-type/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-string-type/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "f765c07e5b7fb955ed1a1d2c62e0236f9de9a9d0f5f713f802600567773bc414",
+          "size": 538
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-string-type/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "ce0224ef1a3dcf2786a59d257e8d5ac51d95fe5b99496bc78d6890012469c00a",
+          "size": 109
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-string-type/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "45b741096f0e79eb33d69606aba8f9fc4ede986a64bfcb7416c155fb7e5cb0db",
+          "size": 131
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-string-type/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "ff5c22b0f2552e04a6bf81a486896ee19c639190d29488cce5c62ac1e1f78fa4",
+          "size": 131
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-post-string-type/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "45b741096f0e79eb33d69606aba8f9fc4ede986a64bfcb7416c155fb7e5cb0db",
+          "size": 131
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 37,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-post-string-type/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 37,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-post-string-type/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 37,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-post-string-type/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=37 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=37 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=37 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+    },
+    "OPDEC_20261115_dec-readonly": {
+      "family": "decrement",
+      "historical_verdict": "different_scoped",
+      "filename": "REVIEW.ERB",
+      "target_line": 18,
+      "original_inputs": {
+        "ERB/REVIEW.ERB": "8d1122558900388fcfc602aa825f209038f86d47bd2e340137164a4b234406c8",
+        "ERB/REVIEW.ERH": "a6256c0fa106838651fd76cf92a159745f6ba38317b969440fd212604552c4df",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-readonly/ERB/REVIEW.ERB",
+          "label": "ERB/REVIEW.ERB",
+          "sha256": "5c1ea6c3571ea35da44f813357118cfe841593e6b045170db1f84e00e55c7163",
+          "size": 629
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-readonly/ERB/REVIEW.ERH",
+          "label": "ERB/REVIEW.ERH",
+          "sha256": "a6256c0fa106838651fd76cf92a159745f6ba38317b969440fd212604552c4df",
+          "size": 51
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-readonly/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-readonly/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "c616f4d114dc638a56abe0b88d3ddd58d81f68c1ae527ff60cfcb532754ba14c",
+          "size": 522
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-readonly/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "ef827c0ff5fbafbe4b218b4dc2b856b68ea1adeb188681fa86a17a3e42f1bed5",
+          "size": 91
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-readonly/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "f3c1265cb52070b560985c19d52558ef7c57df2bffcce51a202a466f635d5bf3",
+          "size": 120
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-readonly/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "b5786aac0681129969f0b397473e92244702f33849a2c93e9c272b79cf1769bf",
+          "size": 149
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-readonly/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "f3c1265cb52070b560985c19d52558ef7c57df2bffcce51a202a466f635d5bf3",
+          "size": 120
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 26,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-readonly/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 26,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-readonly/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 26,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-readonly/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=26 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=26 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=26 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+    },
+    "OPDEC_20261115_dec-stmt-readonly": {
+      "family": "decrement",
+      "historical_verdict": "different_scoped",
+      "filename": "REVIEW.ERB",
+      "target_line": 18,
+      "original_inputs": {
+        "ERB/REVIEW.ERB": "b56ec1580daebab3cc6d7e6c3e5171865a180205c7079d3094d4d6ded38bc2e6",
+        "ERB/REVIEW.ERH": "a6256c0fa106838651fd76cf92a159745f6ba38317b969440fd212604552c4df",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-readonly/ERB/REVIEW.ERB",
+          "label": "ERB/REVIEW.ERB",
+          "sha256": "d2b07c1019d181ae27a60c158fd48afc499237f475c0deb434b0e79e597b4099",
+          "size": 637
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-readonly/ERB/REVIEW.ERH",
+          "label": "ERB/REVIEW.ERH",
+          "sha256": "a6256c0fa106838651fd76cf92a159745f6ba38317b969440fd212604552c4df",
+          "size": 51
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-readonly/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-readonly/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "67d3cd6c66f9ff24e88c3dd41c8f5ae58ddf811bd5bf04cbf8e11db2d87ced5c",
+          "size": 532
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-readonly/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "ef827c0ff5fbafbe4b218b4dc2b856b68ea1adeb188681fa86a17a3e42f1bed5",
+          "size": 91
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-readonly/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "ef21268c3fc61a653ea119fdd0041e2b9ee6e1613ba6de5b5be7c36956419b45",
+          "size": 125
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-readonly/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "87ad7484005152d912eef00e2c1212e47b2e38ef77384cdd0c03ec78c5750062",
+          "size": 155
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-readonly/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "ef21268c3fc61a653ea119fdd0041e2b9ee6e1613ba6de5b5be7c36956419b45",
+          "size": 125
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 31,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-readonly/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 31,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-readonly/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 31,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-stmt-readonly/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=31 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=31 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=31 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+    },
+    "OPDEC_20261115_dec-string-type": {
+      "family": "decrement",
+      "historical_verdict": "different_scoped",
+      "filename": "REVIEW.ERB",
+      "target_line": 18,
+      "original_inputs": {
+        "ERB/REVIEW.ERB": "e10b418cb309f1869e6d824d1530267521d740290cb1b20924fcb5521c82bc05",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-string-type/ERB/REVIEW.ERB",
+          "label": "ERB/REVIEW.ERB",
+          "sha256": "d30d05042a08f65f942f0a5463a580e4369f0697531774a071a6d832c420698f",
+          "size": 640
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-string-type/ERB/REVIEW.ERH",
+          "label": "ERB/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+          "size": 29
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-string-type/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-string-type/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "7c34b33c3635f01ac1c91e980bdb817ed627999a442f345476c2113dc2367f94",
+          "size": 524
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-string-type/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "ce0224ef1a3dcf2786a59d257e8d5ac51d95fe5b99496bc78d6890012469c00a",
+          "size": 109
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-string-type/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "c2a2c6b18f0765cf4bab96a030f23bfba0ef2024df52d46fa806a6f1a39e399a",
+          "size": 126
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-string-type/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "e4d5e6f39543e569879392938f8c201d5f8905e98fb89238636e1ad790d184a6",
+          "size": 125
+        },
+        {
+          "path": "evidence/final-guard-readback/OPDEC_20261115_dec-string-type/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "c2a2c6b18f0765cf4bab96a030f23bfba0ef2024df52d46fa806a6f1a39e399a",
+          "size": 126
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 32,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-string-type/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 32,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-string-type/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 32,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/OPDEC_20261115_dec-string-type/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=32 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=32 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=32 FIND=0 POP=0 STATE=A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+    },
+    "ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115": {
+      "family": "aggregate",
+      "historical_verdict": "different_scoped",
+      "filename": "SEARCHBOUND01.ERB",
+      "target_line": 22,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/SEARCHBOUND01.ERB": "0bfd61816a382aefc9d146e6a3fc93e261f1157f82af0bdb55acc5a357b6ea76"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/ERB/ARRAYMSORT176.ERH",
+          "label": "ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/ERB/SEARCHBOUND01.ERB",
+          "label": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "383bd6edef5907fe7e99bdd787292daea47e8cf7a107bb05789ba7dc27579df1",
+          "size": 876
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "88324c1ecbb08a8488f299b1e2b387c93c6dc67f58dd7bf5f1d1bfce18cf4392",
+          "size": 812
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "79ecd089e3a57ca0f8c26a32369926ae18129885eef3cde534ce66398c09bd16",
+          "size": 219
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "f638677d7f027fd6d92b9189045a10db69c4a08ee29460fac56f3da46ce024f3",
+          "size": 231
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "df22f6dd7ba11d9dd7dde9c68a184c0049b6f9694623d2a26250d72ba96b6a21",
+          "size": 254
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "f638677d7f027fd6d92b9189045a10db69c4a08ee29460fac56f3da46ce024f3",
+          "size": 231
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 64,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 64,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 64,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=64 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=64 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=64 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9"
+    },
+    "ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115": {
+      "family": "aggregate",
+      "historical_verdict": "different_scoped",
+      "filename": "SEARCHBOUND01.ERB",
+      "target_line": 22,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/SEARCHBOUND01.ERB": "9ae210b6f21598ff160a07632434f98476eb6612a457c6e3e840d584962b46f5"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/ERB/ARRAYMSORT176.ERH",
+          "label": "ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/ERB/SEARCHBOUND01.ERB",
+          "label": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "a319b918d1c25f301ebd46b712c7647cb6372de980fcbec622ec716ebba93aa8",
+          "size": 889
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "41e8f6069bc8da4b27971e713cba6422ada1efde5ea7571ac5eb4dc6bf1112c2",
+          "size": 828
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "40f0dd10c8dc0659ade2f1678e2f443b01e8612d8b282ca7c68cbca247c117e5",
+          "size": 220
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "a27ed95f095aeb3a22c6ea219b5228b0885eaf73d1e5791d78cb4ed16d1667ce",
+          "size": 234
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "ae08fa720ee83c033ed56e943fff55f451336b8cf1416e7ef99158f510497d20",
+          "size": 255
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "a27ed95f095aeb3a22c6ea219b5228b0885eaf73d1e5791d78cb4ed16d1667ce",
+          "size": 234
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 67,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 67,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 67,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=67 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=67 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=67 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9"
+    },
+    "ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115": {
+      "family": "aggregate",
+      "historical_verdict": "different_scoped",
+      "filename": "SEARCHBOUND01.ERB",
+      "target_line": 22,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/SEARCHBOUND01.ERB": "21b42329e563b9f871cdbe3e77485aebf2c391ec83181c5a50d8243b349aeff7"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/ERB/ARRAYMSORT176.ERH",
+          "label": "ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/ERB/SEARCHBOUND01.ERB",
+          "label": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "919b680908377b974106943f21d28bee196ca7bcef1a5b67e21854019a60c8e8",
+          "size": 876
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "0588f7dd5785eec790144719a3a95ff5aac8bb272b263769801351ecd6bd9ed2",
+          "size": 812
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "2958dacc9ecafff4ba7792091ec84bc7d220fec99cd662dd73309c3b77c3efaa",
+          "size": 219
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "2973444d5799760332f6baecb94b987bf339603b895f48bf5c886de86e1d25b5",
+          "size": 231
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "ad130a9bc4cd8532aefcf840c9cfa36e976d38dc0fd8e4a02755464821bf903a",
+          "size": 254
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "2973444d5799760332f6baecb94b987bf339603b895f48bf5c886de86e1d25b5",
+          "size": 231
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 64,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 64,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 64,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=64 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=64 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=64 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9"
+    },
+    "ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115": {
+      "family": "aggregate",
+      "historical_verdict": "different_scoped",
+      "filename": "SEARCHBOUND01.ERB",
+      "target_line": 22,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/SEARCHBOUND01.ERB": "8db56f44f11040db8512124ac96a0ce112665fd783174b328e37e4e19c47bcce"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/ERB/ARRAYMSORT176.ERH",
+          "label": "ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/ERB/SEARCHBOUND01.ERB",
+          "label": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "de51657d82218d95823dc7cb6d52b3389d768259dc3b27d19a8f164041cc7cac",
+          "size": 889
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "1ae1918480a9db18e65dcc39c373defd05f8e673eac979793e80613f2f35c2bd",
+          "size": 828
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "4119aca088bac36d49333d4387b210e7c075dbbd8c3ac779c97752458532c0b8",
+          "size": 220
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "a7eafbc0535993684ce4c97df36758fd457b41d902ddad6d3518da2b58702dc7",
+          "size": 234
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "a21d9703c0688801c7a65cf36ebdf4067fee9b8607e45287b0d19de41cf40a54",
+          "size": 255
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "a7eafbc0535993684ce4c97df36758fd457b41d902ddad6d3518da2b58702dc7",
+          "size": 234
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 67,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 67,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 67,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=67 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=67 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=67 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9"
+    },
+    "ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115": {
+      "family": "aggregate",
+      "historical_verdict": "different_scoped",
+      "filename": "SEARCHBOUND01.ERB",
+      "target_line": 22,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/SEARCHBOUND01.ERB": "05ec84ec762667264c605255fb64202322b9474e09114ea7c73d1b7cb073087f"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/ERB/ARRAYMSORT176.ERH",
+          "label": "ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/ERB/SEARCHBOUND01.ERB",
+          "label": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "1ff5ae92f3691205e0cc25634dbcf2628d7b84840d961876ea4b13d946895431",
+          "size": 876
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "c2a92a1b5dfa3b92d52d4284c8ce294fbf975b3c830163b9e64f80c730cf587f",
+          "size": 812
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "107394ed5ad9d6052894d9ad1cc064d10986b7b7c90e2fa9fb1a028be29013f2",
+          "size": 219
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "21df3fde99f5bd7f7149128188e1d54af835146382a6151c9747308a502ceba1",
+          "size": 231
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "73ffa7289bb96741236e2514db4022f0d8b05df5d8004111e8466509ea0ff9e3",
+          "size": 254
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "21df3fde99f5bd7f7149128188e1d54af835146382a6151c9747308a502ceba1",
+          "size": 231
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 64,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 64,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 64,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=64 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=64 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=64 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9"
+    },
+    "ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115": {
+      "family": "aggregate",
+      "historical_verdict": "different_scoped",
+      "filename": "SEARCHBOUND01.ERB",
+      "target_line": 22,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/SEARCHBOUND01.ERB": "247608813ddef0dcf9dee321cee6a7470d51418899a2b144639b4242b8306ed8"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/ERB/ARRAYMSORT176.ERH",
+          "label": "ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/ERB/SEARCHBOUND01.ERB",
+          "label": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "a65328304717e6255784837d30edaf3569aecd4b58c7ae7427d8423268aa0b0b",
+          "size": 889
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "db31798b9703bb8c1611f2a635f3a57c5b2b934c9d34e10204b2f8946a462956",
+          "size": 828
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "17c631a2ed0b20438a19a314ff5e1ee7a0a0aa65cf769b4b2b8bfaffbe22136b",
+          "size": 220
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "9abbfdb86236fb18fae32527abdf51226f87f37c3ffa735db1fadbbdb8f517c8",
+          "size": 234
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "311917e353692384f1112386adcf74525b956c4a09009237194b3c51d82ac980",
+          "size": 255
+        },
+        {
+          "path": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "9abbfdb86236fb18fae32527abdf51226f87f37c3ffa735db1fadbbdb8f517c8",
+          "size": 234
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 67,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 67,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 67,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=67 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=67 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=67 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9"
+    },
+    "AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116": {
+      "family": "aggregate",
+      "historical_verdict": "different_scoped",
+      "filename": "CASE.ERB",
+      "target_line": 25,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/CASE.ERB": "aa53e74fa21962c4b9133e98d734ede3ebea8f4143e2fb0f471d5f473085a7a2",
+        "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116/ERB/ARRAYMSORT176.ERH",
+          "label": "ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116/ERB/CASE.ERB",
+          "label": "ERB/CASE.ERB",
+          "sha256": "6c4b3729b56d2b3bef322cc64f971a01597b4bd9016b6c5f161695a0b78db3f4",
+          "size": 1118
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116/ERB/ENDPOINT_READBACK.ERH",
+          "label": "ERB/ENDPOINT_READBACK.ERH",
+          "sha256": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412",
+          "size": 68
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "02d7f8924a13c549bb67ac084afbeb1995e667fb33c9c06b9dd2cc603cbd8f15",
+          "size": 772
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "139a850867c7c59d9541afc2182cc11dc607811c3d13ed2085bf2268a58c098c",
+          "size": 202
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "8a135ba0e838afa281c7fdaebb6c9ca1aeade7efe78ae1612899fa5683344032",
+          "size": 272
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "38681ada3264c7f74218f3a64222cf3b9038c770eae57c2637fdd3d93700d32b",
+          "size": 237
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "8a135ba0e838afa281c7fdaebb6c9ca1aeade7efe78ae1612899fa5683344032",
+          "size": 272
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 104,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 104,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 104,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=104 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=104 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=104 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9"
+    },
+    "AGGMETHOD_SUMARRAY_END_OVERRUN_20261116": {
+      "family": "aggregate",
+      "historical_verdict": "different_scoped",
+      "filename": "CASE.ERB",
+      "target_line": 25,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/CASE.ERB": "b3f67b177746f8658813e496219d28bf4f9fae05ac4a051e4b9d2b3d3543a8f0",
+        "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_END_OVERRUN_20261116/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_END_OVERRUN_20261116/ERB/ARRAYMSORT176.ERH",
+          "label": "ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_END_OVERRUN_20261116/ERB/CASE.ERB",
+          "label": "ERB/CASE.ERB",
+          "sha256": "d468190ad2aa147af2bdbb42a4ee448b396ae17a5c744a3b13bc3bc619deddb2",
+          "size": 1105
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_END_OVERRUN_20261116/ERB/ENDPOINT_READBACK.ERH",
+          "label": "ERB/ENDPOINT_READBACK.ERH",
+          "sha256": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412",
+          "size": 68
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_END_OVERRUN_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "1a94c77bbbfd9518746333dbe0163d04969328f66d0efe3b684a1534313acd41",
+          "size": 762
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_END_OVERRUN_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "b0ac81bb7a82c02407356e9cfea6e78c69121464b19bc675a9fafaba462fcf54",
+          "size": 201
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_END_OVERRUN_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "3b7b26ad39a099846b8e51212ca1813f1add580665cc8aa1f70b41c8e615bcc5",
+          "size": 269
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_END_OVERRUN_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "71dca175fb7db9732f09f8d50131dbf5536c97330e959e212f82be901963da9a",
+          "size": 236
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_END_OVERRUN_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "3b7b26ad39a099846b8e51212ca1813f1add580665cc8aa1f70b41c8e615bcc5",
+          "size": 269
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 101,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_END_OVERRUN_20261116/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 101,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_END_OVERRUN_20261116/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 101,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_SUMARRAY_END_OVERRUN_20261116/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=101 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=101 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=101 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9"
+    },
+    "AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116": {
+      "family": "aggregate",
+      "historical_verdict": "different_scoped",
+      "filename": "CASE.ERB",
+      "target_line": 25,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/CASE.ERB": "0172cecb1c092078e316a52c86b3a17db204237e6d323a0c9c1671aceacb0eba",
+        "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116/ERB/ARRAYMSORT176.ERH",
+          "label": "ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116/ERB/CASE.ERB",
+          "label": "ERB/CASE.ERB",
+          "sha256": "cfed66d5f98fe8e19c3fa7f8603ebc2096d14014c736ddb1f0b8c825f1ebfb17",
+          "size": 1118
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116/ERB/ENDPOINT_READBACK.ERH",
+          "label": "ERB/ENDPOINT_READBACK.ERH",
+          "sha256": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412",
+          "size": 68
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "9ba9a5329bb8c8fb82bbb576229e367d2370229fc288543992153f9c5444eb95",
+          "size": 772
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "55db35a0eff4a32933443c2cb70c15e5f93dd1aeb04eb30b957fa7ffa146314e",
+          "size": 202
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "0f888509bd9f82b14d5852cba0d05059166624f650d3bdca6e818cd65285c4af",
+          "size": 272
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "2be1ffa9a8f19d11005db20546c419e0f7785e8b73a573789248f2a36d90b7ad",
+          "size": 237
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "0f888509bd9f82b14d5852cba0d05059166624f650d3bdca6e818cd65285c4af",
+          "size": 272
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 104,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 104,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 104,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=104 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=104 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=104 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9"
+    },
+    "AGGMETHOD_MAXARRAY_END_OVERRUN_20261116": {
+      "family": "aggregate",
+      "historical_verdict": "different_scoped",
+      "filename": "CASE.ERB",
+      "target_line": 25,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/CASE.ERB": "def5704bb5ebb9eb1b6385b8f5c826f418787e70dbf43a054c32d9297745664b",
+        "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_END_OVERRUN_20261116/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_END_OVERRUN_20261116/ERB/ARRAYMSORT176.ERH",
+          "label": "ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_END_OVERRUN_20261116/ERB/CASE.ERB",
+          "label": "ERB/CASE.ERB",
+          "sha256": "0d7d2315eebca01a73622c8ff8b914cec045c9678242d457ee01a3710aec0497",
+          "size": 1105
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_END_OVERRUN_20261116/ERB/ENDPOINT_READBACK.ERH",
+          "label": "ERB/ENDPOINT_READBACK.ERH",
+          "sha256": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412",
+          "size": 68
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_END_OVERRUN_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "5acaf20d44e7fc6dba0485d735a7d9398f3ba05a2fbff8b9065683e148decd77",
+          "size": 762
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_END_OVERRUN_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "19d20760dad1f5ece28c8c7db1017c1466a7e8477d90edc6ae05c006723225ce",
+          "size": 201
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_END_OVERRUN_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "c20a5db2de1abfce2d4cbf94564297f65a38b96ee1bf79b829df20623290be47",
+          "size": 269
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_END_OVERRUN_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "ee44ced92d828511bbb02b0c1372cd855f3a558da19cb17f79249039729d1e35",
+          "size": 236
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_END_OVERRUN_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "c20a5db2de1abfce2d4cbf94564297f65a38b96ee1bf79b829df20623290be47",
+          "size": 269
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 101,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_END_OVERRUN_20261116/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 101,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_END_OVERRUN_20261116/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 101,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_MAXARRAY_END_OVERRUN_20261116/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=101 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=101 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=101 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9"
+    },
+    "AGGMETHOD_MINARRAY_NEGATIVE_START_20261116": {
+      "family": "aggregate",
+      "historical_verdict": "different_scoped",
+      "filename": "CASE.ERB",
+      "target_line": 25,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/CASE.ERB": "1bd0e1fbfaf7a06ec481c9df77b879a341b281f496626096051faf5e694f62c1",
+        "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_NEGATIVE_START_20261116/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_NEGATIVE_START_20261116/ERB/ARRAYMSORT176.ERH",
+          "label": "ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_NEGATIVE_START_20261116/ERB/CASE.ERB",
+          "label": "ERB/CASE.ERB",
+          "sha256": "4b40c86d3c43e51682b880a5b2ef61cca6fc9fe2b64aa9f00a8986611af45f04",
+          "size": 1118
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_NEGATIVE_START_20261116/ERB/ENDPOINT_READBACK.ERH",
+          "label": "ERB/ENDPOINT_READBACK.ERH",
+          "sha256": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412",
+          "size": 68
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_NEGATIVE_START_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "05858cd6b46016a374e7a3ebc1dc71d4079b53c9251094a5194eae7c234f13d9",
+          "size": 772
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_NEGATIVE_START_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "a2bae426bed88eac68fa3f495c77e471d768ba4e6d64f956df88de49c7c996a8",
+          "size": 202
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_NEGATIVE_START_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "0ddb69097cc18427dd020145b6d038829e423a4cac44e39607844762808874ae",
+          "size": 272
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_NEGATIVE_START_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "e25d0fa12762fb16b1205eea5201714a6591dbfcee9363e69a4fafc32caa22a2",
+          "size": 237
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_NEGATIVE_START_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "0ddb69097cc18427dd020145b6d038829e423a4cac44e39607844762808874ae",
+          "size": 272
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 104,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_NEGATIVE_START_20261116/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 104,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_NEGATIVE_START_20261116/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 104,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_NEGATIVE_START_20261116/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=104 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=104 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=104 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9"
+    },
+    "AGGMETHOD_MINARRAY_END_OVERRUN_20261116": {
+      "family": "aggregate",
+      "historical_verdict": "different_scoped",
+      "filename": "CASE.ERB",
+      "target_line": 25,
+      "original_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/CASE.ERB": "0595d0f69845b73d441aa4a92af38a5aa018726b6137d35b2c0e3941cbeecb7f",
+        "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+      },
+      "files": [
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/ERB/ARRAYMSORT176.ERH",
+          "label": "ERB/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "size": 89
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/ERB/CASE.ERB",
+          "label": "ERB/CASE.ERB",
+          "sha256": "54db571afd92a4ce6ad8537b8ba244b3ecf20ebf56b32339ed9e2d52a415d0b2",
+          "size": 1105
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/ERB/ENDPOINT_READBACK.ERH",
+          "label": "ERB/ENDPOINT_READBACK.ERH",
+          "sha256": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412",
+          "size": 68
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "64abf08cc3ecd562a62a4f724b2ce008a000983e1771a6b700a729d84189f7d3",
+          "size": 762
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "fd1e8e9749f7377b8437b60d83d3715d0e012b54734e744896c3d47083e46f6d",
+          "size": 201
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "09ce55ea91abb54d9cee5e5715e54a7aed5e622b0e7d245d1427a94d75e8550a",
+          "size": 269
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "4e422a6ad93a8ea11cd109a2d2b00f325b303f3b84e419c57ab72240815bfc7b",
+          "size": 236
+        },
+        {
+          "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "09ce55ea91abb54d9cee5e5715e54a7aed5e622b0e7d245d1427a94d75e8550a",
+          "size": 269
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 101,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 101,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "history_length": 101,
+            "history_find": 0,
+            "pending_length": 0,
+            "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+          },
+          "continued": false,
+          "output": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "停止する元の処理の直前で状態を採取。停止後の内部状態は観測範囲外。旧判定は維持。\nThe derived probe samples state before the original failing operation. Internal state after the stop is outside scope.\n\nEmuera1824+v24\nGUARD121 LC=1 LEN=101 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.0.0\nGUARD121 LC=1 LEN=101 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9\n\nPyEmuera 3.1.0.dev1\nGUARD121 LC=1 LEN=101 FIND=0 POP=0 STATE=0,0,3,0,777,SENTINEL,5,2,8,9"
+    }
+  }
+}

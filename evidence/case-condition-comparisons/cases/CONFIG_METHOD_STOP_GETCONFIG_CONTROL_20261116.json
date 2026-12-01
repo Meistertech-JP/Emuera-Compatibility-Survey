@@ -1,0 +1,87 @@
+{
+  "case_id": "CONFIG_METHOD_STOP_GETCONFIG_CONTROL_20261116",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "emuera.config": {
+        "path": "evidence/config-stopped-state-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "ERB/CONTROL.ERB": {
+        "path": "evidence/config-stopped-state-historical/inputs/55cc745ed6b9240797f356d69f714cf13106ae64cfcfc996104d299ab6d43911/CONTROL.ERB",
+        "sha256": "55cc745ed6b9240797f356d69f714cf13106ae64cfcfc996104d299ab6d43911"
+      }
+    },
+    "archived_outputs": {
+      "native-registered-stop.json": {
+        "path": "evidence/config-stopped-state-historical/CONFIG_METHOD_STOP_GETCONFIG_CONTROL_20261116/native-registered-stop.json",
+        "sha256": "611881aad996f10195216cbc51ac08967f98efcba6f6736604938dc1ef6b552e",
+        "encoding": "utf-8"
+      },
+      "pyemuera-debugger-stop.json": {
+        "path": "evidence/config-stopped-state-historical/CONFIG_METHOD_STOP_GETCONFIG_CONTROL_20261116/pyemuera-debugger-stop.json",
+        "sha256": "22ecfcc7c537204712d00ecc4d1ecd36162b80cb1a8285f7a0263a463501e06c",
+        "encoding": "utf-8"
+      }
+    },
+    "native_selected_slots": {
+      "RESULT:0": 3,
+      "RESULT:1": 861116,
+      "RESULTS:0": "KEEP"
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:25:33.386748+00:00",
+        "finished_utc": "2026-11-28T21:25:33.740347+00:00",
+        "observer_exit_code": 0,
+        "advisories": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "outcome": "quit",
+        "fault": null,
+        "selected_slots": {
+          "RESULT:0": 3,
+          "RESULT:1": 861116,
+          "RESULTS:0": "KEEP"
+        },
+        "streams": {
+          "state_observer": {
+            "path": "evidence/case-condition-comparisons/streams/0c2fc3a36b31b8ef379a4b75490bf2d3b44db762c5d5217d43ba7380d7069660.bin",
+            "sha256": "0c2fc3a36b31b8ef379a4b75490bf2d3b44db762c5d5217d43ba7380d7069660",
+            "size": 258
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:25:33.741345+00:00",
+        "finished_utc": "2026-11-28T21:25:34.156906+00:00",
+        "observer_exit_code": 0,
+        "advisories": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "outcome": "quit",
+        "fault": null,
+        "selected_slots": {
+          "RESULT:0": 3,
+          "RESULT:1": 861116,
+          "RESULTS:0": "KEEP"
+        },
+        "streams": {
+          "state_observer": {
+            "path": "evidence/case-condition-comparisons/streams/0c2fc3a36b31b8ef379a4b75490bf2d3b44db762c5d5217d43ba7380d7069660.bin",
+            "sha256": "0c2fc3a36b31b8ef379a4b75490bf2d3b44db762c5d5217d43ba7380d7069660",
+            "size": 258
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false,
+    "scope": "Three selected slots only. Native reference is the frozen registered observation, not the original debugger snapshots. The CLI process exit and unprinted VM state are not compared."
+  }
+}

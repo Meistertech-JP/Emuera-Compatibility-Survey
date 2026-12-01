@@ -1,0 +1,57 @@
+{
+  "case_id": "CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "blocked",
+    "observations": [
+      {
+        "source_pointer": "/followup/CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116",
+        "value": {
+          "scope_ja": "元試行は中断。以下は別の有効な後続ケース。基数1では本家と固定候補は第2引数だけを評価して9行目で停止。公開3.0.0は両引数を評価。",
+          "scope_en": "The original trial was blocked. The separate successor observed the following. For radix 1, Native and the pinned build evaluated argument 2 only and stopped at line 9. Public 3.0.0 evaluated both.",
+          "receipt_sha256": "f9dd354ecc1abe587c9d07674039230cae05763452c29b39712d399adcd6b47a",
+          "observation": {
+            "successor": "CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116",
+            "run_id": "v166-20261129-successors-01",
+            "pins": {
+              "survey": "d42032dd504083bb67c3003fd6df0762af2b5226f9d8097d866b4052477cc2fb",
+              "baseline": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+              "candidate": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05"
+            },
+            "historical_parent": "CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116",
+            "runs": {
+              "baseline": {
+                "exit": 1,
+                "stdout_sha256": "f75c27b7a23bf69433e7ed3de06c31d4012c1f7f2eeae7fb6e004df4e4124017",
+                "stderr_sha256": "74e1d82d9197d6edad60507c61f6470f78850a396333578b199d8a9751f49536",
+                "arg_markers": [
+                  "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+                  "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]"
+                ],
+                "stop_line": 9,
+                "archived_stream_match": [
+                  true,
+                  true
+                ]
+              },
+              "candidate": {
+                "exit": 1,
+                "stdout_sha256": "da80b2164c8776c81974db6e6ca1d1c3f326f3bda1e8c0c62a2a54617d158b52",
+                "stderr_sha256": "ea697428ab3b4f3ea500933d55a7aa9806e04fedf8537c14aca937461f2a1f8c",
+                "arg_markers": [
+                  "ARG2 COUNT=1 ORDER=2 INT=777 STR=[SENTINEL]"
+                ],
+                "stop_line": 9,
+                "archived_stream_match": [
+                  false,
+                  false
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

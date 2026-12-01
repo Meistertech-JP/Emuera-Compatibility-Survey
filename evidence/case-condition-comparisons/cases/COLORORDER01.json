@@ -1,0 +1,146 @@
+{
+  "case_id": "COLORORDER01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "flags": [
+      "-X",
+      "utf8"
+    ],
+    "options": [
+      ".",
+      "--layout",
+      "raw",
+      "--encoding",
+      "auto"
+    ]
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_files": [
+      {
+        "path": "evidence/priority-order-inputs-172/COLORORDER01/ERB/COLORORDER01.ERB",
+        "sha256": "d71c0d09ffe0f851c2637d8ad4d33451475d94ca38c00f58d5125d0d1578d842",
+        "bytes": 144,
+        "label": "ERB/COLORORDER01.ERB"
+      },
+      {
+        "path": "evidence/priority-182-readback-20261120/original-outputs/O0147.log",
+        "sha256": "e500ce835ebb60e273b7e10762b8abb9caaeb984ae11435a5f3be96d005246e1",
+        "bytes": 378,
+        "label": "Native archived display history"
+      },
+      {
+        "path": "evidence/expression-boundary-original-historical/COLORORDER02/stdout.bin",
+        "sha256": "d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2",
+        "bytes": 36,
+        "label": "PyEmuera 3.0.0 stdout"
+      },
+      {
+        "path": "evidence/arithmetic-diagnostics-20261124/DIVMIN01_DIAGNOSTIC/public-stdout.txt",
+        "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+        "bytes": 24,
+        "label": "PyEmuera replay 806a53a8 stdout"
+      },
+      {
+        "path": "evidence/priority-182-readback-20261120/original-outputs/O0184.bin",
+        "sha256": "a96d82c22f516381aedb040b992fe7523a91193eef08fb82b4875949297815c1",
+        "bytes": 109,
+        "label": "PyEmuera 3.0.0 stderr"
+      },
+      {
+        "path": "evidence/priority42-raw-recovered/streams/dd224ba6cbc81c279cd62d17eac5cfdb4089be199c5e6eb3e9cefa965c1862f0.bin",
+        "sha256": "dd224ba6cbc81c279cd62d17eac5cfdb4089be199c5e6eb3e9cefa965c1862f0",
+        "bytes": 124,
+        "label": "PyEmuera replay 806a53a8 stderr"
+      }
+    ],
+    "inputs": {
+      "native": {
+        "ERB/COLORORDER01.ERB": {
+          "path": "evidence/priority-order-inputs-172/COLORORDER01/ERB/COLORORDER01.ERB",
+          "sha256": "d71c0d09ffe0f851c2637d8ad4d33451475d94ca38c00f58d5125d0d1578d842",
+          "bytes": 144,
+          "label": "ERB/COLORORDER01.ERB"
+        },
+        "emuera.config": {
+          "root": "repo",
+          "path": "harness/fixtures/emuera.config",
+          "size": 2164,
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "cli": {
+        "ERB/COLORORDER01.ERB": {
+          "path": "evidence/priority-order-inputs-172/COLORORDER01/ERB/COLORORDER01.ERB",
+          "sha256": "d71c0d09ffe0f851c2637d8ad4d33451475d94ca38c00f58d5125d0d1578d842",
+          "bytes": 144,
+          "label": "ERB/COLORORDER01.ERB"
+        }
+      }
+    },
+    "saved_comparison": {
+      "case_kind": "runtime_diagnostic",
+      "native_prefix": [
+        "Now Loading...",
+        "BEFORE"
+      ],
+      "native_error_file": "COLORORDER01.ERB",
+      "native_error_line": 3,
+      "native_diagnostic_body": "第１引数が0から255の範囲外です",
+      "candidate_error_code": "E_ARGUMENT"
+    },
+    "candidate_comparison": {
+      "case_kind": "runtime_diagnostic",
+      "native_prefix": [
+        "Now Loading...",
+        "BEFORE"
+      ],
+      "native_error_file": "COLORORDER01.ERB",
+      "native_error_line": 3,
+      "native_diagnostic_body": "第１引数が0から255の範囲外です",
+      "candidate_error_code": "E_ARGUMENT"
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "stdin_hex": "",
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2.bin",
+            "sha256": "d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/a96d82c22f516381aedb040b992fe7523a91193eef08fb82b4875949297815c1.bin",
+            "sha256": "a96d82c22f516381aedb040b992fe7523a91193eef08fb82b4875949297815c1"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "stdin_hex": "300a",
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/dd224ba6cbc81c279cd62d17eac5cfdb4089be199c5e6eb3e9cefa965c1862f0.bin",
+            "sha256": "dd224ba6cbc81c279cd62d17eac5cfdb4089be199c5e6eb3e9cefa965c1862f0"
+          }
+        }
+      }
+    },
+    "native_natural_exit": "unobserved",
+    "replay_condition_differences": {
+      "stdin_hex": {
+        "public": "",
+        "candidate": "300a"
+      }
+    },
+    "replay_condition_note": "以下の起動条件の差を保持しています。比較は保存記録と対応した停止までの範囲です。 / The engine-specific launch conditions are preserved below. The comparison is scoped to the recorded stopping boundary."
+  }
+}

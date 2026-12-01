@@ -1,0 +1,121 @@
+{
+  "case_id": "HTMLBUFFER219_GUARD_html_negative",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "fixture_index": "evidence/htmlbuffer219-rule-o01-original-historical/index.json",
+    "inputs": [
+      {
+        "path": "evidence/htmlbuffer219-rule-o01-original-historical/inputs/html_negative/SEARCHBOUND01.ERB",
+        "sha256": "22907e6acefeede31dbe14519c94c24b0970b833c957958496fedc888200389b",
+        "size": 356,
+        "role": "exact historical fixture input",
+        "destination": "ERB/SEARCHBOUND01.ERB"
+      },
+      {
+        "path": "evidence/htmlbuffer219-rule-o01-original-historical/inputs/html_negative/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "exact historical fixture input",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/htmlbuffer219-rule-o01-original-historical/outputs/html_negative/native-01/emuera.log",
+          "sha256": "7bec986c5e4e4a2b7452c3d5cf91ca73b47d527dcba1a90bad2fb0bddab89291",
+          "size": 424,
+          "role": "original Native OUTPUTLOG"
+        },
+        {
+          "path": "evidence/htmlbuffer219-rule-o01-original-historical/outputs/html_negative/native-02/emuera.log",
+          "sha256": "7bec986c5e4e4a2b7452c3d5cf91ca73b47d527dcba1a90bad2fb0bddab89291",
+          "size": 424,
+          "role": "original Native OUTPUTLOG"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/htmlbuffer219-rule-o01-original-historical/outputs/html_negative/py/verified.stdout.bin",
+          "sha256": "3eb3a2230fb5a0aa640f5cfa687690168bec527d7526f0c4dc53abe02576efe0",
+          "size": 40,
+          "role": "original PyEmuera verified.stdout.bin"
+        },
+        {
+          "path": "evidence/htmlbuffer219-rule-o01-original-historical/outputs/html_negative/py/verified.stderr.bin",
+          "sha256": "156562694c31f11f43ea600ba1733c7c130ae2730152755b520d9110bec159e1",
+          "size": 127,
+          "role": "original PyEmuera verified.stderr.bin"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T20:58:20.498889+00:00",
+        "finished_utc": "2026-11-28T20:58:20.919502+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3eb3a2230fb5a0aa640f5cfa687690168bec527d7526f0c4dc53abe02576efe0.bin",
+            "sha256": "3eb3a2230fb5a0aa640f5cfa687690168bec527d7526f0c4dc53abe02576efe0",
+            "size": 40
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/156562694c31f11f43ea600ba1733c7c130ae2730152755b520d9110bec159e1.bin",
+            "sha256": "156562694c31f11f43ea600ba1733c7c130ae2730152755b520d9110bec159e1",
+            "size": 127
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T20:58:20.919502+00:00",
+        "finished_utc": "2026-11-28T20:58:21.378678+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3eb3a2230fb5a0aa640f5cfa687690168bec527d7526f0c4dc53abe02576efe0.bin",
+            "sha256": "3eb3a2230fb5a0aa640f5cfa687690168bec527d7526f0c4dc53abe02576efe0",
+            "size": 40
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b919e7d27a12fdf4325a63b3e22ec63ade9e320458da025d97687df9f15af873.bin",
+            "sha256": "b919e7d27a12fdf4325a63b3e22ec63ade9e320458da025d97687df9f15af873",
+            "size": 106
+          }
+        }
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "Now Loading...",
+          "BEGIN219_html_negative"
+        ],
+        "stop_line": 6,
+        "diagnostic": "ERB/SEARCHBOUND01.ERB:6: E_ARGUMENT: HTML_GETPRINTEDSTR index must be nonnegative",
+        "scope": "Dynamic html_negative: both enter fixture and stop at line6. Negative index stop matches; Japanese Native and English public error bodies differ."
+      },
+      "candidate": {
+        "selected": [
+          "Now Loading...",
+          "BEGIN219_html_negative"
+        ],
+        "stop_line": 6,
+        "diagnostic": "ERB/SEARCHBOUND01.ERB:6: E_ARGUMENT: 引数を0未満にできません",
+        "scope": "Dynamic html_negative: both enter fixture and stop at line6. Negative index stop matches; Japanese Native and English public error bodies differ."
+      }
+    }
+  }
+}

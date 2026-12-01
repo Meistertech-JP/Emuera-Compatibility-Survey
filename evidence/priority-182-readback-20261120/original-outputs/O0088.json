@@ -1,0 +1,79 @@
+{
+  "case_id": "FUNCTION_TO_FUNCTIONS_CONFLICT",
+  "targets": [
+    {
+      "kind": "declaration",
+      "name": "#FUNCTION"
+    },
+    {
+      "kind": "declaration",
+      "name": "#FUNCTIONS"
+    }
+  ],
+  "condition": "FUNCTION_TO_FUNCTIONS_CONFLICT",
+  "verdict": "different_scoped",
+  "configuration": {
+    "same_config_for_all_engines": true,
+    "compatibility_error_line": "YES",
+    "config_sha256": "ef034f63a782c8dd7464a4c8a6f2e1cb2971e0e48357f4b10665d5de5b18e052"
+  },
+  "fixture": {
+    "path": "FUNCTION_TO_FUNCTIONS_CONFLICT/fixture.ERB",
+    "sha256": "af74395a912d61766a57ca1e992a1a96ecf6b1159d203ce2e7325951dc1d1b8e",
+    "encoding": "UTF-8 with BOM, CRLF"
+  },
+  "native": {
+    "executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "runs": [
+      {
+        "name": "native-compat-01",
+        "log_path": "FUNCTION_TO_FUNCTIONS_CONFLICT/native-compat-01/emuera.log",
+        "log_sha256": "057f0253cb011430b005dbcd781836fdb01f1e1e4df3cd378b193514fa13c1ef",
+        "process_created": true,
+        "process_exited_after_5s": false,
+        "cleanup_terminate_ok": true,
+        "synthetic_keyboard_events_sent": false
+      },
+      {
+        "name": "native-compat-02",
+        "log_path": "FUNCTION_TO_FUNCTIONS_CONFLICT/native-compat-02/emuera.log",
+        "log_sha256": "057f0253cb011430b005dbcd781836fdb01f1e1e4df3cd378b193514fa13c1ef",
+        "process_created": true,
+        "process_exited_after_5s": false,
+        "cleanup_terminate_ok": true,
+        "synthetic_keyboard_events_sent": false
+      }
+    ],
+    "repeat_log_bytes_equal": true,
+    "log_lines": [
+      "Now Loading...",
+      "警告Lv2:SEARCHBOUND01.ERB:10行目:関数FCONFLICTにはすでに#FUNCTIONが宣言されています",
+      "#FUNCTIONS",
+      "BEFORE_F_CONFLICT",
+      "RET=23",
+      "AFTER_F_CONFLICT"
+    ]
+  },
+  "public_pyz": {
+    "sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "returncode": 1,
+    "input_hashes_unchanged": true,
+    "log_path": null,
+    "log_sha256": null,
+    "log_lines": [],
+    "stdout_sha256": "cd42ce62163478fbcc8c4dd8a2676810b3600759a78ceff7e380ef6430e122d0",
+    "stderr_sha256": "749a6dbb30752debae8b2efbc9bbbab7f7a5c1143666e2d4d9094668a9c98ab7",
+    "stderr_lines": [
+      "ERB/SEARCHBOUND01.ERB:3: E_TYPE: {}の中の式が数式ではありません",
+      "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3"
+    ]
+  },
+  "finding": "Native warns that #FUNCTION already exists, ignores conflicting #FUNCTIONS and returns numeric 23; public treats the function as nonnumeric and stops at expression line 3.",
+  "limitations": [
+    "Two Native runs and one public-pyz run per condition; Native did not exit naturally within the five-second runner interval and was terminated by its isolated runner.",
+    "No screenshots or GUI-pixel equivalence claimed.",
+    "Only the named fixture and specific output, warning, return, and stop location are compared."
+  ],
+  "product_or_public_artifacts_modified": false
+}

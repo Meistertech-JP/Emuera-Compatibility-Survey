@@ -1,0 +1,112 @@
+{
+  "case_id": "DECL28",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      ".",
+      "--no-wait",
+      "--save-format",
+      "emuera-binary"
+    ],
+    "stdin_hex": "",
+    "comparison_source_survey_sha256": "a1339305bd32f95166d3eec14fe218d91ba427004bd8c2826fca2b44560e3c61"
+  },
+  "observations": {
+    "archived_inputs": {
+      "ERB/DECL28.ERB": {
+        "path": "evidence/declaration28-original-historical/inputs/83ffa7d077fe87daf70e742f670393a1846dbbb3932e51c57e9eeb58649827cb/DECL28.ERB",
+        "sha256": "83ffa7d077fe87daf70e742f670393a1846dbbb3932e51c57e9eeb58649827cb"
+      },
+      "ERB/DECL28.ERH": {
+        "path": "evidence/declaration28-original-historical/inputs/d728135dcaf84ad4b4810b5c4d22124e447abdcfbe8318d59991e0fa1f7b0143/DECL28.ERH",
+        "sha256": "d728135dcaf84ad4b4810b5c4d22124e447abdcfbe8318d59991e0fa1f7b0143"
+      },
+      "csv/_fixed.config": {
+        "path": "evidence/declaration28-original-historical/inputs/7ce7722a509fc16c0ca5407823dedf87e4bab6766e69303ba40715141dbb246a/_fixed.config",
+        "sha256": "7ce7722a509fc16c0ca5407823dedf87e4bab6766e69303ba40715141dbb246a"
+      }
+    },
+    "archived_outputs": {
+      "native-crop.bmp": {
+        "path": "evidence/declaration28-original-historical/DECL28_DIAGNOSTICS/native-crop.bmp",
+        "sha256": "b426e3ae76eb07d9478e1aaa8d2160607d9afcfe61decf76f6737d14abb2d868",
+        "encoding": null
+      },
+      "stdout.bin": {
+        "path": "evidence/declaration28-original-historical/DECL28_DIAGNOSTICS/stdout.bin",
+        "sha256": "12c305043a0aabc92e6c2368dd3bf59398f7d654cfe0ba38f88e4dbec1c757e9",
+        "encoding": "utf-8"
+      },
+      "stderr.bin": {
+        "path": "evidence/declaration28-original-historical/DECL28_DIAGNOSTICS/stderr.bin",
+        "sha256": "ded906d56c42791794b7423059723034956ba3587574b402209f73dce31c2b85",
+        "encoding": "utf-8"
+      }
+    },
+    "native_lines": [
+      "Now Loading...",
+      "AFTER=31,HELLO,0",
+      "DONE"
+    ],
+    "native_natural_exit_observed": false,
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "native_config_archived_sha256": "4f877dba992a92386d87b8bf99224400b3f40288bf995455b94b9a805b1c2542",
+    "native_config_bytes_recovered_here": false,
+    "historical_verdict": "matched_scoped",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "selected_lines": [
+          "Now Loading...",
+          "AFTER=31,HELLO,0",
+          "DONE"
+        ],
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/12c305043a0aabc92e6c2368dd3bf59398f7d654cfe0ba38f88e4dbec1c757e9.bin",
+            "sha256": "12c305043a0aabc92e6c2368dd3bf59398f7d654cfe0ba38f88e4dbec1c757e9",
+            "size": 40
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ded906d56c42791794b7423059723034956ba3587574b402209f73dce31c2b85.bin",
+            "sha256": "ded906d56c42791794b7423059723034956ba3587574b402209f73dce31c2b85",
+            "size": 141
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "selected_lines": [
+          "Now Loading...",
+          "AFTER=31,HELLO,0",
+          "DONE"
+        ],
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/12c305043a0aabc92e6c2368dd3bf59398f7d654cfe0ba38f88e4dbec1c757e9.bin",
+            "sha256": "12c305043a0aabc92e6c2368dd3bf59398f7d654cfe0ba38f88e4dbec1c757e9",
+            "size": 40
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      }
+    },
+    "scope": "The saved Native crop and both CLI replays show the same values after binary save/load in one execution and reach DONE. No separate-process or cross-engine load was exercised."
+  }
+}

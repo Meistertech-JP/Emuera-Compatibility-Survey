@@ -1,0 +1,157 @@
+{
+  "case_id": "STRUCTURAL_FINITE_20261116_SIF_NORMAL",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_NORMAL/MAIN.ERB",
+        "sha256": "703efcc4ea5cf20dd1d2b2194d32212a01c66a0831898d982645c4f024dc531b",
+        "size": 608,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_NORMAL/native-01/ERB/MAIN.ERB",
+        "role": "original_erb"
+      },
+      "emuera.config": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_NORMAL/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_NORMAL/native-01/emuera.config",
+        "role": "original_settings"
+      }
+    },
+    "archived_outputs": {
+      "historical_native_log": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_NORMAL/native-01.log",
+        "sha256": "a8ab2186c5d6b62e614f0464898e2d3f5d7ce6af0d502b98a77f673a87cf15d1",
+        "size": 388,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_NORMAL/native-01/emuera.log",
+        "role": "historical_native_log",
+        "engine": "Emuera"
+      },
+      "historical_py_stdout": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_NORMAL/historical-py-stdout.bin",
+        "sha256": "f36ce1a76149026b4b206d9ab48a7495ed573d3643d35cf7e607eab23cb3a09a",
+        "size": 251,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_NORMAL/public-01/stdout.bin",
+        "role": "historical_py_stdout",
+        "engine": "PyEmuera"
+      },
+      "historical_py_stderr": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_NORMAL/historical-py-stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "size": 110,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_NORMAL/public-01/stderr.bin",
+        "role": "historical_py_stderr",
+        "engine": "PyEmuera"
+      }
+    },
+    "native_lines": [
+      "Now Loading...",
+      "BEGIN SIF_NORMAL",
+      "BEFORE_FALSE",
+      "FALSE_AFTER A0=10 E=0 F=0",
+      "BEFORE_TRUE",
+      "TRUE_HELPER E=1 F=1",
+      "TRUE_AFTER A0=17 E=1 F=1",
+      "GUARD R0=777 R1=778 S0=[KEEP] F9=861116",
+      "DONE SIF_NORMAL"
+    ],
+    "native_stop": null,
+    "native_warnings": [],
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "selected_lines": [
+          "Now Loading...",
+          "BEGIN SIF_NORMAL",
+          "BEFORE_FALSE",
+          "FALSE_AFTER A0=10 E=0 F=0",
+          "BEFORE_TRUE",
+          "TRUE_HELPER E=1 F=1",
+          "TRUE_AFTER A0=17 E=1 F=1",
+          "GUARD R0=777 R1=778 S0=[KEEP] F9=861116",
+          "DONE SIF_NORMAL"
+        ],
+        "recorded_stop": null,
+        "warning_fixture_lines": [],
+        "diagnostic": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "matches_native_selected_boundary": true,
+        "archived_streams_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/f36ce1a76149026b4b206d9ab48a7495ed573d3643d35cf7e607eab23cb3a09a.bin",
+            "size": 251,
+            "sha256": "f36ce1a76149026b4b206d9ab48a7495ed573d3643d35cf7e607eab23cb3a09a"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/a8ab2186c5d6b62e614f0464898e2d3f5d7ce6af0d502b98a77f673a87cf15d1.bin",
+            "size": 388,
+            "sha256": "a8ab2186c5d6b62e614f0464898e2d3f5d7ce6af0d502b98a77f673a87cf15d1"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "selected_lines": [
+          "Now Loading...",
+          "BEGIN SIF_NORMAL",
+          "BEFORE_FALSE",
+          "FALSE_AFTER A0=10 E=0 F=0",
+          "BEFORE_TRUE",
+          "TRUE_HELPER E=1 F=1",
+          "TRUE_AFTER A0=17 E=1 F=1",
+          "GUARD R0=777 R1=778 S0=[KEEP] F9=861116",
+          "DONE SIF_NORMAL"
+        ],
+        "recorded_stop": null,
+        "warning_fixture_lines": [],
+        "diagnostic": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "matches_native_selected_boundary": true,
+        "archived_streams_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/f36ce1a76149026b4b206d9ab48a7495ed573d3643d35cf7e607eab23cb3a09a.bin",
+            "size": 251,
+            "sha256": "f36ce1a76149026b4b206d9ab48a7495ed573d3643d35cf7e607eab23cb3a09a"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/a8ab2186c5d6b62e614f0464898e2d3f5d7ce6af0d502b98a77f673a87cf15d1.bin",
+            "size": 388,
+            "sha256": "a8ab2186c5d6b62e614f0464898e2d3f5d7ce6af0d502b98a77f673a87cf15d1"
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false,
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Compare the selected before/after markers, semantic checkpoints and fixture stop line. For assignment warnings compare both source locations. Host warnings and diagnostic text remain recorded."
+  }
+}

@@ -1,0 +1,500 @@
+{
+  "schema": "scalar-historical-and-public-pyz-replay-v1",
+  "scope": "Six historical Native and PyEmuera log pairs and exact inputs. New replay uses the public 3.0.0 pyz only.",
+  "cases": {
+    "COLORNAMEBASE01": {
+      "historical_verdict": "matched_scoped",
+      "inputs": [
+        {
+          "file": "assets/COLORNAMEBASE01/COLORNAMEBASE01.ERB",
+          "sha256": "0030319c5223db33ac58f796664811bc35033bfe40184bfff091c71eb7e0a9be",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "assets/config/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "historical engine config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "outputs/COLORNAMEBASE01/Emuera/emuera.log",
+            "sha256": "38c9c74729332c8b950cf9046fe99886bd984a7e94bfad0851433fc4e3cba1ee",
+            "role": "observed Emuera engine stream"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "outputs/COLORNAMEBASE01/PyEmuera/emuera.log",
+            "sha256": "38c9c74729332c8b950cf9046fe99886bd984a7e94bfad0851433fc4e3cba1ee",
+            "role": "observed PyEmuera engine stream"
+          }
+        ]
+      },
+      "expression": "COLOR_FROMNAME(\"Red\")",
+      "observed_result": "16711680",
+      "source_receipts": {
+        "comparison": {
+          "file": "COMPARISON.json",
+          "sha256": "1571788e3c017df6fff1b7814d490b9b41acb73d6473989702ef13e2cd487d67",
+          "pointer": "/cases/0",
+          "registered_source": true
+        },
+        "native": {
+          "file": "NATIVE_RUNS.json",
+          "sha256": "ad7ea131bb779acbf401be488d17193cb2d6f91d05395103a0c0db0fc842fc81",
+          "pointer": "/results/0",
+          "registered_source": true
+        },
+        "pyemuera": {
+          "file": "PY_RUNS.json",
+          "sha256": "ac009977d4abb4876035d2400e5732d212ce231cbaa82b0192fa3d5598a90c7d",
+          "pointer": "/results/0",
+          "registered_source": true
+        }
+      },
+      "historical_native": {
+        "executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "operator_input_utf8_hex": "30",
+        "native_natural_exit_observed": false
+      },
+      "historical_pyemuera": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "argument_record": [
+          "--no-wait",
+          "--layout",
+          "raw",
+          "--encoding",
+          "cp932",
+          "<fixture>"
+        ]
+      },
+      "comparison_rule": "Archived UTF-16 engine output logs compare byte for byte, including RESULT and DONE.",
+      "public_pyz_replay": {
+        "started_utc": "2026-11-25T11:58:06.793129+00:00",
+        "python": "3.12.10",
+        "argv": [
+          "--no-wait",
+          "--layout",
+          "raw",
+          "--encoding",
+          "cp932",
+          "<fixture>"
+        ],
+        "stdin_hex": "300a",
+        "exit_code": 0,
+        "stdout_sha256": "6d56063740ce552c53f6aab3c6105ca3981a50933e97382a0df0158d05ac540f",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "log_sha256": "38c9c74729332c8b950cf9046fe99886bd984a7e94bfad0851433fc4e3cba1ee"
+      }
+    },
+    "SAVENOSBASE01": {
+      "historical_verdict": "matched_scoped",
+      "inputs": [
+        {
+          "file": "assets/SAVENOSBASE01/SAVENOSBASE01.ERB",
+          "sha256": "70a1908d41f36a7deb5878d8f7abba8afa2a44609431a5a9c1df2fe02f9ea45b",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "assets/config/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "historical engine config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "outputs/SAVENOSBASE01/Emuera/emuera.log",
+            "sha256": "ffd6b120d5bd42a5375ab33e90f50a253fdd53a677ad76df1c64533bc1d07ffb",
+            "role": "observed Emuera engine stream"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "outputs/SAVENOSBASE01/PyEmuera/emuera.log",
+            "sha256": "ffd6b120d5bd42a5375ab33e90f50a253fdd53a677ad76df1c64533bc1d07ffb",
+            "role": "observed PyEmuera engine stream"
+          }
+        ]
+      },
+      "expression": "SAVENOS()",
+      "observed_result": "20",
+      "source_receipts": {
+        "comparison": {
+          "file": "COMPARISON.json",
+          "sha256": "1571788e3c017df6fff1b7814d490b9b41acb73d6473989702ef13e2cd487d67",
+          "pointer": "/cases/1",
+          "registered_source": true
+        },
+        "native": {
+          "file": "NATIVE_RUNS.json",
+          "sha256": "ad7ea131bb779acbf401be488d17193cb2d6f91d05395103a0c0db0fc842fc81",
+          "pointer": "/results/2",
+          "registered_source": true
+        },
+        "pyemuera": {
+          "file": "PY_RUNS.json",
+          "sha256": "ac009977d4abb4876035d2400e5732d212ce231cbaa82b0192fa3d5598a90c7d",
+          "pointer": "/results/2",
+          "registered_source": true
+        }
+      },
+      "historical_native": {
+        "executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "operator_input_utf8_hex": "30",
+        "native_natural_exit_observed": false
+      },
+      "historical_pyemuera": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "argument_record": [
+          "--no-wait",
+          "--layout",
+          "raw",
+          "--encoding",
+          "cp932",
+          "<fixture>"
+        ]
+      },
+      "comparison_rule": "Archived UTF-16 engine output logs compare byte for byte, including RESULT and DONE.",
+      "public_pyz_replay": {
+        "started_utc": "2026-11-25T11:58:07.317128+00:00",
+        "python": "3.12.10",
+        "argv": [
+          "--no-wait",
+          "--layout",
+          "raw",
+          "--encoding",
+          "cp932",
+          "<fixture>"
+        ],
+        "stdin_hex": "300a",
+        "exit_code": 0,
+        "stdout_sha256": "9f5404849afa338e87023dc5cbdd30efb8bebf119a81572b9797d2f69a7187b5",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "log_sha256": "ffd6b120d5bd42a5375ab33e90f50a253fdd53a677ad76df1c64533bc1d07ffb"
+      }
+    },
+    "SIGNBASE01": {
+      "historical_verdict": "matched_scoped",
+      "inputs": [
+        {
+          "file": "assets/SIGNBASE01/SIGNBASE01.ERB",
+          "sha256": "63cface42b2e01cfe6bfb5e0b5907b2163f092532e2408d6789c36f7633a2c1c",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "assets/config/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "historical engine config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "outputs/SIGNBASE01/Emuera/emuera.log",
+            "sha256": "92bf83bdec3615c91594bbedd5649becea1dec8ed1b2c8c3c0c2637e10d21c71",
+            "role": "observed Emuera engine stream"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "outputs/SIGNBASE01/PyEmuera/emuera.log",
+            "sha256": "92bf83bdec3615c91594bbedd5649becea1dec8ed1b2c8c3c0c2637e10d21c71",
+            "role": "observed PyEmuera engine stream"
+          }
+        ]
+      },
+      "expression": "SIGN(-9)",
+      "observed_result": "-1",
+      "source_receipts": {
+        "comparison": {
+          "file": "COMPARISON_NEXT.json",
+          "sha256": "3343164e66d3888d7798fd430b32f69dd082e3401e3a20defb4722857cb6c6f9",
+          "pointer": "/cases/0",
+          "registered_source": true
+        },
+        "native": {
+          "file": "NATIVE_RUNS_NEXT.json",
+          "sha256": "8b794578ca267638a45b7ae0585016116671a915f71e300c074cc8eccbc2ac3a",
+          "pointer": "/results/0",
+          "registered_source": true
+        },
+        "pyemuera": {
+          "file": "PY_RUNS_NEXT.json",
+          "sha256": "2b92f495735e99811b18150d0fb072d4e7fccdbe1c814e7d13beac266b765e1c",
+          "pointer": "/results/0",
+          "registered_source": true
+        }
+      },
+      "historical_native": {
+        "executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "operator_input_utf8_hex": "30",
+        "native_natural_exit_observed": false
+      },
+      "historical_pyemuera": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "argument_record": null
+      },
+      "comparison_rule": "Archived UTF-16 engine output logs compare byte for byte, including RESULT and DONE.",
+      "public_pyz_replay": {
+        "started_utc": "2026-11-25T11:58:07.785129+00:00",
+        "python": "3.12.10",
+        "argv": [
+          "--no-wait",
+          "--layout",
+          "raw",
+          "--encoding",
+          "cp932",
+          "<fixture>"
+        ],
+        "stdin_hex": "300a",
+        "exit_code": 0,
+        "stdout_sha256": "b78fe747e08393ebf085c8015ea13f341d1b6841ef64db46e843cc0cdca1cc13",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "log_sha256": "92bf83bdec3615c91594bbedd5649becea1dec8ed1b2c8c3c0c2637e10d21c71"
+      }
+    },
+    "LIMITBASE01": {
+      "historical_verdict": "matched_scoped",
+      "inputs": [
+        {
+          "file": "assets/LIMITBASE01/LIMITBASE01.ERB",
+          "sha256": "0ddc4e97d0c25c75723bea8a8707a336c904e084f857d8ef1e6d294d05ed88e2",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "assets/config/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "historical engine config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "outputs/LIMITBASE01/Emuera/emuera.log",
+            "sha256": "39a92a201c30e1a5d7e60d1942cc358070df1a81fc3e1254051017ea1d5228ff",
+            "role": "observed Emuera engine stream"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "outputs/LIMITBASE01/PyEmuera/emuera.log",
+            "sha256": "39a92a201c30e1a5d7e60d1942cc358070df1a81fc3e1254051017ea1d5228ff",
+            "role": "observed PyEmuera engine stream"
+          }
+        ]
+      },
+      "expression": "LIMIT(14,2,11)",
+      "observed_result": "11",
+      "source_receipts": {
+        "comparison": {
+          "file": "COMPARISON_NEXT.json",
+          "sha256": "3343164e66d3888d7798fd430b32f69dd082e3401e3a20defb4722857cb6c6f9",
+          "pointer": "/cases/1",
+          "registered_source": true
+        },
+        "native": {
+          "file": "NATIVE_RUNS_NEXT.json",
+          "sha256": "8b794578ca267638a45b7ae0585016116671a915f71e300c074cc8eccbc2ac3a",
+          "pointer": "/results/1",
+          "registered_source": true
+        },
+        "pyemuera": {
+          "file": "PY_RUNS_NEXT.json",
+          "sha256": "2b92f495735e99811b18150d0fb072d4e7fccdbe1c814e7d13beac266b765e1c",
+          "pointer": "/results/1",
+          "registered_source": true
+        }
+      },
+      "historical_native": {
+        "executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "operator_input_utf8_hex": "30",
+        "native_natural_exit_observed": false
+      },
+      "historical_pyemuera": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "argument_record": null
+      },
+      "comparison_rule": "Archived UTF-16 engine output logs compare byte for byte, including RESULT and DONE.",
+      "public_pyz_replay": {
+        "started_utc": "2026-11-25T11:58:08.315665+00:00",
+        "python": "3.12.10",
+        "argv": [
+          "--no-wait",
+          "--layout",
+          "raw",
+          "--encoding",
+          "cp932",
+          "<fixture>"
+        ],
+        "stdin_hex": "300a",
+        "exit_code": 0,
+        "stdout_sha256": "7add27d76e9ac1fce1fac7001e342ca07987f30202a6fbb8d8b6289bee69603b",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "log_sha256": "39a92a201c30e1a5d7e60d1942cc358070df1a81fc3e1254051017ea1d5228ff"
+      }
+    },
+    "GETBITBASE01": {
+      "historical_verdict": "matched_scoped",
+      "inputs": [
+        {
+          "file": "assets/GETBITBASE01/GETBITBASE01.ERB",
+          "sha256": "7e531612c105600a836d8e38aa0a001c262e774aaf6a993a1f3f58780ad3120b",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "assets/config/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "historical engine config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "outputs/GETBITBASE01/Emuera/emuera.log",
+            "sha256": "e413a8a49d91e71b50235cd9d3e6235d948fc0dc6619eccecc6a3a8ef9f10cd9",
+            "role": "observed Emuera engine stream"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "outputs/GETBITBASE01/PyEmuera/emuera.log",
+            "sha256": "e413a8a49d91e71b50235cd9d3e6235d948fc0dc6619eccecc6a3a8ef9f10cd9",
+            "role": "observed PyEmuera engine stream"
+          }
+        ]
+      },
+      "expression": "GETBIT(10,3)",
+      "observed_result": "1",
+      "source_receipts": {
+        "comparison": {
+          "file": "COMPARISON_NEXT.json",
+          "sha256": "3343164e66d3888d7798fd430b32f69dd082e3401e3a20defb4722857cb6c6f9",
+          "pointer": "/cases/2",
+          "registered_source": true
+        },
+        "native": {
+          "file": "NATIVE_RUNS_NEXT.json",
+          "sha256": "8b794578ca267638a45b7ae0585016116671a915f71e300c074cc8eccbc2ac3a",
+          "pointer": "/results/2",
+          "registered_source": true
+        },
+        "pyemuera": {
+          "file": "PY_RUNS_NEXT.json",
+          "sha256": "2b92f495735e99811b18150d0fb072d4e7fccdbe1c814e7d13beac266b765e1c",
+          "pointer": "/results/2",
+          "registered_source": true
+        }
+      },
+      "historical_native": {
+        "executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "operator_input_utf8_hex": "30",
+        "native_natural_exit_observed": false
+      },
+      "historical_pyemuera": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "argument_record": null
+      },
+      "comparison_rule": "Archived UTF-16 engine output logs compare byte for byte, including RESULT and DONE.",
+      "public_pyz_replay": {
+        "started_utc": "2026-11-25T11:58:08.777665+00:00",
+        "python": "3.12.10",
+        "argv": [
+          "--no-wait",
+          "--layout",
+          "raw",
+          "--encoding",
+          "cp932",
+          "<fixture>"
+        ],
+        "stdin_hex": "300a",
+        "exit_code": 0,
+        "stdout_sha256": "e09d6b715bd968468ae0474379a3beac2c774fbfe805ed5d84d2050a47ae7178",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "log_sha256": "e413a8a49d91e71b50235cd9d3e6235d948fc0dc6619eccecc6a3a8ef9f10cd9"
+      }
+    },
+    "INRANGEBASE01": {
+      "historical_verdict": "matched_scoped",
+      "inputs": [
+        {
+          "file": "assets/INRANGEBASE01/INRANGEBASE01.ERB",
+          "sha256": "7ec5eb44be9d99f35af369dfabbbd075ba25a41530b56aa461b9f44b80423c6a",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "assets/config/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "historical engine config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "outputs/INRANGEBASE01/Emuera/emuera.log",
+            "sha256": "e413a8a49d91e71b50235cd9d3e6235d948fc0dc6619eccecc6a3a8ef9f10cd9",
+            "role": "observed Emuera engine stream"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "outputs/INRANGEBASE01/PyEmuera/emuera.log",
+            "sha256": "e413a8a49d91e71b50235cd9d3e6235d948fc0dc6619eccecc6a3a8ef9f10cd9",
+            "role": "observed PyEmuera engine stream"
+          }
+        ]
+      },
+      "expression": "INRANGE(5,2,8)",
+      "observed_result": "1",
+      "source_receipts": {
+        "comparison": {
+          "file": "COMPARISON_NEXT.json",
+          "sha256": "3343164e66d3888d7798fd430b32f69dd082e3401e3a20defb4722857cb6c6f9",
+          "pointer": "/cases/3",
+          "registered_source": true
+        },
+        "native": {
+          "file": "NATIVE_RUNS_NEXT.json",
+          "sha256": "8b794578ca267638a45b7ae0585016116671a915f71e300c074cc8eccbc2ac3a",
+          "pointer": "/results/3",
+          "registered_source": true
+        },
+        "pyemuera": {
+          "file": "PY_RUNS_NEXT.json",
+          "sha256": "2b92f495735e99811b18150d0fb072d4e7fccdbe1c814e7d13beac266b765e1c",
+          "pointer": "/results/3",
+          "registered_source": true
+        }
+      },
+      "historical_native": {
+        "executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "operator_input_utf8_hex": "30",
+        "native_natural_exit_observed": false
+      },
+      "historical_pyemuera": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "argument_record": null
+      },
+      "comparison_rule": "Archived UTF-16 engine output logs compare byte for byte, including RESULT and DONE.",
+      "public_pyz_replay": {
+        "started_utc": "2026-11-25T11:58:09.247721+00:00",
+        "python": "3.12.10",
+        "argv": [
+          "--no-wait",
+          "--layout",
+          "raw",
+          "--encoding",
+          "cp932",
+          "<fixture>"
+        ],
+        "stdin_hex": "300a",
+        "exit_code": 0,
+        "stdout_sha256": "e09d6b715bd968468ae0474379a3beac2c774fbfe805ed5d84d2050a47ae7178",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "log_sha256": "e413a8a49d91e71b50235cd9d3e6235d948fc0dc6619eccecc6a3a8ef9f10cd9"
+      }
+    }
+  }
+}

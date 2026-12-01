@@ -1,0 +1,134 @@
+{
+  "case_id": "CHARA_CURRENT_GETSPCHARA_CMD_OFF_FAULT_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/chara-lookup-fault-original-historical/inputs/5471891837023ebac88143ad138976259f67ffd9cf954e28478ca34e561da591/SEARCHBOUND01.ERB",
+        "sha256": "5471891837023ebac88143ad138976259f67ffd9cf954e28478ca34e561da591"
+      },
+      "csv/CHARA10.CSV": {
+        "path": "evidence/chara-lookup-fault-original-historical/inputs/d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b/CHARA10.CSV",
+        "sha256": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b"
+      },
+      "csv/CHARA20.CSV": {
+        "path": "evidence/chara-lookup-fault-original-historical/inputs/10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc/CHARA20.CSV",
+        "sha256": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc"
+      },
+      "emuera.config": {
+        "path": "evidence/chara-lookup-fault-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native-01/emuera.log": {
+        "path": "evidence/chara-lookup-fault-original-historical/CHARA_CURRENT_GETSPCHARA_CMD_OFF_FAULT_20261115/native-01/emuera.log",
+        "sha256": "6ee7d4d17935431dc694b5b5fa0202a99a05aea5efbd4738f873149b02416080",
+        "encoding": "utf-16"
+      },
+      "native-02/emuera.log": {
+        "path": "evidence/chara-lookup-fault-original-historical/CHARA_CURRENT_GETSPCHARA_CMD_OFF_FAULT_20261115/native-02/emuera.log",
+        "sha256": "6ee7d4d17935431dc694b5b5fa0202a99a05aea5efbd4738f873149b02416080",
+        "encoding": "utf-16"
+      },
+      "public-01/stdout.bin": {
+        "path": "evidence/chara-lookup-fault-original-historical/CHARA_CURRENT_GETSPCHARA_CMD_OFF_FAULT_20261115/public-01/stdout.bin",
+        "sha256": "fd1b03fa85fbc75bbf53f65b42a33ba518e50f1dc070bb6c1557152f90a5aa4e",
+        "encoding": "cp932"
+      },
+      "public-01/stderr.bin": {
+        "path": "evidence/chara-lookup-fault-original-historical/CHARA_CURRENT_GETSPCHARA_CMD_OFF_FAULT_20261115/public-01/stderr.bin",
+        "sha256": "d8f793ed2eae13e9cd09172150a628fde537437a33c08964a6bd2c3c41751e9c",
+        "encoding": "cp932"
+      }
+    },
+    "native_rows": [
+      "Now Loading...",
+      "CL_SETUP ID=0 OPT=0 R=0 S=[] V=0 N=3",
+      "CL_GETSPCHARA_cmd_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "SEARCHBOUND01.ERBの14行目でエラーが発生しました:Emuera1824+v24",
+      "GETSPCHARA CL_ID()",
+      "エラー内容：SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_prefix": [
+      "Now Loading...",
+      "CL_SETUP ID=0 OPT=0 R=0 S=[] V=0 N=3",
+      "CL_GETSPCHARA_cmd_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3"
+    ],
+    "native_stop_line": 14,
+    "native_diagnostic": "SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)",
+    "scope": "Helper order, original diagnosis/stop and whether the fixture continued. State after a fatal stop was not observed.",
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "start_utc": "2026-11-28T20:28:48.979618+00:00",
+        "end_utc": "2026-11-28T20:28:49.410249+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/fd1b03fa85fbc75bbf53f65b42a33ba518e50f1dc070bb6c1557152f90a5aa4e.bin",
+            "sha256": "fd1b03fa85fbc75bbf53f65b42a33ba518e50f1dc070bb6c1557152f90a5aa4e",
+            "size": 179
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d8f793ed2eae13e9cd09172150a628fde537437a33c08964a6bd2c3c41751e9c.bin",
+            "sha256": "d8f793ed2eae13e9cd09172150a628fde537437a33c08964a6bd2c3c41751e9c",
+            "size": 295
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/08c486814e05083646d2b094bf1afac932132c9183628d5c79a40b21c09771ba.bin",
+            "sha256": "08c486814e05083646d2b094bf1afac932132c9183628d5c79a40b21c09771ba",
+            "size": 244
+          }
+        },
+        "compared_rows": [
+          "Now Loading...",
+          "CL_SETUP ID=0 OPT=0 R=0 S=[] V=0 N=3",
+          "CL_GETSPCHARA_cmd_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3"
+        ],
+        "diagnostic": "ERB/SEARCHBOUND01.ERB:14: E_ARGUMENT: SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)"
+      },
+      "candidate": {
+        "start_utc": "2026-11-28T20:28:49.412248+00:00",
+        "end_utc": "2026-11-28T20:28:49.912493+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/fd1b03fa85fbc75bbf53f65b42a33ba518e50f1dc070bb6c1557152f90a5aa4e.bin",
+            "sha256": "fd1b03fa85fbc75bbf53f65b42a33ba518e50f1dc070bb6c1557152f90a5aa4e",
+            "size": 179
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d8f793ed2eae13e9cd09172150a628fde537437a33c08964a6bd2c3c41751e9c.bin",
+            "sha256": "d8f793ed2eae13e9cd09172150a628fde537437a33c08964a6bd2c3c41751e9c",
+            "size": 295
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/08c486814e05083646d2b094bf1afac932132c9183628d5c79a40b21c09771ba.bin",
+            "sha256": "08c486814e05083646d2b094bf1afac932132c9183628d5c79a40b21c09771ba",
+            "size": 244
+          }
+        },
+        "compared_rows": [
+          "Now Loading...",
+          "CL_SETUP ID=0 OPT=0 R=0 S=[] V=0 N=3",
+          "CL_GETSPCHARA_cmd_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3"
+        ],
+        "diagnostic": "ERB/SEARCHBOUND01.ERB:14: E_ARGUMENT: SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)"
+      }
+    }
+  }
+}

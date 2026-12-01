@@ -1,0 +1,118 @@
+{
+  "case_id": "TINPUTDEFAULTSIDEFX01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "e44af506e189b126524ac1ccf3e3534aeffce807e357d5f8f16bd68c6598c50b",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/cases/TINPUTDEFAULTSIDEFX01",
+        "value": {
+          "historical_verdict": "matched_scoped",
+          "source_files": {
+            "evidence/csv-decl-tinput-historical/TINPUTDEFAULTSIDEFX01/TINPUTDEFAULTSIDEFX01.ERB": "45fd1baeb151add9be3b99274665731e0b30ba637f99392390f80c1cf058b031",
+            "evidence/csv-decl-tinput-historical/TINPUTDEFAULTSIDEFX01/native-run01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "evidence/csv-decl-tinput-historical/TINPUTDEFAULTSIDEFX01/native-run02/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "evidence/csv-decl-tinput-historical/TINPUTDEFAULTSIDEFX01/native-run01/emuera.log": "99c77f23803a06247ce8ac6745c80cdaf1975f6f999c23d2e5ee0deb0d8d1e30",
+            "evidence/csv-decl-tinput-historical/TINPUTDEFAULTSIDEFX01/native-run02/emuera.log": "99c77f23803a06247ce8ac6745c80cdaf1975f6f999c23d2e5ee0deb0d8d1e30",
+            "evidence/csv-decl-tinput-historical/TINPUTDEFAULTSIDEFX01/public-run01/emuera.log": "13eac72c5896c3482bb5a435c664408d39c8a0dcb3438d71ac1c31ce6b5de8dd",
+            "evidence/csv-decl-tinput-historical/TINPUTDEFAULTSIDEFX01/public-run02/emuera.log": "13eac72c5896c3482bb5a435c664408d39c8a0dcb3438d71ac1c31ce6b5de8dd"
+          },
+          "scope": "On timeout, Native and Py both return 41, leave stored value 42, and reach the after marker in two runs each. Native private desktops; Py standalone pyz via python -I.",
+          "limits": "One 10-second TINPUT timeout/default expression only. Does not close TINPUT or cover other timed input variants, UI parity, or other expression forms. Native natural exit code unobserved. Invalid fixture attempts and malformed nested-path attempt excluded.",
+          "selected_lines": [
+            "RESULT=41; DEFAULT_EVALS=42; AFTER_TINPUT_DEFAULT_SIDEFX"
+          ],
+          "runs": {
+            "public": {
+              "exit_code": 0,
+              "selected_matches_native": true,
+              "typed_input_records": [
+                {
+                  "kind": "timed_integer",
+                  "text": "",
+                  "timeout": true
+                },
+                {
+                  "kind": "integer",
+                  "text": "0"
+                }
+              ],
+              "transport": "Typed replay proves state and retry/timeout semantics. The original GUI/PTY logs retain the real-time observation.",
+              "streams": {
+                "stdout.bin": "f9f3a81879d11f922fafa39896fed68e7c326b83034a3d5e35b141e3b9066fc4",
+                "stderr.bin": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+                "outputlog.bin": "13eac72c5896c3482bb5a435c664408d39c8a0dcb3438d71ac1c31ce6b5de8dd"
+              }
+            },
+            "c038": {
+              "exit_code": 0,
+              "selected_matches_native": true,
+              "typed_input_records": [
+                {
+                  "kind": "timed_integer",
+                  "text": "",
+                  "timeout": true
+                },
+                {
+                  "kind": "integer",
+                  "text": "0"
+                }
+              ],
+              "transport": "Typed replay proves state and retry/timeout semantics. The original GUI/PTY logs retain the real-time observation.",
+              "streams": {
+                "stdout.bin": "d44d0dc19e92bddc4dee2ddcd2fba62f15087cddce967be1e891655075cbfe2d",
+                "stderr.bin": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+                "outputlog.bin": "99c77f23803a06247ce8ac6745c80cdaf1975f6f999c23d2e5ee0deb0d8d1e30"
+              }
+            },
+            "current": {
+              "exit_code": 0,
+              "selected_matches_native": true,
+              "typed_input_records": [
+                {
+                  "kind": "timed_integer",
+                  "text": "",
+                  "timeout": true
+                },
+                {
+                  "kind": "integer",
+                  "text": "0"
+                }
+              ],
+              "transport": "Typed replay proves state and retry/timeout semantics. The original GUI/PTY logs retain the real-time observation.",
+              "streams": {
+                "stdout.bin": "d44d0dc19e92bddc4dee2ddcd2fba62f15087cddce967be1e891655075cbfe2d",
+                "stderr.bin": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+                "outputlog.bin": "99c77f23803a06247ce8ac6745c80cdaf1975f6f999c23d2e5ee0deb0d8d1e30"
+              }
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/readback/TINPUTDEFAULTSIDEFX01",
+        "value": {
+          "scope": "Timeout and default-expression result; no Native timing or presentation equivalence.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_log\": {\n    \"observed_markers\": [\n      \"TIMEOUT_SENTINEL\",\n      \"RESULT=41; DEFAULT_EVALS=42; AFTER_TINPUT_DEFAULT_SIDEFX\"\n    ]\n  }\n}"
+          ],
+          "evidence_count": 4,
+          "condition_review": {
+            "saved_log": {
+              "observed_markers": [
+                "TIMEOUT_SENTINEL",
+                "RESULT=41; DEFAULT_EVALS=42; AFTER_TINPUT_DEFAULT_SIDEFX"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

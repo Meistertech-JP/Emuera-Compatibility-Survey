@@ -1,0 +1,135 @@
+{
+  "case_id": "FLOW255_AWAITZERO01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/flow255-original-historical/AWAITZERO01/inputs/MAIN.ERB",
+        "sha256": "ca99d91f89e66c28e3f2442137fd7cc2f324ce56c439c9ca697b0cc9f51bd813",
+        "size": 68,
+        "role": "exact historical ERB/ERH/config input",
+        "destination": "ERB/MAIN.ERB"
+      },
+      {
+        "path": "evidence/flow255-original-historical/AWAITZERO01/inputs/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "exact historical ERB/ERH/config input",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/flow255-original-historical/AWAITZERO01/outputs/Emuera/native-legacy/emuera.log",
+        "sha256": "c5f91a79429549670eba1f05d7386f248164394a639338d1a8ca16d16212fc0b",
+        "size": 70,
+        "role": "original Native OUTPUTLOG"
+      },
+      {
+        "path": "evidence/flow255-original-historical/AWAITZERO01/outputs/PyEmuera/verified.stdout.bin",
+        "sha256": "df6d3a9d1ccb9abcdbe024e1a3f554cc4a054c51354b8fdccb86a965b7962e75",
+        "size": 94,
+        "role": "original PyEmuera CLI stdout"
+      },
+      {
+        "path": "evidence/flow255-original-historical/AWAITZERO01/outputs/PyEmuera/verified.stderr.bin",
+        "sha256": "0156fed82aa87db2aef42b19daabe6e10d8f1416e60d4b6e990d886a64de673c",
+        "size": 241,
+        "role": "original PyEmuera CLI stderr"
+      },
+      {
+        "path": "evidence/flow255-original-historical/AWAITZERO01/outputs/PyEmuera/emuera.log",
+        "sha256": "c5f91a79429549670eba1f05d7386f248164394a639338d1a8ca16d16212fc0b",
+        "size": 70,
+        "role": "original PyEmuera OUTPUTLOG"
+      }
+    ],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "AWAIT acceptance and exact old following marker only. E_INPUT_EOF is expected after target at trailing INPUT; no full-session parity or elapsed-latency claim.",
+    "limitations": "Finite AWAIT/QUIT boundaries and helper skip observation only. No elapsed-time equivalence, general wait/input behavior, GUI equivalence, or broader flow compatibility claim.",
+    "native_observation_mode": "saved Native OUTPUTLOG",
+    "native_markers": [
+      "AFTER_AWAIT_ZERO"
+    ],
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:46:36.842858+00:00",
+        "finished_utc": "2026-11-28T21:46:37.248916+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/df6d3a9d1ccb9abcdbe024e1a3f554cc4a054c51354b8fdccb86a965b7962e75.bin",
+            "sha256": "df6d3a9d1ccb9abcdbe024e1a3f554cc4a054c51354b8fdccb86a965b7962e75",
+            "size": 94
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/0156fed82aa87db2aef42b19daabe6e10d8f1416e60d4b6e990d886a64de673c.bin",
+            "sha256": "0156fed82aa87db2aef42b19daabe6e10d8f1416e60d4b6e990d886a64de673c",
+            "size": 241
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/c5f91a79429549670eba1f05d7386f248164394a639338d1a8ca16d16212fc0b.bin",
+            "sha256": "c5f91a79429549670eba1f05d7386f248164394a639338d1a8ca16d16212fc0b",
+            "size": 70
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/MAIN.ERB",
+          "line": "5",
+          "code": "E_INPUT_EOF",
+          "body": "Input ended. Supply more --inputs or use an interactive terminal."
+        },
+        "observed_rows": [
+          "Now Loading...",
+          "AFTER_AWAIT_ZERO",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+          "> "
+        ]
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:46:37.250917+00:00",
+        "finished_utc": "2026-11-28T21:46:37.701493+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/df6d3a9d1ccb9abcdbe024e1a3f554cc4a054c51354b8fdccb86a965b7962e75.bin",
+            "sha256": "df6d3a9d1ccb9abcdbe024e1a3f554cc4a054c51354b8fdccb86a965b7962e75",
+            "size": 94
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/0156fed82aa87db2aef42b19daabe6e10d8f1416e60d4b6e990d886a64de673c.bin",
+            "sha256": "0156fed82aa87db2aef42b19daabe6e10d8f1416e60d4b6e990d886a64de673c",
+            "size": 241
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/c5f91a79429549670eba1f05d7386f248164394a639338d1a8ca16d16212fc0b.bin",
+            "sha256": "c5f91a79429549670eba1f05d7386f248164394a639338d1a8ca16d16212fc0b",
+            "size": 70
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/MAIN.ERB",
+          "line": "5",
+          "code": "E_INPUT_EOF",
+          "body": "Input ended. Supply more --inputs or use an interactive terminal."
+        },
+        "observed_rows": [
+          "Now Loading...",
+          "AFTER_AWAIT_ZERO",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+          "> "
+        ]
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

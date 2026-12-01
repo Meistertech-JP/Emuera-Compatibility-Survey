@@ -1,0 +1,117 @@
+{
+  "case_id": "ASSERT01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "fixture_index": "evidence/misc-exact-archived-observations/index.json",
+    "inputs": [
+      {
+        "path": "evidence/misc-exact-archived-observations/ASSERT01/ERB/ASSERT01.ERB",
+        "sha256": "22700590dc4bb4d7913fb96899bde3dc2cbb2daa2f301bf9dc8f23dbe9ab06fa",
+        "size": 104,
+        "role": "historical_fixture",
+        "destination": "ERB/ASSERT01.ERB"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/misc-exact-archived-observations/ASSERT01/native-01.log",
+          "sha256": "7173fb3e66a65e916dc8284c407fa31da66f3a8ab286df468f2f615cded25c12",
+          "size": 41,
+          "role": "historical_native_debug_log"
+        },
+        {
+          "path": "evidence/misc-exact-archived-observations/ASSERT01/native-02.log",
+          "sha256": "7173fb3e66a65e916dc8284c407fa31da66f3a8ab286df468f2f615cded25c12",
+          "size": 41,
+          "role": "historical_native_debug_log"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/misc-exact-archived-observations/ASSERT01/py-assert01-py-debug.stderr.bin",
+          "sha256": "7173fb3e66a65e916dc8284c407fa31da66f3a8ab286df468f2f615cded25c12",
+          "size": 41,
+          "role": "historical_cli_output"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:00:01.814609+00:00",
+        "finished_utc": "2026-11-28T21:00:02.769296+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/7173fb3e66a65e916dc8284c407fa31da66f3a8ab286df468f2f615cded25c12.bin",
+            "sha256": "7173fb3e66a65e916dc8284c407fa31da66f3a8ab286df468f2f615cded25c12",
+            "size": 41
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:00:02.769296+00:00",
+        "finished_utc": "2026-11-28T21:00:03.358843+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/7173fb3e66a65e916dc8284c407fa31da66f3a8ab286df468f2f615cded25c12.bin",
+            "sha256": "7173fb3e66a65e916dc8284c407fa31da66f3a8ab286df468f2f615cded25c12",
+            "size": 41
+          }
+        }
+      }
+    },
+    "flags": [],
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "TRACE_BEFORE_ASSERT",
+          "TRACE_AFTER_ASSERT"
+        ],
+        "native": [
+          "TRACE_BEFORE_ASSERT",
+          "TRACE_AFTER_ASSERT"
+        ],
+        "recorded_channel": "stderr.bin",
+        "scope": "Native logs twice: before then after; Py stderr same markers, rc 0.",
+        "limitations": "Only debug-enabled ASSERT 1 and 0. Native diagnostic wording differs from Py for zero. Non-debug Native run did not leave title surface and is excluded; expression side effects and other malformed/boundary cases untested."
+      },
+      "candidate": {
+        "selected": [
+          "TRACE_BEFORE_ASSERT",
+          "TRACE_AFTER_ASSERT"
+        ],
+        "native": [
+          "TRACE_BEFORE_ASSERT",
+          "TRACE_AFTER_ASSERT"
+        ],
+        "recorded_channel": "stderr.bin",
+        "scope": "Native logs twice: before then after; Py stderr same markers, rc 0.",
+        "limitations": "Only debug-enabled ASSERT 1 and 0. Native diagnostic wording differs from Py for zero. Non-debug Native run did not leave title surface and is excluded; expression side effects and other malformed/boundary cases untested."
+      }
+    }
+  }
+}

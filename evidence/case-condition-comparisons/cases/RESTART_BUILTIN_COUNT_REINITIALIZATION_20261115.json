@@ -1,0 +1,130 @@
+{
+  "case_id": "RESTART_BUILTIN_COUNT_REINITIALIZATION_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "fixture_index": "evidence/finite-command-observations-archived/index.json",
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/finite-command-observations-archived/inputs/a78fc4ef9a9bb90f69a60d3b7ca38d1a08fc083da14f76995387d5125153da1f/SEARCHBOUND01.ERB",
+        "sha256": "a78fc4ef9a9bb90f69a60d3b7ca38d1a08fc083da14f76995387d5125153da1f"
+      },
+      "native-01.config": {
+        "path": "evidence/finite-command-observations-archived/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/native-01.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "public-01.config": {
+        "path": "evidence/finite-command-observations-archived/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/public-01.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native-01.log": {
+        "path": "evidence/finite-command-observations-archived/RESTART_BUILTIN_COUNT_REINITIALIZATION_20261115/native-01.log",
+        "sha256": "1cc2ecb5cb5dca59932c3c0cfc8e62096a4c945fc5feb7ac50d178b44ee8fb6a",
+        "encoding": "utf-16"
+      },
+      "native-02.log": {
+        "path": "evidence/finite-command-observations-archived/RESTART_BUILTIN_COUNT_REINITIALIZATION_20261115/native-02.log",
+        "sha256": "1cc2ecb5cb5dca59932c3c0cfc8e62096a4c945fc5feb7ac50d178b44ee8fb6a",
+        "encoding": "utf-16"
+      },
+      "pyemuera-saved.log": {
+        "path": "evidence/finite-command-observations-archived/RESTART_BUILTIN_COUNT_REINITIALIZATION_20261115/pyemuera-saved.log",
+        "sha256": "1cc2ecb5cb5dca59932c3c0cfc8e62096a4c945fc5feb7ac50d178b44ee8fb6a",
+        "encoding": "utf-16"
+      },
+      "pyemuera-verified.stdout.bin": {
+        "path": "evidence/finite-command-observations-archived/RESTART_BUILTIN_COUNT_REINITIALIZATION_20261115/pyemuera-verified.stdout.bin",
+        "sha256": "98fce8466c2fd17e092c519c64b9b1b4bc8e25015394b3a55fc7a4cf271b4508",
+        "encoding": "cp932"
+      },
+      "pyemuera-verified.stderr.bin": {
+        "path": "evidence/finite-command-observations-archived/RESTART_BUILTIN_COUNT_REINITIALIZATION_20261115/pyemuera-verified.stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "encoding": "utf-8-sig"
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [
+      "Now Loading...",
+      "RC_BEFORE COUNT=37 FLAG0=0",
+      "RC_ENTRY COUNT=37 FLAG0=0",
+      "RC_LOOP COUNT=0 FLAG0=1",
+      "RC_LOOP COUNT=1 FLAG0=1",
+      "RC_RESTART COUNT=1 FLAG0=1",
+      "RC_ENTRY COUNT=1 FLAG0=1",
+      "RC_LOOP COUNT=0 FLAG0=2",
+      "RC_LOOP COUNT=1 FLAG0=2",
+      "RC_RESTART COUNT=1 FLAG0=2",
+      "RC_ENTRY COUNT=1 FLAG0=2",
+      "RC_LOOP COUNT=0 FLAG0=3",
+      "RC_LOOP COUNT=1 FLAG0=3",
+      "RC_LOOP COUNT=2 FLAG0=3",
+      "RC_FINAL COUNT=3 FLAG0=3",
+      "RC_AFTER COUNT=3 FLAG0=3 RESULT=88",
+      "RC_DONE"
+    ],
+    "scope": "COUNT directly observed: callee entries37,1,1; REPEAT reinitializes0; RESTART at COUNT1 with bounded FLAG guard; final and caller COUNT3, RETURN result88; Native2/public1 exact markers match. Original target_RESTART missing COUNT obligation now fulfilled.",
+    "frozen_register_observation_sha256": "e404f97cbfb4fceaebecb058ecca5381379488788cc757290f2aea001a1df214",
+    "comparison": {
+      "candidate_native_history_byte_equal": true
+    },
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "started_utc": "2026-11-28T21:56:28.605032+00:00",
+        "finished_utc": "2026-11-28T21:56:29.032006+00:00",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/98fce8466c2fd17e092c519c64b9b1b4bc8e25015394b3a55fc7a4cf271b4508.bin",
+            "sha256": "98fce8466c2fd17e092c519c64b9b1b4bc8e25015394b3a55fc7a4cf271b4508",
+            "size": 483
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/1cc2ecb5cb5dca59932c3c0cfc8e62096a4c945fc5feb7ac50d178b44ee8fb6a.bin",
+            "sha256": "1cc2ecb5cb5dca59932c3c0cfc8e62096a4c945fc5feb7ac50d178b44ee8fb6a",
+            "size": 852
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "started_utc": "2026-11-28T21:56:29.032006+00:00",
+        "finished_utc": "2026-11-28T21:56:29.497380+00:00",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/98fce8466c2fd17e092c519c64b9b1b4bc8e25015394b3a55fc7a4cf271b4508.bin",
+            "sha256": "98fce8466c2fd17e092c519c64b9b1b4bc8e25015394b3a55fc7a4cf271b4508",
+            "size": 483
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/1cc2ecb5cb5dca59932c3c0cfc8e62096a4c945fc5feb7ac50d178b44ee8fb6a.bin",
+            "sha256": "1cc2ecb5cb5dca59932c3c0cfc8e62096a4c945fc5feb7ac50d178b44ee8fb6a",
+            "size": 852
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

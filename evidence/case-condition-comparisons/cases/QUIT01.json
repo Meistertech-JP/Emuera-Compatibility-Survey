@@ -1,0 +1,97 @@
+{
+  "case_id": "QUIT01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "comparison_source_survey_sha256": "85ffe4975759e5d39b53303aa3f912b6a7b69464b06e3d6e6246681898bda565"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": [
+      {
+        "file": "QUIT01/ERB/QUIT01.ERB",
+        "sha256": "0e6418d481739ac5353d92febbeace6931a568dea99f89bbf40dba3f7eeaa075",
+        "role": "historical_fixture",
+        "archive_member": "evidence/quit-flow-20261113-60/native-cases/QUIT01-03b6d01f/ERB/QUIT01.ERB",
+        "path": "evidence/flow-visible-crops-archived-observations/QUIT01/ERB/QUIT01.ERB"
+      },
+      {
+        "file": "QUIT01/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "historical_config",
+        "archive_member": "evidence/quit-flow-20261113-60/native-cases/QUIT01-03b6d01f/emuera.config",
+        "path": "evidence/flow-visible-crops-archived-observations/QUIT01/emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "native_crops": [
+        {
+          "file": "QUIT01/display.png",
+          "sha256": "9a9423ba3a22aada41faebc9954e4951315bde13c09f65067248b23bc42105a3",
+          "role": "historical Native output crop",
+          "archive_member": "runs/native-fresh-QUIT01-d29f38e6-display.png",
+          "path": "evidence/flow-visible-crops-archived-observations/QUIT01/display.png"
+        }
+      ],
+      "public_cli": [
+        {
+          "file": "QUIT01/stdout.bin",
+          "sha256": "d054cd5f0996733f854671d44ee3f5c87ea2b0e1cfca3753c50521318b6a921f",
+          "role": "historical_cli_output",
+          "archive_member": "evidence/quit-flow-20261113-60/py-QUIT01.stdout.bin",
+          "path": "evidence/flow-visible-crops-archived-observations/QUIT01/stdout.bin"
+        }
+      ]
+    },
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_QUIT"
+    ],
+    "native_natural_exit_observed": false,
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "archived_stdout_byte_equal": true,
+        "native_visible_lines_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d054cd5f0996733f854671d44ee3f5c87ea2b0e1cfca3753c50521318b6a921f.bin",
+            "sha256": "d054cd5f0996733f854671d44ee3f5c87ea2b0e1cfca3753c50521318b6a921f",
+            "size": 29
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "archived_stdout_byte_equal": true,
+        "native_visible_lines_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d054cd5f0996733f854671d44ee3f5c87ea2b0e1cfca3753c50521318b6a921f.bin",
+            "sha256": "d054cd5f0996733f854671d44ee3f5c87ea2b0e1cfca3753c50521318b6a921f",
+            "size": 29
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      }
+    },
+    "scope": "Compare the visible Native crop through the last printed marker and archived CLI stdout. Only CLI exit codes were independently observed in the replay."
+  }
+}

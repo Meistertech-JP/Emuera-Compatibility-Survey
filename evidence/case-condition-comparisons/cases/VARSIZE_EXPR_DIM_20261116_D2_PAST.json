@@ -1,0 +1,118 @@
+{
+  "case_id": "VARSIZE_EXPR_DIM_20261116_D2_PAST",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": ""
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Normal returns or observed error stop and pre-stop helper events. Fatal final internal state remains unobserved.",
+    "native_output": [
+      "Now Loading...",
+      "PRE D2_PAST CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+      "TARGET_BEFORE D2_PAST",
+      "ARG NAME D2_PAST N=1 M=0 O=1",
+      "ARG DIM D2_PAST N=1 M=1 O=12"
+    ],
+    "native_stop_line": 15,
+    "native_layout_folds": 0,
+    "native_diagnostic_lines": [
+      "MAIN.ERBの15行目でエラーが発生しました:Emuera1824+v24",
+      "D:0=VARSIZE(ZZVSNAME(),ZZVSDIM())",
+      "エラー内容：配列型変数ZZVS2の存在しない次元の長さを取得しようとしました",
+      "現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/varsize-dimensions-historical/inputs/9b1bcc806cb5d9d780d5faaf7b15f954e769f1c981a63125c6e4526dbba19c8a/MAIN.ERB",
+        "sha256": "9b1bcc806cb5d9d780d5faaf7b15f954e769f1c981a63125c6e4526dbba19c8a"
+      },
+      "ERB/VARS.ERH": {
+        "path": "evidence/varsize-dimensions-historical/inputs/fa8418d44bb95f0f37eb15295cec176ef963ac30a37bf90bf3e148003d01687d/VARS.ERH",
+        "sha256": "fa8418d44bb95f0f37eb15295cec176ef963ac30a37bf90bf3e148003d01687d"
+      },
+      "emuera.config": {
+        "path": "evidence/varsize-dimensions-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D2_PAST/native.log",
+        "sha256": "1dcac5c9bf7551661120199d1d452042cef5edb7f9647617701099e7a967130c",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D2_PAST/stdout.bin",
+        "sha256": "b7b7fac479e2c56e43f4f490208eb76136843f8d0736ee9419ba8a0b25287282",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D2_PAST/stderr.bin",
+        "sha256": "cc62ab7e97c8225954b408ee216f65e96989d5c3127e21f3f67d28db4a7c0cc0",
+        "encoding": "cp932"
+      }
+    },
+    "runs": {
+      "public": {
+        "exit": 1,
+        "selected_output": [
+          "Now Loading...",
+          "PRE D2_PAST CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+          "TARGET_BEFORE D2_PAST",
+          "ARG NAME D2_PAST N=1 M=0 O=1",
+          "ARG DIM D2_PAST N=1 M=1 O=12"
+        ],
+        "diagnostic": "ERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank",
+        "streams": {
+          "stdout.bin": {
+            "sha256": "b7b7fac479e2c56e43f4f490208eb76136843f8d0736ee9419ba8a0b25287282",
+            "path": "evidence/case-condition-comparisons/streams/b7b7fac479e2c56e43f4f490208eb76136843f8d0736ee9419ba8a0b25287282.bin"
+          },
+          "stderr.bin": {
+            "sha256": "cc62ab7e97c8225954b408ee216f65e96989d5c3127e21f3f67d28db4a7c0cc0",
+            "path": "evidence/case-condition-comparisons/streams/cc62ab7e97c8225954b408ee216f65e96989d5c3127e21f3f67d28db4a7c0cc0.bin"
+          },
+          "pyemuera-emuera.log": {
+            "sha256": "0992fcf2a02d1fd15e3e5a71556ae3a8d06de68ed669a5ddd1fbb329ad2053e3",
+            "path": "evidence/case-condition-comparisons/streams/0992fcf2a02d1fd15e3e5a71556ae3a8d06de68ed669a5ddd1fbb329ad2053e3.bin"
+          }
+        }
+      },
+      "candidate": {
+        "exit": 1,
+        "selected_output": [
+          "Now Loading...",
+          "PRE D2_PAST CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+          "TARGET_BEFORE D2_PAST",
+          "ARG NAME D2_PAST N=1 M=0 O=1",
+          "ARG DIM D2_PAST N=1 M=1 O=12"
+        ],
+        "diagnostic": "ERB/MAIN.ERB:15: E_INDEX: 配列型変数ZZVS2の存在しない次元の長さを取得しようとしました",
+        "streams": {
+          "stdout.bin": {
+            "sha256": "b7b7fac479e2c56e43f4f490208eb76136843f8d0736ee9419ba8a0b25287282",
+            "path": "evidence/case-condition-comparisons/streams/b7b7fac479e2c56e43f4f490208eb76136843f8d0736ee9419ba8a0b25287282.bin"
+          },
+          "stderr.bin": {
+            "sha256": "a2d231112a4c22649e8ed0bcc9a1e8463fab83c7ced6d04670b40ff5a133339d",
+            "path": "evidence/case-condition-comparisons/streams/a2d231112a4c22649e8ed0bcc9a1e8463fab83c7ced6d04670b40ff5a133339d.bin"
+          },
+          "pyemuera-emuera.log": {
+            "sha256": "0992fcf2a02d1fd15e3e5a71556ae3a8d06de68ed669a5ddd1fbb329ad2053e3",
+            "path": "evidence/case-condition-comparisons/streams/0992fcf2a02d1fd15e3e5a71556ae3a8d06de68ed669a5ddd1fbb329ad2053e3.bin"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "case_id": "CLOCKLIVE199_expression_function_GETTIME",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "crosschecked_archive_sha256": "7b52e29ab39c5b2308ce1fd9928838e10d66d68c651ac34609fade4ab542ef42",
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": ""
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "historical_inputs": [
+      {
+        "file": "CLOCKLIVE199/native-01/ERB/SEARCHBOUND01.ERB",
+        "role": "exact historical fixture input",
+        "sha256": "e81b6eaa08047967630a5f6df2f10cfbe33a0aecb6adbac4d86162f8b7ba9182",
+        "path": "evidence/clock-convert-original-historical/CLOCKLIVE199/native-01/ERB/SEARCHBOUND01.ERB"
+      },
+      {
+        "file": "CLOCKLIVE199/native-01/emuera.config",
+        "role": "exact historical fixture input",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "path": "evidence/clock-convert-original-historical/CLOCKLIVE199/native-01/emuera.config"
+      }
+    ],
+    "historical_outputs": {
+      "Emuera": [
+        {
+          "file": "CLOCKLIVE199/native-01/emuera.log",
+          "role": "original Emuera OUTPUTLOG",
+          "sha256": "c43870d65effca04d07b2612a8a268476504db870d3076d054e162761c9e0e62",
+          "path": "evidence/clock-convert-original-historical/CLOCKLIVE199/native-01/emuera.log"
+        },
+        {
+          "file": "CLOCKLIVE199/native-02/emuera.log",
+          "role": "original Emuera OUTPUTLOG",
+          "sha256": "3909decfbabf8207efd92a95bfcc9d21d1a9f78947b16e3074ccc260f39284cb",
+          "path": "evidence/clock-convert-original-historical/CLOCKLIVE199/native-02/emuera.log"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "file": "CLOCKLIVE199/public-01/.pyemuera/logs/emuera.log",
+          "role": "original PyEmuera OUTPUTLOG",
+          "sha256": "234027601d2d524ab78b74313688933c62bf224c01c8734a37b2e7ffdaf2d3e8",
+          "path": "evidence/clock-convert-original-historical/CLOCKLIVE199/public-01/.pyemuera/logs/emuera.log"
+        }
+      ]
+    },
+    "historical_observation": {
+      "comparison_rule": "Each value format and recorded same-run host time bracket; separate runs use independent live clocks.",
+      "samples_by_run": {
+        "native-01": {
+          "TIME1": {
+            "raw_value": "20261113122250414",
+            "route": "expression GETTIME()",
+            "constraint_check": {
+              "quantized_host_lower": "2026-11-13 12:22:49.443000",
+              "quantized_host_upper": "2026-11-13 12:22:54.995000",
+              "interpretation": "Observed packed value falls inside bracket; this is not a universal requirement for seven-read torn boundary values."
+            }
+          },
+          "TIME2": {
+            "raw_value": "20261113122250417",
+            "route": "expression GETTIME()",
+            "constraint_check": {
+              "quantized_host_lower": "2026-11-13 12:22:49.443000",
+              "quantized_host_upper": "2026-11-13 12:22:54.995000",
+              "interpretation": "Observed packed value falls inside bracket; this is not a universal requirement for seven-read torn boundary values."
+            }
+          }
+        },
+        "native-02": {
+          "TIME1": {
+            "raw_value": "20261113122257420",
+            "route": "expression GETTIME()",
+            "constraint_check": {
+              "quantized_host_lower": "2026-11-13 12:22:56.523000",
+              "quantized_host_upper": "2026-11-13 12:23:02.028000",
+              "interpretation": "Observed packed value falls inside bracket; this is not a universal requirement for seven-read torn boundary values."
+            }
+          },
+          "TIME2": {
+            "raw_value": "20261113122257423",
+            "route": "expression GETTIME()",
+            "constraint_check": {
+              "quantized_host_lower": "2026-11-13 12:22:56.523000",
+              "quantized_host_upper": "2026-11-13 12:23:02.028000",
+              "interpretation": "Observed packed value falls inside bracket; this is not a universal requirement for seven-read torn boundary values."
+            }
+          }
+        },
+        "public-01": {
+          "TIME1": {
+            "raw_value": "20261113122303444",
+            "route": "expression GETTIME()",
+            "constraint_check": {
+              "quantized_host_lower": "2026-11-13 12:23:02.065000",
+              "quantized_host_upper": "2026-11-13 12:23:04.456000",
+              "interpretation": "Observed packed value falls inside bracket; this is not a universal requirement for seven-read torn boundary values."
+            }
+          },
+          "TIME2": {
+            "raw_value": "20261113122303445",
+            "route": "expression GETTIME()",
+            "constraint_check": {
+              "quantized_host_lower": "2026-11-13 12:23:02.065000",
+              "quantized_host_upper": "2026-11-13 12:23:04.456000",
+              "interpretation": "Observed packed value falls inside bracket; this is not a universal requirement for seven-read torn boundary values."
+            }
+          }
+        }
+      },
+      "limitations": "No numeric equality across runs or coverage of clock rollover boundaries."
+    },
+    "runs": {
+      "public": {
+        "samples": {
+          "TIME1": {
+            "value": "20261129044310434",
+            "lower": "2026-11-29 04:43:10.074000",
+            "upper": "2026-11-29 04:43:10.463000"
+          },
+          "TIME2": {
+            "value": "20261129044310435",
+            "lower": "2026-11-29 04:43:10.074000",
+            "upper": "2026-11-29 04:43:10.463000"
+          }
+        },
+        "before_local": "2026-11-29T04:43:10.074818",
+        "after_local": "2026-11-29T04:43:10.463605",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/72a0ac6f7d629585890a1941d26f4385762ed4b5595e9ce9b0a72d0e0f1f2d28.bin",
+            "sha256": "72a0ac6f7d629585890a1941d26f4385762ed4b5595e9ce9b0a72d0e0f1f2d28"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/a67d6aa1e1f276f15e1937e333e8df8e340748b9f526101f450f8d62efa923e8.bin",
+            "sha256": "a67d6aa1e1f276f15e1937e333e8df8e340748b9f526101f450f8d62efa923e8"
+          }
+        }
+      },
+      "candidate": {
+        "samples": {
+          "TIME1": {
+            "value": "20261129044310858",
+            "lower": "2026-11-29 04:43:10.464000",
+            "upper": "2026-11-29 04:43:10.885000"
+          },
+          "TIME2": {
+            "value": "20261129044310859",
+            "lower": "2026-11-29 04:43:10.464000",
+            "upper": "2026-11-29 04:43:10.885000"
+          }
+        },
+        "before_local": "2026-11-29T04:43:10.464604",
+        "after_local": "2026-11-29T04:43:10.885717",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2c00079a6c5e8e4e6ab7df7d06f43d0b3a0b1328161172515ffe60ff33594268.bin",
+            "sha256": "2c00079a6c5e8e4e6ab7df7d06f43d0b3a0b1328161172515ffe60ff33594268"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/ebe43cc25d69ac027ede0e9686321c5cdab83a9e1cbfbffe9ddd451a2a527cbd.bin",
+            "sha256": "ebe43cc25d69ac027ede0e9686321c5cdab83a9e1cbfbffe9ddd451a2a527cbd"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "case_id": "ASSIGN_ALIAS281_WARNING",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "ERB/REVIEW.ERB": {
+        "path": "evidence/control-flow-input-originals-20261125/ASSIGN_ALIAS281_WARNING/REVIEW.ERB",
+        "sha256": "9ed024fa281f311fd2c4ed1d8adad0904f68a7e537c173d1715fc15002a703b3",
+        "size": 332,
+        "archive_member": "command-coverage-20261111/evidence/assignment-alias-warning-281-20261113/runs/assignment-alias-warning/native-01/ERB/REVIEW.ERB",
+        "role": "original_erb"
+      },
+      "ERB/REVIEW.ERH": {
+        "path": "evidence/control-flow-input-originals-20261125/ASSIGN_ALIAS281_WARNING/REVIEW.ERH",
+        "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "size": 29,
+        "archive_member": "command-coverage-20261111/evidence/assignment-alias-warning-281-20261113/runs/assignment-alias-warning/native-01/ERB/REVIEW.ERH",
+        "role": "original_erh"
+      },
+      "emuera.config": {
+        "path": "evidence/control-flow-input-originals-20261125/ASSIGN_ALIAS281_WARNING/emuera.config",
+        "sha256": "d93084a440c5963365dba7891d679dde77ec20b03edbe532c491b6cd2b7de9f9",
+        "size": 2164,
+        "archive_member": "command-coverage-20261111/evidence/assignment-alias-warning-281-20261113/runs/assignment-alias-warning/native-01/emuera.config",
+        "role": "original_settings"
+      }
+    },
+    "archived_outputs": {
+      "historical_native_log": {
+        "path": "evidence/control-flow-input-originals-20261125/ASSIGN_ALIAS281_WARNING/native-01.log",
+        "sha256": "ac0ce4e666ee90a2043088af167232565c8540a9665edd61ccde90743b564c3b",
+        "size": 508,
+        "archive_member": "command-coverage-20261111/evidence/assignment-alias-warning-281-20261113/runs/assignment-alias-warning/native-01/emuera.log",
+        "role": "historical_native_log",
+        "engine": "Emuera"
+      },
+      "historical_py_stdout": {
+        "path": "evidence/control-flow-input-originals-20261125/ASSIGN_ALIAS281_WARNING/historical-py-stdout.bin",
+        "sha256": "ff58fd60ee16435bb837d7464e2ba4a69390544f81880a38eb5af6997e570b95",
+        "size": 199,
+        "archive_member": "command-coverage-20261111/evidence/assignment-alias-warning-281-20261113/runs/assignment-alias-warning/public-01/verified.stdout.bin",
+        "role": "historical_py_stdout",
+        "engine": "PyEmuera"
+      },
+      "historical_py_stderr": {
+        "path": "evidence/control-flow-input-originals-20261125/ASSIGN_ALIAS281_WARNING/historical-py-stderr.bin",
+        "sha256": "c20c6d810e02e7a8f674ff5898e159b48aaf7eae922f2e0a7886a324e5884fae",
+        "size": 306,
+        "archive_member": "command-coverage-20261111/evidence/assignment-alias-warning-281-20261113/runs/assignment-alias-warning/public-01/verified.stderr.bin",
+        "role": "historical_py_stderr",
+        "engine": "PyEmuera"
+      }
+    },
+    "native_lines": [
+      "Now Loading...",
+      "REVIEW BEFORE assignment-alias-warning",
+      "REVIEW AFTER C=7 A=0 B=0 D0=7 D1=99 S=[alias]",
+      "REVIEW DONE assignment-alias-warning"
+    ],
+    "native_stop": null,
+    "native_warnings": [
+      "警告Lv0:REVIEW.ERB:12行目:代入演算子に\"==\"が使われています",
+      "警告Lv0:REVIEW.ERB:13行目:代入演算子に\"==\"が使われています"
+    ],
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "selected_lines": [
+          "Now Loading...",
+          "REVIEW BEFORE assignment-alias-warning",
+          "REVIEW AFTER C=7 A=0 B=0 D0=7 D1=99 S=[alias]",
+          "REVIEW DONE assignment-alias-warning"
+        ],
+        "recorded_stop": null,
+        "warning_fixture_lines": [
+          12,
+          13
+        ],
+        "diagnostic": [
+          "[PyEmuera warning] ERB/REVIEW.ERB:12: 代入演算子に\"==\"が使われています（eramaker互換として代入）",
+          "[PyEmuera warning] ERB/REVIEW.ERB:13: 代入演算子に\"==\"が使われています（eramaker互換として代入）",
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "matches_native_selected_boundary": true,
+        "archived_streams_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ff58fd60ee16435bb837d7464e2ba4a69390544f81880a38eb5af6997e570b95.bin",
+            "size": 199,
+            "sha256": "ff58fd60ee16435bb837d7464e2ba4a69390544f81880a38eb5af6997e570b95"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/c20c6d810e02e7a8f674ff5898e159b48aaf7eae922f2e0a7886a324e5884fae.bin",
+            "size": 306,
+            "sha256": "c20c6d810e02e7a8f674ff5898e159b48aaf7eae922f2e0a7886a324e5884fae"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/61081e6ffb66c659181e0bbdb655ff18d0bd0f963cf6ba3c441db14dbdf472d9.bin",
+            "size": 284,
+            "sha256": "61081e6ffb66c659181e0bbdb655ff18d0bd0f963cf6ba3c441db14dbdf472d9"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "selected_lines": [
+          "Now Loading...",
+          "REVIEW BEFORE assignment-alias-warning",
+          "REVIEW AFTER C=7 A=0 B=0 D0=7 D1=99 S=[alias]",
+          "REVIEW DONE assignment-alias-warning"
+        ],
+        "recorded_stop": null,
+        "warning_fixture_lines": [
+          12,
+          13
+        ],
+        "diagnostic": [
+          "[PyEmuera warning] ERB/REVIEW.ERB:12: 代入演算子に\"==\"が使われています（eramaker互換として代入）",
+          "[PyEmuera warning] ERB/REVIEW.ERB:13: 代入演算子に\"==\"が使われています（eramaker互換として代入）",
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "matches_native_selected_boundary": true,
+        "archived_streams_equal": {
+          "stdout.bin": false,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/f05faa6d2a0ce142715a5cc0c803419e363ef78bcb82ed1d6ebf2dcb0dc78ca2.bin",
+            "size": 347,
+            "sha256": "f05faa6d2a0ce142715a5cc0c803419e363ef78bcb82ed1d6ebf2dcb0dc78ca2"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/c20c6d810e02e7a8f674ff5898e159b48aaf7eae922f2e0a7886a324e5884fae.bin",
+            "size": 306,
+            "sha256": "c20c6d810e02e7a8f674ff5898e159b48aaf7eae922f2e0a7886a324e5884fae"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/ac0ce4e666ee90a2043088af167232565c8540a9665edd61ccde90743b564c3b.bin",
+            "size": 508,
+            "sha256": "ac0ce4e666ee90a2043088af167232565c8540a9665edd61ccde90743b564c3b"
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false,
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Compare the selected before/after markers, semantic checkpoints and fixture stop line. For assignment warnings compare both source locations. Host warnings and diagnostic text remain recorded."
+  }
+}

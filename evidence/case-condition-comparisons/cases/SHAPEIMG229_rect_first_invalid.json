@@ -1,0 +1,126 @@
+{
+  "case_id": "SHAPEIMG229_rect_first_invalid",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "emuera.config": {
+        "file": "harness/fixtures/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "path": "harness/fixtures/emuera.config"
+      },
+      "ERB/SEARCHBOUND01.ERB": {
+        "file": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_rect_first_invalid/SEARCHBOUND01.ERB",
+        "sha256": "e0572181f7697f84bea64e066e82a64c701936b1f50a6a7de911d92ea59fdc90",
+        "encoding": "ascii",
+        "path": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_rect_first_invalid/SEARCHBOUND01.ERB"
+      }
+    },
+    "archived_outputs": {
+      "native": {
+        "file": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_rect_first_invalid/native.log",
+        "sha256": "4ca64c9c0d75af964fd3d3c108dd336ae09fc1e93924ecb91b95e913a4fb204f",
+        "encoding": "utf-16",
+        "path": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_rect_first_invalid/native.log"
+      },
+      "public": {
+        "file": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_rect_first_invalid/pyemuera-stdout.bin",
+        "sha256": "4ca05cd6428ae18d57d78122765ec948960102afc6d2fc6896c82bbe86c57803",
+        "encoding": "cp932",
+        "path": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_rect_first_invalid/pyemuera-stdout.bin"
+      },
+      "diagnostic": {
+        "file": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_rect_first_invalid/pyemuera-stderr.bin",
+        "sha256": "3db95337542e01077f9f650e87d197e5cfd64c60db8fba17e72d2f95021ef3c4",
+        "encoding": "cp932",
+        "path": "evidence/shape-and-arrayshift-verified-originals/SHAPEIMG229_rect_first_invalid/pyemuera-stderr.bin"
+      },
+      "comparison": {
+        "file": "evidence/legacy226-restored/assets/U0807.json",
+        "sha256": "12809aa14d224b69fc4eb1ac530137b9088ead5d90cdd272c0897546572a44d6",
+        "path": "evidence/legacy226-restored/assets/U0807.json"
+      }
+    },
+    "native_lines": [
+      "Now Loading...",
+      "BEGIN229_rect_first_invalid",
+      "P229>"
+    ],
+    "native_diagnostic": {
+      "line": 8,
+      "message": "PRINT_RECTの第1引数に負の値(-1)が指定されました"
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEGIN229_rect_first_invalid",
+          "P229>"
+        ],
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:30: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:8",
+          "  at @ZZ229FAULT ERB/SEARCHBOUND01.ERB:30"
+        ],
+        "native_diagnostic_body_equal": false,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/4ca05cd6428ae18d57d78122765ec948960102afc6d2fc6896c82bbe86c57803.bin",
+            "size": 50,
+            "sha256": "4ca05cd6428ae18d57d78122765ec948960102afc6d2fc6896c82bbe86c57803"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3db95337542e01077f9f650e87d197e5cfd64c60db8fba17e72d2f95021ef3c4.bin",
+            "size": 151,
+            "sha256": "3db95337542e01077f9f650e87d197e5cfd64c60db8fba17e72d2f95021ef3c4"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEGIN229_rect_first_invalid",
+          "P229>"
+        ],
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:8: E_ARGUMENT: PRINT_RECTの第1引数に負の値(-1)が指定されました",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:8"
+        ],
+        "native_diagnostic_body_equal": true,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/4ca05cd6428ae18d57d78122765ec948960102afc6d2fc6896c82bbe86c57803.bin",
+            "size": 50,
+            "sha256": "4ca05cd6428ae18d57d78122765ec948960102afc6d2fc6896c82bbe86c57803"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/dd8427dd6730374a25185fbf2ed708b14ac436bc762ec99bc4dba8f5d0f1bfcf.bin",
+            "size": 130,
+            "sha256": "dd8427dd6730374a25185fbf2ed708b14ac436bc762ec99bc4dba8f5d0f1bfcf"
+          }
+        }
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_natural_exit_observed": false,
+    "scope": "Compare the selected display, skip-state and first-error observations. Graphics state and pixel output are outside this comparison."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "case_id": "GMUTATE231_gclear-expr-missing-invalid-color",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "unverified",
+    "observations": [
+      {
+        "source_pointer": "/followup/graphics34-5ab5-01/GMUTATE231_gclear-expr-missing-invalid-color",
+        "value": {
+          "scope_ja": "保存した本家原ログと同じ入力条件で、比較用PyEmueraのCLI出力と停止を確認。GUI描画は比較対象外。",
+          "scope_en": "The CLI output and stop were observed with the original Native inputs. GUI rendering was outside this comparison.",
+          "receipt_sha256": "996fc997eb63d83976ccb226b6a79dbb25b2018d639706ecc4f78d14fcd87548",
+          "observation": {
+            "run_id": "graphics34-5ab5-01",
+            "candidate_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "inputs": {
+              "ERB/GRAPHICS231.ERB": {
+                "path": "evidence/multi-group-second-72-20261117/assets/25ffa72d95ae96076b0914df3093b5b2b3ed597ed3cdbba3f78733dfdf5beffd.bin",
+                "sha256": "25ffa72d95ae96076b0914df3093b5b2b3ed597ed3cdbba3f78733dfdf5beffd"
+              },
+              "emuera.config": {
+                "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "native_selected": [],
+            "selected": [],
+            "exit": 1,
+            "diagnostics": [
+              "ERB/GRAPHICS231.ERB:4: E_ARGUMENT: GCLEAR関数:ColorARGB引数に不適切な値(0x100000000)が指定されました"
+            ],
+            "matches_native_selected_markers": false,
+            "stream_sha256": {
+              "stdout": "ad8b1c905f9d2f4c93d728194e60c568db6330df7f908dd5d4c5f844968e40c1",
+              "stderr": "82d67d02fa333d1fafcc3fcd86486b5b1c21362d5b97a44cfa5ad88188b4c0d7"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

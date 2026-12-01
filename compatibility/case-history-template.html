@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emuera互換性調査 ケース履歴 / Emuera compatibility survey case history</title>
+<style>
+:root {font: 16px/1.55 system-ui, sans-serif; color:#182a3a; background:#f2f5f8}
+body {max-width: 76rem; margin:auto; padding:1rem}
+a, summary {color:#07568f}
+button, input {font:inherit}
+button {cursor:pointer; padding:.3rem .6rem; background:#fff; border:1px solid #7999b3; border-radius:.3rem}
+input[type=search] {width:min(100%,32rem); padding:.35rem .55rem}
+nav {display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0}
+.note {color:#3d5161}
+h1 {font-size:1.4rem} h2 {font-size:1.15rem} h3 {font-size:1.02rem} h4 {margin:.6rem 0 .25rem}
+.badge {background:#e4edf6; border-radius:.3rem; padding:.12rem .4rem; font-size:.9em}
+.mono {font-family: ui-monospace, Consolas, monospace; font-size:.85em}
+.sha {font-family: ui-monospace, Consolas, monospace; font-size:.8em; color:#3d5161}
+.muted {color:#5c7285; font-size:.9em}
+article {background:#fff; border:1px solid #c6d3df; border-radius:.5rem; padding:.8rem 1rem; margin:.65rem 0; overflow-wrap:anywhere}
+article article {background:#f7fafd; border-left:.25rem solid #5c829e}
+pre {white-space:pre-wrap; overflow-wrap:anywhere; max-height:24rem; overflow:auto; background:#e8eff5; padding:.6rem; margin:.3rem 0}
+details {margin:.4rem 0} summary {font-weight:600; cursor:pointer}
+dl {margin:.3rem 0} dt {font-weight:600; color:#33526d} dd {margin:0 0 .3rem 1.2rem}
+ul {margin:.25rem 0; padding-left:1.2rem}
+.case-row {display:block; width:100%; text-align:left; border:1px solid #c6d3df; background:#fff; border-radius:.4rem; padding:.45rem .65rem; margin:.3rem 0}
+.case-row.active {border:2px solid #124a70; padding:.38rem .58rem}
+.case-row .targets {color:#3d5161; font-size:.9em}
+#layout {display:grid; grid-template-columns:minmax(17rem,23rem) 1fr; gap:1rem; align-items:start}
+#listPane {position:sticky; top:.5rem; max-height:calc(100vh - 1rem); overflow:auto}
+#detailPane {min-width:0}
+.chips {display:flex; flex-wrap:wrap; gap:.35rem; margin:.4rem 0}
+.chips button[aria-pressed=true] {background:#124a70; color:#fff; border-color:#124a70}
+@media (max-width:50rem) {#layout{grid-template-columns:1fr} #listPane{position:static; max-height:24rem}}
+[hidden] {display:none !important}
+</style>
+</head>
+<body>
+<header>
+<h1 id="title"></h1>
+<p id="intro" class="note"></p>
+<p id="counts" class="note"></p>
+<p id="sources" class="note"></p>
+<nav>
+<a id="browserLink"></a>
+<a id="readmeLink"></a>
+<button id="lang" type="button"></button>
+</nav>
+<p id="keyboard" class="note muted"></p>
+</header>
+<div id="searchBar">
+<input id="search" type="search" autocomplete="off" spellcheck="false">
+<div id="verdicts" class="chips"></div>
+<p id="resultCount" class="note"></p>
+</div>
+<div id="layout">
+<section id="listPane" aria-label="cases">
+<div id="results"></div>
+<button id="more" type="button" hidden></button>
+</section>
+<section id="detailPane" tabindex="-1" hidden aria-label="case detail"></section>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(() => {
+'use strict';
+const data = JSON.parse(document.getElementById('data').textContent);
+const strings = data.str;
+const text = index => index < 0 ? '' : strings[index];
+
+const KINDS = ['command_or_syntax','expression_function','method_as_command','structural_syntax',
+    'operator','assignment_syntax','declaration','declaration_modifier'];
+const verdictLabels = {
+    ja: {matched_scoped:'局所一致', different_scoped:'範囲付き差異', unverified:'未検証',
+         blocked:'中断・証拠不備等', matched_in_finite_scope:'有限範囲で一致',
+         documented_difference:'記録済み差異', mismatch:'不一致', not_recorded:'判定の記録なし'},
+    en: {matched_scoped:'Scoped match', different_scoped:'Scoped difference', unverified:'Unverified',
+         blocked:'Interrupted or insufficient evidence', matched_in_finite_scope:'Match in finite scope',
+         documented_difference:'Documented difference', mismatch:'Mismatch', not_recorded:'No verdict recorded'},
+};
+const kindLabels = {
+    ja: ['命令・構文','式関数','メソッドの命令形式','構造構文','演算子','代入構文','宣言','宣言修飾子'],
+    en: ['Command/syntax','Expression function','Method as command','Structural syntax',
+         'Operator','Assignment syntax','Declaration','Declaration modifier'],
+};
+const labels = {
+    ja: {
+        title:'Emuera互換性調査 ケース履歴',
+        intro:'ケースID・判定・対象から全ケースを検索し、版別の観測・範囲・差異と証拠リンクを読めます。オフラインで動作します。',
+        truncation:'長いテキスト値はこの履歴では切り詰めています。全文は各証拠リンク先で確認してください。',
+        fullBrowser:'命令リファレンス（全機能ブラウザ）', casesReadme:'ケース正本の説明',
+        search:'ケースID・判定・対象を検索（/ で検索欄へ）',
+        keyboard:'キーボード: / 検索 · ↑↓ 選択 · Enter 詳細 · Esc 閉じる · L 言語切替',
+        all:'すべて', more:'さらに表示', results:'件', noResults:'該当するケースはありません',
+        close:'閉じる',
+        none:'このケースに直接結びつく観測・証拠は、このページの収録範囲にはありません。',
+        sections:{runs:'版別の観測（version_observations）', frozen:'旧保存観測（凍結票）',
+            recovery:'訂正・補足観測', scope:'歴史的観測範囲', related:'関連ケース観測',
+            inputs:'入力資料', outputs:'出力資料', supp:'補助リンク', far:'保存配列読み戻し'},
+        run:{engine:'エンジン', runsNote:'このケースの版別観測: {n} 行', rowId:'行ID', side:'側',
+            recorded:'記録種別', verdict:'判定', scope:'範囲・制限', details:'観測値・差異',
+            links:'証拠リンク', provenance:'出所', engineSha:'エンジンSHA-256', bytes:'バイト'},
+        frozenL:{verdict:'判定', observation:'観測', registry:'登録SHA-256', excerpts:'抜粋', followup:'後続の確認'},
+        recoveryL:{verdict:'判定', fields:'観測欄', limitations:'制限'},
+        inputRoles:{byte_match_only:'バイト一致入力', shared_inputs:'共有入力', case_linked_evidence:'ケース対応資料'},
+        asset:{role:'役割', assignment:'割り当て', source:'出典', sha:'SHA-256'},
+        supp:{source:'出典', collection:'資料群', availability:'公開範囲', record:'記録位置',
+            preview:'観測抜粋', extra:'その他の項目', fieldRef:'リンク先記録のフィールド',
+            verification:'検証文書'},
+        recorded:{fresh_run:'新規実行', archived_observation:'保存観測',
+            saved_projection:'保存記録の抜粋', vm_replay:'VM再生'},
+        counts:'ケース {n}', sourcesLine:'版を識別できる観測記録は{cases}ケース、{rows}件です。',
+    },
+    en: {
+        title:'Emuera compatibility survey case history',
+        intro:'Search every case by case ID, verdict, or target, then read per-version observations, scopes, differences, and evidence links. Works offline.',
+        truncation:'Long text values are capped in this history. Read the full values through each evidence link.',
+        fullBrowser:'Command reference (full browser)', casesReadme:'Case catalog guide',
+        search:'Search case ID, verdict, or target (/ to focus)',
+        keyboard:'Keyboard: / search · ↑↓ select · Enter open · Esc close · L language',
+        all:'All', more:'Show more', results:'cases', noResults:'No matching cases',
+        close:'Close',
+        none:'No observation or evidence directly linked to this case is included in this page.',
+        sections:{runs:'Version observations (version_observations)', frozen:'Archived frozen observation',
+            recovery:'Corrected and additional observations', scope:'Historical observation scope',
+            related:'Related case observations', inputs:'Input evidence', outputs:'Output evidence',
+            supp:'Supplemental links', far:'Frozen array readback'},
+        run:{engine:'Engine', runsNote:'Version observations for this case: {n} rows', rowId:'Row ID', side:'Side',
+            recorded:'Recorded as', verdict:'Verdict', scope:'Scope and limits', details:'Observed values and differences',
+            links:'Evidence links', provenance:'Provenance', engineSha:'Engine SHA-256', bytes:'bytes'},
+        frozenL:{verdict:'Verdict', observation:'Observation', registry:'Registry SHA-256', excerpts:'Excerpts', followup:'Follow-up'},
+        recoveryL:{verdict:'Verdict', fields:'Observed fields', limitations:'Limitations'},
+        inputRoles:{byte_match_only:'Byte-match inputs', shared_inputs:'Shared inputs', case_linked_evidence:'Case-linked evidence'},
+        asset:{role:'Role', assignment:'Assignment', source:'Source', sha:'SHA-256'},
+        supp:{source:'Source', collection:'Collection', availability:'Availability', record:'Record location',
+            preview:'Observation excerpt', extra:'Other record fields', fieldRef:'field of the linked record',
+            verification:'Verification document'},
+        recorded:{fresh_run:'Fresh run', archived_observation:'Archived observation',
+            saved_projection:'Saved projection', vm_replay:'VM replay'},
+        counts:'{n} cases', sourcesLine:'Version-specific observations: {rows} records across {cases} cases.',
+    },
+};
+
+const cases = data.cases.map(row => ({
+    id: row[0], verdict: text(row[1]),
+    targets: row[2].map(pair => ({kind: text(pair[0]), name: text(pair[1])})),
+    inputs: row[3], outputs: row[4], links: row[5], far: row[6],
+}));
+const assets = data.assets.map(row => ({
+    path: text(row[0]), sha: text(row[1]), role: text(row[2]),
+    assignment: text(row[3]), source: text(row[4]),
+}));
+const relatedByCase = new Map();
+for (const group of data.related) {
+    for (const caseId of group.cases) {
+        if (!relatedByCase.has(caseId)) relatedByCase.set(caseId, []);
+        relatedByCase.get(caseId).push(group);
+    }
+}
+const PAGE = 250;
+const state = {lang:'ja', verdict:'', query:'', filtered:[], offset:0, active:-1, selected:-1};
+const haystacks = cases.map(one => {
+    const verdict = ' ' + (verdictLabels.ja[one.verdict] || '') + ' ' + (verdictLabels.en[one.verdict] || '');
+    const targets = one.targets.map(target => target.kind + ':' + target.name + ' ' + target.name).join(' ');
+    return (one.id + ' ' + one.verdict + verdict + ' ' + targets).toLowerCase();
+});
+
+const get = id => document.getElementById(id);
+const L = () => labels[state.lang];
+const kindLabel = kind => {
+    const position = KINDS.indexOf(kind);
+    return position < 0 ? kind : kindLabels[state.lang][position];
+};
+const verdictLabel = verdict => verdictLabels[state.lang][verdict] || verdict || '';
+
+function evidenceLink(path) {
+    const parts = String(path).split('/');
+    if (parts.some(part => !part || part === '..' || part === '.' || /[:\\]/.test(part))) {
+        throw new Error('Invalid evidence path');
+    }
+    return '../' + parts.map(encodeURIComponent).join('/');
+}
+
+function pathLink(path) {
+    const anchor = document.createElement('a');
+    anchor.textContent = path;
+    try {
+        anchor.href = evidenceLink(path);
+    } catch (error) {
+        anchor.className = 'muted';
+    }
+    return anchor;
+}
+
+function shortSha(value) {
+    return value ? value.slice(0, 12) : '';
+}
+
+function badge(value, title) {
+    const span = document.createElement('span');
+    span.className = 'badge';
+    span.textContent = value;
+    if (title) span.title = title;
+    return span;
+}
+
+function paragraph(value) {
+    const node = document.createElement('p');
+    node.textContent = value;
+    return node;
+}
+
+function heading(level, value) {
+    const node = document.createElement(level);
+    node.textContent = value;
+    return node;
+}
+
+function looksLikePath(value) {
+    return typeof value === 'string' && value.includes('/')
+        && /^[A-Za-z0-9_.\-]+(\/[A-Za-z0-9_.\-]+)+$/.test(value)
+        && !value.includes('//');
+}
+
+function renderValue(value) {
+    if (value === null) {
+        return paragraph('null');
+    }
+    if (typeof value === 'string') {
+        if (looksLikePath(value)) return pathLink(value);
+        if (value.includes('\n')) {
+            const block = document.createElement('pre');
+            block.textContent = value;
+            return block;
+        }
+        return paragraph(value);
+    }
+    if (typeof value !== 'object') {
+        return paragraph(String(value));
+    }
+    if (Array.isArray(value)) {
+        const list = document.createElement('ul');
+        for (const item of value) {
+            const entry = document.createElement('li');
+            entry.append(renderValue(item));
+            list.append(entry);
+        }
+        return list;
+    }
+    if (typeof value.$field === 'string') {
+        return paragraph(labels[state.lang].supp.fieldRef + ' \u201c' + value.$field + '\u201d');
+    }
+    const list = document.createElement('dl');
+    for (const [key, item] of Object.entries(value)) {
+        const term = document.createElement('dt');
+        term.className = 'mono';
+        term.textContent = key;
+        const description = document.createElement('dd');
+        description.append(renderValue(item));
+        list.append(term, description);
+    }
+    return list;
+}
+
+function recordList(pairs) {
+    const list = document.createElement('dl');
+    for (const [key, item] of pairs) {
+        const term = document.createElement('dt');
+        term.className = 'mono';
+        term.textContent = key;
+        const description = document.createElement('dd');
+        description.append(renderValue(item));
+        list.append(term, description);
+    }
+    return list;
+}
+
+function renderHeader() {
+    const lang = L();
+    document.title = lang.title;
+    document.documentElement.lang = state.lang;
+    get('title').textContent = lang.title;
+    get('intro').textContent = lang.intro + ' ' + lang.truncation;
+    const counts = data.meta.counts;
+    const verdictParts = Object.entries(counts.verdicts).map(([verdict, count]) =>
+        verdictLabel(verdict) + ' ' + count);
+    get('counts').textContent = lang.counts.replace('{n}', counts.cases.toLocaleString())
+        + ' \u00b7 ' + verdictParts.join(' \u00b7 ');
+    get('sources').textContent = lang.sourcesLine
+        .replace('{catalog}', data.meta.sources.catalog)
+        .replace('{module}', data.meta.sources.version_observations)
+        .replace('{rows}', counts.runs.rows.toLocaleString())
+        .replace('{cases}', counts.runs.cases.toLocaleString());
+    get('keyboard').textContent = lang.keyboard;
+    get('browserLink').textContent = lang.fullBrowser;
+    get('browserLink').href = '../docs/survey-browser.html';
+    get('readmeLink').textContent = lang.casesReadme;
+    get('readmeLink').href = state.lang === 'ja' ? '../cases/README.ja.md' : '../cases/README.md';
+    get('lang').textContent = state.lang === 'ja' ? 'English' : '\u65e5\u672c\u8a9e';
+    get('search').placeholder = lang.search;
+    get('more').textContent = lang.more;
+    renderChips();
+}
+
+function renderChips() {
+    const holder = get('verdicts');
+    holder.replaceChildren();
+    const add = (verdict, count) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = verdict === '' ? L().all + ' (' + count + ')'
+            : verdictLabel(verdict) + ' (' + count + ')';
+        button.setAttribute('aria-pressed', String(state.verdict === verdict));
+        button.addEventListener('click', () => {
+            state.verdict = verdict;
+            applyFilter();
+            renderChips();
+        });
+        holder.append(button);
+    };
+    add('', cases.length);
+    for (const [verdict, count] of Object.entries(data.meta.counts.verdicts)) {
+        add(verdict, count);
+    }
+}
+
+function applyFilter() {
+    const query = state.query.trim().toLowerCase();
+    state.filtered = [];
+    for (let position = 0; position < cases.length; position += 1) {
+        const one = cases[position];
+        if (state.verdict && one.verdict !== state.verdict) continue;
+        if (query && !haystacks[position].includes(query)) continue;
+        state.filtered.push(position);
+    }
+    state.offset = PAGE;
+    state.active = state.filtered.length ? 0 : -1;
+    renderList();
+}
+
+function caseRow(position, active) {
+    const one = cases[position];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'case-row' + (active ? ' active' : '');
+    button.dataset.position = String(position);
+    const identity = document.createElement('strong');
+    identity.textContent = one.id;
+    const verdict = document.createElement('span');
+    verdict.className = 'badge';
+    verdict.textContent = verdictLabel(one.verdict);
+    const targets = document.createElement('div');
+    targets.className = 'targets';
+    targets.textContent = one.targets.map(target => kindLabel(target.kind) + ':' + target.name).join(' \u00b7 ');
+    button.append(identity, ' ', verdict, targets);
+    return button;
+}
+
+function renderList() {
+    const results = get('results');
+    const fragment = document.createDocumentFragment();
+    const limit = Math.min(state.offset, state.filtered.length);
+    for (let index = 0; index < limit; index += 1) {
+        fragment.append(caseRow(state.filtered[index], index === state.active));
+    }
+    results.replaceChildren(fragment);
+    get('resultCount').textContent = state.filtered.length
+        ? state.filtered.length.toLocaleString() + ' ' + L().results
+        : L().noResults;
+    get('more').hidden = limit >= state.filtered.length;
+}
+
+function activeRowElement() {
+    return get('results').querySelector('.case-row.active');
+}
+
+function moveActive(step) {
+    if (!state.filtered.length) return;
+    state.active = Math.min(Math.max(state.active + step, 0), state.filtered.length - 1);
+    if (state.active >= state.offset) {
+        state.offset += PAGE;
+    }
+    renderList();
+    const row = activeRowElement();
+    if (row) row.scrollIntoView({block:'nearest'});
+}
+
+function openCase(position) {
+    state.selected = position;
+    const one = cases[position];
+    history.replaceState(null, '', '#' + encodeURIComponent(one.id));
+    renderDetail(one);
+}
+
+function closeDetail() {
+    state.selected = -1;
+    get('detailPane').hidden = true;
+    get('detailPane').replaceChildren();
+    history.replaceState(null, '', location.pathname);
+}
+
+function assetRow(index) {
+    const asset = assets[index];
+    const item = document.createElement('li');
+    const role = document.createElement('span');
+    role.className = 'badge';
+    role.textContent = asset.role || asset.assignment;
+    role.title = L().asset.role + ': ' + asset.role + ' \u00b7 ' + L().asset.assignment + ': ' + asset.assignment;
+    const sha = document.createElement('span');
+    sha.className = 'sha';
+    sha.textContent = shortSha(asset.sha);
+    sha.title = asset.sha;
+    item.append(role, ' ', pathLink(asset.path), ' ', sha);
+    return item;
+}
+
+function assetList(indexes) {
+    const list = document.createElement('ul');
+    for (const index of indexes) list.append(assetRow(index));
+    return list;
+}
+
+function linkRow(link) {
+    const item = document.createElement('li');
+    const role = document.createElement('span');
+    role.className = 'badge';
+    role.textContent = link.role || link.channel || '';
+    item.append(role, ' ', pathLink(link.path));
+    if (link.sha256) {
+        const sha = document.createElement('span');
+        sha.className = 'sha';
+        sha.textContent = shortSha(link.sha256);
+        sha.title = link.sha256;
+        item.append(' ', sha);
+    }
+    if (typeof link.bytes === 'number') {
+        item.append(' \u00b7 ' + link.bytes.toLocaleString() + ' ' + L().run.bytes);
+    }
+    if (link.json_pointer) {
+        const pointer = document.createElement('span');
+        pointer.className = 'mono muted';
+        pointer.textContent = link.json_pointer;
+        item.append(' \u00b7 ', pointer);
+    }
+    return item;
+}
+
+function supplementalCard(link) {
+    const lang = L();
+    const card = document.createElement('article');
+    const role = text(link[2]) || text(link[5]) || text(link[0]);
+    card.append(heading('h4', role || lang.supp.record));
+    const meta = [lang.supp.source + ': ' + (text(link[3]) || '\u2014'),
+        lang.supp.collection + ': ' + (text(link[5]) || '\u2014'),
+        lang.supp.availability + ': ' + (text(link[4]) || '\u2014')];
+    card.append(paragraph(meta.join(' \u00b7 ')));
+    const path = text(link[0]);
+    if (path) {
+        const item = document.createElement('div');
+        item.append(pathLink(path));
+        const sha = text(link[1]);
+        if (sha) {
+            const short = document.createElement('span');
+            short.className = 'sha';
+            short.textContent = ' ' + shortSha(sha);
+            short.title = sha;
+            item.append(short);
+        }
+        card.append(item);
+    }
+    const recordPath = text(link[6]);
+    const recordPointer = text(link[7]);
+    if (recordPath || recordPointer) {
+        const record = document.createElement('div');
+        record.append(lang.supp.record + ': ');
+        if (recordPath) record.append(pathLink(recordPath));
+        if (recordPointer) {
+            const pointer = document.createElement('span');
+            pointer.className = 'mono';
+            pointer.textContent = ' ' + recordPointer;
+            record.append(pointer);
+        }
+        card.append(record);
+    }
+    const preview = link[8];
+    if (preview >= 0) {
+        card.append(heading('h4', lang.supp.preview));
+        const block = document.createElement('pre');
+        block.textContent = text(preview);
+        card.append(block);
+    }
+    const extra = link[9];
+    if (extra && Object.keys(extra).length) {
+        const box = document.createElement('details');
+        box.append(heading('summary', lang.supp.extra));
+        box.append(recordList(Object.entries(extra)));
+        card.append(box);
+    }
+    return card;
+}
+
+function runCard(run) {
+    const lang = L();
+    const card = document.createElement('article');
+    const identity = document.createElement('div');
+    const rowId = document.createElement('span');
+    rowId.className = 'mono muted';
+    rowId.textContent = run.row_id;
+    identity.append(rowId);
+    if (run.side) identity.append(' ', badge(run.side, lang.run.side));
+    identity.append(' ', badge(lang.recorded[run.recorded_as] || run.recorded_as, lang.run.recorded));
+    if (run.historical_verdict) {
+        identity.append(' ', badge(verdictLabel(run.historical_verdict), lang.run.verdict));
+    }
+    card.append(identity);
+    const engineLine = document.createElement('p');
+    engineLine.className = 'note';
+    engineLine.textContent = lang.run.engineSha + ': ' + (run.engine_label || run.engine)
+        + ' \u00b7 ' + (run.engine_sha256 || '\u2014');
+    if (run.engine_sha256) engineLine.title = run.engine_sha256;
+    card.append(engineLine);
+    if (typeof run.scope === 'string' && run.scope) {
+        card.append(heading('h4', lang.run.scope));
+        card.append(paragraph(run.scope));
+    }
+    if (run.details && Object.keys(run.details).length) {
+        card.append(heading('h4', lang.run.details));
+        card.append(recordList(Object.entries(run.details)));
+    }
+    if (run.links.length) {
+        card.append(heading('h4', lang.run.links));
+        const list = document.createElement('ul');
+        for (const link of run.links) list.append(linkRow(link));
+        card.append(list);
+    }
+    const provenance = document.createElement('p');
+    provenance.className = 'muted';
+    provenance.append(lang.run.provenance + ': ');
+    provenance.append(pathLink(run.evidence_path));
+    const pointer = document.createElement('span');
+    pointer.className = 'mono';
+    pointer.textContent = ' ' + run.source_pointer;
+    provenance.append(pointer);
+    card.append(provenance);
+    return card;
+}
+
+function runsSection(one) {
+    const runs = data.runs[one.id];
+    if (!runs || !runs.length) return null;
+    const section = document.createElement('article');
+    section.append(heading('h3', L().sections.runs));
+    section.append(paragraph(L().run.runsNote.replace('{n}', String(runs.length))));
+    const engineOrder = data.meta.engines.map(engine => engine.engine);
+    const groups = new Map();
+    for (const run of runs) {
+        if (!groups.has(run.engine)) groups.set(run.engine, []);
+        groups.get(run.engine).push(run);
+    }
+    const engines = [...engineOrder, ...[...groups.keys()].filter(name => !engineOrder.includes(name))];
+    for (const engine of engines) {
+        const group = groups.get(engine);
+        if (!group) continue;
+        section.append(heading('h4', engine));
+        for (const run of group) section.append(runCard(run));
+    }
+    return section;
+}
+
+function frozenSection(one) {
+    const record = data.frozen[one.id];
+    if (!record) return null;
+    const lang = L();
+    const section = document.createElement('article');
+    section.append(heading('h3', lang.sections.frozen));
+    if (record.v) section.append(badge(verdictLabel(record.v), lang.frozenL.verdict), ' ');
+    if (record.observation != null) {
+        section.append(heading('h4', lang.frozenL.observation));
+        section.append(renderValue(record.observation));
+    }
+    if (record.excerpts && record.excerpts.length) {
+        section.append(heading('h4', lang.frozenL.excerpts));
+        section.append(renderValue(record.excerpts));
+    }
+    if (record.limits) {
+        section.append(heading('h4', lang.recoveryL.limitations), renderValue(record.limits));
+    }
+    if (record.followup) section.append(heading('h4', lang.frozenL.followup), renderValue(record.followup));
+    if (record.registry) {
+        const line = document.createElement('p');
+        line.className = 'sha';
+        line.textContent = lang.frozenL.registry + ': ' + record.registry;
+        section.append(line);
+    }
+    return section;
+}
+
+function recoverySection(one) {
+    const records = data.recovery[one.id];
+    if (!records || !records.length) return null;
+    const lang = L();
+    const section = document.createElement('article');
+    section.append(heading('h3', lang.sections.recovery));
+    for (const record of records) {
+        const card = document.createElement('article');
+        const typeLabel = labels[state.lang].recorded.saved_projection === record.type
+            ? record.type : (lang.recoveryL.fields + ' \u00b7 ' + record.type);
+        card.append(heading('h4', typeLabel));
+        if (record.v) card.append(badge(verdictLabel(record.v), lang.recoveryL.verdict), ' ');
+        if (record.roles.length) card.append(heading('h4', lang.asset.role), renderValue(record.roles));
+        if (record.fields != null) card.append(renderValue(record.fields));
+        if (record.limitations.length) {
+            card.append(heading('h4', lang.recoveryL.limitations));
+            card.append(renderValue(record.limitations));
+        }
+        section.append(card);
+    }
+    return section;
+}
+
+function scopeSection(one) {
+    const record = data.scopes[one.id];
+    if (!record) return null;
+    const section = document.createElement('article');
+    section.append(heading('h3', L().sections.scope));
+    section.append(paragraph(record[state.lang] || record.ja || record.en || ''));
+    return section;
+}
+
+function relatedSection(one) {
+    const groups = relatedByCase.get(one.id);
+    if (!groups || !groups.length) return null;
+    const section = document.createElement('article');
+    section.append(heading('h3', L().sections.related));
+    for (const group of groups) {
+        const card = document.createElement('article');
+        card.append(paragraph(group[state.lang] || group.ja || group.en || ''));
+        const meta = document.createElement('div');
+        meta.append(pathLink(group.source));
+        if (group.sha256) {
+            const sha = document.createElement('span');
+            sha.className = 'sha';
+            sha.textContent = ' ' + shortSha(group.sha256);
+            sha.title = group.sha256;
+            meta.append(sha);
+        }
+        card.append(meta);
+        const chips = document.createElement('div');
+        chips.className = 'chips';
+        for (const caseId of group.cases) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = caseId;
+            button.addEventListener('click', () => {
+                const position = cases.findIndex(item => item.id === caseId);
+                if (position >= 0) openCase(position);
+            });
+            chips.append(button);
+        }
+        card.append(chips);
+        section.append(card);
+    }
+    return section;
+}
+
+function evidenceSection(one) {
+    const lang = L();
+    const section = document.createElement('article');
+    section.append(heading('h3', lang.sections.inputs + ' \u00b7 ' + lang.sections.outputs));
+    const roleOrder = ['byte_match_only', 'shared_inputs', 'case_linked_evidence'];
+    let any = false;
+    for (const role of roleOrder) {
+        const indexes = one.inputs[role];
+        if (!indexes || !indexes.length) continue;
+        any = true;
+        section.append(heading('h4', lang.inputRoles[role] || role));
+        section.append(assetList(indexes));
+    }
+    for (const [engine, indexes] of one.outputs) {
+        if (!indexes.length) continue;
+        any = true;
+        section.append(heading('h4', text(engine)));
+        section.append(assetList(indexes));
+    }
+    if (!any) return null;
+    return section;
+}
+
+function supplementalSection(one) {
+    if (!one.links.length) return null;
+    const section = document.createElement('article');
+    section.append(heading('h3', L().sections.supp));
+    for (const link of one.links) section.append(supplementalCard(link));
+    return section;
+}
+
+function readbackSection(one) {
+    if (!one.far) return null;
+    const section = document.createElement('article');
+    section.append(heading('h3', L().sections.far));
+    section.append(renderValue(one.far));
+    return section;
+}
+
+/* REGISTERED_OBSERVATIONS */
+
+function renderDetail(one) {
+    const panel = get('detailPane');
+    panel.replaceChildren();
+    const header = document.createElement('article');
+    const title = document.createElement('h2');
+    title.textContent = one.id;
+    header.append(title, badge(verdictLabel(one.verdict), L().run.verdict));
+    const targets = document.createElement('p');
+    targets.textContent = one.targets.map(target => kindLabel(target.kind) + ':' + target.name).join(' \u00b7 ');
+    header.append(targets);
+    if (data.acceptedStopBoundaries?.[one.id]) {
+        header.append(paragraph(state.lang === 'ja' ? '到達不能として確認した範囲を含む'
+            : 'Includes an accepted stop boundary'));
+    }
+    const links = document.createElement('p');
+    links.append(pathLink('docs/survey-browser.html'));
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = L().close;
+    close.addEventListener('click', closeDetail);
+    links.append(' \u00b7 ', close);
+    header.append(links);
+    panel.append(header);
+    const sections = [registeredObservations(data.registeredCases?.[one.id], state.lang, pathLink),
+        runsSection(one), frozenSection(one), recoverySection(one),
+        scopeSection(one), relatedSection(one), evidenceSection(one),
+        supplementalSection(one), readbackSection(one)];
+    const present = sections.filter(section => section !== null);
+    if (!present.length) {
+        const empty = document.createElement('article');
+        empty.append(paragraph(L().none));
+        panel.append(empty);
+    } else {
+        panel.append(...present);
+    }
+    panel.hidden = false;
+    panel.focus();
+}
+
+function setLanguage(lang) {
+    state.lang = lang;
+    renderHeader();
+    renderList();
+    if (state.selected >= 0) renderDetail(cases[state.selected]);
+}
+
+get('search').addEventListener('input', event => {
+    state.query = event.target.value;
+    applyFilter();
+});
+get('more').addEventListener('click', () => {
+    state.offset += PAGE;
+    renderList();
+});
+get('lang').addEventListener('click', () => {
+    setLanguage(state.lang === 'ja' ? 'en' : 'ja');
+});
+get('results').addEventListener('click', event => {
+    const row = event.target.closest('.case-row');
+    if (!row) return;
+    openCase(Number(row.dataset.position));
+});
+
+document.addEventListener('keydown', event => {
+    const inField = event.target.closest('input, textarea, select');
+    if ((event.key === '/' && !inField) ||
+        ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) {
+        event.preventDefault();
+        get('search').focus();
+        get('search').select();
+        return;
+    }
+    if (event.key === 'Escape') {
+        if (state.selected >= 0) closeDetail();
+        else if (get('search').value) {
+            get('search').value = '';
+            state.query = '';
+            applyFilter();
+        }
+        return;
+    }
+    if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        moveActive(1);
+        return;
+    }
+    if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        moveActive(-1);
+        return;
+    }
+    if (event.key === 'Enter' && !inField && state.active >= 0) {
+        event.preventDefault();
+        openCase(state.filtered[state.active]);
+        return;
+    }
+    if (!inField && (event.key === 'l' || event.key === 'L')) {
+        setLanguage(state.lang === 'ja' ? 'en' : 'ja');
+    }
+});
+
+renderHeader();
+applyFilter();
+const anchor = decodeURIComponent(location.hash.slice(1));
+const position = cases.findIndex(one => one.id === anchor);
+if (position >= 0) openCase(position);
+})();
+</script>
+</body>
+</html>

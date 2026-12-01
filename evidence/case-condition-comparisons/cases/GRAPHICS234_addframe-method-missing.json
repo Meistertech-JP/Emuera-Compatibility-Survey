@@ -1,0 +1,61 @@
+{
+  "case_id": "GRAPHICS234_addframe-method-missing",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "observations": [
+      {
+        "source_pointer": "/followup/graphics46-5ab5-01/GRAPHICS234_addframe-method-missing",
+        "value": {
+          "scope_ja": "保存した本家原ログと同じ入力条件で、比較用PyEmueraのCLI出力と停止を確認。GUI描画は比較対象外。",
+          "scope_en": "The CLI output and stop were observed with the original Native inputs. GUI rendering was outside this comparison.",
+          "receipt_sha256": "392c4ac864490de8f569a0673b1314e208e25db7574d628d8ffad51e6b9f3a58",
+          "observation": {
+            "run_id": "graphics46-5ab5-01",
+            "candidate_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "inputs": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/multi-group-101-20261117/assets/09606508abd43adf14dfe6a1d8cba5f24f6cb91fef9f1153e797da6ddb7e139c.bin",
+                "sha256": "09606508abd43adf14dfe6a1d8cba5f24f6cb91fef9f1153e797da6ddb7e139c"
+              },
+              "emuera.config": {
+                "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "native_selected": [],
+            "selected": [],
+            "exit": 1,
+            "diagnostics": [
+              "ERB/SEARCHBOUND01.ERB:9: E_UNSUPPORTED: SPRITEANIMEADDFRAME requires the Emuera graphics host"
+            ],
+            "matches_native_selected_markers": false,
+            "stream_sha256": {
+              "stdout": "005fce4a8dff8517f6643477b7e2989d8c8f45d8665e0e999dc8dd1f0a68c484",
+              "stderr": "d8b4861adf54260a55ae49ec5e3339d2f9d84645583b6c4b3f4eff8cb5bd21c8"
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/followup/c4-sprite-0804-evidence/GRAPHICS234_addframe-method-missing",
+        "value": {
+          "scope_ja": "未登録のアニメーション名で、本家と同じ9行目の診断で停止。",
+          "scope_en": "A missing animation name stopped at line 9 with the same diagnostic as Native.",
+          "receipt_sha256": "c6640abced2dc0fd08b7f5663045e0b35f39ec4a4e1c0bf1fb222f7f4c09b6c9",
+          "observation": {
+            "pyz_sha256": "0804d03f6d46489ec8d3f73ff7acf4e87e1ea4b179b851b39150add71fe90059",
+            "exit": 1,
+            "markers": [
+              "B234 1 nonempty_missing"
+            ],
+            "stdout_sha256": "005fce4a8dff8517f6643477b7e2989d8c8f45d8665e0e999dc8dd1f0a68c484",
+            "stderr_sha256": "832fe6201015a95aa78b0a70ccda9622dfc52ef0833b2872714b87bdd32cb67d"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "case_id": "ABS_STOPPED_20261116_SENTINEL_ERROR",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/abs-stopped-observer-historical/inputs/56182dd0cb2aaeb498996a7827fd1cd4141e609c1200b551c94a8f49b0c5d27a/SEARCHBOUND01.ERB",
+        "sha256": "56182dd0cb2aaeb498996a7827fd1cd4141e609c1200b551c94a8f49b0c5d27a"
+      },
+      "emuera.config": {
+        "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/abs-stopped-observer-historical/ABS_STOPPED_20261116_SENTINEL_ERROR/native.log",
+        "sha256": "ce4de3ed95b1de4b9876c3b5df1916737128cc1377307741d9081370f5b57c40",
+        "encoding": "utf-16"
+      },
+      "selected-state-readback.json": {
+        "path": "evidence/abs-stopped-observer-historical/ABS_STOPPED_20261116_SENTINEL_ERROR/selected-state-readback.json",
+        "sha256": "02aaf5e05019c191f739c643214caca98e680987f0a9339d022d683690e5afc9",
+        "encoding": "utf-8"
+      }
+    },
+    "native_selected_slots": [
+      [
+        761116,
+        861116,
+        "ABS_KEEP"
+      ],
+      [
+        761116,
+        861116,
+        "ABS_KEEP"
+      ]
+    ],
+    "native_fault": {
+      "file": "SEARCHBOUND01.ERB",
+      "line": 7,
+      "predicate": "signed int64 minimum ABS"
+    },
+    "runs": {
+      "public": {
+        "outcome": "error",
+        "wait_slots": [],
+        "stopped_slots": [
+          761116,
+          861116,
+          "ABS_KEEP"
+        ],
+        "fault": {
+          "file": "SEARCHBOUND01.ERB",
+          "line": 7,
+          "message": "ABS Int64 overflow",
+          "code": "E_ARITH"
+        },
+        "display": "BEFORE\n※※※ログファイルをemuera.logに出力しました※※※\n",
+        "streams": {
+          "observer.json": {
+            "path": "evidence/case-condition-comparisons/streams/e6c947097bc84e0d0ae922d230ed21db03921bb68377da9f127496d758199a3e.bin",
+            "sha256": "e6c947097bc84e0d0ae922d230ed21db03921bb68377da9f127496d758199a3e",
+            "size": 285
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        },
+        "observer_exit_code": 0
+      },
+      "candidate": {
+        "outcome": "error",
+        "wait_slots": [],
+        "stopped_slots": [
+          761116,
+          861116,
+          "ABS_KEEP"
+        ],
+        "fault": {
+          "file": "SEARCHBOUND01.ERB",
+          "line": 7,
+          "message": "ABS Int64 overflow",
+          "code": "E_ARITH"
+        },
+        "display": "BEFORE\n※※※ログファイルをemuera.logに出力しました※※※\n",
+        "streams": {
+          "observer.json": {
+            "path": "evidence/case-condition-comparisons/streams/e6c947097bc84e0d0ae922d230ed21db03921bb68377da9f127496d758199a3e.bin",
+            "sha256": "e6c947097bc84e0d0ae922d230ed21db03921bb68377da9f127496d758199a3e",
+            "size": 285
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        },
+        "observer_exit_code": 0
+      }
+    },
+    "native_natural_exit_observed": false,
+    "scope": "Compare selected slots after the error, the fixture line, and the presence of an ABS overflow. Message literals, host exit and unobserved state are outside this comparison."
+  }
+}

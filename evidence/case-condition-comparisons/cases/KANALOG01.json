@@ -1,0 +1,114 @@
+{
+  "case_id": "KANALOG01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "843ad3d2224174a799213cd6019a2c87a140a93e10044b9bac800830a790b819"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "ERB/KANALOG01.ERB": {
+        "path": "evidence/kana-encode-reset-original-historical/inputs/3056ab9e9d763647a3e7ffd9928fef208b5061c8a90ad6ae33c5be11b4ffd631/KANALOG01.ERB",
+        "sha256": "3056ab9e9d763647a3e7ffd9928fef208b5061c8a90ad6ae33c5be11b4ffd631"
+      },
+      "emuera.config": {
+        "path": "evidence/kana-encode-reset-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/kana-encode-reset-original-historical/KANALOG01/native.log",
+        "sha256": "0bcb67219e8180d29f347f3f2602c4e26b6d1a3cfc944bf61b69634b7716eee9",
+        "encoding": "utf-16"
+      },
+      "pyemuera-emuera.log": {
+        "path": "evidence/kana-encode-reset-original-historical/KANALOG01/pyemuera-emuera.log",
+        "sha256": "819abc8ca1db0cd34c60537ff17d5792f7c7784ed39b470cf9ad91e58dc4c9f1",
+        "encoding": "utf-16"
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "300a",
+    "historical_cli_exit_code": null,
+    "native_lines": [
+      "Now Loading...",
+      "BEGIN",
+      "MODE0",
+      "[あアｱ A]",
+      "MODE1",
+      "[アアｱ A]",
+      "MODE2",
+      "[ああｱ A]",
+      "MODE3",
+      "［あああ　Ａ］"
+    ],
+    "native_natural_exit_observed": false,
+    "native_stop_line": null,
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "archived_cli_bytes_equal": {
+          "pyemuera-emuera.log": true
+        },
+        "history_bytes_match_native": false,
+        "mismatched_lines": [
+          {
+            "line": 8,
+            "native": "[ああｱ A]",
+            "pyemuera": "[あああ A]"
+          }
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/593afdfa72820aa35787bd480f3c8a19409dad144eeea9cf69277c71921f49b2.bin",
+            "size": 171,
+            "sha256": "593afdfa72820aa35787bd480f3c8a19409dad144eeea9cf69277c71921f49b2"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee.bin",
+            "size": 216,
+            "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/819abc8ca1db0cd34c60537ff17d5792f7c7784ed39b470cf9ad91e58dc4c9f1.bin",
+            "size": 176,
+            "sha256": "819abc8ca1db0cd34c60537ff17d5792f7c7784ed39b470cf9ad91e58dc4c9f1"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "archived_cli_bytes_equal": {
+          "pyemuera-emuera.log": false
+        },
+        "history_bytes_match_native": true,
+        "mismatched_lines": [],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e46712be3bcee2f356307c0f2c74e3184d176cacc2a9dcdf2636729eb481c248.bin",
+            "size": 170,
+            "sha256": "e46712be3bcee2f356307c0f2c74e3184d176cacc2a9dcdf2636729eb481c248"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/0bcb67219e8180d29f347f3f2602c4e26b6d1a3cfc944bf61b69634b7716eee9.bin",
+            "size": 176,
+            "sha256": "0bcb67219e8180d29f347f3f2602c4e26b6d1a3cfc944bf61b69634b7716eee9"
+          }
+        }
+      }
+    },
+    "scope": "For index failures compare the marker sequence, stop line and diagnostic text. For kana and reset compare the saved output history. No Native exit or state beyond the recorded window is inferred."
+  }
+}

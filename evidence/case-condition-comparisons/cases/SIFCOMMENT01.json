@@ -1,0 +1,129 @@
+{
+  "case_id": "SIFCOMMENT01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "a1339305bd32f95166d3eec14fe218d91ba427004bd8c2826fca2b44560e3c61"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/phase2-crop-replay-inputs/SIFCOMMENT01/ERB/MAIN.ERB",
+        "sha256": "185ea7350dba8ee6f109ac596d2f135c4baed6c36794b97909901b1a48b721c6",
+        "role": "historical_case_fixture"
+      },
+      "input-tape.txt": {
+        "path": "evidence/phase2-crop-replay-inputs/SIFCOMMENT01/input-tape.txt",
+        "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+        "role": "historical_input_tape"
+      },
+      "emuera.config": {
+        "path": "evidence/phase2-crop-replay-inputs/SIFCOMMENT01/emuera.config",
+        "sha256": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24",
+        "role": "historical_pyemuera_config"
+      }
+    },
+    "options": [
+      ".",
+      "--wait",
+      "--inputs",
+      "input-tape.txt"
+    ],
+    "stdin_hex": "",
+    "archived_outputs": {
+      "native-output-region.png": {
+        "path": "evidence/phase2-crop-comparisons/SIFCOMMENT01/native-output-region.png",
+        "sha256": "dd845737a7b45a50b62130d471d93c85aed15266a152b7c3eb594a96300bb218",
+        "encoding": null
+      },
+      "pyemuera-stdout.bin": {
+        "path": "evidence/phase2-crop-comparisons/SIFCOMMENT01/pyemuera-stdout.bin",
+        "sha256": "d97fb5c33397e3958a35b8acd99746c591bb11699313179a6c95300c9dfd47b3",
+        "encoding": "utf-8-sig"
+      }
+    },
+    "recorded_native_observation_scope": "Native crop and Py stdout both include BEFORE_COMMENT_SIF and omit AFTER_COMMENT_SIF; x is accepted by INPUTS.",
+    "cross_index_provenance": {
+      "basis": "CLI provenance differs across the two indexes",
+      "verified_same_cli_run": false,
+      "checks": {
+        "same_archived_cli_receipt": false,
+        "same_cli_engine": true,
+        "same_cli_exit": true,
+        "same_stdout_sha256": true,
+        "same_stdout_path": true
+      },
+      "input_index_receipt_sha256": "f63f9dffff39418312d06003e26601dd1f4723eb70d4a13ae2457844bb1d9405",
+      "output_index_receipt_sha256": "c1ff99fa0c862f6ad8b82f0ad9271ffdfa227e459c2a2dab2360661b4885cda1",
+      "input_index_stdout": {
+        "path": "evidence/phase2-crop-comparisons/SIFCOMMENT01/pyemuera-stdout.bin",
+        "sha256": "d97fb5c33397e3958a35b8acd99746c591bb11699313179a6c95300c9dfd47b3"
+      },
+      "output_index_stdout": {
+        "path": "evidence/phase2-crop-comparisons/SIFCOMMENT01/pyemuera-stdout.bin",
+        "sha256": "d97fb5c33397e3958a35b8acd99746c591bb11699313179a6c95300c9dfd47b3",
+        "encoding": "utf-8-sig"
+      }
+    },
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "checks": {
+          "expected_exit_code": true,
+          "archived_stdout_byte_equal": true,
+          "stderr_matches_input_index": true,
+          "stderr_matches_output_index": null
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d97fb5c33397e3958a35b8acd99746c591bb11699313179a6c95300c9dfd47b3.bin",
+            "sha256": "d97fb5c33397e3958a35b8acd99746c591bb11699313179a6c95300c9dfd47b3",
+            "size": 39
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        },
+        "native_visible_lines_match": true,
+        "stdout_after_visible_lines": []
+      },
+      "candidate": {
+        "exit_code": 0,
+        "checks": {
+          "expected_exit_code": true,
+          "archived_stdout_byte_equal": true,
+          "stderr_matches_input_index": true,
+          "stderr_matches_output_index": null
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d97fb5c33397e3958a35b8acd99746c591bb11699313179a6c95300c9dfd47b3.bin",
+            "sha256": "d97fb5c33397e3958a35b8acd99746c591bb11699313179a6c95300c9dfd47b3",
+            "size": 39
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        },
+        "native_visible_lines_match": true,
+        "stdout_after_visible_lines": []
+      }
+    },
+    "scope": "Replays the recovered CLI fixture and stdin tape. The saved Native crop is related evidence for this case. Receipt hash disagreement is retained.",
+    "native_visible_lines": [
+      "Now Loading...",
+      "BEFORE_COMMENT_SIF",
+      "x"
+    ],
+    "native_observation_source": "Manual reading of the stored Native output-region crop.",
+    "native_natural_exit_observed": false
+  }
+}

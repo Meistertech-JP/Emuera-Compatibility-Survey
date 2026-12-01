@@ -1,0 +1,109 @@
+{
+  "case_id": "RECEIPT252_method_as_command_SPRITEPOSY",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "native_lines": [
+      "Now Loading...",
+      "AFTER=0",
+      "DONE"
+    ],
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/sprite-eight-original-historical/inputs/54198ae5d555246cfc1ebbcb1d259936044637661704841b7324ac0ee7269460/SEARCHBOUND01.ERB",
+        "sha256": "54198ae5d555246cfc1ebbcb1d259936044637661704841b7324ac0ee7269460"
+      },
+      "emuera.config": {
+        "path": "evidence/sprite-eight-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEPOSY/native.log",
+        "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEPOSY/stdout.bin",
+        "sha256": "a4814663bc4ef1f634cfdfd268dd8e49f0a87ff9b85d622c7298358ef71a6a9f",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEPOSY/stderr.bin",
+        "sha256": "5121b0c81b485f5ed78ab86941f00ec061d49d500543729915ea142d3616e512",
+        "encoding": "cp932"
+      }
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "警告Lv2:SEARCHBOUND01.ERB:2行目:解釈できない行です",
+          "SPRITEPOSY \"ZZ_MISSING\"",
+          "ERBコードに解釈不可能な行があるためEmueraを終了します"
+        ],
+        "original_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "native_export_byte_equal": false,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/a4814663bc4ef1f634cfdfd268dd8e49f0a87ff9b85d622c7298358ef71a6a9f.bin",
+            "sha256": "a4814663bc4ef1f634cfdfd268dd8e49f0a87ff9b85d622c7298358ef71a6a9f",
+            "size": 148
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5121b0c81b485f5ed78ab86941f00ec061d49d500543729915ea142d3616e512.bin",
+            "sha256": "5121b0c81b485f5ed78ab86941f00ec061d49d500543729915ea142d3616e512",
+            "size": 88
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "selected_lines": [
+          "Now Loading...",
+          "AFTER=0",
+          "DONE"
+        ],
+        "original_cli_bytes_equal": {
+          "stdout.bin": false,
+          "stderr.bin": false
+        },
+        "native_export_byte_equal": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/aaa43c000d70148eb5650632215674c77c46acfd2746ca7044ceee9068cab3bd.bin",
+            "sha256": "aaa43c000d70148eb5650632215674c77c46acfd2746ca7044ceee9068cab3bd",
+            "size": 89
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7.bin",
+            "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7",
+            "size": 64
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false,
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Compare expression and command forms separately through their displayed return values and DONE. Only the OUTPUTLOG notice is omitted from the CLI display comparison. The archived observation does not cover pixel output or general sprite rendering."
+  }
+}

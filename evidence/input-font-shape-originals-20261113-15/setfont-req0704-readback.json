@@ -1,0 +1,76 @@
+{
+  "case_id": "SETFONT_NONINSTALLED_FONT_FALLBACK_20261115",
+  "historical_verdict": "different_scoped",
+  "requirement": "REQ0704",
+  "requirement_text_sha256": "7acc0e4ecdb31f051a4edf1ea11b5fa30f4c5ed4ef5c7f8deb2ae5f2e9d7175a",
+  "native_v24_archive_sha256": "fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
+  "source_members": {
+    "Emuera1824+v24/src1824+v24/src1824/Emuera/GameProc/Process.ScriptProc.cs": {
+      "sha256": "fbbdeecb2bf1e5aefbdc1334c7c09868f8707ca251440a7d36856608cac08ccb",
+      "checked_lines": [
+        486,
+        490,
+        491
+      ]
+    },
+    "Emuera1824+v24/src1824+v24/src1824/Emuera/GameView/EmueraConsole.Print.cs": {
+      "sha256": "6b9a9b360a25d0064e37563b13fd1afa832ee5c2f88192f752347d54498e4e53",
+      "checked_lines": [
+        60
+      ]
+    },
+    "Emuera1824+v24/src1824+v24/src1824/Emuera/GameData/Function/Creator.Method.cs": {
+      "sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+      "checked_lines": [
+        635
+      ]
+    },
+    "Emuera1824+v24/src1824+v24/src1824/Emuera/GameView/ConsoleStyledString.cs": {
+      "sha256": "5b2968660aafed1dd74955da0618fc6e7593eae061d6c88f5a957cd30eb470fd",
+      "checked_lines": [
+        23,
+        24,
+        26
+      ]
+    },
+    "Emuera1824+v24/src1824+v24/src1824/Emuera/Config/Config.cs": {
+      "sha256": "4f250fa7e630db18a03eac104f09256e87d20c30212f5d1ad1fa65e79e7670c2",
+      "checked_lines": [
+        189,
+        190,
+        200,
+        204
+      ]
+    }
+  },
+  "archived_fixture_and_observation_pins": {
+    "evidence/input-font-shape-originals-20261113-15/SETFONT_NONINSTALLED_FONT_FALLBACK_20261115/fixture/ERB/SEARCHBOUND01.ERB": "1532c1819220fba07751d558c0905c43802a8355b9a6095eaf5e114697e91a8a",
+    "evidence/input-font-shape-originals-20261113-15/SETFONT_NONINSTALLED_FONT_FALLBACK_20261115/fixture/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "evidence/input-font-shape-originals-20261113-15/SETFONT_NONINSTALLED_FONT_FALLBACK_20261115/native.log": "afdae2d968096e36f88336f08840344685555df57a5e6172b4cbc18e4c097eda",
+    "evidence/input-font-shape-originals-20261113-15/SETFONT_NONINSTALLED_FONT_FALLBACK_20261115/public.log": "afdae2d968096e36f88336f08840344685555df57a5e6172b4cbc18e4c097eda"
+  },
+  "both_saved_logs_markers": [
+    "BEFORE",
+    "STORED=[zz_missing_font]",
+    "TEXT_RENDER_PROBE",
+    "AFTER"
+  ],
+  "platform_constructor_probe": {
+    "requested_name": "zz_missing_font",
+    "matching_installed_family_count": 0,
+    "returned_name": "Microsoft Sans Serif",
+    "original_font_name": "zz_missing_font",
+    "size": 18,
+    "style": "Regular",
+    "unit": "Pixel",
+    "powershell": "5.1.19041.7844",
+    "clr": "4.0.30319.42000",
+    "framework_release": 533509,
+    "os": "10.0.19045.0",
+    "default_culture": "ja-JP",
+    "drawing_assembly": "System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+    "utc": "2026-11-30T15:53:42.084096Z"
+  },
+  "probe_sha256": "c333e70669e57d002e3bbcf9515e2019da006bd76c17b22d7c54ebeed17ed9d5",
+  "scope": "Archived Emuera and public PyEmuera read the requested name and continue. Emuera v24's source preserves the requested name and calls System.Drawing.Font for the styled text. A separate Windows .NET Framework probe of that constructor returned Microsoft Sans Serif for the uninstalled name. It did not inspect or rasterize Emuera's own Font object."
+}

@@ -17,3 +17,5 @@ python -I -B file_set_manifest.py verify --manifest manifest.json --root evidenc
 ```
 
 The manifest verifies bytes and completeness, not authenticity, permission to publish or semantic correctness. Obtain its SHA-256 through a separately trusted channel.
+
+These exact fixtures can be replayed with the pinned Native executable on Windows. [Replay instructions](../../harness/README.md#replay-the-38-historical-native-graphics-cases)

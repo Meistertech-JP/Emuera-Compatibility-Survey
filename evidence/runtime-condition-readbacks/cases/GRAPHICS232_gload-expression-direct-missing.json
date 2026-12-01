@@ -1,0 +1,203 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "GRAPHICS232_gload-expression-direct-missing": {
+      "historical_verdict": "different_scoped",
+      "index": "graphics232-observed-historical",
+      "inputs": [
+        {
+          "file": "GRAPHICS232_gload-expression-direct-missing/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "45b1ecf29fa7e7f845c148d92068a44fc57e8badee15ea02fd89b3364ed8debe",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "GRAPHICS232_gload-expression-direct-missing/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "GRAPHICS232_gload-expression-direct-missing/outputs/Emuera/native-01/emuera.log",
+            "sha256": "da52c048c80ef5e780719bc8c3a6ceb05e11f8565903270f23ac5c0b08e6ac75",
+            "role": "original Native OUTPUTLOG"
+          },
+          {
+            "file": "GRAPHICS232_gload-expression-direct-missing/outputs/Emuera/native-02/emuera.log",
+            "sha256": "da52c048c80ef5e780719bc8c3a6ceb05e11f8565903270f23ac5c0b08e6ac75",
+            "role": "original Native OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "GRAPHICS232_gload-expression-direct-missing/outputs/PyEmuera/emuera.log",
+            "sha256": "73f0fd315a047976ae8fc9c0db2679534ccde174353be947688213ca189c33b2",
+            "role": "original PyEmuera CLI OUTPUTLOG"
+          },
+          {
+            "file": "GRAPHICS232_gload-expression-direct-missing/outputs/PyEmuera/cli.stdout.bin",
+            "sha256": "eb555a3dcfd93691382c6affb600a7c54f5b47bf38e139a093623014b5d52cb8",
+            "role": "original PyEmuera CLI stdout; target-resolution/loader stop scope"
+          },
+          {
+            "file": "GRAPHICS232_gload-expression-direct-missing/outputs/PyEmuera/cli.stderr.bin",
+            "sha256": "8b04d7f75cd6a767414685f3d673a410f7294f42418dad86bf5ef05311e6ec2c",
+            "role": "original PyEmuera CLI stderr; target-resolution/loader stop scope"
+          }
+        ]
+      },
+      "native_lines": [
+        "Now Loading...",
+        "BEGIN232 gload-expression-direct-missing",
+        "ENTER_DIRECT",
+        "OBS_DIRECT",
+        "RET=0",
+        "R=701",
+        "RS=sentinel232",
+        "EVAL=12",
+        "EXISTS=0",
+        "W=0",
+        "H=0",
+        "P00=-1",
+        "P32=-1",
+        "END_DIRECT",
+        "DONE232"
+      ],
+      "native_terminal_marker": true,
+      "native_natural_exit": "unobserved",
+      "scope": {
+        "same_fixture_input_identity_all_three_routes": true,
+        "native_repeat_logs_byte_identical": true,
+        "native_done_marker_but_natural_exit_not_observed": true,
+        "pyemuera_target_body_executed": false,
+        "gui_observation": "unobserved; no screenshot evidence",
+        "native_error_diagnostic": "not exported in saved OUTPUTLOG; do not infer absence of fatal state",
+        "case_scope": "Native selected behavior vs public target availability",
+        "axes": {
+          "output": "raw Native repeats equal; cross-engine diagnostic/output differs",
+          "state": "Native selected return/RESULT/RESULTS/existence/dimensions/pixels captured only for returning cases; public unavailable",
+          "evaluation": "Native helper sequence captured only after returning calls; public post-error sequence unobserved",
+          "exception": "Native invalid-ID error predicted by exact source; runtime diagnostic not exported; public code/location captured",
+          "GUI": "unobserved; no screenshots"
+        },
+        "scenario": "direct-missing",
+        "target": "expression_function:GLOAD",
+        "limitations": "Native saved OUTPUTLOG observations only; native runtime diagnostic and GUI not observed. PyEmuera evidence is CLI resolution/load behavior only; post-error state and GUI unobserved."
+      },
+      "comparison_ignoring_outputlog_notice": "selected_output_and_continuation_match",
+      "visual_gui_comparison": "unobserved",
+      "current_and_public": {
+        "public": {
+          "started_utc": "2026-11-28T19:31:43.066005+00:00",
+          "finished_utc": "2026-11-28T19:31:43.483048+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "9",
+            "E_FUNCTION",
+            "Unknown function @GLOAD"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN232 gload-expression-direct-missing",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "ENTER_DIRECT",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN232 gload-expression-direct-missing",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "ENTER_DIRECT"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/eb555a3dcfd93691382c6affb600a7c54f5b47bf38e139a093623014b5d52cb8.bin",
+              "sha256": "eb555a3dcfd93691382c6affb600a7c54f5b47bf38e139a093623014b5d52cb8"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/8b04d7f75cd6a767414685f3d673a410f7294f42418dad86bf5ef05311e6ec2c.bin",
+              "sha256": "8b04d7f75cd6a767414685f3d673a410f7294f42418dad86bf5ef05311e6ec2c"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/73f0fd315a047976ae8fc9c0db2679534ccde174353be947688213ca189c33b2.bin",
+              "sha256": "73f0fd315a047976ae8fc9c0db2679534ccde174353be947688213ca189c33b2"
+            }
+          }
+        },
+        "candidate": {
+          "started_utc": "2026-11-28T19:31:43.484047+00:00",
+          "finished_utc": "2026-11-28T19:31:43.967033+00:00",
+          "exit_code": 0,
+          "diagnostic": null,
+          "done": true,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN232 gload-expression-direct-missing",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "ENTER_DIRECT",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "OBS_DIRECT",
+            "RET=0",
+            "R=701",
+            "RS=sentinel232",
+            "EVAL=12",
+            "EXISTS=0",
+            "W=0",
+            "H=0",
+            "P00=-1",
+            "P32=-1",
+            "END_DIRECT",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "DONE232",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN232 gload-expression-direct-missing",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "ENTER_DIRECT",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "OBS_DIRECT",
+            "RET=0",
+            "R=701",
+            "RS=sentinel232",
+            "EVAL=12",
+            "EXISTS=0",
+            "W=0",
+            "H=0",
+            "P00=-1",
+            "P32=-1",
+            "END_DIRECT",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "DONE232"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/52126b994ec7424f3f05ca60e762a6141d133b5d7afdb37cbba9296fcdeb63dd.bin",
+              "sha256": "52126b994ec7424f3f05ca60e762a6141d133b5d7afdb37cbba9296fcdeb63dd"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+              "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/da52c048c80ef5e780719bc8c3a6ceb05e11f8565903270f23ac5c0b08e6ac75.bin",
+              "sha256": "da52c048c80ef5e780719bc8c3a6ceb05e11f8565903270f23ac5c0b08e6ac75"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "case_id": "FLCHRORDER02",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "flags": [
+      "-X",
+      "utf8"
+    ],
+    "options": [
+      ".",
+      "--layout",
+      "raw",
+      "--encoding",
+      "auto"
+    ]
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_files": [
+      {
+        "path": "evidence/priority-order-inputs-172/FLCHRORDER02/ERB/FLCHRORDER02.ERB",
+        "sha256": "401c206fe9bab1973a5f61dee10e50fac96e32efff8dd732f3d04cd6d8212519",
+        "bytes": 220,
+        "label": "ERB/FLCHRORDER02.ERB"
+      },
+      {
+        "path": "evidence/priority-182-readback-20261120/original-outputs/O0149.log",
+        "sha256": "30d08d3c8d6b0f45af721f1cf2742fa55a6891ef15d4d356d8dd4e2599cbd48e",
+        "bytes": 406,
+        "label": "Native archived display history"
+      },
+      {
+        "path": "evidence/expression-boundary-original-historical/COLORORDER02/stdout.bin",
+        "sha256": "d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2",
+        "bytes": 36,
+        "label": "PyEmuera 3.0.0 stdout"
+      },
+      {
+        "path": "evidence/arithmetic-diagnostics-20261124/DIVMIN01_DIAGNOSTIC/public-stdout.txt",
+        "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+        "bytes": 24,
+        "label": "PyEmuera replay 806a53a8 stdout"
+      },
+      {
+        "path": "evidence/priority-182-readback-20261120/original-outputs/O0143.bin",
+        "sha256": "116ecc6c1adc8f7fa0192af890c183a713f4140d92f044322f1ee1d7564e7913",
+        "bytes": 111,
+        "label": "PyEmuera 3.0.0 stderr"
+      },
+      {
+        "path": "evidence/priority42-raw-recovered/streams/b0aab4a2a63821d6476932465192c49a432ca247b0f94b04f7c5eb810c03be62.bin",
+        "sha256": "b0aab4a2a63821d6476932465192c49a432ca247b0f94b04f7c5eb810c03be62",
+        "bytes": 143,
+        "label": "PyEmuera replay 806a53a8 stderr"
+      }
+    ],
+    "inputs": {
+      "native": {
+        "ERB/FLCHRORDER02.ERB": {
+          "path": "evidence/priority-order-inputs-172/FLCHRORDER02/ERB/FLCHRORDER02.ERB",
+          "sha256": "401c206fe9bab1973a5f61dee10e50fac96e32efff8dd732f3d04cd6d8212519",
+          "bytes": 220,
+          "label": "ERB/FLCHRORDER02.ERB"
+        },
+        "emuera.config": {
+          "root": "repo",
+          "path": "harness/fixtures/emuera.config",
+          "size": 2164,
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "cli": {
+        "ERB/FLCHRORDER02.ERB": {
+          "path": "evidence/priority-order-inputs-172/FLCHRORDER02/ERB/FLCHRORDER02.ERB",
+          "sha256": "401c206fe9bab1973a5f61dee10e50fac96e32efff8dd732f3d04cd6d8212519",
+          "bytes": 220,
+          "label": "ERB/FLCHRORDER02.ERB"
+        }
+      }
+    },
+    "saved_comparison": {
+      "case_kind": "runtime_diagnostic",
+      "native_prefix": [
+        "Now Loading...",
+        "BEFORE"
+      ],
+      "native_error_file": "FLCHRORDER02.ERB",
+      "native_error_line": 9,
+      "native_diagnostic_body": "関数の第3引数(-1)はキャラクタ位置の範囲外です",
+      "candidate_error_code": "E_INDEX"
+    },
+    "candidate_comparison": {
+      "case_kind": "runtime_diagnostic",
+      "native_prefix": [
+        "Now Loading...",
+        "BEFORE"
+      ],
+      "native_error_file": "FLCHRORDER02.ERB",
+      "native_error_line": 9,
+      "native_diagnostic_body": "関数の第3引数(-1)はキャラクタ位置の範囲外です",
+      "candidate_error_code": "E_INDEX"
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "stdin_hex": "",
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2.bin",
+            "sha256": "d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/116ecc6c1adc8f7fa0192af890c183a713f4140d92f044322f1ee1d7564e7913.bin",
+            "sha256": "116ecc6c1adc8f7fa0192af890c183a713f4140d92f044322f1ee1d7564e7913"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "stdin_hex": "300a",
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b0aab4a2a63821d6476932465192c49a432ca247b0f94b04f7c5eb810c03be62.bin",
+            "sha256": "b0aab4a2a63821d6476932465192c49a432ca247b0f94b04f7c5eb810c03be62"
+          }
+        }
+      }
+    },
+    "native_natural_exit": "unobserved",
+    "replay_condition_differences": {
+      "stdin_hex": {
+        "public": "",
+        "candidate": "300a"
+      }
+    },
+    "replay_condition_note": "以下の起動条件の差を保持しています。比較は保存記録と対応した停止までの範囲です。 / The engine-specific launch conditions are preserved below. The comparison is scoped to the recorded stopping boundary."
+  }
+}

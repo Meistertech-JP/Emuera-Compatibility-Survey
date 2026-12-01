@@ -1,0 +1,111 @@
+{
+  "case_id": "PRINTMODE_A_FORMS_RUNTIME_FORM_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "977b894bfe9310a4cd1b4c74c8a3501eac22b65614161cf3771123e244cbd6f2",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/cases/PRINTMODE_A_FORMS_RUNTIME_FORM_20261115",
+        "value": {
+          "historical_verdict": "matched_scoped",
+          "commands": [
+            "PRINTFORMS",
+            "PRINTFORMSL",
+            "PRINTFORMSD",
+            "PRINTFORMSDL"
+          ],
+          "native_lines": [
+            "Now Loading...",
+            "BEGIN_FORMSPLAIN_TEXTPLAIN_TEXT",
+            "PLAIN_TEXTPLAIN_TEXT",
+            "<AFTER_VALID_FORMS>",
+            "PRINTMODEFORMS.ERBの8行目でエラーが発生しました:Emuera1824+v24",
+            "PRINTFORMS MALFORMEDSTR()",
+            "エラー内容：0による除算が行なわれました",
+            "現在の関数：@SYSTEM_TITLE（PRINTMODEFORMS.ERBの1行目）",
+            "関数呼び出しスタック："
+          ],
+          "selected_markers": [
+            "BEGIN_FORMS",
+            "PLAIN_TEXT",
+            "<AFTER_VALID_FORMS>"
+          ],
+          "native_fault": {
+            "file": "PRINTMODEFORMS.ERB",
+            "line": 8,
+            "command": "PRINTFORMS MALFORMEDSTR()"
+          },
+          "native_natural_exit_observed": false,
+          "fixture_sha256": "2d477004e1cd91c3aa09151044133930c7f729bdb5c33d05620128c9484fc99f",
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "native_log_sha256": "61f806a82e56974af53f0a4361630ce7ab1a5d6c1da7addc186f6e84dbb88ba1",
+          "csv_bootstrap_hashes": {
+            "Abl.csv": "aa8f1a6eca06380031cc09177ccdbc780f03ed8abd6606e543c115a41861d7c1",
+            "Base.csv": "6e46ad42eac1cf66535302e37253be49e07bf68f33ffbb3a119f8ea8c5421e14",
+            "CFlag.csv": "2442989f2fcf90f32fdb292a3138a5f4d4a8d73012f7b7da524b40a6ee01ca67",
+            "Chara0.csv": "889fd61bef5bd6c59231882430c330d9173438afb1c2e31e4c5b3ea2e2b410af",
+            "GameBase.csv": "0a7520fa2ed5fd68b0e0bc534a069146555e851fc0632a5aafb301e86f1e2733",
+            "Item.csv": "dcfec47614c8a0ff5ea855c4913a82a721e0d9742a1ff1dff1816a0bf8206ad8",
+            "Palam.csv": "1819fb36d459ce5219a32f348b819a499de723709e113f0c09057c4604c3d744",
+            "Str.csv": "da35e6b935c32fd1f1c0bcea5dd1fa76019828612e50a7c709b21f974f7b29a6",
+            "StrName.csv": "28d50f40481ef131046c364bc3579fe4295fd4fa15bf7719184345d5e1d0e02c",
+            "Train.csv": "46e6595d8ef1943c3a5b34729d4b89d79df6f08c9b278fad508800043fed2152"
+          },
+          "cli_replay": [
+            "--debug",
+            "--layout",
+            "raw",
+            "--encoding",
+            "auto",
+            "."
+          ],
+          "replays": [
+            {
+              "label": "released-3.0.0",
+              "exit_code": 1,
+              "stdout_sha256": "014b047216b99df23f05f55fa6a4e1191cc3d19a0579a95ba7e7aabc7fb980ae",
+              "stderr_sha256": "d5b45b3a134f9aa89c60eda6f972cf971a289998ad0f66d7e07663c0a3b6a76f"
+            },
+            {
+              "label": "current-5ab5",
+              "exit_code": 1,
+              "stdout_sha256": "014b047216b99df23f05f55fa6a4e1191cc3d19a0579a95ba7e7aabc7fb980ae",
+              "stderr_sha256": "d5b45b3a134f9aa89c60eda6f972cf971a289998ad0f66d7e07663c0a3b6a76f"
+            }
+          ],
+          "unmeasured_consumers_kept_open": [
+            "PRINTFORMSW",
+            "PRINTFORMSKW",
+            "PRINTFORMSDW"
+          ]
+        }
+      },
+      {
+        "source_pointer": "/rechecked_original_saved_condition",
+        "value": {
+          "condition_confirmation": "confirmed_finite",
+          "scope": "Selected output and literal ASCII blank rows agree; the recorded stop line also agrees where the source probe faults. Unobserved command variants are tracked separately.",
+          "actual_output_markers": [
+            "BEGIN_FORMS",
+            "PLAIN_TEXT",
+            "<AFTER_VALID_FORMS>",
+            "stop at PRINTMODEFORMS.ERB:8"
+          ],
+          "additional_saved_evidence_sha256": {
+            "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "evidence/print-mode-outputlog-20261124/FORMS/PRINTMODEFORMS.ERB": "2d477004e1cd91c3aa09151044133930c7f729bdb5c33d05620128c9484fc99f",
+            "evidence/print-mode-outputlog-20261124/FORMS/native-1.bin": "61f806a82e56974af53f0a4361630ce7ab1a5d6c1da7addc186f6e84dbb88ba1",
+            "evidence/print-mode-outputlog-20261124/FORMS/native-2.bin": "61f806a82e56974af53f0a4361630ce7ab1a5d6c1da7addc186f6e84dbb88ba1",
+            "evidence/print-mode-outputlog-20261124/FORMS/stderr.bin": "d5b45b3a134f9aa89c60eda6f972cf971a289998ad0f66d7e07663c0a3b6a76f",
+            "evidence/print-mode-outputlog-20261124/FORMS/stdout.bin": "014b047216b99df23f05f55fa6a4e1191cc3d19a0579a95ba7e7aabc7fb980ae"
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

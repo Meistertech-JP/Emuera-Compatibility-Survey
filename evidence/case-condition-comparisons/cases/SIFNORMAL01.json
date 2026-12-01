@@ -1,0 +1,105 @@
+{
+  "case_id": "SIFNORMAL01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "8f7fef1200610efed577a9d41c7913ad65eb7de981d82c3ddb428ccba4610b2d"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "scope": "Both display A=3 and DONE before input wait/EOF; scoped visible output agrees. Native remains at INPUT; PyEmuera returns E_INPUT_EOF because no input was supplied.",
+    "native_observation_kind": "archived_native_observation_excerpt",
+    "native_natural_exit_observed": false,
+    "native_lines": [
+      "Both display A=3 and DONE before input wait/EOF; scoped visible output agrees. Native remains at INPUT; PyEmuera returns E_INPUT_EOF because no input was supplied.",
+      "",
+      "ERBは `A=0; SIF 1; A=A+3; PRINTFORML A={A}; PRINTL DONE; INPUT`。入力前の画面を比較し、両者とも `A=3` と `DONE` を表示した。PyEmuera標準出力にも `A=3`・`DONE` が記録された。これは通常命令1行を実行するこの条件の視覚・出力一致であり、画面のバイト一致を意味しない。",
+      "",
+      "One true-condition ordinary assignment only. Display is not byte equality; termination at INPUT differs by harness. False condition, structure following SIF, errors, and broader SIF compatibility remain unverified."
+    ],
+    "archived_inputs": {
+      "ERB/SIFNORMAL01.ERB": {
+        "path": "evidence/pilot-overflow-and-sif-observations/inputs/a4db37556e62fcb222ab55e6c1a99339d094e83f192a528bc3721c640a15a3b7/SIFNORMAL01.ERB",
+        "sha256": "a4db37556e62fcb222ab55e6c1a99339d094e83f192a528bc3721c640a15a3b7"
+      }
+    },
+    "archived_outputs": {
+      "historical-observation.txt": {
+        "path": "evidence/pilot-overflow-and-sif-observations/SIFNORMAL01/historical-observation.txt",
+        "sha256": "3ddf247cf251cb8f74c3925e38ed9d8fca53e2aebf3a341dfb73ac87be5db7f9",
+        "encoding": "utf-8"
+      },
+      "stdout-frozen-hash-verified.bin": {
+        "path": "evidence/pilot-overflow-and-sif-observations/SIFNORMAL01/stdout-frozen-hash-verified.bin",
+        "sha256": "00aea67a3863c755d5449ea7c56b1b0a96655b375e20846850dd85d96ba6fc5a",
+        "encoding": "utf-8"
+      },
+      "stderr-frozen-hash-verified.bin": {
+        "path": "evidence/pilot-overflow-and-sif-observations/SIFNORMAL01/stderr-frozen-hash-verified.bin",
+        "sha256": "859bb184ac0c20b0539989c7a19e940fb63d512647e1baabd040767646fa22c9",
+        "encoding": "utf-8"
+      }
+    },
+    "source_index": {
+      "path": "evidence/pilot-overflow-and-sif-observations/index.json",
+      "sha256": "ec8e6ecadd36b4f935cf9ffd1b52f88e9717a48a67a66be90e441fc809217819"
+    },
+    "options": [
+      ".",
+      "--layout",
+      "raw",
+      "--encoding",
+      "auto"
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_matches_native": true,
+        "observed_stdout_lines": [
+          "Now Loading...",
+          "A=3",
+          "DONE",
+          "> "
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/00aea67a3863c755d5449ea7c56b1b0a96655b375e20846850dd85d96ba6fc5a.bin",
+            "size": 29,
+            "sha256": "00aea67a3863c755d5449ea7c56b1b0a96655b375e20846850dd85d96ba6fc5a"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/859bb184ac0c20b0539989c7a19e940fb63d512647e1baabd040767646fa22c9.bin",
+            "size": 145,
+            "sha256": "859bb184ac0c20b0539989c7a19e940fb63d512647e1baabd040767646fa22c9"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_matches_native": true,
+        "observed_stdout_lines": [
+          "Now Loading...",
+          "A=3",
+          "DONE",
+          "> "
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/00aea67a3863c755d5449ea7c56b1b0a96655b375e20846850dd85d96ba6fc5a.bin",
+            "size": 29,
+            "sha256": "00aea67a3863c755d5449ea7c56b1b0a96655b375e20846850dd85d96ba6fc5a"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/859bb184ac0c20b0539989c7a19e940fb63d512647e1baabd040767646fa22c9.bin",
+            "size": 145,
+            "sha256": "859bb184ac0c20b0539989c7a19e940fb63d512647e1baabd040767646fa22c9"
+          }
+        }
+      }
+    }
+  }
+}

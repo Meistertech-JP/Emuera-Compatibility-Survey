@@ -1,0 +1,96 @@
+{
+  "case_id": "ORDER02_DIAGNOSTIC",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "family": "divmod_replay",
+    "runs": {
+      "public": {
+        "start_utc": "2026-11-28T20:03:50.459726+00:00",
+        "end_utc": "2026-11-28T20:03:50.859787+00:00",
+        "exit_code": 1,
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083.bin",
+            "sha256": "8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083",
+            "size": 38
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/209c79cd537eb1a1bbd3f83fe287aaed698d49252f3c5fc889061d761bc95ab6.bin",
+            "sha256": "209c79cd537eb1a1bbd3f83fe287aaed698d49252f3c5fc889061d761bc95ab6",
+            "size": 95
+          }
+        }
+      },
+      "candidate": {
+        "start_utc": "2026-11-28T20:03:50.860787+00:00",
+        "end_utc": "2026-11-28T20:03:51.284844+00:00",
+        "exit_code": 1,
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083.bin",
+            "sha256": "8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083",
+            "size": 38
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/209c79cd537eb1a1bbd3f83fe287aaed698d49252f3c5fc889061d761bc95ab6.bin",
+            "sha256": "209c79cd537eb1a1bbd3f83fe287aaed698d49252f3c5fc889061d761bc95ab6",
+            "size": 95
+          }
+        },
+        "diagnostic": "ERB/ORDER02.ERB:3: E_ARITH: 0による除算が行なわれました"
+      }
+    },
+    "archive_members": {
+      "ERB/ORDER02.ERB": {
+        "path": "evidence/arithmetic-diagnostics-20261124/ORDER02_DIAGNOSTIC/ORDER02.ERB",
+        "sha256": "9b02786d35a282ab4cbc0cd8658583a0959f9d009629f8d58feb20cf7cf07310"
+      },
+      "native_config": {
+        "path": "evidence/c2-native-order-phase2-194/ORDER02_DIAGNOSTIC/Native/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log": {
+        "path": "evidence/arithmetic-diagnostics-20261124/ORDER02_DIAGNOSTIC/native-1.log",
+        "sha256": "94adb8bf9cbd6b867108046971e0ec5c67cc6694273d0db25f0e432139619c20"
+      },
+      "stdout.bin": {
+        "path": "evidence/arithmetic-diagnostics-20261124/ORDER02_DIAGNOSTIC/public-stdout.txt",
+        "sha256": "8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083"
+      },
+      "stderr.bin": {
+        "path": "evidence/arithmetic-diagnostics-20261124/ORDER02_DIAGNOSTIC/public-stderr.txt",
+        "sha256": "209c79cd537eb1a1bbd3f83fe287aaed698d49252f3c5fc889061d761bc95ab6"
+      }
+    },
+    "historical_invocation_sha256": {
+      "native_receipt_sha256": "425fd1d08ec76ab57666a7be4fa5e16756b8091202deb7e3d6536353aaa7ff5b",
+      "public_receipt_sha256": "f70278ffcac27a48c1b401f81fde0a92d1142e8c32715bef20a6b604e5ac9725"
+    },
+    "cli_options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE",
+      "RIGHT_CALLED",
+      "ORDER02.ERBの3行目でエラーが発生しました:Emuera1824+v24",
+      "A=ZZ_LHS()/ZZ_ZERO()",
+      "エラー内容：0による除算が行なわれました",
+      "現在の関数：@SYSTEM_TITLE（ORDER02.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "compared_native_output": [
+      "Now Loading...",
+      "BEFORE",
+      "RIGHT_CALLED"
+    ],
+    "native_natural_exit_observed": false
+  }
+}

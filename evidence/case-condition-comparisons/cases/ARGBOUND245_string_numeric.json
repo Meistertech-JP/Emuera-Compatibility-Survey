@@ -1,0 +1,146 @@
+{
+  "case_id": "ARGBOUND245_string_numeric",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "native_lines": [
+      "BEGIN245 string_numeric",
+      "BEFORE245 N=1 R=701"
+    ],
+    "native_diagnostic": {
+      "body": "ADDCOPYCHARA命令:第1引数の型が正しくありません",
+      "line": 9
+    },
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "root": "repo",
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_string_numeric/fixture/SEARCHBOUND01.ERB",
+        "size": 376,
+        "sha256": "e9cc18847fcd927d2f77358747d43d9ca2e88092c4b1ca6697b5d0e5f1e633d5"
+      },
+      "emuera.config": {
+        "root": "repo",
+        "path": "evidence/native-config-fixture-links-182/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "size": 2164,
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "comparison_record": {
+        "root": "repo",
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_string_numeric/record.json",
+        "size": 4270,
+        "sha256": "47b1884225f5e2c71af590a237fb8b6d4ccb59f4f781a3fe1724231488ce367c"
+      },
+      "native-01": {
+        "root": "repo",
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_string_numeric/raw/native-01-emuera.log",
+        "size": 514,
+        "sha256": "7ef9c74ca10777d2bdbba55b7dc282c819651ea6d4a73bc7a8001577c8437fc9"
+      },
+      "native-02": {
+        "root": "repo",
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_string_numeric/raw/native-02-emuera.log",
+        "size": 514,
+        "sha256": "7ef9c74ca10777d2bdbba55b7dc282c819651ea6d4a73bc7a8001577c8437fc9"
+      },
+      "public": {
+        "root": "repo",
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_string_numeric/raw/public-stdout.bin",
+        "size": 120,
+        "sha256": "7cba605b0d90e6089a73d6e370840fe300a379773a02f8226502662a3c8bb6d6"
+      },
+      "public_stderr": {
+        "root": "repo",
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_string_numeric/raw/public-stderr.bin",
+        "size": 217,
+        "sha256": "8d2d087dd950e961abdc40a240db88c27654448d41702dad22b480d293cb7081"
+      }
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "BEGIN245 string_numeric",
+          "BEFORE245 N=1 R=701"
+        ],
+        "diagnostic": {
+          "line": 9,
+          "code": "E_TYPE",
+          "body": "式の結果が数値ではありません"
+        },
+        "matches_native_diagnostic_body": false,
+        "matches_native_selected_lines": true,
+        "saved_stream_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/7cba605b0d90e6089a73d6e370840fe300a379773a02f8226502662a3c8bb6d6.bin",
+            "size": 120,
+            "sha256": "7cba605b0d90e6089a73d6e370840fe300a379773a02f8226502662a3c8bb6d6"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8d2d087dd950e961abdc40a240db88c27654448d41702dad22b480d293cb7081.bin",
+            "size": 217,
+            "sha256": "8d2d087dd950e961abdc40a240db88c27654448d41702dad22b480d293cb7081"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/fe7afd603761c769cce9f2ff07ad4208633bb2947edf0a26fcac313c8f24bfad.bin",
+            "size": 126,
+            "sha256": "fe7afd603761c769cce9f2ff07ad4208633bb2947edf0a26fcac313c8f24bfad"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "BEGIN245 string_numeric",
+          "BEFORE245 N=1 R=701"
+        ],
+        "diagnostic": {
+          "line": 9,
+          "code": "E_TYPE",
+          "body": "ADDCOPYCHARA命令:第1引数の型が正しくありません"
+        },
+        "matches_native_diagnostic_body": true,
+        "matches_native_selected_lines": true,
+        "saved_stream_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/7cba605b0d90e6089a73d6e370840fe300a379773a02f8226502662a3c8bb6d6.bin",
+            "size": 120,
+            "sha256": "7cba605b0d90e6089a73d6e370840fe300a379773a02f8226502662a3c8bb6d6"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/dd07550361709a5e6f194341747826e35c961deaecad97f332a6acf2585972ba.bin",
+            "size": 235,
+            "sha256": "dd07550361709a5e6f194341747826e35c961deaecad97f332a6acf2585972ba"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/fe7afd603761c769cce9f2ff07ad4208633bb2947edf0a26fcac313c8f24bfad.bin",
+            "size": 126,
+            "sha256": "fe7afd603761c769cce9f2ff07ad4208633bb2947edf0a26fcac313c8f24bfad"
+          }
+        }
+      }
+    },
+    "scope": "No post-error hidden character state or all parser/builders generalization. Native exported log vs public stdout layouts kept distinct. Unexecuted-invalid cases only prove delayed rejection for these branches.",
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_natural_exit_observed": false,
+    "historical_comparison": "different_diagnostic_body_only_selected_state_stop_equal"
+  }
+}

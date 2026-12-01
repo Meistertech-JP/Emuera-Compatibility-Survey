@@ -1,0 +1,154 @@
+{
+  "case_id": "LINE_PARSER_DRAWLINEFORM_OMITTED_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "5e40d8edef896355f6a10056c16f40a36c3f5f658061077b4ecaf3833b75a95a"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Compare the reached pre-fault state and the diagnostics at line 7. Native GUI natural exit and post-fault state are outside this scope.",
+    "native_lines": [
+      "Now Loading...",
+      "LDG_DRAWLINEFORM_BEFORE",
+      "LDG_DRAWLINEFORM_BEFORE_STATE RESULT=701 RESULTS=[sentinel]",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "SEARCHBOUND01.ERBの7行目でエラーが発生しました:Emuera1824+v24",
+      "DRAWLINEFORM",
+      "エラー内容：DRAWLINEFORM命令:引数が設定されていません",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_DRAWLINEFORM_OMITTED_20261115/SEARCHBOUND01.ERB",
+        "sha256": "9ef0593148579638a895b2892678d82ecc599614fc7648b7a50481891ebc9177",
+        "role": "original_fixture",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/drawlineform-omitted/native-01/ERB/SEARCHBOUND01.ERB",
+        "size": 314
+      },
+      "emuera.config": {
+        "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_DRAWLINEFORM_OMITTED_20261115/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "original_settings",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/drawlineform-omitted/native-01/emuera.config",
+        "size": 2164
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_DRAWLINEFORM_OMITTED_20261115/native.log",
+        "sha256": "a0d52fc2b2971aefa68489765a9c8f062675ed3c2b42ac134ff0f96e4c15e2aa",
+        "role": "historical_emuera_log",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/drawlineform-omitted/native-01/emuera.log",
+        "size": 580
+      },
+      "stdout.bin": {
+        "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_DRAWLINEFORM_OMITTED_20261115/public.stdout.bin",
+        "sha256": "5078b332f7a519d2cb2ee28c5f4e388f074e12d6f384302194b6ccf2a63e64b9",
+        "role": "historical_pyemuera_stdout",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/drawlineform-omitted/public-01/verified.stdout.bin",
+        "size": 160
+      },
+      "stderr.bin": {
+        "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_DRAWLINEFORM_OMITTED_20261115/public.stderr.bin",
+        "sha256": "aa5b683a86c4a354a2750a4a3f283bca161fd23a32169a2cea14ec39bd6c7c09",
+        "role": "historical_pyemuera_stderr",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/drawlineform-omitted/public-01/verified.stderr.bin",
+        "size": 227
+      }
+    },
+    "source_index": {
+      "path": "evidence/rend-draw-originals-20261115/case-index.json",
+      "sha256": "b1bac381a59b24180de8e8c4914d64ca2645b9dd54c01a093f94f923332f3c60",
+      "size": 7890
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_matches_native": false,
+        "selected_markers": [
+          "LDG_DRAWLINEFORM_BEFORE",
+          "LDG_DRAWLINEFORM_BEFORE_STATE RESULT=701 RESULTS=[sentinel]"
+        ],
+        "stdout_lines": [
+          "Now Loading...",
+          "LDG_DRAWLINEFORM_BEFORE",
+          "LDG_DRAWLINEFORM_BEFORE_STATE RESULT=701 RESULTS=[sentinel]",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr_lines": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/SEARCHBOUND01.ERB:7: E_ARGUMENT: GETLINESTR関数の引数が空文字列です",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5078b332f7a519d2cb2ee28c5f4e388f074e12d6f384302194b6ccf2a63e64b9.bin",
+            "sha256": "5078b332f7a519d2cb2ee28c5f4e388f074e12d6f384302194b6ccf2a63e64b9",
+            "size": 160
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/aa5b683a86c4a354a2750a4a3f283bca161fd23a32169a2cea14ec39bd6c7c09.bin",
+            "sha256": "aa5b683a86c4a354a2750a4a3f283bca161fd23a32169a2cea14ec39bd6c7c09",
+            "size": 227
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/bdf814f600ae5266e2d4f4661269baa18f8746512e680afe16c189a721b4e41e.bin",
+            "sha256": "bdf814f600ae5266e2d4f4661269baa18f8746512e680afe16c189a721b4e41e",
+            "size": 206
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_matches_native": true,
+        "selected_markers": [
+          "LDG_DRAWLINEFORM_BEFORE",
+          "LDG_DRAWLINEFORM_BEFORE_STATE RESULT=701 RESULTS=[sentinel]"
+        ],
+        "stdout_lines": [
+          "Now Loading...",
+          "LDG_DRAWLINEFORM_BEFORE",
+          "LDG_DRAWLINEFORM_BEFORE_STATE RESULT=701 RESULTS=[sentinel]",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr_lines": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/SEARCHBOUND01.ERB:7: E_ARGUMENT: DRAWLINEFORM命令:引数が設定されていません",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5078b332f7a519d2cb2ee28c5f4e388f074e12d6f384302194b6ccf2a63e64b9.bin",
+            "sha256": "5078b332f7a519d2cb2ee28c5f4e388f074e12d6f384302194b6ccf2a63e64b9",
+            "size": 160
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/c76f59d78a72c9b7ec94f9526f8327a53156417df7ec4a200baecb553119a850.bin",
+            "sha256": "c76f59d78a72c9b7ec94f9526f8327a53156417df7ec4a200baecb553119a850",
+            "size": 234
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/bdf814f600ae5266e2d4f4661269baa18f8746512e680afe16c189a721b4e41e.bin",
+            "sha256": "bdf814f600ae5266e2d4f4661269baa18f8746512e680afe16c189a721b4e41e",
+            "size": 206
+          }
+        }
+      }
+    }
+  }
+}

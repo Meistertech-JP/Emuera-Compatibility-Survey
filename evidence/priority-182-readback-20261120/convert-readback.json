@@ -1,0 +1,140 @@
+{
+  "COVCONVERT02": {
+    "reason_ja": "基数3で両者とも3行目で停止。本家が表示した評価印は BASE_EVAL のみで、3.0.0は先に VALUE_EVAL も表示した。",
+    "reason_en": "invalid base; native evaluates base only, Py evaluates value then base",
+    "records": [
+      {
+        "label": "ERB",
+        "source_sha256": "44cffb8e817675bbad25c5fcac4ec50671d9653de7ea227ced049858ac7fcc60",
+        "text": "@SYSTEM_TITLE\r\nPRINTL BEFORE\r\nSTR:0 '= CONVERT(ZZ_VALUE(),ZZ_BADBASE())\r\nPRINTL AFTER\r\nINPUT\r\nQUIT\r\n@ZZ_VALUE\r\n#FUNCTION\r\nPRINTL VALUE_EVAL\r\nRETURNF 10\r\n@ZZ_BADBASE\r\n#FUNCTION\r\nPRINTL BASE_EVAL\r\nRETURNF 3\r\n",
+        "encoding": "utf-8"
+      },
+      {
+        "label": "Emuera",
+        "source_sha256": "11478f79d086562bf32e08fbe6fd42a6db6f802d550ca3b2f9aa863cff418a26",
+        "text": "Now Loading...\r\nBEFORE\r\nBASE_EVAL\r\nCOVCONVERT02.ERBの3行目でエラーが発生しました:Emuera1824+v24\r\nSTR:0 '= CONVERT(ZZ_VALUE(),ZZ_BADBASE())\r\nエラー内容：CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません\r\n現在の関数：@SYSTEM_TITLE（COVCONVERT02.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "PyEmuera 3.0.0",
+        "source_sha256": "8df5e7fba1c5918bad838ab0a4a60ddcd44e730eec2934c6070eefbb9a6072b9",
+        "text": "Now Loading...\r\nBEFORE\r\nVALUE_EVAL\r\nBASE_EVAL\r\n",
+        "encoding": "utf-8"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "source_sha256": "9ea68032374689d4c2cec3677a68a7a63f8e8e1e628489afaf2d1b211634f55d",
+        "text": "ERB/COVCONVERT02.ERB:3: E_ARGUMENT: CONVERT base must be 2,8,10,16\r\n  at @SYSTEM_TITLE ERB/COVCONVERT02.ERB:3\r\n",
+        "encoding": "utf-8"
+      }
+    ]
+  },
+  "COVCONVERT03": {
+    "reason_ja": "両者とも16進変換の結果は a。本家の評価印は基数→値、3.0.0は値→基数の順。",
+    "reason_en": "native base before value; Py value before base",
+    "records": [
+      {
+        "label": "ERB",
+        "source_sha256": "65851c9699aca28585be83cc6aa57a1ed5a2366246e05b15bf6061ac8e1cd6c1",
+        "text": "@SYSTEM_TITLE\r\nPRINTL BEFORE\r\nSTR:0 '= CONVERT(ZZ_VALUE(),ZZ_BASE())\r\nPRINTFORML RESULT=%STR:0%\r\nOUTPUTLOG\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n@ZZ_VALUE\r\n#FUNCTION\r\nPRINTL VALUE_EVAL\r\nRETURNF 10\r\n@ZZ_BASE\r\n#FUNCTION\r\nPRINTL BASE_EVAL\r\nRETURNF 16\r\n",
+        "encoding": "utf-8"
+      },
+      {
+        "label": "Emuera",
+        "source_sha256": "71e2ad661bdbf02c7ff3208969d2a3817551fbb33a4af1d252caebe15e66d323",
+        "text": "Now Loading...\r\nBEFORE\r\nBASE_EVAL\r\nVALUE_EVAL\r\nRESULT=a\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "PyEmuera 3.0.0",
+        "source_sha256": "3cce8242bc9c61d859f9b243c43746ea03eb6e233d143f2bec8c21f945934ad0",
+        "text": "Now Loading...\r\nBEFORE\r\nVALUE_EVAL\r\nBASE_EVAL\r\nRESULT=a\r\n",
+        "encoding": "utf-16-le-bom"
+      }
+    ]
+  },
+  "COVCONVERT04": {
+    "reason_ja": "初期値 A=0。戻り値はともに a だが、引数の副作用を記録した A は本家21、3.0.0では12。",
+    "reason_en": "native A=21 vs Py A=12 after both argument side effects; return value a",
+    "records": [
+      {
+        "label": "ERB",
+        "source_sha256": "8ae4d0a6768edf99b66f5ddda26b819f3bd73c0c77cbce1f82f526cf00120250",
+        "text": "@SYSTEM_TITLE\r\nA=0\r\nSTR:0 '= CONVERT(ZZ_VALUE(),ZZ_BASE())\r\nPRINTFORML RESULT=%STR:0%,ORDER={A}\r\nOUTPUTLOG\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n@ZZ_VALUE\r\n#FUNCTION\r\nA=A*10+1\r\nRETURNF 10\r\n@ZZ_BASE\r\n#FUNCTION\r\nA=A*10+2\r\nRETURNF 16\r\n",
+        "encoding": "utf-8"
+      },
+      {
+        "label": "Emuera",
+        "source_sha256": "9406f0b869c95092a0f7219c2651205fada6f33767998e23535e8c1585f21e3b",
+        "text": "Now Loading...\r\nRESULT=a,ORDER=21\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "PyEmuera 3.0.0",
+        "source_sha256": "7bf119c3f989c36aa79bac1b4c299d9a7dd1b889cde639fed1efdb2ee091bc7e",
+        "text": "Now Loading...\r\nRESULT=a,ORDER=12\r\n",
+        "encoding": "utf-16-le-bom"
+      }
+    ]
+  },
+  "COVCONVERTCMD01": {
+    "reason_ja": "命令形式で初期値 A=0。RESULTS はともに a。引数評価後の A は本家21、3.0.0では12。",
+    "reason_en": "native A=21 vs Py A=12 after both side effects; RESULTS=a",
+    "records": [
+      {
+        "label": "ERB",
+        "source_sha256": "ff052675b66a9fddea5f0b2fb46feb3a2d8ee64d6737da927c996458950faabe",
+        "text": "@SYSTEM_TITLE\r\nA=0\r\nCONVERT ZZ_VALUE(),ZZ_BASE()\r\nPRINTFORML RESULT=%RESULTS%,ORDER={A}\r\nOUTPUTLOG\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n@ZZ_VALUE\r\n#FUNCTION\r\nA=A*10+1\r\nRETURNF 10\r\n@ZZ_BASE\r\n#FUNCTION\r\nA=A*10+2\r\nRETURNF 16\r\n",
+        "encoding": "utf-8"
+      },
+      {
+        "label": "Emuera",
+        "source_sha256": "9406f0b869c95092a0f7219c2651205fada6f33767998e23535e8c1585f21e3b",
+        "text": "Now Loading...\r\nRESULT=a,ORDER=21\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "PyEmuera 3.0.0",
+        "source_sha256": "3b9812802b44b055c2d4c5e1b50dc6fb8fb9dc09eedfa74241c0a839fac29479",
+        "text": "Now Loading...\r\nRESULT=a,ORDER=12\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nDONE\r\n> 0\r\n",
+        "encoding": "utf-8"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "source_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "encoding": "utf-8"
+      }
+    ]
+  },
+  "COVCONVERTCMD02": {
+    "reason_ja": "命令形式の基数3で両者とも3行目で停止。本家は基数だけを評価し、3.0.0はその前に値も評価した。",
+    "reason_en": "native evaluates base only; Py evaluates value then base before same-line error",
+    "records": [
+      {
+        "label": "ERB",
+        "source_sha256": "8d6b0677d3d242d9ed82b9c1742b04fae0e02ad2e525c94fb9bfaa560a4e26c0",
+        "text": "@SYSTEM_TITLE\r\nPRINTL BEFORE\r\nCONVERT ZZ_VALUE(),ZZ_BADBASE()\r\nPRINTL AFTER\r\nINPUT\r\nQUIT\r\n@ZZ_VALUE\r\n#FUNCTION\r\nPRINTL VALUE_EVAL\r\nRETURNF 10\r\n@ZZ_BADBASE\r\n#FUNCTION\r\nPRINTL BASE_EVAL\r\nRETURNF 3\r\n",
+        "encoding": "utf-8"
+      },
+      {
+        "label": "Emuera",
+        "source_sha256": "e92006140d8fbd677bd55cb0ce044bdc2a7af5bc23204493bfb886bc17d1513e",
+        "text": "Now Loading...\r\nBEFORE\r\nBASE_EVAL\r\nCOVCONVERTCMD02.ERBの3行目でエラーが発生しました:Emuera1824+v24\r\nCONVERT ZZ_VALUE(),ZZ_BADBASE()\r\nエラー内容：CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません\r\n現在の関数：@SYSTEM_TITLE（COVCONVERTCMD02.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "PyEmuera 3.0.0",
+        "source_sha256": "8df5e7fba1c5918bad838ab0a4a60ddcd44e730eec2934c6070eefbb9a6072b9",
+        "text": "Now Loading...\r\nBEFORE\r\nVALUE_EVAL\r\nBASE_EVAL\r\n",
+        "encoding": "utf-8"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "source_sha256": "52cb471cc09c91b912b7a513ca4dd91c72cb18a23b14b892f61ac48a5b2c2a72",
+        "text": "ERB/COVCONVERTCMD02.ERB:3: E_ARGUMENT: CONVERT base must be 2,8,10,16\r\n  at @SYSTEM_TITLE ERB/COVCONVERTCMD02.ERB:3\r\n",
+        "encoding": "utf-8"
+      }
+    ]
+  }
+}

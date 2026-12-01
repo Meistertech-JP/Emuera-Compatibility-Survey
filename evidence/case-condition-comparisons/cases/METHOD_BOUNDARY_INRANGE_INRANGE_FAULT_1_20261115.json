@@ -1,0 +1,129 @@
+{
+  "case_id": "METHOD_BOUNDARY_INRANGE_INRANGE_FAULT_1_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "release_launch": "inrange-fault-1",
+    "archived_inputs": {
+      "ERB/ARRAY180.ERH": {
+        "path": "evidence/method-boundary-original-launches/streams/4dd362dcaf4ff8c57cff979af0fb77108d447a663207b5ef5d3eedb85145add4/ARRAY180.ERH",
+        "sha256": "4dd362dcaf4ff8c57cff979af0fb77108d447a663207b5ef5d3eedb85145add4",
+        "bytes": 64,
+        "label": "ERB/ARRAY180.ERH"
+      },
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/method-boundary-original-launches/streams/b6ddda4465e15605aae8458fd635c13ec31e07505ca2708ccfdd83988a91f1b5/SEARCHBOUND01.ERB",
+        "sha256": "b6ddda4465e15605aae8458fd635c13ec31e07505ca2708ccfdd83988a91f1b5",
+        "bytes": 696,
+        "label": "ERB/SEARCHBOUND01.ERB"
+      },
+      "emuera.config": {
+        "path": "evidence/method-boundary-original-launches/streams/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "bytes": 2164,
+        "label": "emuera.config"
+      }
+    },
+    "archived_outputs": {
+      "stdout": {
+        "path": "evidence/method-boundary-original-launches/streams/bc41250efc17cbc089ce1053c738b682a3ad47d14cdbc71448d7f289a2484ad0/verified.stdout.bin",
+        "sha256": "bc41250efc17cbc089ce1053c738b682a3ad47d14cdbc71448d7f289a2484ad0",
+        "bytes": 120,
+        "label": "PyEmuera 3.0.0 stdout"
+      },
+      "stderr": {
+        "path": "evidence/method-boundary-original-launches/streams/55c4541d636cc8001408cc5739e61e07460dfc507c48a3aa9285614c8b831610/verified.stderr.bin",
+        "sha256": "55c4541d636cc8001408cc5739e61e07460dfc507c48a3aa9285614c8b831610",
+        "bytes": 146,
+        "label": "PyEmuera 3.0.0 stderr"
+      }
+    },
+    "archived_native": [
+      {
+        "path": "evidence/nine-saved-observations-20261117/raw/8e53d7ca4f54a80176ba06cbbeff77aa79da4de37ab6e7f447fca52cdd105976.bin",
+        "sha256": "8e53d7ca4f54a80176ba06cbbeff77aa79da4de37ab6e7f447fca52cdd105976",
+        "bytes": 598
+      },
+      {
+        "path": "evidence/nine-saved-observations-20261117/raw/8e53d7ca4f54a80176ba06cbbeff77aa79da4de37ab6e7f447fca52cdd105976.bin",
+        "sha256": "8e53d7ca4f54a80176ba06cbbeff77aa79da4de37ab6e7f447fca52cdd105976",
+        "bytes": 598
+      }
+    ],
+    "native_lines": [
+      "BEGIN",
+      "BEFORE INRANGE_4_4_8",
+      "HELPER INRANGE_4_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]"
+    ],
+    "native_diagnostics": [
+      "SEARCHBOUND01.ERBの19行目でエラーが発生しました:Emuera1824+v24",
+      "エラー内容：0による除算が行なわれました"
+    ],
+    "native_stop_lines": [
+      19
+    ],
+    "native_natural_exit_observed": false,
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:19: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:8",
+          "  at @ZZ0H1 ERB/SEARCHBOUND01.ERB:19"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/bc41250efc17cbc089ce1053c738b682a3ad47d14cdbc71448d7f289a2484ad0.bin",
+            "size": 120,
+            "sha256": "bc41250efc17cbc089ce1053c738b682a3ad47d14cdbc71448d7f289a2484ad0"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/55c4541d636cc8001408cc5739e61e07460dfc507c48a3aa9285614c8b831610.bin",
+            "size": 146,
+            "sha256": "55c4541d636cc8001408cc5739e61e07460dfc507c48a3aa9285614c8b831610"
+          }
+        },
+        "selected_lines": [
+          "BEGIN",
+          "BEFORE INRANGE_4_4_8",
+          "HELPER INRANGE_4_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]"
+        ]
+      },
+      "candidate": {
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:19: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:8",
+          "  at @ZZ0H1 ERB/SEARCHBOUND01.ERB:19"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/bc41250efc17cbc089ce1053c738b682a3ad47d14cdbc71448d7f289a2484ad0.bin",
+            "size": 120,
+            "sha256": "bc41250efc17cbc089ce1053c738b682a3ad47d14cdbc71448d7f289a2484ad0"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/55c4541d636cc8001408cc5739e61e07460dfc507c48a3aa9285614c8b831610.bin",
+            "size": 146,
+            "sha256": "55c4541d636cc8001408cc5739e61e07460dfc507c48a3aa9285614c8b831610"
+          }
+        },
+        "selected_lines": [
+          "BEGIN",
+          "BEFORE INRANGE_4_4_8",
+          "HELPER INRANGE_4_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]"
+        ]
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Compare each target’s helper order, sentinel and result checkpoints, and the fault fixture line. Normal INRANGE and LIMIT are two views of the same launch. Native process exit and diagnostic wrappers are outside the comparison."
+  }
+}

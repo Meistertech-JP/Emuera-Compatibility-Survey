@@ -1,0 +1,46 @@
+{
+  "case_id": "GRAPHICS234_lifecycle-expression-positive",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "unverified",
+    "observations": [
+      {
+        "source_pointer": "/followup/graphics34-5ab5-01/GRAPHICS234_lifecycle-expression-positive",
+        "value": {
+          "scope_ja": "保存した本家原ログと同じ入力条件で、比較用PyEmueraのCLI出力と停止を確認。GUI描画は比較対象外。",
+          "scope_en": "The CLI output and stop were observed with the original Native inputs. GUI rendering was outside this comparison.",
+          "receipt_sha256": "996fc997eb63d83976ccb226b6a79dbb25b2018d639706ecc4f78d14fcd87548",
+          "observation": {
+            "run_id": "graphics34-5ab5-01",
+            "candidate_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "inputs": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/multi-group-101-20261117/assets/580dc1a21324c709f4dc8a677afdbe7a3d928b11307d86e14f4db7b2408f75de.bin",
+                "sha256": "580dc1a21324c709f4dc8a677afdbe7a3d928b11307d86e14f4db7b2408f75de"
+              },
+              "emuera.config": {
+                "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "native_selected": [
+              "DONE234"
+            ],
+            "selected": [],
+            "exit": 1,
+            "diagnostics": [
+              "ERB/SEARCHBOUND01.ERB:6: E_UNSUPPORTED: GCREATE requires the Emuera graphics host"
+            ],
+            "matches_native_selected_markers": false,
+            "stream_sha256": {
+              "stdout": "3c24acb8fc160366702bdc46ee2bb7ef611a35ed05a008a8c29d674d0dcd2da0",
+              "stderr": "90aa732684a501cd930712cb5160d636b334d256e5d43378e53510f810cfff84"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

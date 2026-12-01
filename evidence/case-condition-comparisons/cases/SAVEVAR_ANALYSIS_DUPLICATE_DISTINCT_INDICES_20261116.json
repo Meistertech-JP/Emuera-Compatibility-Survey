@@ -1,0 +1,158 @@
+{
+  "case_id": "SAVEVAR_ANALYSIS_DUPLICATE_DISTINCT_INDICES_20261116",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Static Analysis only; no game flow. Native natural exit unobserved.",
+    "fixtures": {
+      "emuera.config": {
+        "path": "evidence/priority-order-savevar-run-inputs-169/shared/savevar/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "ERB/MAIN.ERB": {
+        "path": "evidence/priority-order-savevar-run-inputs-169/SAVEVAR_ANALYSIS_DUPLICATE_DISTINCT_INDICES_20261116/ERB/MAIN.ERB",
+        "sha256": "ecb54badfb83f98d21b8591b137495dfd7e7a16bab4a2fae0462d415c803f9cd"
+      },
+      "ERB/STATE.ERH": {
+        "path": "evidence/priority-order-savevar-run-inputs-169/SAVEVAR_ANALYSIS_DUPLICATE_DISTINCT_INDICES_20261116/ERB/STATE.ERH",
+        "sha256": "d7f93d5aab2e55485f6f0e39c778c1e3c8a13ecb73943130b316704d1d077846"
+      }
+    },
+    "native_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "native_diagnostics": [
+      {
+        "severity": 1,
+        "line": 2,
+        "message": "SAVEVAR命令:変数ZZSVDUPを二度以上保存しようとしています"
+      },
+      {
+        "severity": 2,
+        "line": 2,
+        "message": "命令の引数解析中に特定できないエラーが発生"
+      }
+    ],
+    "native_refs": [
+      {
+        "engine": "Emuera",
+        "file_id": "REC0578",
+        "path": "evidence/priority-182-readback-20261120/path-redacted-outputs/O0020.log",
+        "path_redaction": {
+          "method": "Replace the absolute Windows directory with <fixture>/; retain the basename and diagnostic text.",
+          "original_sha256": "3568dbef985f84c24503815ca5ec481a81445193ffcd97a0d8346d56a2e1c010",
+          "replacements": 3
+        },
+        "sha256": "eb793245f61c2eb749e02605a5b1280303cadd2c0c8b404546eba320bcbb2d16"
+      },
+      {
+        "engine": "Emuera",
+        "file_id": "REC0579",
+        "path": "evidence/priority-182-readback-20261120/path-redacted-outputs/O0021.log",
+        "path_redaction": {
+          "method": "Replace the absolute Windows directory with <fixture>/; retain the basename and diagnostic text.",
+          "original_sha256": "6a3ea6a6a4c67a97851cc870f123d8616b0e371f0b019ca34f8945b378cef263",
+          "replacements": 3
+        },
+        "sha256": "eb793245f61c2eb749e02605a5b1280303cadd2c0c8b404546eba320bcbb2d16"
+      }
+    ],
+    "prior_readback_sha256": "f5f3169eabed65e79a5762483c1bea2afc595901ab6fbf234fb916f8ee31f678",
+    "runs": {
+      "candidate": {
+        "command": [
+          "--analysis",
+          "ERB/MAIN.ERB",
+          "--analysis-root",
+          ".",
+          "--report",
+          "analysis-report.json"
+        ],
+        "engine_sha256": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff",
+        "exit": 0,
+        "vm_steps": 0,
+        "coverage": {
+          "function": "SYSTEM_TITLE",
+          "file": "MAIN.ERB",
+          "line": 2,
+          "command": "SAVEVAR",
+          "trigger": "AnalysisMode",
+          "force_set_argument": false,
+          "analysis_scope": "all:AnalysisMode",
+          "status": "line_error_warning"
+        },
+        "observed_diagnostics": [
+          {
+            "severity": 1,
+            "line": 2,
+            "message": "SAVEVAR命令:変数ZZSVDUPを二度以上保存しようとしています"
+          },
+          {
+            "severity": 2,
+            "line": 2,
+            "message": "命令の引数解析中に特定できないエラーが発生"
+          }
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6b367221806040cb0e137230d371ad21613ed0070ee32b061015b42fa5565a01.bin",
+            "sha256": "6b367221806040cb0e137230d371ad21613ed0070ee32b061015b42fa5565a01",
+            "size": 307,
+            "path_redaction": {
+              "original_sha256": "4c815eda7d9227170018fbb837a455bfd3212abd9701e84c8b75ecbe4341c9b2",
+              "method": "Replace only the staged fixture directory with <fixture>; retain diagnostics and basenames."
+            }
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      },
+      "public": {
+        "command": [
+          "--analysis",
+          "ERB/MAIN.ERB",
+          "--analysis-root",
+          ".",
+          "--report",
+          "analysis-report.json"
+        ],
+        "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "exit": 0,
+        "vm_steps": 0,
+        "coverage": {
+          "function": "SYSTEM_TITLE",
+          "file": "MAIN.ERB",
+          "line": 2,
+          "command": "SAVEVAR",
+          "trigger": "AnalysisMode",
+          "force_set_argument": false,
+          "analysis_scope": "all:AnalysisMode",
+          "status": "handler_contract_pending"
+        },
+        "observed_diagnostics": [],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b1d5564660f5d681f043d901b36fc96defa22e7c966b671c1d920b7dfe03b9a0.bin",
+            "sha256": "b1d5564660f5d681f043d901b36fc96defa22e7c966b671c1d920b7dfe03b9a0",
+            "size": 132,
+            "path_redaction": {
+              "original_sha256": "ae53242bc16469605d830583adc64c61767fa370be4e3891838612cbcf44d3d9",
+              "method": "Replace only the staged fixture directory with <fixture>; retain diagnostics and basenames."
+            }
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      }
+    }
+  }
+}

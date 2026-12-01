@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Emuera compatibility survey catalog record",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/case"
+    },
+    {
+      "$ref": "#/$defs/artifact"
+    },
+    {
+      "$ref": "#/$defs/target_record"
+    },
+    {
+      "$ref": "#/$defs/requirement_record"
+    }
+  ],
+  "$defs": {
+    "target": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "case": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "historical_verdict": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/target"
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "inputs": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^A[0-9]{5,}$"
+                }
+              }
+            },
+            "outputs": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^A[0-9]{5,}$"
+                }
+              }
+            },
+            "supplemental_links": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "source"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "frozen_array_readback": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "inputs",
+            "outputs",
+            "supplemental_links"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "case_id",
+        "historical_verdict",
+        "targets",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^A[0-9]{5,}$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assignment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preview": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "decode": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "decode"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "path",
+        "sha256",
+        "source",
+        "role",
+        "assignment"
+      ],
+      "additionalProperties": true
+    },
+    "target_record": {
+      "type": "object",
+      "properties": {
+        "k": {
+          "type": "string",
+          "minLength": 1
+        },
+        "n": {
+          "type": "string",
+          "minLength": 1
+        },
+        "o": {
+          "type": "string",
+          "minLength": 1
+        },
+        "c": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "ev": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "k",
+        "n",
+        "o",
+        "c",
+        "ev"
+      ],
+      "additionalProperties": false
+    },
+    "requirement_record": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "requirement": {
+          "type": "object",
+          "properties": {
+            "i": {
+              "type": "string",
+              "minLength": 1
+            },
+            "caseLinks": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "i",
+            "caseLinks"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "target",
+        "requirement"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "TOOLTIP227_color_second_fault": {
+      "historical_verdict": "matched_scoped",
+      "inputs": [
+        {
+          "file": "TOOLTIP227_color_second_fault/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "8c6c4971728b37ee082e0abb0aa05eef75ff7a01a2c62e4787f173e0efb039ac",
+          "role": "original exact historical input"
+        },
+        {
+          "file": "TOOLTIP227_color_second_fault/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original exact historical input"
+        }
+      ],
+      "archived_outputs": {
+        "Emuera": [
+          {
+            "file": "TOOLTIP227_color_second_fault/native-01/emuera.log",
+            "sha256": "877664e83943890f76362e654f0ebfdfe4bb4ac0be71e5bef88cb8b1a9680594",
+            "role": "original Native OUTPUTLOG"
+          },
+          {
+            "file": "TOOLTIP227_color_second_fault/native-02/emuera.log",
+            "sha256": "877664e83943890f76362e654f0ebfdfe4bb4ac0be71e5bef88cb8b1a9680594",
+            "role": "original Native OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "TOOLTIP227_color_second_fault/py/verified.stdout.bin",
+            "sha256": "4cfc87a54732b6f865c3e4c046ede02afcfc548d899c74c9d9d3610e7e013bbc",
+            "role": "original PyEmuera process stdout"
+          },
+          {
+            "file": "TOOLTIP227_color_second_fault/py/verified.stderr.bin",
+            "sha256": "a32e2fb7c43443adfc12eb825ec0f1536d5625301ac647499c5390d4541e0a28",
+            "role": "original PyEmuera process stderr"
+          }
+        ]
+      },
+      "archived_runs": {
+        "native-01": {
+          "receipt_sha256": "fcff61584f543afedec5a7c4dc3690f1747cba51f917785e834d57d89259e6f8",
+          "natural_exit_observed": false
+        },
+        "native-02": {
+          "receipt_sha256": "0617de5d48c52a09b81e7ceb5eec07e7e9fd4ea126c1e53df8dadf99cafdbea3",
+          "natural_exit_observed": false
+        },
+        "py": {
+          "receipt_sha256": "797d867ff0286f082e40f6fbbadae81f09dd89979c537bf4a8e61325e73f70c3",
+          "exit": 1
+        }
+      },
+      "historical_scope": "Both stop line21 with matching error body '0による除算が行なわれました'; wrappers differ. Actual second-argument division failure precedes invalid foreground-color check; source evaluates both before bounds.",
+      "observations": {
+        "public": {
+          "returncode": 1,
+          "started_utc": "2026-11-28T19:29:32.605738+00:00",
+          "finished_utc": "2026-11-28T19:29:33.003817+00:00",
+          "stop_line": 21,
+          "pre_fault": [
+            "Now Loading...",
+            "BEGIN227_color_second_fault"
+          ],
+          "diagnostic": "ERB/SEARCHBOUND01.ERB:21: E_ARITH: 0による除算が行なわれました",
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/4cfc87a54732b6f865c3e4c046ede02afcfc548d899c74c9d9d3610e7e013bbc.bin",
+              "sha256": "4cfc87a54732b6f865c3e4c046ede02afcfc548d899c74c9d9d3610e7e013bbc"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/a32e2fb7c43443adfc12eb825ec0f1536d5625301ac647499c5390d4541e0a28.bin",
+              "sha256": "a32e2fb7c43443adfc12eb825ec0f1536d5625301ac647499c5390d4541e0a28"
+            }
+          }
+        },
+        "candidate": {
+          "returncode": 1,
+          "started_utc": "2026-11-28T19:29:33.004817+00:00",
+          "finished_utc": "2026-11-28T19:29:33.491024+00:00",
+          "stop_line": 21,
+          "pre_fault": [
+            "Now Loading...",
+            "BEGIN227_color_second_fault"
+          ],
+          "diagnostic": "ERB/SEARCHBOUND01.ERB:21: E_ARITH: 0による除算が行なわれました",
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/4cfc87a54732b6f865c3e4c046ede02afcfc548d899c74c9d9d3610e7e013bbc.bin",
+              "sha256": "4cfc87a54732b6f865c3e4c046ede02afcfc548d899c74c9d9d3610e7e013bbc"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/a32e2fb7c43443adfc12eb825ec0f1536d5625301ac647499c5390d4541e0a28.bin",
+              "sha256": "a32e2fb7c43443adfc12eb825ec0f1536d5625301ac647499c5390d4541e0a28"
+            }
+          }
+        }
+      },
+      "gui_interaction": "unobserved"
+    }
+  }
+}

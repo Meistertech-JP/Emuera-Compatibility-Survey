@@ -1,0 +1,84 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "cases": {
+    "P16_PRINTSKL_FAULT": {
+      "historical_verdict": "matched_scoped",
+      "stop_line": 8,
+      "native_markers": [
+        "P16_PRINTSKL_BEFORE"
+      ],
+      "native_diagnostic": "PRINTSKL命令:第1引数の型が正しくありません",
+      "runs": {
+        "public": {
+          "markers": [
+            "P16_PRINTSKL_BEFORE"
+          ],
+          "diagnostic": "ERB/MAIN.ERB:8: E_TYPE: PRINTSKL命令:第1引数の型が正しくありません",
+          "native_markers_match": true,
+          "native_diagnostic_body_match": true,
+          "streams": {
+            "stdout.bin": "30012d32bc902477157f85407b83dfd9f6e241cf083caf92e78c791f102574a7",
+            "stderr.bin": "e8e849f7ce71edc5bad6bd02f62a4f96cdfd3a358798b8c2cbbcbd57206a1f40",
+            "pyemuera-emuera.log": "f08b738b3403af89a1eaae4352f922b6aeb6f885807acb167b5fd9b960819b87"
+          }
+        },
+        "candidate": {
+          "markers": [
+            "P16_PRINTSKL_BEFORE"
+          ],
+          "diagnostic": "ERB/MAIN.ERB:8: E_TYPE: PRINTSKL命令:第1引数の型が正しくありません",
+          "native_markers_match": true,
+          "native_diagnostic_body_match": true,
+          "streams": {
+            "stdout.bin": "30012d32bc902477157f85407b83dfd9f6e241cf083caf92e78c791f102574a7",
+            "stderr.bin": "e8e849f7ce71edc5bad6bd02f62a4f96cdfd3a358798b8c2cbbcbd57206a1f40",
+            "pyemuera-emuera.log": "f08b738b3403af89a1eaae4352f922b6aeb6f885807acb167b5fd9b960819b87"
+          }
+        }
+      },
+      "archived_inputs": {
+        "emuera.config": {
+          "path": "evidence/print16-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "csv/CHARA1.CSV": {
+          "path": "evidence/print16-original-historical/inputs/0d4c5acf70df74d9662890c1c9292d567310af29e0bce15ff7164b3195c7976c/CHARA1.CSV",
+          "sha256": "0d4c5acf70df74d9662890c1c9292d567310af29e0bce15ff7164b3195c7976c"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/print16-original-historical/inputs/37688fa04367408df538b69a9ca183483734196ffc07665b10e217ac89e6f58e/MAIN.ERB",
+          "sha256": "37688fa04367408df538b69a9ca183483734196ffc07665b10e217ac89e6f58e"
+        }
+      },
+      "archived_outputs": {
+        "native.log": {
+          "path": "evidence/print16-original-historical/P16_PRINTSKL_FAULT/native.log",
+          "sha256": "6901d7f4a429f076933abd634862e2b2fb3c19bbedf525e3e02952045bc9de6a",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/print16-original-historical/P16_PRINTSKL_FAULT/stdout.bin",
+          "sha256": "30012d32bc902477157f85407b83dfd9f6e241cf083caf92e78c791f102574a7",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/print16-original-historical/P16_PRINTSKL_FAULT/stderr.bin",
+          "sha256": "e8e849f7ce71edc5bad6bd02f62a4f96cdfd3a358798b8c2cbbcbd57206a1f40",
+          "encoding": "cp932"
+        }
+      },
+      "limits": "Printed prefix and fault position; hidden post-fault state was not observed."
+    }
+  },
+  "route": {
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": ""
+  }
+}

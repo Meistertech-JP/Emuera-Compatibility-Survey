@@ -1,0 +1,141 @@
+{
+  "case_id": "PRINTFORMKW02",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW02/inputs/PRINTFORMKW02.ERB",
+        "sha256": "33fcbc3974350b75180cea6630b201e35501d12c10aa6bb1dbc69b305b50e047",
+        "size": 103,
+        "role": "historical_fixture",
+        "destination": "ERB/PRINTFORMKW02.ERB"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW02/inputs/inputs.txt",
+        "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "size": 3,
+        "role": "historical_input_tape",
+        "destination": "inputs.txt"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW02/inputs/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "historical_config",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW02/outputs/crops/01-native-wait-crop-PRINTFORMKW02-023a4377.png",
+        "sha256": "f3934c85b060588b323b71a70d8d23d8ad44ab1dc0c1a50db08d8b2648d176b5",
+        "size": 1441,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW02/outputs/Native-1.emuera.log",
+        "sha256": "29150770ae2ea564e9a1c421c01b52debae7274979a7b5c3e0e26a52f146b281",
+        "size": 112,
+        "role": "raw Native output log"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW02/outputs/Native-2.emuera.log",
+        "sha256": "29150770ae2ea564e9a1c421c01b52debae7274979a7b5c3e0e26a52f146b281",
+        "size": 112,
+        "role": "raw Native output log"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW02/outputs/PyEmuera.stdout.bin",
+        "sha256": "47114315e2857ba39c91721d470782f85e9ca9ba47208153c50cc22d8bbd22a8",
+        "size": 105,
+        "role": "historical_cli_output"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW02/outputs/PyEmuera.stderr.bin",
+        "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee",
+        "size": 216,
+        "role": "historical_cli_diagnostic"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW02/outputs/PyEmuera.outputlog.txt",
+        "sha256": "8adcd6cfbdf3a8085538074a4c882f30acfa5b4f398e68fa08fee80354760815",
+        "size": 96,
+        "role": "historical_cli_saved_log"
+      }
+    ],
+    "flags": [],
+    "options": [
+      "--inputs",
+      "inputs.txt",
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [
+      "Now Loading...",
+      "<FORMAT_>3",
+      "@DEBUG",
+      "<PRINTFORMKW_END>"
+    ],
+    "scope": "Both Native wait states were alive and showed <FORMAT_>3 before the marker. Both raw Native logs match (SHA 29150770ae2ea564e9a1c421c01b52debae7274979a7b5c3e0e26a52f146b281) and include one automation @DEBUG echo. Removing only that echo yields bytes equal to Py outputlog (SHA 8adcd6cfbdf3a8085538074a4c882f30acfa5b4f398e68fa08fee80354760815; normalized SHA 8adcd6cfbdf3a8085538074a4c882f30acfa5b4f398e68fa08fee80354760815); marker appears after Enter.",
+    "limitations": "One arithmetic placeholder, FORCEKANA 0 and Enter only. Raw logs differ by synthetic echo. Post-resume screenshot, Native natural exit/code, other substitutions, side effects, kana modes and errors remain open.",
+    "comparison": {
+      "selected_after_input_markers": [
+        "<FORMAT_>3",
+        "<PRINTFORMKW_END>"
+      ],
+      "native_source": "archived screen crops and original scoped comparison"
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T22:02:34.128644+00:00",
+        "finished_utc": "2026-11-28T22:02:34.540870+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/47114315e2857ba39c91721d470782f85e9ca9ba47208153c50cc22d8bbd22a8.bin",
+            "sha256": "47114315e2857ba39c91721d470782f85e9ca9ba47208153c50cc22d8bbd22a8",
+            "size": 105
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee.bin",
+            "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee",
+            "size": 216
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/8adcd6cfbdf3a8085538074a4c882f30acfa5b4f398e68fa08fee80354760815.bin",
+            "sha256": "8adcd6cfbdf3a8085538074a4c882f30acfa5b4f398e68fa08fee80354760815",
+            "size": 96
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T22:02:34.540870+00:00",
+        "finished_utc": "2026-11-28T22:02:35.003050+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/47114315e2857ba39c91721d470782f85e9ca9ba47208153c50cc22d8bbd22a8.bin",
+            "sha256": "47114315e2857ba39c91721d470782f85e9ca9ba47208153c50cc22d8bbd22a8",
+            "size": 105
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/8adcd6cfbdf3a8085538074a4c882f30acfa5b4f398e68fa08fee80354760815.bin",
+            "sha256": "8adcd6cfbdf3a8085538074a4c882f30acfa5b4f398e68fa08fee80354760815",
+            "size": 96
+          }
+        }
+      }
+    }
+  }
+}

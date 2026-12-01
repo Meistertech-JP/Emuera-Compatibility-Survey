@@ -1,0 +1,125 @@
+{
+  "case_id": "CATCH_EXISTING_CALLEE_RUNTIME_FAULT_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "emuera.config": {
+        "path": "evidence/unicode-cr-if-catch-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "ERB/CALLEE-FAULT.ERB": {
+        "path": "evidence/unicode-cr-if-catch-historical/inputs/ea7ed98d9eac5176a78db46d362d3e290cec7cd9a5efe68e43daf67c52a3e56a/CALLEE-FAULT.ERB",
+        "sha256": "ea7ed98d9eac5176a78db46d362d3e290cec7cd9a5efe68e43daf67c52a3e56a"
+      }
+    },
+    "archived_outputs": {
+      "native-01/emuera.log": {
+        "path": "evidence/unicode-cr-if-catch-historical/CATCH_EXISTING_CALLEE_RUNTIME_FAULT_20261115/native-01/emuera.log",
+        "sha256": "979c786c0f8131f6115d76046f546f7887e27d68e2fb5233ff39ab366f0defc3",
+        "encoding": "utf-16"
+      },
+      "native-02/emuera.log": {
+        "path": "evidence/unicode-cr-if-catch-historical/CATCH_EXISTING_CALLEE_RUNTIME_FAULT_20261115/native-02/emuera.log",
+        "sha256": "979c786c0f8131f6115d76046f546f7887e27d68e2fb5233ff39ab366f0defc3",
+        "encoding": "utf-16"
+      },
+      "public-01/verified.stdout.bin": {
+        "path": "evidence/unicode-cr-if-catch-historical/CATCH_EXISTING_CALLEE_RUNTIME_FAULT_20261115/public-01/verified.stdout.bin",
+        "sha256": "2814ba97ba31e0a481e273c2e63549fd170d276a973d1f191dce68f46b9caed9",
+        "encoding": "cp932"
+      },
+      "public-01/verified.stderr.bin": {
+        "path": "evidence/unicode-cr-if-catch-historical/CATCH_EXISTING_CALLEE_RUNTIME_FAULT_20261115/public-01/verified.stderr.bin",
+        "sha256": "eed5dce7bcd9b600d4d29e814280672c2cddf828355927c8c08119e1deacf1f9",
+        "encoding": "cp932"
+      }
+    },
+    "native_rows": [
+      "Now Loading...",
+      "BEFORE_TRYCALL",
+      "CALLEE_ENTER",
+      "CALLEE_MARK=1",
+      "ZERO_HELPER=1",
+      "CALLEE-FAULT.ERBの16行目でエラーが発生しました:Emuera1824+v24",
+      "FLAG:1 = 1 / ZZ_ZERO_HELPER()",
+      "エラー内容：0による除算が行なわれました",
+      "現在の関数：@EXISTING_FAULT（CALLEE-FAULT.ERBの12行目）",
+      "関数呼び出しスタック：",
+      "↑CALLEE-FAULT.ERBの4行目（関数@SYSTEM_TITLE内）"
+    ],
+    "native_prefix": [
+      "Now Loading...",
+      "BEFORE_TRYCALL",
+      "CALLEE_ENTER",
+      "CALLEE_MARK=1",
+      "ZERO_HELPER=1"
+    ],
+    "native_stop_line": 16,
+    "native_diagnostic": "0による除算が行なわれました",
+    "native_pre_execution_warning": null,
+    "scope": "Execution boundary and diagnostics, or the ERB-reported CR code, length, side effects and RESULT/RESULTS readback. Physical CR rendering or analysis-warning formatting may differ.",
+    "old_cli_original_argv_confirmed": false,
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "start_utc": "2026-11-28T20:30:19.298920+00:00",
+        "end_utc": "2026-11-28T20:30:19.726506+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2814ba97ba31e0a481e273c2e63549fd170d276a973d1f191dce68f46b9caed9.bin",
+            "sha256": "2814ba97ba31e0a481e273c2e63549fd170d276a973d1f191dce68f46b9caed9",
+            "size": 76
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/eed5dce7bcd9b600d4d29e814280672c2cddf828355927c8c08119e1deacf1f9.bin",
+            "sha256": "eed5dce7bcd9b600d4d29e814280672c2cddf828355927c8c08119e1deacf1f9",
+            "size": 152
+          }
+        },
+        "compared_rows": [
+          "Now Loading...",
+          "BEFORE_TRYCALL",
+          "CALLEE_ENTER",
+          "CALLEE_MARK=1",
+          "ZERO_HELPER=1"
+        ],
+        "diagnostic": "ERB/CALLEE-FAULT.ERB:16: E_ARITH: 0による除算が行なわれました"
+      },
+      "candidate": {
+        "start_utc": "2026-11-28T20:30:19.728504+00:00",
+        "end_utc": "2026-11-28T20:30:20.176015+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2814ba97ba31e0a481e273c2e63549fd170d276a973d1f191dce68f46b9caed9.bin",
+            "sha256": "2814ba97ba31e0a481e273c2e63549fd170d276a973d1f191dce68f46b9caed9",
+            "size": 76
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/eed5dce7bcd9b600d4d29e814280672c2cddf828355927c8c08119e1deacf1f9.bin",
+            "sha256": "eed5dce7bcd9b600d4d29e814280672c2cddf828355927c8c08119e1deacf1f9",
+            "size": 152
+          }
+        },
+        "compared_rows": [
+          "Now Loading...",
+          "BEFORE_TRYCALL",
+          "CALLEE_ENTER",
+          "CALLEE_MARK=1",
+          "ZERO_HELPER=1"
+        ],
+        "diagnostic": "ERB/CALLEE-FAULT.ERB:16: E_ARITH: 0による除算が行なわれました"
+      }
+    }
+  }
+}

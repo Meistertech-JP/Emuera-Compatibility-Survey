@@ -1,0 +1,133 @@
+{
+  "case_id": "P38CALL01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "family": "parser-timing",
+    "archived_inputs": {
+      "ERB/P38CALL01.ERB": {
+        "path": "evidence/parser-timing-original-historical/inputs/d21a3f00c899e187d8e15c0eab9c0a9fff325d0a185d1e7d897b655c5bb265d0/P38CALL01.ERB",
+        "sha256": "d21a3f00c899e187d8e15c0eab9c0a9fff325d0a185d1e7d897b655c5bb265d0"
+      },
+      "emuera.config": {
+        "path": "evidence/parser-timing-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/parser-timing-original-historical/P38CALL01/native.log",
+        "sha256": "a47a8d40ba4671fe5c38ab424fcb2e8ed4af8be49bdaf8461726fa0927ad94ac",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/parser-timing-original-historical/P38CALL01/stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/parser-timing-original-historical/P38CALL01/stderr.bin",
+        "sha256": "dac30468e309a24f516aefab022ba9bf8572190a01beb1aba231ffcb59f79675",
+        "encoding": "cp932"
+      }
+    },
+    "native_input_names": [
+      "ERB/P38CALL01.ERB",
+      "emuera.config"
+    ],
+    "cli_input_names": [
+      "ERB/P38CALL01.ERB",
+      "emuera.config"
+    ],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_prefix": [
+      "Now Loading...",
+      "警告Lv2:P38CALL01.ERB:9行目:IFに対応するENDIFが見つかりません",
+      "IF 1",
+      "BEFORE"
+    ],
+    "native_diagnostic": {
+      "file": "P38CALL01.ERB",
+      "line": 9,
+      "body": "IFに対応するENDIFが見つかりません"
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:40:06.855097+00:00",
+        "finished_utc": "2026-11-28T21:40:07.149977+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/dac30468e309a24f516aefab022ba9bf8572190a01beb1aba231ffcb59f79675.bin",
+            "sha256": "dac30468e309a24f516aefab022ba9bf8572190a01beb1aba231ffcb59f79675",
+            "size": 44
+          }
+        },
+        "trace": [
+          "Now Loading..."
+        ],
+        "diagnostic": {
+          "file": "P38CALL01.ERB",
+          "line": 9,
+          "body": "Unclosed IF",
+          "code": "E_SYNTAX"
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:40:07.151974+00:00",
+        "finished_utc": "2026-11-28T21:40:07.596987+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/51d0133e426ef9089a877defe2bf241c235b3ed9a2f70f3a9ed45606df4f4d98.bin",
+            "sha256": "51d0133e426ef9089a877defe2bf241c235b3ed9a2f70f3a9ed45606df4f4d98",
+            "size": 93
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/dffdf5d20d59ee47bfb9d2670362c7df83d4e8d4a304ef00f3b754e09bbfd2ac.bin",
+            "sha256": "dffdf5d20d59ee47bfb9d2670362c7df83d4e8d4a304ef00f3b754e09bbfd2ac",
+            "size": 145
+          }
+        },
+        "trace": [
+          "Now Loading...",
+          "警告Lv2:P38CALL01.ERB:9行目:IFに対応するENDIFが見つかりません",
+          "IF 1",
+          "BEFORE"
+        ],
+        "diagnostic": {
+          "file": "P38CALL01.ERB",
+          "line": 9,
+          "body": "IFに対応するENDIFが見つかりません",
+          "code": "E_SYNTAX"
+        }
+      }
+    },
+    "comparison": {
+      "public": {
+        "prefix_matches_native": false,
+        "physical_lines_match_native": false,
+        "fault_matches_native": false
+      },
+      "candidate": {
+        "prefix_matches_native": true,
+        "physical_lines_match_native": true,
+        "fault_matches_native": true
+      }
+    },
+    "scope": "Compare case-bound archived Native text to the CLI output through the recorded boundary. Only OUTPUTLOG notices are removed; CSVCSTR long rows are also compared after concatenation. Data-query save inputs are format-specific. Native natural exit and unprinted state were not observed."
+  }
+}

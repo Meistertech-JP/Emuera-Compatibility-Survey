@@ -1,0 +1,107 @@
+{
+  "case_id": "WHILE01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/flow-original-archived-observations/WHILE01/ERB/native-debug-run1-fixture.ERB",
+        "sha256": "de47084ed0ed6e9cfe8b38be1cca3144f14ab93e3c439677159414824c52cee5",
+        "size": 196,
+        "role": "historical_fixture",
+        "destination": "ERB/native-debug-run1-fixture.ERB"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/flow-original-archived-observations/WHILE01/native-01.log",
+        "sha256": "e168e825b5325151556498d3cd517d76ccdbf902e0ce5fe7ee98810abcb4b80a",
+        "size": 80,
+        "role": "historical_native_debug_log"
+      },
+      {
+        "path": "evidence/flow-original-archived-observations/WHILE01/native-02.log",
+        "sha256": "e168e825b5325151556498d3cd517d76ccdbf902e0ce5fe7ee98810abcb4b80a",
+        "size": 80,
+        "role": "historical_native_debug_log"
+      },
+      {
+        "path": "evidence/flow-original-archived-observations/WHILE01/stdout.bin",
+        "sha256": "5bb5082d06287340610fcdbc437b2f059a654d6ceff24c965f6310d5221851e1",
+        "size": 49,
+        "role": "historical_cli_output"
+      }
+    ],
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [
+      "TRACE_BEFORE_WHILE",
+      "TRACE_ITER=1",
+      "TRACE_ITER=2",
+      "TRACE_ITER=3",
+      "TRACE_AFTER_WEND"
+    ],
+    "scope": "Two independent Native debug logs repeat TRACE_ITER=1,2,3 and TRACE_AFTER_WEND with process exit 0; Py stdout on the same instrumented fixture emits ITER=1,2,3 and AFTER=3, rc0.",
+    "limitations": "One bounded increasing-counter true loop only. Nested/control transfer, zero-entry, side-effect condition, malformed pairing untested. Earlier one-process screen capture is retained as historical evidence; repeated debug logs establish the current observation. One mistyped isolated input trial is explicitly excluded.",
+    "comparison": {
+      "native_markers": [
+        "TRACE_BEFORE_WHILE",
+        "TRACE_ITER=1",
+        "TRACE_ITER=2",
+        "TRACE_ITER=3",
+        "TRACE_AFTER_WEND"
+      ],
+      "cli_markers": [
+        "Now Loading...",
+        "ITER=1",
+        "ITER=2",
+        "ITER=3",
+        "AFTER=3"
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T22:02:36.779747+00:00",
+        "finished_utc": "2026-11-28T22:02:37.176843+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5bb5082d06287340610fcdbc437b2f059a654d6ceff24c965f6310d5221851e1.bin",
+            "sha256": "5bb5082d06287340610fcdbc437b2f059a654d6ceff24c965f6310d5221851e1",
+            "size": 49
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T22:02:37.176843+00:00",
+        "finished_utc": "2026-11-28T22:02:37.612197+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5bb5082d06287340610fcdbc437b2f059a654d6ceff24c965f6310d5221851e1.bin",
+            "sha256": "5bb5082d06287340610fcdbc437b2f059a654d6ceff24c965f6310d5221851e1",
+            "size": 49
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      }
+    }
+  }
+}

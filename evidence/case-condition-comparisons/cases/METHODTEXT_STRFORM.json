@@ -1,0 +1,134 @@
+{
+  "case_id": "METHODTEXT_STRFORM",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/methodtext-original-historical-07/shared/input/SEARCHBOUND01.ERB",
+        "size": 2664,
+        "sha256": "0fab56ea8b2d17a04648a502b90479e3fa24717571524c5c0a1e50f9bf9fa2ea",
+        "role": "shared exact historical fixture",
+        "destination": "ERB/SEARCHBOUND01.ERB"
+      },
+      {
+        "path": "evidence/methodtext-original-historical-07/shared/input/emuera.config",
+        "size": 2164,
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "shared exact historical configuration",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/methodtext-original-historical-07/shared/output/native-01/emuera.log",
+          "size": 1116,
+          "sha256": "2270c10d0997f24951cdaf21b7e4b5bdc13899f34ae223832a3493193bef3e04",
+          "role": "historical Native OUTPUTLOG"
+        },
+        {
+          "path": "evidence/methodtext-original-historical-07/shared/output/native-02/emuera.log",
+          "size": 1116,
+          "sha256": "2270c10d0997f24951cdaf21b7e4b5bdc13899f34ae223832a3493193bef3e04",
+          "role": "historical Native OUTPUTLOG"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/methodtext-original-historical-07/shared/output/py/emuera.log",
+          "size": 1116,
+          "sha256": "2270c10d0997f24951cdaf21b7e4b5bdc13899f34ae223832a3493193bef3e04",
+          "role": "historical PyEmuera OUTPUTLOG"
+        },
+        {
+          "path": "evidence/methodtext-original-historical-07/shared/output/py/output-20261113-091959-810674.txt",
+          "size": 618,
+          "sha256": "e6e44fd251c3784d406ea81511557e35bac0e1352ead7a2ca5a592e5998e61a1",
+          "role": "historical PyEmuera saved outputlog"
+        }
+      ]
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Per-target values, argument count/order, RESULT/RESULTS routing and other sentinel, DONE; Native twice/Py whole raw log equal.",
+    "limitations": "13 fixed command-form cases only: selected BMP values/strings, regex special characters, CHARATU positions0/1/3/-1, empty/nested STRFORM. Unicode invalid/supplementary values, malformed formats, wrong types/arity and other regex characters remain open. Native alive at5s then terminated; natural exit unobserved.",
+    "native_lines": [
+      "Now Loading...",
+      "TXT0 INT=777 STR=[A] COUNT=1 ORDER=1",
+      "TXT1 INT=777 STR=[あ] COUNT=1 ORDER=1",
+      "TXT2 INT=65 STR=[SENTINEL] COUNT=1 ORDER=1",
+      "TXT3 INT=12354 STR=[SENTINEL] COUNT=1 ORDER=1",
+      "TXT4 INT=777 STR=[] COUNT=1 ORDER=1",
+      "TXT5 INT=777 STR=[\\$\\.\\^\\[x]\\ \\#] COUNT=1 ORDER=1",
+      "TXT6 INT=777 STR=[a\\ b] COUNT=1 ORDER=1",
+      "TXT7 INT=777 STR=[A] COUNT=2 ORDER=12",
+      "TXT8 INT=777 STR=[あ] COUNT=2 ORDER=12",
+      "TXT9 INT=777 STR=[] COUNT=2 ORDER=12",
+      "TXT10 INT=777 STR=[] COUNT=2 ORDER=12",
+      "TXT11 INT=777 STR=[] COUNT=1 ORDER=1",
+      "TXT12 INT=777 STR=[VALUE=6] COUNT=2 ORDER=19",
+      "DONE"
+    ],
+    "selected": {
+      "native_ordered_markers": [
+        "TXT11 INT=777 STR=[] COUNT=1 ORDER=1",
+        "TXT12 INT=777 STR=[VALUE=6] COUNT=2 ORDER=19"
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:45:20.321870+00:00",
+        "finished_utc": "2026-11-28T21:45:20.748232+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/357929bbf351f2ffc5b8bafa446590d6c3cc704c55672965b29ae020898723e7.bin",
+            "sha256": "357929bbf351f2ffc5b8bafa446590d6c3cc704c55672965b29ae020898723e7",
+            "size": 617
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/2270c10d0997f24951cdaf21b7e4b5bdc13899f34ae223832a3493193bef3e04.bin",
+            "sha256": "2270c10d0997f24951cdaf21b7e4b5bdc13899f34ae223832a3493193bef3e04",
+            "size": 1116
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:45:20.750232+00:00",
+        "finished_utc": "2026-11-28T21:45:21.234029+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/357929bbf351f2ffc5b8bafa446590d6c3cc704c55672965b29ae020898723e7.bin",
+            "sha256": "357929bbf351f2ffc5b8bafa446590d6c3cc704c55672965b29ae020898723e7",
+            "size": 617
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/2270c10d0997f24951cdaf21b7e4b5bdc13899f34ae223832a3493193bef3e04.bin",
+            "sha256": "2270c10d0997f24951cdaf21b7e4b5bdc13899f34ae223832a3493193bef3e04",
+            "size": 1116
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

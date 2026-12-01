@@ -1,0 +1,106 @@
+{
+  "case_id": "ARRAYSORT_BOUNDARY_20261114_NEGATIVE_COUNT",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archive_members": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/priority-display-array-run-inputs-170/ARRAYSORT_BOUNDARY_20261114_NEGATIVE_COUNT/ERB/SEARCHBOUND01.ERB",
+        "sha256": "17f6bee2e411d0dec76656c6771b1f2b5a581931fea125eece24a67673a4a7d5",
+        "bytes": 142
+      },
+      "emuera.config": {
+        "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "bytes": 2164
+      },
+      "native.log": {
+        "path": "evidence/priority-182-readback-20261120/original-outputs/O0026.log",
+        "sha256": "1b4c2938f2f5935f7a983695689445f5fd5b60266455c34e120c5006654e9039",
+        "bytes": 372
+      },
+      "stdout.bin": {
+        "path": "evidence/priority-display-array-run-inputs-170/ARRAYSORT_BOUNDARY_20261114_NEGATIVE_COUNT/stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "bytes": 16
+      },
+      "stderr.bin": {
+        "path": "evidence/priority-display-array-run-inputs-170/ARRAYSORT_BOUNDARY_20261114_NEGATIVE_COUNT/stderr.bin",
+        "sha256": "0c8448a81b7f1dbf69ac3f4a751badf6e2b4daa6e81796f324729fdf6f002e77",
+        "bytes": 90
+      }
+    },
+    "original_inputs": {
+      "ERB/SEARCHBOUND01.ERB": "17f6bee2e411d0dec76656c6771b1f2b5a581931fea125eece24a67673a4a7d5",
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    },
+    "native_repeats": [
+      {
+        "receipt_sha256": "f6e29751c7031a129b01a1a049182b4a28b93e93b1df789783703f0e2b71fb84",
+        "log_sha256": "1b4c2938f2f5935f7a983695689445f5fd5b60266455c34e120c5006654e9039"
+      },
+      {
+        "receipt_sha256": "c7432a8ee476bea279f85c450b767f71075f732aad556588f55fb1dc369feed0",
+        "log_sha256": "1b4c2938f2f5935f7a983695689445f5fd5b60266455c34e120c5006654e9039"
+      }
+    ],
+    "original_public_receipt_sha256": "84d3fb13f81ef396898322c161ed7f5fb916f7b122826b6213690d268ae071f7",
+    "native_before_stop": [
+      "Now Loading..."
+    ],
+    "native_stop_line": 7,
+    "native_diagnostic": "ARRAYSORTの第４引数が負の値(0)です",
+    "native_natural_exit_observed": false,
+    "flags": [
+      "-X",
+      "utf8"
+    ],
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T20:14:50.454470+00:00",
+        "finished_utc": "2026-11-28T20:14:50.977816+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/0c8448a81b7f1dbf69ac3f4a751badf6e2b4daa6e81796f324729fdf6f002e77.bin",
+            "sha256": "0c8448a81b7f1dbf69ac3f4a751badf6e2b4daa6e81796f324729fdf6f002e77",
+            "size": 90
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T20:14:50.978816+00:00",
+        "finished_utc": "2026-11-28T20:14:51.521846+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/467acf2d0080d95ffa78e12e738781238bcab345da265f0d1504f4e02692ac22.bin",
+            "sha256": "467acf2d0080d95ffa78e12e738781238bcab345da265f0d1504f4e02692ac22",
+            "size": 125
+          }
+        },
+        "diagnostic": "ERB/SEARCHBOUND01.ERB:7: E_INDEX: ARRAYSORTの第４引数が負の値(0)です"
+      }
+    }
+  }
+}

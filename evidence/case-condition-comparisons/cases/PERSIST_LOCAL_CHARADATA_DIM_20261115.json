@@ -1,0 +1,97 @@
+{
+  "case_id": "PERSIST_LOCAL_CHARADATA_DIM_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": ""
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "harvest_index": "event-persist-original-historical",
+    "native_rows": [
+      "Now Loading...",
+      "警告Lv2:PROBE.ERB:9行目:ローカル変数の宣言にCHARADATAキーワードは指定できません",
+      "#DIM CHARADATA PM_BAD,2",
+      "ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "※互換性オプション「解釈不可能な行があっても実行する」により強制的に動作させることができます",
+      "emuera.logにログを出力します"
+    ],
+    "archived_files": {
+      "native.log": {
+        "path": "evidence/event-persist-original-historical/PERSIST_LOCAL_CHARADATA_DIM_20261115/native.log",
+        "sha256": "8d86b650b8aedef4230bea6d3babf1ff260cc5fb35e33e5d395cc23a718e38b7",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/event-persist-original-historical/PERSIST_LOCAL_CHARADATA_DIM_20261115/stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/event-persist-original-historical/PERSIST_LOCAL_CHARADATA_DIM_20261115/stderr.bin",
+        "sha256": "3f55ff777dd48354750a8c2c3db65c4e6cc95d3405b67ebf3d853267adb3fbf5",
+        "encoding": "cp932"
+      }
+    },
+    "inputs": {
+      "emuera.config": {
+        "path": "evidence/event-persist-original-historical/inputs/366cb6a014c912fda0745ca67bd5c312039bfe8af494a07694abbe88e39fcdbe/emuera.config",
+        "sha256": "366cb6a014c912fda0745ca67bd5c312039bfe8af494a07694abbe88e39fcdbe"
+      },
+      "csv/_fixed.config": {
+        "path": "evidence/event-persist-original-historical/inputs/a1b1f411089f012d154f0c677925b7a650ac9fcfc2ee572c45dcb3e0560cf7f3/_fixed.config",
+        "sha256": "a1b1f411089f012d154f0c677925b7a650ac9fcfc2ee572c45dcb3e0560cf7f3"
+      },
+      "ERB/PROBE.ERB": {
+        "path": "evidence/event-persist-original-historical/inputs/82c7d56120450c940d70901bdb1439d5b537d8ac1edde05d554978a941bda869/PROBE.ERB",
+        "sha256": "82c7d56120450c940d70901bdb1439d5b537d8ac1edde05d554978a941bda869"
+      }
+    },
+    "historical_scope": null,
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "comparison": {
+          "error_at_native_location": "ERB/PROBE.ERB:9: E_DECLARATION: Storage flag not valid for a private variable",
+          "native_diagnostic_body_match": false,
+          "body_reached": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3f55ff777dd48354750a8c2c3db65c4e6cc95d3405b67ebf3d853267adb3fbf5.bin",
+            "sha256": "3f55ff777dd48354750a8c2c3db65c4e6cc95d3405b67ebf3d853267adb3fbf5"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "comparison": {
+          "error_at_native_location": "ERB/PROBE.ERB:9: E_DECLARATION: ローカル変数の宣言にCHARADATAキーワードは指定できません",
+          "native_diagnostic_body_match": true,
+          "body_reached": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/909b900faf14da0719e17b6baf5f6b2d68593417f319dd398b83ec861a0f4a73.bin",
+            "sha256": "909b900faf14da0719e17b6baf5f6b2d68593417f319dd398b83ec861a0f4a73"
+          }
+        }
+      }
+    }
+  }
+}

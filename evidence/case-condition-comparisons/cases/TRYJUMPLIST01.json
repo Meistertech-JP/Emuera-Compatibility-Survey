@@ -1,0 +1,65 @@
+{
+  "case_id": "TRYJUMPLIST01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "8f2eebc4c03ce65c75d13f38131027c1fb498ce115ffce5bfb6625956b5866dd",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/historical_scopes/TRYJUMPLIST01",
+        "value": {
+          "scenario_verdict": "different_scoped",
+          "observation_points_and_comparison": "Native twice logged TRACE_BEFORE_TRYJUMPLIST, TRACE_GOOD_ENTRY, TRACE_AFTER_GOOD_PRINT; Py stdout stopped at BEFORE_TRYJUMPLIST and stderr reported E_UNCALLED at @GOOD first instruction.",
+          "limitations": "One missing then one defined candidate. All-missing, multiple valid, args, dynamic names, nested lists, and full FUNC/ENDFUNC syntax remain open. Source-level cause is explanatory and no product change was made."
+        }
+      },
+      {
+        "source_pointer": "/runs/TRYJUMPLIST01~13.0.0",
+        "value": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit": 1
+        }
+      },
+      {
+        "source_pointer": "/runs/TRYJUMPLIST01~15ab5",
+        "value": {
+          "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+          "exit": 0
+        }
+      },
+      {
+        "source_pointer": "/readback/TRYJUMPLIST01",
+        "value": {
+          "scope": "Same saved ERB. Native at @DEBUG; PyEmuera with --debug. Saved configuration attested originally for Native only. Native natural exit not observed.",
+          "limitations": [
+            "Current debug transcript exactly matches both saved Native captures; released CLI stops at GOOD with E_UNCALLED."
+          ],
+          "actual_output_markers": [
+            "{\n  \"run_readback\": {\n    \"runs\": {\n      \"released\": {\n        \"engine_sha256\": \"8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35\",\n        \"exit_code\": 1,\n        \"debug_console_matches_native\": false\n      },\n      \"current\": {\n        \"engine_sha256\": \"5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05\",\n        \"exit_code\": 0,\n        \"debug_console_matches_native\": true\n      }\n    }\n  }\n}"
+          ],
+          "evidence_count": 6,
+          "condition_review": {
+            "run_readback": {
+              "runs": {
+                "released": {
+                  "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+                  "exit_code": 1,
+                  "debug_console_matches_native": false
+                },
+                "current": {
+                  "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+                  "exit_code": 0,
+                  "debug_console_matches_native": true
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

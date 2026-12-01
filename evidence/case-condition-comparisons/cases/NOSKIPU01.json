@@ -1,0 +1,113 @@
+{
+  "case_id": "NOSKIPU01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "inputs": {
+      "ERB/NOSKIPU01.ERB": {
+        "path": "evidence/noskip-loadvar-original-historical/inputs/1d4acd09c10a7feb54fb53e1e66c4c1fda0a602a6a3458df2cc3539f68d94063/NOSKIPU01.ERB",
+        "sha256": "1d4acd09c10a7feb54fb53e1e66c4c1fda0a602a6a3458df2cc3539f68d94063"
+      },
+      "emuera.config": {
+        "path": "evidence/noskip-loadvar-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native-crop.bmp": {
+        "path": "evidence/noskip-loadvar-original-historical/NOSKIPU01/native-crop.bmp",
+        "sha256": "47cb9e84b27a1d7804c4ab261af066e4cebbff8734a70204118e6343cc9b68b9",
+        "encoding": null
+      },
+      "stdout.bin": {
+        "path": "evidence/noskip-loadvar-original-historical/NOSKIPU01/stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "utf-8"
+      },
+      "stderr.bin": {
+        "path": "evidence/noskip-loadvar-original-historical/NOSKIPU01/stderr.bin",
+        "sha256": "790413e96056507125a62c5f53d4e0c3437cbd928bf5106c364e725e9166cecd",
+        "encoding": "utf-8"
+      }
+    },
+    "cli_input_names": [
+      "ERB/NOSKIPU01.ERB"
+    ],
+    "options": [
+      ".",
+      "--layout",
+      "raw",
+      "--encoding",
+      "auto"
+    ],
+    "stdin_hex": "",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE"
+    ],
+    "native_diagnostic": null,
+    "scope": "Only BEFORE is visible in the saved Native crop. The candidate reaches BEFORE then a trailing INPUT EOF; no Native continuation or exit was seen.",
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:58:08.646672+00:00",
+        "finished_utc": "2026-11-28T21:58:08.919696+00:00",
+        "exit_code": 1,
+        "observed_rows": [
+          "Now Loading..."
+        ],
+        "diagnostic": {
+          "file": "ERB/NOSKIPU01.ERB",
+          "line": "7",
+          "code": "E_SYNTAX",
+          "body": "NOSKIP without ENDNOSKIP"
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/790413e96056507125a62c5f53d4e0c3437cbd928bf5106c364e725e9166cecd.bin",
+            "sha256": "790413e96056507125a62c5f53d4e0c3437cbd928bf5106c364e725e9166cecd",
+            "size": 57
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:58:08.920696+00:00",
+        "finished_utc": "2026-11-28T21:58:09.336538+00:00",
+        "exit_code": 1,
+        "observed_rows": [
+          "Now Loading...",
+          "BEFORE",
+          "> "
+        ],
+        "diagnostic": {
+          "file": "ERB/NOSKIPU01.ERB",
+          "line": "3",
+          "code": "E_INPUT_EOF",
+          "body": "Input ended. Supply more --inputs or use an interactive terminal."
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9ce7d879d09b06ce0344acb43e0aee940df0f356521117115d874b2fd35b968f.bin",
+            "sha256": "9ce7d879d09b06ce0344acb43e0aee940df0f356521117115d874b2fd35b968f",
+            "size": 26
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ba2b45915f4183253444a3432959d28c8f629efdef9c6c180d5976ca0b38021c.bin",
+            "sha256": "ba2b45915f4183253444a3432959d28c8f629efdef9c6c180d5976ca0b38021c",
+            "size": 141
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

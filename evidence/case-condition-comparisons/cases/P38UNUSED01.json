@@ -1,0 +1,122 @@
+{
+  "case_id": "P38UNUSED01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "5484b01511f1b922546d73939da1cc2b715696274d3ac84892412899ddb10f00",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/cases/P38UNUSED01",
+        "value": {
+          "historical_verdict": "different_scoped",
+          "native_lines": [
+            "Now Loading...",
+            "BEFORE"
+          ],
+          "source_index": {
+            "path": "evidence/p38unused-original-historical/index.json",
+            "sha256": "fc1478397856ff39c176e5d3212bbfc077eec22301f373e8435385a654120802"
+          },
+          "archived_inputs": {
+            "ERB/P38UNUSED01.ERB": {
+              "path": "evidence/p38unused-original-historical/inputs/8eb897c52389359f310da749d2b439f51182953c4fa58b9463446a800cd89c04/P38UNUSED01.ERB",
+              "sha256": "8eb897c52389359f310da749d2b439f51182953c4fa58b9463446a800cd89c04"
+            },
+            "emuera.config": {
+              "path": "evidence/p38unused-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            }
+          },
+          "archived_outputs": {
+            "native-crop.bmp": {
+              "path": "evidence/p38unused-original-historical/P38UNUSED01/native-crop.bmp",
+              "sha256": "cc8034f450e399417ad9068a33a04d53c9568ee93ec0c993ec0cf0241a8cf5fb",
+              "encoding": null
+            },
+            "stdout.bin": {
+              "path": "evidence/p38unused-original-historical/P38UNUSED01/stdout.bin",
+              "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+              "encoding": "cp932"
+            },
+            "stderr.bin": {
+              "path": "evidence/p38unused-original-historical/P38UNUSED01/stderr.bin",
+              "sha256": "935c0e8343064fd5952a126316d6cecdd2faf2da6ab1f31e159a215e9230fa74",
+              "encoding": "cp932"
+            }
+          },
+          "comparison_scope": "Native displays BEFORE before entering or reaching the malformed function; when called, Native diagnoses missing ENDIF at function body. PyEmuera rejects either fixture during loading before BEFORE.",
+          "limits": "Native screenshot proves BEFORE visible in three captures but no input/terminal completion; only this uncalled malformed IF case. Other malformed constructs and broader lazy-load behavior remain unverified.",
+          "native_reference": "preserved observation",
+          "runs": {
+            "public": {
+              "exit_code": 1,
+              "selected_matches_native": false,
+              "stdin_hex": "",
+              "streams": {
+                "stdout.bin": {
+                  "path": "P38UNUSED01/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+                  "size": 16
+                },
+                "stderr.bin": {
+                  "path": "P38UNUSED01/public/stderr.bin",
+                  "sha256": "935c0e8343064fd5952a126316d6cecdd2faf2da6ab1f31e159a215e9230fa74",
+                  "size": 46
+                }
+              }
+            },
+            "candidate": {
+              "exit_code": 1,
+              "selected_matches_native": true,
+              "stdin_hex": "",
+              "streams": {
+                "stdout.bin": {
+                  "path": "P38UNUSED01/candidate/stdout.bin",
+                  "sha256": "9ce7d879d09b06ce0344acb43e0aee940df0f356521117115d874b2fd35b968f",
+                  "size": 26
+                },
+                "stderr.bin": {
+                  "path": "P38UNUSED01/candidate/stderr.bin",
+                  "sha256": "02205b920f5b98b6cce744238b297aa4bc9739c26debf1826de1e5c9315d643a",
+                  "size": 145
+                }
+              }
+            },
+            "current": {
+              "exit_code": 1,
+              "selected_matches_native": true,
+              "stdin_hex": "",
+              "streams": {
+                "stdout.bin": {
+                  "path": "P38UNUSED01/current/stdout.bin",
+                  "sha256": "9ce7d879d09b06ce0344acb43e0aee940df0f356521117115d874b2fd35b968f",
+                  "size": 26
+                },
+                "stderr.bin": {
+                  "path": "P38UNUSED01/current/stderr.bin",
+                  "sha256": "02205b920f5b98b6cce744238b297aa4bc9739c26debf1826de1e5c9315d643a",
+                  "size": 145
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/readback/P38UNUSED01",
+        "value": {
+          "scope": "Original output crop visually read. Only the observed uncalled malformed routine and first input boundary are covered.",
+          "actual_output_markers": [
+            "Native crop: BEFORE",
+            "3.0.0: Unclosed IF in uncalled routine, line 7",
+            "5ab5: BEFORE, then test stdin exhausted at the input on line 3"
+          ]
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

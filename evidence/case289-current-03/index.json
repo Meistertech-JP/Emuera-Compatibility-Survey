@@ -1,0 +1,315 @@
+{
+  "cases": {
+    "CASE289_SUPP_INC_NONLVALUE_POSTFATAL": {
+      "historical_verdict": "unverified",
+      "fault_line": 20,
+      "fault_statement": "C=++(A+1)",
+      "files": [
+        {
+          "label": "ERB/REVIEW.ERB",
+          "path": "evidence/historical-partial-observations/CASE289_SUPP_INC_NONLVALUE_POSTFATAL/ERB/REVIEW.ERB",
+          "sha256": "350f2de06d2cf66933a55ac613eda271be736530894bd185c33e5c9ad36376bf",
+          "bytes": 636
+        },
+        {
+          "label": "emuera.config",
+          "path": "evidence/historical-partial-observations/CASE289_SUPP_INC_NONLVALUE_POSTFATAL/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        {
+          "label": "ERB/REVIEW.ERH",
+          "path": "evidence/case289-exact-replays-188/CASE289_SUPP_INC_NONLVALUE_POSTFATAL/ERB/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+          "bytes": 29
+        },
+        {
+          "label": "debug/debug.config",
+          "path": "evidence/case289-exact-replays-188/CASE289_SUPP_INC_NONLVALUE_POSTFATAL/debug/debug.config",
+          "sha256": "d65d3a6b70052c17484db28d394052f19ecd5778cc8731e3c546dccb5f21515c",
+          "bytes": 147
+        },
+        {
+          "label": "Native debugger reading 1",
+          "path": "evidence/case289-native-postfatal-followup/CASE289_SUPP_INC_NONLVALUE_POSTFATAL/native-1/debugger-query-2.txt",
+          "sha256": "82aaef8f6d9f073cd6efd4f9c74a14ed6fcc3cdd08e282383d1f4bc92966c0c0",
+          "bytes": 569
+        },
+        {
+          "label": "Native debugger reading 2",
+          "path": "evidence/case289-native-postfatal-followup/CASE289_SUPP_INC_NONLVALUE_POSTFATAL/native-2/debugger-query-2.txt",
+          "sha256": "82aaef8f6d9f073cd6efd4f9c74a14ed6fcc3cdd08e282383d1f4bc92966c0c0",
+          "bytes": 569
+        },
+        {
+          "label": "PyEmuera 3.0.0",
+          "path": "evidence/case289-native-postfatal-followup/CASE289_SUPP_INC_NONLVALUE_POSTFATAL/pyemuera-3.0.0.json",
+          "sha256": "b4ee3023b23237652ad94c0b5a3954c5076a6d862ac2080830f089b5c6640fa4",
+          "bytes": 763
+        },
+        {
+          "label": "PyEmuera 3.1.0.dev1",
+          "path": "evidence/case289-native-postfatal-followup/CASE289_SUPP_INC_NONLVALUE_POSTFATAL/pyemuera-3.1.0.dev1.json",
+          "sha256": "62f96ae7000d0f3d31eb9499fb654c6b1c9eecf6ee84c882a72f9f8c117f8835",
+          "bytes": 857
+        }
+      ],
+      "runs": {
+        "3.0.0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "stdout_sha256": "b4ee3023b23237652ad94c0b5a3954c5076a6d862ac2080830f089b5c6640fa4",
+          "diagnostic": {
+            "code": "E_REFERENCE",
+            "line": 20,
+            "file": "REVIEW.ERB",
+            "message": "Increment requires an integer variable"
+          }
+        },
+        "3.1.0.dev1": {
+          "engine_sha256": "3db83247711c749795022a324c2d2237a882604450758be67b4cffd7f7c1b10b",
+          "stdout_sha256": "62f96ae7000d0f3d31eb9499fb654c6b1c9eecf6ee84c882a72f9f8c117f8835",
+          "diagnostic": {
+            "code": "E_REFERENCE",
+            "line": 20,
+            "file": "REVIEW.ERB",
+            "message": "変数以外をインクリメントすることはできません"
+          }
+        }
+      },
+      "native_queries": [
+        "Native debugger reading 1",
+        "Native debugger reading 2"
+      ],
+      "inputs": {
+        "ERB/REVIEW.ERB": "350f2de06d2cf66933a55ac613eda271be736530894bd185c33e5c9ad36376bf",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "debug/debug.config": "d65d3a6b70052c17484db28d394052f19ecd5778cc8731e3c546dccb5f21515c"
+      },
+      "native_diagnostic_body": "変数以外をインクリメントすることはできません",
+      "selected_values": {
+        "A:0": "0",
+        "B:0": "0",
+        "C:0": "701",
+        "ZZREVD:0": "6",
+        "ZZREVD:1": "99"
+      },
+      "preview": "REVIEW.ERB:20 C=++(A+1)\n変数以外をインクリメントすることはできません\nA:0=0 | B:0=0 | C:0=701 | ZZREVD:0=6 | ZZREVD:1=99"
+    },
+    "CASE289_SUPP_DEC_READONLY_POSTFATAL": {
+      "historical_verdict": "unverified",
+      "fault_line": 21,
+      "fault_statement": "C=--ZZCONST",
+      "files": [
+        {
+          "label": "ERB/REVIEW.ERB",
+          "path": "evidence/historical-partial-observations/CASE289_SUPP_DEC_READONLY_POSTFATAL/ERB/REVIEW.ERB",
+          "sha256": "470b1cfd09637f01a7b2201914a5e209d579f07c14c9d7e18548fc155cb2fffd",
+          "bytes": 686
+        },
+        {
+          "label": "emuera.config",
+          "path": "evidence/historical-partial-observations/CASE289_SUPP_DEC_READONLY_POSTFATAL/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        {
+          "label": "ERB/REVIEW.ERH",
+          "path": "evidence/case289-exact-replays-188/CASE289_SUPP_DEC_READONLY_POSTFATAL/ERB/REVIEW.ERH",
+          "sha256": "a6256c0fa106838651fd76cf92a159745f6ba38317b969440fd212604552c4df",
+          "bytes": 51
+        },
+        {
+          "label": "debug/debug.config",
+          "path": "evidence/case289-exact-replays-188/CASE289_SUPP_DEC_READONLY_POSTFATAL/debug/debug.config",
+          "sha256": "d65d3a6b70052c17484db28d394052f19ecd5778cc8731e3c546dccb5f21515c",
+          "bytes": 147
+        },
+        {
+          "label": "Native debugger reading 1",
+          "path": "evidence/case289-native-postfatal-followup/CASE289_SUPP_DEC_READONLY_POSTFATAL/native-1/debugger-query-2.txt",
+          "sha256": "9d057b8cd4691bf918360c27db5b09bb3c92abe35b72cd83254ab117f9221ffb",
+          "bytes": 651
+        },
+        {
+          "label": "Native debugger reading 2",
+          "path": "evidence/case289-native-postfatal-followup/CASE289_SUPP_DEC_READONLY_POSTFATAL/native-2/debugger-query-2.txt",
+          "sha256": "9d057b8cd4691bf918360c27db5b09bb3c92abe35b72cd83254ab117f9221ffb",
+          "bytes": 651
+        },
+        {
+          "label": "PyEmuera 3.0.0",
+          "path": "evidence/case289-native-postfatal-followup/CASE289_SUPP_DEC_READONLY_POSTFATAL/pyemuera-3.0.0.json",
+          "sha256": "bf9153f12bf002bffe85c6e3ec0ef3e55e0fd701a5f870706444464b9a41aff1",
+          "bytes": 790
+        },
+        {
+          "label": "PyEmuera 3.1.0.dev1",
+          "path": "evidence/case289-native-postfatal-followup/CASE289_SUPP_DEC_READONLY_POSTFATAL/pyemuera-3.1.0.dev1.json",
+          "sha256": "c3a1aeafbac723319fb872e7129b556ae874382e4b0b49c0f194df2c235e7511",
+          "bytes": 926
+        }
+      ],
+      "runs": {
+        "3.0.0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "stdout_sha256": "bf9153f12bf002bffe85c6e3ec0ef3e55e0fd701a5f870706444464b9a41aff1",
+          "diagnostic": {
+            "code": "E_READONLY",
+            "line": 21,
+            "file": "REVIEW.ERB",
+            "message": "ZZCONST is read-only"
+          }
+        },
+        "3.1.0.dev1": {
+          "engine_sha256": "3db83247711c749795022a324c2d2237a882604450758be67b4cffd7f7c1b10b",
+          "stdout_sha256": "c3a1aeafbac723319fb872e7129b556ae874382e4b0b49c0f194df2c235e7511",
+          "diagnostic": {
+            "code": "E_READONLY",
+            "line": 21,
+            "file": "REVIEW.ERB",
+            "message": "変更できない変数をインクリメントすることはできません"
+          }
+        }
+      },
+      "native_queries": [
+        "Native debugger reading 1",
+        "Native debugger reading 2"
+      ],
+      "inputs": {
+        "ERB/REVIEW.ERB": "470b1cfd09637f01a7b2201914a5e209d579f07c14c9d7e18548fc155cb2fffd",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/REVIEW.ERH": "a6256c0fa106838651fd76cf92a159745f6ba38317b969440fd212604552c4df",
+        "debug/debug.config": "d65d3a6b70052c17484db28d394052f19ecd5778cc8731e3c546dccb5f21515c"
+      },
+      "native_diagnostic_body": "変更できない変数をインクリメントすることはできません",
+      "selected_values": {
+        "A:0": "0",
+        "B:0": "0",
+        "C:0": "701",
+        "ZZREVD:0": "6",
+        "ZZREVD:1": "99",
+        "ZZCONST:0": "1"
+      },
+      "preview": "REVIEW.ERB:21 C=--ZZCONST\n変更できない変数をインクリメントすることはできません\nA:0=0 | B:0=0 | C:0=701 | ZZREVD:0=6 | ZZREVD:1=99 | ZZCONST:0=1"
+    },
+    "CASE289_ABORT_DEC_NONLVALUE_RAW_TEXT_SERIALIZATION": {
+      "historical_verdict": "blocked",
+      "fault_line": 20,
+      "fault_statement": "C=--(A+1)",
+      "files": [
+        {
+          "label": "emuera.config",
+          "path": "evidence/dec-nonlvalue-exact-followup/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        {
+          "label": "debug/debug.config",
+          "path": "evidence/dec-nonlvalue-exact-followup/inputs/debug/debug.config",
+          "sha256": "d65d3a6b70052c17484db28d394052f19ecd5778cc8731e3c546dccb5f21515c",
+          "bytes": 147
+        },
+        {
+          "label": "debug/watchlist.csv",
+          "path": "evidence/dec-nonlvalue-exact-followup/inputs/debug/watchlist.csv",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "label": "ERB/REVIEW.ERB",
+          "path": "evidence/dec-nonlvalue-exact-followup/inputs/ERB/REVIEW.ERB",
+          "sha256": "74ac762ef28f30363fabfecf6a21559799312cfcfb7c2431a0da9f94081cbc9c",
+          "bytes": 636
+        },
+        {
+          "label": "ERB/REVIEW.ERH",
+          "path": "evidence/dec-nonlvalue-exact-followup/inputs/ERB/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+          "bytes": 29
+        },
+        {
+          "label": "Native debugger reading 1",
+          "path": "evidence/dec-nonlvalue-exact-followup/native-1/debugger-query-1.txt",
+          "sha256": "65b78e82023fd2aa64ebd6f51313296e72ce76d543fe3830bfa8e1ed694a7553",
+          "bytes": 418
+        },
+        {
+          "label": "Native debugger reading 2",
+          "path": "evidence/dec-nonlvalue-exact-followup/native-1/debugger-query-2.txt",
+          "sha256": "de6673791e9ae426e329eeb7b492fc05a2d5b97ebfbb811053e143aefec5ff19",
+          "bytes": 569
+        },
+        {
+          "label": "Native debugger reading 3",
+          "path": "evidence/dec-nonlvalue-exact-followup/native-2/debugger-query-1.txt",
+          "sha256": "65b78e82023fd2aa64ebd6f51313296e72ce76d543fe3830bfa8e1ed694a7553",
+          "bytes": 418
+        },
+        {
+          "label": "Native debugger reading 4",
+          "path": "evidence/dec-nonlvalue-exact-followup/native-2/debugger-query-2.txt",
+          "sha256": "de6673791e9ae426e329eeb7b492fc05a2d5b97ebfbb811053e143aefec5ff19",
+          "bytes": 569
+        },
+        {
+          "label": "PyEmuera 3.0.0",
+          "path": "evidence/pilot-and-stop-observations/case289/public.stdout.json",
+          "sha256": "c5e8bc36a73311eca66cfd95fa09b205d58e9796eea35ad8a303066c5c942e1b",
+          "bytes": 763
+        },
+        {
+          "label": "PyEmuera 3.1.0.dev1",
+          "path": "evidence/pilot-and-stop-observations/case289/candidate.stdout.json",
+          "sha256": "81f3f18a5c41934d6ca8cc00757b6b100e110bfa439c5ec5b13d7e2f7ee06a38",
+          "bytes": 857
+        }
+      ],
+      "runs": {
+        "3.0.0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "stdout_sha256": "c5e8bc36a73311eca66cfd95fa09b205d58e9796eea35ad8a303066c5c942e1b",
+          "diagnostic": {
+            "code": "E_REFERENCE",
+            "line": 20,
+            "file": "REVIEW.ERB",
+            "message": "Increment requires an integer variable"
+          }
+        },
+        "3.1.0.dev1": {
+          "engine_sha256": "3db83247711c749795022a324c2d2237a882604450758be67b4cffd7f7c1b10b",
+          "stdout_sha256": "81f3f18a5c41934d6ca8cc00757b6b100e110bfa439c5ec5b13d7e2f7ee06a38",
+          "diagnostic": {
+            "code": "E_REFERENCE",
+            "line": 20,
+            "file": "REVIEW.ERB",
+            "message": "変数以外をインクリメントすることはできません"
+          }
+        }
+      },
+      "native_queries": [
+        "Native debugger reading 1",
+        "Native debugger reading 2",
+        "Native debugger reading 3",
+        "Native debugger reading 4"
+      ],
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "debug/debug.config": "d65d3a6b70052c17484db28d394052f19ecd5778cc8731e3c546dccb5f21515c",
+        "debug/watchlist.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ERB/REVIEW.ERB": "74ac762ef28f30363fabfecf6a21559799312cfcfb7c2431a0da9f94081cbc9c",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+      },
+      "native_diagnostic_body": "変数以外をインクリメントすることはできません",
+      "selected_values": {
+        "A:0": "0",
+        "B:0": "0",
+        "C:0": "701",
+        "ZZREVD:0": "6",
+        "ZZREVD:1": "99"
+      },
+      "preview": "REVIEW.ERB:20 C=--(A+1)\n変数以外をインクリメントすることはできません\nA:0=0 | B:0=0 | C:0=701 | ZZREVD:0=6 | ZZREVD:1=99"
+    }
+  },
+  "replay_sha256": "9542558a0b87e18455dded3ed61c962a0767c8bc2209efee40a372da5ccb7348"
+}

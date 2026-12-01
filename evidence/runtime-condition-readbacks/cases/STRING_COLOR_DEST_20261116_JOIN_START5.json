@@ -1,0 +1,122 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "STRING_COLOR_DEST_20261116_JOIN_START5": {
+      "historical_verdict": "different_scoped",
+      "native_pre_fault_rows": [
+        "Now Loading...",
+        "BEGIN JOIN_START5",
+        "BEFORE JOIN_START5 R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+        "TRACE ARG=2 C=1 O=2",
+        "TRACE ARG=3 C=2 O=23",
+        "TRACE ARG=4 C=3 O=234"
+      ],
+      "native_stop_line": 19,
+      "native_error_body": "STRJOIN命令の第2引数(5)は配列ZZSCARRの範囲外です",
+      "observations": {
+        "public": {
+          "pre_fault_rows": [
+            "Now Loading...",
+            "BEGIN JOIN_START5",
+            "BEFORE JOIN_START5 R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=2 C=1 O=2",
+            "TRACE ARG=3 C=2 O=23",
+            "TRACE ARG=4 C=3 O=234"
+          ],
+          "exit_code": 1,
+          "diagnostic": {
+            "line": 19,
+            "code": "E_INDEX",
+            "body": "STRJOIN range"
+          },
+          "selected_observations_match": true,
+          "diagnostic_body_matches_native": false,
+          "streams": {
+            "stdout.bin": "0fd1e1f99fa6fef50d872fdbb92b1624a89bf02eb2d581f34b3a3c33ef81899e",
+            "stderr.bin": "2df53c550e74b9581cf4e3648e807f22105425c70fa2a4539473961efea8dc40",
+            "pyemuera-emuera.log": "69e8176125f7a87cef97368d64a7c0a966c7243b44d697de56976f8f120aaee2"
+          }
+        },
+        "candidate": {
+          "pre_fault_rows": [
+            "Now Loading...",
+            "BEGIN JOIN_START5",
+            "BEFORE JOIN_START5 R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=2 C=1 O=2",
+            "TRACE ARG=3 C=2 O=23",
+            "TRACE ARG=4 C=3 O=234"
+          ],
+          "exit_code": 1,
+          "diagnostic": {
+            "line": 19,
+            "code": "E_INDEX",
+            "body": "STRJOIN命令の第2引数(5)は配列ZZSCARRの範囲外です"
+          },
+          "selected_observations_match": true,
+          "diagnostic_body_matches_native": true,
+          "streams": {
+            "stdout.bin": "0fd1e1f99fa6fef50d872fdbb92b1624a89bf02eb2d581f34b3a3c33ef81899e",
+            "stderr.bin": "de56c436a0665685f7588bcb4409a0d504c2b7c3a6fd76ea39fbe66a1036eb01",
+            "pyemuera-emuera.log": "69e8176125f7a87cef97368d64a7c0a966c7243b44d697de56976f8f120aaee2"
+          }
+        }
+      },
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/verbatim-channels-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/verbatim-channels-original-historical/inputs/41229902f45ca792a77d80da99d92b5fc948605df36403864c2d98b046a8c416/MAIN.ERB",
+          "sha256": "41229902f45ca792a77d80da99d92b5fc948605df36403864c2d98b046a8c416"
+        },
+        "ERB/STATE.ERH": {
+          "path": "evidence/verbatim-channels-original-historical/inputs/61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc/STATE.ERH",
+          "sha256": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc"
+        }
+      },
+      "archived_outputs": {
+        "primary-native-01/emuera.log": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_JOIN_START5/primary-native-01/emuera.log",
+          "sha256": "0bda6edb7f222f7bc0263d02c357a88c121dba918f481bc1848a131d1f63f108",
+          "encoding": "utf-16"
+        },
+        "primary-native-01/stderr.bin": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_JOIN_START5/primary-native-01/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "encoding": "cp932"
+        },
+        "primary-native-02/emuera.log": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_JOIN_START5/primary-native-02/emuera.log",
+          "sha256": "0bda6edb7f222f7bc0263d02c357a88c121dba918f481bc1848a131d1f63f108",
+          "encoding": "utf-16"
+        },
+        "primary-native-02/stderr.bin": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_JOIN_START5/primary-native-02/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "encoding": "cp932"
+        },
+        "primary-public-01/stdout.bin": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_JOIN_START5/primary-public-01/stdout.bin",
+          "sha256": "0fd1e1f99fa6fef50d872fdbb92b1624a89bf02eb2d581f34b3a3c33ef81899e",
+          "encoding": "cp932"
+        },
+        "primary-public-01/stderr.bin": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_JOIN_START5/primary-public-01/stderr.bin",
+          "sha256": "2df53c550e74b9581cf4e3648e807f22105425c70fa2a4539473961efea8dc40",
+          "encoding": "cp932"
+        }
+      },
+      "post_fault_state": "unobserved"
+    }
+  }
+}

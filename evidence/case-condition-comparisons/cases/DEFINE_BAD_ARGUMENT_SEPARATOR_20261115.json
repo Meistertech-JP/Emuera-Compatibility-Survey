@@ -1,0 +1,133 @@
+{
+  "case_id": "DEFINE_BAD_ARGUMENT_SEPARATOR_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "fixture_index": "evidence/scalar-define-original-historical/index.json",
+    "inputs": [
+      {
+        "path": "evidence/scalar-define-original-historical/inputs/c6c9205629b121819a518d7ba9db55e7507cc20c5c97f39828eca6528fa15ea7/DEFINEEDGE.ERH",
+        "sha256": "c6c9205629b121819a518d7ba9db55e7507cc20c5c97f39828eca6528fa15ea7",
+        "size": 27,
+        "role": "archive",
+        "destination": "ERB/DEFINEEDGE.ERH"
+      },
+      {
+        "path": "evidence/scalar-define-original-historical/inputs/d5892fe5b746b52fc7aeaebbcbac934cd126467b9ebd49c646824754aec8a05f/SEARCHBOUND01.ERB",
+        "sha256": "d5892fe5b746b52fc7aeaebbcbac934cd126467b9ebd49c646824754aec8a05f",
+        "size": 65,
+        "role": "archive",
+        "destination": "ERB/SEARCHBOUND01.ERB"
+      },
+      {
+        "path": "evidence/scalar-define-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "archive",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_BAD_ARGUMENT_SEPARATOR_20261115/native.log",
+          "sha256": "5ac33208c12b5e685f1eb0d4b6ee4eebc66a1ef0915ff92f4a24ec6cca48c410",
+          "size": 188,
+          "role": "archive"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_BAD_ARGUMENT_SEPARATOR_20261115/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "size": 16,
+          "role": "archive"
+        },
+        {
+          "path": "evidence/scalar-define-original-historical/DEFINE_BAD_ARGUMENT_SEPARATOR_20261115/stderr.bin",
+          "sha256": "1442007712e0a4335013fc6e1151041bafc34113d83fb84afd53ee5df1f1fb59",
+          "size": 79,
+          "role": "archive"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T20:56:47.724555+00:00",
+        "finished_utc": "2026-11-28T20:56:48.022078+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/1442007712e0a4335013fc6e1151041bafc34113d83fb84afd53ee5df1f1fb59.bin",
+            "sha256": "1442007712e0a4335013fc6e1151041bafc34113d83fb84afd53ee5df1f1fb59",
+            "size": 79
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T20:56:48.022078+00:00",
+        "finished_utc": "2026-11-28T20:56:48.350907+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ddbe6da0f3f1597cc5ea1a3a106f7662b6c59f35c17ee3f0c9b0c1a67c018057.bin",
+            "sha256": "ddbe6da0f3f1597cc5ea1a3a106f7662b6c59f35c17ee3f0c9b0c1a67c018057",
+            "size": 126
+          }
+        }
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "Now Loading..."
+        ],
+        "native": [
+          "Now Loading...",
+          "警告Lv2:DEFINEEDGE.ERH:1行目:置換元の引数指定の書式が間違っています",
+          "ERHの読み込み中にエラーが発生したため処理を終了しました"
+        ],
+        "diagnostics": [
+          "ERB/DEFINEEDGE.ERH:1: E_UNSUPPORTED: Parameterized #DEFINE is not implemented"
+        ],
+        "scope": "Macro/scalar readback, continuation or rejection before execution. Engine-specific diagnostic wording is retained."
+      },
+      "candidate": {
+        "selected": [
+          "Now Loading..."
+        ],
+        "native": [
+          "Now Loading...",
+          "警告Lv2:DEFINEEDGE.ERH:1行目:置換元の引数指定の書式が間違っています",
+          "ERHの読み込み中にエラーが発生したため処理を終了しました"
+        ],
+        "diagnostics": [
+          "警告Lv2:DEFINEEDGE.ERH:1行目:置換元の引数指定の書式が間違っています",
+          "ERHの読み込み中にエラーが発生したため処理を終了しました"
+        ],
+        "scope": "Macro/scalar readback, continuation or rejection before execution. Engine-specific diagnostic wording is retained."
+      }
+    }
+  }
+}

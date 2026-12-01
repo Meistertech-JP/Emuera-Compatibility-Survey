@@ -1,0 +1,165 @@
+{
+  "run_id": "20261130T025858748050Z",
+  "requirements": [
+    "REQ1759",
+    "REQ2534"
+  ],
+  "fixture_sha256": "adf2b9040bb98bd474493d7d4bf6a49639ad5799617b192f0a8d15901d277d5f",
+  "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+  "engines": {
+    "native": {
+      "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+      "output": "native/emuera.log",
+      "encoding": "utf-16",
+      "output_sha256": "4a4464e63de55af0140faf853127144a8f7f535ad3d1874530165d844caa2119",
+      "process": {
+        "desktop_created": true,
+        "process_created": true,
+        "input_sent": false,
+        "outcome": "forced_termination",
+        "exit_code": null,
+        "desktop_closed": true
+      },
+      "markers": [
+        "SPACE_EXPR C=1 R0=701 R1=702 S=[KEEP] A=1",
+        "SPACE_METHOD C=907 R0=1 R1=702 S=[KEEP] A=1",
+        "SPACE_DONE"
+      ]
+    },
+    "public": {
+      "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+      "output": "public/stdout.bin",
+      "encoding": "cp932",
+      "output_sha256": "c7e26703a2a4e905c4b130f7cee2bea3262f9610eb59c84e631db61cca5540ae",
+      "process": {
+        "exit_code": 0,
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "markers": [
+        "SPACE_EXPR C=1 R0=701 R1=702 S=[KEEP] A=1",
+        "SPACE_METHOD C=907 R0=1 R1=702 S=[KEEP] A=1",
+        "SPACE_DONE"
+      ]
+    },
+    "f034": {
+      "engine_sha256": "f034f17336a5275bda41a6d9b17e2b0c6f50907fcc7484488880011190817fe5",
+      "output": "f034/stdout.bin",
+      "encoding": "cp932",
+      "output_sha256": "c7e26703a2a4e905c4b130f7cee2bea3262f9610eb59c84e631db61cca5540ae",
+      "process": {
+        "exit_code": 0,
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "markers": [
+        "SPACE_EXPR C=1 R0=701 R1=702 S=[KEEP] A=1",
+        "SPACE_METHOD C=907 R0=1 R1=702 S=[KEEP] A=1",
+        "SPACE_DONE"
+      ]
+    }
+  },
+  "scope": {
+    "ja": "半角空白1文字の式形と命令形を比較。補助平面文字の結果は既存のFUNCTION276原票を参照。本家の自然終了は未観測。",
+    "en": "Expression and command forms with one ASCII space. Supplementary-character results come from the archived FUNCTION276 runs. Native natural exit was unobserved."
+  },
+  "supplementary_character": {
+    "REQ1759": {
+      "case_id": "FUNCTION276_F276_02",
+      "comparison": "evidence/case-condition-comparisons/cases/FUNCTION276_F276_02.json",
+      "sha256": "9035fa59d9ca22a02be944c32cf59e9068eb55c8d3e5c4b81cf80aae92288ad0",
+      "marker": "F276_02 AFTER A=1 C=2 R0=701 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]"
+    },
+    "REQ2534": {
+      "case_id": "FUNCTION276_F276_04",
+      "comparison": "evidence/case-condition-comparisons/cases/FUNCTION276_F276_04.json",
+      "sha256": "a5f99c6bc39bca9a665eeea2491dc9639da11f808beb382f25ffe10c31f2ee16",
+      "marker": "F276_04 AFTER A=1 C=907 R0=2 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]"
+    }
+  },
+  "source_semantics": {
+    "path": "reference/native-source/GameData__Function__Creator.Method.cs.html",
+    "byte_length_line": 2107,
+    "utf16_length_line": 2122
+  },
+  "length_conditions": {
+    "REQ1759": [
+      {
+        "condition": "empty",
+        "case_id": "TEXTFILEINVOKE_LOADTEXTCMD",
+        "fixture": "evidence/mixed-text-array-original-historical/inputs/7bfbbdcb8d9298ee60588e4bac9d1a61cf0761b4d8bdb5a30c02f41a77ede711/SEARCHBOUND01.ERB",
+        "line": 13,
+        "marker": "TEXTIO1 INT=777 LEN=0 COUNT=3 ORDER=123 STR=[]",
+        "outputs": {
+          "native": {
+            "path": "evidence/mixed-text-array-original-historical/TEXTFILEINVOKE_LOADTEXTCMD/native.log",
+            "encoding": "utf-16"
+          },
+          "public": {
+            "path": "evidence/mixed-text-array-original-historical/TEXTFILEINVOKE_LOADTEXTCMD/stdout.bin",
+            "encoding": "cp932"
+          }
+        },
+        "replay": null
+      },
+      {
+        "condition": "mixed",
+        "case_id": "STRLENSU01",
+        "fixture": "evidence/misc-exact-archived-observations/STRLENSU01/ERB/STRLENSU01.ERB",
+        "line": 2,
+        "marker": "STRLENS=4,STRLENSU=3",
+        "outputs": {
+          "native": {
+            "path": "evidence/misc-exact-archived-observations/STRLENSU01/native-01.log",
+            "encoding": "utf-16"
+          },
+          "public": {
+            "path": "evidence/misc-exact-archived-observations/STRLENSU01/py.log",
+            "encoding": "utf-16"
+          }
+        },
+        "replay": "evidence/case-condition-comparisons/cases/STRLENSU01.json"
+      }
+    ],
+    "REQ2534": [
+      {
+        "condition": "empty",
+        "case_id": "METHODCONVERT",
+        "fixture": "evidence/clock-convert-original-historical/METHODCONVERT/native-01/ERB/SEARCHBOUND01.ERB",
+        "line": 40,
+        "marker": "STRLENSU1 COUNT=1 RESULT=0 RESULTS=[SENTINEL]",
+        "outputs": {
+          "native": {
+            "path": "evidence/clock-convert-original-historical/METHODCONVERT/native-01/emuera.log",
+            "encoding": "utf-16"
+          },
+          "public": {
+            "path": "evidence/clock-convert-original-historical/METHODCONVERT/py/.pyemuera/logs/emuera.log",
+            "encoding": "utf-16"
+          }
+        },
+        "replay": null
+      },
+      {
+        "condition": "mixed",
+        "case_id": null,
+        "fixture": "evidence/boundary-observations/strlensu/mixed-method/probe.erb",
+        "line": 6,
+        "marker": "MIXED_METHOD R0=3 R1=702 S=[KEEP] A=1",
+        "outputs": {
+          "native": {
+            "path": "evidence/boundary-observations/strlensu/mixed-method/native/emuera.log",
+            "encoding": "utf-16"
+          },
+          "public": {
+            "path": "evidence/boundary-observations/strlensu/mixed-method/public/stdout.bin",
+            "encoding": "cp932"
+          },
+          "f034": {
+            "path": "evidence/boundary-observations/strlensu/mixed-method/f034/stdout.bin",
+            "encoding": "cp932"
+          }
+        },
+        "replay": "evidence/boundary-observations/strlensu/mixed-method/readback.json"
+      }
+    ]
+  }
+}

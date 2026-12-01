@@ -1,0 +1,196 @@
+{
+  "schema": "new-isolated-replay-v1",
+  "engine_sha256": {
+    "Emuera": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "PyEmuera": "645dea71ec21a5d5bcc325b8edcc28592d7afff45115df4156faf105a592728e",
+    "PyEmuera3.0.0": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+  },
+  "cases": {
+    "OPCONT268_strcmp-ge": {
+      "original_inputs": [
+        {
+          "path": "evidence/strcmp268-new-replay/strcmp-ge/REVIEW.ERB",
+          "sha256": "af06526dcbce45196c31cdf5bf1ec62e4f4436c22879b2bd0677dfd655fb7514",
+          "role": "original_fixture",
+          "source": "verified_archived_case"
+        },
+        {
+          "path": "evidence/strcmp268-new-replay/strcmp-ge/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+          "role": "original_fixture",
+          "source": "verified_archived_case"
+        },
+        {
+          "path": "evidence/strcmp268-new-replay/strcmp-ge/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original_settings",
+          "source": "verified_archived_case"
+        }
+      ],
+      "new_run_outputs": [
+        {
+          "path": "evidence/strcmp268-new-replay/strcmp-ge/emuera.log",
+          "sha256": "7169346566c6bbccbf76b57cec697fcca4372f3b87113c5d67152e299fb087bf",
+          "role": "Emuera1824+v24",
+          "source": "new_isolated_native_replay"
+        },
+        {
+          "path": "evidence/strcmp268-new-replay/strcmp-ge/pyemuera-3.0.0.stdout.txt",
+          "sha256": "b7cf345bfdcdeacb5d41f5ebfbcc1128133a9e91552bf091aa62d55921f01100",
+          "role": "PyEmuera 3.0.0",
+          "source": "new_public_baseline_replay"
+        },
+        {
+          "path": "evidence/strcmp268-new-replay/strcmp-ge/pyemuera-3.1.0.dev1.stdout.txt",
+          "sha256": "63a50613220837a7f5cab8028b323f828ef8f9bc7307669bc7e57f1a15000a1f",
+          "role": "PyEmuera 3.1.0.dev1 (e946efc)",
+          "source": "new_development_candidate_replay"
+        }
+      ],
+      "native_markers": [
+        "REVIEW BEFORE strcmp-ge",
+        "EVENT STRLEFT A=1 B=1",
+        "EVENT STRRIGHT A=2 B=12",
+        "REVIEW EQ C=0 A=2 B=12",
+        "EVENT STRLEFT A=3 B=121",
+        "REVIEW AFTER C=1 A=3 B=121 D0=6 D1=99 S=[]",
+        "REVIEW DONE strcmp-ge"
+      ],
+      "published_pyemuera_markers": [
+        "REVIEW BEFORE strcmp-ge",
+        "EVENT STRLEFT A=1 B=1",
+        "EVENT STRRIGHT A=2 B=12",
+        "REVIEW EQ C=1 A=2 B=12",
+        "EVENT STRLEFT A=3 B=121",
+        "REVIEW AFTER C=0 A=3 B=121 D0=6 D1=99 S=[]",
+        "REVIEW DONE strcmp-ge"
+      ],
+      "candidate_pyemuera_markers": [
+        "REVIEW BEFORE strcmp-ge",
+        "EVENT STRLEFT A=1 B=1",
+        "EVENT STRRIGHT A=2 B=12",
+        "REVIEW EQ C=0 A=2 B=12",
+        "EVENT STRLEFT A=3 B=121",
+        "REVIEW AFTER C=1 A=3 B=121 D0=6 D1=99 S=[]",
+        "REVIEW DONE strcmp-ge"
+      ],
+      "native_runs": [
+        {
+          "desktop_created": true,
+          "process_created": true,
+          "input_sent": false,
+          "outcome": "forced_termination",
+          "exit_code": null,
+          "desktop_closed": true
+        },
+        {
+          "desktop_created": true,
+          "process_created": true,
+          "input_sent": false,
+          "outcome": "forced_termination",
+          "exit_code": null,
+          "desktop_closed": true
+        }
+      ],
+      "pyemuera_exit_codes": [
+        0,
+        0
+      ],
+      "scope_ja": "保存された原入力で今回実行した比較。両方の本家実行で終端マーカーまで観測し、その後はハーネスが所有プロセスを終了しました。",
+      "scope_en": "New comparison on archived original inputs. Both Native runs reached the final marker before the harness terminated the owned process."
+    },
+    "OPCONT268_strcmp-le": {
+      "original_inputs": [
+        {
+          "path": "evidence/strcmp268-new-replay/strcmp-le/REVIEW.ERB",
+          "sha256": "3583d3e507ab029d2dc47bc745628bb00f7c76c3a6321eff063163b9c4b65ea1",
+          "role": "original_fixture",
+          "source": "verified_archived_case"
+        },
+        {
+          "path": "evidence/strcmp268-new-replay/strcmp-le/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+          "role": "original_fixture",
+          "source": "verified_archived_case"
+        },
+        {
+          "path": "evidence/strcmp268-new-replay/strcmp-le/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original_settings",
+          "source": "verified_archived_case"
+        }
+      ],
+      "new_run_outputs": [
+        {
+          "path": "evidence/strcmp268-new-replay/strcmp-le/emuera.log",
+          "sha256": "d6d2d46c2b35b24f1fa0cf2579cb051c87ad6349fc0145ff82227e141a1520ff",
+          "role": "Emuera1824+v24",
+          "source": "new_isolated_native_replay"
+        },
+        {
+          "path": "evidence/strcmp268-new-replay/strcmp-le/pyemuera-3.0.0.stdout.txt",
+          "sha256": "6fb43cd6750029ff500039acf2c5948f3c71eb0db603070f0ef39eee608a0cba",
+          "role": "PyEmuera 3.0.0",
+          "source": "new_public_baseline_replay"
+        },
+        {
+          "path": "evidence/strcmp268-new-replay/strcmp-le/pyemuera-3.1.0.dev1.stdout.txt",
+          "sha256": "fce0ae50786d9b5fb8894546bbb9bc5477094971bc208c49a64595445b081032",
+          "role": "PyEmuera 3.1.0.dev1 (e946efc)",
+          "source": "new_development_candidate_replay"
+        }
+      ],
+      "native_markers": [
+        "REVIEW BEFORE strcmp-le",
+        "EVENT STRLEFT A=1 B=1",
+        "EVENT STRRIGHT A=2 B=12",
+        "REVIEW EQ C=0 A=2 B=12",
+        "EVENT STRLEFT A=3 B=121",
+        "REVIEW AFTER C=1 A=3 B=121 D0=6 D1=99 S=[]",
+        "REVIEW DONE strcmp-le"
+      ],
+      "published_pyemuera_markers": [
+        "REVIEW BEFORE strcmp-le",
+        "EVENT STRLEFT A=1 B=1",
+        "EVENT STRRIGHT A=2 B=12",
+        "REVIEW EQ C=1 A=2 B=12",
+        "EVENT STRLEFT A=3 B=121",
+        "REVIEW AFTER C=1 A=3 B=121 D0=6 D1=99 S=[]",
+        "REVIEW DONE strcmp-le"
+      ],
+      "candidate_pyemuera_markers": [
+        "REVIEW BEFORE strcmp-le",
+        "EVENT STRLEFT A=1 B=1",
+        "EVENT STRRIGHT A=2 B=12",
+        "REVIEW EQ C=0 A=2 B=12",
+        "EVENT STRLEFT A=3 B=121",
+        "REVIEW AFTER C=1 A=3 B=121 D0=6 D1=99 S=[]",
+        "REVIEW DONE strcmp-le"
+      ],
+      "native_runs": [
+        {
+          "desktop_created": true,
+          "process_created": true,
+          "input_sent": false,
+          "outcome": "forced_termination",
+          "exit_code": null,
+          "desktop_closed": true
+        },
+        {
+          "desktop_created": true,
+          "process_created": true,
+          "input_sent": false,
+          "outcome": "forced_termination",
+          "exit_code": null,
+          "desktop_closed": true
+        }
+      ],
+      "pyemuera_exit_codes": [
+        0,
+        0
+      ],
+      "scope_ja": "保存された原入力で今回実行した比較。両方の本家実行で終端マーカーまで観測し、その後はハーネスが所有プロセスを終了しました。",
+      "scope_en": "New comparison on archived original inputs. Both Native runs reached the final marker before the harness terminated the owned process."
+    }
+  }
+}

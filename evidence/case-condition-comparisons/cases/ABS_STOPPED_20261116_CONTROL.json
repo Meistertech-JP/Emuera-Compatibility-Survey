@@ -1,0 +1,123 @@
+{
+  "case_id": "ABS_STOPPED_20261116_CONTROL",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/abs-stopped-observer-historical/inputs/1fae769981529ebc1aaae174049208ee56adc41a0c91457fbfcb683c8f70241c/SEARCHBOUND01.ERB",
+        "sha256": "1fae769981529ebc1aaae174049208ee56adc41a0c91457fbfcb683c8f70241c"
+      },
+      "emuera.config": {
+        "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/abs-stopped-observer-historical/ABS_STOPPED_20261116_CONTROL/native.log",
+        "sha256": "2a4fdf63ddf4f4684013f889fbcbf61e1bb9119852430dc7d2bf8b97337519d0",
+        "encoding": "utf-16"
+      },
+      "selected-state-readback.json": {
+        "path": "evidence/abs-stopped-observer-historical/ABS_STOPPED_20261116_CONTROL/selected-state-readback.json",
+        "sha256": "885f7a9b85dab06dfe60fb96cc9742932d3c9b5906b59924aca60293bc9b5d33",
+        "encoding": "utf-8"
+      }
+    },
+    "native_selected_slots": [
+      [
+        761116,
+        861116,
+        "ABS_KEEP"
+      ],
+      [
+        7,
+        861116,
+        "ABS_KEEP"
+      ]
+    ],
+    "native_fault": null,
+    "runs": {
+      "public": {
+        "outcome": "quit",
+        "wait_slots": [
+          [
+            761116,
+            861116,
+            "ABS_KEEP"
+          ],
+          [
+            7,
+            861116,
+            "ABS_KEEP"
+          ]
+        ],
+        "stopped_slots": [
+          7,
+          861116,
+          "ABS_KEEP"
+        ],
+        "fault": null,
+        "display": "ABS_CONTROL_BEFORE R0=761116 R1=861116 RS=[ABS_KEEP]\nABS_CONTROL_AFTER R0=7 R1=861116 RS=[ABS_KEEP]\n※※※ログファイルをemuera.logに出力しました※※※\n",
+        "streams": {
+          "observer.json": {
+            "path": "evidence/case-condition-comparisons/streams/d50b5c95ceeeabae6ad2b24e224e67ab292ded0f2b00dbf2fd3fdcc2eff35922.bin",
+            "sha256": "d50b5c95ceeeabae6ad2b24e224e67ab292ded0f2b00dbf2fd3fdcc2eff35922",
+            "size": 338
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        },
+        "observer_exit_code": 0
+      },
+      "candidate": {
+        "outcome": "quit",
+        "wait_slots": [
+          [
+            761116,
+            861116,
+            "ABS_KEEP"
+          ],
+          [
+            7,
+            861116,
+            "ABS_KEEP"
+          ]
+        ],
+        "stopped_slots": [
+          7,
+          861116,
+          "ABS_KEEP"
+        ],
+        "fault": null,
+        "display": "ABS_CONTROL_BEFORE R0=761116 R1=861116 RS=[ABS_KEEP]\nABS_CONTROL_AFTER R0=7 R1=861116 RS=[ABS_KEEP]\n※※※ログファイルをemuera.logに出力しました※※※\n",
+        "streams": {
+          "observer.json": {
+            "path": "evidence/case-condition-comparisons/streams/d50b5c95ceeeabae6ad2b24e224e67ab292ded0f2b00dbf2fd3fdcc2eff35922.bin",
+            "sha256": "d50b5c95ceeeabae6ad2b24e224e67ab292ded0f2b00dbf2fd3fdcc2eff35922",
+            "size": 338
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          }
+        },
+        "observer_exit_code": 0
+      }
+    },
+    "native_natural_exit_observed": false,
+    "scope": "Read RESULT:0, RESULT:1 and RESULTS:0 at the two WAIT calls using a non-blocking observer. The stored public observer sampled the final state twice; only its last snapshot is compared."
+  }
+}

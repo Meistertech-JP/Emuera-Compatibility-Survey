@@ -1,0 +1,49 @@
+{
+  "observations": [
+    {
+      "case_id": "PARCOV01",
+      "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+      "source_index": "evidence/case-condition-comparisons/index.json",
+      "source_archive_sha256": "d17734834bba0e6a202b9c553164479a31998405052b1c5113c05a063e760c1c",
+      "source_receipt_sha256": "85cf44c44be049aeb6f48d33b43102b8a6c0b7c8b3faf055131f32099a6f7ab4",
+      "scope": "Original fixture and pinned config. Fresh Native run captures release via an isolated Enter. CLI saved tape also contains trailing 42; only the continuation marker is compared. Native trailing INPUT and natural exit remain unobserved.",
+      "historical_verdict": "matched_scoped",
+      "observed": {
+        "input": "Targeted WM_KEYDOWN/UP Enter to owned editor",
+        "before": [
+          "Now Loading...",
+          "17"
+        ],
+        "after": [
+          "Now Loading...",
+          "17",
+          "AFTERWAIT"
+        ],
+        "process_outcome": "forced_termination",
+        "exit_code": null
+      },
+      "assets": [
+        {
+          "role": "Before Enter",
+          "sha256": "48772a706b6c7a14edb9b40a28b14cf4a7e84876cc8c5ce32bd4a22d363919e4",
+          "archive_member": "native/before-enter.png"
+        },
+        {
+          "role": "After Enter",
+          "sha256": "9f5b7176575b1657cf8dc01e132f05f6d585a1b67f1537560186d6968435ac2d",
+          "archive_member": "native/after-enter.png"
+        },
+        {
+          "role": "Original ERB",
+          "sha256": "9e86c11b7a912c288f726fa07ff0cdfc584dba981befbf21deeaf60b56bb35fb",
+          "archive_member": "fixture/ERB/PARCOV01.ERB"
+        },
+        {
+          "role": "Original config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "archive_member": "fixture/emuera.config"
+        }
+      ]
+    }
+  ]
+}

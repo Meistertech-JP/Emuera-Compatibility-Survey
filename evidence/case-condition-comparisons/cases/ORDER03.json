@@ -1,0 +1,119 @@
+{
+  "case_id": "ORDER03",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "comparison_source_survey_sha256": "85ffe4975759e5d39b53303aa3f912b6a7b69464b06e3d6e6246681898bda565"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "ERB/ORDER03.ERB": {
+        "file": "ORDER03/runs/order-02-03/ORDER03/ERB/ORDER03.ERB",
+        "registered_path": "runs/order-02-03/ORDER03/ERB/ORDER03.ERB",
+        "role": "registered Native/PyEmuera ERB fixture",
+        "sha256": "0574b8c6f4900e6068387b225aef3f4ed19c2d28817b252609a6a35688211cd0",
+        "path": "evidence/older-cli-streams-historical/ORDER03/runs/order-02-03/ORDER03/ERB/ORDER03.ERB"
+      }
+    },
+    "archived_outputs": {
+      "native": {
+        "file": "ORDER03/runs/isolated-native-a27b2affdbad481cac9e14325832de05/emuera.log",
+        "registered_path": "runs/isolated-native-a27b2affdbad481cac9e14325832de05/emuera.log",
+        "role": "historical Native engine OUTPUTLOG stream",
+        "sha256": "faab014035df07c5bd5cf88fa89aaf9516a3b638febdd048142d40381b7fe0e9",
+        "path": "evidence/older-cli-streams-historical/ORDER03/runs/isolated-native-a27b2affdbad481cac9e14325832de05/emuera.log"
+      },
+      "stdout": {
+        "file": "ORDER03/runs/order-02-03/ORDER03.stdout.txt",
+        "registered_path": "runs/order-02-03/ORDER03.stdout.txt",
+        "role": "historical PyEmuera stdout",
+        "sha256": "8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083",
+        "path": "evidence/older-cli-streams-historical/ORDER03/runs/order-02-03/ORDER03.stdout.txt"
+      },
+      "stderr": {
+        "file": "ORDER03/runs/order-02-03/ORDER03.stderr.txt",
+        "registered_path": "runs/order-02-03/ORDER03.stderr.txt",
+        "role": "historical PyEmuera stderr",
+        "sha256": "6020bebf226b47f716c638673f450ceab4258c73df842c52560232d874462766",
+        "path": "evidence/older-cli-streams-historical/ORDER03/runs/order-02-03/ORDER03.stderr.txt"
+      }
+    },
+    "native_markers": [
+      "Now Loading...",
+      "BEFORE",
+      "RIGHT_CALLED"
+    ],
+    "native_stop_line": 3,
+    "native_diagnostic_category": "divide by zero",
+    "native_natural_exit_observed": false,
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "stdout_lines": [
+          "Now Loading...",
+          "BEFORE",
+          "RIGHT_CALLED"
+        ],
+        "diagnostics": [
+          "ERB/ORDER03.ERB:3: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/ORDER03.ERB:3"
+        ],
+        "matches_native_stop_and_pre_stop_markers": true,
+        "archived_cli_bytes_equal": {
+          "stdout": true,
+          "stderr": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083.bin",
+            "sha256": "8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083",
+            "size": 38
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6020bebf226b47f716c638673f450ceab4258c73df842c52560232d874462766.bin",
+            "sha256": "6020bebf226b47f716c638673f450ceab4258c73df842c52560232d874462766",
+            "size": 95
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "stdout_lines": [
+          "Now Loading...",
+          "BEFORE",
+          "RIGHT_CALLED"
+        ],
+        "diagnostics": [
+          "ERB/ORDER03.ERB:3: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/ORDER03.ERB:3"
+        ],
+        "matches_native_stop_and_pre_stop_markers": true,
+        "archived_cli_bytes_equal": {
+          "stdout": true,
+          "stderr": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083.bin",
+            "sha256": "8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083",
+            "size": 38
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6020bebf226b47f716c638673f450ceab4258c73df842c52560232d874462766.bin",
+            "sha256": "6020bebf226b47f716c638673f450ceab4258c73df842c52560232d874462766",
+            "size": 95
+          }
+        }
+      }
+    },
+    "scope": "Stop line, pre-stop markers, and failure category for the staged archived ERB. Native .NET stack text and CLI diagnostics are retained separately. No post-stop state was recorded."
+  }
+}

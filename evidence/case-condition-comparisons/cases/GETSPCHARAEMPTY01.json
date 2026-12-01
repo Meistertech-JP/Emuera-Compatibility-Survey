@@ -1,0 +1,123 @@
+{
+  "case_id": "GETSPCHARAEMPTY01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "4fc134fb9add5af582a7dd2cdecdad1743e5530dc6656cd745bbd4fe0b77fb99"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "native_lines": [
+      "Now Loading...",
+      "MAIN.ERBの2行目でエラーが発生しました:Emuera1824+v24",
+      "PRINTFORML RESULT={GETSPCHARA(0)}",
+      "エラー内容：SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)",
+      "現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "archived_inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/expression-boundary-original-historical/inputs/986a7f47fabdac8cffb698e1783cb02ad9a6dd3b5076ccc69b79b045723ecced/MAIN.ERB",
+        "sha256": "986a7f47fabdac8cffb698e1783cb02ad9a6dd3b5076ccc69b79b045723ecced"
+      },
+      "emuera.config": {
+        "path": "evidence/expression-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "input-tape.txt": {
+        "path": "evidence/expression-boundary-original-historical/inputs/5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9/input-tape.txt",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/expression-boundary-original-historical/GETSPCHARAEMPTY01/native.log",
+        "sha256": "67052069b59ba1077ac1a1f6fb72d7aa9e4f5d09c148d6381ea9300e44c50d4a",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/expression-boundary-original-historical/GETSPCHARAEMPTY01/stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/expression-boundary-original-historical/GETSPCHARAEMPTY01/stderr.bin",
+        "sha256": "1e14d6271641ab55427b4d58319147f930808a630045d9be161c8de9a29c362b",
+        "encoding": "utf-8"
+      },
+      "replay-stderr-cp932.bin": {
+        "path": "evidence/expression-boundary-original-historical/GETSPCHARAEMPTY01/replay-stderr-cp932.bin",
+        "sha256": "9829f87eec6663ac67b911989d68c16370507e43df02714df444583da4ff2514",
+        "encoding": "cp932"
+      }
+    },
+    "scope": "SP disabled and empty roster. Both engines stop on line 2. Message comparison uses the CP932 replay.",
+    "native_observation_kind": "archived_native_log",
+    "native_natural_exit_observed": false,
+    "source_index": {
+      "path": "evidence/expression-boundary-original-historical/index.json",
+      "sha256": "51199cdf16be9fe5347e2baee0725d70d64ef7a991971a0e1c2072b108173733"
+    },
+    "replay_inputs": {
+      "paths": [
+        "ERB/MAIN.ERB"
+      ],
+      "arguments": [
+        "."
+      ],
+      "python_flags": [],
+      "stdin_hex": "30"
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_matches_native": true,
+        "stdout_lines": [
+          "Now Loading..."
+        ],
+        "stderr_lines": [
+          "ERB/MAIN.ERB:2: E_ARGUMENT: SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)",
+          "  at @SYSTEM_TITLE ERB/MAIN.ERB:2"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9829f87eec6663ac67b911989d68c16370507e43df02714df444583da4ff2514.bin",
+            "sha256": "9829f87eec6663ac67b911989d68c16370507e43df02714df444583da4ff2514",
+            "size": 165
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_matches_native": true,
+        "stdout_lines": [
+          "Now Loading..."
+        ],
+        "stderr_lines": [
+          "ERB/MAIN.ERB:2: E_ARGUMENT: SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)",
+          "  at @SYSTEM_TITLE ERB/MAIN.ERB:2"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9829f87eec6663ac67b911989d68c16370507e43df02714df444583da4ff2514.bin",
+            "sha256": "9829f87eec6663ac67b911989d68c16370507e43df02714df444583da4ff2514",
+            "size": 165
+          }
+        }
+      }
+    }
+  }
+}

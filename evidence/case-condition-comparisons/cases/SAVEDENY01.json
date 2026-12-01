@@ -1,0 +1,137 @@
+{
+  "case_id": "SAVEDENY01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "5484b01511f1b922546d73939da1cc2b715696274d3ac84892412899ddb10f00",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/cases/SAVEDENY01",
+        "value": {
+          "historical_verdict": "different_scoped",
+          "native_lines": [
+            "Now Loading...",
+            "BEFORE",
+            "SAVEDENY.ERBの8行目でエラーが発生しました:Emuera1824+v24",
+            "SAVEGAME",
+            "エラー内容：@EVENTTRAIN中でSAVEGAME/LOADGAME命令を実行することはできません",
+            "現在の関数：@EVENTTRAIN（SAVEDENY.ERBの7行目）",
+            "関数呼び出しスタック："
+          ],
+          "source_index": {
+            "path": "evidence/permission-and-availability-original-historical/index.json",
+            "sha256": "29e30dcb4b6d101f1625d1b2f2eab26d57dee145b53dca1ffd74656bcdc71782"
+          },
+          "archived_inputs": {
+            "ERB/SAVEDENY.ERB": {
+              "path": "evidence/permission-and-availability-original-historical/inputs/3882e4c80d2f94192c21bb5fdc7ae70c96593ba6a29c30bd0054a43de741a63a/SAVEDENY.ERB",
+              "sha256": "3882e4c80d2f94192c21bb5fdc7ae70c96593ba6a29c30bd0054a43de741a63a"
+            },
+            "emuera.config": {
+              "path": "evidence/permission-and-availability-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            }
+          },
+          "archived_outputs": {
+            "native.log": {
+              "path": "evidence/permission-and-availability-original-historical/SAVEDENY01/native.log",
+              "sha256": "6f9afd8e34bbd85314d68a0e2e83b315b42ae984d9ea8f3a5a557543d832fe19",
+              "encoding": "utf-16"
+            },
+            "stdout.bin": {
+              "path": "evidence/permission-and-availability-original-historical/SAVEDENY01/stdout.bin",
+              "sha256": "33bd572f1232640078cbeb5ba7d150b62fd6dd82bbe09ab82808c9ecdf88144b",
+              "encoding": "cp932"
+            },
+            "stderr.bin": {
+              "path": "evidence/permission-and-availability-original-historical/SAVEDENY01/stderr.bin",
+              "sha256": "d2bd2cab453b84e5fff5448d89971032a588c5c6845df10010fff54862811c9f",
+              "encoding": "cp932"
+            }
+          },
+          "comparison_scope": "Native diagnostic rejects SAVEGAME during @EVENTTRAIN because __CAN_SAVE__ is absent. Published PyEmuera instead displays the save-slot menu and then reaches input EOF. Scoped mismatch.",
+          "limits": "One permission context and one run. This does not characterize every BEGIN mode, function or SAVEGAME/LOADGAME path. The LOADGAME denial boundary remains unverified. No engine change was made.",
+          "native_reference": "preserved observation",
+          "runs": {
+            "public": {
+              "exit_code": 1,
+              "selected_matches_native": false,
+              "stdin_hex": "",
+              "streams": {
+                "stdout.bin": {
+                  "path": "SAVEDENY01/public/stdout.bin",
+                  "sha256": "33bd572f1232640078cbeb5ba7d150b62fd6dd82bbe09ab82808c9ecdf88144b",
+                  "size": 482
+                },
+                "stderr.bin": {
+                  "path": "SAVEDENY01/public/stderr.bin",
+                  "sha256": "d2bd2cab453b84e5fff5448d89971032a588c5c6845df10010fff54862811c9f",
+                  "size": 137
+                }
+              }
+            },
+            "candidate": {
+              "exit_code": 1,
+              "selected_matches_native": true,
+              "stdin_hex": "",
+              "streams": {
+                "stdout.bin": {
+                  "path": "SAVEDENY01/candidate/stdout.bin",
+                  "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+                  "size": 24
+                },
+                "stderr.bin": {
+                  "path": "SAVEDENY01/candidate/stderr.bin",
+                  "sha256": "b03266f202c6d4cf5ff23f526f4b1efa9736d87591861ea457f1d789ecb3f2af",
+                  "size": 129
+                }
+              }
+            },
+            "current": {
+              "exit_code": 1,
+              "selected_matches_native": true,
+              "stdin_hex": "",
+              "streams": {
+                "stdout.bin": {
+                  "path": "SAVEDENY01/current/stdout.bin",
+                  "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+                  "size": 24
+                },
+                "stderr.bin": {
+                  "path": "SAVEDENY01/current/stderr.bin",
+                  "sha256": "b03266f202c6d4cf5ff23f526f4b1efa9736d87591861ea457f1d789ecb3f2af",
+                  "size": 129
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/rechecked_original_saved_condition",
+        "value": {
+          "condition_confirmation": "confirmed_finite",
+          "scope": "In the archived @EVENTTRAIN fixture, Native rejects SAVEGAME at line 8. Public 3.0.0 displayed a slot menu and then hit EOF. The current replay rejects before the menu at the corresponding line.",
+          "actual_output_markers": [
+            "Native: SAVEGAME, line 8, @EVENTTRAIN",
+            "3.0.0: slot menu, then E_INPUT_EOF",
+            "current: permission diagnostic, line 8, no slot menu"
+          ],
+          "additional_saved_evidence_sha256": {
+            "evidence/case-condition-comparisons/retained-assets/b03266f202c6d4cf5ff23f526f4b1efa9736d87591861ea457f1d789ecb3f2af.txt": "b03266f202c6d4cf5ff23f526f4b1efa9736d87591861ea457f1d789ecb3f2af",
+            "evidence/parser-timing-original-historical/PARFORCE01/stdout.bin": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "evidence/permission-and-availability-original-historical/SAVEDENY01/native.log": "6f9afd8e34bbd85314d68a0e2e83b315b42ae984d9ea8f3a5a557543d832fe19",
+            "evidence/permission-and-availability-original-historical/SAVEDENY01/stderr.bin": "d2bd2cab453b84e5fff5448d89971032a588c5c6845df10010fff54862811c9f",
+            "evidence/permission-and-availability-original-historical/SAVEDENY01/stdout.bin": "33bd572f1232640078cbeb5ba7d150b62fd6dd82bbe09ab82808c9ecdf88144b",
+            "evidence/permission-and-availability-original-historical/inputs/3882e4c80d2f94192c21bb5fdc7ae70c96593ba6a29c30bd0054a43de741a63a/SAVEDENY.ERB": "3882e4c80d2f94192c21bb5fdc7ae70c96593ba6a29c30bd0054a43de741a63a",
+            "evidence/permission-and-availability-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

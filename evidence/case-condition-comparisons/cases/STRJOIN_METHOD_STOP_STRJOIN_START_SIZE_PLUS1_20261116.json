@@ -1,0 +1,140 @@
+{
+  "case_id": "STRJOIN_METHOD_STOP_STRJOIN_START_SIZE_PLUS1_20261116",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "emuera.config": {
+        "path": "evidence/strjoin-stopped-state-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "ERB/MAIN.ERB": {
+        "path": "evidence/strjoin-stopped-state-original-historical/inputs/91c233c6472e9c7987464b20bbdf889ba1eabc0292b40af6ba64fabb56525ead/MAIN.ERB",
+        "sha256": "91c233c6472e9c7987464b20bbdf889ba1eabc0292b40af6ba64fabb56525ead"
+      }
+    },
+    "archived_outputs": {
+      "native-selected-stop.json": {
+        "path": "evidence/strjoin-stopped-state-original-historical/STRJOIN_METHOD_STOP_STRJOIN_START_SIZE_PLUS1_20261116/native-selected-stop.json",
+        "sha256": "eb6dc8e512e35143599d84c8b00b22525a7b929512a92dcaaaa23d6cd77bff89",
+        "encoding": "utf-8"
+      },
+      "pyemuera-selected-stop.json": {
+        "path": "evidence/strjoin-stopped-state-original-historical/STRJOIN_METHOD_STOP_STRJOIN_START_SIZE_PLUS1_20261116/pyemuera-selected-stop.json",
+        "sha256": "07dffb364f68f78127cd2df5759828b1febf540cffcaef67d5a123c9a5794bb5",
+        "encoding": "utf-8"
+      }
+    },
+    "original_native_observer_artifacts": [
+      {
+        "archive_member": "evidence/strjoin-method-stopped-state-20261116/STRJOIN_START_SIZE_PLUS1/native/READBACK.json",
+        "sha256": "27518d63add7ec2728593d32a63a04bc4116d0f62b970c6d59c3f6ff309fac36"
+      },
+      {
+        "archive_member": "evidence/strjoin-method-stopped-state-20261116/STRJOIN_START_SIZE_PLUS1/native/read1.snapshot.txt",
+        "sha256": "b2f64ab6180302fac59c73babb954abc0c07f17ae37dfd77bd29ca0808f01a38"
+      },
+      {
+        "archive_member": "evidence/strjoin-method-stopped-state-20261116/STRJOIN_START_SIZE_PLUS1/native/read2.snapshot.txt",
+        "sha256": "1b3c77ae70503516cb9490ec569a6f6ae1754158f431cc2c5b6295b5b30c5462"
+      }
+    ],
+    "original_public_observer_artifacts": [
+      {
+        "archive_member": "evidence/strjoin-method-stopped-state-20261116/STRJOIN_START_SIZE_PLUS1/public-retry01/PDB_RECEIPT.json",
+        "sha256": "9424c29abdb39796cf5f482d8f8413c6e794a56f711ccc9a99232c6efb9c1fec"
+      },
+      {
+        "archive_member": "evidence/strjoin-method-stopped-state-20261116/STRJOIN_START_SIZE_PLUS1/public-retry01/pdb-events.json",
+        "sha256": "b4aaaa24e3b0c50f0186ab44b158d5cfdd6d97942dec17398bf7cf9c71281dea"
+      }
+    ],
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "native_selected_slots": {
+      "RESULT0": 761116,
+      "RESULT1": 861116,
+      "RESULTS0": "STRING_METHOD_UNUSED",
+      "JJ_selected_0_3": [
+        "A",
+        "",
+        "B",
+        ""
+      ]
+    },
+    "native_natural_exit_observed": false,
+    "runs": {
+      "public": {
+        "outcome": "error",
+        "fault": {
+          "code": "E_INDEX",
+          "line": 14,
+          "message": "STRJOIN range"
+        },
+        "values": {
+          "RESULT0": 761116,
+          "RESULT1": 861116,
+          "RESULTS0": "STRING_METHOD_UNUSED",
+          "JJ_selected_0_3": [
+            "A",
+            "",
+            "B",
+            ""
+          ]
+        },
+        "wait_values": [],
+        "display": "BEGIN STRJOIN_START_SIZE_PLUS1\nBEFORE STRJOIN_START_SIZE_PLUS1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0\n※※※ログファイルをemuera.logに出力しました※※※\nTRACE STRJOIN_START_SIZE_PLUS1 ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]\nTRACE STRJOIN_START_SIZE_PLUS1 ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]\nTRACE STRJOIN_START_SIZE_PLUS1 ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]\n",
+        "streams": {
+          "observer.json": {
+            "path": "evidence/case-condition-comparisons/streams/87c87c206b3e8f7469fabbef305e5362be7ab7312227e59c0944565faec0f359.bin",
+            "size": 749,
+            "sha256": "87c87c206b3e8f7469fabbef305e5362be7ab7312227e59c0944565faec0f359"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        }
+      },
+      "candidate": {
+        "outcome": "error",
+        "fault": {
+          "code": "E_INDEX",
+          "line": 14,
+          "message": "STRJOIN range"
+        },
+        "values": {
+          "RESULT0": 761116,
+          "RESULT1": 861116,
+          "RESULTS0": "STRING_METHOD_UNUSED",
+          "JJ_selected_0_3": [
+            "A",
+            "",
+            "B",
+            ""
+          ]
+        },
+        "wait_values": [],
+        "display": "BEGIN STRJOIN_START_SIZE_PLUS1\nBEFORE STRJOIN_START_SIZE_PLUS1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0\n※※※ログファイルをemuera.logに出力しました※※※\nTRACE STRJOIN_START_SIZE_PLUS1 ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]\nTRACE STRJOIN_START_SIZE_PLUS1 ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]\nTRACE STRJOIN_START_SIZE_PLUS1 ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]\n",
+        "streams": {
+          "observer.json": {
+            "path": "evidence/case-condition-comparisons/streams/87c87c206b3e8f7469fabbef305e5362be7ab7312227e59c0944565faec0f359.bin",
+            "size": 749,
+            "sha256": "87c87c206b3e8f7469fabbef305e5362be7ab7312227e59c0944565faec0f359"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        }
+      }
+    },
+    "scope": "Compare RESULT:0, RESULT:1, RESULTS:0 and JJ:0..3. The two stored reads per engine are from one stop, and the normal Native control was stopped at WAIT."
+  }
+}

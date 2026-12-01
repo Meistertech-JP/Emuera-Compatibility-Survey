@@ -1,0 +1,121 @@
+{
+  "case_id": "HTMLBUFFER219_GUARD_rule_empty",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "fixture_index": "evidence/htmlbuffer219-rule-o01-original-historical/index.json",
+    "inputs": [
+      {
+        "path": "evidence/htmlbuffer219-rule-o01-original-historical/inputs/rule_empty/SEARCHBOUND01.ERB",
+        "sha256": "57cda4ad8f8d8a70cf9a3bb31a245596670504b17cf1f3c6bd35486116275ecb",
+        "size": 347,
+        "role": "exact historical fixture input",
+        "destination": "ERB/SEARCHBOUND01.ERB"
+      },
+      {
+        "path": "evidence/htmlbuffer219-rule-o01-original-historical/inputs/rule_empty/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "exact historical fixture input",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/htmlbuffer219-rule-o01-original-historical/outputs/rule_empty/native-01/emuera.log",
+          "sha256": "b427d409d7d8412487273e1811457c832dc2ad7f5d7a965fb9a0b2b817ebcace",
+          "size": 426,
+          "role": "original Native OUTPUTLOG"
+        },
+        {
+          "path": "evidence/htmlbuffer219-rule-o01-original-historical/outputs/rule_empty/native-02/emuera.log",
+          "sha256": "b427d409d7d8412487273e1811457c832dc2ad7f5d7a965fb9a0b2b817ebcace",
+          "size": 426,
+          "role": "original Native OUTPUTLOG"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/htmlbuffer219-rule-o01-original-historical/outputs/rule_empty/py/verified.stdout.bin",
+          "sha256": "2819dba68645e19c0c2a684e47bad292d1bfecf7911af867a04265f9ad49caa5",
+          "size": 37,
+          "role": "original PyEmuera verified.stdout.bin"
+        },
+        {
+          "path": "evidence/htmlbuffer219-rule-o01-original-historical/outputs/rule_empty/py/verified.stderr.bin",
+          "sha256": "55c1bb3c03cc0c26de2b0712d02c5348596170c30bad0601da4fe7ba0a79d27d",
+          "size": 117,
+          "role": "original PyEmuera verified.stderr.bin"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T20:58:20.498889+00:00",
+        "finished_utc": "2026-11-28T20:58:20.921504+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2819dba68645e19c0c2a684e47bad292d1bfecf7911af867a04265f9ad49caa5.bin",
+            "sha256": "2819dba68645e19c0c2a684e47bad292d1bfecf7911af867a04265f9ad49caa5",
+            "size": 37
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/55c1bb3c03cc0c26de2b0712d02c5348596170c30bad0601da4fe7ba0a79d27d.bin",
+            "sha256": "55c1bb3c03cc0c26de2b0712d02c5348596170c30bad0601da4fe7ba0a79d27d",
+            "size": 117
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T20:58:20.921504+00:00",
+        "finished_utc": "2026-11-28T20:58:21.374678+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2819dba68645e19c0c2a684e47bad292d1bfecf7911af867a04265f9ad49caa5.bin",
+            "sha256": "2819dba68645e19c0c2a684e47bad292d1bfecf7911af867a04265f9ad49caa5",
+            "size": 37
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/55c1bb3c03cc0c26de2b0712d02c5348596170c30bad0601da4fe7ba0a79d27d.bin",
+            "sha256": "55c1bb3c03cc0c26de2b0712d02c5348596170c30bad0601da4fe7ba0a79d27d",
+            "size": 117
+          }
+        }
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "Now Loading...",
+          "BEGIN219_rule_empty"
+        ],
+        "stop_line": 6,
+        "diagnostic": "ERB/SEARCHBOUND01.ERB:6: E_ARGUMENT: GETLINESTR関数の引数が空文字列です",
+        "scope": "Dynamic rule_empty: both enter fixture and stop at line6. Error body equal; wrappers differ."
+      },
+      "candidate": {
+        "selected": [
+          "Now Loading...",
+          "BEGIN219_rule_empty"
+        ],
+        "stop_line": 6,
+        "diagnostic": "ERB/SEARCHBOUND01.ERB:6: E_ARGUMENT: GETLINESTR関数の引数が空文字列です",
+        "scope": "Dynamic rule_empty: both enter fixture and stop at line6. Error body equal; wrappers differ."
+      }
+    }
+  }
+}

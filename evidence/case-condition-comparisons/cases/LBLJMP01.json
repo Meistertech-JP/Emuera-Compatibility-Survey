@@ -1,0 +1,97 @@
+{
+  "case_id": "LBLJMP01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "85ffe4975759e5d39b53303aa3f912b6a7b69464b06e3d6e6246681898bda565"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "ERB/LBLJMP01.ERB": {
+        "file": "LBLJMP01/ERB/LBLJMP01.ERB",
+        "sha256": "26017beef4ced15cbe875120927359d989f90a3e7b0ed1c24d9de762f1ad3022",
+        "role": "historical_fixture",
+        "archive_member": "evidence/label-parser-comparison-20261112-01/native/LBLJMP01.ERB",
+        "path": "evidence/legacy-visual-archived-observations/LBLJMP01/ERB/LBLJMP01.ERB"
+      }
+    },
+    "archived_outputs": {
+      "native": [
+        {
+          "file": "LBLJMP01/display-01.bmp",
+          "sha256": "0806f456c9973be3476c9fe3c1eec45cad28b0e39039adc3c36ace6f006979d4",
+          "role": "historical Native output crop",
+          "archive_member": "evidence/label-parser-comparison-20261112-01/native/display-relevant-crop.bmp",
+          "path": "evidence/legacy-visual-archived-observations/LBLJMP01/display-01.bmp"
+        }
+      ],
+      "public_stdout": {
+        "file": "LBLJMP01/stdout-01.txt",
+        "sha256": "f03c587f9c4a0d6e163176f4882dfc4b15e19af6ab971247223016904ff162d7",
+        "role": "historical_cli_output",
+        "archive_member": "evidence/label-parser-comparison-20261112-01/py/stdout.bin",
+        "path": "evidence/legacy-visual-archived-observations/LBLJMP01/stdout-01.txt"
+      }
+    },
+    "native_markers": [
+      "START",
+      "FUNC",
+      "JUMPED",
+      "RETURNED",
+      "DONE"
+    ],
+    "native_observation_source": "Visible markers previously transcribed in the pinned archived crop index.",
+    "original_comparison_scope": "START, FUNC, JUMPED, RETURNED, DONE visible in Native crop and Py stdout; SKIPPED absent; Py exit 0; Native input not sent, natural exit unobserved",
+    "limitations": "one valid function/local label; no malformed, duplicate, cross-function, event, parameterized labels; Native visual only and harness terminated it",
+    "native_natural_exit_observed": false,
+    "options": [
+      ".",
+      "--no-wait"
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "archived_stdout_byte_equal": true,
+        "selected_native_markers_in_order": true,
+        "forbidden_marker_absent": true,
+        "cli_continued_after_lf": null,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/f03c587f9c4a0d6e163176f4882dfc4b15e19af6ab971247223016904ff162d7.bin",
+            "sha256": "f03c587f9c4a0d6e163176f4882dfc4b15e19af6ab971247223016904ff162d7",
+            "size": 53
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "archived_stdout_byte_equal": true,
+        "selected_native_markers_in_order": true,
+        "forbidden_marker_absent": true,
+        "cli_continued_after_lf": null,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/f03c587f9c4a0d6e163176f4882dfc4b15e19af6ab971247223016904ff162d7.bin",
+            "sha256": "f03c587f9c4a0d6e163176f4882dfc4b15e19af6ab971247223016904ff162d7",
+            "size": 53
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      }
+    }
+  }
+}

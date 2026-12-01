@@ -1,0 +1,39 @@
+{
+  "case_id": "THROW01",
+  "target": {
+    "kind": "command_or_syntax",
+    "name": "THROW"
+  },
+  "scenario_verdict": "different_scoped",
+  "fixture_sha256": "62cf9e4ea6109e686a52af4917563781401aa71d427b21d5fda4a968fee35eaf",
+  "public_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+  "native": {
+    "probe": "native-cases/THROW01-da9aec77/probe.json",
+    "input": "none",
+    "crop": "runs/native-fresh-THROW01-8bcbf86d-display.png",
+    "before_marker_visible": true,
+    "after_marker_visible": false,
+    "throw_marker_visible": true,
+    "native_error_location_line": 3,
+    "exe_config_stable": true,
+    "fixture_stable": true
+  },
+  "pyemuera": {
+    "result_file": "py-THROW01.result.json",
+    "returncode": 1,
+    "stderr_empty": false,
+    "before_marker": true,
+    "after_marker": false,
+    "error_code": "E_SCRIPT",
+    "throw_marker_in_error": true,
+    "reported_line": 3
+  },
+  "same_behavioral_observation": "Both stop at THROW on line 3 after BEFORE_THROW and before AFTER_THROW; diagnostic includes THROW_MARKER.",
+  "difference": "Native renders its own Japanese error window; Py CLI reports E_SCRIPT text on stderr. Exact diagnostic bytes are not equal.",
+  "limitations": [
+    "One string argument in @SYSTEM_TITLE only.",
+    "Other argument expressions, empty/null input, nested calls, catchability, and continuation after external error dismissal are untested.",
+    "Native GUI error remains displayed at observation and was closed by private harness. Process lifetime is not compared with Py CLI exit.",
+    "No product code changed."
+  ]
+}

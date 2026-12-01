@@ -1,0 +1,170 @@
+{
+  "PILOTREPEAT16": {
+    "reason_ja": "繰返し回数と値は一致。本家は17行目の入れ子のREPEATに警告を出す。3.0.0にはこの警告がない。",
+    "reason_en": "Loop counts and values agree. Only Emuera warns about the nested REPEAT on line 17.",
+    "records": [
+      {
+        "label": "ERB",
+        "source_sha256": "84aed6267a4912b1fa3f6e65d57690a541d47d7aa5d8737c9f59ee82ded81ebf",
+        "text": "@SYSTEM_TITLE\r\nA=0\r\nB=7\r\nREPEAT A\r\nB+=1\r\nREND\r\nPRINTFORML ZERO={B}\r\nA=1\r\nB=7\r\nREPEAT A\r\nB+=1\r\nREND\r\nPRINTFORML ONE={B}\r\nB=0\r\nREPEAT 2\r\nA=COUNT\r\nREPEAT 2\r\nB+=1\r\nPRINTFORML NEST={A},{COUNT}\r\nREND\r\nREND\r\nPRINTFORML TOTAL={B}\r\nOUTPUTLOG\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "Emuera",
+        "source_sha256": "23cf0af31a85aff8fe60f9dc2f5bef1c750fe1bd2e51310415b6cfe5cc6c0435",
+        "text": "Now Loading...\r\n警告Lv1:PILOTREPEAT16.ERB:17行目:REPEAT文が入れ子にされています（無限ループの恐れがあります）\r\nREPEAT 2\r\nZERO=7\r\nONE=8\r\nNEST=0,0\r\nNEST=0,1\r\nTOTAL=2\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "source_sha256": "dbb1d8db818e3316f1182351931d8d9b1c7a558c2da9754c7a47a67c70829033",
+        "text": "Now Loading...\r\nZERO=7\r\nONE=8\r\nNEST=0,0\r\nNEST=0,1\r\nTOTAL=2\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nDONE\r\n> 0\r\n",
+        "encoding": "utf-8"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "source_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "encoding": "utf-8"
+      }
+    ]
+  },
+  "PILOTSIF14": {
+    "reason_ja": "本家は警告後に BEFORE を表示し、5行目の SIF で停止した。3.0.0は BEFORE の前に6行目を E_UNSUPPORTED とした。",
+    "reason_en": "Emuera warns, prints BEFORE, then stops at SIF on line 5. PyEmuera 3.0.0 reports E_UNSUPPORTED on line 6 before printing BEFORE.",
+    "records": [
+      {
+        "label": "ERB",
+        "source_sha256": "783bd7c79c42ab5b0d514ef187305fad656b9387dcbfb3b20974ca0d678d6d09",
+        "text": "@SYSTEM_TITLE\r\nA=0\r\nB=7\r\nPRINTL BEFORE\r\nSIF A\r\nIF 1\r\nB=8\r\nENDIF\r\nPRINTFORML AFTER={B}\r\nINPUT\r\nQUIT\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "Emuera",
+        "source_sha256": "75510a75dd622a78fd3e55378a5706debae5c98087b333a3197e55d73d29d472",
+        "text": "Now Loading...\r\n警告Lv2:PILOTSIF14.ERB:5行目:SIF文の次の行をIF文にすることはできません\r\nSIF A\r\nBEFORE\r\nPILOTSIF14.ERBの5行目でエラーが発生しました:Emuera1824+v24\r\nSIF A\r\nエラー内容：SIF文の次の行をIF文にすることはできません\r\n現在の関数：@SYSTEM_TITLE（PILOTSIF14.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "text": "Now Loading...\r\n",
+        "encoding": "utf-8"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "source_sha256": "7645f0b0e3a1f192f16860a9ea9c3046881cbf59852f975592ee5afd8f2fbd2b",
+        "text": "ERB/PILOTSIF14.ERB:6: E_UNSUPPORTED: Structured statement immediately after SIF\r\n",
+        "encoding": "utf-8"
+      }
+    ]
+  },
+  "FONTSTYLE_NEG1": {
+    "reason_ja": "GETSTYLE の整数値は本家 15、3.0.0では -1。文字列側は双方とも SENTINEL のまま DONE に到達した。",
+    "reason_en": "GETSTYLE returned 15 on Emuera and -1 on PyEmuera 3.0.0. Both retained the string sentinel and reached DONE.",
+    "records": [
+      {
+        "label": "ERB",
+        "source_sha256": "d5fcec9eb757d464bcb6ae1f4e1208348b63a698a8af1a81887827b5256a4c41",
+        "text": "@SYSTEM_TITLE\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETCOLOR\r\nPRINTFORML BASEGETCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETDEFCOLOR\r\nPRINTFORML BASEGETDEFCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETFOCUSCOLOR\r\nPRINTFORML BASEGETFOCUSCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETBGCOLOR\r\nPRINTFORML BASEGETBGCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETDEFBGCOLOR\r\nPRINTFORML BASEGETDEFBGCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETSTYLE\r\nPRINTFORML BASEGETSTYLE INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETFONT\r\nPRINTFORML BASEGETFONT INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nCURRENTALIGN\r\nPRINTFORML BASECURRENTALIGN INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nCURRENTREDRAW\r\nPRINTFORML BASECURRENTREDRAW INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nLINEISEMPTY\r\nPRINTFORML BASELINEISEMPTY INT={RESULT} STR=[%RESULTS%]\r\nSETCOLOR 1122867\r\nSETBGCOLOR 4478310\r\nFONTSTYLE -1\r\nALIGNMENT RIGHT\r\nREDRAW 0\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETCOLOR\r\nPRINTFORML SETGETCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETDEFCOLOR\r\nPRINTFORML SETGETDEFCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETFOCUSCOLOR\r\nPRINTFORML SETGETFOCUSCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETBGCOLOR\r\nPRINTFORML SETGETBGCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETDEFBGCOLOR\r\nPRINTFORML SETGETDEFBGCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETSTYLE\r\nPRINTFORML SETGETSTYLE INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETFONT\r\nPRINTFORML SETGETFONT INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nCURRENTALIGN\r\nPRINTFORML SETCURRENTALIGN INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nCURRENTREDRAW\r\nPRINTFORML SETCURRENTREDRAW INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nLINEISEMPTY\r\nPRINTFORML SETLINEISEMPTY INT={RESULT} STR=[%RESULTS%]\r\nREDRAW 1\r\nALIGNMENT LEFT\r\nFONTSTYLE 0\r\nPRINTL DONE\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "emuera.config",
+        "source_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "text": "大文字小文字の違いを無視する:YES\r\n_Rename.csvを利用する:NO\r\n_Replace.csvを利用する:YES\r\nマウスを使用する:YES\r\nメニューを使用する:YES\r\nデバッグコマンドを使用する:NO\r\n多重起動を許可する:YES\r\nオートセーブを行なう:YES\r\nキーボードマクロを使用する:YES\r\nウィンドウの高さを可変にする:YES\r\n描画インターフェース:TEXTRENDERER\r\nウィンドウ幅:760\r\nウィンドウ高さ:480\r\nウィンドウ位置X:0\r\nウィンドウ位置Y:0\r\n起動時のウィンドウ位置を指定する:NO\r\n起動時にウィンドウを最大化する:NO\r\n履歴ログの行数:5000\r\nPRINTCを並べる数:3\r\nPRINTCの文字数:25\r\nフォント名:ＭＳ ゴシック\r\nフォントサイズ:18\r\n一行の高さ:19\r\n文字色:192,192,192\r\n背景色:0,0,0\r\n選択中文字色:255,255,0\r\n履歴文字色:192,192,192\r\nフレーム毎秒:5\r\n最大スキップフレーム数:3\r\nスクロール行数:1\r\n無限ループ警告までのミリ秒数:5000\r\n表示する最低警告レベル:1\r\nロード時にレポートを表示する:NO\r\nロード時に引数を解析する:NO\r\n呼び出されなかった関数を無視する:YES\r\n関数が見つからない警告の扱い:IGNORE\r\n関数が呼び出されなかった警告の扱い:IGNORE\r\nボタンの途中で行を折りかえさない:NO\r\nサブディレクトリを検索する:NO\r\n読み込み順をファイル名順にソートする:NO\r\n表示するセーブデータ数:20\r\neramaker互換性に関する警告を表示する:YES\r\nシステム関数の上書きを許可する:YES\r\nシステム関数が上書きされたとき警告を表示する:YES\r\n関連づけるテキストエディタ:notepad\r\nテキストエディタコマンドライン指定:USER_SETTING\r\nエディタに渡す行指定引数:\r\n同名の非イベント関数が複数定義されたとき警告する:NO\r\n解釈不可能な行があっても実行する:NO\r\nCALLNAMEが空文字列の時にNAMEを代入する:NO\r\nセーブデータをsavフォルダ内に作成する:NO\r\n擬似変数RANDの仕様をeramakerに合わせる:NO\r\n関数・属性については大文字小文字を無視しない:NO\r\n全角スペースをホワイトスペースに含める:YES\r\nセーブデータをUTF-8で保存する:NO\r\nver1739以前の非ボタン折り返しを再現する:NO\r\n内部で使用する東アジア言語:JAPANESE\r\nONEINPUT系命令でマウスによる2文字以上の入力を許可する:NO\r\nイベント関数のCALLを許可する:NO\r\nSPキャラを使用する:NO\r\nセーブデータをバイナリ形式で保存する:NO\r\nユーザー関数の全ての引数の省略を許可する:NO\r\nユーザー関数の引数に自動的にTOSTRを補完する:NO\r\nFORM中の三連記号を展開しない:NO\r\nTIMESの計算をeramakerにあわせる:NO\r\nキャラクタ変数の引数を補完しない:NO\r\n文字列変数の代入に文字列式を強制する:NO\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "Emuera (1)",
+        "source_sha256": "e2ada41bac19fe77d69a906170a40f1e668bdf8bc8c0636000b48cbcbbdcae0c",
+        "text": "Now Loading...\r\nBASEGETCOLOR INT=12632256 STR=[SENTINEL]\r\nBASEGETDEFCOLOR INT=12632256 STR=[SENTINEL]\r\nBASEGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]\r\nBASEGETBGCOLOR INT=0 STR=[SENTINEL]\r\nBASEGETDEFBGCOLOR INT=0 STR=[SENTINEL]\r\nBASEGETSTYLE INT=0 STR=[SENTINEL]\r\nBASEGETFONT INT=777 STR=[ＭＳ ゴシック]\r\nBASECURRENTALIGN INT=777 STR=[LEFT]\r\nBASECURRENTREDRAW INT=1 STR=[SENTINEL]\r\nBASELINEISEMPTY INT=1 STR=[SENTINEL]\r\nSETGETCOLOR INT=1122867 STR=[SENTINEL]\r\nSETGETDEFCOLOR INT=12632256 STR=[SENTINEL]\r\nSETGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]\r\nSETGETBGCOLOR INT=4478310 STR=[SENTINEL]\r\nSETGETDEFBGCOLOR INT=0 STR=[SENTINEL]\r\nSETGETSTYLE INT=15 STR=[SENTINEL]\r\nSETGETFONT INT=777 STR=[ＭＳ ゴシック]\r\nSETCURRENTALIGN INT=777 STR=[RIGHT]\r\nSETCURRENTREDRAW INT=0 STR=[SENTINEL]\r\nSETLINEISEMPTY INT=1 STR=[SENTINEL]\r\nDONE\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "Emuera (2)",
+        "source_sha256": "e2ada41bac19fe77d69a906170a40f1e668bdf8bc8c0636000b48cbcbbdcae0c",
+        "text": "Now Loading...\r\nBASEGETCOLOR INT=12632256 STR=[SENTINEL]\r\nBASEGETDEFCOLOR INT=12632256 STR=[SENTINEL]\r\nBASEGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]\r\nBASEGETBGCOLOR INT=0 STR=[SENTINEL]\r\nBASEGETDEFBGCOLOR INT=0 STR=[SENTINEL]\r\nBASEGETSTYLE INT=0 STR=[SENTINEL]\r\nBASEGETFONT INT=777 STR=[ＭＳ ゴシック]\r\nBASECURRENTALIGN INT=777 STR=[LEFT]\r\nBASECURRENTREDRAW INT=1 STR=[SENTINEL]\r\nBASELINEISEMPTY INT=1 STR=[SENTINEL]\r\nSETGETCOLOR INT=1122867 STR=[SENTINEL]\r\nSETGETDEFCOLOR INT=12632256 STR=[SENTINEL]\r\nSETGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]\r\nSETGETBGCOLOR INT=4478310 STR=[SENTINEL]\r\nSETGETDEFBGCOLOR INT=0 STR=[SENTINEL]\r\nSETGETSTYLE INT=15 STR=[SENTINEL]\r\nSETGETFONT INT=777 STR=[ＭＳ ゴシック]\r\nSETCURRENTALIGN INT=777 STR=[RIGHT]\r\nSETCURRENTREDRAW INT=0 STR=[SENTINEL]\r\nSETLINEISEMPTY INT=1 STR=[SENTINEL]\r\nDONE\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "PyEmuera 3.0.0 OUTPUTLOG",
+        "source_sha256": "1fb20beef3f7a22443bd188e244228433d4880aa6994252b04a26e0725da6055",
+        "text": "Now Loading...\r\nBASEGETCOLOR INT=12632256 STR=[SENTINEL]\r\nBASEGETDEFCOLOR INT=12632256 STR=[SENTINEL]\r\nBASEGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]\r\nBASEGETBGCOLOR INT=0 STR=[SENTINEL]\r\nBASEGETDEFBGCOLOR INT=0 STR=[SENTINEL]\r\nBASEGETSTYLE INT=0 STR=[SENTINEL]\r\nBASEGETFONT INT=777 STR=[ＭＳ ゴシック]\r\nBASECURRENTALIGN INT=777 STR=[LEFT]\r\nBASECURRENTREDRAW INT=1 STR=[SENTINEL]\r\nBASELINEISEMPTY INT=1 STR=[SENTINEL]\r\nSETGETCOLOR INT=1122867 STR=[SENTINEL]\r\nSETGETDEFCOLOR INT=12632256 STR=[SENTINEL]\r\nSETGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]\r\nSETGETBGCOLOR INT=4478310 STR=[SENTINEL]\r\nSETGETDEFBGCOLOR INT=0 STR=[SENTINEL]\r\nSETGETSTYLE INT=-1 STR=[SENTINEL]\r\nSETGETFONT INT=777 STR=[ＭＳ ゴシック]\r\nSETCURRENTALIGN INT=777 STR=[RIGHT]\r\nSETCURRENTREDRAW INT=0 STR=[SENTINEL]\r\nSETLINEISEMPTY INT=1 STR=[SENTINEL]\r\nDONE\r\n",
+        "encoding": "utf-16-le-bom"
+      }
+    ]
+  },
+  "FONTSTYLE_16": {
+    "reason_ja": "GETSTYLE の整数値は本家 0、3.0.0では 16。文字列側は双方とも SENTINEL のまま DONE に到達した。",
+    "reason_en": "GETSTYLE returned 0 on Emuera and 16 on PyEmuera 3.0.0. Both retained the string sentinel and reached DONE.",
+    "records": [
+      {
+        "label": "ERB",
+        "source_sha256": "74fd1825c9aa05c0b6227f27561d58ebf9657743300ba68121ca574c86079c08",
+        "text": "@SYSTEM_TITLE\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETCOLOR\r\nPRINTFORML BASEGETCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETDEFCOLOR\r\nPRINTFORML BASEGETDEFCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETFOCUSCOLOR\r\nPRINTFORML BASEGETFOCUSCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETBGCOLOR\r\nPRINTFORML BASEGETBGCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETDEFBGCOLOR\r\nPRINTFORML BASEGETDEFBGCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETSTYLE\r\nPRINTFORML BASEGETSTYLE INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETFONT\r\nPRINTFORML BASEGETFONT INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nCURRENTALIGN\r\nPRINTFORML BASECURRENTALIGN INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nCURRENTREDRAW\r\nPRINTFORML BASECURRENTREDRAW INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nLINEISEMPTY\r\nPRINTFORML BASELINEISEMPTY INT={RESULT} STR=[%RESULTS%]\r\nSETCOLOR 1122867\r\nSETBGCOLOR 4478310\r\nFONTSTYLE 16\r\nALIGNMENT RIGHT\r\nREDRAW 0\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETCOLOR\r\nPRINTFORML SETGETCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETDEFCOLOR\r\nPRINTFORML SETGETDEFCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETFOCUSCOLOR\r\nPRINTFORML SETGETFOCUSCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETBGCOLOR\r\nPRINTFORML SETGETBGCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETDEFBGCOLOR\r\nPRINTFORML SETGETDEFBGCOLOR INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETSTYLE\r\nPRINTFORML SETGETSTYLE INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nGETFONT\r\nPRINTFORML SETGETFONT INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nCURRENTALIGN\r\nPRINTFORML SETCURRENTALIGN INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nCURRENTREDRAW\r\nPRINTFORML SETCURRENTREDRAW INT={RESULT} STR=[%RESULTS%]\r\nRESULT=777\r\nRESULTS = SENTINEL\r\nLINEISEMPTY\r\nPRINTFORML SETLINEISEMPTY INT={RESULT} STR=[%RESULTS%]\r\nREDRAW 1\r\nALIGNMENT LEFT\r\nFONTSTYLE 0\r\nPRINTL DONE\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "emuera.config",
+        "source_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "text": "大文字小文字の違いを無視する:YES\r\n_Rename.csvを利用する:NO\r\n_Replace.csvを利用する:YES\r\nマウスを使用する:YES\r\nメニューを使用する:YES\r\nデバッグコマンドを使用する:NO\r\n多重起動を許可する:YES\r\nオートセーブを行なう:YES\r\nキーボードマクロを使用する:YES\r\nウィンドウの高さを可変にする:YES\r\n描画インターフェース:TEXTRENDERER\r\nウィンドウ幅:760\r\nウィンドウ高さ:480\r\nウィンドウ位置X:0\r\nウィンドウ位置Y:0\r\n起動時のウィンドウ位置を指定する:NO\r\n起動時にウィンドウを最大化する:NO\r\n履歴ログの行数:5000\r\nPRINTCを並べる数:3\r\nPRINTCの文字数:25\r\nフォント名:ＭＳ ゴシック\r\nフォントサイズ:18\r\n一行の高さ:19\r\n文字色:192,192,192\r\n背景色:0,0,0\r\n選択中文字色:255,255,0\r\n履歴文字色:192,192,192\r\nフレーム毎秒:5\r\n最大スキップフレーム数:3\r\nスクロール行数:1\r\n無限ループ警告までのミリ秒数:5000\r\n表示する最低警告レベル:1\r\nロード時にレポートを表示する:NO\r\nロード時に引数を解析する:NO\r\n呼び出されなかった関数を無視する:YES\r\n関数が見つからない警告の扱い:IGNORE\r\n関数が呼び出されなかった警告の扱い:IGNORE\r\nボタンの途中で行を折りかえさない:NO\r\nサブディレクトリを検索する:NO\r\n読み込み順をファイル名順にソートする:NO\r\n表示するセーブデータ数:20\r\neramaker互換性に関する警告を表示する:YES\r\nシステム関数の上書きを許可する:YES\r\nシステム関数が上書きされたとき警告を表示する:YES\r\n関連づけるテキストエディタ:notepad\r\nテキストエディタコマンドライン指定:USER_SETTING\r\nエディタに渡す行指定引数:\r\n同名の非イベント関数が複数定義されたとき警告する:NO\r\n解釈不可能な行があっても実行する:NO\r\nCALLNAMEが空文字列の時にNAMEを代入する:NO\r\nセーブデータをsavフォルダ内に作成する:NO\r\n擬似変数RANDの仕様をeramakerに合わせる:NO\r\n関数・属性については大文字小文字を無視しない:NO\r\n全角スペースをホワイトスペースに含める:YES\r\nセーブデータをUTF-8で保存する:NO\r\nver1739以前の非ボタン折り返しを再現する:NO\r\n内部で使用する東アジア言語:JAPANESE\r\nONEINPUT系命令でマウスによる2文字以上の入力を許可する:NO\r\nイベント関数のCALLを許可する:NO\r\nSPキャラを使用する:NO\r\nセーブデータをバイナリ形式で保存する:NO\r\nユーザー関数の全ての引数の省略を許可する:NO\r\nユーザー関数の引数に自動的にTOSTRを補完する:NO\r\nFORM中の三連記号を展開しない:NO\r\nTIMESの計算をeramakerにあわせる:NO\r\nキャラクタ変数の引数を補完しない:NO\r\n文字列変数の代入に文字列式を強制する:NO\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "Emuera (1)",
+        "source_sha256": "af55636a268be4262737dbe1aa48aaeda04efb9313d33d35ba8821e5076ba8dc",
+        "text": "Now Loading...\r\nBASEGETCOLOR INT=12632256 STR=[SENTINEL]\r\nBASEGETDEFCOLOR INT=12632256 STR=[SENTINEL]\r\nBASEGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]\r\nBASEGETBGCOLOR INT=0 STR=[SENTINEL]\r\nBASEGETDEFBGCOLOR INT=0 STR=[SENTINEL]\r\nBASEGETSTYLE INT=0 STR=[SENTINEL]\r\nBASEGETFONT INT=777 STR=[ＭＳ ゴシック]\r\nBASECURRENTALIGN INT=777 STR=[LEFT]\r\nBASECURRENTREDRAW INT=1 STR=[SENTINEL]\r\nBASELINEISEMPTY INT=1 STR=[SENTINEL]\r\nSETGETCOLOR INT=1122867 STR=[SENTINEL]\r\nSETGETDEFCOLOR INT=12632256 STR=[SENTINEL]\r\nSETGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]\r\nSETGETBGCOLOR INT=4478310 STR=[SENTINEL]\r\nSETGETDEFBGCOLOR INT=0 STR=[SENTINEL]\r\nSETGETSTYLE INT=0 STR=[SENTINEL]\r\nSETGETFONT INT=777 STR=[ＭＳ ゴシック]\r\nSETCURRENTALIGN INT=777 STR=[RIGHT]\r\nSETCURRENTREDRAW INT=0 STR=[SENTINEL]\r\nSETLINEISEMPTY INT=1 STR=[SENTINEL]\r\nDONE\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "Emuera (2)",
+        "source_sha256": "af55636a268be4262737dbe1aa48aaeda04efb9313d33d35ba8821e5076ba8dc",
+        "text": "Now Loading...\r\nBASEGETCOLOR INT=12632256 STR=[SENTINEL]\r\nBASEGETDEFCOLOR INT=12632256 STR=[SENTINEL]\r\nBASEGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]\r\nBASEGETBGCOLOR INT=0 STR=[SENTINEL]\r\nBASEGETDEFBGCOLOR INT=0 STR=[SENTINEL]\r\nBASEGETSTYLE INT=0 STR=[SENTINEL]\r\nBASEGETFONT INT=777 STR=[ＭＳ ゴシック]\r\nBASECURRENTALIGN INT=777 STR=[LEFT]\r\nBASECURRENTREDRAW INT=1 STR=[SENTINEL]\r\nBASELINEISEMPTY INT=1 STR=[SENTINEL]\r\nSETGETCOLOR INT=1122867 STR=[SENTINEL]\r\nSETGETDEFCOLOR INT=12632256 STR=[SENTINEL]\r\nSETGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]\r\nSETGETBGCOLOR INT=4478310 STR=[SENTINEL]\r\nSETGETDEFBGCOLOR INT=0 STR=[SENTINEL]\r\nSETGETSTYLE INT=0 STR=[SENTINEL]\r\nSETGETFONT INT=777 STR=[ＭＳ ゴシック]\r\nSETCURRENTALIGN INT=777 STR=[RIGHT]\r\nSETCURRENTREDRAW INT=0 STR=[SENTINEL]\r\nSETLINEISEMPTY INT=1 STR=[SENTINEL]\r\nDONE\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "PyEmuera 3.0.0 OUTPUTLOG",
+        "source_sha256": "e650554792f476c9d007341c2f2d187709d7a014be436a5190e901083815e3ff",
+        "text": "Now Loading...\r\nBASEGETCOLOR INT=12632256 STR=[SENTINEL]\r\nBASEGETDEFCOLOR INT=12632256 STR=[SENTINEL]\r\nBASEGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]\r\nBASEGETBGCOLOR INT=0 STR=[SENTINEL]\r\nBASEGETDEFBGCOLOR INT=0 STR=[SENTINEL]\r\nBASEGETSTYLE INT=0 STR=[SENTINEL]\r\nBASEGETFONT INT=777 STR=[ＭＳ ゴシック]\r\nBASECURRENTALIGN INT=777 STR=[LEFT]\r\nBASECURRENTREDRAW INT=1 STR=[SENTINEL]\r\nBASELINEISEMPTY INT=1 STR=[SENTINEL]\r\nSETGETCOLOR INT=1122867 STR=[SENTINEL]\r\nSETGETDEFCOLOR INT=12632256 STR=[SENTINEL]\r\nSETGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]\r\nSETGETBGCOLOR INT=4478310 STR=[SENTINEL]\r\nSETGETDEFBGCOLOR INT=0 STR=[SENTINEL]\r\nSETGETSTYLE INT=16 STR=[SENTINEL]\r\nSETGETFONT INT=777 STR=[ＭＳ ゴシック]\r\nSETCURRENTALIGN INT=777 STR=[RIGHT]\r\nSETCURRENTREDRAW INT=0 STR=[SENTINEL]\r\nSETLINEISEMPTY INT=1 STR=[SENTINEL]\r\nDONE\r\n",
+        "encoding": "utf-16-le-bom"
+      }
+    ]
+  },
+  "TRYJUMPLIST01": {
+    "reason_ja": "本家は2回とも GOOD へ移り、表示後のマーカーを通って終了コード0。3.0.0は BEFORE_TRYJUMPLIST の後、15行目で E_UNCALLED、終了コード1。本家の観測はデバッグ出力、3.0.0側は標準出力と標準エラー。",
+    "reason_en": "Both native debug traces reach GOOD and its post-print marker, then exit 0. PyEmuera 3.0.0 prints BEFORE_TRYJUMPLIST and reports E_UNCALLED on line 15, exit 1. The observations use different output channels.",
+    "records": [
+      {
+        "label": "ERB",
+        "source_sha256": "83f2e9f5217ae6b96e2b1f7658cde81566c8a139f9d10c8b412d499898a25d6d",
+        "text": "@SYSTEM_TITLE\r\nCALL MAIN\r\nQUIT\r\n@MAIN\r\nPRINTFORML BEFORE_TRYJUMPLIST\r\nDEBUGPRINTFORML TRACE_BEFORE_TRYJUMPLIST\r\nTRYJUMPLIST\r\nFUNC MISSING\r\nFUNC GOOD\r\nENDFUNC\r\nDEBUGPRINTFORML TRACE_AFTER_TRYJUMPLIST\r\nPRINTFORML AFTER_TRYJUMPLIST\r\nRETURN\r\n@GOOD\r\nDEBUGPRINTFORML TRACE_GOOD_ENTRY\r\nPRINTFORML GOOD_BODY\r\nDEBUGPRINTFORML TRACE_AFTER_GOOD_PRINT\r\nRETURN\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "Emuera debug (1)",
+        "source_sha256": "9f252113b5b54705ff5297d6eed2cb1e26d33723dbd921fee3562dec667671e0",
+        "text": "TRACE_BEFORE_TRYJUMPLIST\r\nTRACE_GOOD_ENTRY\r\nTRACE_AFTER_GOOD_PRINT\r\n",
+        "encoding": "utf-8"
+      },
+      {
+        "label": "Emuera debug (2)",
+        "source_sha256": "9f252113b5b54705ff5297d6eed2cb1e26d33723dbd921fee3562dec667671e0",
+        "text": "TRACE_BEFORE_TRYJUMPLIST\r\nTRACE_GOOD_ENTRY\r\nTRACE_AFTER_GOOD_PRINT\r\n",
+        "encoding": "utf-8"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "source_sha256": "1979a097f412b786bdc6a76e00d8ae20725595ea53588e5c07ea23403de9bbdd",
+        "text": "Now Loading...\r\nBEFORE_TRYJUMPLIST\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stderr",
+        "source_sha256": "255ed0d3b4bc1a257cb42106f21986cfc68b6313b0aa5261b7ff238d7603baa1",
+        "text": "ERB/TRYJUMPLISTDBG01.ERB:15: E_UNCALLED: 呼び出されないはずの関数が呼ばれた\r\n  at @SYSTEM_TITLE ERB/TRYJUMPLISTDBG01.ERB:2\r\n  at @GOOD ERB/TRYJUMPLISTDBG01.ERB:15\r\n",
+        "encoding": "cp932"
+      }
+    ]
+  }
+}

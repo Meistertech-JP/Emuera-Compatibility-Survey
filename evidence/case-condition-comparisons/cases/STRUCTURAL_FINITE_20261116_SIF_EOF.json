@@ -1,0 +1,143 @@
+{
+  "case_id": "STRUCTURAL_FINITE_20261116_SIF_EOF",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_EOF/MAIN.ERB",
+        "sha256": "751d72ea08cee5daf20b455ce1c54b66362022fc253479af9e5e0ccbeba08565",
+        "size": 130,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_EOF/native-01/ERB/MAIN.ERB",
+        "role": "original_erb"
+      },
+      "emuera.config": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_EOF/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_EOF/native-01/emuera.config",
+        "role": "original_settings"
+      }
+    },
+    "archived_outputs": {
+      "historical_native_log": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_EOF/native-01.log",
+        "sha256": "cef9fa13bb9abc69ffacc982cf29fbbe5cc2a18dd9bf2552fd63a3f6751eca3d",
+        "size": 452,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_EOF/native-01/emuera.log",
+        "role": "historical_native_log",
+        "engine": "Emuera"
+      },
+      "historical_py_stdout": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_EOF/historical-py-stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "size": 16,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_EOF/public-01/stdout.bin",
+        "role": "historical_py_stdout",
+        "engine": "PyEmuera"
+      },
+      "historical_py_stderr": {
+        "path": "evidence/control-flow-input-originals-20261125/STRUCTURAL_FINITE_20261116_SIF_EOF/historical-py-stderr.bin",
+        "sha256": "0cafd6d967dc66c18321931b714ca409090eb3a9def98c0eae6a11c176c356e8",
+        "size": 50,
+        "archive_member": "command-coverage-20261111/evidence/structural-remaining-finite-followup-20261116/runs/SIF_EOF/public-01/stderr.bin",
+        "role": "historical_py_stderr",
+        "engine": "PyEmuera"
+      }
+    },
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE SIF_EOF"
+    ],
+    "native_stop": {
+      "fixture": "MAIN.ERB",
+      "line": 10
+    },
+    "native_warnings": [
+      "警告Lv2:MAIN.ERB:10行目:SIF文の次の行がありません"
+    ],
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading..."
+        ],
+        "recorded_stop": {
+          "fixture": "MAIN.ERB",
+          "line": 10
+        },
+        "warning_fixture_lines": [],
+        "diagnostic": [
+          "ERB/MAIN.ERB:10: E_SYNTAX: SIF without statement"
+        ],
+        "matches_native_selected_boundary": false,
+        "archived_streams_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "size": 16,
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/0cafd6d967dc66c18321931b714ca409090eb3a9def98c0eae6a11c176c356e8.bin",
+            "size": 50,
+            "sha256": "0cafd6d967dc66c18321931b714ca409090eb3a9def98c0eae6a11c176c356e8"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE SIF_EOF"
+        ],
+        "recorded_stop": {
+          "fixture": "MAIN.ERB",
+          "line": 10
+        },
+        "warning_fixture_lines": [],
+        "diagnostic": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/MAIN.ERB:10: E_SYNTAX: SIF文の次の行がありません",
+          "  at @SYSTEM_TITLE ERB/MAIN.ERB:10"
+        ],
+        "matches_native_selected_boundary": true,
+        "archived_streams_equal": {
+          "stdout.bin": false,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/03dd55b1464a1185575119c35fde7185d0cf9f30ffce86f5ee5cdd926b76d3b3.bin",
+            "size": 148,
+            "sha256": "03dd55b1464a1185575119c35fde7185d0cf9f30ffce86f5ee5cdd926b76d3b3"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/fca16725cd2913d86af515eff5724fbb1ff2b79bb20f2c4054b46250d1d569fe.bin",
+            "size": 200,
+            "sha256": "fca16725cd2913d86af515eff5724fbb1ff2b79bb20f2c4054b46250d1d569fe"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/753d905e9c1f8875cd45f3bb0f70d5127112a4c13806e0276a197ad93d53be17.bin",
+            "size": 152,
+            "sha256": "753d905e9c1f8875cd45f3bb0f70d5127112a4c13806e0276a197ad93d53be17"
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false,
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Compare the selected before/after markers, semantic checkpoints and fixture stop line. For assignment warnings compare both source locations. Host warnings and diagnostic text remain recorded."
+  }
+}

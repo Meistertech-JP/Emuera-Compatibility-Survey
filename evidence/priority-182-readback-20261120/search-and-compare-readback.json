@@ -1,0 +1,248 @@
+{
+  "FCHRORDER01": {
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "cp932",
+        "text": "@SYSTEM_TITLE\r\nADDVOIDCHARA\r\nADDVOIDCHARA\r\nCFLAG:0:0=0\r\nCFLAG:1:0=1\r\nTARGET=0\r\nA=0\r\nB=FINDCHARA(CFLAG:0,A++,A++,2)\r\nPRINTFORML RESULT={B},AFTER={A}\r\nOUTPUTLOG\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "source_sha256": "934304f57ef26da38ba3a7c86abc00fc5b4201ae5a365118f02c2348252e0e4b"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nRESULT=1,AFTER=2\r\n",
+        "source_sha256": "68c8a2bdb260d4104085af52e8b7a01f571260fb83116138e1d041ab7bad4c9b"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nRESULT=-1,AFTER=2\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nDONE\r\n> 0\r\n",
+        "source_sha256": "b79a76653a0ffe1e0e117bd5c336ebb754a85ef5a4203cbb4371804fa9beb3c6"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "source_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    ],
+    "reason_ja": "検索後の値は両者とも AFTER=2。検索結果は本家1、3.0.0では−1。",
+    "reason_en": "Both recorded AFTER=2; the search returned 1 on Emuera and -1 on PyEmuera 3.0.0."
+  },
+  "FCHRORDER02": {
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "cp932",
+        "text": "@SYSTEM_TITLE\r\nADDVOIDCHARA\r\nADDVOIDCHARA\r\nCFLAG:0:0=0\r\nCFLAG:1:0=1\r\nTARGET=0\r\nB=-1\r\nPRINTL BEFORE\r\nC=FINDCHARA(CFLAG:0,ZZ_VALUE(),B,2)\r\nPRINTL AFTER\r\nINPUT\r\nQUIT\r\n@ZZ_VALUE\r\n#FUNCTION\r\nPRINTL VALUE_EVAL\r\nRETURNF 1\r\n",
+        "source_sha256": "b62276808faa0552e13df002b11f4a63e976a40d1b13bcf02e0a7d816c8b466b"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nBEFORE\r\nFCHRORDER02.ERBの9行目でエラーが発生しました:Emuera1824+v24\r\nC=FINDCHARA(CFLAG:0,ZZ_VALUE(),B,2)\r\nエラー内容：関数の第3引数(-1)はキャラクタ位置の範囲外です\r\n現在の関数：@SYSTEM_TITLE（FCHRORDER02.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "b446cf373e9e446e2a8559f9bb6ebd06d77ee0d019128599dc748e9cdfcd3f77"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nBEFORE\r\nVALUE_EVAL\r\n",
+        "source_sha256": "d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "ERB/FCHRORDER02.ERB:9: E_INDEX: FINDCHARA: invalid range -1:2\r\n  at @SYSTEM_TITLE ERB/FCHRORDER02.ERB:9\r\n",
+        "source_sha256": "ec032e4bb7ccf65151c23d548ba20073f8c8d1d0c3fd51cb15fb8fdd41109267"
+      }
+    ],
+    "reason_ja": "両者とも9行目で停止。本家は検索値を評価せず、3.0.0では停止前に VALUE_EVAL が出力された。",
+    "reason_en": "Both stopped on line 9. Only PyEmuera 3.0.0 emitted VALUE_EVAL before the fault."
+  },
+  "FLCHRORDER01": {
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "cp932",
+        "text": "@SYSTEM_TITLE\r\nADDVOIDCHARA\r\nADDVOIDCHARA\r\nCFLAG:0:0=0\r\nCFLAG:1:0=1\r\nTARGET=0\r\nA=0\r\nB=FINDLASTCHARA(CFLAG:0,A++,A++,2)\r\nPRINTFORML RESULT={B},AFTER={A}\r\nOUTPUTLOG\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "source_sha256": "376c422b70d9160454801b4e1b3de5f057bbc9419f62bd4b58c4ae470e2dccf4"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nRESULT=1,AFTER=2\r\n",
+        "source_sha256": "68c8a2bdb260d4104085af52e8b7a01f571260fb83116138e1d041ab7bad4c9b"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nRESULT=-1,AFTER=2\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nDONE\r\n> 0\r\n",
+        "source_sha256": "b79a76653a0ffe1e0e117bd5c336ebb754a85ef5a4203cbb4371804fa9beb3c6"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "source_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    ],
+    "reason_ja": "検索後の値は両者とも AFTER=2。検索結果は本家1、3.0.0では−1。",
+    "reason_en": "Both recorded AFTER=2; the search returned 1 on Emuera and -1 on PyEmuera 3.0.0."
+  },
+  "FLCHRORDER02": {
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "cp932",
+        "text": "@SYSTEM_TITLE\r\nADDVOIDCHARA\r\nADDVOIDCHARA\r\nCFLAG:0:0=0\r\nCFLAG:1:0=1\r\nTARGET=0\r\nB=-1\r\nPRINTL BEFORE\r\nC=FINDLASTCHARA(CFLAG:0,ZZ_VALUE(),B,2)\r\nPRINTL AFTER\r\nINPUT\r\nQUIT\r\n@ZZ_VALUE\r\n#FUNCTION\r\nPRINTL VALUE_EVAL\r\nRETURNF 1\r\n",
+        "source_sha256": "401c206fe9bab1973a5f61dee10e50fac96e32efff8dd732f3d04cd6d8212519"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nBEFORE\r\nFLCHRORDER02.ERBの9行目でエラーが発生しました:Emuera1824+v24\r\nC=FINDLASTCHARA(CFLAG:0,ZZ_VALUE(),B,2)\r\nエラー内容：関数の第3引数(-1)はキャラクタ位置の範囲外です\r\n現在の関数：@SYSTEM_TITLE（FLCHRORDER02.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "30d08d3c8d6b0f45af721f1cf2742fa55a6891ef15d4d356d8dd4e2599cbd48e"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nBEFORE\r\nVALUE_EVAL\r\n",
+        "source_sha256": "d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "ERB/FLCHRORDER02.ERB:9: E_INDEX: FINDLASTCHARA: invalid range -1:2\r\n  at @SYSTEM_TITLE ERB/FLCHRORDER02.ERB:9\r\n",
+        "source_sha256": "116ecc6c1adc8f7fa0192af890c183a713f4140d92f044322f1ee1d7564e7913"
+      }
+    ],
+    "reason_ja": "両者とも9行目で停止。本家は検索値を評価せず、3.0.0では停止前に VALUE_EVAL が出力された。",
+    "reason_en": "Both stopped on line 9. Only PyEmuera 3.0.0 emitted VALUE_EVAL before the fault."
+  },
+  "STRCMP02": {
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "cp932",
+        "text": "@SYSTEM_TITLE\r\nSTR:0 '= \"abc\"\r\nSTR:1 '= \"ABC\"\r\nSTR:2 '= \"\"\r\nSTR:3 '= \"あ\"\r\nSTR:4 '= \"い\"\r\nPRINTFORML CASE={STR:0 > STR:1},{STR:0 < STR:1}\r\nPRINTFORML EMPTY={STR:2 < STR:0},{STR:0 >= STR:2}\r\nPRINTFORML JP={STR:3 < STR:4},{STR:3 >= STR:4}\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "source_sha256": "13b83abd128bb942ce6e26ad4cb41f366f32645b3f8bf8e77288e2aba4fc3b28"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nCASE=1,0\r\nEMPTY=1,1\r\nJP=1,0\r\nDONE\r\n> 0\r\n",
+        "source_sha256": "ea3c737cd0457e96291bc9d860ff14ed0580925c0dc1db5734ede6bb3d19ac54"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stderr",
+        "encoding": "utf-8",
+        "text": "",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "reason_en": "String abc>=empty Native/Py 0/1; あ>=い 1/0. Native natural exit was unobserved.",
+    "reason_ja": "abc と空文字列、あ と い の >= の結果が本家では順に0、1、3.0.0では1、0。 本家の自然終了は未観測。",
+    "screen": {
+      "path": "evidence/visual-input-observations-20261124/images/original/STRCMP02_CONTROLS.bmp",
+      "sha256": "a7885ab772aa582485b7ab4996372bca1e77c566e7489765aa5b2f40c594641a",
+      "lines": [
+        "CASE=1,0",
+        "EMPTY=1,0",
+        "JP=1,1"
+      ]
+    }
+  },
+  "STRCMP03": {
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "cp932",
+        "text": "@SYSTEM_TITLE\r\nSTR:0 '= \"abc\"\r\nSTR:1 '= \"\"\r\nSTR:2 '= \"あ\"\r\nSTR:3 '= \"い\"\r\nA=STR:0 >= STR:1\r\nB=STR:2 >= STR:3\r\nC=STR:0 > STR:1\r\nD=STR:2 < STR:3\r\nPRINTFORML A={A},B={B},C={C},D={D}\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "source_sha256": "7a82963d79662dddd4bcfc0275fa1bdb23a3c801f0570d4ff7e85172b21a27e6"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nA=1,B=0,C=1,D=1\r\nDONE\r\n> 0\r\n",
+        "source_sha256": "047e620c89f0ecd72b8d3f6cf792eaca85c6f016ac3cc27724d05239fcddaef1"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stderr",
+        "encoding": "utf-8",
+        "text": "",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "reason_en": "Comparisons assigned before formatting: A/B Native0,1 vs Py1,0. Native natural exit was unobserved.",
+    "reason_ja": "画面に記録された A,B は本家で0,1、3.0.0で1,0。 本家の自然終了は未観測。",
+    "screen": {
+      "path": "evidence/visual-input-observations-20261124/images/original/STRCMP03_CONTROLS.bmp",
+      "sha256": "bdb424b8e0d5c3be1375194eb9e742e20c73b966c5aec13808314eae26c73e3e",
+      "lines": [
+        "A=0,B=1,C=1,D=1"
+      ]
+    }
+  },
+  "STRCMP04": {
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "cp932",
+        "text": "@SYSTEM_TITLE\r\nSTR:0 '= \"abc\"\r\nSTR:1 '= \"abc\"\r\nA=STR:0 >= STR:1\r\nB=STR:0 <= STR:1\r\nC=3 >= 3\r\nD=3 >= 4\r\nE=4 >= 3\r\nPRINTFORML A={A},B={B},C={C},D={D},E={E}\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "source_sha256": "dcc4ced169e3e1d8b8c5aa37718379642fe1d14fd3dbf5fdb425eaee0d1028e7"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nA=1,B=1,C=1,D=0,E=1\r\nDONE\r\n> 0\r\n",
+        "source_sha256": "869bd54859d41baf7b189dbcead3a59c4cd0705a6cc0af7d710b0e3c2085aab3"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stderr",
+        "encoding": "utf-8",
+        "text": "",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "reason_en": "Equal string abc>=abc and abc<=abc Native0,0 vs Py1,1. Native natural exit was unobserved.",
+    "reason_ja": "同じ文字列 abc の >= と <= は、本家でともに0、3.0.0でともに1。 本家の自然終了は未観測。",
+    "screen": {
+      "path": "evidence/visual-input-observations-20261124/images/original/STRCMP04_INTEGER_GE.bmp",
+      "sha256": "3d2623215e53ec0c31022cb2d0196e13677681731259b6b9595217747bd91f01",
+      "lines": [
+        "A=0,B=0,C=1,D=0,E=1"
+      ]
+    }
+  },
+  "STRCMP05": {
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "cp932",
+        "text": "@SYSTEM_TITLE\r\nSTR:0 '= \"a\"\r\nSTR:1 '= \"b\"\r\nA=STR:0 <= STR:1\r\nB=STR:1 <= STR:0\r\nC=STR:0 <= STR:0\r\nD=3 <= 4\r\nE=4 <= 3\r\nF=3 <= 3\r\nPRINTFORML A={A},B={B},C={C},D={D},E={E},F={F}\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "source_sha256": "19b7fcfd598d027b9303ffe65bad36cc6da9671d6c03a38c77abc34f862163d6"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nA=1,B=0,C=1,D=1,E=0,F=1\r\nDONE\r\n> 0\r\n",
+        "source_sha256": "602c8579c1bf9f2e9982b50f68a2f7ab5cf11778e66b4efb780f2d4442b01117"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stderr",
+        "encoding": "utf-8",
+        "text": "",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "reason_en": "Equal string a<=a Native0 vs Py1 only. Native natural exit was unobserved.",
+    "reason_ja": "同じ文字列 a の <= は本家0、3.0.0で1。 本家の自然終了は未観測。",
+    "screen": {
+      "path": "evidence/visual-input-observations-20261124/images/original/STRCMP05_CONTROLS.bmp",
+      "sha256": "20171260c8e308b8f19598c4f9a96ed6619884c7c656f70dd001f3b9fc365af5",
+      "lines": [
+        "A=1,B=0,C=0,D=1,E=0,F=1"
+      ]
+    }
+  }
+}

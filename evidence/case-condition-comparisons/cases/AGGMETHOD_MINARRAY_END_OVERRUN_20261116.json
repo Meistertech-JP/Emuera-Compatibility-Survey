@@ -1,0 +1,158 @@
+{
+  "case_id": "AGGMETHOD_MINARRAY_END_OVERRUN_20261116",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      ".",
+      "--no-wait",
+      "--renderer",
+      "stream",
+      "--layout",
+      "raw"
+    ],
+    "flags": [
+      "-X",
+      "utf8"
+    ],
+    "stdin_hex": "",
+    "scope": "Derived fixture records state before the failing operation; post-fault state unobserved."
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "native_metrics": {
+      "linecount_delta": 1,
+      "history_length": 101,
+      "history_find": 0,
+      "pending_length": 0,
+      "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+    },
+    "native_stop_line": 25,
+    "native_successor_observed": false,
+    "files": [
+      {
+        "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/emuera.config",
+        "label": "emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164
+      },
+      {
+        "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/ERB/ARRAYMSORT176.ERH",
+        "label": "ERB/ARRAYMSORT176.ERH",
+        "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "size": 89
+      },
+      {
+        "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/ERB/CASE.ERB",
+        "label": "ERB/CASE.ERB",
+        "sha256": "54db571afd92a4ce6ad8537b8ba244b3ecf20ebf56b32339ed9e2d52a415d0b2",
+        "size": 1105
+      },
+      {
+        "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/ERB/ENDPOINT_READBACK.ERH",
+        "label": "ERB/ENDPOINT_READBACK.ERH",
+        "sha256": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412",
+        "size": 68
+      },
+      {
+        "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/native.log",
+        "label": "Emuera1824+v24 error log",
+        "sha256": "64abf08cc3ecd562a62a4f724b2ce008a000983e1771a6b700a729d84189f7d3",
+        "size": 762
+      },
+      {
+        "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/public_3_0.stderr.txt",
+        "label": "PyEmuera 3.0.0 stderr",
+        "sha256": "fd1e8e9749f7377b8437b60d83d3715d0e012b54734e744896c3d47083e46f6d",
+        "size": 201
+      },
+      {
+        "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/public_3_0.stdout.txt",
+        "label": "PyEmuera 3.0.0 stdout",
+        "sha256": "09ce55ea91abb54d9cee5e5715e54a7aed5e622b0e7d245d1427a94d75e8550a",
+        "size": 269
+      },
+      {
+        "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/candidate_3_1.stderr.txt",
+        "label": "PyEmuera 3.1.0.dev1 stderr",
+        "sha256": "4e422a6ad93a8ea11cd109a2d2b00f325b303f3b84e419c57ab72240815bfc7b",
+        "size": 236
+      },
+      {
+        "path": "evidence/final-guard-readback/AGGMETHOD_MINARRAY_END_OVERRUN_20261116/candidate_3_1.stdout.txt",
+        "label": "PyEmuera 3.1.0.dev1 stdout",
+        "sha256": "09ce55ea91abb54d9cee5e5715e54a7aed5e622b0e7d245d1427a94d75e8550a",
+        "size": 269
+      }
+    ],
+    "original_input_pins": {
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+      "ERB/CASE.ERB": "0595d0f69845b73d441aa4a92af38a5aa018726b6137d35b2c0e3941cbeecb7f",
+      "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+    },
+    "probe_input_pins": {
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+      "ERB/CASE.ERB": "54db571afd92a4ce6ad8537b8ba244b3ecf20ebf56b32339ed9e2d52a415d0b2",
+      "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "metrics": {
+          "linecount_delta": 1,
+          "history_length": 101,
+          "history_find": 0,
+          "pending_length": 0,
+          "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+        },
+        "continued": false,
+        "error": "ERB/CASE.ERB:25: E_INDEX: MINARRAY: invalid range 0:5",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/09ce55ea91abb54d9cee5e5715e54a7aed5e622b0e7d245d1427a94d75e8550a.bin",
+            "sha256": "09ce55ea91abb54d9cee5e5715e54a7aed5e622b0e7d245d1427a94d75e8550a"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/fd1e8e9749f7377b8437b60d83d3715d0e012b54734e744896c3d47083e46f6d.bin",
+            "sha256": "fd1e8e9749f7377b8437b60d83d3715d0e012b54734e744896c3d47083e46f6d"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/dbb7b09e73273a9595228f411f03448968dbcd6878450f0beabbf2a9b9e05cbe.bin",
+            "sha256": "dbb7b09e73273a9595228f411f03448968dbcd6878450f0beabbf2a9b9e05cbe"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "metrics": {
+          "linecount_delta": 1,
+          "history_length": 101,
+          "history_find": 0,
+          "pending_length": 0,
+          "state": "0,0,3,0,777,SENTINEL,5,2,8,9"
+        },
+        "continued": false,
+        "error": "ERB/CASE.ERB:25: E_INDEX: MINARRAY命令の第3引数(5)は配列ZZKEYの範囲外です",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/09ce55ea91abb54d9cee5e5715e54a7aed5e622b0e7d245d1427a94d75e8550a.bin",
+            "sha256": "09ce55ea91abb54d9cee5e5715e54a7aed5e622b0e7d245d1427a94d75e8550a"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/4e422a6ad93a8ea11cd109a2d2b00f325b303f3b84e419c57ab72240815bfc7b.bin",
+            "sha256": "4e422a6ad93a8ea11cd109a2d2b00f325b303f3b84e419c57ab72240815bfc7b"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/dbb7b09e73273a9595228f411f03448968dbcd6878450f0beabbf2a9b9e05cbe.bin",
+            "sha256": "dbb7b09e73273a9595228f411f03448968dbcd6878450f0beabbf2a9b9e05cbe"
+          }
+        }
+      }
+    }
+  }
+}

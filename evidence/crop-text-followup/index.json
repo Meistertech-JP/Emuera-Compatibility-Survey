@@ -1,0 +1,915 @@
+{
+  "scope": "本家側は元の観測行の後にOUTPUTLOGを追加して採取。PyEmuera側は元のERBで実行。表示行と終了状態を個別に記録し、歴史判定は維持。\nNative uses a derived fixture with OUTPUTLOG after the observed lines. PyEmuera runs the original ERB. Observed lines and process outcomes are recorded separately. The historical verdict is preserved.",
+  "base_survey_sha256": "63537924a71f0f8742863011bd35d6ff56ebd5afee590a110fb86483569a239f",
+  "cases": {
+    "E143E": {
+      "historical_verdict": "different_scoped",
+      "previous_index": "evidence/search-table-original-historical/index.json",
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "markers": [
+            "MONO=2,2",
+            "TABLE=0,10,30,20,40,50",
+            "PTABLE=0,10,30,20,40,50",
+            "NONMONO=1,1",
+            "DONE"
+          ],
+          "text_output": "evidence/crop-text-followup/E143E/native.log",
+          "inputs": {
+            "ERB/E143E.ERB": "dbb833782d139a46bd0c5eec9c5ebe4905d21a5e2b1f5144467d7070bb96c710",
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          }
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 0,
+          "markers": [
+            "MONO=2,2",
+            "TABLE=0,10,30,20,40,50",
+            "PTABLE=0,10,30,20,40,50",
+            "NONMONO=3,3",
+            "DONE"
+          ],
+          "text_output": "evidence/crop-text-followup/E143E/public_3_0.stdout.txt",
+          "inputs": {
+            "ERB/E143E.ERB": "48703c8a6ec0a9c2c00e7670353460021237f4bd39fe7db931ecd04e2401e2f6",
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          }
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 0,
+          "markers": [
+            "MONO=2,2",
+            "TABLE=0,10,30,20,40,50",
+            "PTABLE=0,10,30,20,40,50",
+            "NONMONO=1,1",
+            "DONE"
+          ],
+          "text_output": "evidence/crop-text-followup/E143E/candidate_3_1.stdout.txt",
+          "inputs": {
+            "ERB/E143E.ERB": "48703c8a6ec0a9c2c00e7670353460021237f4bd39fe7db931ecd04e2401e2f6",
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          }
+        }
+      },
+      "original_inputs": {
+        "ERB/E143E.ERB": {
+          "path": "evidence/search-table-original-historical/inputs/48703c8a6ec0a9c2c00e7670353460021237f4bd39fe7db931ecd04e2401e2f6/E143E.ERB",
+          "label": "元の入力 / Original input",
+          "sha256": "48703c8a6ec0a9c2c00e7670353460021237f4bd39fe7db931ecd04e2401e2f6",
+          "size": 518
+        },
+        "emuera.config": {
+          "path": "evidence/search-table-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "native_fixture": {
+        "path": "evidence/crop-text-followup/E143E/E143E.ERB",
+        "label": "本家計測用ERB / Native logging ERB",
+        "sha256": "dbb833782d139a46bd0c5eec9c5ebe4905d21a5e2b1f5144467d7070bb96c710",
+        "size": 529
+      },
+      "recorded_cli_arguments": [
+        ".",
+        "--no-wait",
+        "--renderer",
+        "stream",
+        "--layout",
+        "raw"
+      ],
+      "original_argv_recorded": false,
+      "marker_regex": "^(?:MONO=|TABLE=|PTABLE=|NONMONO=|DONE$)",
+      "historical_native_transcription": [
+        "MONO=2,2",
+        "TABLE=0,10,30,20,40,50",
+        "PTABLE=0,10,30,20,40,50",
+        "NONMONO=1,1",
+        "DONE"
+      ],
+      "files": [
+        {
+          "path": "evidence/search-table-original-historical/E143E/native-crop.bmp",
+          "label": "元の本家クロップ / Original Native crop",
+          "sha256": "780e3ef7d70d7fd672f7976761ac0bd324e9aeb0ba758bb3b3758da1b8d9f359",
+          "size": 78462
+        },
+        {
+          "path": "evidence/search-table-original-historical/inputs/48703c8a6ec0a9c2c00e7670353460021237f4bd39fe7db931ecd04e2401e2f6/E143E.ERB",
+          "label": "元の入力 / Original input",
+          "sha256": "48703c8a6ec0a9c2c00e7670353460021237f4bd39fe7db931ecd04e2401e2f6",
+          "size": 518
+        },
+        {
+          "path": "evidence/search-table-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/search-table-original-historical/E143E/stdout.bin",
+          "label": "保存済み3.0.0出力 / Historical 3.0.0 stdout",
+          "sha256": "977cb4f231d55f90cd0c3bab3eb5ff2f104c3faa6ebe2d4c194bae33072bf8d1",
+          "size": 94
+        },
+        {
+          "path": "evidence/crop-text-followup/E143E/E143E.ERB",
+          "label": "本家計測用ERB / Native logging ERB",
+          "sha256": "dbb833782d139a46bd0c5eec9c5ebe4905d21a5e2b1f5144467d7070bb96c710",
+          "size": 529
+        },
+        {
+          "path": "evidence/crop-text-followup/E143E/native.log",
+          "label": "本家の新規ログ / New Native log",
+          "sha256": "8f2d9a61e200cb513b61480efd13f833ccef7b26df36e2046656883391dcd91e",
+          "size": 190
+        },
+        {
+          "path": "evidence/crop-text-followup/E143E/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/crop-text-followup/E143E/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "977cb4f231d55f90cd0c3bab3eb5ff2f104c3faa6ebe2d4c194bae33072bf8d1",
+          "size": 94
+        },
+        {
+          "path": "evidence/crop-text-followup/E143E/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/crop-text-followup/E143E/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "7f6d6e694f1a5a1f3422411b19d12425f436f6ce48bc802810165bfedd9e3d4d",
+          "size": 94
+        }
+      ],
+      "preview": "本家側は元の観測行の後にOUTPUTLOGを追加して採取。PyEmuera側は元のERBで実行。表示行と終了状態を個別に記録し、歴史判定は維持。\nNative uses a derived fixture with OUTPUTLOG after the observed lines. PyEmuera runs the original ERB. Observed lines and process outcomes are recorded separately. The historical verdict is preserved.\n\nEmuera1824+v24\nMONO=2,2\nTABLE=0,10,30,20,40,50\nPTABLE=0,10,30,20,40,50\nNONMONO=1,1\nDONE\n\nPyEmuera 3.0.0\nMONO=2,2\nTABLE=0,10,30,20,40,50\nPTABLE=0,10,30,20,40,50\nNONMONO=3,3\nDONE\n\nPyEmuera 3.1.0.dev1\nMONO=2,2\nTABLE=0,10,30,20,40,50\nPTABLE=0,10,30,20,40,50\nNONMONO=1,1\nDONE"
+    },
+    "IRCCASE02": {
+      "historical_verdict": "different_scoped",
+      "previous_index": "evidence/irccase02-original-historical/index.json",
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "markers": [
+            "CHARANUM=3",
+            "VALUES=5,2,8",
+            "EXPLICIT=1",
+            "DEFAULT=1",
+            "DONE"
+          ],
+          "text_output": "evidence/crop-text-followup/IRCCASE02/native.log",
+          "inputs": {
+            "ERB/IRCCASE02.ERB": "1b11e38a98c1783d5f74519c31d59b745ed5dc7dd10b458185ecf7d74666d245",
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          }
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 0,
+          "markers": [
+            "CHARANUM=3",
+            "VALUES=5,2,8",
+            "EXPLICIT=2",
+            "DEFAULT=2",
+            "DONE"
+          ],
+          "text_output": "evidence/crop-text-followup/IRCCASE02/public_3_0.stdout.txt",
+          "inputs": {
+            "ERB/IRCCASE02.ERB": "069a9b76d62574935e999eed7acc77eaa47be61e3698a5bb1cad6e7b09c46ab5"
+          }
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 0,
+          "markers": [
+            "CHARANUM=3",
+            "VALUES=5,2,8",
+            "EXPLICIT=1",
+            "DEFAULT=1",
+            "DONE"
+          ],
+          "text_output": "evidence/crop-text-followup/IRCCASE02/candidate_3_1.stdout.txt",
+          "inputs": {
+            "ERB/IRCCASE02.ERB": "069a9b76d62574935e999eed7acc77eaa47be61e3698a5bb1cad6e7b09c46ab5"
+          }
+        }
+      },
+      "original_inputs": {
+        "ERB/IRCCASE02.ERB": {
+          "path": "evidence/irccase02-original-historical/inputs/069a9b76d62574935e999eed7acc77eaa47be61e3698a5bb1cad6e7b09c46ab5/IRCCASE02.ERB",
+          "label": "元の入力 / Original input",
+          "sha256": "069a9b76d62574935e999eed7acc77eaa47be61e3698a5bb1cad6e7b09c46ab5",
+          "size": 293
+        },
+        "emuera.config": {
+          "path": "evidence/irccase02-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "native_fixture": {
+        "path": "evidence/crop-text-followup/IRCCASE02/IRCCASE02.ERB",
+        "label": "本家計測用ERB / Native logging ERB",
+        "sha256": "1b11e38a98c1783d5f74519c31d59b745ed5dc7dd10b458185ecf7d74666d245",
+        "size": 304
+      },
+      "recorded_cli_arguments": [
+        "--layout",
+        "raw",
+        "--encoding",
+        "cp932",
+        "."
+      ],
+      "original_argv_recorded": true,
+      "marker_regex": "^(?:CHARANUM=|VALUES=|EXPLICIT=|DEFAULT=|DONE$)",
+      "historical_native_transcription": [
+        "CHARANUM=3",
+        "VALUES=5,2,8",
+        "EXPLICIT=1",
+        "DEFAULT=1",
+        "DONE"
+      ],
+      "files": [
+        {
+          "path": "evidence/irccase02-original-historical/IRCCASE02/native-crop.bmp",
+          "label": "元の本家クロップ / Original Native crop",
+          "sha256": "7b0465936709f49e57737213be0ed22a4a24d6fceeb1df140a112643be0530fb",
+          "size": 355734
+        },
+        {
+          "path": "evidence/irccase02-original-historical/inputs/069a9b76d62574935e999eed7acc77eaa47be61e3698a5bb1cad6e7b09c46ab5/IRCCASE02.ERB",
+          "label": "元の入力 / Original input",
+          "sha256": "069a9b76d62574935e999eed7acc77eaa47be61e3698a5bb1cad6e7b09c46ab5",
+          "size": 293
+        },
+        {
+          "path": "evidence/irccase02-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/irccase02-original-historical/IRCCASE02/stdout.bin",
+          "label": "保存済み3.0.0出力 / Historical 3.0.0 stdout",
+          "sha256": "d32691d02e79752375b0b81797773bde555036c079651227a6518629d00fd99a",
+          "size": 71
+        },
+        {
+          "path": "evidence/crop-text-followup/IRCCASE02/IRCCASE02.ERB",
+          "label": "本家計測用ERB / Native logging ERB",
+          "sha256": "1b11e38a98c1783d5f74519c31d59b745ed5dc7dd10b458185ecf7d74666d245",
+          "size": 304
+        },
+        {
+          "path": "evidence/crop-text-followup/IRCCASE02/native.log",
+          "label": "本家の新規ログ / New Native log",
+          "sha256": "a91cdd16c095c632f995b8e1bb155a3afbf58822f8b9e0a4699a4d7b4bc3181c",
+          "size": 144
+        },
+        {
+          "path": "evidence/crop-text-followup/IRCCASE02/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/crop-text-followup/IRCCASE02/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "d32691d02e79752375b0b81797773bde555036c079651227a6518629d00fd99a",
+          "size": 71
+        },
+        {
+          "path": "evidence/crop-text-followup/IRCCASE02/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/crop-text-followup/IRCCASE02/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "fbe412487506f47d2dd2da5d1876aa6094aaf73b4c386a9783444d1f529b0902",
+          "size": 71
+        }
+      ],
+      "preview": "本家側は元の観測行の後にOUTPUTLOGを追加して採取。PyEmuera側は元のERBで実行。表示行と終了状態を個別に記録し、歴史判定は維持。\nNative uses a derived fixture with OUTPUTLOG after the observed lines. PyEmuera runs the original ERB. Observed lines and process outcomes are recorded separately. The historical verdict is preserved.\n\nEmuera1824+v24\nCHARANUM=3\nVALUES=5,2,8\nEXPLICIT=1\nDEFAULT=1\nDONE\n\nPyEmuera 3.0.0\nCHARANUM=3\nVALUES=5,2,8\nEXPLICIT=2\nDEFAULT=2\nDONE\n\nPyEmuera 3.1.0.dev1\nCHARANUM=3\nVALUES=5,2,8\nEXPLICIT=1\nDEFAULT=1\nDONE"
+    },
+    "DECL28_DIAGNOSTICS": {
+      "historical_verdict": "different_scoped",
+      "previous_index": "evidence/declaration28-original-historical/index.json",
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "markers": [
+            "AFTER=31,HELLO,0",
+            "DONE"
+          ],
+          "text_output": "evidence/crop-text-followup/DECL28_DIAGNOSTICS/native.log",
+          "inputs": {
+            "ERB/DECL28.ERB": "389a65a2f153b2d9369d115b74f7dc45721c8a7da89ad47fab19365fee95126c",
+            "ERB/DECL28.ERH": "d728135dcaf84ad4b4810b5c4d22124e447abdcfbe8318d59991e0fa1f7b0143",
+            "csv/_fixed.config": "7ce7722a509fc16c0ca5407823dedf87e4bab6766e69303ba40715141dbb246a"
+          }
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 0,
+          "markers": [
+            "AFTER=31,HELLO,0",
+            "DONE"
+          ],
+          "text_output": "evidence/crop-text-followup/DECL28_DIAGNOSTICS/public_3_0.stdout.txt",
+          "inputs": {
+            "ERB/DECL28.ERB": "83ffa7d077fe87daf70e742f670393a1846dbbb3932e51c57e9eeb58649827cb",
+            "ERB/DECL28.ERH": "d728135dcaf84ad4b4810b5c4d22124e447abdcfbe8318d59991e0fa1f7b0143",
+            "csv/_fixed.config": "7ce7722a509fc16c0ca5407823dedf87e4bab6766e69303ba40715141dbb246a"
+          }
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 0,
+          "markers": [
+            "AFTER=31,HELLO,0",
+            "DONE"
+          ],
+          "text_output": "evidence/crop-text-followup/DECL28_DIAGNOSTICS/candidate_3_1.stdout.txt",
+          "inputs": {
+            "ERB/DECL28.ERB": "83ffa7d077fe87daf70e742f670393a1846dbbb3932e51c57e9eeb58649827cb",
+            "ERB/DECL28.ERH": "d728135dcaf84ad4b4810b5c4d22124e447abdcfbe8318d59991e0fa1f7b0143",
+            "csv/_fixed.config": "7ce7722a509fc16c0ca5407823dedf87e4bab6766e69303ba40715141dbb246a"
+          }
+        }
+      },
+      "original_inputs": {
+        "ERB/DECL28.ERB": {
+          "path": "evidence/declaration28-original-historical/inputs/83ffa7d077fe87daf70e742f670393a1846dbbb3932e51c57e9eeb58649827cb/DECL28.ERB",
+          "label": "元の入力 / Original input",
+          "sha256": "83ffa7d077fe87daf70e742f670393a1846dbbb3932e51c57e9eeb58649827cb",
+          "size": 300
+        },
+        "ERB/DECL28.ERH": {
+          "path": "evidence/declaration28-original-historical/inputs/d728135dcaf84ad4b4810b5c4d22124e447abdcfbe8318d59991e0fa1f7b0143/DECL28.ERH",
+          "label": "元の入力 / Original input",
+          "sha256": "d728135dcaf84ad4b4810b5c4d22124e447abdcfbe8318d59991e0fa1f7b0143",
+          "size": 100
+        },
+        "csv/_fixed.config": {
+          "path": "evidence/declaration28-original-historical/inputs/7ce7722a509fc16c0ca5407823dedf87e4bab6766e69303ba40715141dbb246a/_fixed.config",
+          "label": "元の入力 / Original input",
+          "sha256": "7ce7722a509fc16c0ca5407823dedf87e4bab6766e69303ba40715141dbb246a",
+          "size": 42
+        }
+      },
+      "native_fixture": {
+        "path": "evidence/crop-text-followup/DECL28_DIAGNOSTICS/DECL28.ERB",
+        "label": "本家計測用ERB / Native logging ERB",
+        "sha256": "389a65a2f153b2d9369d115b74f7dc45721c8a7da89ad47fab19365fee95126c",
+        "size": 311
+      },
+      "recorded_cli_arguments": [
+        ".",
+        "--no-wait",
+        "--save-format",
+        "emuera-binary"
+      ],
+      "original_argv_recorded": true,
+      "marker_regex": "^(?:AFTER=|DONE$|UNREACHED$)",
+      "historical_native_transcription": [
+        "AFTER=31,HELLO,0",
+        "DONE"
+      ],
+      "files": [
+        {
+          "path": "evidence/declaration28-original-historical/DECL28_DIAGNOSTICS/native-crop.bmp",
+          "label": "元の本家クロップ / Original Native crop",
+          "sha256": "b426e3ae76eb07d9478e1aaa8d2160607d9afcfe61decf76f6737d14abb2d868",
+          "size": 29494
+        },
+        {
+          "path": "evidence/declaration28-original-historical/inputs/83ffa7d077fe87daf70e742f670393a1846dbbb3932e51c57e9eeb58649827cb/DECL28.ERB",
+          "label": "元の入力 / Original input",
+          "sha256": "83ffa7d077fe87daf70e742f670393a1846dbbb3932e51c57e9eeb58649827cb",
+          "size": 300
+        },
+        {
+          "path": "evidence/declaration28-original-historical/inputs/d728135dcaf84ad4b4810b5c4d22124e447abdcfbe8318d59991e0fa1f7b0143/DECL28.ERH",
+          "label": "元の入力 / Original input",
+          "sha256": "d728135dcaf84ad4b4810b5c4d22124e447abdcfbe8318d59991e0fa1f7b0143",
+          "size": 100
+        },
+        {
+          "path": "evidence/declaration28-original-historical/inputs/7ce7722a509fc16c0ca5407823dedf87e4bab6766e69303ba40715141dbb246a/_fixed.config",
+          "label": "元の入力 / Original input",
+          "sha256": "7ce7722a509fc16c0ca5407823dedf87e4bab6766e69303ba40715141dbb246a",
+          "size": 42
+        },
+        {
+          "path": "evidence/declaration28-original-historical/DECL28_DIAGNOSTICS/stdout.bin",
+          "label": "保存済み3.0.0出力 / Historical 3.0.0 stdout",
+          "sha256": "12c305043a0aabc92e6c2368dd3bf59398f7d654cfe0ba38f88e4dbec1c757e9",
+          "size": 40
+        },
+        {
+          "path": "evidence/crop-text-followup/DECL28_DIAGNOSTICS/DECL28.ERB",
+          "label": "本家計測用ERB / Native logging ERB",
+          "sha256": "389a65a2f153b2d9369d115b74f7dc45721c8a7da89ad47fab19365fee95126c",
+          "size": 311
+        },
+        {
+          "path": "evidence/crop-text-followup/DECL28_DIAGNOSTICS/native.log",
+          "label": "本家の新規ログ / New Native log",
+          "sha256": "c81e6eeac435553597c3cc5523460bafa017564c4bc20b2d1a46ecf40fa6c557",
+          "size": 82
+        },
+        {
+          "path": "evidence/crop-text-followup/DECL28_DIAGNOSTICS/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "ded906d56c42791794b7423059723034956ba3587574b402209f73dce31c2b85",
+          "size": 141
+        },
+        {
+          "path": "evidence/crop-text-followup/DECL28_DIAGNOSTICS/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "12c305043a0aabc92e6c2368dd3bf59398f7d654cfe0ba38f88e4dbec1c757e9",
+          "size": 40
+        },
+        {
+          "path": "evidence/crop-text-followup/DECL28_DIAGNOSTICS/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/crop-text-followup/DECL28_DIAGNOSTICS/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "12c305043a0aabc92e6c2368dd3bf59398f7d654cfe0ba38f88e4dbec1c757e9",
+          "size": 40
+        }
+      ],
+      "preview": "本家側は元の観測行の後にOUTPUTLOGを追加して採取。PyEmuera側は元のERBで実行。表示行と終了状態を個別に記録し、歴史判定は維持。\nNative uses a derived fixture with OUTPUTLOG after the observed lines. PyEmuera runs the original ERB. Observed lines and process outcomes are recorded separately. The historical verdict is preserved.\n\nEmuera1824+v24\nAFTER=31,HELLO,0\nDONE\n\nPyEmuera 3.0.0\nAFTER=31,HELLO,0\nDONE\n\nPyEmuera 3.1.0.dev1\nAFTER=31,HELLO,0\nDONE"
+    },
+    "FOR_DESCENDING_FINITE_20261114": {
+      "historical_verdict": "matched_scoped",
+      "previous_index": "evidence/for-counter-displays-original-historical/index.json",
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "markers": [
+            "BEFORE_DESC",
+            "DESC=3",
+            "DESC=2",
+            "DESC=1",
+            "AFTER_DESC"
+          ],
+          "text_output": "evidence/crop-text-followup/FOR_DESCENDING_FINITE_20261114/native.log",
+          "inputs": {
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "ERB/SEARCHBOUND01.ERB": "66b7dfe4b49408a26023c13880df3961cdd2ed119878135570bcde3e5b3038d8"
+          }
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 0,
+          "markers": [
+            "BEFORE_DESC",
+            "DESC=3",
+            "DESC=2",
+            "DESC=1",
+            "AFTER_DESC"
+          ],
+          "text_output": "evidence/crop-text-followup/FOR_DESCENDING_FINITE_20261114/public_3_0.stdout.txt",
+          "inputs": {
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "ERB/SEARCHBOUND01.ERB": "1db379517e63b273708e50afd2ca2bfd880d54a3c8c689b022c5970f96efeb20"
+          }
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 0,
+          "markers": [
+            "BEFORE_DESC",
+            "DESC=3",
+            "DESC=2",
+            "DESC=1",
+            "AFTER_DESC"
+          ],
+          "text_output": "evidence/crop-text-followup/FOR_DESCENDING_FINITE_20261114/candidate_3_1.stdout.txt",
+          "inputs": {
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "ERB/SEARCHBOUND01.ERB": "1db379517e63b273708e50afd2ca2bfd880d54a3c8c689b022c5970f96efeb20"
+          }
+        }
+      },
+      "original_inputs": {
+        "emuera.config": {
+          "path": "evidence/for-counter-displays-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/for-counter-displays-original-historical/inputs/1db379517e63b273708e50afd2ca2bfd880d54a3c8c689b022c5970f96efeb20/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original input",
+          "sha256": "1db379517e63b273708e50afd2ca2bfd880d54a3c8c689b022c5970f96efeb20",
+          "size": 95
+        }
+      },
+      "native_fixture": {
+        "path": "evidence/crop-text-followup/FOR_DESCENDING_FINITE_20261114/SEARCHBOUND01.ERB",
+        "label": "本家計測用ERB / Native logging ERB",
+        "sha256": "66b7dfe4b49408a26023c13880df3961cdd2ed119878135570bcde3e5b3038d8",
+        "size": 106
+      },
+      "recorded_cli_arguments": [
+        ".",
+        "--no-wait",
+        "--renderer",
+        "stream",
+        "--layout",
+        "raw"
+      ],
+      "original_argv_recorded": false,
+      "marker_regex": "^(?:BEFORE_DESC|DESC=|AFTER_DESC)$|^DESC=",
+      "historical_native_transcription": [
+        "BEFORE_DESC",
+        "DESC=3",
+        "DESC=2",
+        "DESC=1",
+        "AFTER_DESC"
+      ],
+      "files": [
+        {
+          "path": "evidence/for-counter-displays-original-historical/FOR_DESCENDING_FINITE_20261114/native-crop.png",
+          "label": "元の本家クロップ / Original Native crop",
+          "sha256": "bcc083befe10c0f4104d4df247e7864d08a4baaf302094019484db3dc1709759",
+          "size": 976
+        },
+        {
+          "path": "evidence/for-counter-displays-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/for-counter-displays-original-historical/inputs/1db379517e63b273708e50afd2ca2bfd880d54a3c8c689b022c5970f96efeb20/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original input",
+          "sha256": "1db379517e63b273708e50afd2ca2bfd880d54a3c8c689b022c5970f96efeb20",
+          "size": 95
+        },
+        {
+          "path": "evidence/for-counter-displays-original-historical/FOR_DESCENDING_FINITE_20261114/stdout.bin",
+          "label": "保存済み3.0.0出力 / Historical 3.0.0 stdout",
+          "sha256": "113ae5176b091cd97a1bc4c1a499cf859222b4ae23676bc03e427727ce0d541f",
+          "size": 65
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_DESCENDING_FINITE_20261114/SEARCHBOUND01.ERB",
+          "label": "本家計測用ERB / Native logging ERB",
+          "sha256": "66b7dfe4b49408a26023c13880df3961cdd2ed119878135570bcde3e5b3038d8",
+          "size": 106
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_DESCENDING_FINITE_20261114/native.log",
+          "label": "本家の新規ログ / New Native log",
+          "sha256": "9daa6b80a19d36a698df2687e07841e6cf8c79e40ed7458db7b430353e65723f",
+          "size": 132
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_DESCENDING_FINITE_20261114/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_DESCENDING_FINITE_20261114/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "113ae5176b091cd97a1bc4c1a499cf859222b4ae23676bc03e427727ce0d541f",
+          "size": 65
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_DESCENDING_FINITE_20261114/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_DESCENDING_FINITE_20261114/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "113ae5176b091cd97a1bc4c1a499cf859222b4ae23676bc03e427727ce0d541f",
+          "size": 65
+        }
+      ],
+      "preview": "本家側は元の観測行の後にOUTPUTLOGを追加して採取。PyEmuera側は元のERBで実行。表示行と終了状態を個別に記録し、歴史判定は維持。\nNative uses a derived fixture with OUTPUTLOG after the observed lines. PyEmuera runs the original ERB. Observed lines and process outcomes are recorded separately. The historical verdict is preserved.\n\nEmuera1824+v24\nBEFORE_DESC\nDESC=3\nDESC=2\nDESC=1\nAFTER_DESC\n\nPyEmuera 3.0.0\nBEFORE_DESC\nDESC=3\nDESC=2\nDESC=1\nAFTER_DESC\n\nPyEmuera 3.1.0.dev1\nBEFORE_DESC\nDESC=3\nDESC=2\nDESC=1\nAFTER_DESC"
+    },
+    "FOR_HELPER_EVALUATION_ORDER_20261114": {
+      "historical_verdict": "different_scoped",
+      "previous_index": "evidence/for-counter-displays-original-historical/index.json",
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "markers": [
+            "BEFORE_HELPER_FOR",
+            "BODY_A=5",
+            "BODY_A=3",
+            "BODY_A=1",
+            "AFTER A=-1 BODY=3 ORDER=123 OBS=-99/5/5"
+          ],
+          "text_output": "evidence/crop-text-followup/FOR_HELPER_EVALUATION_ORDER_20261114/native.log",
+          "inputs": {
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "ERB/SEARCHBOUND01.ERB": "e1b200669026ae0b3d3f77f7169868232c3a53df42d0482d122a7e4e93549ba4"
+          }
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 0,
+          "markers": [
+            "BEFORE_HELPER_FOR",
+            "BODY_A=5",
+            "BODY_A=3",
+            "BODY_A=1",
+            "AFTER A=-1 BODY=3 ORDER=123 OBS=-99/-99/-99"
+          ],
+          "text_output": "evidence/crop-text-followup/FOR_HELPER_EVALUATION_ORDER_20261114/public_3_0.stdout.txt",
+          "inputs": {
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "ERB/SEARCHBOUND01.ERB": "7f79ce91a75a750a81e36c2bddc3e61971d483140b04b75b48c14da726a7d120"
+          }
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 0,
+          "markers": [
+            "BEFORE_HELPER_FOR",
+            "BODY_A=5",
+            "BODY_A=3",
+            "BODY_A=1",
+            "AFTER A=-1 BODY=3 ORDER=123 OBS=-99/5/5"
+          ],
+          "text_output": "evidence/crop-text-followup/FOR_HELPER_EVALUATION_ORDER_20261114/candidate_3_1.stdout.txt",
+          "inputs": {
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "ERB/SEARCHBOUND01.ERB": "7f79ce91a75a750a81e36c2bddc3e61971d483140b04b75b48c14da726a7d120"
+          }
+        }
+      },
+      "original_inputs": {
+        "emuera.config": {
+          "path": "evidence/for-counter-displays-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/for-counter-displays-original-historical/inputs/7f79ce91a75a750a81e36c2bddc3e61971d483140b04b75b48c14da726a7d120/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original input",
+          "sha256": "7f79ce91a75a750a81e36c2bddc3e61971d483140b04b75b48c14da726a7d120",
+          "size": 345
+        }
+      },
+      "native_fixture": {
+        "path": "evidence/crop-text-followup/FOR_HELPER_EVALUATION_ORDER_20261114/SEARCHBOUND01.ERB",
+        "label": "本家計測用ERB / Native logging ERB",
+        "sha256": "e1b200669026ae0b3d3f77f7169868232c3a53df42d0482d122a7e4e93549ba4",
+        "size": 355
+      },
+      "recorded_cli_arguments": [
+        ".",
+        "--no-wait",
+        "--renderer",
+        "stream",
+        "--layout",
+        "raw"
+      ],
+      "original_argv_recorded": false,
+      "marker_regex": "^(?:BEFORE_HELPER_FOR|BODY_A=|AFTER )",
+      "historical_native_transcription": [
+        "BEFORE_HELPER_FOR",
+        "BODY_A=5",
+        "BODY_A=3",
+        "BODY_A=1",
+        "AFTER A=-1 BODY=3 ORDER=123 OBS=-99/5/5"
+      ],
+      "files": [
+        {
+          "path": "evidence/for-counter-displays-original-historical/FOR_HELPER_EVALUATION_ORDER_20261114/native-crop.png",
+          "label": "元の本家クロップ / Original Native crop",
+          "sha256": "547a1904a31e38a29fd044e42ef2b6905acb18978fffa89a774d9a0b3a11cbd6",
+          "size": 1613
+        },
+        {
+          "path": "evidence/for-counter-displays-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/for-counter-displays-original-historical/inputs/7f79ce91a75a750a81e36c2bddc3e61971d483140b04b75b48c14da726a7d120/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original input",
+          "sha256": "7f79ce91a75a750a81e36c2bddc3e61971d483140b04b75b48c14da726a7d120",
+          "size": 345
+        },
+        {
+          "path": "evidence/for-counter-displays-original-historical/FOR_HELPER_EVALUATION_ORDER_20261114/stdout.bin",
+          "label": "保存済み3.0.0出力 / Historical 3.0.0 stdout",
+          "sha256": "c21f61f568912828a65f87428ecddfc8142732a829ee09657ee60ae1182bf4ac",
+          "size": 110
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_HELPER_EVALUATION_ORDER_20261114/SEARCHBOUND01.ERB",
+          "label": "本家計測用ERB / Native logging ERB",
+          "sha256": "e1b200669026ae0b3d3f77f7169868232c3a53df42d0482d122a7e4e93549ba4",
+          "size": 355
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_HELPER_EVALUATION_ORDER_20261114/native.log",
+          "label": "本家の新規ログ / New Native log",
+          "sha256": "4c4b9ff8cdd48a9f7ec27a8be458a60100d057958ecd284848d05cc480bffca9",
+          "size": 214
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_HELPER_EVALUATION_ORDER_20261114/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_HELPER_EVALUATION_ORDER_20261114/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "c21f61f568912828a65f87428ecddfc8142732a829ee09657ee60ae1182bf4ac",
+          "size": 110
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_HELPER_EVALUATION_ORDER_20261114/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_HELPER_EVALUATION_ORDER_20261114/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "c310b862adb945ce9e475745248f16c3ce2a3a3a97f63ed90f722c4b2b1b394a",
+          "size": 106
+        }
+      ],
+      "preview": "本家側は元の観測行の後にOUTPUTLOGを追加して採取。PyEmuera側は元のERBで実行。表示行と終了状態を個別に記録し、歴史判定は維持。\nNative uses a derived fixture with OUTPUTLOG after the observed lines. PyEmuera runs the original ERB. Observed lines and process outcomes are recorded separately. The historical verdict is preserved.\n\nEmuera1824+v24\nBEFORE_HELPER_FOR\nBODY_A=5\nBODY_A=3\nBODY_A=1\nAFTER A=-1 BODY=3 ORDER=123 OBS=-99/5/5\n\nPyEmuera 3.0.0\nBEFORE_HELPER_FOR\nBODY_A=5\nBODY_A=3\nBODY_A=1\nAFTER A=-1 BODY=3 ORDER=123 OBS=-99/-99/-99\n\nPyEmuera 3.1.0.dev1\nBEFORE_HELPER_FOR\nBODY_A=5\nBODY_A=3\nBODY_A=1\nAFTER A=-1 BODY=3 ORDER=123 OBS=-99/5/5"
+    },
+    "FOR_ZERO_STEP_20261114": {
+      "historical_verdict": "different_scoped",
+      "previous_index": "evidence/for-counter-displays-original-historical/index.json",
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "markers": [
+            "BEFORE_ZERO",
+            "AFTER_ZERO"
+          ],
+          "text_output": "evidence/crop-text-followup/FOR_ZERO_STEP_20261114/native.log",
+          "inputs": {
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "ERB/SEARCHBOUND01.ERB": "bcd9d995e0dd3ccd6874d08402c27ae23631cb696f0acccc4573457191d9083e"
+          }
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "markers": [
+            "BEFORE_ZERO"
+          ],
+          "text_output": "evidence/crop-text-followup/FOR_ZERO_STEP_20261114/public_3_0.stdout.txt",
+          "inputs": {
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "ERB/SEARCHBOUND01.ERB": "b8748a72a3ce4027c8c63c856fda880f1fb86ba1a2efc1b2e9439361bb57c8d3"
+          }
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 0,
+          "markers": [
+            "BEFORE_ZERO",
+            "AFTER_ZERO"
+          ],
+          "text_output": "evidence/crop-text-followup/FOR_ZERO_STEP_20261114/candidate_3_1.stdout.txt",
+          "inputs": {
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "ERB/SEARCHBOUND01.ERB": "b8748a72a3ce4027c8c63c856fda880f1fb86ba1a2efc1b2e9439361bb57c8d3"
+          }
+        }
+      },
+      "original_inputs": {
+        "emuera.config": {
+          "path": "evidence/for-counter-displays-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/for-counter-displays-original-historical/inputs/b8748a72a3ce4027c8c63c856fda880f1fb86ba1a2efc1b2e9439361bb57c8d3/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original input",
+          "sha256": "b8748a72a3ce4027c8c63c856fda880f1fb86ba1a2efc1b2e9439361bb57c8d3",
+          "size": 91
+        }
+      },
+      "native_fixture": {
+        "path": "evidence/crop-text-followup/FOR_ZERO_STEP_20261114/SEARCHBOUND01.ERB",
+        "label": "本家計測用ERB / Native logging ERB",
+        "sha256": "bcd9d995e0dd3ccd6874d08402c27ae23631cb696f0acccc4573457191d9083e",
+        "size": 102
+      },
+      "recorded_cli_arguments": [
+        ".",
+        "--no-wait",
+        "--renderer",
+        "stream",
+        "--layout",
+        "raw"
+      ],
+      "original_argv_recorded": false,
+      "marker_regex": "^(?:BEFORE_ZERO|AFTER_ZERO|ZERO_BODY)$",
+      "historical_native_transcription": [
+        "BEFORE_ZERO",
+        "AFTER_ZERO"
+      ],
+      "files": [
+        {
+          "path": "evidence/for-counter-displays-original-historical/FOR_ZERO_STEP_20261114/native-crop.png",
+          "label": "元の本家クロップ / Original Native crop",
+          "sha256": "0c14cf414eaee87653189bcc0195c5acf77b269ad653e0f4f35973707c2b603f",
+          "size": 695
+        },
+        {
+          "path": "evidence/for-counter-displays-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "label": "元の入力 / Original input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/for-counter-displays-original-historical/inputs/b8748a72a3ce4027c8c63c856fda880f1fb86ba1a2efc1b2e9439361bb57c8d3/SEARCHBOUND01.ERB",
+          "label": "元の入力 / Original input",
+          "sha256": "b8748a72a3ce4027c8c63c856fda880f1fb86ba1a2efc1b2e9439361bb57c8d3",
+          "size": 91
+        },
+        {
+          "path": "evidence/for-counter-displays-original-historical/FOR_ZERO_STEP_20261114/stdout.bin",
+          "label": "保存済み3.0.0出力 / Historical 3.0.0 stdout",
+          "sha256": "a029850771a34f4d10eca31ea961312b9f69fc6d9991c7022da5e87202add5ba",
+          "size": 29
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_ZERO_STEP_20261114/SEARCHBOUND01.ERB",
+          "label": "本家計測用ERB / Native logging ERB",
+          "sha256": "bcd9d995e0dd3ccd6874d08402c27ae23631cb696f0acccc4573457191d9083e",
+          "size": 102
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_ZERO_STEP_20261114/native.log",
+          "label": "本家の新規ログ / New Native log",
+          "sha256": "afc2e4f29325cda09d1d9434000060593a6252d7a38152325273d8335d25cacc",
+          "size": 84
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_ZERO_STEP_20261114/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "3b6d255c8e1b935acffc8c0f084d981d5adfaf8ab2506659d269786c9e29aa89",
+          "size": 106
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_ZERO_STEP_20261114/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "a029850771a34f4d10eca31ea961312b9f69fc6d9991c7022da5e87202add5ba",
+          "size": 29
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_ZERO_STEP_20261114/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "evidence/crop-text-followup/FOR_ZERO_STEP_20261114/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "c64d08d61bc24d449c8c0ed32eae567c0066e41002f3f225f582170cacebca33",
+          "size": 41
+        }
+      ],
+      "preview": "本家側は元の観測行の後にOUTPUTLOGを追加して採取。PyEmuera側は元のERBで実行。表示行と終了状態を個別に記録し、歴史判定は維持。\nNative uses a derived fixture with OUTPUTLOG after the observed lines. PyEmuera runs the original ERB. Observed lines and process outcomes are recorded separately. The historical verdict is preserved.\n\nEmuera1824+v24\nBEFORE_ZERO\nAFTER_ZERO\n\nPyEmuera 3.0.0\nBEFORE_ZERO\n\nPyEmuera 3.1.0.dev1\nBEFORE_ZERO\nAFTER_ZERO"
+    }
+  }
+}

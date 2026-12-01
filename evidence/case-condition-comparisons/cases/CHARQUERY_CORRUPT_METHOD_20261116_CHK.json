@@ -1,0 +1,160 @@
+{
+  "case_id": "CHARQUERY_CORRUPT_METHOD_20261116_CHK",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "5e40d8edef896355f6a10056c16f40a36c3f5f658061077b4ecaf3833b75a95a"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Compare load-time public rejection and Native execution, including reached markers and full state lines. Join Native visual wrap of sentinel text before comparison. The corrupt character file is seeded under the recorded PyEmuera path.",
+    "native_lines": [
+      "Now Loading...",
+      "BEGIN CHK",
+      "BEFORE CHK R0=777 R1=778 R2=779 S0=[SENTINEL0] S1=[SENTINEL1] S2=[SENTINEL2] S3=[SEN",
+      "TINEL3] A0=761116 FLAG9=861116 MONEY=951116 COUNT=0 ORDER=0",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "HELPER CHK COUNT=1 ORDER=1",
+      "AFTER CHK",
+      "STATE CHK R0=4 R1=778 R2=779 S0=[読み取るべき数値がありません] S1=[SENTINEL1] S2=[SE",
+      "NTINEL2] S3=[SENTINEL3] A0=761116 FLAG9=861116 MONEY=951116 COUNT=1 ORDER=1",
+      "DONE CHK"
+    ],
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/charquery-corrupt-original-historical/inputs/f0a30a952fd627346aaf1c7a77db640eca23e5254f55488865a3a3c37a172bcc/MAIN.ERB",
+        "sha256": "f0a30a952fd627346aaf1c7a77db640eca23e5254f55488865a3a3c37a172bcc",
+        "size": 804
+      },
+      "emuera.config": {
+        "path": "evidence/charquery-corrupt-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164
+      },
+      "CSV/CHARA0.CSV": {
+        "path": "evidence/charquery-corrupt-original-historical/inputs/ef39075ccf3e23b154d829e93d8f3974aa056b631e4d0adb829a470a0201f849/CHARA0.CSV",
+        "sha256": "ef39075ccf3e23b154d829e93d8f3974aa056b631e4d0adb829a470a0201f849",
+        "size": 65
+      },
+      "CSV/CHARA10.CSV": {
+        "path": "evidence/charquery-corrupt-original-historical/inputs/919a2a05731f99155e45b6212f4ac13c1b7fc721b2acc3725eea85f01a73430f/CHARA10.CSV",
+        "sha256": "919a2a05731f99155e45b6212f4ac13c1b7fc721b2acc3725eea85f01a73430f",
+        "size": 70
+      },
+      "CSV/CHARA20.CSV": {
+        "path": "evidence/charquery-corrupt-original-historical/inputs/e6ed3e246c890d17a4cfd6b5ef10c2c959a06bd2ea153cd9c657e52ec62e0074/CHARA20.CSV",
+        "sha256": "e6ed3e246c890d17a4cfd6b5ef10c2c959a06bd2ea153cd9c657e52ec62e0074",
+        "size": 70
+      },
+      ".pyemuera/character-data/chara_ccq_corrupt_20261116.dat": {
+        "path": "evidence/charquery-corrupt-original-historical/inputs/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/chara_ccq_corrupt_20261116.dat",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/charquery-corrupt-original-historical/CHARQUERY_CORRUPT_METHOD_20261116_CHK/native.log",
+        "sha256": "53ac3696f337d176b4a287dfbddc7f75684135cfc4f775ef9b1eea443a7cd759",
+        "encoding": "utf-16",
+        "size": 810
+      },
+      "stdout.bin": {
+        "path": "evidence/charquery-corrupt-original-historical/CHARQUERY_CORRUPT_METHOD_20261116_CHK/stdout.bin",
+        "sha256": "729232afa2ad704783acfc2e0597e729a22898929fe7e8bed1da0bd6fe083a9c",
+        "encoding": "cp932",
+        "size": 140
+      },
+      "stderr.bin": {
+        "path": "evidence/charquery-corrupt-original-historical/CHARQUERY_CORRUPT_METHOD_20261116_CHK/stderr.bin",
+        "sha256": "68a7659f8ad0a92cd0326e9bfba4e7b7d2ff98ce111b18841fa490ceb577f06f",
+        "encoding": "cp932",
+        "size": 80
+      }
+    },
+    "source_index": {
+      "path": "evidence/charquery-corrupt-original-historical/index.json",
+      "sha256": "23f09d5c31922fe0ce9fc7e04025d992716ab8f7982bcdac61ca7521a88e8bd4",
+      "size": 13504
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_matches_native": false,
+        "selected_markers": [],
+        "stdout_lines": [
+          "Now Loading...",
+          "警告Lv2:MAIN.ERB:17行目:解釈できない行です",
+          "CHKCHARADATA ZZCQNAME()",
+          "ERBコードに解釈不可能な行があるためEmueraを終了します"
+        ],
+        "stderr_lines": [
+          "ERB/MAIN.ERB:17: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/729232afa2ad704783acfc2e0597e729a22898929fe7e8bed1da0bd6fe083a9c.bin",
+            "sha256": "729232afa2ad704783acfc2e0597e729a22898929fe7e8bed1da0bd6fe083a9c",
+            "size": 140
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/68a7659f8ad0a92cd0326e9bfba4e7b7d2ff98ce111b18841fa490ceb577f06f.bin",
+            "sha256": "68a7659f8ad0a92cd0326e9bfba4e7b7d2ff98ce111b18841fa490ceb577f06f",
+            "size": 80
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "selected_matches_native": true,
+        "selected_markers": [
+          "BEGIN CHK",
+          "BEFORE CHK R0=777 R1=778 R2=779 S0=[SENTINEL0] S1=[SENTINEL1] S2=[SENTINEL2] S3=[SENTINEL3] A0=761116 FLAG9=861116 MONEY=951116 COUNT=0 ORDER=0",
+          "HELPER CHK COUNT=1 ORDER=1",
+          "AFTER CHK",
+          "STATE CHK R0=4 R1=778 R2=779 S0=[読み取るべき数値がありません] S1=[SENTINEL1] S2=[SENTINEL2] S3=[SENTINEL3] A0=761116 FLAG9=861116 MONEY=951116 COUNT=1 ORDER=1",
+          "DONE CHK"
+        ],
+        "stdout_lines": [
+          "Now Loading...",
+          "BEGIN CHK",
+          "BEFORE CHK R0=777 R1=778 R2=779 S0=[SENTINEL0] S1=[SENTINEL1] S2=[SENTINEL2] S3=[SENTINEL3] A0=761116 FLAG9=861116 MONEY=951116 COUNT=0 ORDER=0",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+          "HELPER CHK COUNT=1 ORDER=1",
+          "AFTER CHK",
+          "STATE CHK R0=4 R1=778 R2=779 S0=[読み取るべき数値がありません] S1=[SENTINEL1] S2=[SENTINEL2] S3=[SENTINEL3] A0=761116 FLAG9=861116 MONEY=951116 COUNT=1 ORDER=1",
+          "DONE CHK",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr_lines": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/498426883b0cac886dd881f944b258f157f0997bb74b7250dc36ad3c19020f8a.bin",
+            "sha256": "498426883b0cac886dd881f944b258f157f0997bb74b7250dc36ad3c19020f8a",
+            "size": 498
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/459be1bb25df10eb43496f954bc3ea5f76a5c1e1c1b87679f08eab88c8b598b6.bin",
+            "sha256": "459be1bb25df10eb43496f954bc3ea5f76a5c1e1c1b87679f08eab88c8b598b6",
+            "size": 802
+          }
+        }
+      }
+    }
+  }
+}

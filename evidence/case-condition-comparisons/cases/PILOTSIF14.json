@@ -1,0 +1,150 @@
+{
+  "case_id": "PILOTSIF14",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "flags": [
+      "-X",
+      "utf8"
+    ],
+    "options": [
+      ".",
+      "--layout",
+      "raw",
+      "--encoding",
+      "auto"
+    ]
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_files": [
+      {
+        "path": "evidence/priority-pilot-inputs-173/PILOTSIF14/ERB/PILOTSIF14.ERB",
+        "sha256": "783bd7c79c42ab5b0d514ef187305fad656b9387dcbfb3b20974ca0d678d6d09",
+        "bytes": 100,
+        "label": "ERB/PILOTSIF14.ERB"
+      },
+      {
+        "path": "evidence/priority-182-readback-20261120/original-outputs/O0182.log",
+        "sha256": "75510a75dd622a78fd3e55378a5706debae5c98087b333a3197e55d73d29d472",
+        "bytes": 440,
+        "label": "Native archived display history"
+      },
+      {
+        "path": "evidence/argument-syntax-originals-20261125/OPISOLATED264_dec-stmt-tail/pyemuera-3.0.0.stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "bytes": 16,
+        "label": "PyEmuera 3.0.0 stdout"
+      },
+      {
+        "path": "evidence/priority42-raw-recovered/streams/b9de0c36cac2e3a86aeff54fa614c02cbc1283c8cf4cf1d6426fde68f1f2791d.bin",
+        "sha256": "b9de0c36cac2e3a86aeff54fa614c02cbc1283c8cf4cf1d6426fde68f1f2791d",
+        "bytes": 125,
+        "label": "PyEmuera replay 806a53a8 stdout"
+      },
+      {
+        "path": "evidence/priority-pilot-inputs-173/PILOTSIF14/stderr.txt",
+        "sha256": "7645f0b0e3a1f192f16860a9ea9c3046881cbf59852f975592ee5afd8f2fbd2b",
+        "bytes": 81,
+        "label": "PyEmuera 3.0.0 stderr"
+      },
+      {
+        "path": "evidence/priority42-raw-recovered/streams/e4660b6c8a1ca7a834e74fa0e873fb44f9674382a7d29aec96835a7a9f947456.bin",
+        "sha256": "e4660b6c8a1ca7a834e74fa0e873fb44f9674382a7d29aec96835a7a9f947456",
+        "bytes": 134,
+        "label": "PyEmuera replay 806a53a8 stderr"
+      }
+    ],
+    "inputs": {
+      "native": {
+        "ERB/PILOTSIF14.ERB": {
+          "path": "evidence/priority-pilot-inputs-173/PILOTSIF14/ERB/PILOTSIF14.ERB",
+          "sha256": "783bd7c79c42ab5b0d514ef187305fad656b9387dcbfb3b20974ca0d678d6d09",
+          "bytes": 100,
+          "label": "ERB/PILOTSIF14.ERB"
+        },
+        "emuera.config": {
+          "root": "repo",
+          "path": "harness/fixtures/emuera.config",
+          "size": 2164,
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "cli": {
+        "ERB/PILOTSIF14.ERB": {
+          "path": "evidence/priority-pilot-inputs-173/PILOTSIF14/ERB/PILOTSIF14.ERB",
+          "sha256": "783bd7c79c42ab5b0d514ef187305fad656b9387dcbfb3b20974ca0d678d6d09",
+          "bytes": 100,
+          "label": "ERB/PILOTSIF14.ERB"
+        }
+      }
+    },
+    "saved_comparison": {
+      "case_kind": "runtime_diagnostic",
+      "native_prefix": [
+        "Now Loading...",
+        "警告Lv2:PILOTSIF14.ERB:5行目:SIF文の次の行をIF文にすることはできません",
+        "SIF A",
+        "BEFORE"
+      ],
+      "native_error_file": "PILOTSIF14.ERB",
+      "native_error_line": 5,
+      "native_diagnostic_body": "SIF文の次の行をIF文にすることはできません",
+      "candidate_error_code": "E_SYNTAX"
+    },
+    "candidate_comparison": {
+      "case_kind": "runtime_diagnostic",
+      "native_prefix": [
+        "Now Loading...",
+        "警告Lv2:PILOTSIF14.ERB:5行目:SIF文の次の行をIF文にすることはできません",
+        "SIF A",
+        "BEFORE"
+      ],
+      "native_error_file": "PILOTSIF14.ERB",
+      "native_error_line": 5,
+      "native_diagnostic_body": "SIF文の次の行をIF文にすることはできません",
+      "candidate_error_code": "E_SYNTAX"
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "stdin_hex": "",
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/7645f0b0e3a1f192f16860a9ea9c3046881cbf59852f975592ee5afd8f2fbd2b.bin",
+            "sha256": "7645f0b0e3a1f192f16860a9ea9c3046881cbf59852f975592ee5afd8f2fbd2b"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "stdin_hex": "300a",
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b9de0c36cac2e3a86aeff54fa614c02cbc1283c8cf4cf1d6426fde68f1f2791d.bin",
+            "sha256": "b9de0c36cac2e3a86aeff54fa614c02cbc1283c8cf4cf1d6426fde68f1f2791d"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e4660b6c8a1ca7a834e74fa0e873fb44f9674382a7d29aec96835a7a9f947456.bin",
+            "sha256": "e4660b6c8a1ca7a834e74fa0e873fb44f9674382a7d29aec96835a7a9f947456"
+          }
+        }
+      }
+    },
+    "native_natural_exit": "unobserved",
+    "replay_condition_differences": {
+      "stdin_hex": {
+        "public": "",
+        "candidate": "300a"
+      }
+    },
+    "replay_condition_note": "以下の起動条件の差を保持しています。比較は保存記録と対応した停止までの範囲です。 / The engine-specific launch conditions are preserved below. The comparison is scoped to the recorded stopping boundary."
+  }
+}

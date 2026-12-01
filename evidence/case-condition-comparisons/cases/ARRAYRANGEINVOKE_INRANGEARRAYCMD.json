@@ -1,0 +1,140 @@
+{
+  "case_id": "ARRAYRANGEINVOKE_INRANGEARRAYCMD",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "39bf5e0e6139328d85086ad216af8575119a40fd5ea76521a0eefcf72302c949"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "One shared batch of 16 observations; odd ARRAY rows (command) belong to this case.",
+    "native_natural_exit_observed": false,
+    "native_lines": [
+      "ARRAY1 INT=3 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+      "ARRAY3 INT=6 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+      "ARRAY5 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+      "ARRAY7 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+      "ARRAY9 INT=2 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+      "ARRAY11 INT=3 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+      "ARRAY13 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+      "ARRAY15 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+    ],
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/array-range-invocation-original-historical/inputs/f4621b5ddd44a7f559b34e71dfd3a65e2d9cd7dfdfa6a2102135f0444fbcae9d/SEARCHBOUND01.ERB",
+        "sha256": "f4621b5ddd44a7f559b34e71dfd3a65e2d9cd7dfdfa6a2102135f0444fbcae9d"
+      },
+      "emuera.config": {
+        "path": "evidence/array-range-invocation-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/array-range-invocation-original-historical/ARRAYRANGEINVOKE_INRANGEARRAYCMD/native.log",
+        "sha256": "16a6763e03fb11cc1e5f5e47dccd4d3e9aa4a8a1523e671a1067d5dc1985c582",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/array-range-invocation-original-historical/ARRAYRANGEINVOKE_INRANGEARRAYCMD/stdout.bin",
+        "sha256": "65a284143f62db592f1cd8d5d55740186dafbcb505d0601ac88009e517cbf18d",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/array-range-invocation-original-historical/ARRAYRANGEINVOKE_INRANGEARRAYCMD/stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "encoding": "cp932"
+      },
+      "pyemuera-emuera.log": {
+        "path": "evidence/array-range-invocation-original-historical/ARRAYRANGEINVOKE_INRANGEARRAYCMD/pyemuera-emuera.log",
+        "sha256": "4cfc93e07260549d02ac608b49fff6fff62b5fcb60ea42d270bec1adcd0e1a50",
+        "encoding": "utf-16"
+      }
+    },
+    "engine_inputs": {
+      "stdin": "EOF",
+      "empty_directory": "csv",
+      "pyemuera_arguments": [
+        "--debug",
+        "."
+      ]
+    },
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/65a284143f62db592f1cd8d5d55740186dafbcb505d0601ac88009e517cbf18d.bin",
+            "sha256": "65a284143f62db592f1cd8d5d55740186dafbcb505d0601ac88009e517cbf18d",
+            "size": 1142
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/4cfc93e07260549d02ac608b49fff6fff62b5fcb60ea42d270bec1adcd0e1a50.bin",
+            "sha256": "4cfc93e07260549d02ac608b49fff6fff62b5fcb60ea42d270bec1adcd0e1a50",
+            "size": 2170
+          }
+        },
+        "old_cli_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true,
+          "pyemuera-emuera.log": true
+        },
+        "selected_lines": [
+          "ARRAY1 INT=6 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "ARRAY3 INT=6 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "ARRAY5 INT=3 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "ARRAY7 INT=0 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "ARRAY9 INT=2 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "ARRAY11 INT=3 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "ARRAY13 INT=0 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0",
+          "ARRAY15 INT=0 STR=[SENTINEL] COUNT=5 ORDER=12345 DATA=7,0,7,2,7,0"
+        ],
+        "selected_matches_native": false
+      },
+      "candidate": {
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/30425d9f386a8979ace423e00a5e9a0ee68007bd2747387ab94827ff7beafb09.bin",
+            "sha256": "30425d9f386a8979ace423e00a5e9a0ee68007bd2747387ab94827ff7beafb09",
+            "size": 1142
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/16a6763e03fb11cc1e5f5e47dccd4d3e9aa4a8a1523e671a1067d5dc1985c582.bin",
+            "sha256": "16a6763e03fb11cc1e5f5e47dccd4d3e9aa4a8a1523e671a1067d5dc1985c582",
+            "size": 2170
+          }
+        },
+        "old_cli_byte_matches": {
+          "stdout.bin": false,
+          "stderr.bin": true,
+          "pyemuera-emuera.log": false
+        },
+        "selected_lines": [
+          "ARRAY1 INT=3 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "ARRAY3 INT=6 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "ARRAY5 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "ARRAY7 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "ARRAY9 INT=2 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "ARRAY11 INT=3 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "ARRAY13 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0",
+          "ARRAY15 INT=0 STR=[SENTINEL] COUNT=5 ORDER=23451 DATA=7,0,7,2,7,0"
+        ],
+        "selected_matches_native": true
+      }
+    }
+  }
+}

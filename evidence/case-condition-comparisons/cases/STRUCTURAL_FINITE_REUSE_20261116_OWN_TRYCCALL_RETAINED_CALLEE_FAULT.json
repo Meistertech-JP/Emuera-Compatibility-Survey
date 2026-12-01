@@ -1,0 +1,134 @@
+{
+  "case_id": "STRUCTURAL_FINITE_REUSE_20261116_OWN_TRYCCALL_RETAINED_CALLEE_FAULT",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "3e96fb8a7a532f3b85cdfae949baf186dd9f4ce50264b8e4746eaf6f799c2741"
+  },
+  "shared_conditions": {
+    "options": [
+      ".",
+      "--debug",
+      "--no-wait"
+    ],
+    "stdin_hex": "",
+    "comparison_source_survey_sha256": "7ed84b17c5bb21af1b73d3944146b89bbd00363f51e4f0f7393b52d764705d88"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_TRYCALL",
+      "CALLEE_ENTER",
+      "CALLEE_MARK=1",
+      "ZERO_HELPER=1"
+    ],
+    "native_diagnostic": {
+      "filename": "CALLEE-FAULT.ERB",
+      "line": 16,
+      "body": "0による除算が行なわれました"
+    },
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/CALLEE-FAULT.ERB": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/callee-fault/fixture/ERB/CALLEE-FAULT.ERB",
+        "size": 371,
+        "sha256": "ea7ed98d9eac5176a78db46d362d3e290cec7cd9a5efe68e43daf67c52a3e56a"
+      },
+      "emuera.config": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/callee-fault/fixture/emuera.config",
+        "size": 2164,
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/callee-fault/native.log",
+        "size": 558,
+        "sha256": "979c786c0f8131f6115d76046f546f7887e27d68e2fb5233ff39ab366f0defc3"
+      },
+      "public.stdout.bin": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/callee-fault/public.stdout.bin",
+        "size": 76,
+        "sha256": "2814ba97ba31e0a481e273c2e63549fd170d276a973d1f191dce68f46b9caed9"
+      },
+      "public.stderr.bin": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/callee-fault/public.stderr.bin",
+        "size": 152,
+        "sha256": "eed5dce7bcd9b600d4d29e814280672c2cddf828355927c8c08119e1deacf1f9"
+      }
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE_TRYCALL",
+          "CALLEE_ENTER",
+          "CALLEE_MARK=1",
+          "ZERO_HELPER=1"
+        ],
+        "selected_matches_native": true,
+        "diagnostics": [
+          "ERB/CALLEE-FAULT.ERB:16: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/CALLEE-FAULT.ERB:4",
+          "  at @EXISTING_FAULT ERB/CALLEE-FAULT.ERB:16"
+        ],
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2814ba97ba31e0a481e273c2e63549fd170d276a973d1f191dce68f46b9caed9.bin",
+            "sha256": "2814ba97ba31e0a481e273c2e63549fd170d276a973d1f191dce68f46b9caed9",
+            "size": 76
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/eed5dce7bcd9b600d4d29e814280672c2cddf828355927c8c08119e1deacf1f9.bin",
+            "sha256": "eed5dce7bcd9b600d4d29e814280672c2cddf828355927c8c08119e1deacf1f9",
+            "size": 152
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE_TRYCALL",
+          "CALLEE_ENTER",
+          "CALLEE_MARK=1",
+          "ZERO_HELPER=1"
+        ],
+        "selected_matches_native": true,
+        "diagnostics": [
+          "ERB/CALLEE-FAULT.ERB:16: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/CALLEE-FAULT.ERB:4",
+          "  at @EXISTING_FAULT ERB/CALLEE-FAULT.ERB:16"
+        ],
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2814ba97ba31e0a481e273c2e63549fd170d276a973d1f191dce68f46b9caed9.bin",
+            "sha256": "2814ba97ba31e0a481e273c2e63549fd170d276a973d1f191dce68f46b9caed9",
+            "size": 76
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/eed5dce7bcd9b600d4d29e814280672c2cddf828355927c8c08119e1deacf1f9.bin",
+            "sha256": "eed5dce7bcd9b600d4d29e814280672c2cddf828355927c8c08119e1deacf1f9",
+            "size": 152
+          }
+        }
+      }
+    },
+    "scope": "Selected output, forced empty row and first diagnostic. This comparison excludes log-file save notices, the PRINTDATA startup warning, one Native display wrap, and internal state after failure. Archived streams retain them."
+  }
+}

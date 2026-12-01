@@ -1,0 +1,240 @@
+{
+  "case_id": "SAVELOADALLOW01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "85ffe4975759e5d39b53303aa3f912b6a7b69464b06e3d6e6246681898bda565"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "conditions": {
+      "1": {
+        "archived_inputs": {
+          "ERB/SAVECASE.ERB": {
+            "file": "SAVELOADALLOW01/inputs/1/ERB/SAVECASE.ERB",
+            "sha256": "ad54523c96e9165d14925488bfa68654590a9d09c50cfbd3f40baaae997b4398",
+            "role": "historical_fixture",
+            "archive_member": "evidence/savegame-loadgame-permission-20261112/native-cases/SAVECASE/ERB/SAVECASE.ERB",
+            "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/inputs/1/ERB/SAVECASE.ERB"
+          },
+          "emuera.config": {
+            "file": "SAVELOADALLOW01/inputs/1/emuera.config",
+            "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "role": "historical_config",
+            "archive_member": "evidence/savegame-loadgame-permission-20261112/native-cases/SAVECASE/emuera.config",
+            "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/inputs/1/emuera.config"
+          }
+        },
+        "archived_stdout": {
+          "file": "SAVELOADALLOW01/stdout-01.txt",
+          "sha256": "33bd572f1232640078cbeb5ba7d150b62fd6dd82bbe09ab82808c9ecdf88144b",
+          "role": "historical_cli_output",
+          "archive_member": "evidence/savegame-loadgame-permission-20261112/raw/py-SAVECASE.stdout.txt",
+          "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/stdout-01.txt"
+        },
+        "expected_markers": [
+          "何番にセーブしますか？",
+          "[ 0]",
+          "[19]",
+          "[100]"
+        ],
+        "options": [
+          ".",
+          "--wait",
+          "--save-format",
+          "json"
+        ],
+        "stdin_hex": "",
+        "runs": {
+          "public": {
+            "exit_code": 1,
+            "stored_stdout_byte_equal": true,
+            "selected_native_markers_in_order": true,
+            "own_format_json_slot_present": false,
+            "stops_on_deliberate_eof": true,
+            "streams": {
+              "stdout.bin": {
+                "path": "evidence/case-condition-comparisons/streams/33bd572f1232640078cbeb5ba7d150b62fd6dd82bbe09ab82808c9ecdf88144b.bin",
+                "size": 482,
+                "sha256": "33bd572f1232640078cbeb5ba7d150b62fd6dd82bbe09ab82808c9ecdf88144b"
+              },
+              "stderr.bin": {
+                "path": "evidence/case-condition-comparisons/streams/94a04f194e9a84dedcab850ebce691788ea6c758187e69118f36d62032c08867.bin",
+                "size": 174,
+                "sha256": "94a04f194e9a84dedcab850ebce691788ea6c758187e69118f36d62032c08867"
+              }
+            }
+          },
+          "candidate": {
+            "exit_code": 1,
+            "stored_stdout_byte_equal": true,
+            "selected_native_markers_in_order": true,
+            "own_format_json_slot_present": false,
+            "stops_on_deliberate_eof": true,
+            "streams": {
+              "stdout.bin": {
+                "path": "evidence/case-condition-comparisons/streams/33bd572f1232640078cbeb5ba7d150b62fd6dd82bbe09ab82808c9ecdf88144b.bin",
+                "size": 482,
+                "sha256": "33bd572f1232640078cbeb5ba7d150b62fd6dd82bbe09ab82808c9ecdf88144b"
+              },
+              "stderr.bin": {
+                "path": "evidence/case-condition-comparisons/streams/94a04f194e9a84dedcab850ebce691788ea6c758187e69118f36d62032c08867.bin",
+                "size": 174,
+                "sha256": "94a04f194e9a84dedcab850ebce691788ea6c758187e69118f36d62032c08867"
+              }
+            }
+          }
+        }
+      },
+      "2": {
+        "archived_inputs": {
+          "ERB/LOADCASE.ERB": {
+            "file": "SAVELOADALLOW01/inputs/2/ERB/LOADCASE.ERB",
+            "sha256": "00789c74ae24d30c2205eb1c19674b9fa27b62bbb874d0d9aaeb25e999dbe933",
+            "role": "historical_fixture",
+            "archive_member": "evidence/savegame-loadgame-permission-20261112/native-cases/LOADCASE/ERB/LOADCASE.ERB",
+            "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/inputs/2/ERB/LOADCASE.ERB"
+          },
+          "emuera.config": {
+            "file": "SAVELOADALLOW01/inputs/2/emuera.config",
+            "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "role": "historical_config",
+            "archive_member": "evidence/savegame-loadgame-permission-20261112/native-cases/LOADCASE/emuera.config",
+            "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/inputs/2/emuera.config"
+          }
+        },
+        "archived_stdout": {
+          "file": "SAVELOADALLOW01/stdout-02.txt",
+          "sha256": "c963296beff4405987337b4496c3b264816c128a9168eb737090ce958c4065e9",
+          "role": "historical_cli_output",
+          "archive_member": "evidence/savegame-loadgame-permission-20261112/raw/py-LOADCASE.stdout.txt",
+          "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/stdout-02.txt"
+        },
+        "expected_markers": [
+          "何番をロードしますか？",
+          "[ 0]",
+          "[19]",
+          "[99]",
+          "[100]"
+        ],
+        "options": [
+          ".",
+          "--wait",
+          "--save-format",
+          "json"
+        ],
+        "stdin_hex": "",
+        "runs": {
+          "public": {
+            "exit_code": 1,
+            "stored_stdout_byte_equal": true,
+            "selected_native_markers_in_order": true,
+            "own_format_json_slot_present": false,
+            "stops_on_deliberate_eof": true,
+            "streams": {
+              "stdout.bin": {
+                "path": "evidence/case-condition-comparisons/streams/c963296beff4405987337b4496c3b264816c128a9168eb737090ce958c4065e9.bin",
+                "size": 503,
+                "sha256": "c963296beff4405987337b4496c3b264816c128a9168eb737090ce958c4065e9"
+              },
+              "stderr.bin": {
+                "path": "evidence/case-condition-comparisons/streams/d178d4a636af7d599aa740564d64438f1df09fb1a17d293bfd8e37cc8bf15a56.bin",
+                "size": 174,
+                "sha256": "d178d4a636af7d599aa740564d64438f1df09fb1a17d293bfd8e37cc8bf15a56"
+              }
+            }
+          },
+          "candidate": {
+            "exit_code": 1,
+            "stored_stdout_byte_equal": true,
+            "selected_native_markers_in_order": true,
+            "own_format_json_slot_present": false,
+            "stops_on_deliberate_eof": true,
+            "streams": {
+              "stdout.bin": {
+                "path": "evidence/case-condition-comparisons/streams/c963296beff4405987337b4496c3b264816c128a9168eb737090ce958c4065e9.bin",
+                "size": 503,
+                "sha256": "c963296beff4405987337b4496c3b264816c128a9168eb737090ce958c4065e9"
+              },
+              "stderr.bin": {
+                "path": "evidence/case-condition-comparisons/streams/d178d4a636af7d599aa740564d64438f1df09fb1a17d293bfd8e37cc8bf15a56.bin",
+                "size": 174,
+                "sha256": "d178d4a636af7d599aa740564d64438f1df09fb1a17d293bfd8e37cc8bf15a56"
+              }
+            }
+          }
+        }
+      }
+    },
+    "archived_inputs": [
+      {
+        "file": "SAVELOADALLOW01/inputs/1/ERB/SAVECASE.ERB",
+        "sha256": "ad54523c96e9165d14925488bfa68654590a9d09c50cfbd3f40baaae997b4398",
+        "role": "historical_fixture",
+        "archive_member": "evidence/savegame-loadgame-permission-20261112/native-cases/SAVECASE/ERB/SAVECASE.ERB",
+        "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/inputs/1/ERB/SAVECASE.ERB"
+      },
+      {
+        "file": "SAVELOADALLOW01/inputs/1/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "historical_config",
+        "archive_member": "evidence/savegame-loadgame-permission-20261112/native-cases/SAVECASE/emuera.config",
+        "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/inputs/1/emuera.config"
+      },
+      {
+        "file": "SAVELOADALLOW01/inputs/2/ERB/LOADCASE.ERB",
+        "sha256": "00789c74ae24d30c2205eb1c19674b9fa27b62bbb874d0d9aaeb25e999dbe933",
+        "role": "historical_fixture",
+        "archive_member": "evidence/savegame-loadgame-permission-20261112/native-cases/LOADCASE/ERB/LOADCASE.ERB",
+        "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/inputs/2/ERB/LOADCASE.ERB"
+      },
+      {
+        "file": "SAVELOADALLOW01/inputs/2/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "historical_config",
+        "archive_member": "evidence/savegame-loadgame-permission-20261112/native-cases/LOADCASE/emuera.config",
+        "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/inputs/2/emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "file": "SAVELOADALLOW01/display-01.bmp",
+          "sha256": "69e5068fd95225a089672b20f839614a08ccfb42bd671eac138b22a29fa61b0e",
+          "role": "historical Native output crop",
+          "archive_member": "evidence/savegame-loadgame-permission-20261112/native-cases/SAVECASE-display-crop.bmp",
+          "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/display-01.bmp"
+        },
+        {
+          "file": "SAVELOADALLOW01/display-02.bmp",
+          "sha256": "fda4c74759a3f2b336353eba705e4fd1953714b73bf6352007a4878c819494a9",
+          "role": "historical Native output crop",
+          "archive_member": "evidence/savegame-loadgame-permission-20261112/native-cases/LOADCASE-display-crop.bmp",
+          "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/display-02.bmp"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "file": "SAVELOADALLOW01/stdout-01.txt",
+          "sha256": "33bd572f1232640078cbeb5ba7d150b62fd6dd82bbe09ab82808c9ecdf88144b",
+          "role": "historical_cli_output",
+          "archive_member": "evidence/savegame-loadgame-permission-20261112/raw/py-SAVECASE.stdout.txt",
+          "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/stdout-01.txt"
+        },
+        {
+          "file": "SAVELOADALLOW01/stdout-02.txt",
+          "sha256": "c963296beff4405987337b4496c3b264816c128a9168eb737090ce958c4065e9",
+          "role": "historical_cli_output",
+          "archive_member": "evidence/savegame-loadgame-permission-20261112/raw/py-LOADCASE.stdout.txt",
+          "path": "evidence/legacy-visual-archived-observations/SAVELOADALLOW01/stdout-02.txt"
+        }
+      ]
+    },
+    "native_natural_exit_observed": false,
+    "original_comparison_scope": "Native and Py each showed the corresponding empty save/load menu and slot ranges. This establishes entry into each menu only.",
+    "scope": "Save and load menu reached before any selection. CLI EOF intentionally ends at the menu; no slot change is expected."
+  }
+}

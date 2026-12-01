@@ -1,0 +1,108 @@
+{
+  "case_id": "PCLCMD01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "843ad3d2224174a799213cd6019a2c87a140a93e10044b9bac800830a790b819"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "erb": {
+        "file": "PCLCMD01/local-preservation/evidence/phase2-printclength-command-20261113-41/pilot/variants/PCLCMD01/ERB/MAIN.ERB",
+        "registered_path": "local-preservation/evidence/phase2-printclength-command-20261113-41/pilot/variants/PCLCMD01/ERB/MAIN.ERB",
+        "role": "registered Native/PyEmuera ERB fixture",
+        "sha256": "a4cd202f99d5cc3c1857a0cdb8a105ef915bc50249a4f65ead610f874fa0adb0",
+        "path": "evidence/older-cli-streams-historical/PCLCMD01/local-preservation/evidence/phase2-printclength-command-20261113-41/pilot/variants/PCLCMD01/ERB/MAIN.ERB"
+      }
+    },
+    "archived_outputs": {
+      "Native": [
+        {
+          "registered_path": "local-preservation/evidence/phase2-printclength-command-20261113-41/results/PCLCMD01/native/native-output-crop.png",
+          "role": "indexed Native pairing reference; source bytes not staged",
+          "sha256": "b9edfeee16a5086634050592a74adb9eb5aa5f427d15eb4b8b6a1da811f0d099",
+          "path": "evidence/native-screen-counterparts-20261124/PCLCMD01/native-output-crop.png"
+        }
+      ],
+      "PyEmuera": {
+        "stdout.bin": {
+          "file": "PCLCMD01/local-preservation/evidence/phase2-printclength-command-20261113-41/py/stdout.bin",
+          "registered_path": "local-preservation/evidence/phase2-printclength-command-20261113-41/py/stdout.bin",
+          "role": "historical PyEmuera stdout",
+          "sha256": "8fca6d642d3bf1d8051cb5e64cf46756d8a46f052608b3c93f411051e0e6435c",
+          "path": "evidence/older-cli-streams-historical/PCLCMD01/local-preservation/evidence/phase2-printclength-command-20261113-41/py/stdout.bin"
+        },
+        "stderr.bin": {
+          "file": "PCLCMD01/local-preservation/evidence/phase2-printclength-command-20261113-41/py/stderr.bin",
+          "registered_path": "local-preservation/evidence/phase2-printclength-command-20261113-41/py/stderr.bin",
+          "role": "historical PyEmuera stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "evidence/older-cli-streams-historical/PCLCMD01/local-preservation/evidence/phase2-printclength-command-20261113-41/py/stderr.bin"
+        }
+      }
+    },
+    "native_markers": [
+      "BEFORE",
+      "AFTER_PRINTCLENGTH_COMMAND"
+    ],
+    "native_natural_exit_observed_in_saved_receipt": false,
+    "native_reexecuted": false,
+    "original_comparison_scope": "Native initial crop and Py stdout both contain the marker following PRINTCLENGTH. Return value in command position is discarded.",
+    "options": [
+      ".",
+      "--inputs",
+      "replay-input.txt"
+    ],
+    "stdin_hex": "",
+    "replay_tape_hex": "300a",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "selected_native_markers_match": true,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "debug_trace": [],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8fca6d642d3bf1d8051cb5e64cf46756d8a46f052608b3c93f411051e0e6435c.bin",
+            "size": 55,
+            "sha256": "8fca6d642d3bf1d8051cb5e64cf46756d8a46f052608b3c93f411051e0e6435c"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "selected_native_markers_match": true,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "debug_trace": [],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8fca6d642d3bf1d8051cb5e64cf46756d8a46f052608b3c93f411051e0e6435c.bin",
+            "size": 55,
+            "sha256": "8fca6d642d3bf1d8051cb5e64cf46756d8a46f052608b3c93f411051e0e6435c"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    "scope": "Compare the selected markers in the archived Native crop and current CLI streams. Identical archived crop bytes can be stored once while keeping both source member names."
+  }
+}

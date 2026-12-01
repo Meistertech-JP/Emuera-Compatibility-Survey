@@ -1,0 +1,87 @@
+{
+  "case_id": "DEBUGPRINT_FOLLOWUP_CASE218_PUBLIC_DEFAULT_SUPPLEMENT_20261116",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "3b61ae1605396f6486a548b3e45aded96dc8e736f8da7f6a9d086d11ddbd7774",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/results/1",
+        "value": {
+          "case_id": "DEBUGPRINT_FOLLOWUP_CASE218_PUBLIC_DEFAULT_SUPPLEMENT_20261116",
+          "registered_verdict": "matched_scoped",
+          "original_condition": "CASE218_PUBLIC_DEFAULT_SUPPLEMENT; DEBUGPRINT/DEBUGPRINTL/DEBUGPRINTFORM in default public mode, no --debug, state vector [0,0,0,0,0].",
+          "native_basis": {
+            "native_disabled_ordinary_log_sha256": "38c36c481442ac51046a60af234286d56c64d2f02503dcbf56abdd925a55032d",
+            "v160_case218_original_log_sha256": "38c36c481442ac51046a60af234286d56c64d2f02503dcbf56abdd925a55032d",
+            "scope": "Native disabled ordinary output only; internal Native debug buffer was not captured."
+          },
+          "fresh_runs": {
+            "public-3.0.0": {
+              "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+              "argv": [
+                "python",
+                "-B",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "."
+              ],
+              "returncode": 0,
+              "stdout_sha256": "dcfde3b91943155a6f1ab3ef03b22e95fce3f6a835e508829fd24fd0fb5fbc62",
+              "stdout_matches_frozen_public_default": true,
+              "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+              "stderr_matches_frozen_public_default": true,
+              "ordinary_engine_log_sha256": "38c36c481442ac51046a60af234286d56c64d2f02503dcbf56abdd925a55032d",
+              "ordinary_log_matches_native_disabled": true
+            },
+            "5ab5": {
+              "pyz_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+              "argv": [
+                "python",
+                "-B",
+                "-I",
+                "PyEmuera-3.1.0.dev1.pyz",
+                "."
+              ],
+              "returncode": 0,
+              "stdout_sha256": "dcfde3b91943155a6f1ab3ef03b22e95fce3f6a835e508829fd24fd0fb5fbc62",
+              "stdout_matches_frozen_public_default": true,
+              "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+              "stderr_matches_frozen_public_default": true,
+              "ordinary_engine_log_sha256": "38c36c481442ac51046a60af234286d56c64d2f02503dcbf56abdd925a55032d",
+              "ordinary_log_matches_native_disabled": true
+            }
+          },
+          "comparison_boundary": "Only default/disabled public CLI and Native disabled ordinary history. stderr is kept as a separate warning stream, not treated as debug output. This does not compare enabled --debug behavior or prove the Native debug buffer empty."
+        }
+      },
+      {
+        "source_pointer": "/readback/DEBUGPRINT_FOLLOWUP_CASE218_PUBLIC_DEFAULT_SUPPLEMENT_20261116",
+        "value": {
+          "scope": "Default-mode ordinary output and state match the archived Native disabled case. Native internal debug buffer was not captured.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_misc\": {\n    \"observations\": [\n      \"STATE0=0\",\n      \"STATE1=0\",\n      \"STATE2=0\",\n      \"STATE3=0\",\n      \"STATE4=0\",\n      \"CASE218_DONE\"\n    ]\n  }\n}"
+          ],
+          "evidence_count": 4,
+          "condition_review": {
+            "saved_misc": {
+              "observations": [
+                "STATE0=0",
+                "STATE1=0",
+                "STATE2=0",
+                "STATE3=0",
+                "STATE4=0",
+                "CASE218_DONE"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

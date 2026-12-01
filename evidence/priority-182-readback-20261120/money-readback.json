@@ -1,0 +1,194 @@
+{
+  "MONEY_FORMAT_20261116_PEBAD": {
+    "reason_ja": "通貨単位CRを金額の前に置く設定。式形式で値12345、書式Qの順に評価し、両者とも13行目で同じ書式エラーを報告した。3.0.0は E_ARGUMENT を付けて標準エラーへ出力。エラー後の戻り値・代入先・番兵値は未観測。",
+    "reason_en": "Currency CR as a prefix, expression form. Both evaluated 12345 then Q and stopped at line 13 with the same format error. PyEmuera emitted E_ARGUMENT on stderr. Return value, destination and sentinels after the error were unobserved.",
+    "records": [
+      {
+        "label": "ERB/MAIN.ERB",
+        "text": "@SYSTEM_TITLE\r\n#DIMS ZZMFO\r\nPRINTL BEGIN ERROR_PE\r\nPRINTFORML CONFIG LABEL=[%MONEYLABEL%]\r\nOUTPUTLOG\r\nA=0\r\nB=0\r\nRESULT:0=777\r\nRESULTS:0 = SENTINEL\r\nZZMFO = OUT_SENTINEL\r\nPRINTL BEFORE PEBAD\r\nOUTPUTLOG\r\nZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())\r\nPRINTFORML AFTER PEBAD R={RESULT:0} SK={RESULTS:0 == \"SENTINEL\"} OK={ZZMFO == \"OUT_SENTINEL\"} ON={STRLENSU(ZZMFO)} SN={STRLENSU(RESULTS:0)}\r\nPRINTFORML EVAL PEBAD COUNT={A} ORDER={B}\r\nPRINTFORML VALUE PEBAD OUT=[%ZZMFO%] STR=[%RESULTS:0%]\r\nOUTPUTLOG\r\nPRINTL DONE ERROR_PE\r\nOUTPUTLOG\r\nQUIT\r\n@ZZMF0X1\r\n#FUNCTION\r\nA += 1\r\nB = B*10+1\r\nPRINTFORML ARG PEBAD SLOT=1 COUNT={A} ORDER={B}\r\nRETURNF 12345\r\n@ZZMF0X2\r\n#FUNCTIONS\r\nA += 1\r\nB = B*10+2\r\nPRINTFORML ARG PEBAD SLOT=2 COUNT={A} ORDER={B}\r\nRETURNF \"Q\"\r\n",
+        "source_sha256": "790528e67847b7e1f876629fa82a15d3c6b34b574fd21d51fb143e3826134bb6",
+        "encoding": "utf-8-sig"
+      },
+      {
+        "label": "csv/_Replace.csv",
+        "text": "お金の単位,CR\r\n単位の位置,前\r\n",
+        "source_sha256": "451adf990fa8f914cfc89e639413bd47de44b6b37d7aff55bb82ef35fdbb1508",
+        "encoding": "cp932"
+      },
+      {
+        "label": "emuera.config",
+        "text": "大文字小文字の違いを無視する:YES\r\n_Rename.csvを利用する:NO\r\n_Replace.csvを利用する:YES\r\nマウスを使用する:YES\r\nメニューを使用する:YES\r\nデバッグコマンドを使用する:NO\r\n多重起動を許可する:YES\r\nオートセーブを行なう:YES\r\nキーボードマクロを使用する:YES\r\nウィンドウの高さを可変にする:YES\r\n描画インターフェース:TEXTRENDERER\r\nウィンドウ幅:760\r\nウィンドウ高さ:480\r\nウィンドウ位置X:0\r\nウィンドウ位置Y:0\r\n起動時のウィンドウ位置を指定する:NO\r\n起動時にウィンドウを最大化する:NO\r\n履歴ログの行数:5000\r\nPRINTCを並べる数:3\r\nPRINTCの文字数:25\r\nフォント名:ＭＳ ゴシック\r\nフォントサイズ:18\r\n一行の高さ:19\r\n文字色:192,192,192\r\n背景色:0,0,0\r\n選択中文字色:255,255,0\r\n履歴文字色:192,192,192\r\nフレーム毎秒:5\r\n最大スキップフレーム数:3\r\nスクロール行数:1\r\n無限ループ警告までのミリ秒数:5000\r\n表示する最低警告レベル:1\r\nロード時にレポートを表示する:NO\r\nロード時に引数を解析する:NO\r\n呼び出されなかった関数を無視する:YES\r\n関数が見つからない警告の扱い:IGNORE\r\n関数が呼び出されなかった警告の扱い:IGNORE\r\nボタンの途中で行を折りかえさない:NO\r\nサブディレクトリを検索する:NO\r\n読み込み順をファイル名順にソートする:NO\r\n表示するセーブデータ数:20\r\neramaker互換性に関する警告を表示する:YES\r\nシステム関数の上書きを許可する:YES\r\nシステム関数が上書きされたとき警告を表示する:YES\r\n関連づけるテキストエディタ:notepad\r\nテキストエディタコマンドライン指定:USER_SETTING\r\nエディタに渡す行指定引数:\r\n同名の非イベント関数が複数定義されたとき警告する:NO\r\n解釈不可能な行があっても実行する:NO\r\nCALLNAMEが空文字列の時にNAMEを代入する:NO\r\nセーブデータをsavフォルダ内に作成する:NO\r\n擬似変数RANDの仕様をeramakerに合わせる:NO\r\n関数・属性については大文字小文字を無視しない:NO\r\n全角スペースをホワイトスペースに含める:YES\r\nセーブデータをUTF-8で保存する:NO\r\nver1739以前の非ボタン折り返しを再現する:NO\r\n内部で使用する東アジア言語:JAPANESE\r\nONEINPUT系命令でマウスによる2文字以上の入力を許可する:NO\r\nイベント関数のCALLを許可する:NO\r\nSPキャラを使用する:NO\r\nセーブデータをバイナリ形式で保存する:NO\r\nユーザー関数の全ての引数の省略を許可する:NO\r\nユーザー関数の引数に自動的にTOSTRを補完する:NO\r\nFORM中の三連記号を展開しない:NO\r\nTIMESの計算をeramakerにあわせる:NO\r\nキャラクタ変数の引数を補完しない:NO\r\n文字列変数の代入に文字列式を強制する:NO\r\n",
+        "source_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "encoding": "cp932"
+      },
+      {
+        "label": "native-01 emuera.log",
+        "text": "Now Loading...\r\nBEGIN ERROR_PE\r\nCONFIG LABEL=[CR]\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE PEBAD\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG PEBAD SLOT=1 COUNT=1 ORDER=1\r\nARG PEBAD SLOT=2 COUNT=2 ORDER=12\r\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\r\nZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())\r\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\r\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "92567c91144b8809e879b9f56c696bb49b06184826e5f3bc7888ef3fe272cb50",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "native-02 emuera.log",
+        "text": "Now Loading...\r\nBEGIN ERROR_PE\r\nCONFIG LABEL=[CR]\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE PEBAD\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG PEBAD SLOT=1 COUNT=1 ORDER=1\r\nARG PEBAD SLOT=2 COUNT=2 ORDER=12\r\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\r\nZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())\r\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\r\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "92567c91144b8809e879b9f56c696bb49b06184826e5f3bc7888ef3fe272cb50",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "public-01 stdout",
+        "text": "Now Loading...\r\nBEGIN ERROR_PE\r\nCONFIG LABEL=[CR]\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nBEFORE PEBAD\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nARG PEBAD SLOT=1 COUNT=1 ORDER=1\r\nARG PEBAD SLOT=2 COUNT=2 ORDER=12\r\n",
+        "source_sha256": "f0b0788398ab9c3215d7d92fd0b3725ed703d44ea99ed2af346236d1836b2f7d",
+        "encoding": "cp932"
+      },
+      {
+        "label": "public-01 stderr",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\nERB/MAIN.ERB:13: E_ARGUMENT: MONEYSTR関数の第2引数の書式指定が間違っています\r\n  at @SYSTEM_TITLE ERB/MAIN.ERB:13\r\n",
+        "source_sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+        "encoding": "cp932"
+      }
+    ]
+  },
+  "MONEY_FORMAT_20261116_PMBAD": {
+    "reason_ja": "通貨単位CRを金額の前に置く設定。命令形式で値12345、書式Qの順に評価し、両者とも13行目で同じ書式エラーを報告した。3.0.0は E_ARGUMENT を付けて標準エラーへ出力。エラー後の戻り値・代入先・番兵値は未観測。",
+    "reason_en": "Currency CR as a prefix, command form. Both evaluated 12345 then Q and stopped at line 13 with the same format error. PyEmuera emitted E_ARGUMENT on stderr. Return value, destination and sentinels after the error were unobserved.",
+    "records": [
+      {
+        "label": "ERB/MAIN.ERB",
+        "text": "@SYSTEM_TITLE\r\n#DIMS ZZMFO\r\nPRINTL BEGIN ERROR_PM\r\nPRINTFORML CONFIG LABEL=[%MONEYLABEL%]\r\nOUTPUTLOG\r\nA=0\r\nB=0\r\nRESULT:0=777\r\nRESULTS:0 = SENTINEL\r\nZZMFO = OUT_SENTINEL\r\nPRINTL BEFORE PMBAD\r\nOUTPUTLOG\r\nMONEYSTR ZZMF0X1(),ZZMF0X2()\r\nPRINTFORML AFTER PMBAD R={RESULT:0} SK={RESULTS:0 == \"SENTINEL\"} OK={ZZMFO == \"OUT_SENTINEL\"} ON={STRLENSU(ZZMFO)} SN={STRLENSU(RESULTS:0)}\r\nPRINTFORML EVAL PMBAD COUNT={A} ORDER={B}\r\nPRINTFORML VALUE PMBAD OUT=[%ZZMFO%] STR=[%RESULTS:0%]\r\nOUTPUTLOG\r\nPRINTL DONE ERROR_PM\r\nOUTPUTLOG\r\nQUIT\r\n@ZZMF0X1\r\n#FUNCTION\r\nA += 1\r\nB = B*10+1\r\nPRINTFORML ARG PMBAD SLOT=1 COUNT={A} ORDER={B}\r\nRETURNF 12345\r\n@ZZMF0X2\r\n#FUNCTIONS\r\nA += 1\r\nB = B*10+2\r\nPRINTFORML ARG PMBAD SLOT=2 COUNT={A} ORDER={B}\r\nRETURNF \"Q\"\r\n",
+        "source_sha256": "2ee0b7a6a4916158b01893c2656b6982df2a89814fa55bfa800c041a47df5e69",
+        "encoding": "utf-8-sig"
+      },
+      {
+        "label": "csv/_Replace.csv",
+        "text": "お金の単位,CR\r\n単位の位置,前\r\n",
+        "source_sha256": "451adf990fa8f914cfc89e639413bd47de44b6b37d7aff55bb82ef35fdbb1508",
+        "encoding": "cp932"
+      },
+      {
+        "label": "emuera.config",
+        "text": "大文字小文字の違いを無視する:YES\r\n_Rename.csvを利用する:NO\r\n_Replace.csvを利用する:YES\r\nマウスを使用する:YES\r\nメニューを使用する:YES\r\nデバッグコマンドを使用する:NO\r\n多重起動を許可する:YES\r\nオートセーブを行なう:YES\r\nキーボードマクロを使用する:YES\r\nウィンドウの高さを可変にする:YES\r\n描画インターフェース:TEXTRENDERER\r\nウィンドウ幅:760\r\nウィンドウ高さ:480\r\nウィンドウ位置X:0\r\nウィンドウ位置Y:0\r\n起動時のウィンドウ位置を指定する:NO\r\n起動時にウィンドウを最大化する:NO\r\n履歴ログの行数:5000\r\nPRINTCを並べる数:3\r\nPRINTCの文字数:25\r\nフォント名:ＭＳ ゴシック\r\nフォントサイズ:18\r\n一行の高さ:19\r\n文字色:192,192,192\r\n背景色:0,0,0\r\n選択中文字色:255,255,0\r\n履歴文字色:192,192,192\r\nフレーム毎秒:5\r\n最大スキップフレーム数:3\r\nスクロール行数:1\r\n無限ループ警告までのミリ秒数:5000\r\n表示する最低警告レベル:1\r\nロード時にレポートを表示する:NO\r\nロード時に引数を解析する:NO\r\n呼び出されなかった関数を無視する:YES\r\n関数が見つからない警告の扱い:IGNORE\r\n関数が呼び出されなかった警告の扱い:IGNORE\r\nボタンの途中で行を折りかえさない:NO\r\nサブディレクトリを検索する:NO\r\n読み込み順をファイル名順にソートする:NO\r\n表示するセーブデータ数:20\r\neramaker互換性に関する警告を表示する:YES\r\nシステム関数の上書きを許可する:YES\r\nシステム関数が上書きされたとき警告を表示する:YES\r\n関連づけるテキストエディタ:notepad\r\nテキストエディタコマンドライン指定:USER_SETTING\r\nエディタに渡す行指定引数:\r\n同名の非イベント関数が複数定義されたとき警告する:NO\r\n解釈不可能な行があっても実行する:NO\r\nCALLNAMEが空文字列の時にNAMEを代入する:NO\r\nセーブデータをsavフォルダ内に作成する:NO\r\n擬似変数RANDの仕様をeramakerに合わせる:NO\r\n関数・属性については大文字小文字を無視しない:NO\r\n全角スペースをホワイトスペースに含める:YES\r\nセーブデータをUTF-8で保存する:NO\r\nver1739以前の非ボタン折り返しを再現する:NO\r\n内部で使用する東アジア言語:JAPANESE\r\nONEINPUT系命令でマウスによる2文字以上の入力を許可する:NO\r\nイベント関数のCALLを許可する:NO\r\nSPキャラを使用する:NO\r\nセーブデータをバイナリ形式で保存する:NO\r\nユーザー関数の全ての引数の省略を許可する:NO\r\nユーザー関数の引数に自動的にTOSTRを補完する:NO\r\nFORM中の三連記号を展開しない:NO\r\nTIMESの計算をeramakerにあわせる:NO\r\nキャラクタ変数の引数を補完しない:NO\r\n文字列変数の代入に文字列式を強制する:NO\r\n",
+        "source_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "encoding": "cp932"
+      },
+      {
+        "label": "native-01 emuera.log",
+        "text": "Now Loading...\r\nBEGIN ERROR_PM\r\nCONFIG LABEL=[CR]\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE PMBAD\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG PMBAD SLOT=1 COUNT=1 ORDER=1\r\nARG PMBAD SLOT=2 COUNT=2 ORDER=12\r\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\r\nMONEYSTR ZZMF0X1(),ZZMF0X2()\r\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\r\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "78e4fdbce4b34661f3066895945d79f1abb35fbb53d069ab4e8bbe61e607daba",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "native-02 emuera.log",
+        "text": "Now Loading...\r\nBEGIN ERROR_PM\r\nCONFIG LABEL=[CR]\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE PMBAD\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG PMBAD SLOT=1 COUNT=1 ORDER=1\r\nARG PMBAD SLOT=2 COUNT=2 ORDER=12\r\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\r\nMONEYSTR ZZMF0X1(),ZZMF0X2()\r\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\r\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "78e4fdbce4b34661f3066895945d79f1abb35fbb53d069ab4e8bbe61e607daba",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "public-01 stdout",
+        "text": "Now Loading...\r\nBEGIN ERROR_PM\r\nCONFIG LABEL=[CR]\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nBEFORE PMBAD\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nARG PMBAD SLOT=1 COUNT=1 ORDER=1\r\nARG PMBAD SLOT=2 COUNT=2 ORDER=12\r\n",
+        "source_sha256": "fdab1b0ba4acea1231252a7ceb58e9d90485dc029580546e6cd0aaecbd8ab597",
+        "encoding": "cp932"
+      },
+      {
+        "label": "public-01 stderr",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\nERB/MAIN.ERB:13: E_ARGUMENT: MONEYSTR関数の第2引数の書式指定が間違っています\r\n  at @SYSTEM_TITLE ERB/MAIN.ERB:13\r\n",
+        "source_sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+        "encoding": "cp932"
+      }
+    ]
+  },
+  "MONEY_FORMAT_20261116_SEBAD": {
+    "reason_ja": "通貨単位CRを金額の後に置く設定。式形式で値12345、書式Qの順に評価し、両者とも13行目で同じ書式エラーを報告した。3.0.0は E_ARGUMENT を付けて標準エラーへ出力。エラー後の戻り値・代入先・番兵値は未観測。",
+    "reason_en": "Currency CR as a suffix, expression form. Both evaluated 12345 then Q and stopped at line 13 with the same format error. PyEmuera emitted E_ARGUMENT on stderr. Return value, destination and sentinels after the error were unobserved.",
+    "records": [
+      {
+        "label": "ERB/MAIN.ERB",
+        "text": "@SYSTEM_TITLE\r\n#DIMS ZZMFO\r\nPRINTL BEGIN ERROR_SE\r\nPRINTFORML CONFIG LABEL=[%MONEYLABEL%]\r\nOUTPUTLOG\r\nA=0\r\nB=0\r\nRESULT:0=777\r\nRESULTS:0 = SENTINEL\r\nZZMFO = OUT_SENTINEL\r\nPRINTL BEFORE SEBAD\r\nOUTPUTLOG\r\nZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())\r\nPRINTFORML AFTER SEBAD R={RESULT:0} SK={RESULTS:0 == \"SENTINEL\"} OK={ZZMFO == \"OUT_SENTINEL\"} ON={STRLENSU(ZZMFO)} SN={STRLENSU(RESULTS:0)}\r\nPRINTFORML EVAL SEBAD COUNT={A} ORDER={B}\r\nPRINTFORML VALUE SEBAD OUT=[%ZZMFO%] STR=[%RESULTS:0%]\r\nOUTPUTLOG\r\nPRINTL DONE ERROR_SE\r\nOUTPUTLOG\r\nQUIT\r\n@ZZMF0X1\r\n#FUNCTION\r\nA += 1\r\nB = B*10+1\r\nPRINTFORML ARG SEBAD SLOT=1 COUNT={A} ORDER={B}\r\nRETURNF 12345\r\n@ZZMF0X2\r\n#FUNCTIONS\r\nA += 1\r\nB = B*10+2\r\nPRINTFORML ARG SEBAD SLOT=2 COUNT={A} ORDER={B}\r\nRETURNF \"Q\"\r\n",
+        "source_sha256": "2890b2f9e31428a28012e225458d2f4fe6471ae69262fef2f8d2fe1cb83c3734",
+        "encoding": "utf-8-sig"
+      },
+      {
+        "label": "csv/_Replace.csv",
+        "text": "お金の単位,CR\r\n単位の位置,後\r\n",
+        "source_sha256": "201c0b2f88da9a4ea63cedc57067423550b42f6266ed42099af90316b547e2a9",
+        "encoding": "cp932"
+      },
+      {
+        "label": "emuera.config",
+        "text": "大文字小文字の違いを無視する:YES\r\n_Rename.csvを利用する:NO\r\n_Replace.csvを利用する:YES\r\nマウスを使用する:YES\r\nメニューを使用する:YES\r\nデバッグコマンドを使用する:NO\r\n多重起動を許可する:YES\r\nオートセーブを行なう:YES\r\nキーボードマクロを使用する:YES\r\nウィンドウの高さを可変にする:YES\r\n描画インターフェース:TEXTRENDERER\r\nウィンドウ幅:760\r\nウィンドウ高さ:480\r\nウィンドウ位置X:0\r\nウィンドウ位置Y:0\r\n起動時のウィンドウ位置を指定する:NO\r\n起動時にウィンドウを最大化する:NO\r\n履歴ログの行数:5000\r\nPRINTCを並べる数:3\r\nPRINTCの文字数:25\r\nフォント名:ＭＳ ゴシック\r\nフォントサイズ:18\r\n一行の高さ:19\r\n文字色:192,192,192\r\n背景色:0,0,0\r\n選択中文字色:255,255,0\r\n履歴文字色:192,192,192\r\nフレーム毎秒:5\r\n最大スキップフレーム数:3\r\nスクロール行数:1\r\n無限ループ警告までのミリ秒数:5000\r\n表示する最低警告レベル:1\r\nロード時にレポートを表示する:NO\r\nロード時に引数を解析する:NO\r\n呼び出されなかった関数を無視する:YES\r\n関数が見つからない警告の扱い:IGNORE\r\n関数が呼び出されなかった警告の扱い:IGNORE\r\nボタンの途中で行を折りかえさない:NO\r\nサブディレクトリを検索する:NO\r\n読み込み順をファイル名順にソートする:NO\r\n表示するセーブデータ数:20\r\neramaker互換性に関する警告を表示する:YES\r\nシステム関数の上書きを許可する:YES\r\nシステム関数が上書きされたとき警告を表示する:YES\r\n関連づけるテキストエディタ:notepad\r\nテキストエディタコマンドライン指定:USER_SETTING\r\nエディタに渡す行指定引数:\r\n同名の非イベント関数が複数定義されたとき警告する:NO\r\n解釈不可能な行があっても実行する:NO\r\nCALLNAMEが空文字列の時にNAMEを代入する:NO\r\nセーブデータをsavフォルダ内に作成する:NO\r\n擬似変数RANDの仕様をeramakerに合わせる:NO\r\n関数・属性については大文字小文字を無視しない:NO\r\n全角スペースをホワイトスペースに含める:YES\r\nセーブデータをUTF-8で保存する:NO\r\nver1739以前の非ボタン折り返しを再現する:NO\r\n内部で使用する東アジア言語:JAPANESE\r\nONEINPUT系命令でマウスによる2文字以上の入力を許可する:NO\r\nイベント関数のCALLを許可する:NO\r\nSPキャラを使用する:NO\r\nセーブデータをバイナリ形式で保存する:NO\r\nユーザー関数の全ての引数の省略を許可する:NO\r\nユーザー関数の引数に自動的にTOSTRを補完する:NO\r\nFORM中の三連記号を展開しない:NO\r\nTIMESの計算をeramakerにあわせる:NO\r\nキャラクタ変数の引数を補完しない:NO\r\n文字列変数の代入に文字列式を強制する:NO\r\n",
+        "source_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "encoding": "cp932"
+      },
+      {
+        "label": "native-01 emuera.log",
+        "text": "Now Loading...\r\nBEGIN ERROR_SE\r\nCONFIG LABEL=[CR]\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE SEBAD\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG SEBAD SLOT=1 COUNT=1 ORDER=1\r\nARG SEBAD SLOT=2 COUNT=2 ORDER=12\r\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\r\nZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())\r\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\r\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "a21925d810e068b741cbb9f1bf27f9590d00390d6b20ccaf80cd44c1bdd1207f",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "native-02 emuera.log",
+        "text": "Now Loading...\r\nBEGIN ERROR_SE\r\nCONFIG LABEL=[CR]\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE SEBAD\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG SEBAD SLOT=1 COUNT=1 ORDER=1\r\nARG SEBAD SLOT=2 COUNT=2 ORDER=12\r\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\r\nZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())\r\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\r\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "a21925d810e068b741cbb9f1bf27f9590d00390d6b20ccaf80cd44c1bdd1207f",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "public-01 stdout",
+        "text": "Now Loading...\r\nBEGIN ERROR_SE\r\nCONFIG LABEL=[CR]\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nBEFORE SEBAD\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nARG SEBAD SLOT=1 COUNT=1 ORDER=1\r\nARG SEBAD SLOT=2 COUNT=2 ORDER=12\r\n",
+        "source_sha256": "b185ee30b5d8842742baf19490862f528da152644ca66e3cb7b6b4043f5bd186",
+        "encoding": "cp932"
+      },
+      {
+        "label": "public-01 stderr",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\nERB/MAIN.ERB:13: E_ARGUMENT: MONEYSTR関数の第2引数の書式指定が間違っています\r\n  at @SYSTEM_TITLE ERB/MAIN.ERB:13\r\n",
+        "source_sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+        "encoding": "cp932"
+      }
+    ]
+  },
+  "MONEY_FORMAT_20261116_SMBAD": {
+    "reason_ja": "通貨単位CRを金額の後に置く設定。命令形式で値12345、書式Qの順に評価し、両者とも13行目で同じ書式エラーを報告した。3.0.0は E_ARGUMENT を付けて標準エラーへ出力。エラー後の戻り値・代入先・番兵値は未観測。",
+    "reason_en": "Currency CR as a suffix, command form. Both evaluated 12345 then Q and stopped at line 13 with the same format error. PyEmuera emitted E_ARGUMENT on stderr. Return value, destination and sentinels after the error were unobserved.",
+    "records": [
+      {
+        "label": "ERB/MAIN.ERB",
+        "text": "@SYSTEM_TITLE\r\n#DIMS ZZMFO\r\nPRINTL BEGIN ERROR_SM\r\nPRINTFORML CONFIG LABEL=[%MONEYLABEL%]\r\nOUTPUTLOG\r\nA=0\r\nB=0\r\nRESULT:0=777\r\nRESULTS:0 = SENTINEL\r\nZZMFO = OUT_SENTINEL\r\nPRINTL BEFORE SMBAD\r\nOUTPUTLOG\r\nMONEYSTR ZZMF0X1(),ZZMF0X2()\r\nPRINTFORML AFTER SMBAD R={RESULT:0} SK={RESULTS:0 == \"SENTINEL\"} OK={ZZMFO == \"OUT_SENTINEL\"} ON={STRLENSU(ZZMFO)} SN={STRLENSU(RESULTS:0)}\r\nPRINTFORML EVAL SMBAD COUNT={A} ORDER={B}\r\nPRINTFORML VALUE SMBAD OUT=[%ZZMFO%] STR=[%RESULTS:0%]\r\nOUTPUTLOG\r\nPRINTL DONE ERROR_SM\r\nOUTPUTLOG\r\nQUIT\r\n@ZZMF0X1\r\n#FUNCTION\r\nA += 1\r\nB = B*10+1\r\nPRINTFORML ARG SMBAD SLOT=1 COUNT={A} ORDER={B}\r\nRETURNF 12345\r\n@ZZMF0X2\r\n#FUNCTIONS\r\nA += 1\r\nB = B*10+2\r\nPRINTFORML ARG SMBAD SLOT=2 COUNT={A} ORDER={B}\r\nRETURNF \"Q\"\r\n",
+        "source_sha256": "df0607f981edb5c8166b56c5077c0265389465366ba5b44cd548909fb96ea42d",
+        "encoding": "utf-8-sig"
+      },
+      {
+        "label": "csv/_Replace.csv",
+        "text": "お金の単位,CR\r\n単位の位置,後\r\n",
+        "source_sha256": "201c0b2f88da9a4ea63cedc57067423550b42f6266ed42099af90316b547e2a9",
+        "encoding": "cp932"
+      },
+      {
+        "label": "emuera.config",
+        "text": "大文字小文字の違いを無視する:YES\r\n_Rename.csvを利用する:NO\r\n_Replace.csvを利用する:YES\r\nマウスを使用する:YES\r\nメニューを使用する:YES\r\nデバッグコマンドを使用する:NO\r\n多重起動を許可する:YES\r\nオートセーブを行なう:YES\r\nキーボードマクロを使用する:YES\r\nウィンドウの高さを可変にする:YES\r\n描画インターフェース:TEXTRENDERER\r\nウィンドウ幅:760\r\nウィンドウ高さ:480\r\nウィンドウ位置X:0\r\nウィンドウ位置Y:0\r\n起動時のウィンドウ位置を指定する:NO\r\n起動時にウィンドウを最大化する:NO\r\n履歴ログの行数:5000\r\nPRINTCを並べる数:3\r\nPRINTCの文字数:25\r\nフォント名:ＭＳ ゴシック\r\nフォントサイズ:18\r\n一行の高さ:19\r\n文字色:192,192,192\r\n背景色:0,0,0\r\n選択中文字色:255,255,0\r\n履歴文字色:192,192,192\r\nフレーム毎秒:5\r\n最大スキップフレーム数:3\r\nスクロール行数:1\r\n無限ループ警告までのミリ秒数:5000\r\n表示する最低警告レベル:1\r\nロード時にレポートを表示する:NO\r\nロード時に引数を解析する:NO\r\n呼び出されなかった関数を無視する:YES\r\n関数が見つからない警告の扱い:IGNORE\r\n関数が呼び出されなかった警告の扱い:IGNORE\r\nボタンの途中で行を折りかえさない:NO\r\nサブディレクトリを検索する:NO\r\n読み込み順をファイル名順にソートする:NO\r\n表示するセーブデータ数:20\r\neramaker互換性に関する警告を表示する:YES\r\nシステム関数の上書きを許可する:YES\r\nシステム関数が上書きされたとき警告を表示する:YES\r\n関連づけるテキストエディタ:notepad\r\nテキストエディタコマンドライン指定:USER_SETTING\r\nエディタに渡す行指定引数:\r\n同名の非イベント関数が複数定義されたとき警告する:NO\r\n解釈不可能な行があっても実行する:NO\r\nCALLNAMEが空文字列の時にNAMEを代入する:NO\r\nセーブデータをsavフォルダ内に作成する:NO\r\n擬似変数RANDの仕様をeramakerに合わせる:NO\r\n関数・属性については大文字小文字を無視しない:NO\r\n全角スペースをホワイトスペースに含める:YES\r\nセーブデータをUTF-8で保存する:NO\r\nver1739以前の非ボタン折り返しを再現する:NO\r\n内部で使用する東アジア言語:JAPANESE\r\nONEINPUT系命令でマウスによる2文字以上の入力を許可する:NO\r\nイベント関数のCALLを許可する:NO\r\nSPキャラを使用する:NO\r\nセーブデータをバイナリ形式で保存する:NO\r\nユーザー関数の全ての引数の省略を許可する:NO\r\nユーザー関数の引数に自動的にTOSTRを補完する:NO\r\nFORM中の三連記号を展開しない:NO\r\nTIMESの計算をeramakerにあわせる:NO\r\nキャラクタ変数の引数を補完しない:NO\r\n文字列変数の代入に文字列式を強制する:NO\r\n",
+        "source_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "encoding": "cp932"
+      },
+      {
+        "label": "native-01 emuera.log",
+        "text": "Now Loading...\r\nBEGIN ERROR_SM\r\nCONFIG LABEL=[CR]\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE SMBAD\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG SMBAD SLOT=1 COUNT=1 ORDER=1\r\nARG SMBAD SLOT=2 COUNT=2 ORDER=12\r\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\r\nMONEYSTR ZZMF0X1(),ZZMF0X2()\r\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\r\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "7ef772904931931f98c85ee80ef08d506b41d619179306b8346bb4e2bad9449c",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "native-02 emuera.log",
+        "text": "Now Loading...\r\nBEGIN ERROR_SM\r\nCONFIG LABEL=[CR]\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE SMBAD\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG SMBAD SLOT=1 COUNT=1 ORDER=1\r\nARG SMBAD SLOT=2 COUNT=2 ORDER=12\r\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\r\nMONEYSTR ZZMF0X1(),ZZMF0X2()\r\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\r\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "7ef772904931931f98c85ee80ef08d506b41d619179306b8346bb4e2bad9449c",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "public-01 stdout",
+        "text": "Now Loading...\r\nBEGIN ERROR_SM\r\nCONFIG LABEL=[CR]\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nBEFORE SMBAD\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nARG SMBAD SLOT=1 COUNT=1 ORDER=1\r\nARG SMBAD SLOT=2 COUNT=2 ORDER=12\r\n",
+        "source_sha256": "ee8298d3ce60d552ae1ab58f22b9d1290c9f53368274b21ce5da8628f2141456",
+        "encoding": "cp932"
+      },
+      {
+        "label": "public-01 stderr",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\nERB/MAIN.ERB:13: E_ARGUMENT: MONEYSTR関数の第2引数の書式指定が間違っています\r\n  at @SYSTEM_TITLE ERB/MAIN.ERB:13\r\n",
+        "source_sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+        "encoding": "cp932"
+      }
+    ]
+  }
+}

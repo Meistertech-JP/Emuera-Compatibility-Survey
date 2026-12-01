@@ -1,0 +1,125 @@
+{
+  "case_id": "NOSKIPC01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "inputs": {
+      "ERB/NOSKIPC01.ERB": {
+        "path": "evidence/noskip-loadvar-original-historical/inputs/76706a5c5e4e183c5ecc994d11526c381bda4da4334a2e2e65a5cc45f1ef65e0/NOSKIPC01.ERB",
+        "sha256": "76706a5c5e4e183c5ecc994d11526c381bda4da4334a2e2e65a5cc45f1ef65e0"
+      },
+      "emuera.config": {
+        "path": "evidence/noskip-loadvar-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/noskip-loadvar-original-historical/NOSKIPC01/native.log",
+        "sha256": "f7705197f8d2e868fc5d3c60281af8925cf5faed6b449f43db64d170f1bbe194",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/noskip-loadvar-original-historical/NOSKIPC01/stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "utf-8"
+      },
+      "stderr.bin": {
+        "path": "evidence/noskip-loadvar-original-historical/NOSKIPC01/stderr.bin",
+        "sha256": "e8c239fbe35f0d335be35ece1a1775b50dc3e5d8984fd1214d2ec3ce6322e93e",
+        "encoding": "utf-8"
+      }
+    },
+    "cli_input_names": [
+      "ERB/NOSKIPC01.ERB"
+    ],
+    "options": [
+      ".",
+      "--layout",
+      "raw",
+      "--encoding",
+      "auto"
+    ],
+    "stdin_hex": "",
+    "native_lines": [
+      "Now Loading...",
+      "警告Lv2:NOSKIPC01.ERB:9行目:NOSKIPに対応するENDNOSKIPが見つかりません",
+      "NOSKIP",
+      "BEFORE",
+      "NOSKIPC01.ERBの9行目でエラーが発生しました:Emuera1824+v24",
+      "NOSKIP",
+      "エラー内容：NOSKIPに対応するENDNOSKIPが見つかりません",
+      "現在の関数：@UNUSED_BAD（NOSKIPC01.ERBの8行目）",
+      "関数呼び出しスタック：",
+      "↑NOSKIPC01.ERBの3行目（関数@SYSTEM_TITLE内）"
+    ],
+    "native_diagnostic": {
+      "line": "9",
+      "body": "NOSKIPに対応するENDNOSKIPが見つかりません"
+    },
+    "scope": "Saved Native warning plus BEFORE and subsequent runtime stop in the called function. Comparison preserves the later fault boundary; warning wrapper and Native natural exit are outside scope.",
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:58:07.960704+00:00",
+        "finished_utc": "2026-11-28T21:58:08.228662+00:00",
+        "exit_code": 1,
+        "observed_rows": [
+          "Now Loading..."
+        ],
+        "diagnostic": {
+          "file": "ERB/NOSKIPC01.ERB",
+          "line": "9",
+          "code": "E_SYNTAX",
+          "body": "NOSKIP without ENDNOSKIP"
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e8c239fbe35f0d335be35ece1a1775b50dc3e5d8984fd1214d2ec3ce6322e93e.bin",
+            "sha256": "e8c239fbe35f0d335be35ece1a1775b50dc3e5d8984fd1214d2ec3ce6322e93e",
+            "size": 57
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:58:08.229663+00:00",
+        "finished_utc": "2026-11-28T21:58:08.644671+00:00",
+        "exit_code": 1,
+        "observed_rows": [
+          "Now Loading...",
+          "警告Lv2:NOSKIPC01.ERB:9行目:NOSKIPに対応するENDNOSKIPが見つかりません",
+          "NOSKIP",
+          "BEFORE"
+        ],
+        "diagnostic": {
+          "file": "ERB/NOSKIPC01.ERB",
+          "line": "9",
+          "code": "E_SYNTAX",
+          "body": "NOSKIPに対応するENDNOSKIPが見つかりません"
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d792e73cd67159f637d3936fb52c28c134a7b6a9c0f49682c86e4d190b7da307.bin",
+            "sha256": "d792e73cd67159f637d3936fb52c28c134a7b6a9c0f49682c86e4d190b7da307",
+            "size": 103
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/efcc0c66050cfeb314eb2be26739d35ba1f7ca2e29eb9c85cc7a3f402251b914.bin",
+            "sha256": "efcc0c66050cfeb314eb2be26739d35ba1f7ca2e29eb9c85cc7a3f402251b914",
+            "size": 152
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

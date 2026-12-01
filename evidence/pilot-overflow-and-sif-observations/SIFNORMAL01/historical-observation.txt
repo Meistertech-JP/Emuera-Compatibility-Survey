@@ -1,0 +1,5 @@
+Both display A=3 and DONE before input wait/EOF; scoped visible output agrees. Native remains at INPUT; PyEmuera returns E_INPUT_EOF because no input was supplied.
+
+ERBは `A=0; SIF 1; A=A+3; PRINTFORML A={A}; PRINTL DONE; INPUT`。入力前の画面を比較し、両者とも `A=3` と `DONE` を表示した。PyEmuera標準出力にも `A=3`・`DONE` が記録された。これは通常命令1行を実行するこの条件の視覚・出力一致であり、画面のバイト一致を意味しない。
+
+One true-condition ordinary assignment only. Display is not byte equality; termination at INPUT differs by harness. False condition, structure following SIF, errors, and broader SIF compatibility remain unverified.

@@ -1,0 +1,394 @@
+{
+  "scope": "第3引数の関数内で読み戻しを追加。計測後も元のBARSTRエラーまで進みます。この観測で扱うのは停止前にERBから得られる値です。元ケースの判定はそのままです。\nThe derived fixture reads the display inside the third argument helper. Execution then reaches the original BARSTR error. Only pre-fault ERB observations are compared. The historical verdict is preserved.",
+  "base_survey_sha256": "cbd3189bba6d262a2943f57022a49770fb5c0210d1a27c8f417ca99e0c6c2d1d",
+  "cases": {
+    "BARHTML_GUARDS_20261116_B_MAX0_E": {
+      "historical_verdict": "different_scoped",
+      "preview": "第3引数の関数内で読み戻しを追加。計測後も元のBARSTRエラーまで進みます。この観測で扱うのは停止前にERBから得られる値です。元ケースの判定はそのままです。\nThe derived fixture reads the display inside the third argument helper. Execution then reaches the original BARSTR error. Only pre-fault ERB observations are compared. The historical verdict is preserved.\n\nEmuera1824+v24\nBAR121 LC=3 LEN=37 EQ=1 FIND=13 POP=0 PE=1 A=3 B=123\n\nPyEmuera 3.0.0\nBAR121 LC=3 LEN=37 EQ=1 FIND=13 POP=0 PE=1 A=3 B=123\n\nPyEmuera 3.1.0.dev1\nBAR121 LC=3 LEN=37 EQ=1 FIND=13 POP=0 PE=1 A=3 B=123",
+      "files": [
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_E/MAIN.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "5e8c38340a220d6d0e39b5e00c6ff58a2f2094f2e0cdbc3dd15ad7a9d0b31d13",
+          "size": 1370
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_E/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_E/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "a1cd70410e43baab9f2fbe22f4ff7a168b9975ac04fa7c931761a9c5b6ae1eef",
+          "size": 894
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_E/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e31d1565cfd158f55de1ef993cdcd705edbbf24e4c6af61178070795a4a6bcf2",
+          "size": 225
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_E/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "87b2386a9b69d6ddfc60c93f1030a886c82ff4427431d93629b4d1bfeb8646a3",
+          "size": 361
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_E/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "e31d1565cfd158f55de1ef993cdcd705edbbf24e4c6af61178070795a4a6bcf2",
+          "size": 225
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_E/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "87b2386a9b69d6ddfc60c93f1030a886c82ff4427431d93629b4d1bfeb8646a3",
+          "size": 361
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 37,
+            "equals": 1,
+            "search_index": 13,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123
+          },
+          "after_target_marker_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 37,
+            "equals": 1,
+            "search_index": 13,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123
+          },
+          "after_target_marker_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 37,
+            "equals": 1,
+            "search_index": 13,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123
+          },
+          "after_target_marker_reached": false
+        }
+      },
+      "original_fixture_sha256": "9316052e98d770c7ea9db4b0319a6cd8a16b7909f949695568728c5521911475",
+      "target_line": 13
+    },
+    "BARHTML_GUARDS_20261116_B_LENNEG_E": {
+      "historical_verdict": "different_scoped",
+      "preview": "第3引数の関数内で読み戻しを追加。計測後も元のBARSTRエラーまで進みます。この観測で扱うのは停止前にERBから得られる値です。元ケースの判定はそのままです。\nThe derived fixture reads the display inside the third argument helper. Execution then reaches the original BARSTR error. Only pre-fault ERB observations are compared. The historical verdict is preserved.\n\nEmuera1824+v24\nBAR121 LC=3 LEN=39 EQ=1 FIND=15 POP=0 PE=1 A=3 B=123\n\nPyEmuera 3.0.0\nBAR121 LC=3 LEN=39 EQ=1 FIND=15 POP=0 PE=1 A=3 B=123\n\nPyEmuera 3.1.0.dev1\nBAR121 LC=3 LEN=39 EQ=1 FIND=15 POP=0 PE=1 A=3 B=123",
+      "files": [
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_E/MAIN.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "395c64699a2964cc77bbf32721576357bf9055efbc5637af5c2818e8645c284e",
+          "size": 1391
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_E/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_E/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "592d86b799897243ab953c989f97e9b05b64646c360460de34688ca5901b6b25",
+          "size": 912
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_E/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "72d13b987621372addfcb3fd7f9e496edc2ad24e3bcfd3d7f027edffe4a7aaf8",
+          "size": 222
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_E/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "33279764127e062933e9cfcbf0954385bb944909a2728d0f9bfe5e3752b006c5",
+          "size": 371
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_E/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "72d13b987621372addfcb3fd7f9e496edc2ad24e3bcfd3d7f027edffe4a7aaf8",
+          "size": 222
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_E/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "33279764127e062933e9cfcbf0954385bb944909a2728d0f9bfe5e3752b006c5",
+          "size": 371
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 39,
+            "equals": 1,
+            "search_index": 15,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123
+          },
+          "after_target_marker_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 39,
+            "equals": 1,
+            "search_index": 15,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123
+          },
+          "after_target_marker_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 39,
+            "equals": 1,
+            "search_index": 15,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123
+          },
+          "after_target_marker_reached": false
+        }
+      },
+      "original_fixture_sha256": "11387389456c5355b8f19642b0c4edfe31bc76df515efb6d2f9e6353b89d1c85",
+      "target_line": 13
+    },
+    "BARHTML_GUARDS_20261116_B_MAX0_M": {
+      "historical_verdict": "different_scoped",
+      "preview": "第3引数の関数内で読み戻しを追加。計測後も元のBARSTRエラーまで進みます。この観測で扱うのは停止前にERBから得られる値です。元ケースの判定はそのままです。\nThe derived fixture reads the display inside the third argument helper. Execution then reaches the original BARSTR error. Only pre-fault ERB observations are compared. The historical verdict is preserved.\n\nEmuera1824+v24\nBAR121 LC=3 LEN=37 EQ=1 FIND=13 POP=0 PE=1 A=3 B=123\n\nPyEmuera 3.0.0\nBAR121 LC=3 LEN=37 EQ=1 FIND=13 POP=0 PE=1 A=3 B=123\n\nPyEmuera 3.1.0.dev1\nBAR121 LC=3 LEN=37 EQ=1 FIND=13 POP=0 PE=1 A=3 B=123",
+      "files": [
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_M/MAIN.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "af969d593d300a4248c23164f3028ff2e79d9408a59abb65eb67457c2f193bb7",
+          "size": 1358
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_M/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_M/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "24a481bc4e3af349f5e8ea08a1a6e05db26ff9dc110b3f5eb977c246b969fb93",
+          "size": 870
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_M/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "e31d1565cfd158f55de1ef993cdcd705edbbf24e4c6af61178070795a4a6bcf2",
+          "size": 225
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_M/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "f697da5da0b5f8bac37f1a0c10dcc609f48b1c2ed89c3f15947604a10244108b",
+          "size": 361
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_M/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "e31d1565cfd158f55de1ef993cdcd705edbbf24e4c6af61178070795a4a6bcf2",
+          "size": 225
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_MAX0_M/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "f697da5da0b5f8bac37f1a0c10dcc609f48b1c2ed89c3f15947604a10244108b",
+          "size": 361
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 37,
+            "equals": 1,
+            "search_index": 13,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123
+          },
+          "after_target_marker_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 37,
+            "equals": 1,
+            "search_index": 13,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123
+          },
+          "after_target_marker_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 37,
+            "equals": 1,
+            "search_index": 13,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123
+          },
+          "after_target_marker_reached": false
+        }
+      },
+      "original_fixture_sha256": "4342746e4e58fa2b7fa3c9765cc88ef61e1f9a3c8efefcaeab3512c60446e678",
+      "target_line": 13
+    },
+    "BARHTML_GUARDS_20261116_B_LENNEG_M": {
+      "historical_verdict": "different_scoped",
+      "preview": "第3引数の関数内で読み戻しを追加。計測後も元のBARSTRエラーまで進みます。この観測で扱うのは停止前にERBから得られる値です。元ケースの判定はそのままです。\nThe derived fixture reads the display inside the third argument helper. Execution then reaches the original BARSTR error. Only pre-fault ERB observations are compared. The historical verdict is preserved.\n\nEmuera1824+v24\nBAR121 LC=3 LEN=39 EQ=1 FIND=15 POP=0 PE=1 A=3 B=123\n\nPyEmuera 3.0.0\nBAR121 LC=3 LEN=39 EQ=1 FIND=15 POP=0 PE=1 A=3 B=123\n\nPyEmuera 3.1.0.dev1\nBAR121 LC=3 LEN=39 EQ=1 FIND=15 POP=0 PE=1 A=3 B=123",
+      "files": [
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_M/MAIN.ERB",
+          "label": "計測用ERB / Derived ERB",
+          "sha256": "dbdfb1d711a19fc746c2ff9fea3347374a23b925634b4bf8bd4465a2dbca4579",
+          "size": 1379
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_M/emuera.config",
+          "label": "Emuera configuration",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_M/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "af4b01ab9871d91a7af36242d784bee92e2b48d70402111eb60254eaa0d25803",
+          "size": 888
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_M/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "72d13b987621372addfcb3fd7f9e496edc2ad24e3bcfd3d7f027edffe4a7aaf8",
+          "size": 222
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_M/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "874787d7c47cacb3ac08ee1d44dc826174436d93033cf30150cc61e087c16de3",
+          "size": 371
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_M/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "72d13b987621372addfcb3fd7f9e496edc2ad24e3bcfd3d7f027edffe4a7aaf8",
+          "size": 222
+        },
+        {
+          "path": "evidence/barstr-prefault/BARHTML_GUARDS_20261116_B_LENNEG_M/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "874787d7c47cacb3ac08ee1d44dc826174436d93033cf30150cc61e087c16de3",
+          "size": 371
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "natural_exit_code": null,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 39,
+            "equals": 1,
+            "search_index": 15,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123
+          },
+          "after_target_marker_reached": false
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 39,
+            "equals": 1,
+            "search_index": 15,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123
+          },
+          "after_target_marker_reached": false
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 39,
+            "equals": 1,
+            "search_index": 15,
+            "pop_length": 0,
+            "pop_is_empty": 1,
+            "argument_count": 3,
+            "argument_order": 123
+          },
+          "after_target_marker_reached": false
+        }
+      },
+      "original_fixture_sha256": "5aee882245dc7132d7739d38588359d58baf9d8848afcdff6e3788bf866c9cf1",
+      "target_line": 13
+    }
+  }
+}

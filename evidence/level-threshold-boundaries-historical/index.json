@@ -1,0 +1,517 @@
+{
+  "schema": "exact-level-threshold-boundaries-v1",
+  "cases": {
+    "LEVEL_BOUNDARY_GETPALAMLV_NEGATIVE_20261115": {
+      "historical_verdict": "different_scoped",
+      "inputs": [
+        {
+          "file": "GETPALAMLV_NEGATIVE/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "6ab4795cf366d49bb5ac7d3f7d43654b620cb21abc308f9ef0fdbbe5ae910a96",
+          "role": "exact archived ERB fixture"
+        },
+        {
+          "file": "GETPALAMLV_NEGATIVE/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact archived configuration"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "GETPALAMLV_NEGATIVE/native-01/emuera.log",
+            "sha256": "8395b33a1d90e6306d35696ae3c0a8ab782d52f32f9cd19996dee75b022bd79c",
+            "role": "historical engine log"
+          },
+          {
+            "file": "GETPALAMLV_NEGATIVE/native-02/emuera.log",
+            "sha256": "8395b33a1d90e6306d35696ae3c0a8ab782d52f32f9cd19996dee75b022bd79c",
+            "role": "historical engine log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "GETPALAMLV_NEGATIVE/public-01/emuera.log",
+            "sha256": "5528abb86c2a7609a9f187b685f5aa59131e16b68e5698e32a7f77c11d11d763",
+            "role": "historical engine log"
+          },
+          {
+            "file": "GETPALAMLV_NEGATIVE/public-01/stdout.bin",
+            "sha256": "8ef0cf3c8ae1e10a23c2f3b46fb4c1a200bde9aa59a60cc11199740cffb2f972",
+            "role": "archived PyEmuera 3.0.0 stdout"
+          },
+          {
+            "file": "GETPALAMLV_NEGATIVE/public-01/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "role": "archived PyEmuera 3.0.0 stderr"
+          }
+        ]
+      },
+      "comparison_source_sha256": "d907a6db312f63ca9628a06027bbc1a57e834d094e767023f5b2ce062c6350c6",
+      "function": "GETPALAMLV",
+      "maxlevel_expression": "-1",
+      "historical_finding": "Native returns -1; public returns 0; all helpers count2/order12, AFTER and DONE reached.",
+      "runs": {
+        "native-01": {
+          "table_size": 1000,
+          "maxlevel_realized": -1,
+          "value": 9223372036854775807,
+          "post_target_marker_reached": true,
+          "done_reached": true,
+          "helper_count_order_observed": true,
+          "return_observed": -1,
+          "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "public_pyz_sha256_before_after": null,
+          "natural_exit_observed": false,
+          "native_fatal_target_reached": false,
+          "fatal_diagnostic_raw_lines": [],
+          "runtime_receipt_sha256": "9163e2a747817e83c13a98571a88821cea1b3926bce9b2e6e687115fa1b255ff",
+          "engine_exit_code": null,
+          "readback_sha256": "83d8cb2d04f0e4734f2ca146e1de7e794bc9c8dcfa6f1793c2495d184e7e31fa"
+        },
+        "native-02": {
+          "table_size": 1000,
+          "maxlevel_realized": -1,
+          "value": 9223372036854775807,
+          "post_target_marker_reached": true,
+          "done_reached": true,
+          "helper_count_order_observed": true,
+          "return_observed": -1,
+          "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "public_pyz_sha256_before_after": null,
+          "natural_exit_observed": false,
+          "native_fatal_target_reached": false,
+          "fatal_diagnostic_raw_lines": [],
+          "runtime_receipt_sha256": "3cff47892debb0c684fed089faaa02b1e807658e51b90139de2a94c454ddeec4",
+          "engine_exit_code": null,
+          "readback_sha256": "5ceb26642e634a8e7b8e9de40d55e8a39fce36acfd854bf25d76dc370fc42b98"
+        },
+        "public-01": {
+          "table_size": 1000,
+          "maxlevel_realized": -1,
+          "value": 9223372036854775807,
+          "post_target_marker_reached": true,
+          "done_reached": true,
+          "helper_count_order_observed": true,
+          "return_observed": 0,
+          "native_exe_sha256": null,
+          "public_pyz_sha256_before_after": [
+            "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+            "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+          ],
+          "natural_exit_observed": true,
+          "native_fatal_target_reached": false,
+          "fatal_diagnostic_raw_lines": [],
+          "runtime_receipt_sha256": "c14556fcd5d27dc9b0fce40ccdca0e2db3bc32c265c36894528f8dee1558a1e2",
+          "engine_exit_code": 0,
+          "readback_sha256": "b2471db89af2091bb35ac4143d6bdb65bac8d355c8b59bb2e0eeb4e74f187579"
+        }
+      },
+      "accepted_3_1_replay": {
+        "artifact_sha256": "2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c",
+        "manifest_sha256": "4b0d8798275278530b292448bef5f73a90230801adc4846d05fce188763add96",
+        "test_run_sha256": "af355941b30b50209e27eac14e399fb49229a39e7183175c0f531c62d420a76c",
+        "test": "test_survey_level_thresholds.LevelThresholds.test_original_expressions_and_commands",
+        "outcome": "passed",
+        "current_exit": 0,
+        "native_stop_line": null
+      }
+    },
+    "LEVEL_BOUNDARY_GETPALAMLV_SIZEPLUS1_20261115": {
+      "historical_verdict": "different_scoped",
+      "inputs": [
+        {
+          "file": "GETPALAMLV_SIZEPLUS1/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "187d04ea670ac971698eae3d961d61655d9db25833b2b365f348c454f2ca6fe1",
+          "role": "exact archived ERB fixture"
+        },
+        {
+          "file": "GETPALAMLV_SIZEPLUS1/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact archived configuration"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "GETPALAMLV_SIZEPLUS1/native-01/emuera.log",
+            "sha256": "e899399359962c4c79b060311aaff36010e10af7a6d5f6f1fa36635532837d2d",
+            "role": "historical engine log"
+          },
+          {
+            "file": "GETPALAMLV_SIZEPLUS1/native-02/emuera.log",
+            "sha256": "e899399359962c4c79b060311aaff36010e10af7a6d5f6f1fa36635532837d2d",
+            "role": "historical engine log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "GETPALAMLV_SIZEPLUS1/public-01/emuera.log",
+            "sha256": "dd73b877a4e4b370339cf2e62a9e656b6f083069197836d6d77bc167dce82252",
+            "role": "historical engine log"
+          },
+          {
+            "file": "GETPALAMLV_SIZEPLUS1/public-01/stdout.bin",
+            "sha256": "147cd800fd83e87d169978f1e011f18e47d5a08d6d5d5f0a2d801a337b6a9d52",
+            "role": "archived PyEmuera 3.0.0 stdout"
+          },
+          {
+            "file": "GETPALAMLV_SIZEPLUS1/public-01/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "role": "archived PyEmuera 3.0.0 stderr"
+          }
+        ]
+      },
+      "comparison_source_sha256": "d907a6db312f63ca9628a06027bbc1a57e834d094e767023f5b2ce062c6350c6",
+      "function": "GETPALAMLV",
+      "maxlevel_expression": "VARSIZE(\"PALAMLV\")+1",
+      "historical_finding": "Native error-handler raw log retains helper count2/order12 and System.IndexOutOfRangeException at target assignment line10, with correct getPalamLv/getExpLv stack; AFTER/DONE absent. Public returns999 and reaches AFTER/DONE.",
+      "runs": {
+        "native-01": {
+          "table_size": 1000,
+          "maxlevel_realized": 1001,
+          "value": 9223372036854775807,
+          "post_target_marker_reached": false,
+          "done_reached": false,
+          "helper_count_order_observed": true,
+          "return_observed": null,
+          "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "public_pyz_sha256_before_after": null,
+          "natural_exit_observed": false,
+          "native_fatal_target_reached": true,
+          "fatal_diagnostic_raw_lines": [
+            {
+              "line": 8,
+              "text": "SEARCHBOUND01.ERBの10行目で予期しないエラーが発生しました:Emuera1824+v24"
+            },
+            {
+              "line": 9,
+              "text": "System.IndexOutOfRangeException:インデックスが配列の境界外です。"
+            },
+            {
+              "line": 10,
+              "text": "   場所 MinorShift.Emuera.GameData.Variable.VariableEvaluator.getPalamLv(Int64 pl, Int64 maxlv)"
+            }
+          ],
+          "runtime_receipt_sha256": "101d7ade5eade40eafcb806bf15fdf7a504a6ad78c108a6618920b78fb57ed69",
+          "engine_exit_code": null,
+          "readback_sha256": "395d91d835c2f1972d2f989c816d1b4f45f98857061318d78030d02ebd37bab8"
+        },
+        "native-02": {
+          "table_size": 1000,
+          "maxlevel_realized": 1001,
+          "value": 9223372036854775807,
+          "post_target_marker_reached": false,
+          "done_reached": false,
+          "helper_count_order_observed": true,
+          "return_observed": null,
+          "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "public_pyz_sha256_before_after": null,
+          "natural_exit_observed": false,
+          "native_fatal_target_reached": true,
+          "fatal_diagnostic_raw_lines": [
+            {
+              "line": 8,
+              "text": "SEARCHBOUND01.ERBの10行目で予期しないエラーが発生しました:Emuera1824+v24"
+            },
+            {
+              "line": 9,
+              "text": "System.IndexOutOfRangeException:インデックスが配列の境界外です。"
+            },
+            {
+              "line": 10,
+              "text": "   場所 MinorShift.Emuera.GameData.Variable.VariableEvaluator.getPalamLv(Int64 pl, Int64 maxlv)"
+            }
+          ],
+          "runtime_receipt_sha256": "565ef432603465f2e0eb9d947b0a1cedb15d038ecafad564055d6b35f193a577",
+          "engine_exit_code": null,
+          "readback_sha256": "95518bb8692a7a86c32383ab342103a7c97f727b13f275a1b839995fdb45436a"
+        },
+        "public-01": {
+          "table_size": 1000,
+          "maxlevel_realized": 1001,
+          "value": 9223372036854775807,
+          "post_target_marker_reached": true,
+          "done_reached": true,
+          "helper_count_order_observed": true,
+          "return_observed": 999,
+          "native_exe_sha256": null,
+          "public_pyz_sha256_before_after": [
+            "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+            "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+          ],
+          "natural_exit_observed": true,
+          "native_fatal_target_reached": false,
+          "fatal_diagnostic_raw_lines": [],
+          "runtime_receipt_sha256": "69c88f515efabcbf85c94935b36893e843e92e75b1e45da89fe3f638c873bf97",
+          "engine_exit_code": 0,
+          "readback_sha256": "67867832c912754831c996a8213a6d8f9749dd7c30c164c4698449eb5cc9a15b"
+        }
+      },
+      "accepted_3_1_replay": {
+        "artifact_sha256": "2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c",
+        "manifest_sha256": "4b0d8798275278530b292448bef5f73a90230801adc4846d05fce188763add96",
+        "test_run_sha256": "af355941b30b50209e27eac14e399fb49229a39e7183175c0f531c62d420a76c",
+        "test": "test_survey_level_thresholds.LevelThresholds.test_original_expressions_and_commands",
+        "outcome": "passed",
+        "current_exit": 1,
+        "native_stop_line": 10
+      }
+    },
+    "LEVEL_BOUNDARY_GETEXPLV_NEGATIVE_20261115": {
+      "historical_verdict": "different_scoped",
+      "inputs": [
+        {
+          "file": "GETEXPLV_NEGATIVE/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "4ff3b33c98b1efa7fba02dbf3107329040566583396a8f2b1920ca6941fe9fdb",
+          "role": "exact archived ERB fixture"
+        },
+        {
+          "file": "GETEXPLV_NEGATIVE/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact archived configuration"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "GETEXPLV_NEGATIVE/native-01/emuera.log",
+            "sha256": "3fec66505ee9be2055bc964ab5234d95374a3534c8aa752a5d0d9eb05bf0dbf7",
+            "role": "historical engine log"
+          },
+          {
+            "file": "GETEXPLV_NEGATIVE/native-02/emuera.log",
+            "sha256": "3fec66505ee9be2055bc964ab5234d95374a3534c8aa752a5d0d9eb05bf0dbf7",
+            "role": "historical engine log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "GETEXPLV_NEGATIVE/public-01/emuera.log",
+            "sha256": "ad7a2ac89822eba5be0fce16fe1b53a71cf6219a6990a4df2e2eaac43d5ba198",
+            "role": "historical engine log"
+          },
+          {
+            "file": "GETEXPLV_NEGATIVE/public-01/stdout.bin",
+            "sha256": "8227f93a104e964bd85978c1843fe7187f876712611a73ae498e44da56aadf94",
+            "role": "archived PyEmuera 3.0.0 stdout"
+          },
+          {
+            "file": "GETEXPLV_NEGATIVE/public-01/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "role": "archived PyEmuera 3.0.0 stderr"
+          }
+        ]
+      },
+      "comparison_source_sha256": "d907a6db312f63ca9628a06027bbc1a57e834d094e767023f5b2ce062c6350c6",
+      "function": "GETEXPLV",
+      "maxlevel_expression": "-1",
+      "historical_finding": "Native returns -1; public returns 0; all helpers count2/order12, AFTER and DONE reached.",
+      "runs": {
+        "native-01": {
+          "table_size": 1000,
+          "maxlevel_realized": -1,
+          "value": 9223372036854775807,
+          "post_target_marker_reached": true,
+          "done_reached": true,
+          "helper_count_order_observed": true,
+          "return_observed": -1,
+          "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "public_pyz_sha256_before_after": null,
+          "natural_exit_observed": false,
+          "native_fatal_target_reached": false,
+          "fatal_diagnostic_raw_lines": [],
+          "runtime_receipt_sha256": "515586bab92225d33a86985fcde6242e7899a332f7c12b019594a41f299e78f5",
+          "engine_exit_code": null,
+          "readback_sha256": "a2608f4202e3a6cab6b7b91415f27541ed21432cf316048de38a39250c5acfe9"
+        },
+        "native-02": {
+          "table_size": 1000,
+          "maxlevel_realized": -1,
+          "value": 9223372036854775807,
+          "post_target_marker_reached": true,
+          "done_reached": true,
+          "helper_count_order_observed": true,
+          "return_observed": -1,
+          "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "public_pyz_sha256_before_after": null,
+          "natural_exit_observed": false,
+          "native_fatal_target_reached": false,
+          "fatal_diagnostic_raw_lines": [],
+          "runtime_receipt_sha256": "1102ded6043bcc17e0d8efc5bb9e54b92c9ab16075f21c8af16da483722e8711",
+          "engine_exit_code": null,
+          "readback_sha256": "c0d0aa2814a7bacc9cc024078051bfa1417cebb81ab10abaf37833c92655ba76"
+        },
+        "public-01": {
+          "table_size": 1000,
+          "maxlevel_realized": -1,
+          "value": 9223372036854775807,
+          "post_target_marker_reached": true,
+          "done_reached": true,
+          "helper_count_order_observed": true,
+          "return_observed": 0,
+          "native_exe_sha256": null,
+          "public_pyz_sha256_before_after": [
+            "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+            "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+          ],
+          "natural_exit_observed": true,
+          "native_fatal_target_reached": false,
+          "fatal_diagnostic_raw_lines": [],
+          "runtime_receipt_sha256": "e9e543ee5afbdd8778ef521450226c8cb830b05f10bf96107f941f7fd452c091",
+          "engine_exit_code": 0,
+          "readback_sha256": "a951064f660357c1ad8a078e80c04c81f30da3a20ec02326e6445635a91f7299"
+        }
+      },
+      "accepted_3_1_replay": {
+        "artifact_sha256": "2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c",
+        "manifest_sha256": "4b0d8798275278530b292448bef5f73a90230801adc4846d05fce188763add96",
+        "test_run_sha256": "af355941b30b50209e27eac14e399fb49229a39e7183175c0f531c62d420a76c",
+        "test": "test_survey_level_thresholds.LevelThresholds.test_original_expressions_and_commands",
+        "outcome": "passed",
+        "current_exit": 0,
+        "native_stop_line": null
+      }
+    },
+    "LEVEL_BOUNDARY_GETEXPLV_SIZEPLUS1_20261115": {
+      "historical_verdict": "different_scoped",
+      "inputs": [
+        {
+          "file": "GETEXPLV_SIZEPLUS1/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "993e1e81e59a86b5da54077ff11593d8b7844843bd22997fa56f0b9854191980",
+          "role": "exact archived ERB fixture"
+        },
+        {
+          "file": "GETEXPLV_SIZEPLUS1/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact archived configuration"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "GETEXPLV_SIZEPLUS1/native-01/emuera.log",
+            "sha256": "bf161f8675a8ed81773ec1d4f375f32df4fbd68d04955a475694c0a80d54a088",
+            "role": "historical engine log"
+          },
+          {
+            "file": "GETEXPLV_SIZEPLUS1/native-02/emuera.log",
+            "sha256": "bf161f8675a8ed81773ec1d4f375f32df4fbd68d04955a475694c0a80d54a088",
+            "role": "historical engine log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "GETEXPLV_SIZEPLUS1/public-01/emuera.log",
+            "sha256": "e3e1b69718457c7c062139fc687d58e9c27b1e720d6c162968fda248f60deb62",
+            "role": "historical engine log"
+          },
+          {
+            "file": "GETEXPLV_SIZEPLUS1/public-01/stdout.bin",
+            "sha256": "2d9f0fc7a55a083d1ca824d9e42701bac58a7c883687763cde72cf59da9ffbc5",
+            "role": "archived PyEmuera 3.0.0 stdout"
+          },
+          {
+            "file": "GETEXPLV_SIZEPLUS1/public-01/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "role": "archived PyEmuera 3.0.0 stderr"
+          }
+        ]
+      },
+      "comparison_source_sha256": "d907a6db312f63ca9628a06027bbc1a57e834d094e767023f5b2ce062c6350c6",
+      "function": "GETEXPLV",
+      "maxlevel_expression": "VARSIZE(\"EXPLV\")+1",
+      "historical_finding": "Native error-handler raw log retains helper count2/order12 and System.IndexOutOfRangeException at target assignment line10, with correct getPalamLv/getExpLv stack; AFTER/DONE absent. Public returns999 and reaches AFTER/DONE.",
+      "runs": {
+        "native-01": {
+          "table_size": 1000,
+          "maxlevel_realized": 1001,
+          "value": 9223372036854775807,
+          "post_target_marker_reached": false,
+          "done_reached": false,
+          "helper_count_order_observed": true,
+          "return_observed": null,
+          "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "public_pyz_sha256_before_after": null,
+          "natural_exit_observed": false,
+          "native_fatal_target_reached": true,
+          "fatal_diagnostic_raw_lines": [
+            {
+              "line": 8,
+              "text": "SEARCHBOUND01.ERBの10行目で予期しないエラーが発生しました:Emuera1824+v24"
+            },
+            {
+              "line": 9,
+              "text": "System.IndexOutOfRangeException:インデックスが配列の境界外です。"
+            },
+            {
+              "line": 10,
+              "text": "   場所 MinorShift.Emuera.GameData.Variable.VariableEvaluator.getExpLv(Int64 pl, Int64 maxlv)"
+            }
+          ],
+          "runtime_receipt_sha256": "cb365edfae3922ddb8bcc63dffe3f1bf1272ce11db14ea458f84ecc53a53428a",
+          "engine_exit_code": null,
+          "readback_sha256": "748e44737babda90f9451371d498cf372a334c4e2894fb0b943a0ec58655e189"
+        },
+        "native-02": {
+          "table_size": 1000,
+          "maxlevel_realized": 1001,
+          "value": 9223372036854775807,
+          "post_target_marker_reached": false,
+          "done_reached": false,
+          "helper_count_order_observed": true,
+          "return_observed": null,
+          "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "public_pyz_sha256_before_after": null,
+          "natural_exit_observed": false,
+          "native_fatal_target_reached": true,
+          "fatal_diagnostic_raw_lines": [
+            {
+              "line": 8,
+              "text": "SEARCHBOUND01.ERBの10行目で予期しないエラーが発生しました:Emuera1824+v24"
+            },
+            {
+              "line": 9,
+              "text": "System.IndexOutOfRangeException:インデックスが配列の境界外です。"
+            },
+            {
+              "line": 10,
+              "text": "   場所 MinorShift.Emuera.GameData.Variable.VariableEvaluator.getExpLv(Int64 pl, Int64 maxlv)"
+            }
+          ],
+          "runtime_receipt_sha256": "f56b3ae8d02bf4b919856ce67adc9630f0d02c6753e8293c4dc8b0a350d4958b",
+          "engine_exit_code": null,
+          "readback_sha256": "d7341c01f391fce9c19d2f09b8ce39c12b98f6156cad2f1f6ffdeff8997b7974"
+        },
+        "public-01": {
+          "table_size": 1000,
+          "maxlevel_realized": 1001,
+          "value": 9223372036854775807,
+          "post_target_marker_reached": true,
+          "done_reached": true,
+          "helper_count_order_observed": true,
+          "return_observed": 999,
+          "native_exe_sha256": null,
+          "public_pyz_sha256_before_after": [
+            "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+            "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+          ],
+          "natural_exit_observed": true,
+          "native_fatal_target_reached": false,
+          "fatal_diagnostic_raw_lines": [],
+          "runtime_receipt_sha256": "9101ee583e1d44b80318800372955f6a4d5659128116b0fdd0b3df53baca152a",
+          "engine_exit_code": 0,
+          "readback_sha256": "864bcc5fb488b6130fbf3cfc8c37aeedad21b308b1e04cd1463511fb1338d54b"
+        }
+      },
+      "accepted_3_1_replay": {
+        "artifact_sha256": "2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c",
+        "manifest_sha256": "4b0d8798275278530b292448bef5f73a90230801adc4846d05fce188763add96",
+        "test_run_sha256": "af355941b30b50209e27eac14e399fb49229a39e7183175c0f531c62d420a76c",
+        "test": "test_survey_level_thresholds.LevelThresholds.test_original_expressions_and_commands",
+        "outcome": "passed",
+        "current_exit": 1,
+        "native_stop_line": 10
+      }
+    }
+  }
+}

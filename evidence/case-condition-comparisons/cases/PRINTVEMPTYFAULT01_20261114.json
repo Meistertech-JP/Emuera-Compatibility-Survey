@@ -1,0 +1,134 @@
+{
+  "case_id": "PRINTVEMPTYFAULT01_20261114",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/set-print-archived-observations/PRINTVEMPTYFAULT01_20261114/ERB/PRINTVTRACE01.ERB",
+        "sha256": "682baf6e98885fe7ad53169d41a078972084b6a9cb67bca8c6779c28d2ce0cdf",
+        "size": 371,
+        "role": "historical_fixture",
+        "destination": "ERB/PRINTVTRACE01.ERB"
+      },
+      {
+        "path": "evidence/set-print-archived-observations/PRINTVEMPTYFAULT01_20261114/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "historical_config",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/set-print-archived-observations/PRINTVEMPTYFAULT01_20261114/accepted-native-01/emuera.log",
+        "sha256": "e07557e53d1968d4ba11c0c039aff749b5612abab57b4e3f0f530031199b4514",
+        "size": 510,
+        "role": "native_saved_log"
+      },
+      {
+        "path": "evidence/set-print-archived-observations/PRINTVEMPTYFAULT01_20261114/accepted-native-02/emuera.log",
+        "sha256": "e07557e53d1968d4ba11c0c039aff749b5612abab57b4e3f0f530031199b4514",
+        "size": 510,
+        "role": "native_saved_log"
+      },
+      {
+        "path": "evidence/set-print-archived-observations/PRINTVEMPTYFAULT01_20261114/accepted-public-01/stdout.bin",
+        "sha256": "282b8ed73d19a711343c63deaca3e340288f4011e4bab2501c850310f47e5a03",
+        "size": 97,
+        "role": "historical_cli_output"
+      },
+      {
+        "path": "evidence/set-print-archived-observations/PRINTVEMPTYFAULT01_20261114/accepted-public-01/stderr.bin",
+        "sha256": "9e378546bcf67df795b0704dd283dca959ff4130e5992aa69dabe58046a28373",
+        "size": 109,
+        "role": "historical_cli_diagnostic"
+      },
+      {
+        "path": "evidence/set-print-archived-observations/PRINTVEMPTYFAULT01_20261114/accepted-public-02/stdout.bin",
+        "sha256": "282b8ed73d19a711343c63deaca3e340288f4011e4bab2501c850310f47e5a03",
+        "size": 97,
+        "role": "historical_cli_output"
+      },
+      {
+        "path": "evidence/set-print-archived-observations/PRINTVEMPTYFAULT01_20261114/accepted-public-02/stderr.bin",
+        "sha256": "9e378546bcf67df795b0704dd283dca959ff4130e5992aa69dabe58046a28373",
+        "size": 109,
+        "role": "historical_cli_diagnostic"
+      }
+    ],
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [
+      "Now Loading...",
+      "SKIP_RESULT=0",
+      "BEGIN_EMPTY_PRINTV<AFTER_EMPTY_PRINTV>",
+      "<FIRST_TERM_SIDE_EFFECT>",
+      "PRINTVTRACE01.ERBの10行目でエラーが発生しました:Emuera1824+v24",
+      "PRINTV TOUCH(),1/ZEROVAL()",
+      "エラー内容：0による除算が行なわれました",
+      "現在の関数：@SYSTEM_TITLE（PRINTVTRACE01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "scope": "Selected recorded lines and runtime stopping boundary.",
+    "limitations": "The comparison is limited to this fixture and the recorded observables. Native natural exit and unprinted state were not checked.",
+    "comparison": {
+      "selected_prefix": [
+        "Now Loading...",
+        "SKIP_RESULT=0",
+        "BEGIN_EMPTY_PRINTV<AFTER_EMPTY_PRINTV>",
+        "<FIRST_TERM_SIDE_EFFECT>"
+      ],
+      "candidate_fault": {
+        "file": "ERB/PRINTVTRACE01.ERB",
+        "line": "10",
+        "code": "E_ARITH",
+        "body": "0による除算が行なわれました"
+      }
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T22:02:34.972053+00:00",
+        "finished_utc": "2026-11-28T22:02:35.367701+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/282b8ed73d19a711343c63deaca3e340288f4011e4bab2501c850310f47e5a03.bin",
+            "sha256": "282b8ed73d19a711343c63deaca3e340288f4011e4bab2501c850310f47e5a03",
+            "size": 97
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9e378546bcf67df795b0704dd283dca959ff4130e5992aa69dabe58046a28373.bin",
+            "sha256": "9e378546bcf67df795b0704dd283dca959ff4130e5992aa69dabe58046a28373",
+            "size": 109
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T22:02:35.367701+00:00",
+        "finished_utc": "2026-11-28T22:02:35.810024+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/282b8ed73d19a711343c63deaca3e340288f4011e4bab2501c850310f47e5a03.bin",
+            "sha256": "282b8ed73d19a711343c63deaca3e340288f4011e4bab2501c850310f47e5a03",
+            "size": 97
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9e378546bcf67df795b0704dd283dca959ff4130e5992aa69dabe58046a28373.bin",
+            "sha256": "9e378546bcf67df795b0704dd283dca959ff4130e5992aa69dabe58046a28373",
+            "size": 109
+          }
+        }
+      }
+    }
+  }
+}

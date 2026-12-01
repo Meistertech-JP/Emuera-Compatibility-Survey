@@ -1,0 +1,131 @@
+{
+  "schema": "oneinput-empty-case-readback-v1",
+  "cases": {
+    "ONEINPUT_EMPTY_RETRY_20261114": {
+      "historical_verdict": "matched_scoped",
+      "inputs": [
+        {
+          "file": "fixture/ERB/ONEINPUTEMPTY.ERB",
+          "sha256": "577655a78727c5c4192c73d284db14ca5e1fc32a44e340c812dc295a4c02cc2a",
+          "role": "exact historical ERB from both CLI runs"
+        },
+        {
+          "file": "fixture/native/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "Native config bound by both execution receipts"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "reachability/native/emuera.log",
+            "sha256": "397a7f0e28ac38af7fa2859ce2276203c0acb5972ba304cf259987c4bacd98b4",
+            "role": "historical Native engine log"
+          },
+          {
+            "file": "repeat-02/native/emuera.log",
+            "sha256": "397a7f0e28ac38af7fa2859ce2276203c0acb5972ba304cf259987c4bacd98b4",
+            "role": "historical Native engine log"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "reachability/pyemuera/emuera.log",
+            "sha256": "6e35037a7099657ce778d93aa977763ff650f7f3f96cc9b92a104614bb799eca",
+            "role": "historical CLI engine log"
+          },
+          {
+            "file": "reachability/pyemuera/output-20261114-201355-796109.txt",
+            "sha256": "20ce2a9f516b47b1845f67840dc48d70b79ffdf40ccfc95926599feb65aeeb40",
+            "role": "historical CLI OUTPUTLOG"
+          },
+          {
+            "file": "reachability/pyemuera/stdout.bin",
+            "sha256": "ba5e6ac01eee57efb7d6bc71d366f531cff45c0e1780db8c9c94db46c57f4751",
+            "role": "historical CLI stdout"
+          },
+          {
+            "file": "reachability/pyemuera/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "role": "historical CLI stderr"
+          },
+          {
+            "file": "repeat-02/pyemuera/emuera.log",
+            "sha256": "6e35037a7099657ce778d93aa977763ff650f7f3f96cc9b92a104614bb799eca",
+            "role": "historical CLI engine log"
+          },
+          {
+            "file": "repeat-02/pyemuera/output-20261114-201553-627906.txt",
+            "sha256": "20ce2a9f516b47b1845f67840dc48d70b79ffdf40ccfc95926599feb65aeeb40",
+            "role": "historical CLI OUTPUTLOG"
+          },
+          {
+            "file": "repeat-02/pyemuera/stdout.bin",
+            "sha256": "ba5e6ac01eee57efb7d6bc71d366f531cff45c0e1780db8c9c94db46c57f4751",
+            "role": "historical CLI stdout"
+          },
+          {
+            "file": "repeat-02/pyemuera/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "role": "historical CLI stderr"
+          }
+        ]
+      },
+      "engine_pins": {
+        "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "public_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      },
+      "archived_comparison_sha256": "cc1492d2b6fa76a1dda80aa2728d8edfdd55b2cbe907090698d54a9e0cb09503",
+      "archived_runs": [
+        {
+          "route": "reachability",
+          "native_execution_receipt_sha256": "512cd48f5303c5078c674b2b4197e98d8881ae9db539082d19aeebbe6d827a03",
+          "pyemuera_execution_receipt_sha256": "5268f9a8e642de27044a533dfa2a598cf0a456b18467891a6d04036dd40c843a",
+          "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "pyemuera_exit": 0,
+          "native_natural_exit_observed": false
+        },
+        {
+          "route": "repeat-02",
+          "native_execution_receipt_sha256": "fc1266d44aba768b8fef5f97a2bba5f03b75741da9cb3539ebd6407ba9ed8b1d",
+          "pyemuera_execution_receipt_sha256": "e57a5dae7ab87a5f72615e52ff4feaca4bb2377b2ee2695ff91004018e5ebddf",
+          "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "pyemuera_exit": 0,
+          "native_natural_exit_observed": false
+        }
+      ],
+      "new_cli_replays": {
+        "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35": {
+          "argv": [
+            "--no-wait",
+            "--layout",
+            "raw",
+            "."
+          ],
+          "stdin_hex": "0a380a",
+          "exit_code": 0,
+          "log_sha256": "6e35037a7099657ce778d93aa977763ff650f7f3f96cc9b92a104614bb799eca",
+          "config_file_provided": false,
+          "stdout_sha256": "ba5e6ac01eee57efb7d6bc71d366f531cff45c0e1780db8c9c94db46c57f4751",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        },
+        "2714e502f746c31be007f81c640a5302bf88cc7d5db58a31e88c1db910e2892c": {
+          "argv": [
+            "--no-wait",
+            "--layout",
+            "raw",
+            "."
+          ],
+          "stdin_hex": "0a380a",
+          "exit_code": 0,
+          "log_sha256": "6e35037a7099657ce778d93aa977763ff650f7f3f96cc9b92a104614bb799eca",
+          "config_file_provided": false,
+          "stdout_sha256": "ba5e6ac01eee57efb7d6bc71d366f531cff45c0e1780db8c9c94db46c57f4751",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      },
+      "input_tape_hex": "0a380a",
+      "comparison_scope": "Empty input is followed by a successful 8 and AFTER_ONEINPUT. Prompt/echo, other forms and Native natural exit were not observed."
+    }
+  }
+}

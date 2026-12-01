@@ -1,0 +1,142 @@
+{
+  "case_id": "OPDEC_20261115_dec-pre-and-post",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      ".",
+      "--no-wait",
+      "--renderer",
+      "stream",
+      "--layout",
+      "raw"
+    ],
+    "flags": [
+      "-X",
+      "utf8"
+    ],
+    "stdin_hex": "",
+    "scope": "Derived fixture records state before the failing operation; post-fault state unobserved."
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "native_metrics": {
+      "linecount_delta": 1,
+      "history_length": 33,
+      "history_find": 0,
+      "pending_length": 0,
+      "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+    },
+    "native_stop_line": 18,
+    "native_successor_observed": false,
+    "files": [
+      {
+        "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/ERB/REVIEW.ERB",
+        "label": "ERB/REVIEW.ERB",
+        "sha256": "b60859ca89a72501549ff5cae2659c57e8e74417617e927087fa00a7b16acef3",
+        "size": 639
+      },
+      {
+        "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/ERB/REVIEW.ERH",
+        "label": "ERB/REVIEW.ERH",
+        "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "size": 29
+      },
+      {
+        "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/emuera.config",
+        "label": "emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164
+      },
+      {
+        "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/native.log",
+        "label": "Emuera1824+v24 error log",
+        "sha256": "fdafdf59210c403d96224594d445472a38f004370737fa9d001d03b06c129542",
+        "size": 546
+      },
+      {
+        "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/public_3_0.stderr.txt",
+        "label": "PyEmuera 3.0.0 stderr",
+        "sha256": "3be773a3b5cc37e2484f329f4066c62571be79533975ec839f35ad99d63519d2",
+        "size": 110
+      },
+      {
+        "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/public_3_0.stdout.txt",
+        "label": "PyEmuera 3.0.0 stdout",
+        "sha256": "8b7a7ccca0376c4085ad9b6cde98d4259d090a2a5526a596c5b720b90057976e",
+        "size": 127
+      },
+      {
+        "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/candidate_3_1.stderr.txt",
+        "label": "PyEmuera 3.1.0.dev1 stderr",
+        "sha256": "23061078b6c8af36f0ba8f4e68a6c52973362ff9711034b66159f9ff92bbc839",
+        "size": 177
+      },
+      {
+        "path": "evidence/final-guard-readback/OPDEC_20261115_dec-pre-and-post/candidate_3_1.stdout.txt",
+        "label": "PyEmuera 3.1.0.dev1 stdout",
+        "sha256": "8b7a7ccca0376c4085ad9b6cde98d4259d090a2a5526a596c5b720b90057976e",
+        "size": 127
+      }
+    ],
+    "original_input_pins": {
+      "ERB/REVIEW.ERB": "f00ddc178ddfb538b25a1b5a3b12ffe90c47fc6df27d40e3b6055a14973628d1",
+      "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    },
+    "probe_input_pins": {
+      "ERB/REVIEW.ERB": "b60859ca89a72501549ff5cae2659c57e8e74417617e927087fa00a7b16acef3",
+      "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "metrics": {
+          "linecount_delta": 1,
+          "history_length": 33,
+          "history_find": 0,
+          "pending_length": 0,
+          "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+        },
+        "continued": false,
+        "error": "ERB/REVIEW.ERB:18: E_REFERENCE: Increment requires an integer variable",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8b7a7ccca0376c4085ad9b6cde98d4259d090a2a5526a596c5b720b90057976e.bin",
+            "sha256": "8b7a7ccca0376c4085ad9b6cde98d4259d090a2a5526a596c5b720b90057976e"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3be773a3b5cc37e2484f329f4066c62571be79533975ec839f35ad99d63519d2.bin",
+            "sha256": "3be773a3b5cc37e2484f329f4066c62571be79533975ec839f35ad99d63519d2"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "metrics": {
+          "linecount_delta": 1,
+          "history_length": 33,
+          "history_find": 0,
+          "pending_length": 0,
+          "state": "A=0;B=0;C=701;D0=6;D1=99;TEXT=[ab]"
+        },
+        "continued": false,
+        "error": "ERB/REVIEW.ERB:18: E_REFERENCE: インクリメント・デクリメントを前置・後置両方同時に使うことはできません",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8b7a7ccca0376c4085ad9b6cde98d4259d090a2a5526a596c5b720b90057976e.bin",
+            "sha256": "8b7a7ccca0376c4085ad9b6cde98d4259d090a2a5526a596c5b720b90057976e"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/23061078b6c8af36f0ba8f4e68a6c52973362ff9711034b66159f9ff92bbc839.bin",
+            "sha256": "23061078b6c8af36f0ba8f4e68a6c52973362ff9711034b66159f9ff92bbc839"
+          }
+        }
+      }
+    }
+  }
+}

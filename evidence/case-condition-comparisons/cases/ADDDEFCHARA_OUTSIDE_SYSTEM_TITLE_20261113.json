@@ -1,0 +1,96 @@
+{
+  "case_id": "ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/character-add-diagnostics-20261124/ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/ERB/SEARCHBOUND01.ERB",
+        "sha256": "26f6d974fea09e122f2c885f471fb81c1389daa94c041d7abcbb6f7d79094ab8",
+        "bytes": 238,
+        "label": "ERB/SEARCHBOUND01.ERB"
+      },
+      "emuera.config": {
+        "path": "evidence/character-add-diagnostics-20261124/ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "bytes": 2164,
+        "label": "emuera.config"
+      }
+    },
+    "archived_native": [
+      {
+        "path": "evidence/character-add-diagnostics-20261124/ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/native-01-native_log.txt",
+        "sha256": "a20f6f28cdcf5efe80ce5b96f6f434db3b65b0b42dfacaa92e8604fe3ba468ea",
+        "bytes": 542,
+        "label": "保存証拠 / Saved evidence · log_sha256"
+      }
+    ],
+    "historical_input_strength": "case_bound",
+    "native_diagnostic": {
+      "file": "SEARCHBOUND01.ERB",
+      "line": 10,
+      "body": "@SYSTEM_TITLE以外でこの命令を使うことはできません",
+      "current_function": "@ADD_OUTSIDE（SEARCHBOUND01.ERBの8行目）"
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:17:40.111877+00:00",
+        "finished_utc": "2026-11-28T21:17:40.530967+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/de8dc6d6660509cee93c80d0c5d679b9fdeed8e4552a0c40e04684972802a44c.bin",
+            "sha256": "de8dc6d6660509cee93c80d0c5d679b9fdeed8e4552a0c40e04684972802a44c",
+            "size": 70
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6f5567aba47df9a1b5a1620992ecee6111ab672caca1780bfed6009c807618f1.bin",
+            "sha256": "6f5567aba47df9a1b5a1620992ecee6111ab672caca1780bfed6009c807618f1",
+            "size": 177
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/SEARCHBOUND01.ERB",
+          "line": 10,
+          "code": "E_FUNCTION",
+          "body": "@SYSTEM_TITLE以外でこの命令を使うことはできません",
+          "full": "ERB/SEARCHBOUND01.ERB:10: E_FUNCTION: @SYSTEM_TITLE以外でこの命令を使うことはできません"
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:17:40.531970+00:00",
+        "finished_utc": "2026-11-28T21:17:40.998048+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/de8dc6d6660509cee93c80d0c5d679b9fdeed8e4552a0c40e04684972802a44c.bin",
+            "sha256": "de8dc6d6660509cee93c80d0c5d679b9fdeed8e4552a0c40e04684972802a44c",
+            "size": 70
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6f5567aba47df9a1b5a1620992ecee6111ab672caca1780bfed6009c807618f1.bin",
+            "sha256": "6f5567aba47df9a1b5a1620992ecee6111ab672caca1780bfed6009c807618f1",
+            "size": 177
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/SEARCHBOUND01.ERB",
+          "line": 10,
+          "code": "E_FUNCTION",
+          "body": "@SYSTEM_TITLE以外でこの命令を使うことはできません",
+          "full": "ERB/SEARCHBOUND01.ERB:10: E_FUNCTION: @SYSTEM_TITLE以外でこの命令を使うことはできません"
+        }
+      }
+    },
+    "scope": "Runtime error line and diagnostic body. Native exit, call-stack equivalence and post-error VM state were not reobserved."
+  }
+}

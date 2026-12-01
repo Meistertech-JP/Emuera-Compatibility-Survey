@@ -1,0 +1,134 @@
+{
+  "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115": {
+    "reason_ja": "3次元配列のサイズは両者とも RESULT=[2,3,4]。DAY は長さ1000の配列として処理された。RAND は両者とも3行目で停止し、本家は配列でないと報告、3.0.0は未知の変数と報告した。RESULT を長さ2にする探索条件は設定が適用されず、書込み境界の実測から除外。元の探索ログはこの一式に含まれず、本家の自然終了は未観測。",
+    "reason_en": "Both engines returned [2,3,4] for the 3D array and 1000 for DAY. Both stopped at line 3 for RAND: Native diagnosed a non-array and 3.0.0 an unknown variable. The attempted RESULT length of 2 was not applied, so it supplies no result-write boundary observation. The exploratory logs are outside this bundle. Native natural exit was unobserved.",
+    "records": [
+      {
+        "label": "three-d-valid-result ERB/SEARCHBOUND01.ERB",
+        "source_sha256": "ae902a64a76d017dbe7a055d1461012ab6d15c3b2b6f555b435893eb6bc1fa97",
+        "text": "@SYSTEM_TITLE\r\n#DIM RF_DIM3,2,3,4\r\nRESULT:0=111\r\nRESULT:1=222\r\nRESULT:2=333\r\nPRINTL BEFORE_VARSIZE3D\r\nVARSIZE RF_DIM3\r\nPRINTFORML AFTER_VARSIZE3D RESULT=[{RESULT:0},{RESULT:1},{RESULT:2}]\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "three-d-valid-result emuera.config",
+        "source_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "text": "大文字小文字の違いを無視する:YES\r\n_Rename.csvを利用する:NO\r\n_Replace.csvを利用する:YES\r\nマウスを使用する:YES\r\nメニューを使用する:YES\r\nデバッグコマンドを使用する:NO\r\n多重起動を許可する:YES\r\nオートセーブを行なう:YES\r\nキーボードマクロを使用する:YES\r\nウィンドウの高さを可変にする:YES\r\n描画インターフェース:TEXTRENDERER\r\nウィンドウ幅:760\r\nウィンドウ高さ:480\r\nウィンドウ位置X:0\r\nウィンドウ位置Y:0\r\n起動時のウィンドウ位置を指定する:NO\r\n起動時にウィンドウを最大化する:NO\r\n履歴ログの行数:5000\r\nPRINTCを並べる数:3\r\nPRINTCの文字数:25\r\nフォント名:ＭＳ ゴシック\r\nフォントサイズ:18\r\n一行の高さ:19\r\n文字色:192,192,192\r\n背景色:0,0,0\r\n選択中文字色:255,255,0\r\n履歴文字色:192,192,192\r\nフレーム毎秒:5\r\n最大スキップフレーム数:3\r\nスクロール行数:1\r\n無限ループ警告までのミリ秒数:5000\r\n表示する最低警告レベル:1\r\nロード時にレポートを表示する:NO\r\nロード時に引数を解析する:NO\r\n呼び出されなかった関数を無視する:YES\r\n関数が見つからない警告の扱い:IGNORE\r\n関数が呼び出されなかった警告の扱い:IGNORE\r\nボタンの途中で行を折りかえさない:NO\r\nサブディレクトリを検索する:NO\r\n読み込み順をファイル名順にソートする:NO\r\n表示するセーブデータ数:20\r\neramaker互換性に関する警告を表示する:YES\r\nシステム関数の上書きを許可する:YES\r\nシステム関数が上書きされたとき警告を表示する:YES\r\n関連づけるテキストエディタ:notepad\r\nテキストエディタコマンドライン指定:USER_SETTING\r\nエディタに渡す行指定引数:\r\n同名の非イベント関数が複数定義されたとき警告する:NO\r\n解釈不可能な行があっても実行する:NO\r\nCALLNAMEが空文字列の時にNAMEを代入する:NO\r\nセーブデータをsavフォルダ内に作成する:NO\r\n擬似変数RANDの仕様をeramakerに合わせる:NO\r\n関数・属性については大文字小文字を無視しない:NO\r\n全角スペースをホワイトスペースに含める:YES\r\nセーブデータをUTF-8で保存する:NO\r\nver1739以前の非ボタン折り返しを再現する:NO\r\n内部で使用する東アジア言語:JAPANESE\r\nONEINPUT系命令でマウスによる2文字以上の入力を許可する:NO\r\nイベント関数のCALLを許可する:NO\r\nSPキャラを使用する:NO\r\nセーブデータをバイナリ形式で保存する:NO\r\nユーザー関数の全ての引数の省略を許可する:NO\r\nユーザー関数の引数に自動的にTOSTRを補完する:NO\r\nFORM中の三連記号を展開しない:NO\r\nTIMESの計算をeramakerにあわせる:NO\r\nキャラクタ変数の引数を補完しない:NO\r\n文字列変数の代入に文字列式を強制する:NO\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "three-d-valid-result csv/VariableSize.CSV",
+        "source_sha256": "f7963daf50db85ee096ec42d1aa688f2417bc213e5ce9f2f6f4f1e6e449d63e1",
+        "text": "RESULT,100\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "three-d-valid-result native-01 emuera.log",
+        "source_sha256": "cf0a0363862ece612051f829466b68fbb735a278ed6bcd76a410cd7e7f6fc5c1",
+        "text": "Now Loading...\r\nBEFORE_VARSIZE3D\r\nAFTER_VARSIZE3D RESULT=[2,3,4]\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "three-d-valid-result native-02 emuera.log",
+        "source_sha256": "cf0a0363862ece612051f829466b68fbb735a278ed6bcd76a410cd7e7f6fc5c1",
+        "text": "Now Loading...\r\nBEFORE_VARSIZE3D\r\nAFTER_VARSIZE3D RESULT=[2,3,4]\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "three-d-valid-result py emuera.log",
+        "source_sha256": "cf0a0363862ece612051f829466b68fbb735a278ed6bcd76a410cd7e7f6fc5c1",
+        "text": "Now Loading...\r\nBEFORE_VARSIZE3D\r\nAFTER_VARSIZE3D RESULT=[2,3,4]\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "three-d-valid-result PyEmuera 3.0.0 stdout",
+        "source_sha256": "40dc9ee8cb7da6072043e199d08c4087267e3bb4af85590480a06e12249c476c",
+        "text": "Now Loading...\r\nBEFORE_VARSIZE3D\r\nAFTER_VARSIZE3D RESULT=[2,3,4]\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "three-d-valid-result PyEmuera 3.0.0 stderr",
+        "source_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "scalar-day ERB/SEARCHBOUND01.ERB",
+        "source_sha256": "f359ece1735590d71caed1ff4816d696f314722ba0fe8e9046e70676e805f717",
+        "text": "@SYSTEM_TITLE\r\nPRINTL BEFORE_SCALAR_VARSIZE\r\nVARSIZE DAY\r\nPRINTFORML AFTER_SCALAR_VARSIZE RESULT={RESULT}\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "scalar-day emuera.config",
+        "source_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "text": "大文字小文字の違いを無視する:YES\r\n_Rename.csvを利用する:NO\r\n_Replace.csvを利用する:YES\r\nマウスを使用する:YES\r\nメニューを使用する:YES\r\nデバッグコマンドを使用する:NO\r\n多重起動を許可する:YES\r\nオートセーブを行なう:YES\r\nキーボードマクロを使用する:YES\r\nウィンドウの高さを可変にする:YES\r\n描画インターフェース:TEXTRENDERER\r\nウィンドウ幅:760\r\nウィンドウ高さ:480\r\nウィンドウ位置X:0\r\nウィンドウ位置Y:0\r\n起動時のウィンドウ位置を指定する:NO\r\n起動時にウィンドウを最大化する:NO\r\n履歴ログの行数:5000\r\nPRINTCを並べる数:3\r\nPRINTCの文字数:25\r\nフォント名:ＭＳ ゴシック\r\nフォントサイズ:18\r\n一行の高さ:19\r\n文字色:192,192,192\r\n背景色:0,0,0\r\n選択中文字色:255,255,0\r\n履歴文字色:192,192,192\r\nフレーム毎秒:5\r\n最大スキップフレーム数:3\r\nスクロール行数:1\r\n無限ループ警告までのミリ秒数:5000\r\n表示する最低警告レベル:1\r\nロード時にレポートを表示する:NO\r\nロード時に引数を解析する:NO\r\n呼び出されなかった関数を無視する:YES\r\n関数が見つからない警告の扱い:IGNORE\r\n関数が呼び出されなかった警告の扱い:IGNORE\r\nボタンの途中で行を折りかえさない:NO\r\nサブディレクトリを検索する:NO\r\n読み込み順をファイル名順にソートする:NO\r\n表示するセーブデータ数:20\r\neramaker互換性に関する警告を表示する:YES\r\nシステム関数の上書きを許可する:YES\r\nシステム関数が上書きされたとき警告を表示する:YES\r\n関連づけるテキストエディタ:notepad\r\nテキストエディタコマンドライン指定:USER_SETTING\r\nエディタに渡す行指定引数:\r\n同名の非イベント関数が複数定義されたとき警告する:NO\r\n解釈不可能な行があっても実行する:NO\r\nCALLNAMEが空文字列の時にNAMEを代入する:NO\r\nセーブデータをsavフォルダ内に作成する:NO\r\n擬似変数RANDの仕様をeramakerに合わせる:NO\r\n関数・属性については大文字小文字を無視しない:NO\r\n全角スペースをホワイトスペースに含める:YES\r\nセーブデータをUTF-8で保存する:NO\r\nver1739以前の非ボタン折り返しを再現する:NO\r\n内部で使用する東アジア言語:JAPANESE\r\nONEINPUT系命令でマウスによる2文字以上の入力を許可する:NO\r\nイベント関数のCALLを許可する:NO\r\nSPキャラを使用する:NO\r\nセーブデータをバイナリ形式で保存する:NO\r\nユーザー関数の全ての引数の省略を許可する:NO\r\nユーザー関数の引数に自動的にTOSTRを補完する:NO\r\nFORM中の三連記号を展開しない:NO\r\nTIMESの計算をeramakerにあわせる:NO\r\nキャラクタ変数の引数を補完しない:NO\r\n文字列変数の代入に文字列式を強制する:NO\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "scalar-day native-01 emuera.log",
+        "source_sha256": "ccca097fb2b8ed6471c26585f43e8964d6be1146001c0448b717d4784162dfb9",
+        "text": "Now Loading...\r\nBEFORE_SCALAR_VARSIZE\r\nAFTER_SCALAR_VARSIZE RESULT=1000\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "scalar-day native-02 emuera.log",
+        "source_sha256": "ccca097fb2b8ed6471c26585f43e8964d6be1146001c0448b717d4784162dfb9",
+        "text": "Now Loading...\r\nBEFORE_SCALAR_VARSIZE\r\nAFTER_SCALAR_VARSIZE RESULT=1000\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "scalar-day py emuera.log",
+        "source_sha256": "ccca097fb2b8ed6471c26585f43e8964d6be1146001c0448b717d4784162dfb9",
+        "text": "Now Loading...\r\nBEFORE_SCALAR_VARSIZE\r\nAFTER_SCALAR_VARSIZE RESULT=1000\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "scalar-day PyEmuera 3.0.0 stdout",
+        "source_sha256": "a1d098331cd1c540b5bb0930ce3f519332cb46f3f2af2867e57bc2b1c60df943",
+        "text": "Now Loading...\r\nBEFORE_SCALAR_VARSIZE\r\nAFTER_SCALAR_VARSIZE RESULT=1000\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "scalar-day PyEmuera 3.0.0 stderr",
+        "source_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "scalar-rand ERB/SEARCHBOUND01.ERB",
+        "source_sha256": "d78cbd83ef73d96e009acb7ca81c74c3d1ff6c0f3c96da4596333d55bd4671a3",
+        "text": "@SYSTEM_TITLE\r\nPRINTL BEFORE_SCALAR_VARSIZE\r\nVARSIZE RAND\r\nPRINTFORML AFTER_SCALAR_VARSIZE RESULT={RESULT}\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "scalar-rand emuera.config",
+        "source_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "text": "大文字小文字の違いを無視する:YES\r\n_Rename.csvを利用する:NO\r\n_Replace.csvを利用する:YES\r\nマウスを使用する:YES\r\nメニューを使用する:YES\r\nデバッグコマンドを使用する:NO\r\n多重起動を許可する:YES\r\nオートセーブを行なう:YES\r\nキーボードマクロを使用する:YES\r\nウィンドウの高さを可変にする:YES\r\n描画インターフェース:TEXTRENDERER\r\nウィンドウ幅:760\r\nウィンドウ高さ:480\r\nウィンドウ位置X:0\r\nウィンドウ位置Y:0\r\n起動時のウィンドウ位置を指定する:NO\r\n起動時にウィンドウを最大化する:NO\r\n履歴ログの行数:5000\r\nPRINTCを並べる数:3\r\nPRINTCの文字数:25\r\nフォント名:ＭＳ ゴシック\r\nフォントサイズ:18\r\n一行の高さ:19\r\n文字色:192,192,192\r\n背景色:0,0,0\r\n選択中文字色:255,255,0\r\n履歴文字色:192,192,192\r\nフレーム毎秒:5\r\n最大スキップフレーム数:3\r\nスクロール行数:1\r\n無限ループ警告までのミリ秒数:5000\r\n表示する最低警告レベル:1\r\nロード時にレポートを表示する:NO\r\nロード時に引数を解析する:NO\r\n呼び出されなかった関数を無視する:YES\r\n関数が見つからない警告の扱い:IGNORE\r\n関数が呼び出されなかった警告の扱い:IGNORE\r\nボタンの途中で行を折りかえさない:NO\r\nサブディレクトリを検索する:NO\r\n読み込み順をファイル名順にソートする:NO\r\n表示するセーブデータ数:20\r\neramaker互換性に関する警告を表示する:YES\r\nシステム関数の上書きを許可する:YES\r\nシステム関数が上書きされたとき警告を表示する:YES\r\n関連づけるテキストエディタ:notepad\r\nテキストエディタコマンドライン指定:USER_SETTING\r\nエディタに渡す行指定引数:\r\n同名の非イベント関数が複数定義されたとき警告する:NO\r\n解釈不可能な行があっても実行する:NO\r\nCALLNAMEが空文字列の時にNAMEを代入する:NO\r\nセーブデータをsavフォルダ内に作成する:NO\r\n擬似変数RANDの仕様をeramakerに合わせる:NO\r\n関数・属性については大文字小文字を無視しない:NO\r\n全角スペースをホワイトスペースに含める:YES\r\nセーブデータをUTF-8で保存する:NO\r\nver1739以前の非ボタン折り返しを再現する:NO\r\n内部で使用する東アジア言語:JAPANESE\r\nONEINPUT系命令でマウスによる2文字以上の入力を許可する:NO\r\nイベント関数のCALLを許可する:NO\r\nSPキャラを使用する:NO\r\nセーブデータをバイナリ形式で保存する:NO\r\nユーザー関数の全ての引数の省略を許可する:NO\r\nユーザー関数の引数に自動的にTOSTRを補完する:NO\r\nFORM中の三連記号を展開しない:NO\r\nTIMESの計算をeramakerにあわせる:NO\r\nキャラクタ変数の引数を補完しない:NO\r\n文字列変数の代入に文字列式を強制する:NO\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "scalar-rand native-01 emuera.log",
+        "source_sha256": "df0bffcba79144aa3bbbbbbd8776fbf28c9f9715ff6059876cbe6a183069ac79",
+        "text": "Now Loading...\r\nBEFORE_SCALAR_VARSIZE\r\nSEARCHBOUND01.ERBの3行目でエラーが発生しました:Emuera1824+v24\r\nVARSIZE RAND\r\nエラー内容：VARSIZE命令:第１引数に配列でない変数を指定することはできません\r\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "scalar-rand native-02 emuera.log",
+        "source_sha256": "df0bffcba79144aa3bbbbbbd8776fbf28c9f9715ff6059876cbe6a183069ac79",
+        "text": "Now Loading...\r\nBEFORE_SCALAR_VARSIZE\r\nSEARCHBOUND01.ERBの3行目でエラーが発生しました:Emuera1824+v24\r\nVARSIZE RAND\r\nエラー内容：VARSIZE命令:第１引数に配列でない変数を指定することはできません\r\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "encoding": "utf-16-le-bom"
+      },
+      {
+        "label": "scalar-rand PyEmuera 3.0.0 stdout",
+        "source_sha256": "74710eda70a2d7b6fee53f9c3451b8f554452bfae549714513c82a59d24022d8",
+        "text": "Now Loading...\r\nBEFORE_SCALAR_VARSIZE\r\n",
+        "encoding": "cp932"
+      },
+      {
+        "label": "scalar-rand PyEmuera 3.0.0 stderr",
+        "source_sha256": "3466cef0816b60a698094f3b97e63b364e3242039ac23003c67e87b27043fbf6",
+        "text": "ERB/SEARCHBOUND01.ERB:3: E_VARIABLE: Unknown variable RAND\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3\r\n",
+        "encoding": "cp932"
+      }
+    ]
+  }
+}

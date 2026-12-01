@@ -1,0 +1,392 @@
+{
+  "SRCORDER01": {
+    "reason_ja": "戻り値はともに2。本家はパターンを先に評価し、ORDERは21。3.0.0では12。",
+    "reason_en": "normal expression: result 2, native ORDER=21, Py ORDER=12",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nA=0\r\nB=STRCOUNT(ZZ_TEXT(),ZZ_PATTERN())\r\nPRINTFORML RESULT={B},ORDER={A}\r\nOUTPUTLOG\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n@ZZ_TEXT\r\n#FUNCTIONS\r\nA=A*10+1\r\nRETURNF \"aa\"\r\n@ZZ_PATTERN\r\n#FUNCTIONS\r\nA=A*10+2\r\nRETURNF \"a\"\r\n",
+        "source_sha256": "9e5748a246d4b9c8239454dafc823adcdb4acd79e28f000a5ee875e50ad281d6"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nRESULT=2,ORDER=21\r\n",
+        "source_sha256": "1a6e9eae5c517dddf16937f1825ece9d6c78fb6561f3d5a5c501df786d50194c"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nRESULT=2,ORDER=12\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nDONE\r\n> 0\r\n",
+        "source_sha256": "d73d81ed7212d54b0b44354cdf4fd1017ae577a4257e809f627f5f033b99f1b3"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "source_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    ]
+  },
+  "SRCORDER02": {
+    "reason_ja": "不正な正規表現で停止。本家はパターンだけを評価し、3.0.0では対象文字列の評価も先に実行された。",
+    "reason_en": "invalid regex: native evaluates pattern only, Py evaluates text then pattern",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nPRINTL BEFORE\r\nB=STRCOUNT(ZZ_TEXT(),ZZ_BADPAT())\r\nPRINTL AFTER\r\nINPUT\r\nQUIT\r\n@ZZ_TEXT\r\n#FUNCTIONS\r\nPRINTL TEXT_EVAL\r\nRETURNF \"aa\"\r\n@ZZ_BADPAT\r\n#FUNCTIONS\r\nPRINTL PATTERN_EVAL\r\nRETURNF \"[\"\r\n",
+        "source_sha256": "3a26f3a3244ef82900b0cf3f780af68860df48a487118d5ec476a2d53e98e84b"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nBEFORE\r\nPATTERN_EVAL\r\nSRCORDER02.ERBの3行目でエラーが発生しました:Emuera1824+v24\r\nB=STRCOUNT(ZZ_TEXT(),ZZ_BADPAT())\r\nエラー内容：第2引数が正規表現として不正です：解析中 \"[\" - 未終了の [] セットです。\r\n現在の関数：@SYSTEM_TITLE（SRCORDER02.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "ce515b3d5ca17309fb8d117d7c1f69984cf2e441ad0c8842540263a1d3121a9d"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nBEFORE\r\nTEXT_EVAL\r\nPATTERN_EVAL\r\n",
+        "source_sha256": "b3f99e4c0394decaff923e609f170da5cfaf9d54c08c78709db52ba095e93cec"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "ERB/SRCORDER02.ERB:3: E_REGEX: Invalid/unsupported regex: unterminated character set at position 0\r\n  at @SYSTEM_TITLE ERB/SRCORDER02.ERB:3\r\n",
+        "source_sha256": "0fca0b0b94c84e85651eaaa0bef90e205fe1194738174f4070cd92b81ebed08f"
+      }
+    ]
+  },
+  "SRCORDERCMD01": {
+    "reason_ja": "戻り値はともに2。本家はパターンを先に評価し、ORDERは21。3.0.0では12。",
+    "reason_en": "normal command: result 2, native ORDER=21, Py ORDER=12",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nA=0\r\nSTRCOUNT ZZ_TEXT(),ZZ_PATTERN()\r\nPRINTFORML RESULT={RESULT},ORDER={A}\r\nOUTPUTLOG\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n@ZZ_TEXT\r\n#FUNCTIONS\r\nA=A*10+1\r\nRETURNF \"aa\"\r\n@ZZ_PATTERN\r\n#FUNCTIONS\r\nA=A*10+2\r\nRETURNF \"a\"\r\n",
+        "source_sha256": "0d5c1c61f9b35cc9d04fd47c84ed04a202a97f9acb1cd23d226a043730d961e1"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nRESULT=2,ORDER=21\r\n",
+        "source_sha256": "1a6e9eae5c517dddf16937f1825ece9d6c78fb6561f3d5a5c501df786d50194c"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nRESULT=2,ORDER=12\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nDONE\r\n> 0\r\n",
+        "source_sha256": "d73d81ed7212d54b0b44354cdf4fd1017ae577a4257e809f627f5f033b99f1b3"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "source_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    ]
+  },
+  "SRCORDERCMD02": {
+    "reason_ja": "不正な正規表現で停止。本家はパターンだけを評価し、3.0.0では対象文字列の評価も先に実行された。",
+    "reason_en": "invalid regex command: native evaluates pattern only, Py evaluates text then pattern",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nPRINTL BEFORE\r\nSTRCOUNT ZZ_TEXT(),ZZ_BADPAT()\r\nPRINTL AFTER\r\nINPUT\r\nQUIT\r\n@ZZ_TEXT\r\n#FUNCTIONS\r\nPRINTL TEXT_EVAL\r\nRETURNF \"aa\"\r\n@ZZ_BADPAT\r\n#FUNCTIONS\r\nPRINTL PATTERN_EVAL\r\nRETURNF \"[\"\r\n",
+        "source_sha256": "668f494bfc83e74ae9e34faf4b440a008ad1124f27e5871cb8ca03aee3de8a1b"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nBEFORE\r\nPATTERN_EVAL\r\nSRCORDERCMD02.ERBの3行目でエラーが発生しました:Emuera1824+v24\r\nSTRCOUNT ZZ_TEXT(),ZZ_BADPAT()\r\nエラー内容：第2引数が正規表現として不正です：解析中 \"[\" - 未終了の [] セットです。\r\n現在の関数：@SYSTEM_TITLE（SRCORDERCMD02.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "0c32529933773b12b6ad2c6059f793b6d88ae3e871255728079d016385e2e119"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nBEFORE\r\nTEXT_EVAL\r\nPATTERN_EVAL\r\n",
+        "source_sha256": "b3f99e4c0394decaff923e609f170da5cfaf9d54c08c78709db52ba095e93cec"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "ERB/SRCORDERCMD02.ERB:3: E_REGEX: Invalid/unsupported regex: unterminated character set at position 0\r\n  at @SYSTEM_TITLE ERB/SRCORDERCMD02.ERB:3\r\n",
+        "source_sha256": "d727923dc6a8e9c91ee3c45168db4117b0f1d69e1c2a366d41e11aaf3c3bac4e"
+      }
+    ]
+  },
+  "MATCHORDER01": {
+    "reason_ja": "評価後の値は双方とも AFTER=2。検索結果は本家1、3.0.0で0。",
+    "reason_en": "native RESULT=1 vs Py RESULT=0; both AFTER=2",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nLOCAL:0=0\r\nLOCAL:1=1\r\nA=0\r\nB=MATCH(LOCAL,A++,A++,2)\r\nPRINTFORML RESULT={B},AFTER={A}\r\nOUTPUTLOG\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "source_sha256": "2efc5ab6348795d8afdada21a24e06879b22f0eff7664eb497fef972e8ed9abe"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nRESULT=1,AFTER=2\r\n",
+        "source_sha256": "68c8a2bdb260d4104085af52e8b7a01f571260fb83116138e1d041ab7bad4c9b"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nRESULT=0,AFTER=2\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nDONE\r\n> 0\r\n",
+        "source_sha256": "fc1423a03d6799b81fb27bb02eb94a3e0a19db95b8d06156fea23fa1c6ca3fc3"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "source_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    ]
+  },
+  "MATCHORDER02": {
+    "reason_ja": "範囲の開始位置が不正。本家は検索値を評価する前に停止し、3.0.0では検索値の評価印が残った。",
+    "reason_en": "invalid start: Py evaluates target before error, native does not",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nLOCAL:0=0\r\nB=-1\r\nPRINTL BEFORE\r\nC=MATCH(LOCAL,ZZ_VALUE(),B,2)\r\nPRINTL AFTER\r\nINPUT\r\nQUIT\r\n@ZZ_VALUE\r\n#FUNCTION\r\nPRINTL VALUE_EVAL\r\nRETURNF 1\r\n",
+        "source_sha256": "56c28b9ac0792cd0974f40c0b6fba4b0926415e2273c41bab7b8d8c3db708bc1"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nBEFORE\r\nMATCHORDER02.ERBの5行目でエラーが発生しました:Emuera1824+v24\r\nC=MATCH(LOCAL,ZZ_VALUE(),B,2)\r\nエラー内容：MATCH命令の第3引数(-1)は配列LOCALの範囲外です\r\n現在の関数：@SYSTEM_TITLE（MATCHORDER02.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "f31768d92c96603e73d43864e52f7d46397ad79d058407b9644e4952e67850ef"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nBEFORE\r\nVALUE_EVAL\r\n",
+        "source_sha256": "d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "ERB/MATCHORDER02.ERB:5: E_INDEX: MATCH: invalid range -1:2\r\n  at @SYSTEM_TITLE ERB/MATCHORDER02.ERB:5\r\n",
+        "source_sha256": "02503ac1e2bbd7f679aad69efcc61766a2ebdde848a623173c3f5db35357e623"
+      }
+    ]
+  },
+  "FINDORDER01": {
+    "reason_ja": "評価後の値は双方とも AFTER=2。検索結果は本家1、3.0.0で−1。",
+    "reason_en": "native RESULT=1 vs Py RESULT=-1; both AFTER=2",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nLOCAL:0=0\r\nLOCAL:1=1\r\nA=0\r\nB=FINDELEMENT(LOCAL,A++,A++,2)\r\nPRINTFORML RESULT={B},AFTER={A}\r\nOUTPUTLOG\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "source_sha256": "c9d2a7b693492ce8912f0eac0b3aa7bf9d9d4bf8d4f9489cc8cdef621cd4e1bb"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nRESULT=1,AFTER=2\r\n",
+        "source_sha256": "68c8a2bdb260d4104085af52e8b7a01f571260fb83116138e1d041ab7bad4c9b"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nRESULT=-1,AFTER=2\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nDONE\r\n> 0\r\n",
+        "source_sha256": "b79a76653a0ffe1e0e117bd5c336ebb754a85ef5a4203cbb4371804fa9beb3c6"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "source_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    ]
+  },
+  "FINDLASTORDER01": {
+    "reason_ja": "評価後の値は双方とも AFTER=2。検索結果は本家1、3.0.0で−1。",
+    "reason_en": "native RESULT=1 vs Py RESULT=-1; both AFTER=2",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nLOCAL:0=0\r\nLOCAL:1=1\r\nA=0\r\nB=FINDLASTELEMENT(LOCAL,A++,A++,2)\r\nPRINTFORML RESULT={B},AFTER={A}\r\nOUTPUTLOG\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "source_sha256": "da922a4b34fae9b0da5b6ee9ecd1e9546fdd03d050f91e7faecb07ab1bc041a5"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nRESULT=1,AFTER=2\r\n",
+        "source_sha256": "68c8a2bdb260d4104085af52e8b7a01f571260fb83116138e1d041ab7bad4c9b"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nRESULT=-1,AFTER=2\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nDONE\r\n> 0\r\n",
+        "source_sha256": "b79a76653a0ffe1e0e117bd5c336ebb754a85ef5a4203cbb4371804fa9beb3c6"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "source_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    ]
+  },
+  "CMATCHORDER01": {
+    "reason_ja": "評価後の値は双方とも AFTER=2。検索結果は本家1、3.0.0で0。",
+    "reason_en": "native RESULT=1 vs Py RESULT=0; both AFTER=2",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nADDVOIDCHARA\r\nADDVOIDCHARA\r\nCFLAG:0:0=0\r\nCFLAG:1:0=1\r\nTARGET=0\r\nA=0\r\nB=CMATCH(CFLAG:0,A++,A++,2)\r\nPRINTFORML RESULT={B},AFTER={A}\r\nOUTPUTLOG\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "source_sha256": "bb4cafd30f348dfde03ee295e72ce3e401637ba96fe08610a5ee570bfa074489"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nRESULT=1,AFTER=2\r\n",
+        "source_sha256": "68c8a2bdb260d4104085af52e8b7a01f571260fb83116138e1d041ab7bad4c9b"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nRESULT=0,AFTER=2\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nDONE\r\n> 0\r\n",
+        "source_sha256": "fc1423a03d6799b81fb27bb02eb94a3e0a19db95b8d06156fea23fa1c6ca3fc3"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "source_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    ]
+  },
+  "GETNUMBORDER01": {
+    "reason_ja": "不明な変数で停止。キーを評価した印は3.0.0側にだけ現れた。",
+    "reason_en": "invalid variable: Py evaluates key before error, native does not",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nSTR:0 '= \"NO_SUCH_V24_VARIABLE\"\r\nPRINTL BEFORE\r\nA=GETNUMB(STR:0,ZZ_KEY())\r\nPRINTL AFTER\r\nINPUT\r\nQUIT\r\n@ZZ_KEY\r\n#FUNCTIONS\r\nPRINTL KEY_EVAL\r\nRETURNF \"X\"\r\n",
+        "source_sha256": "47319ac843ebc6c74d909840d3ac958b41c8b5ba1da4e94581bb2a433ba109ab"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nBEFORE\r\nGETNUMBORDER01.ERBの4行目でエラーが発生しました:Emuera1824+v24\r\nA=GETNUMB(STR:0,ZZ_KEY())\r\nエラー内容：GETNUMBの1番目の引数(\"NO_SUCH_V24_VARIABLE\")が変数名ではありません\r\n現在の関数：@SYSTEM_TITLE（GETNUMBORDER01.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "37b813de1239c6fd5533ec62fa838744cecb8463513d1d1b3466624814a9b59c"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nBEFORE\r\nKEY_EVAL\r\n",
+        "source_sha256": "7b7c5d4b5b75774daba012732cfff80ab640c30a7bb349538358370494641ffe"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "ERB/GETNUMBORDER01.ERB:4: E_VARIABLE: Unknown variable NO_SUCH_V24_VARIABLE\r\n  at @SYSTEM_TITLE ERB/GETNUMBORDER01.ERB:4\r\n",
+        "source_sha256": "88c31eaade37079c87322b582b0a45b9d4e1566739e55f9092f12be6acb2fc33"
+      }
+    ]
+  },
+  "COLORORDER01": {
+    "reason_ja": "第1色成分が範囲外。本家はそこで停止し、3.0.0側には第2引数の評価印も残った。",
+    "reason_en": "invalid first component: Py evaluates second argument before error, native does not",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nPRINTL BEFORE\r\nA=COLOR_FROMRGB(256,ZZ_VALUE(),0)\r\nPRINTL AFTER\r\nINPUT\r\nQUIT\r\n@ZZ_VALUE\r\n#FUNCTION\r\nPRINTL VALUE_EVAL\r\nRETURNF 1\r\n",
+        "source_sha256": "d71c0d09ffe0f851c2637d8ad4d33451475d94ca38c00f58d5125d0d1578d842"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nBEFORE\r\nCOLORORDER01.ERBの3行目でエラーが発生しました:Emuera1824+v24\r\nA=COLOR_FROMRGB(256,ZZ_VALUE(),0)\r\nエラー内容：第１引数が0から255の範囲外です\r\n現在の関数：@SYSTEM_TITLE（COLORORDER01.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "e500ce835ebb60e273b7e10762b8abb9caaeb984ae11435a5f3be96d005246e1"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nBEFORE\r\nVALUE_EVAL\r\n",
+        "source_sha256": "d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "ERB/COLORORDER01.ERB:3: E_ARGUMENT: RGB component outside 0..255\r\n  at @SYSTEM_TITLE ERB/COLORORDER01.ERB:3\r\n",
+        "source_sha256": "a96d82c22f516381aedb040b992fe7523a91193eef08fb82b4875949297815c1"
+      }
+    ]
+  },
+  "REPLACEORDER01": {
+    "reason_ja": "不正な正規表現で停止。置換文字列の評価印は3.0.0側にだけ現れた。",
+    "reason_en": "invalid regex: Py evaluates replacement before error, native does not",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nPRINTL BEFORE\r\nSTR:0 '= REPLACE(\"a\",ZZ_BADPAT(),ZZ_REPL())\r\nPRINTL AFTER\r\nINPUT\r\nQUIT\r\n@ZZ_BADPAT\r\n#FUNCTIONS\r\nPRINTL PATTERN_EVAL\r\nRETURNF \"[\"\r\n@ZZ_REPL\r\n#FUNCTIONS\r\nPRINTL REPL_EVAL\r\nRETURNF \"x\"\r\n",
+        "source_sha256": "00076c5bf891764bd681d602e2066f4d0e9ef99c05dbcfa2684bce7436931ecb"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nBEFORE\r\nPATTERN_EVAL\r\nREPLACEORDER01.ERBの3行目でエラーが発生しました:Emuera1824+v24\r\nSTR:0 '= REPLACE(\"a\",ZZ_BADPAT(),ZZ_REPL())\r\nエラー内容：第２引数が正規表現として不正です：解析中 \"[\" - 未終了の [] セットです。\r\n現在の関数：@SYSTEM_TITLE（REPLACEORDER01.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "source_sha256": "b8abe623002d81b81d3f5ba8dc19a46ac4c52ad0759ea55e34b8d3ea1dab034a"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nBEFORE\r\nPATTERN_EVAL\r\nREPL_EVAL\r\n",
+        "source_sha256": "07f7733dd771df5fb70f15ba1b75adfae19a751f9bdec421440d8acf84ccdbbb"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "ERB/REPLACEORDER01.ERB:3: E_REGEX: Invalid/unsupported regex: unterminated character set at position 0\r\n  at @SYSTEM_TITLE ERB/REPLACEORDER01.ERB:3\r\n",
+        "source_sha256": "4baf9c1e1c9d674faebc7a9140b4437334b5a60e42c69f79988aabbef48259ce"
+      }
+    ]
+  },
+  "LOADTEXTORDER01": {
+    "reason_ja": "負のファイル番号で戻り値は双方とも空文字列。副作用の記録は本家 AFTER=0、3.0.0では AFTER=1。",
+    "reason_en": "negative file number: native AFTER=0 vs Py AFTER=1, both return empty",
+    "records": [
+      {
+        "label": "ERB",
+        "encoding": "utf-8",
+        "text": "@SYSTEM_TITLE\r\nA=0\r\nSTR:0 '= LOADTEXT(-1,A++)\r\nPRINTFORML RESULT=[%STR:0%],AFTER={A}\r\nOUTPUTLOG\r\nPRINTL DONE\r\nINPUT\r\nQUIT\r\n",
+        "source_sha256": "891e6a71a70c7e4fd75d1246528b3327cb0c46d5c351561182b6bb27b40adcd9"
+      },
+      {
+        "label": "Emuera",
+        "encoding": "utf-16-le-bom",
+        "text": "Now Loading...\r\nRESULT=[],AFTER=0\r\n",
+        "source_sha256": "c158a6471c079d55adb35b9e6a0f94f9d00eeba8253842632343ed922ffff980"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "encoding": "utf-8",
+        "text": "Now Loading...\r\nRESULT=[],AFTER=1\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nDONE\r\n> 0\r\n",
+        "source_sha256": "fcfced08f57b9ca793f857490bcdfb425f1d80935c366595dc35f7c3a5911427"
+      },
+      {
+        "label": "PyEmuera stderr",
+        "encoding": "utf-8",
+        "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "source_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    ]
+  }
+}

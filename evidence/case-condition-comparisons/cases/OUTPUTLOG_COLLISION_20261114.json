@@ -1,0 +1,98 @@
+{
+  "case_id": "OUTPUTLOG_COLLISION_20261114",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "27db24a790c26cd107bc5d8e646ba1c329bcf8e9bb63ff47d52b4dcf763527c8",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/native_scope",
+        "value": "Native showed two sequential log-write failure dialogs; each dialog closed, then the second appeared, establishing return from the first OUTPUTLOG and passage through AFTER to the second. Public rc=0 with BEGIN, AFTER, END and warning. Both collision directories and sentinel files remained unchanged; no regular log replaced the directory. Warning channels differ: Native modal vs public stderr."
+      },
+      {
+        "source_pointer": "/limitations",
+        "value": "One directory-collision condition and one fixture. Native natural exit, continuation after the second failure, and other I/O failures are unobserved. Diagnostic presentation differs."
+      },
+      {
+        "source_pointer": "/runs",
+        "value": {
+          "attempt-01/py-control/3.0.0": {
+            "rc": 0,
+            "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+            "warning_channel": null,
+            "log_target": "file",
+            "stdout_matches_public_archive": true,
+            "stderr_matches_public_archive": true
+          },
+          "attempt-01/py-control/5ab5": {
+            "rc": 0,
+            "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+            "warning_channel": null,
+            "log_target": "file",
+            "stdout_matches_public_archive": true,
+            "stderr_matches_public_archive": true
+          },
+          "attempt-01/py-collision/3.0.0": {
+            "rc": 0,
+            "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+            "warning_channel": "stderr",
+            "log_target": "preserved_directory",
+            "stdout_matches_public_archive": true,
+            "stderr_matches_public_archive": true
+          },
+          "attempt-01/py-collision/5ab5": {
+            "rc": 0,
+            "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+            "warning_channel": "stderr",
+            "log_target": "preserved_directory",
+            "stdout_matches_public_archive": true,
+            "stderr_matches_public_archive": true
+          },
+          "attempt-08/py-collision/3.0.0": {
+            "rc": 0,
+            "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+            "warning_channel": "stderr",
+            "log_target": "preserved_directory",
+            "stdout_matches_public_archive": true,
+            "stderr_matches_public_archive": true
+          },
+          "attempt-08/py-collision/5ab5": {
+            "rc": 0,
+            "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+            "warning_channel": "stderr",
+            "log_target": "preserved_directory",
+            "stdout_matches_public_archive": true,
+            "stderr_matches_public_archive": true
+          }
+        }
+      },
+      {
+        "source_pointer": "/rechecked_original_saved_condition",
+        "value": {
+          "condition_confirmation": "confirmed_finite",
+          "scope": "Native two sequential owned failure dialogs establish continuation into the second OUTPUTLOG. The separate Native follow-up transcript and both CLI outputs include BEGIN, AFTER and END. The preserved sentinel is verified. Native natural exit is outside these observations.",
+          "actual_output_markers": [
+            "Native: two sequential output-failure dialogs",
+            "3.0.0/current CLI: BEGIN, AFTER, END"
+          ],
+          "additional_saved_evidence_sha256": {
+            "evidence/outputlog-collision-new-replay/OUTPUTLOG_CONTINUE.ERB": "aa0acf1053742f31a25f18e7f19582c712d71924599e82f3f7e14e2cd787374a",
+            "evidence/outputlog-collision-new-replay/SENTINEL.txt": "48b1aa9fd07ebada98d49ca226085e8dd8ae52d0cc8ee0b64aca77320f4b33e7",
+            "evidence/outputlog-collision-new-replay/archived-pyemuera.stderr.bin": "617d524f5853df78582469f7bb2c72d92e89dd31f6bcbaaea1d7791431fde62a",
+            "evidence/outputlog-collision-new-replay/archived-pyemuera.stdout.bin": "9763026fb43af8f8f4c8f4145839654a9ed74b380dd9c32f7744102bea612d11",
+            "evidence/outputlog-collision-new-replay/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "evidence/outputlog-collision-new-replay/native-display-crop.bmp": "11f6aadcef2203bf12cab072067b714f36c6a4a1aabfb22863c77d57bc1802df",
+            "evidence/outputlog-collision-new-replay/native-observation.txt": "058349ecba6eb8a9adb552b05d962ce7c56408bb803bd46a409dff9342a0b264",
+            "evidence/outputlog-collision-new-replay/pyemuera-3.1.0.dev1.stderr.txt": "1a39783392c99f698af4032056c3f30bc567d6bfc2a85d1db5d682ab497e2586",
+            "evidence/outputlog-collision-new-replay/pyemuera-3.1.0.dev1.stdout.txt": "9763026fb43af8f8f4c8f4145839654a9ed74b380dd9c32f7744102bea612d11",
+            "evidence/outputlog-collision-original-dialogs/OUTPUTLOG_COLLISION_20261114/native-dialogs.json": "17589fbf5b938dd7f5650d9d401394b9e0e0f47dd8eb721b0108b1eb5f0272da"
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

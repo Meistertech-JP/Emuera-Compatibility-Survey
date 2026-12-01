@@ -1,0 +1,400 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "survey_sha256": "c15238f7ea7f05396f0e8f167365a664873d46363285637a41f94f824b7dd8e4",
+  "command": "python -B -I ENGINE .",
+  "native_observation": "Two archived Native runs per fixture. No new Native launch.",
+  "cases": {
+    "MONEY_FORMAT_20261116_PEBAD": {
+      "input_hashes": {
+        "ERB/MAIN.ERB": "790528e67847b7e1f876629fa82a15d3c6b34b574fd21d51fb143e3826134bb6",
+        "csv/_Replace.csv": "451adf990fa8f914cfc89e639413bd47de44b6b37d7aff55bb82ef35fdbb1508",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "stdin": "empty",
+      "archived": {
+        "native-01/native_log": "92567c91144b8809e879b9f56c696bb49b06184826e5f3bc7888ef3fe272cb50",
+        "native-02/native_log": "92567c91144b8809e879b9f56c696bb49b06184826e5f3bc7888ef3fe272cb50",
+        "public-01/stdout": "f0b0788398ab9c3215d7d92fd0b3725ed703d44ea99ed2af346236d1836b2f7d",
+        "public-01/stderr": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb"
+      },
+      "runs": {
+        "py30": {
+          "started_utc": "2026-11-27T23:32:34.421261+00:00",
+          "ended_utc": "2026-11-27T23:32:35.847153+00:00",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit": 1,
+          "stdout_sha256": "f0b0788398ab9c3215d7d92fd0b3725ed703d44ea99ed2af346236d1836b2f7d",
+          "stdout_same_as_archived": true,
+          "stderr_sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "stderr_same_as_archived": true
+        },
+        "candidate": {
+          "started_utc": "2026-11-27T23:32:35.850156+00:00",
+          "ended_utc": "2026-11-27T23:32:36.325610+00:00",
+          "engine_sha256": "5f57f39aaa529d7ed6036e51023f447655f75ebb154bddeba493f701143f62b8",
+          "exit": 1,
+          "stdout_sha256": "f0b0788398ab9c3215d7d92fd0b3725ed703d44ea99ed2af346236d1836b2f7d",
+          "stdout_same_as_archived": true,
+          "stderr_sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "stderr_same_as_archived": true
+        }
+      },
+      "native_natural_exit": "outside_scope",
+      "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+      "historical_verdict": "different_scoped",
+      "comparison_scope": "Argument evaluation order and reached diagnostic; historical verdict retained.",
+      "markers": [
+        "ARG PEBAD SLOT=1 COUNT=1 ORDER=1",
+        "ARG PEBAD SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "stop_line": 13,
+      "diagnostic": "MONEYSTR関数の第2引数の書式指定が間違っています",
+      "files": [
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PEBAD/MAIN.ERB",
+          "sha256": "790528e67847b7e1f876629fa82a15d3c6b34b574fd21d51fb143e3826134bb6",
+          "label": "ERB/MAIN.ERB",
+          "bytes": 744,
+          "encoding": null
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PEBAD/_Replace.csv",
+          "sha256": "451adf990fa8f914cfc89e639413bd47de44b6b37d7aff55bb82ef35fdbb1508",
+          "label": "csv/_Replace.csv",
+          "bytes": 30,
+          "encoding": null
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "emuera.config",
+          "bytes": 2164,
+          "encoding": null
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PEBAD/native-01-native_log.txt",
+          "sha256": "92567c91144b8809e879b9f56c696bb49b06184826e5f3bc7888ef3fe272cb50",
+          "label": "Emuera1824+v24 native-01",
+          "bytes": 728,
+          "encoding": "utf-16"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PEBAD/native-02-native_log.txt",
+          "sha256": "92567c91144b8809e879b9f56c696bb49b06184826e5f3bc7888ef3fe272cb50",
+          "label": "Emuera1824+v24 native-02",
+          "bytes": 728,
+          "encoding": "utf-16"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PEBAD/public-01-stdout.txt",
+          "sha256": "f0b0788398ab9c3215d7d92fd0b3725ed703d44ea99ed2af346236d1836b2f7d",
+          "label": "PyEmuera 3.0.0 / 3.1.0.dev1 stdout",
+          "bytes": 250,
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PEBAD/public-01-stderr.txt",
+          "sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "label": "PyEmuera 3.0.0 / 3.1.0.dev1 stderr",
+          "bytes": 224,
+          "encoding": "cp932"
+        }
+      ],
+      "preview": "MONEYSTRの引数順序・停止位置 / MONEYSTR argument order and stop location\n\nEmuera1824+v24 native-01\nNow Loading...\nBEGIN ERROR_PE\nCONFIG LABEL=[CR]\n※※※ログファイルをemuera.logに出力しました※※※\nBEFORE PEBAD\n※※※ログファイルをemuera.logに出力しました※※※\nARG PEBAD SLOT=1 COUNT=1 ORDER=1\nARG PEBAD SLOT=2 COUNT=2 ORDER=12\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\nZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n\nEmuera1824+v24 native-02\nNow Loading...\nBEGIN ERROR_PE\nCONFIG LABEL=[CR]\n※※※ログファイルをemuera.logに出力しました※※※\nBEFORE PEBAD\n※※※ログファイルをemuera.logに出力しました※※※\nARG PEBAD SLOT=1 COUNT=1 ORDER=1\nARG PEBAD SLOT=2 COUNT=2 ORDER=12\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\nZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n\nPyEmuera 3.0.0 / 3.1.0.dev1 stdout\nNow Loading...\nBEGIN ERROR_PE\nCONFIG LABEL=[CR]\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \nBEFORE PEBAD\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \nARG PEBAD SLOT=1 COUNT=1 ORDER=1\nARG PEBAD SLOT=2 COUNT=2 ORDER=12\n\n\nPyEmuera 3.0.0 / 3.1.0.dev1 stderr\n[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\nERB/MAIN.ERB:13: E_ARGUMENT: MONEYSTR関数の第2引数の書式指定が間違っています\n  at @SYSTEM_TITLE ERB/MAIN.ERB:13\n"
+    },
+    "MONEY_FORMAT_20261116_PMBAD": {
+      "input_hashes": {
+        "ERB/MAIN.ERB": "2ee0b7a6a4916158b01893c2656b6982df2a89814fa55bfa800c041a47df5e69",
+        "csv/_Replace.csv": "451adf990fa8f914cfc89e639413bd47de44b6b37d7aff55bb82ef35fdbb1508",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "stdin": "empty",
+      "archived": {
+        "native-01/native_log": "78e4fdbce4b34661f3066895945d79f1abb35fbb53d069ab4e8bbe61e607daba",
+        "native-02/native_log": "78e4fdbce4b34661f3066895945d79f1abb35fbb53d069ab4e8bbe61e607daba",
+        "public-01/stdout": "fdab1b0ba4acea1231252a7ceb58e9d90485dc029580546e6cd0aaecbd8ab597",
+        "public-01/stderr": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb"
+      },
+      "runs": {
+        "py30": {
+          "started_utc": "2026-11-27T23:32:36.328612+00:00",
+          "ended_utc": "2026-11-27T23:32:37.685412+00:00",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit": 1,
+          "stdout_sha256": "fdab1b0ba4acea1231252a7ceb58e9d90485dc029580546e6cd0aaecbd8ab597",
+          "stdout_same_as_archived": true,
+          "stderr_sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "stderr_same_as_archived": true
+        },
+        "candidate": {
+          "started_utc": "2026-11-27T23:32:37.688458+00:00",
+          "ended_utc": "2026-11-27T23:32:39.141410+00:00",
+          "engine_sha256": "5f57f39aaa529d7ed6036e51023f447655f75ebb154bddeba493f701143f62b8",
+          "exit": 1,
+          "stdout_sha256": "fdab1b0ba4acea1231252a7ceb58e9d90485dc029580546e6cd0aaecbd8ab597",
+          "stdout_same_as_archived": true,
+          "stderr_sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "stderr_same_as_archived": true
+        }
+      },
+      "native_natural_exit": "outside_scope",
+      "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+      "historical_verdict": "different_scoped",
+      "comparison_scope": "Argument evaluation order and reached diagnostic; historical verdict retained.",
+      "markers": [
+        "ARG PMBAD SLOT=1 COUNT=1 ORDER=1",
+        "ARG PMBAD SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "stop_line": 13,
+      "diagnostic": "MONEYSTR関数の第2引数の書式指定が間違っています",
+      "files": [
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PMBAD/MAIN.ERB",
+          "sha256": "2ee0b7a6a4916158b01893c2656b6982df2a89814fa55bfa800c041a47df5e69",
+          "label": "ERB/MAIN.ERB",
+          "bytes": 734,
+          "encoding": null
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PMBAD/_Replace.csv",
+          "sha256": "451adf990fa8f914cfc89e639413bd47de44b6b37d7aff55bb82ef35fdbb1508",
+          "label": "csv/_Replace.csv",
+          "bytes": 30,
+          "encoding": null
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "emuera.config",
+          "bytes": 2164,
+          "encoding": null
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PMBAD/native-01-native_log.txt",
+          "sha256": "78e4fdbce4b34661f3066895945d79f1abb35fbb53d069ab4e8bbe61e607daba",
+          "label": "Emuera1824+v24 native-01",
+          "bytes": 708,
+          "encoding": "utf-16"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PMBAD/native-02-native_log.txt",
+          "sha256": "78e4fdbce4b34661f3066895945d79f1abb35fbb53d069ab4e8bbe61e607daba",
+          "label": "Emuera1824+v24 native-02",
+          "bytes": 708,
+          "encoding": "utf-16"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PMBAD/public-01-stdout.txt",
+          "sha256": "fdab1b0ba4acea1231252a7ceb58e9d90485dc029580546e6cd0aaecbd8ab597",
+          "label": "PyEmuera 3.0.0 / 3.1.0.dev1 stdout",
+          "bytes": 250,
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PMBAD/public-01-stderr.txt",
+          "sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "label": "PyEmuera 3.0.0 / 3.1.0.dev1 stderr",
+          "bytes": 224,
+          "encoding": "cp932"
+        }
+      ],
+      "preview": "MONEYSTRの引数順序・停止位置 / MONEYSTR argument order and stop location\n\nEmuera1824+v24 native-01\nNow Loading...\nBEGIN ERROR_PM\nCONFIG LABEL=[CR]\n※※※ログファイルをemuera.logに出力しました※※※\nBEFORE PMBAD\n※※※ログファイルをemuera.logに出力しました※※※\nARG PMBAD SLOT=1 COUNT=1 ORDER=1\nARG PMBAD SLOT=2 COUNT=2 ORDER=12\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\nMONEYSTR ZZMF0X1(),ZZMF0X2()\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n\nEmuera1824+v24 native-02\nNow Loading...\nBEGIN ERROR_PM\nCONFIG LABEL=[CR]\n※※※ログファイルをemuera.logに出力しました※※※\nBEFORE PMBAD\n※※※ログファイルをemuera.logに出力しました※※※\nARG PMBAD SLOT=1 COUNT=1 ORDER=1\nARG PMBAD SLOT=2 COUNT=2 ORDER=12\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\nMONEYSTR ZZMF0X1(),ZZMF0X2()\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n\nPyEmuera 3.0.0 / 3.1.0.dev1 stdout\nNow Loading...\nBEGIN ERROR_PM\nCONFIG LABEL=[CR]\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \nBEFORE PMBAD\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \nARG PMBAD SLOT=1 COUNT=1 ORDER=1\nARG PMBAD SLOT=2 COUNT=2 ORDER=12\n\n\nPyEmuera 3.0.0 / 3.1.0.dev1 stderr\n[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\nERB/MAIN.ERB:13: E_ARGUMENT: MONEYSTR関数の第2引数の書式指定が間違っています\n  at @SYSTEM_TITLE ERB/MAIN.ERB:13\n"
+    },
+    "MONEY_FORMAT_20261116_SEBAD": {
+      "input_hashes": {
+        "ERB/MAIN.ERB": "2890b2f9e31428a28012e225458d2f4fe6471ae69262fef2f8d2fe1cb83c3734",
+        "csv/_Replace.csv": "201c0b2f88da9a4ea63cedc57067423550b42f6266ed42099af90316b547e2a9",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "stdin": "empty",
+      "archived": {
+        "native-01/native_log": "a21925d810e068b741cbb9f1bf27f9590d00390d6b20ccaf80cd44c1bdd1207f",
+        "native-02/native_log": "a21925d810e068b741cbb9f1bf27f9590d00390d6b20ccaf80cd44c1bdd1207f",
+        "public-01/stdout": "b185ee30b5d8842742baf19490862f528da152644ca66e3cb7b6b4043f5bd186",
+        "public-01/stderr": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb"
+      },
+      "runs": {
+        "py30": {
+          "started_utc": "2026-11-27T23:32:39.144409+00:00",
+          "ended_utc": "2026-11-27T23:32:39.553260+00:00",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit": 1,
+          "stdout_sha256": "b185ee30b5d8842742baf19490862f528da152644ca66e3cb7b6b4043f5bd186",
+          "stdout_same_as_archived": true,
+          "stderr_sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "stderr_same_as_archived": true
+        },
+        "candidate": {
+          "started_utc": "2026-11-27T23:32:39.555262+00:00",
+          "ended_utc": "2026-11-27T23:32:40.009844+00:00",
+          "engine_sha256": "5f57f39aaa529d7ed6036e51023f447655f75ebb154bddeba493f701143f62b8",
+          "exit": 1,
+          "stdout_sha256": "b185ee30b5d8842742baf19490862f528da152644ca66e3cb7b6b4043f5bd186",
+          "stdout_same_as_archived": true,
+          "stderr_sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "stderr_same_as_archived": true
+        }
+      },
+      "native_natural_exit": "outside_scope",
+      "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+      "historical_verdict": "different_scoped",
+      "comparison_scope": "Argument evaluation order and reached diagnostic; historical verdict retained.",
+      "markers": [
+        "ARG SEBAD SLOT=1 COUNT=1 ORDER=1",
+        "ARG SEBAD SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "stop_line": 13,
+      "diagnostic": "MONEYSTR関数の第2引数の書式指定が間違っています",
+      "files": [
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SEBAD/MAIN.ERB",
+          "sha256": "2890b2f9e31428a28012e225458d2f4fe6471ae69262fef2f8d2fe1cb83c3734",
+          "label": "ERB/MAIN.ERB",
+          "bytes": 744,
+          "encoding": null
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SEBAD/_Replace.csv",
+          "sha256": "201c0b2f88da9a4ea63cedc57067423550b42f6266ed42099af90316b547e2a9",
+          "label": "csv/_Replace.csv",
+          "bytes": 30,
+          "encoding": null
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "emuera.config",
+          "bytes": 2164,
+          "encoding": null
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SEBAD/native-01-native_log.txt",
+          "sha256": "a21925d810e068b741cbb9f1bf27f9590d00390d6b20ccaf80cd44c1bdd1207f",
+          "label": "Emuera1824+v24 native-01",
+          "bytes": 728,
+          "encoding": "utf-16"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SEBAD/native-02-native_log.txt",
+          "sha256": "a21925d810e068b741cbb9f1bf27f9590d00390d6b20ccaf80cd44c1bdd1207f",
+          "label": "Emuera1824+v24 native-02",
+          "bytes": 728,
+          "encoding": "utf-16"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SEBAD/public-01-stdout.txt",
+          "sha256": "b185ee30b5d8842742baf19490862f528da152644ca66e3cb7b6b4043f5bd186",
+          "label": "PyEmuera 3.0.0 / 3.1.0.dev1 stdout",
+          "bytes": 250,
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SEBAD/public-01-stderr.txt",
+          "sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "label": "PyEmuera 3.0.0 / 3.1.0.dev1 stderr",
+          "bytes": 224,
+          "encoding": "cp932"
+        }
+      ],
+      "preview": "MONEYSTRの引数順序・停止位置 / MONEYSTR argument order and stop location\n\nEmuera1824+v24 native-01\nNow Loading...\nBEGIN ERROR_SE\nCONFIG LABEL=[CR]\n※※※ログファイルをemuera.logに出力しました※※※\nBEFORE SEBAD\n※※※ログファイルをemuera.logに出力しました※※※\nARG SEBAD SLOT=1 COUNT=1 ORDER=1\nARG SEBAD SLOT=2 COUNT=2 ORDER=12\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\nZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n\nEmuera1824+v24 native-02\nNow Loading...\nBEGIN ERROR_SE\nCONFIG LABEL=[CR]\n※※※ログファイルをemuera.logに出力しました※※※\nBEFORE SEBAD\n※※※ログファイルをemuera.logに出力しました※※※\nARG SEBAD SLOT=1 COUNT=1 ORDER=1\nARG SEBAD SLOT=2 COUNT=2 ORDER=12\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\nZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n\nPyEmuera 3.0.0 / 3.1.0.dev1 stdout\nNow Loading...\nBEGIN ERROR_SE\nCONFIG LABEL=[CR]\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \nBEFORE SEBAD\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \nARG SEBAD SLOT=1 COUNT=1 ORDER=1\nARG SEBAD SLOT=2 COUNT=2 ORDER=12\n\n\nPyEmuera 3.0.0 / 3.1.0.dev1 stderr\n[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\nERB/MAIN.ERB:13: E_ARGUMENT: MONEYSTR関数の第2引数の書式指定が間違っています\n  at @SYSTEM_TITLE ERB/MAIN.ERB:13\n"
+    },
+    "MONEY_FORMAT_20261116_SMBAD": {
+      "input_hashes": {
+        "ERB/MAIN.ERB": "df0607f981edb5c8166b56c5077c0265389465366ba5b44cd548909fb96ea42d",
+        "csv/_Replace.csv": "201c0b2f88da9a4ea63cedc57067423550b42f6266ed42099af90316b547e2a9",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "stdin": "empty",
+      "archived": {
+        "native-01/native_log": "7ef772904931931f98c85ee80ef08d506b41d619179306b8346bb4e2bad9449c",
+        "native-02/native_log": "7ef772904931931f98c85ee80ef08d506b41d619179306b8346bb4e2bad9449c",
+        "public-01/stdout": "ee8298d3ce60d552ae1ab58f22b9d1290c9f53368274b21ce5da8628f2141456",
+        "public-01/stderr": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb"
+      },
+      "runs": {
+        "py30": {
+          "started_utc": "2026-11-27T23:32:40.011873+00:00",
+          "ended_utc": "2026-11-27T23:32:40.426026+00:00",
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit": 1,
+          "stdout_sha256": "ee8298d3ce60d552ae1ab58f22b9d1290c9f53368274b21ce5da8628f2141456",
+          "stdout_same_as_archived": true,
+          "stderr_sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "stderr_same_as_archived": true
+        },
+        "candidate": {
+          "started_utc": "2026-11-27T23:32:40.428028+00:00",
+          "ended_utc": "2026-11-27T23:32:40.885806+00:00",
+          "engine_sha256": "5f57f39aaa529d7ed6036e51023f447655f75ebb154bddeba493f701143f62b8",
+          "exit": 1,
+          "stdout_sha256": "ee8298d3ce60d552ae1ab58f22b9d1290c9f53368274b21ce5da8628f2141456",
+          "stdout_same_as_archived": true,
+          "stderr_sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "stderr_same_as_archived": true
+        }
+      },
+      "native_natural_exit": "outside_scope",
+      "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+      "historical_verdict": "different_scoped",
+      "comparison_scope": "Argument evaluation order and reached diagnostic; historical verdict retained.",
+      "markers": [
+        "ARG SMBAD SLOT=1 COUNT=1 ORDER=1",
+        "ARG SMBAD SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "stop_line": 13,
+      "diagnostic": "MONEYSTR関数の第2引数の書式指定が間違っています",
+      "files": [
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SMBAD/MAIN.ERB",
+          "sha256": "df0607f981edb5c8166b56c5077c0265389465366ba5b44cd548909fb96ea42d",
+          "label": "ERB/MAIN.ERB",
+          "bytes": 734,
+          "encoding": null
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SMBAD/_Replace.csv",
+          "sha256": "201c0b2f88da9a4ea63cedc57067423550b42f6266ed42099af90316b547e2a9",
+          "label": "csv/_Replace.csv",
+          "bytes": 30,
+          "encoding": null
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "label": "emuera.config",
+          "bytes": 2164,
+          "encoding": null
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SMBAD/native-01-native_log.txt",
+          "sha256": "7ef772904931931f98c85ee80ef08d506b41d619179306b8346bb4e2bad9449c",
+          "label": "Emuera1824+v24 native-01",
+          "bytes": 708,
+          "encoding": "utf-16"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SMBAD/native-02-native_log.txt",
+          "sha256": "7ef772904931931f98c85ee80ef08d506b41d619179306b8346bb4e2bad9449c",
+          "label": "Emuera1824+v24 native-02",
+          "bytes": 708,
+          "encoding": "utf-16"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SMBAD/public-01-stdout.txt",
+          "sha256": "ee8298d3ce60d552ae1ab58f22b9d1290c9f53368274b21ce5da8628f2141456",
+          "label": "PyEmuera 3.0.0 / 3.1.0.dev1 stdout",
+          "bytes": 250,
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SMBAD/public-01-stderr.txt",
+          "sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+          "label": "PyEmuera 3.0.0 / 3.1.0.dev1 stderr",
+          "bytes": 224,
+          "encoding": "cp932"
+        }
+      ],
+      "preview": "MONEYSTRの引数順序・停止位置 / MONEYSTR argument order and stop location\n\nEmuera1824+v24 native-01\nNow Loading...\nBEGIN ERROR_SM\nCONFIG LABEL=[CR]\n※※※ログファイルをemuera.logに出力しました※※※\nBEFORE SMBAD\n※※※ログファイルをemuera.logに出力しました※※※\nARG SMBAD SLOT=1 COUNT=1 ORDER=1\nARG SMBAD SLOT=2 COUNT=2 ORDER=12\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\nMONEYSTR ZZMF0X1(),ZZMF0X2()\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n\nEmuera1824+v24 native-02\nNow Loading...\nBEGIN ERROR_SM\nCONFIG LABEL=[CR]\n※※※ログファイルをemuera.logに出力しました※※※\nBEFORE SMBAD\n※※※ログファイルをemuera.logに出力しました※※※\nARG SMBAD SLOT=1 COUNT=1 ORDER=1\nARG SMBAD SLOT=2 COUNT=2 ORDER=12\nMAIN.ERBの13行目でエラーが発生しました:Emuera1824+v24\nMONEYSTR ZZMF0X1(),ZZMF0X2()\nエラー内容：MONEYSTR関数の第2引数の書式指定が間違っています\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n\nPyEmuera 3.0.0 / 3.1.0.dev1 stdout\nNow Loading...\nBEGIN ERROR_SM\nCONFIG LABEL=[CR]\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \nBEFORE SMBAD\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \nARG SMBAD SLOT=1 COUNT=1 ORDER=1\nARG SMBAD SLOT=2 COUNT=2 ORDER=12\n\n\nPyEmuera 3.0.0 / 3.1.0.dev1 stderr\n[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\nERB/MAIN.ERB:13: E_ARGUMENT: MONEYSTR関数の第2引数の書式指定が間違っています\n  at @SYSTEM_TITLE ERB/MAIN.ERB:13\n"
+    }
+  }
+}

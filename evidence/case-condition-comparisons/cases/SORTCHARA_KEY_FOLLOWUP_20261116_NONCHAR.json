@@ -1,0 +1,118 @@
+{
+  "case_id": "SORTCHARA_KEY_FOLLOWUP_20261116_NONCHAR",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "b4ea6bf435e4a2cc7e7678eeb76ee480174baa2f030bfaae73481e74cc8ee31e",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/cases/SORTCHARA_KEY_FOLLOWUP_20261116_NONCHAR",
+        "value": {
+          "historical_verdict": "different_scoped",
+          "conditions": {
+            "NONCHAR": {
+              "fixture_sha256": {
+                "ERB/MAIN.ERB": "634c4d530f357540ab531296e53b44f0c34a07036218579abb26e918b4d18335",
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "CSV/CHARA0.CSV": "3bf86609096dfdd169d7aa377de7952b1e624d471524a9703f3c0195d0990596",
+                "CSV/CHARA10.CSV": "d1264c3020cc3f186177e89ff432a195d39a09f791887ca66cdd58c1fee3848f",
+                "CSV/CHARA20.CSV": "664213a7ba486a8ffc2810722b8834c7ed7950f02a771b89716f69dce476cacf",
+                "CSV/CHARA30.CSV": "1d1c4bc5d66bb95d157adf10c8ca51ec0b69ad91c846692b824679e8cfa2bbcc"
+              },
+              "selected_scope": "SORTCHARA with non-character key; stop at target line 22",
+              "native_log_sha256": "61ecdaab9aad684877e096ab62e949be1fa8509efd6b1ddd6055d3fdd7233b86",
+              "native_lines": [
+                "Now Loading...",
+                "BEGIN NONCHAR",
+                "ROSTER NONCHAR COUNT=3 MASTER=-1 TARGET=0 ASSI=2",
+                "BEFORE NONCHAR NO=30,10,20 KEY=30,10,20",
+                "SENTINEL_BEFORE NONCHAR R0=777 R1=778 S0=[SENTINEL0] S1=[SENTINEL1]",
+                "※※※ログファイルをemuera.logに出力しました※※※",
+                "MAIN.ERBの22行目でエラーが発生しました:Emuera1824+v24",
+                "SORTCHARA A:ZZSCBAD(), FORWARD",
+                "エラー内容：SORTCHARA命令:第１引数はキャラクタ変数でなければなりません",
+                "現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）",
+                "関数呼び出しスタック："
+              ],
+              "observed_runs": {
+                "public_3.0.0": {
+                  "exit_code": 1,
+                  "raw_sha256": {
+                    "stdout.bin": "520b90d3c5bd9016b3e16ab9256f6b2c8e483a3ea289b2c355f2e01f19c52bd8",
+                    "stderr.bin": "aa87565fe00d96ff0cc3b82bb193666121a1cdb3e853ae15ccfe432225189ed1",
+                    "emuera.log": "b813ba356353630d1d8d463db192d5a1d4830857611973284e2e3aa4cdb87c8d"
+                  },
+                  "stdout": [
+                    "Now Loading...",
+                    "BEGIN NONCHAR",
+                    "ROSTER NONCHAR COUNT=3 MASTER=-1 TARGET=0 ASSI=2",
+                    "BEFORE NONCHAR NO=30,10,20 KEY=30,10,20",
+                    "SENTINEL_BEFORE NONCHAR R0=777 R1=778 S0=[SENTINEL0] S1=[SENTINEL1]",
+                    "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+                    "HELPER NONCHAR SLOT=3 COUNT=1 ORDER=3"
+                  ],
+                  "stderr": [
+                    "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+                    "ERB/MAIN.ERB:22: E_TYPE: SORTCHARA needs character variable",
+                    "  at @SYSTEM_TITLE ERB/MAIN.ERB:22"
+                  ]
+                },
+                "5ab5": {
+                  "exit_code": 1,
+                  "raw_sha256": {
+                    "stdout.bin": "fbf5c77235138702df3e7cebab0751f5e0293bdcc4c1d23aa57ea1f0f3fc13be",
+                    "stderr.bin": "ab2334a53057699cb1288e7fcabd0469d1ff9a0a2d6c00b7fffdf9b7ff70519f",
+                    "emuera.log": "b813ba356353630d1d8d463db192d5a1d4830857611973284e2e3aa4cdb87c8d"
+                  },
+                  "stdout": [
+                    "Now Loading...",
+                    "BEGIN NONCHAR",
+                    "ROSTER NONCHAR COUNT=3 MASTER=-1 TARGET=0 ASSI=2",
+                    "BEFORE NONCHAR NO=30,10,20 KEY=30,10,20",
+                    "SENTINEL_BEFORE NONCHAR R0=777 R1=778 S0=[SENTINEL0] S1=[SENTINEL1]",
+                    "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+                  ],
+                  "stderr": [
+                    "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+                    "ERB/MAIN.ERB:22: E_TYPE: SORTCHARA命令:第１引数はキャラクタ変数でなければなりません",
+                    "  at @SYSTEM_TITLE ERB/MAIN.ERB:22"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/rechecked_original_saved_condition",
+        "value": {
+          "condition_confirmation": "confirmed_finite",
+          "scope": "Historical evaluation-order difference and its targeted correction. No claim about unobserved state after the fatal error.",
+          "actual_output_markers": [
+            "Native rejects MAIN.ERB:22 before helper",
+            "3.0.0 evaluates helper then rejects MAIN.ERB:22",
+            "5ab5 rejects MAIN.ERB:22 before helper"
+          ],
+          "additional_saved_evidence_sha256": {
+            "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "evidence/array-sort-split-upcheck-archived-observations/SORTCHARA195/inputs/fixture-01--native-01/csv/CHARA0.CSV": "3bf86609096dfdd169d7aa377de7952b1e624d471524a9703f3c0195d0990596",
+            "evidence/array-sort-split-upcheck-archived-observations/SORTCHARA195/inputs/fixture-01--native-01/csv/CHARA10.CSV": "d1264c3020cc3f186177e89ff432a195d39a09f791887ca66cdd58c1fee3848f",
+            "evidence/array-sort-split-upcheck-archived-observations/SORTCHARA195/inputs/fixture-01--native-01/csv/CHARA20.CSV": "664213a7ba486a8ffc2810722b8834c7ed7950f02a771b89716f69dce476cacf",
+            "evidence/array-sort-split-upcheck-archived-observations/SORTCHARA195/inputs/fixture-01--native-01/csv/CHARA30.CSV": "1d1c4bc5d66bb95d157adf10c8ca51ec0b69ad91c846692b824679e8cfa2bbcc",
+            "evidence/case-condition-comparisons/retained-assets/520b90d3c5bd9016b3e16ab9256f6b2c8e483a3ea289b2c355f2e01f19c52bd8.txt": "520b90d3c5bd9016b3e16ab9256f6b2c8e483a3ea289b2c355f2e01f19c52bd8",
+            "evidence/case-condition-comparisons/retained-assets/aa87565fe00d96ff0cc3b82bb193666121a1cdb3e853ae15ccfe432225189ed1.txt": "aa87565fe00d96ff0cc3b82bb193666121a1cdb3e853ae15ccfe432225189ed1",
+            "evidence/case-condition-comparisons/retained-assets/ab2334a53057699cb1288e7fcabd0469d1ff9a0a2d6c00b7fffdf9b7ff70519f.txt": "ab2334a53057699cb1288e7fcabd0469d1ff9a0a2d6c00b7fffdf9b7ff70519f",
+            "evidence/case-condition-comparisons/retained-assets/b813ba356353630d1d8d463db192d5a1d4830857611973284e2e3aa4cdb87c8d.txt": "b813ba356353630d1d8d463db192d5a1d4830857611973284e2e3aa4cdb87c8d",
+            "evidence/case-condition-comparisons/retained-assets/fbf5c77235138702df3e7cebab0751f5e0293bdcc4c1d23aa57ea1f0f3fc13be.txt": "fbf5c77235138702df3e7cebab0751f5e0293bdcc4c1d23aa57ea1f0f3fc13be",
+            "evidence/sortchara-nonchar-originals-20261116/fixture/ERB/MAIN.ERB": "634c4d530f357540ab531296e53b44f0c34a07036218579abb26e918b4d18335",
+            "evidence/sortchara-nonchar-originals-20261116/native.log": "61ecdaab9aad684877e096ab62e949be1fa8509efd6b1ddd6055d3fdd7233b86"
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

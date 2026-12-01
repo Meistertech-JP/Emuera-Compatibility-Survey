@@ -1,0 +1,116 @@
+{
+  "case_id": "PRINTSWCASE01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "options": [
+      "."
+    ],
+    "stdin_hex": "300a",
+    "comparison": "selected_history_or_failure_boundary",
+    "native_full_log": [
+      "Now Loading...",
+      "SIMPLE_SW_TEXT",
+      "0",
+      "AFTER_SW"
+    ],
+    "expected_selected_rows": [
+      "Now Loading...",
+      "SIMPLE_SW_TEXT",
+      "AFTER_SW"
+    ],
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "observed_rows": [
+          "Now Loading...",
+          "SIMPLE_SW_TEXT",
+          "AFTER_SW"
+        ],
+        "diagnostic": null,
+        "saved_public_stream_byte_match": {
+          "stdout": false
+        },
+        "saved_public_history_byte_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/45e7bbb1e4110e077a5eaa1bbd5a94060054b733ca8decb259f8eaf3abe0f1e9.bin",
+            "sha256": "45e7bbb1e4110e077a5eaa1bbd5a94060054b733ca8decb259f8eaf3abe0f1e9"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/c55015e0be13da51fd14105f0227ca0151f0a89e7f565906bd1f261ed8f33ad0.bin",
+            "sha256": "c55015e0be13da51fd14105f0227ca0151f0a89e7f565906bd1f261ed8f33ad0"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "observed_rows": [
+          "Now Loading...",
+          "SIMPLE_SW_TEXT",
+          "AFTER_SW"
+        ],
+        "diagnostic": null,
+        "saved_public_stream_byte_match": null,
+        "saved_public_history_byte_match": null,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/45e7bbb1e4110e077a5eaa1bbd5a94060054b733ca8decb259f8eaf3abe0f1e9.bin",
+            "sha256": "45e7bbb1e4110e077a5eaa1bbd5a94060054b733ca8decb259f8eaf3abe0f1e9"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/c55015e0be13da51fd14105f0227ca0151f0a89e7f565906bd1f261ed8f33ad0.bin",
+            "sha256": "c55015e0be13da51fd14105f0227ca0151f0a89e7f565906bd1f261ed8f33ad0"
+          }
+        }
+      }
+    },
+    "native_configuration_binding": null,
+    "fixture_refs": [
+      {
+        "file": "PRINTSWCASE01/ERB/PRINTSWCASE01.ERB",
+        "sha256": "a9dfdc9e61a2ef5e0b97151524c34423036d263ee0e4bdf4de1f596b117d9872",
+        "role": "historical_case_fixture",
+        "path": "evidence/phase2-registered-fixtures-and-inputs/PRINTSWCASE01/ERB/PRINTSWCASE01.ERB"
+      },
+      {
+        "file": "PRINTSWCASE01/input-tape.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "role": "historical_input_tape",
+        "path": "evidence/phase2-registered-fixtures-and-inputs/PRINTSWCASE01/input-tape.txt"
+      }
+    ],
+    "archived_outputs": {
+      "emuera-emuera.log": {
+        "path": "evidence/phase2-case-registered-observations/PRINTSWCASE01/emuera-emuera.log",
+        "sha256": "2c8a573fd62bed83e6f0b87a933a1d32c120694aaa740c9e1bd7baeb778a6e5f",
+        "encoding": "utf-16"
+      },
+      "pyemuera-stdout.bin": {
+        "path": "evidence/phase2-case-registered-observations/PRINTSWCASE01/pyemuera-stdout.bin",
+        "sha256": "59f8fc2d663639690e8d94eeee2a17a3440ed391440d8ea4832c4ee9e8d01e11",
+        "encoding": "cp932"
+      },
+      "pyemuera-outputlog.bin": {
+        "path": "evidence/phase2-case-registered-observations/PRINTSWCASE01/pyemuera-outputlog.bin",
+        "sha256": "c55015e0be13da51fd14105f0227ca0151f0a89e7f565906bd1f261ed8f33ad0",
+        "encoding": "utf-16"
+      }
+    },
+    "historical_scope": "Native output crop and UTF-16 log, Py CP932 stdout and UTF-16 log; both contain SIMPLE_SW_TEXT and AFTER_SW around one consumed input",
+    "native_execution_timing_measured": false
+  }
+}

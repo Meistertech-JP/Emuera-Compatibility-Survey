@@ -1,0 +1,141 @@
+{
+  "case_id": "SAVEVAR_PREP_CONST_HEADER_20261116",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "e5456003864cb94857b7c14d313f470f1d2357456a77c19ae6378a48d55f7ad2"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Preserved setup values, SAVEVAR stop position and diagnostic. Fatal post-state and natural Native exit were unobserved.",
+    "native_lines": [
+      "Now Loading...",
+      "SAVEVAR_CONST_BEFORE|C=7|R0=761116|R1=861116|RS=[STRING_METHOD_UNUSED]",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "SEARCHBOUND01.ERBの7行目でエラーが発生しました:Emuera1824+v24",
+      "SAVEVAR \"remaining-const\", \"caption\", ZZSV_CONST",
+      "エラー内容：SAVEVAR命令:第3引数に変数以外を指定することはできません",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_stop_line": 7,
+    "native_diagnostic": "SAVEVAR命令:第3引数に変数以外を指定することはできません",
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/savevar-prep-original-historical/inputs/4c2600b68b43b833dd07ebd5e9e55c551693d618077eed147359dd88e335dfa3/SEARCHBOUND01.ERB",
+        "sha256": "4c2600b68b43b833dd07ebd5e9e55c551693d618077eed147359dd88e335dfa3"
+      },
+      "emuera.config": {
+        "path": "evidence/savevar-prep-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "ERB/VARS.ERH": {
+        "path": "evidence/savevar-prep-original-historical/inputs/1aeb8e3ab1fe6b990d2ac65f1985f059c5e7599914e9112d8e4d75ae5b9cdeb7/VARS.ERH",
+        "sha256": "1aeb8e3ab1fe6b990d2ac65f1985f059c5e7599914e9112d8e4d75ae5b9cdeb7"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/savevar-prep-original-historical/SAVEVAR_PREP_CONST_HEADER_20261116/native.log",
+        "sha256": "820d4c7b17dcbe72cbaed9b342c39f6f469e4ce99de4b7acc1a07586632c263a",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/savevar-prep-original-historical/SAVEVAR_PREP_CONST_HEADER_20261116/stdout.bin",
+        "sha256": "fd5ebe9943bd4e116b713eb10e1e435eb69955aa4a66e6ec2333a4b20c9bb7ae",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/savevar-prep-original-historical/SAVEVAR_PREP_CONST_HEADER_20261116/stderr.bin",
+        "sha256": "e4d9bfe4ebb6d5d040540dee1396ca04db6940d2a09b16fa3d6bd80396cbe3a0",
+        "encoding": "cp932"
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "checks": {
+          "native_stop_line_match": true,
+          "native_diagnostic_body_match": false,
+          "native_before_lines_match": true,
+          "after_or_divzero_absent": true
+        },
+        "diagnostics": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/SEARCHBOUND01.ERB:7: E_SOURCE_UNIMPLEMENTED: SAVEVAR is NotImplCodeEE in the supplied src1824; no fake success implementation",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7"
+        ],
+        "selected_lines": [
+          "SAVEVAR_CONST_BEFORE|C=7|R0=761116|R1=861116|RS=[STRING_METHOD_UNUSED]"
+        ],
+        "archived_cli_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/fd5ebe9943bd4e116b713eb10e1e435eb69955aa4a66e6ec2333a4b20c9bb7ae.bin",
+            "sha256": "fd5ebe9943bd4e116b713eb10e1e435eb69955aa4a66e6ec2333a4b20c9bb7ae",
+            "size": 146
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e4d9bfe4ebb6d5d040540dee1396ca04db6940d2a09b16fa3d6bd80396cbe3a0.bin",
+            "sha256": "e4d9bfe4ebb6d5d040540dee1396ca04db6940d2a09b16fa3d6bd80396cbe3a0",
+            "size": 285
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/8ae8915f7f1625f327f198f32b50ffbc119d18d303bf820b7842286bc8436301.bin",
+            "sha256": "8ae8915f7f1625f327f198f32b50ffbc119d18d303bf820b7842286bc8436301",
+            "size": 178
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "checks": {
+          "native_stop_line_match": true,
+          "native_diagnostic_body_match": true,
+          "native_before_lines_match": true,
+          "after_or_divzero_absent": true
+        },
+        "diagnostics": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/SEARCHBOUND01.ERB:7: E_ARGUMENT: SAVEVAR命令:第3引数に変数以外を指定することはできません",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7"
+        ],
+        "selected_lines": [
+          "SAVEVAR_CONST_BEFORE|C=7|R0=761116|R1=861116|RS=[STRING_METHOD_UNUSED]"
+        ],
+        "archived_cli_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/fd5ebe9943bd4e116b713eb10e1e435eb69955aa4a66e6ec2333a4b20c9bb7ae.bin",
+            "sha256": "fd5ebe9943bd4e116b713eb10e1e435eb69955aa4a66e6ec2333a4b20c9bb7ae",
+            "size": 146
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/30b382a467b1f9b51e40616e5b5436d4ef8874f8fea9800fb33209e45f99b72e.bin",
+            "sha256": "30b382a467b1f9b51e40616e5b5436d4ef8874f8fea9800fb33209e45f99b72e",
+            "size": 248
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/8ae8915f7f1625f327f198f32b50ffbc119d18d303bf820b7842286bc8436301.bin",
+            "sha256": "8ae8915f7f1625f327f198f32b50ffbc119d18d303bf820b7842286bc8436301",
+            "size": 178
+          }
+        }
+      }
+    }
+  }
+}

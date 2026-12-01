@@ -1,0 +1,103 @@
+{
+  "case_id": "MACROFUNC01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "7a3c1348b6d80be34f8060063ea248b3c1b5f8a36765e20164a4e665e9e1d950",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/cases/MACROFUNC01",
+        "value": {
+          "historical_verdict": "different_scoped",
+          "native_lines": [
+            "Now Loading...",
+            "警告Lv2:Header.ERH:1行目:関数型マクロは宣言できません",
+            "ERHの読み込み中にエラーが発生したため処理を終了しました"
+          ],
+          "native_natural_exit_observed": false,
+          "source_index": {
+            "path": "evidence/macrofunc01-originals-20261125/case-index.json",
+            "sha256": "21fb7a336ead5aafc44cbfb11f35ec3715b21a69def6908e383f1f3cc489ffe8"
+          },
+          "fixture_sha256": {
+            "ERB/Header.ERH": "cb7f5efab8e62f7295af14a9c73398a220bdd2a6d3f984771c61f70226b42150",
+            "ERB/MACROFUNC01.ERB": "8b7c76afef45440b8c60760aea17e596e1a86900e3f8d492d85e1520ca246ede",
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          },
+          "runs": {
+            "public": {
+              "exit_code": 1,
+              "stderr_lines": [
+                "ERB/Header.ERH:1: E_UNSUPPORTED: Parameterized #DEFINE is not implemented"
+              ],
+              "streams": {
+                "stdout.bin": {
+                  "path": "MACROFUNC01/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+                  "size": 16
+                },
+                "stderr.bin": {
+                  "path": "MACROFUNC01/public/stderr.bin",
+                  "sha256": "5ca8e25eb5bc5a7cd05e299e6b4754be6a2ec74bfd45334f37790bf3cc9b30d0",
+                  "size": 75
+                }
+              }
+            },
+            "candidate": {
+              "exit_code": 1,
+              "stderr_lines": [
+                "警告Lv2:Header.ERH:1行目:関数型マクロは宣言できません",
+                "ERHの読み込み中にエラーが発生したため処理を終了しました"
+              ],
+              "streams": {
+                "stdout.bin": {
+                  "path": "MACROFUNC01/candidate/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+                  "size": 16
+                },
+                "stderr.bin": {
+                  "path": "MACROFUNC01/candidate/stderr.bin",
+                  "sha256": "d9282a704c4d836d581935ad7e71f96245e0d418922a28c75a61aee8bf3c4611",
+                  "size": 112
+                }
+              }
+            },
+            "current": {
+              "exit_code": 1,
+              "stderr_lines": [
+                "警告Lv2:Header.ERH:1行目:関数型マクロは宣言できません",
+                "ERHの読み込み中にエラーが発生したため処理を終了しました"
+              ],
+              "streams": {
+                "stdout.bin": {
+                  "path": "MACROFUNC01/current/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+                  "size": 16
+                },
+                "stderr.bin": {
+                  "path": "MACROFUNC01/current/stderr.bin",
+                  "sha256": "d9282a704c4d836d581935ad7e71f96245e0d418922a28c75a61aee8bf3c4611",
+                  "size": 112
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/readback/MACROFUNC01",
+        "value": {
+          "scope": "Original Header.ERH declaration is refused at line 1. Current engine matches Native warning and header-load stop; public 3.0.0 reported an unsupported parameterized #DEFINE.",
+          "actual_output_markers": [
+            "警告Lv2:Header.ERH:1行目:関数型マクロは宣言できません",
+            "ERHの読み込み中にエラーが発生したため処理を終了しました"
+          ]
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

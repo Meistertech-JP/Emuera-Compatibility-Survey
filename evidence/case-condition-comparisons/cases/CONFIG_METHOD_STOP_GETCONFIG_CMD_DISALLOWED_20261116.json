@@ -1,0 +1,97 @@
+{
+  "case_id": "CONFIG_METHOD_STOP_GETCONFIG_CMD_DISALLOWED_20261116",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "emuera.config": {
+        "path": "evidence/config-stopped-state-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "ERB/CONFIGGUARD.ERB": {
+        "path": "evidence/config-stopped-state-historical/inputs/6bd33a26fd223310f5fd9894b31ba6d873792b69dbead369b58c985c9a0e5fea/CONFIGGUARD.ERB",
+        "sha256": "6bd33a26fd223310f5fd9894b31ba6d873792b69dbead369b58c985c9a0e5fea"
+      }
+    },
+    "archived_outputs": {
+      "native-registered-stop.json": {
+        "path": "evidence/config-stopped-state-historical/CONFIG_METHOD_STOP_GETCONFIG_CMD_DISALLOWED_20261116/native-registered-stop.json",
+        "sha256": "ac00c230b6e456d60a0184c90af8d1d7deb36963132f91143060140cab255440",
+        "encoding": "utf-8"
+      },
+      "pyemuera-debugger-stop.json": {
+        "path": "evidence/config-stopped-state-historical/CONFIG_METHOD_STOP_GETCONFIG_CMD_DISALLOWED_20261116/pyemuera-debugger-stop.json",
+        "sha256": "30e4fbfd48faca5db9b7bcadbda1407d08c66e8591c5150bfd8cc5f834c45a64",
+        "encoding": "utf-8"
+      }
+    },
+    "native_selected_slots": {
+      "RESULT:0": 777,
+      "RESULT:1": 0,
+      "RESULTS:0": "SENTINEL"
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:25:32.511456+00:00",
+        "finished_utc": "2026-11-28T21:25:32.932531+00:00",
+        "observer_exit_code": 0,
+        "advisories": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "outcome": "error",
+        "fault": {
+          "file": "CONFIGGUARD.ERB",
+          "line": 13,
+          "body": "GETCONFIG関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+          "formatted": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIG関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません"
+        },
+        "selected_slots": {
+          "RESULT:0": 777,
+          "RESULT:1": 0,
+          "RESULTS:0": "SENTINEL"
+        },
+        "streams": {
+          "state_observer": {
+            "path": "evidence/case-condition-comparisons/streams/5288f78604bf729c7579c32e0ca5cc7808a76626af4733fb48767b95b34673ef.bin",
+            "sha256": "5288f78604bf729c7579c32e0ca5cc7808a76626af4733fb48767b95b34673ef",
+            "size": 705
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:25:32.933576+00:00",
+        "finished_utc": "2026-11-28T21:25:33.375683+00:00",
+        "observer_exit_code": 0,
+        "advisories": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "outcome": "error",
+        "fault": {
+          "file": "CONFIGGUARD.ERB",
+          "line": 13,
+          "body": "GETCONFIG関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+          "formatted": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIG関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません"
+        },
+        "selected_slots": {
+          "RESULT:0": 777,
+          "RESULT:1": 0,
+          "RESULTS:0": "SENTINEL"
+        },
+        "streams": {
+          "state_observer": {
+            "path": "evidence/case-condition-comparisons/streams/5288f78604bf729c7579c32e0ca5cc7808a76626af4733fb48767b95b34673ef.bin",
+            "sha256": "5288f78604bf729c7579c32e0ca5cc7808a76626af4733fb48767b95b34673ef",
+            "size": 705
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false,
+    "scope": "Three selected slots only. Native reference is the frozen registered observation, not the original debugger snapshots. The CLI process exit and unprinted VM state are not compared."
+  }
+}

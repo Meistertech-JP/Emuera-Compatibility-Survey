@@ -1,0 +1,579 @@
+{
+  "cases": {
+    "SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113": {
+      "historical_verdict": "different_scoped",
+      "survey_pointer": "/main_scenarios/1645",
+      "files": [
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "0acfd59cbed17878d3e02900069b2fba11f64ca4514ba956cfa14c279f27f6b3",
+          "bytes": 260,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/fixture/resources/PIX221.BMP",
+          "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+          "bytes": 90,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/fixture/resources/SPRITE229.csv",
+          "sha256": "c45d4c56da40c85ac5306df93be15a0dbf87eb31251f4f15444bca1c7866f2c7",
+          "bytes": 26,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/native.log",
+          "sha256": "73aae6cee78826e50d06bb8b81c56e7830dbdc49038e005af4babc4a646db9e9",
+          "bytes": 280,
+          "label": "Native Emuera historical log / 本家保存ログ"
+        },
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/public.stdout.bin",
+          "sha256": "663f9d029bf796ddc7726dde9fac987de6e051ec2b38899a0f34c316e8e24ef7",
+          "bytes": 50,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/public.stderr.bin",
+          "sha256": "50faf64edd1abbfab25b229e35ae0472207a9ccbed21b5f115a92c5543e07482",
+          "bytes": 170,
+          "label": "PyEmuera 3.0.0 stderr"
+        }
+      ],
+      "preview": "保存ログと製品回帰 / Saved logs and product regression\n\n登録済みスプライトの存在と状態・継続。画素や描画は評価外。\nExisting sprite metadata, state and continuation. Pixels and drawing are outside this comparison.\n\nWindows / Linux · PASS · test_survey_html219.HtmlBufferQueries.test_original_active_sprite_metadata\n\nNative Emuera1824+v24 (original_sprite_resource)\nNow Loading...\nBEGIN_SPRITECREATED_EXISTING_229\nEXISTS229=1\nSTATE229 RESULT=701 RESULTS=[sentinel229]\nDONE_SPRITECREATED_EXISTING_229\n\nPyEmuera 3.0.0 stdout (SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113)\nNow Loading...\nBEGIN_SPRITECREATED_EXISTING_229\n\nPyEmuera 3.0.0 stderr (SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113)\nresources\\SPRITE229.csv:1: E_UNSUPPORTED: SPRITECREATED with active resource declarations requires an image resource backend\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5",
+      "scope": "登録済みスプライトの存在と状態・継続。画素や描画は評価外。\nExisting sprite metadata, state and continuation. Pixels and drawing are outside this comparison.",
+      "product_case_pointer": "/cases/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113",
+      "product_manifest": "tests/fixtures/survey-sprite-created/manifest.json",
+      "product_manifest_sha256": "403e19cd7341dfe5acdca9f406e51b1c8a47860676ae1abc838cf08ddd9b1df8",
+      "formal_test_id": "test_survey_html219.HtmlBufferQueries.test_original_active_sprite_metadata",
+      "replay": "python -X utf8 -m unittest discover -s tests -p test_survey_html219.py",
+      "conditions": [
+        {
+          "condition": "original_sprite_resource",
+          "product_native_path": "tests/fixtures/survey-sprite-created/objects/73aae6cee78826e50d06bb8b81c56e7830dbdc49038e005af4babc4a646db9e9",
+          "native_paths": [
+            "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/native.log"
+          ],
+          "native_sha256": "73aae6cee78826e50d06bb8b81c56e7830dbdc49038e005af4babc4a646db9e9",
+          "inputs": {
+            "tests/fixtures/survey-sprite-created/objects/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc": {
+              "survey_path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/fixture/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            },
+            "tests/fixtures/survey-sprite-created/objects/0acfd59cbed17878d3e02900069b2fba11f64ca4514ba956cfa14c279f27f6b3": {
+              "survey_path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/fixture/ERB/SEARCHBOUND01.ERB",
+              "sha256": "0acfd59cbed17878d3e02900069b2fba11f64ca4514ba956cfa14c279f27f6b3"
+            },
+            "tests/fixtures/survey-sprite-created/objects/38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210": {
+              "survey_path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/fixture/resources/PIX221.BMP",
+              "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210"
+            },
+            "tests/fixtures/survey-sprite-created/objects/c45d4c56da40c85ac5306df93be15a0dbf87eb31251f4f15444bca1c7866f2c7": {
+              "survey_path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/fixture/resources/SPRITE229.csv",
+              "sha256": "c45d4c56da40c85ac5306df93be15a0dbf87eb31251f4f15444bca1c7866f2c7"
+            }
+          }
+        }
+      ]
+    },
+    "UNICODE_EXPRESSION_BOUNDARY_000D_20261114_PRINTFORML_CR_DIFFERENCE": {
+      "historical_verdict": "different_scoped",
+      "survey_pointer": "/main_scenarios/1667",
+      "files": [
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "1d5a5f6d621c304ade9be30d257f8a650fc8c623e33580e3aed05a01cdedae16",
+          "bytes": 374,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/native.log",
+          "sha256": "f00b453d066846cff7a58064be2e8d8381fe3fab30aa8aa1786379b5627be093",
+          "bytes": 310,
+          "label": "Native Emuera historical log / 本家保存ログ"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-expression-20261114/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "384a95bdcde2a46c2e0f545cb5f1a9997dd44ad587b3c57ef2a6e9b7148d64d3",
+          "bytes": 320,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-expression-20261114/native.log",
+          "sha256": "158608f91b9cb69f4a39cda2b9ea4f0812cfc9d586824fb9f3da71842915bf29",
+          "bytes": 174,
+          "label": "Native Emuera historical log / 本家保存ログ"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/public.log",
+          "sha256": "d4d1d0567c2ae762f9e28e871edf637e06db0fdfaff903af86edc9dd86998369",
+          "bytes": 308,
+          "label": "PyEmuera 3.0.0 history"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/public.stdout.bin",
+          "sha256": "2141651b931620cc85994424a89f960cd07d78cb7a7f6e23c730d8086a6ea52a",
+          "bytes": 211,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/public.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-expression-20261114/public.log",
+          "sha256": "158608f91b9cb69f4a39cda2b9ea4f0812cfc9d586824fb9f3da71842915bf29",
+          "bytes": 174,
+          "label": "PyEmuera 3.0.0 history"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-expression-20261114/public.stdout.bin",
+          "sha256": "5e89315012a17def7c2ff963fcc522d46f71c3de95937a091366690f23f2c60c",
+          "bytes": 144,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-expression-20261114/public.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "PyEmuera 3.0.0 stderr"
+        }
+      ],
+      "preview": "保存ログと製品回帰 / Saved logs and product regression\n\n式形式のCRを含む保存ログと値の別観測。\nSaved output history with embedded CR and the separate expression-form value observation.\n\nWindows / Linux · PASS · test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops\n\nNative Emuera1824+v24 (embedded_cr_raw_log)\nNow Loading...\nCASE UNICODE_EXPRESSION_BOUNDARY_000D_20261114\nBEFORE\nHELPER A=1 B=1\nAFTER VALUE=[\\r] N=1 A=1 B=1 RESULT=777 RESULTS0=[SENTINEL]\nDONE\n\nNative Emuera1824+v24 (numeric_cr_value_readback)\nNow Loading...\nCR_VALUE BYTE=13 LEN=1 A=1 B=1 RESULT0=777 RESULTS0=[SENTINEL]\nDONE\n\nPyEmuera 3.0.0 history (unicode-expression-boundary-000d-20261114)\nNow Loading...\nCASE UNICODE_EXPRESSION_BOUNDARY_000D_20261114\nBEFORE\nHELPER A=1 B=1\nAFTER VALUE=[] N=1 A=1 B=1 RESULT=777 RESULTS0=[SENTINEL]\nDONE\n\nPyEmuera 3.0.0 stdout (unicode-expression-boundary-000d-20261114)\nNow Loading...\nCASE UNICODE_EXPRESSION_BOUNDARY_000D_20261114\nBEFORE\nHELPER A=1 B=1\nAFTER VALUE=[] N=1 A=1 B=1 RESULT=777 RESULTS0=[SENTINEL]\nDONE\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \n\nPyEmuera 3.0.0 stderr (unicode-expression-boundary-000d-20261114)\n[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\n\nPyEmuera 3.0.0 history (unicode-cr-value-expression-20261114)\nNow Loading...\nCR_VALUE BYTE=13 LEN=1 A=1 B=1 RESULT0=777 RESULTS0=[SENTINEL]\nDONE\n\nPyEmuera 3.0.0 stdout (unicode-cr-value-expression-20261114)\nNow Loading...\nCR_VALUE BYTE=13 LEN=1 A=1 B=1 RESULT0=777 RESULTS0=[SENTINEL]\nDONE\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \n\nPyEmuera 3.0.0 stderr (unicode-cr-value-expression-20261114)\n[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+      "scope": "式形式のCRを含む保存ログと値の別観測。\nSaved output history with embedded CR and the separate expression-form value observation.",
+      "product_case_pointer": "/cases/308",
+      "product_manifest": "tests/fixtures/survey-observed-boundaries/manifest.json",
+      "product_manifest_sha256": "36305d16010ec67277b7c9cb8d4df3bc03ae4530f2a4ca3d7963702cc728bbc7",
+      "formal_test_id": "test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops",
+      "replay": "python -X utf8 -m unittest discover -s tests -p test_survey_observed_boundaries.py",
+      "conditions": [
+        {
+          "condition": "embedded_cr_raw_log",
+          "product_native_path": "tests/fixtures/survey-observed-boundaries/inputs/cr-unicode-expression-boundary-000d-20261114/native.bin",
+          "native_paths": [
+            "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/native.log"
+          ],
+          "native_sha256": "f00b453d066846cff7a58064be2e8d8381fe3fab30aa8aa1786379b5627be093",
+          "inputs": {
+            "tests/fixtures/survey-observed-boundaries/inputs/cr-unicode-expression-boundary-000d-20261114/SEARCHBOUND01.ERB": {
+              "survey_path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/fixture/ERB/SEARCHBOUND01.ERB",
+              "sha256": "1d5a5f6d621c304ade9be30d257f8a650fc8c623e33580e3aed05a01cdedae16"
+            },
+            "tests/fixtures/survey-observed-boundaries/emuera.config": {
+              "survey_path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/fixture/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            }
+          }
+        },
+        {
+          "condition": "numeric_cr_value_readback",
+          "product_native_path": "tests/fixtures/survey-observed-boundaries/inputs/cr-unicode-cr-value-expression-20261114/native.bin",
+          "native_paths": [
+            "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-expression-20261114/native.log"
+          ],
+          "native_sha256": "158608f91b9cb69f4a39cda2b9ea4f0812cfc9d586824fb9f3da71842915bf29",
+          "inputs": {
+            "tests/fixtures/survey-observed-boundaries/inputs/cr-unicode-cr-value-expression-20261114/SEARCHBOUND01.ERB": {
+              "survey_path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-expression-20261114/fixture/ERB/SEARCHBOUND01.ERB",
+              "sha256": "384a95bdcde2a46c2e0f545cb5f1a9997dd44ad587b3c57ef2a6e9b7148d64d3"
+            },
+            "tests/fixtures/survey-observed-boundaries/emuera.config": {
+              "survey_path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/fixture/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            }
+          }
+        }
+      ]
+    },
+    "UNICODE_METHOD_BOUNDARY_000D_20261114_PRINTFORML_CR_DIFFERENCE": {
+      "historical_verdict": "different_scoped",
+      "survey_pointer": "/main_scenarios/1672",
+      "files": [
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "ee512415f03ab76428e525495f86e11bf57e6080ac3d7c9fb2dabf8f0e5e8f3a",
+          "bytes": 380,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/native.log",
+          "sha256": "6e4c09f21abc00bba45f20bd080b205f2418191fe565d3f4ff3606e73c2d314b",
+          "bytes": 288,
+          "label": "Native Emuera historical log / 本家保存ログ"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-method-20261114/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "209c1a258a8f983807b0ba54f14ba86d443b79cc30eafec553b330b344d83444",
+          "bytes": 330,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-method-20261114/native.log",
+          "sha256": "68c20f50b6f765316c5a63a50e775a10310642ab8d850a7c6571b63bec6508ff",
+          "bytes": 160,
+          "label": "Native Emuera historical log / 本家保存ログ"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/public.log",
+          "sha256": "00f2f0aa9425227e4311aca0c3c8c228b36bde1c89b6e817a94f407a90f50cd5",
+          "bytes": 284,
+          "label": "PyEmuera 3.0.0 history"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/public.stdout.bin",
+          "sha256": "efcb85e11d1005026369e24ebea1318d448600b0efa5afe136073c889bbf9c16",
+          "bytes": 199,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/public.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-method-20261114/public.log",
+          "sha256": "52fc29bb0d187db8ddd445e6a2fe60fb5db8ce23f6412511b8942c925f1f39c9",
+          "bytes": 158,
+          "label": "PyEmuera 3.0.0 history"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-method-20261114/public.stdout.bin",
+          "sha256": "ae8b634521d327a1775b1e6de8160a66671335183ed3bfe7005993324cdf7ee1",
+          "bytes": 136,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-method-20261114/public.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "PyEmuera 3.0.0 stderr"
+        }
+      ],
+      "preview": "保存ログと製品回帰 / Saved logs and product regression\n\nメソッド形式のCRを含む保存ログと値・RESULTSの別観測。\nSaved output history with embedded CR and the separate method-form value/RESULTS observation.\n\nWindows / Linux · PASS · test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops\n\nNative Emuera1824+v24 (embedded_cr_raw_log)\nNow Loading...\nCASE UNICODE_METHOD_BOUNDARY_000D_20261114\nBEFORE\nHELPER A=1 B=1\nAFTER VALUE=[\\r] N=1 A=1 B=1 RESULT=777 RESULTS0=[\\r]\nDONE\n\nNative Emuera1824+v24 (numeric_cr_value_readback)\nNow Loading...\nCR_VALUE BYTE=13 LEN=1 A=1 B=1 RESULT0=777 RESULTS0=[\\r]\nDONE\n\nPyEmuera 3.0.0 history (unicode-method-boundary-000d-20261114)\nNow Loading...\nCASE UNICODE_METHOD_BOUNDARY_000D_20261114\nBEFORE\nHELPER A=1 B=1\nAFTER VALUE=[] N=1 A=1 B=1 RESULT=777 RESULTS0=[]\nDONE\n\nPyEmuera 3.0.0 stdout (unicode-method-boundary-000d-20261114)\nNow Loading...\nCASE UNICODE_METHOD_BOUNDARY_000D_20261114\nBEFORE\nHELPER A=1 B=1\nAFTER VALUE=[] N=1 A=1 B=1 RESULT=777 RESULTS0=[]\nDONE\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \n\nPyEmuera 3.0.0 stderr (unicode-method-boundary-000d-20261114)\n[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\n\nPyEmuera 3.0.0 history (unicode-cr-value-method-20261114)\nNow Loading...\nCR_VALUE BYTE=13 LEN=1 A=1 B=1 RESULT0=777 RESULTS0=[]\nDONE\n\nPyEmuera 3.0.0 stdout (unicode-cr-value-method-20261114)\nNow Loading...\nCR_VALUE BYTE=13 LEN=1 A=1 B=1 RESULT0=777 RESULTS0=[]\nDONE\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \n\nPyEmuera 3.0.0 stderr (unicode-cr-value-method-20261114)\n[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+      "scope": "メソッド形式のCRを含む保存ログと値・RESULTSの別観測。\nSaved output history with embedded CR and the separate method-form value/RESULTS observation.",
+      "product_case_pointer": "/cases/309",
+      "product_manifest": "tests/fixtures/survey-observed-boundaries/manifest.json",
+      "product_manifest_sha256": "36305d16010ec67277b7c9cb8d4df3bc03ae4530f2a4ca3d7963702cc728bbc7",
+      "formal_test_id": "test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops",
+      "replay": "python -X utf8 -m unittest discover -s tests -p test_survey_observed_boundaries.py",
+      "conditions": [
+        {
+          "condition": "embedded_cr_raw_log",
+          "product_native_path": "tests/fixtures/survey-observed-boundaries/inputs/cr-unicode-method-boundary-000d-20261114/native.bin",
+          "native_paths": [
+            "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/native.log"
+          ],
+          "native_sha256": "6e4c09f21abc00bba45f20bd080b205f2418191fe565d3f4ff3606e73c2d314b",
+          "inputs": {
+            "tests/fixtures/survey-observed-boundaries/inputs/cr-unicode-method-boundary-000d-20261114/SEARCHBOUND01.ERB": {
+              "survey_path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/fixture/ERB/SEARCHBOUND01.ERB",
+              "sha256": "ee512415f03ab76428e525495f86e11bf57e6080ac3d7c9fb2dabf8f0e5e8f3a"
+            },
+            "tests/fixtures/survey-observed-boundaries/emuera.config": {
+              "survey_path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/fixture/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            }
+          }
+        },
+        {
+          "condition": "numeric_cr_value_readback",
+          "product_native_path": "tests/fixtures/survey-observed-boundaries/inputs/cr-unicode-cr-value-method-20261114/native.bin",
+          "native_paths": [
+            "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-method-20261114/native.log"
+          ],
+          "native_sha256": "68c20f50b6f765316c5a63a50e775a10310642ab8d850a7c6571b63bec6508ff",
+          "inputs": {
+            "tests/fixtures/survey-observed-boundaries/inputs/cr-unicode-cr-value-method-20261114/SEARCHBOUND01.ERB": {
+              "survey_path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-method-20261114/fixture/ERB/SEARCHBOUND01.ERB",
+              "sha256": "209c1a258a8f983807b0ba54f14ba86d443b79cc30eafec553b330b344d83444"
+            },
+            "tests/fixtures/survey-observed-boundaries/emuera.config": {
+              "survey_path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/fixture/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            }
+          }
+        }
+      ]
+    },
+    "REND_GOTO_ZERO_NESTED_NORMAL_20261115": {
+      "historical_verdict": "different_scoped",
+      "survey_pointer": "/main_scenarios/1986",
+      "files": [
+        {
+          "path": "evidence/rend-draw-originals-20261115/REND_GOTO_ZERO_NESTED_NORMAL_20261115/SEARCHBOUND01.ERB",
+          "sha256": "75bd261c86e61c046a6a5020d2ffda3f52489c9c5217f2ae262b5cc6ab380e64",
+          "bytes": 1464,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/rend-draw-originals-20261115/REND_GOTO_ZERO_NESTED_NORMAL_20261115/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/rend-draw-originals-20261115/REND_GOTO_ZERO_NESTED_NORMAL_20261115/native.log",
+          "sha256": "fabd59e10d3d00bfcc4a7c32ef479851ce2ac6662c1db3098b920a1eb4f870dd",
+          "bytes": 1476,
+          "label": "Native Emuera historical log / 本家保存ログ"
+        },
+        {
+          "path": "evidence/rend-draw-originals-20261115/REND_GOTO_ZERO_NESTED_NORMAL_20261115/public.stdout.bin",
+          "sha256": "3f880ac2d88a1fe8c739680c4e2b0348b2b927ef3f1fc2e0e8510a23cdd8ebb8",
+          "bytes": 713,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/rend-draw-originals-20261115/REND_GOTO_ZERO_NESTED_NORMAL_20261115/public.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "PyEmuera 3.0.0 stderr"
+        }
+      ],
+      "preview": "保存ログと製品回帰 / Saved logs and product regression\n\nゼロ回と入れ子REPEATの状態・警告とローカルGOTO後の継続。\nState and warning for zero and nested REPEAT, and continuation after the local GOTO.\n\nWindows / Linux · PASS · test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops\n\nNative Emuera1824+v24 (original_zero_nested_and_local_goto)\nNow Loading...\n警告Lv1:SEARCHBOUND01.ERB:24行目:REPEAT文が入れ子にされています（無限ループの恐れがあります）\nREPEAT RGINNER()\nRG_ZERO_PRE C=37 H=0 R=701 S=RG_SENTINEL\nRG_ZERO_POST C=0 H=1 B=0 R=701 S=RG_SENTINEL\nRG_POS C=0 B=1 R=701 S=RG_SENTINEL\nRG_POS C=1 B=2 R=701 S=RG_SENTINEL\nRG_POS C=2 B=3 R=701 S=RG_SENTINEL\nRG_POS_POST C=3 B=3 R=701 S=RG_SENTINEL\nRG_OUTER_PRE C=0 O=1 H=2 R=701 S=RG_SENTINEL\nRG_INNER C=0 I=1 H=3 R=701 S=RG_SENTINEL\nRG_INNER_POST C=1 O=1 I=1 H=3 R=701 S=RG_SENTINEL\nRG_NEST_POST C=2 O=1 I=1 H=3 R=701 S=RG_SENTINEL\nRG_GOTO_PRE C=2 B=3 R=701 S=RG_SENTINEL\nRG_GOTO_HIT C=2 B=3 R=701 S=RG_SENTINEL\nRG_LOOP_HIT C=0 B=3 R=701 S=RG_SENTINEL\nRG_LOOP_HIT C=1 B=3 R=701 S=RG_SENTINEL\nRG_DONE C=2 B=3 O=1 I=1 H=3 R=701 S=RG_SENTINEL\n\nPyEmuera 3.0.0 stdout (REND_GOTO_ZERO_NESTED_NORMAL_20261115)\nNow Loading...\nRG_ZERO_PRE C=37 H=0 R=701 S=RG_SENTINEL\nRG_ZERO_POST C=0 H=1 B=0 R=701 S=RG_SENTINEL\nRG_POS C=0 B=1 R=701 S=RG_SENTINEL\nRG_POS C=1 B=2 R=701 S=RG_SENTINEL\nRG_POS C=2 B=3 R=701 S=RG_SENTINEL\nRG_POS_POST C=3 B=3 R=701 S=RG_SENTINEL\nRG_OUTER_PRE C=0 O=1 H=2 R=701 S=RG_SENTINEL\nRG_INNER C=0 I=1 H=3 R=701 S=RG_SENTINEL\nRG_INNER_POST C=1 O=1 I=1 H=3 R=701 S=RG_SENTINEL\nRG_NEST_POST C=2 O=1 I=1 H=3 R=701 S=RG_SENTINEL\nRG_GOTO_PRE C=2 B=3 R=701 S=RG_SENTINEL\nRG_GOTO_HIT C=2 B=3 R=701 S=RG_SENTINEL\nRG_LOOP_HIT C=0 B=3 R=701 S=RG_SENTINEL\nRG_LOOP_HIT C=1 B=3 R=701 S=RG_SENTINEL\nRG_DONE C=2 B=3 O=1 I=1 H=3 R=701 S=RG_SENTINEL\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \n\nPyEmuera 3.0.0 stderr (REND_GOTO_ZERO_NESTED_NORMAL_20261115)\n[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+      "scope": "ゼロ回と入れ子REPEATの状態・警告とローカルGOTO後の継続。\nState and warning for zero and nested REPEAT, and continuation after the local GOTO.",
+      "product_case_pointer": "/cases/265",
+      "product_manifest": "tests/fixtures/survey-observed-boundaries/manifest.json",
+      "product_manifest_sha256": "36305d16010ec67277b7c9cb8d4df3bc03ae4530f2a4ca3d7963702cc728bbc7",
+      "formal_test_id": "test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops",
+      "replay": "python -X utf8 -m unittest discover -s tests -p test_survey_observed_boundaries.py",
+      "conditions": [
+        {
+          "condition": "original_zero_nested_and_local_goto",
+          "product_native_path": "tests/fixtures/survey-observed-boundaries/inputs/REND_GOTO_ZERO_NESTED_NORMAL_20261115/native.log",
+          "native_paths": [
+            "evidence/rend-draw-originals-20261115/REND_GOTO_ZERO_NESTED_NORMAL_20261115/native.log"
+          ],
+          "native_sha256": "fabd59e10d3d00bfcc4a7c32ef479851ce2ac6662c1db3098b920a1eb4f870dd",
+          "inputs": {
+            "tests/fixtures/survey-observed-boundaries/inputs/REND_GOTO_ZERO_NESTED_NORMAL_20261115/SEARCHBOUND01.ERB": {
+              "survey_path": "evidence/rend-draw-originals-20261115/REND_GOTO_ZERO_NESTED_NORMAL_20261115/SEARCHBOUND01.ERB",
+              "sha256": "75bd261c86e61c046a6a5020d2ffda3f52489c9c5217f2ae262b5cc6ab380e64"
+            },
+            "tests/fixtures/survey-observed-boundaries/inputs/REND_GOTO_ZERO_NESTED_NORMAL_20261115/emuera.config": {
+              "survey_path": "evidence/rend-draw-originals-20261115/REND_GOTO_ZERO_NESTED_NORMAL_20261115/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            }
+          }
+        }
+      ]
+    },
+    "GOTO_MISSING_LOCAL_LABEL_20261115": {
+      "historical_verdict": "different_scoped",
+      "survey_pointer": "/main_scenarios/1987",
+      "files": [
+        {
+          "path": "evidence/assignment-goto-savenos-originals-20261113/GOTO_MISSING_LOCAL_LABEL_20261115/SEARCHBOUND01.ERB",
+          "sha256": "cc230013daec35a9271babae41073f7686b4e1c8ab14b1c2e666169505636001",
+          "bytes": 312,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/assignment-goto-savenos-originals-20261113/GOTO_MISSING_LOCAL_LABEL_20261115/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/assignment-goto-savenos-originals-20261113/GOTO_MISSING_LOCAL_LABEL_20261115/native.log",
+          "sha256": "607efbb4d783a0ac6d39547e40d37c3de24caad73451ba7ce4040a942494aafa",
+          "bytes": 720,
+          "label": "Native Emuera historical log / 本家保存ログ"
+        },
+        {
+          "path": "evidence/assignment-goto-savenos-originals-20261113/GOTO_MISSING_LOCAL_LABEL_20261115/public.stdout.bin",
+          "sha256": "3e1ae875bd27749b93876be8fe2345b952a49ed87e6b316c183c731d770ef775",
+          "bytes": 115,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/assignment-goto-savenos-originals-20261113/GOTO_MISSING_LOCAL_LABEL_20261115/public.stderr.bin",
+          "sha256": "ce3b81df0741d3486e2614d7a0dae13fdf73ec337809b936c538724446a26dbe",
+          "bytes": 223,
+          "label": "PyEmuera 3.0.0 stderr"
+        }
+      ],
+      "preview": "保存ログと製品回帰 / Saved logs and product regression\n\n存在しないGOTOラベルの停止位置・診断・到達済み出力。\nStop line, diagnostic and preceding output for a missing local GOTO label.\n\nWindows / Linux · PASS · test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops\n\nNative Emuera1824+v24 (original_missing_literal_label)\nNow Loading...\n警告Lv2:SEARCHBOUND01.ERB:7行目:指定されたラベル名\"$RG_ABSENT_LOCAL\"は現在の関数内に存在しません\nGOTO RG_ABSENT_LOCAL\nRG_MISSING_PRE B=41 R=701 S=RG_SENTINEL\n※※※ログファイルをemuera.logに出力しました※※※\nSEARCHBOUND01.ERBの7行目でエラーが発生しました:Emuera1824+v24\nGOTO RG_ABSENT_LOCAL\nエラー内容：指定されたラベル名\"$RG_ABSENT_LOCAL\"は現在の関数内に存在しません\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\n関数呼び出しスタック：\n\nPyEmuera 3.0.0 stdout (GOTO_MISSING_LOCAL_LABEL_20261115)\nNow Loading...\nRG_MISSING_PRE B=41 R=701 S=RG_SENTINEL\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \n\nPyEmuera 3.0.0 stderr (GOTO_MISSING_LOCAL_LABEL_20261115)\n[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\nERB/SEARCHBOUND01.ERB:7: E_FUNCTION: Unknown label $RG_ABSENT_LOCAL\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7",
+      "scope": "存在しないGOTOラベルの停止位置・診断・到達済み出力。\nStop line, diagnostic and preceding output for a missing local GOTO label.",
+      "product_case_pointer": "/cases/264",
+      "product_manifest": "tests/fixtures/survey-observed-boundaries/manifest.json",
+      "product_manifest_sha256": "36305d16010ec67277b7c9cb8d4df3bc03ae4530f2a4ca3d7963702cc728bbc7",
+      "formal_test_id": "test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops",
+      "replay": "python -X utf8 -m unittest discover -s tests -p test_survey_observed_boundaries.py",
+      "conditions": [
+        {
+          "condition": "original_missing_literal_label",
+          "product_native_path": "tests/fixtures/survey-observed-boundaries/inputs/GOTO_MISSING_LOCAL_LABEL_20261115/native.log",
+          "native_paths": [
+            "evidence/assignment-goto-savenos-originals-20261113/GOTO_MISSING_LOCAL_LABEL_20261115/native.log"
+          ],
+          "native_sha256": "607efbb4d783a0ac6d39547e40d37c3de24caad73451ba7ce4040a942494aafa",
+          "inputs": {
+            "tests/fixtures/survey-observed-boundaries/inputs/GOTO_MISSING_LOCAL_LABEL_20261115/SEARCHBOUND01.ERB": {
+              "survey_path": "evidence/assignment-goto-savenos-originals-20261113/GOTO_MISSING_LOCAL_LABEL_20261115/SEARCHBOUND01.ERB",
+              "sha256": "cc230013daec35a9271babae41073f7686b4e1c8ab14b1c2e666169505636001"
+            },
+            "tests/fixtures/survey-observed-boundaries/inputs/GOTO_MISSING_LOCAL_LABEL_20261115/emuera.config": {
+              "survey_path": "evidence/assignment-goto-savenos-originals-20261113/GOTO_MISSING_LOCAL_LABEL_20261115/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            }
+          }
+        }
+      ]
+    },
+    "REF_ref02_size1_20261115": {
+      "historical_verdict": "different_scoped",
+      "survey_pointer": "/main_scenarios/2135",
+      "files": [
+        {
+          "path": "evidence/ref-modifier-originals-20261115/REF_ref02_size1_20261115/SEARCHBOUND01.ERB",
+          "sha256": "d06c442d37a7a0d829033851a2862a9102ac90c765826b0b56baa1d718471244",
+          "bytes": 202,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/ref-modifier-originals-20261115/REF_ref02_size1_20261115/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/ref-modifier-originals-20261115/REF_ref02_size1_20261115/native.log",
+          "sha256": "cea88b872a630f3de5b2a256c0d59513813d6d3edaea70a2330cfcbcdaee90bc",
+          "bytes": 416,
+          "label": "Native Emuera historical log / 本家保存ログ"
+        },
+        {
+          "path": "evidence/ref-modifier-originals-20261115/REF_ref02_size1_20261115/public.stdout.bin",
+          "sha256": "3af6db6f2f77b0dd950253171d28b36da456f1b7d2ad19a7b604b667f08e8e8f",
+          "bytes": 188,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/ref-modifier-originals-20261115/REF_ref02_size1_20261115/public.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "PyEmuera 3.0.0 stderr"
+        }
+      ],
+      "preview": "保存ログと製品回帰 / Saved logs and product regression\n\n既定設定におけるREF配列サイズ指定の宣言診断。強制実行の追試は製品側の別条件。\nREF declaration diagnostic for an explicit array size under the original default. The product has a separate forced-execution follow-up.\n\nWindows / Linux · PASS · test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops\n\nNative Emuera1824+v24 (archived_original_default)\nNow Loading...\n警告Lv2:SEARCHBOUND01.ERB:11行目:参照型変数にはサイズを指定できません(サイズを省略するか0を指定してください)\n#DIM REF AUD_R, 1\nERBコードに解釈不可能な行があるためEmueraを終了します\n※互換性オプション「解釈不可能な行があっても実行する」により強制的に動作させることができます\nemuera.logにログを出力します\n\nPyEmuera 3.0.0 stdout (REF_ref02_size1_20261115)\nNow Loading...\nREF_PREP_BEFORE|A=0\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \nREF_PREP_BODY\nREF_PREP_AFTER|A=1\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \n\nPyEmuera 3.0.0 stderr (REF_ref02_size1_20261115)\n[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+      "scope": "既定設定におけるREF配列サイズ指定の宣言診断。強制実行の追試は製品側の別条件。\nREF declaration diagnostic for an explicit array size under the original default. The product has a separate forced-execution follow-up.",
+      "product_case_pointer": "/cases/270",
+      "product_manifest": "tests/fixtures/survey-observed-boundaries/manifest.json",
+      "product_manifest_sha256": "36305d16010ec67277b7c9cb8d4df3bc03ae4530f2a4ca3d7963702cc728bbc7",
+      "formal_test_id": "test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops",
+      "replay": "python -X utf8 -m unittest discover -s tests -p test_survey_observed_boundaries.py",
+      "conditions": [
+        {
+          "condition": "archived_original_default",
+          "product_native_path": "tests/fixtures/survey-observed-boundaries/inputs/REF_ref02_size1_20261115/native.log",
+          "native_paths": [
+            "evidence/ref-modifier-originals-20261115/REF_ref02_size1_20261115/native.log"
+          ],
+          "native_sha256": "cea88b872a630f3de5b2a256c0d59513813d6d3edaea70a2330cfcbcdaee90bc",
+          "inputs": {
+            "tests/fixtures/survey-observed-boundaries/inputs/REF_ref02_size1_20261115/SEARCHBOUND01.ERB": {
+              "survey_path": "evidence/ref-modifier-originals-20261115/REF_ref02_size1_20261115/SEARCHBOUND01.ERB",
+              "sha256": "d06c442d37a7a0d829033851a2862a9102ac90c765826b0b56baa1d718471244"
+            },
+            "tests/fixtures/survey-observed-boundaries/inputs/REF_ref02_size1_20261115/emuera.config": {
+              "survey_path": "evidence/ref-modifier-originals-20261115/REF_ref02_size1_20261115/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            }
+          }
+        }
+      ]
+    },
+    "REF_ref02_initializer_20261115": {
+      "historical_verdict": "different_scoped",
+      "survey_pointer": "/main_scenarios/2136",
+      "files": [
+        {
+          "path": "evidence/ref-modifier-originals-20261115/REF_ref02_initializer_20261115/SEARCHBOUND01.ERB",
+          "sha256": "cf037d55acbf604dfab0051798453013ce1076bc51dd133f8a8561c5c431eb43",
+          "bytes": 259,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/ref-modifier-originals-20261115/REF_ref02_initializer_20261115/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Case-linked input / ケースの入力"
+        },
+        {
+          "path": "evidence/ref-modifier-originals-20261115/REF_ref02_initializer_20261115/native.log",
+          "sha256": "2d7a2f5a9199db0f245000349d66ee0e335c55ea4a0ab3b8a009b3e493e97ebc",
+          "bytes": 400,
+          "label": "Native Emuera historical log / 本家保存ログ"
+        },
+        {
+          "path": "evidence/ref-modifier-originals-20261115/REF_ref02_initializer_20261115/public.stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "bytes": 16,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/ref-modifier-originals-20261115/REF_ref02_initializer_20261115/public.stderr.bin",
+          "sha256": "2a04071b78d2ea649b71f7fe54455236849f3c2f331bebbed009205ff25a8125",
+          "bytes": 134,
+          "label": "PyEmuera 3.0.0 stderr"
+        }
+      ],
+      "preview": "保存ログと製品回帰 / Saved logs and product regression\n\n既定設定におけるREF初期値指定の宣言診断。強制実行の追試は製品側の別条件。\nREF declaration diagnostic for an initializer under the original default. The product has a separate forced-execution follow-up.\n\nWindows / Linux · PASS · test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops\n\nNative Emuera1824+v24 (archived_original_default)\nNow Loading...\n警告Lv2:SEARCHBOUND01.ERB:11行目:参照型変数には初期値を設定できません\n#DIM REF AUD_R, 0 = AUD_INIT()\nERBコードに解釈不可能な行があるためEmueraを終了します\n※互換性オプション「解釈不可能な行があっても実行する」により強制的に動作させることができます\nemuera.logにログを出力します\n\nPyEmuera 3.0.0 stdout (REF_ref02_initializer_20261115)\nNow Loading...\n\nPyEmuera 3.0.0 stderr (REF_ref02_initializer_20261115)\nERB/SEARCHBOUND01.ERB:11: E_UNSUPPORTED: User-defined functions in declaration initializers; only built-in expressions are supported",
+      "scope": "既定設定におけるREF初期値指定の宣言診断。強制実行の追試は製品側の別条件。\nREF declaration diagnostic for an initializer under the original default. The product has a separate forced-execution follow-up.",
+      "product_case_pointer": "/cases/271",
+      "product_manifest": "tests/fixtures/survey-observed-boundaries/manifest.json",
+      "product_manifest_sha256": "36305d16010ec67277b7c9cb8d4df3bc03ae4530f2a4ca3d7963702cc728bbc7",
+      "formal_test_id": "test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops",
+      "replay": "python -X utf8 -m unittest discover -s tests -p test_survey_observed_boundaries.py",
+      "conditions": [
+        {
+          "condition": "archived_original_default",
+          "product_native_path": "tests/fixtures/survey-observed-boundaries/inputs/REF_ref02_initializer_20261115/native.log",
+          "native_paths": [
+            "evidence/ref-modifier-originals-20261115/REF_ref02_initializer_20261115/native.log"
+          ],
+          "native_sha256": "2d7a2f5a9199db0f245000349d66ee0e335c55ea4a0ab3b8a009b3e493e97ebc",
+          "inputs": {
+            "tests/fixtures/survey-observed-boundaries/inputs/REF_ref02_initializer_20261115/SEARCHBOUND01.ERB": {
+              "survey_path": "evidence/ref-modifier-originals-20261115/REF_ref02_initializer_20261115/SEARCHBOUND01.ERB",
+              "sha256": "cf037d55acbf604dfab0051798453013ce1076bc51dd133f8a8561c5c431eb43"
+            },
+            "tests/fixtures/survey-observed-boundaries/inputs/REF_ref02_initializer_20261115/emuera.config": {
+              "survey_path": "evidence/ref-modifier-originals-20261115/REF_ref02_initializer_20261115/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "source_zip_sha256": "f0fe45b7e7bd21f233d58b222e3afb1ecc733e0aecb5ef733bd8ff247fe5bcff",
+  "pyz_sha256": "5f57f39aaa529d7ed6036e51023f447655f75ebb154bddeba493f701143f62b8",
+  "formal_suite_receipts": {
+    "Windows": "68a00655eb4ff2e720e150a124a16984a207710b6aca1872f3fa5b19db371f9f",
+    "Linux": "c66d51cd312ea28d3536232e02b503d31d9aeccda10d471c6400670bb2ea0818"
+  }
+}

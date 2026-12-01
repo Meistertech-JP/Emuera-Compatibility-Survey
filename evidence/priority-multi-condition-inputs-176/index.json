@@ -1,0 +1,2657 @@
+{
+  "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "inventory_sha256": "0fad84890d7c84e3c15c31d4412d12c665743f1049e8fb4d114787c928c97eae",
+  "cases": {
+    "LOADGLOBAL_CORRUPT_TRUNCATION_20261115": {
+      "historical_verdict": "different_scoped",
+      "comparison": {
+        "member": "evidence/loadglobal-corrupt-20261115/RUN_COMPARISON.json",
+        "sha256": "8368b888d262153dc7c6c154698c95e3e83f62ad2987ef1bdc93fc14ee874090"
+      },
+      "conditions": [
+        {
+          "id": "tail_truncation",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadglobal-corrupt-20261115/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "2b4bdfe59743906e2d8e65310663cb73c433dd3025f76262cea7f34b0ab17e02"
+                },
+                "ERB/GLOBAL205.ERH": {
+                  "member": "evidence/loadglobal-corrupt-20261115/native/ERB/GLOBAL205.ERH",
+                  "sha256": "822d11bc9a96a4fa705664ecfde784ecdc9c522b9b4258bfe163f1595869e5a3"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadglobal-corrupt-20261115/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "mutated_save": {
+                "member": "evidence/loadglobal-corrupt-20261115/native/global.sav",
+                "sha256": "0350f7dde4d161714a29785b825b9bc96937ec9baf0075b5a6b9c8df2ad82539"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadglobal-corrupt-20261115/native/emuera.log",
+                  "sha256": "a7f28042801bb4a6cae0776ac4de444d042c0aaa3d5ed4476852563216c6e1a3"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadglobal-corrupt-20261115/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "2b4bdfe59743906e2d8e65310663cb73c433dd3025f76262cea7f34b0ab17e02"
+                },
+                "ERB/GLOBAL205.ERH": {
+                  "member": "evidence/loadglobal-corrupt-20261115/public/ERB/GLOBAL205.ERH",
+                  "sha256": "822d11bc9a96a4fa705664ecfde784ecdc9c522b9b4258bfe163f1595869e5a3"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadglobal-corrupt-20261115/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "mutated_save": {
+                "member": "evidence/loadglobal-corrupt-20261115/public/.pyemuera/saves/global.json",
+                "sha256": "991f88eb242fefbe97358d1bbf027332d437c9fe25de5f0593626c9fd00daca9"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadglobal-corrupt-20261115/public/.pyemuera/logs/emuera.log",
+                  "sha256": "32d3593789b109d6fe1a143c874236ca0bdff35d2a444b60cc19063ad539945b"
+                },
+                {
+                  "member": "evidence/loadglobal-corrupt-20261115/public/verified.stderr.bin",
+                  "sha256": "ab89c40cb61d25b9371d3af1172e5c999669766e99c86ea0a9b6e2c72854cf88"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "file": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115/tail_truncation/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "2b4bdfe59743906e2d8e65310663cb73c433dd3025f76262cea7f34b0ab17e02"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115/tail_truncation/Emuera/ERB/GLOBAL205.ERH",
+          "role": "historical Emuera input",
+          "sha256": "822d11bc9a96a4fa705664ecfde784ecdc9c522b9b4258bfe163f1595869e5a3"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115/tail_truncation/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115/tail_truncation/Emuera/save/global.sav",
+          "role": "historical generated save fixture",
+          "sha256": "0350f7dde4d161714a29785b825b9bc96937ec9baf0075b5a6b9c8df2ad82539"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115/tail_truncation/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "2b4bdfe59743906e2d8e65310663cb73c433dd3025f76262cea7f34b0ab17e02"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115/tail_truncation/PyEmuera/ERB/GLOBAL205.ERH",
+          "role": "historical PyEmuera input",
+          "sha256": "822d11bc9a96a4fa705664ecfde784ecdc9c522b9b4258bfe163f1595869e5a3"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115/tail_truncation/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115/tail_truncation/PyEmuera/save/global.json",
+          "role": "historical generated save fixture",
+          "sha256": "991f88eb242fefbe97358d1bbf027332d437c9fe25de5f0593626c9fd00daca9"
+        }
+      ],
+      "outputs": {
+        "PyEmuera": [
+          {
+            "file": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115/tail_truncation/PyEmuera/verified.stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "ab89c40cb61d25b9371d3af1172e5c999669766e99c86ea0a9b6e2c72854cf88"
+          }
+        ]
+      },
+      "scope": "The engines consumed their own save formats. The two corruption conditions have different input bytes; identical PyEmuera log bytes are shared only as output evidence."
+    },
+    "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115": {
+      "historical_verdict": "different_scoped",
+      "comparison": {
+        "member": "evidence/loadglobal-corrupt-20261115/RUN_COMPARISON.json",
+        "sha256": "8368b888d262153dc7c6c154698c95e3e83f62ad2987ef1bdc93fc14ee874090"
+      },
+      "conditions": [
+        {
+          "id": "second_global_integer_invalid",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadglobal-corrupt-20261115/value-corruption/native-value/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "2b4bdfe59743906e2d8e65310663cb73c433dd3025f76262cea7f34b0ab17e02"
+                },
+                "ERB/GLOBAL205.ERH": {
+                  "member": "evidence/loadglobal-corrupt-20261115/value-corruption/native-value/ERB/GLOBAL205.ERH",
+                  "sha256": "822d11bc9a96a4fa705664ecfde784ecdc9c522b9b4258bfe163f1595869e5a3"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadglobal-corrupt-20261115/value-corruption/native-value/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "mutated_save": {
+                "member": "evidence/loadglobal-corrupt-20261115/value-corruption/native-value/global.sav",
+                "sha256": "f66000e2b56051e9f489a4686e719beda311c5555aac61ad8bf092a0961904e3"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadglobal-corrupt-20261115/value-corruption/native-value/emuera.log",
+                  "sha256": "f6b6af64980601c5c9b7f09bc3e462de26a057b40760e19486b72da4b282b61a"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadglobal-corrupt-20261115/value-corruption/public-value/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "2b4bdfe59743906e2d8e65310663cb73c433dd3025f76262cea7f34b0ab17e02"
+                },
+                "ERB/GLOBAL205.ERH": {
+                  "member": "evidence/loadglobal-corrupt-20261115/value-corruption/public-value/ERB/GLOBAL205.ERH",
+                  "sha256": "822d11bc9a96a4fa705664ecfde784ecdc9c522b9b4258bfe163f1595869e5a3"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadglobal-corrupt-20261115/value-corruption/public-value/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "mutated_save": {
+                "member": "evidence/loadglobal-corrupt-20261115/value-corruption/public-value/.pyemuera/saves/global.json",
+                "sha256": "b4124759c57e9abd80b2d5ae81228ea057703d70dc5a8fbc23268256a081ad05"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadglobal-corrupt-20261115/value-corruption/public-value/.pyemuera/logs/emuera.log",
+                  "sha256": "32d3593789b109d6fe1a143c874236ca0bdff35d2a444b60cc19063ad539945b"
+                },
+                {
+                  "member": "evidence/loadglobal-corrupt-20261115/value-corruption/public-value/verified.stderr.bin",
+                  "sha256": "22c25940f4589fbd1f7e124a0f95f529ca3d2f30f0911348b9bfba276f8e3ef5"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "file": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115/second_global_integer_invalid/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "2b4bdfe59743906e2d8e65310663cb73c433dd3025f76262cea7f34b0ab17e02"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115/second_global_integer_invalid/Emuera/ERB/GLOBAL205.ERH",
+          "role": "historical Emuera input",
+          "sha256": "822d11bc9a96a4fa705664ecfde784ecdc9c522b9b4258bfe163f1595869e5a3"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115/second_global_integer_invalid/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115/second_global_integer_invalid/Emuera/save/global.sav",
+          "role": "historical generated save fixture",
+          "sha256": "f66000e2b56051e9f489a4686e719beda311c5555aac61ad8bf092a0961904e3"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115/second_global_integer_invalid/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "2b4bdfe59743906e2d8e65310663cb73c433dd3025f76262cea7f34b0ab17e02"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115/second_global_integer_invalid/PyEmuera/ERB/GLOBAL205.ERH",
+          "role": "historical PyEmuera input",
+          "sha256": "822d11bc9a96a4fa705664ecfde784ecdc9c522b9b4258bfe163f1595869e5a3"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115/second_global_integer_invalid/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115/second_global_integer_invalid/PyEmuera/save/global.json",
+          "role": "historical generated save fixture",
+          "sha256": "b4124759c57e9abd80b2d5ae81228ea057703d70dc5a8fbc23268256a081ad05"
+        }
+      ],
+      "outputs": {
+        "PyEmuera": [
+          {
+            "file": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115/second_global_integer_invalid/PyEmuera/verified.stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "22c25940f4589fbd1f7e124a0f95f529ca3d2f30f0911348b9bfba276f8e3ef5"
+          }
+        ]
+      },
+      "scope": "The engines consumed their own save formats. The two corruption conditions have different input bytes; identical PyEmuera log bytes are shared only as output evidence."
+    },
+    "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115": {
+      "historical_verdict": "different_scoped",
+      "comparison": {
+        "member": "evidence/setcolor-boundaries-20261115/COMPARISON.json",
+        "sha256": "196ef24853ae1db1de1ad3334149734e5b3ef6b84ed396c59b000ecfc4ee3d9d"
+      },
+      "conditions": [
+        {
+          "id": "packed-color-negative",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-negative/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "cc58e2664ebe74c7b9b415d620699ed8e9a095de1e847c2577c4c6c425bb1db6",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-negative/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-negative/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-negative/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-negative/native/emuera.log",
+                  "sha256": "dcdd7a82626d069728d6d504f088e6c1b5748edab55a7434c77d13b61d601db1",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0108.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-negative/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "cc58e2664ebe74c7b9b415d620699ed8e9a095de1e847c2577c4c6c425bb1db6"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-negative/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-negative/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-negative/public/stderr.bin",
+                  "sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "packed-color-overflow",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-overflow/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "cc4c8e0fd16dd5e1f26213e9b623dcacfe566264a824fb665cc22c54029da91e",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-overflow/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-overflow/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-overflow/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-overflow/native/emuera.log",
+                  "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0107.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-overflow/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "cc4c8e0fd16dd5e1f26213e9b623dcacfe566264a824fb665cc22c54029da91e"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-overflow/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-overflow/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-color-overflow/public/stderr.bin",
+                  "sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "packed-bgcolor-negative",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-negative/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "cf3b0272b5212baf7a1f9ff22fb86b28fbc0131baa47193a32f542d87fcde07c",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-negative/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-negative/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-negative/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-negative/native/emuera.log",
+                  "sha256": "dcdd7a82626d069728d6d504f088e6c1b5748edab55a7434c77d13b61d601db1",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0108.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-negative/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "cf3b0272b5212baf7a1f9ff22fb86b28fbc0131baa47193a32f542d87fcde07c"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-negative/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-negative/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-negative/public/stderr.bin",
+                  "sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "packed-bgcolor-overflow",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-overflow/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "fa71e4f13081dd886d9880b14eecc724fc5694adb68ecc65960ba85fcc9ca52d",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-overflow/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-overflow/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-overflow/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-overflow/native/emuera.log",
+                  "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0107.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-overflow/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "fa71e4f13081dd886d9880b14eecc724fc5694adb68ecc65960ba85fcc9ca52d"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-overflow/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-overflow/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/packed-bgcolor-overflow/public/stderr.bin",
+                  "sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "rgb-valid-edges",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/rgb-valid-edges/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "9caee914ec0bcc3a8ca7b88c23162b6b1cca3668a6db46d4d3d50bdf9e1c6355",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/rgb-valid-edges/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/rgb-valid-edges/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/rgb-valid-edges/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/rgb-valid-edges/native/emuera.log",
+                  "sha256": "725ce9ab340f8d2cf50b0f40ed92bd6d90d571e98d9791d524f70b4d90590eab",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0121.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/rgb-valid-edges/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "9caee914ec0bcc3a8ca7b88c23162b6b1cca3668a6db46d4d3d50bdf9e1c6355"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/rgb-valid-edges/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/rgb-valid-edges/public/stdout.bin",
+                  "sha256": "ace2df31a294d999722cdf0c2ed3e565abcb75cc379621a96864e0074e12e5ce"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/rgb-valid-edges/public/stderr.bin",
+                  "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "bgcolor-constant-component-overflow",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-constant-component-overflow/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "57be0a5db3ed46a7d952d7d14c3471f9f760636f69fcbe463d2e13fe7d1ef780",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-constant-component-overflow/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-constant-component-overflow/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-constant-component-overflow/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-constant-component-overflow/native/emuera.log",
+                  "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0107.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-constant-component-overflow/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "57be0a5db3ed46a7d952d7d14c3471f9f760636f69fcbe463d2e13fe7d1ef780"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-constant-component-overflow/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-constant-component-overflow/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-constant-component-overflow/public/stderr.bin",
+                  "sha256": "16940286e5faf412713d69e02e7d023e65290462cd460a1449b9f9a2198a3e4c"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "color-runtime-component-overflow",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-runtime-component-overflow/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "bd7586b2a42b8dd6501c02dcba291c004859f9eeb4f5fecf37aae2834b4bdce4",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-runtime-component-overflow/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-runtime-component-overflow/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-runtime-component-overflow/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-runtime-component-overflow/native/emuera.log",
+                  "sha256": "c5406f773946a1d7668f29f065cf68a37aa7c9fd7dcc3c4a54dfd472460a02b3",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0116.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-runtime-component-overflow/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "bd7586b2a42b8dd6501c02dcba291c004859f9eeb4f5fecf37aae2834b4bdce4"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-runtime-component-overflow/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-runtime-component-overflow/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-runtime-component-overflow/public/stderr.bin",
+                  "sha256": "09e27774177a0a582fe07f8d396f2486e4922f92900abc263807fb44dfb2d49b"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "bgcolor-runtime-component-overflow",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-runtime-component-overflow/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "c17eabf4eef9ac67cc4e502fa9789de98646022373f909c2d64b37bded6b24b7",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-runtime-component-overflow/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-runtime-component-overflow/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-runtime-component-overflow/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-runtime-component-overflow/native/emuera.log",
+                  "sha256": "eeddbdf71f77d673eaff63cd41fd1fa2abcddba1181ba26b9f2f2b9252521a38",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0111.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-runtime-component-overflow/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "c17eabf4eef9ac67cc4e502fa9789de98646022373f909c2d64b37bded6b24b7"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-runtime-component-overflow/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-runtime-component-overflow/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-runtime-component-overflow/public/stderr.bin",
+                  "sha256": "ddccbb1f99243e0b25d037a60df825fd5f45cb25ddbe2047b2425a2e7ee6c9c8"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "color-evaluate-components-before-range-check",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-evaluate-components-before-range-check/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "7c056dfd99116b19897926f6378bfa082af9fe601bf8903f680246187d4330d6",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-evaluate-components-before-range-check/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-evaluate-components-before-range-check/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-evaluate-components-before-range-check/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-evaluate-components-before-range-check/native/emuera.log",
+                  "sha256": "29cdead453b0ef4a353ee65393303d624d1a883133859a6b46cc2358c0aaf25c",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0115.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-evaluate-components-before-range-check/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "7c056dfd99116b19897926f6378bfa082af9fe601bf8903f680246187d4330d6"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-evaluate-components-before-range-check/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-evaluate-components-before-range-check/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-evaluate-components-before-range-check/public/stderr.bin",
+                  "sha256": "17ca7eea1c9a1d59b0957e9fe7d2ac4c836c1080b12483f003044a0a4b6573c2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "bgcolor-evaluate-components-before-range-check",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-evaluate-components-before-range-check/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "e5e3e287d6147dfe1b5905a1658cac3bda5cd719c447aded5fc5fc2721a4d71d",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-evaluate-components-before-range-check/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-evaluate-components-before-range-check/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-evaluate-components-before-range-check/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-evaluate-components-before-range-check/native/emuera.log",
+                  "sha256": "0507a75df46d4c1a6ef8ebed7bf48dd6dc55d6b796f7bfd18efcb0f4c7599ea4",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0110.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-evaluate-components-before-range-check/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "e5e3e287d6147dfe1b5905a1658cac3bda5cd719c447aded5fc5fc2721a4d71d"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-evaluate-components-before-range-check/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-evaluate-components-before-range-check/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-evaluate-components-before-range-check/public/stderr.bin",
+                  "sha256": "d13bb5a58344305fb5c5c2f9e2f6668b42b1cd9e69ca0bd7b1668152d2fcef6f"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "color-dynamic-packed-negative",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-negative/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "bfd98eaa3e401c28b07c0e836ee3a6e0f4a52077552c734a42269c2b78a938ed",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-negative/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-negative/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-negative/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-negative/native/emuera.log",
+                  "sha256": "dcdd7a82626d069728d6d504f088e6c1b5748edab55a7434c77d13b61d601db1",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0108.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-negative/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "bfd98eaa3e401c28b07c0e836ee3a6e0f4a52077552c734a42269c2b78a938ed"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-negative/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-negative/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-negative/public/stderr.bin",
+                  "sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "color-dynamic-packed-overflow",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-overflow/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "41204af7c6c6d3c7fd86beca6ac008d82bd5bb026b9d9d9bf56bb34a677c4625",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-overflow/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-overflow/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-overflow/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-overflow/native/emuera.log",
+                  "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0107.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-overflow/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "41204af7c6c6d3c7fd86beca6ac008d82bd5bb026b9d9d9bf56bb34a677c4625"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-overflow/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-overflow/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-overflow/public/stderr.bin",
+                  "sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "bgcolor-dynamic-packed-negative",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-negative/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "abccd27025c3fa34ad22512dd3758d039ee900d4249c5e88b948a2fe95bcfd09",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-negative/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-negative/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-negative/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-negative/native/emuera.log",
+                  "sha256": "dcdd7a82626d069728d6d504f088e6c1b5748edab55a7434c77d13b61d601db1",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0108.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-negative/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "abccd27025c3fa34ad22512dd3758d039ee900d4249c5e88b948a2fe95bcfd09"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-negative/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-negative/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-negative/public/stderr.bin",
+                  "sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "bgcolor-dynamic-packed-overflow",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-overflow/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "075632270a64a13ea86e50d1260362c439c41085aca22175a7b32424531c35b2",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-overflow/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-overflow/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-overflow/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-overflow/native/emuera.log",
+                  "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0107.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-overflow/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "075632270a64a13ea86e50d1260362c439c41085aca22175a7b32424531c35b2"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-overflow/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-overflow/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-overflow/public/stderr.bin",
+                  "sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "color-constant-component-overflow",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-constant-component-overflow/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "431308e09e4fa4605a175b45abe7662d1aaf42f644166d4e6d339624616cd8f3",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-constant-component-overflow/Emuera/ERB/SEARCHBOUND01.ERB"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-constant-component-overflow/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                  "public_member": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-constant-component-overflow/Emuera/emuera.config"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-constant-component-overflow/native/emuera.log",
+                  "sha256": "04e973dcd990214fe6465194526e3b965ed67006a207abf4264b805e722cea4f",
+                  "public_member": "evidence/priority-182-readback-20261120/original-outputs/O0112.log"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-constant-component-overflow/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "431308e09e4fa4605a175b45abe7662d1aaf42f644166d4e6d339624616cd8f3"
+                },
+                "emuera.config": {
+                  "member": "evidence/setcolor-boundaries-20261115/color-constant-component-overflow/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                }
+              },
+              "observations": [
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-constant-component-overflow/public/stdout.bin",
+                  "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+                },
+                {
+                  "member": "evidence/setcolor-boundaries-20261115/color-constant-component-overflow/public/stderr.bin",
+                  "sha256": "c55d77b7366967159fcd9d20db750a74164dc613d6a7f255e25d3bcb2edcbab1"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-negative/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "cc58e2664ebe74c7b9b415d620699ed8e9a095de1e847c2577c4c6c425bb1db6"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-negative/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-negative/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "cc58e2664ebe74c7b9b415d620699ed8e9a095de1e847c2577c4c6c425bb1db6"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-negative/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "cc4c8e0fd16dd5e1f26213e9b623dcacfe566264a824fb665cc22c54029da91e"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-overflow/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "cc4c8e0fd16dd5e1f26213e9b623dcacfe566264a824fb665cc22c54029da91e"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-overflow/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-negative/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "cf3b0272b5212baf7a1f9ff22fb86b28fbc0131baa47193a32f542d87fcde07c"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-negative/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-negative/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "cf3b0272b5212baf7a1f9ff22fb86b28fbc0131baa47193a32f542d87fcde07c"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-negative/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "fa71e4f13081dd886d9880b14eecc724fc5694adb68ecc65960ba85fcc9ca52d"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-overflow/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "fa71e4f13081dd886d9880b14eecc724fc5694adb68ecc65960ba85fcc9ca52d"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-overflow/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/rgb-valid-edges/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "9caee914ec0bcc3a8ca7b88c23162b6b1cca3668a6db46d4d3d50bdf9e1c6355"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/rgb-valid-edges/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/rgb-valid-edges/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "9caee914ec0bcc3a8ca7b88c23162b6b1cca3668a6db46d4d3d50bdf9e1c6355"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/rgb-valid-edges/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-constant-component-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "57be0a5db3ed46a7d952d7d14c3471f9f760636f69fcbe463d2e13fe7d1ef780"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-constant-component-overflow/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-constant-component-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "57be0a5db3ed46a7d952d7d14c3471f9f760636f69fcbe463d2e13fe7d1ef780"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-constant-component-overflow/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-runtime-component-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "bd7586b2a42b8dd6501c02dcba291c004859f9eeb4f5fecf37aae2834b4bdce4"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-runtime-component-overflow/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-runtime-component-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "bd7586b2a42b8dd6501c02dcba291c004859f9eeb4f5fecf37aae2834b4bdce4"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-runtime-component-overflow/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-runtime-component-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "c17eabf4eef9ac67cc4e502fa9789de98646022373f909c2d64b37bded6b24b7"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-runtime-component-overflow/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-runtime-component-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "c17eabf4eef9ac67cc4e502fa9789de98646022373f909c2d64b37bded6b24b7"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-runtime-component-overflow/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-evaluate-components-before-range-check/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "7c056dfd99116b19897926f6378bfa082af9fe601bf8903f680246187d4330d6"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-evaluate-components-before-range-check/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-evaluate-components-before-range-check/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "7c056dfd99116b19897926f6378bfa082af9fe601bf8903f680246187d4330d6"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-evaluate-components-before-range-check/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-evaluate-components-before-range-check/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "e5e3e287d6147dfe1b5905a1658cac3bda5cd719c447aded5fc5fc2721a4d71d"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-evaluate-components-before-range-check/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-evaluate-components-before-range-check/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "e5e3e287d6147dfe1b5905a1658cac3bda5cd719c447aded5fc5fc2721a4d71d"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-evaluate-components-before-range-check/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-negative/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "bfd98eaa3e401c28b07c0e836ee3a6e0f4a52077552c734a42269c2b78a938ed"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-negative/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-negative/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "bfd98eaa3e401c28b07c0e836ee3a6e0f4a52077552c734a42269c2b78a938ed"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-negative/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "41204af7c6c6d3c7fd86beca6ac008d82bd5bb026b9d9d9bf56bb34a677c4625"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-overflow/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "41204af7c6c6d3c7fd86beca6ac008d82bd5bb026b9d9d9bf56bb34a677c4625"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-overflow/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-negative/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "abccd27025c3fa34ad22512dd3758d039ee900d4249c5e88b948a2fe95bcfd09"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-negative/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-negative/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "abccd27025c3fa34ad22512dd3758d039ee900d4249c5e88b948a2fe95bcfd09"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-negative/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "075632270a64a13ea86e50d1260362c439c41085aca22175a7b32424531c35b2"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-overflow/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "075632270a64a13ea86e50d1260362c439c41085aca22175a7b32424531c35b2"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-overflow/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-constant-component-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "431308e09e4fa4605a175b45abe7662d1aaf42f644166d4e6d339624616cd8f3"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-constant-component-overflow/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-constant-component-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "431308e09e4fa4605a175b45abe7662d1aaf42f644166d4e6d339624616cd8f3"
+        },
+        {
+          "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-constant-component-overflow/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ],
+      "outputs": {
+        "PyEmuera": [
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-negative/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-overflow/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-negative/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-overflow/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/rgb-valid-edges/PyEmuera/stdout.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "ace2df31a294d999722cdf0c2ed3e565abcb75cc379621a96864e0074e12e5ce"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-constant-component-overflow/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "16940286e5faf412713d69e02e7d023e65290462cd460a1449b9f9a2198a3e4c"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-runtime-component-overflow/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "09e27774177a0a582fe07f8d396f2486e4922f92900abc263807fb44dfb2d49b"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-runtime-component-overflow/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "ddccbb1f99243e0b25d037a60df825fd5f45cb25ddbe2047b2425a2e7ee6c9c8"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-evaluate-components-before-range-check/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "17ca7eea1c9a1d59b0957e9fe7d2ac4c836c1080b12483f003044a0a4b6573c2"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-evaluate-components-before-range-check/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "d13bb5a58344305fb5c5c2f9e2f6668b42b1cd9e69ca0bd7b1668152d2fcef6f"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-negative/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-overflow/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-negative/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-overflow/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+          },
+          {
+            "file": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-constant-component-overflow/PyEmuera/stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "c55d77b7366967159fcd9d20db750a74164dc613d6a7f255e25d3bcb2edcbab1"
+          }
+        ]
+      },
+      "scope": "Fifteen separately recorded packed and component color conditions. The frozen comparison links each route to its own input and output hashes."
+    },
+    "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115": {
+      "historical_verdict": "different_scoped",
+      "comparison": {
+        "member": "evidence/loadchara-boundaries-20261115/reviewed/COMPARISON.json",
+        "sha256": "6aa7661bfa70fc04391fffc9e4d6efaa1d2e249fbf13aece0b0c95ff87c77b23"
+      },
+      "conditions": [
+        {
+          "id": "corrupt",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0"
+                },
+                "csv/CHARA0.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/native/csv/CHARA0.CSV",
+                  "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+                },
+                "csv/CHARA10.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/native/csv/CHARA10.CSV",
+                  "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+                },
+                "csv/CHARA20.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/native/csv/CHARA20.CSV",
+                  "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+                },
+                "csv/GAMEBASE.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/native/csv/GAMEBASE.CSV",
+                  "sha256": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                },
+                "dat/chara_loadchara-boundary.dat": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/native/dat/chara_loadchara-boundary.dat",
+                  "sha256": "d1987e2cd254ed16105cf90ba297a3ae43a11e36f6d8956eeea8c8e8513603d6"
+                }
+              },
+              "receipt": {
+                "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/native/RUN.json",
+                "sha256": "73e79a728c3885d6331e4928310046b51f4c3658ef31849d9f9cfaa5478a2b81"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/native/emuera.log",
+                  "sha256": "dbab7669fea0ab16d254172930c3639144c1bfda7c52089455a2cd6c8b53fd96"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0"
+                },
+                "csv/CHARA0.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/public/csv/CHARA0.CSV",
+                  "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+                },
+                "csv/CHARA10.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/public/csv/CHARA10.CSV",
+                  "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+                },
+                "csv/CHARA20.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/public/csv/CHARA20.CSV",
+                  "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+                },
+                "csv/GAMEBASE.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/public/csv/GAMEBASE.CSV",
+                  "sha256": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                },
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/public/.pyemuera/character-data/chara_loadchara-boundary.dat",
+                  "sha256": "d7e1e77d17b21326a138a822b1d8ed16ae4d7c8950b5d3dd6b17f7bdef2359f0"
+                }
+              },
+              "receipt": {
+                "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/public/RUN.json",
+                "sha256": "28759e5ab2de2be3f4f5ba7d5a2adde8ca1ec2eadbcdfc882e1d465a6d844f7c"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/public/.pyemuera/logs/emuera.log",
+                  "sha256": "12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694",
+                  "availability": "raw bytes retained in the frozen archive"
+                },
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/public/verified.stdout.bin",
+                  "sha256": "a9faa73014fe54d4ad4b97d4745ca95d4b767cbfdddd79f379dc14d0c9b642d3"
+                },
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/corrupt/public/verified.stderr.bin",
+                  "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "identity_mismatch",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0"
+                },
+                "csv/CHARA0.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/native/csv/CHARA0.CSV",
+                  "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+                },
+                "csv/CHARA10.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/native/csv/CHARA10.CSV",
+                  "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+                },
+                "csv/CHARA20.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/native/csv/CHARA20.CSV",
+                  "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+                },
+                "csv/GAMEBASE.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/native/csv/GAMEBASE.CSV",
+                  "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                },
+                "dat/chara_loadchara-boundary.dat": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/native/dat/chara_loadchara-boundary.dat",
+                  "sha256": "9290979141fae446213fda93c11272025624e15b5330675b3211ef371a820e70"
+                }
+              },
+              "receipt": {
+                "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/native/RUN.json",
+                "sha256": "16400845f0a5a3a7dcf0b2760ccd11af45768ec6406600e8644dace9958d5efa"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/native/emuera.log",
+                  "sha256": "12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0"
+                },
+                "csv/CHARA0.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/public/csv/CHARA0.CSV",
+                  "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+                },
+                "csv/CHARA10.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/public/csv/CHARA10.CSV",
+                  "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+                },
+                "csv/CHARA20.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/public/csv/CHARA20.CSV",
+                  "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+                },
+                "csv/GAMEBASE.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/public/csv/GAMEBASE.CSV",
+                  "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                },
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/public/.pyemuera/character-data/chara_loadchara-boundary.dat",
+                  "sha256": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+                }
+              },
+              "receipt": {
+                "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/public/RUN.json",
+                "sha256": "e498266b0c2d3eb4e716969fe78ea1e2795ef10a52a3cd4cf0844da99b7d0603"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/public/.pyemuera/logs/emuera.log",
+                  "sha256": "12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694",
+                  "availability": "raw bytes retained in the frozen archive"
+                },
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/public/verified.stdout.bin",
+                  "sha256": "a9faa73014fe54d4ad4b97d4745ca95d4b767cbfdddd79f379dc14d0c9b642d3"
+                },
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/identity_mismatch/public/verified.stderr.bin",
+                  "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "version_mismatch",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0"
+                },
+                "csv/CHARA0.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/native/csv/CHARA0.CSV",
+                  "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+                },
+                "csv/CHARA10.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/native/csv/CHARA10.CSV",
+                  "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+                },
+                "csv/CHARA20.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/native/csv/CHARA20.CSV",
+                  "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+                },
+                "csv/GAMEBASE.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/native/csv/GAMEBASE.CSV",
+                  "sha256": "a823956dc4d08c1f08ce7ea9097b36f1ffef6b3111a610878d65a6159e0c2546"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                },
+                "dat/chara_loadchara-boundary.dat": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/native/dat/chara_loadchara-boundary.dat",
+                  "sha256": "9290979141fae446213fda93c11272025624e15b5330675b3211ef371a820e70"
+                }
+              },
+              "receipt": {
+                "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/native/RUN.json",
+                "sha256": "6315355eec9818c0d45d097392e145905f6faf7bc7fa445a880fc6a5dfddcad3"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/native/emuera.log",
+                  "sha256": "12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0"
+                },
+                "csv/CHARA0.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/public/csv/CHARA0.CSV",
+                  "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+                },
+                "csv/CHARA10.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/public/csv/CHARA10.CSV",
+                  "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+                },
+                "csv/CHARA20.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/public/csv/CHARA20.CSV",
+                  "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+                },
+                "csv/GAMEBASE.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/public/csv/GAMEBASE.CSV",
+                  "sha256": "a823956dc4d08c1f08ce7ea9097b36f1ffef6b3111a610878d65a6159e0c2546"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                },
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/public/.pyemuera/character-data/chara_loadchara-boundary.dat",
+                  "sha256": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+                }
+              },
+              "receipt": {
+                "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/public/RUN.json",
+                "sha256": "e5e1822e156acabe678ebc4a6d21e6ec165c419bd0ddfc4db7bece88034a1501"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/public/.pyemuera/logs/emuera.log",
+                  "sha256": "12df2df5fca10e3b1187bc3b418942ea703334ee8d46908c8c87b45ae5635694",
+                  "availability": "raw bytes retained in the frozen archive"
+                },
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/public/verified.stdout.bin",
+                  "sha256": "a9faa73014fe54d4ad4b97d4745ca95d4b767cbfdddd79f379dc14d0c9b642d3"
+                },
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-02/version_mismatch/public/verified.stderr.bin",
+                  "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "filename_helper",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "93b639ea29b44ada37bd07080aa6f7050e3ee6a09b475baeeb13514b332391cc"
+                },
+                "csv/CHARA0.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/native/csv/CHARA0.CSV",
+                  "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+                },
+                "csv/CHARA10.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/native/csv/CHARA10.CSV",
+                  "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+                },
+                "csv/CHARA20.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/native/csv/CHARA20.CSV",
+                  "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+                },
+                "csv/GAMEBASE.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/native/csv/GAMEBASE.CSV",
+                  "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                },
+                "dat/chara_loadchara-boundary.dat": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/native/dat/chara_loadchara-boundary.dat",
+                  "sha256": "9290979141fae446213fda93c11272025624e15b5330675b3211ef371a820e70"
+                }
+              },
+              "receipt": {
+                "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/native/RUN.json",
+                "sha256": "055d4c20dbbb9fb38627ffd93f284f7f5ecf51f133cef06f7dec980e68c1345b"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/native/emuera.log",
+                  "sha256": "f46dc33587f1df411de6d2f1f8bcdbbb9680301d37ff3bf6f233cb6b71512982"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "93b639ea29b44ada37bd07080aa6f7050e3ee6a09b475baeeb13514b332391cc"
+                },
+                "csv/CHARA0.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/public/csv/CHARA0.CSV",
+                  "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+                },
+                "csv/CHARA10.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/public/csv/CHARA10.CSV",
+                  "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+                },
+                "csv/CHARA20.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/public/csv/CHARA20.CSV",
+                  "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+                },
+                "csv/GAMEBASE.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/public/csv/GAMEBASE.CSV",
+                  "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                },
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/public/.pyemuera/character-data/chara_loadchara-boundary.dat",
+                  "sha256": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+                }
+              },
+              "receipt": {
+                "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/public/RUN.json",
+                "sha256": "4fab54248b50b4bcd12e5b50619076e779f5986014aeac959cb47ca25b344809"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/public/.pyemuera/logs/emuera.log",
+                  "sha256": "f46dc33587f1df411de6d2f1f8bcdbbb9680301d37ff3bf6f233cb6b71512982",
+                  "availability": "raw bytes retained in the frozen archive"
+                },
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/public/verified.stdout.bin",
+                  "sha256": "728e1bb37479826aeb6ee5d7605a29c1abd80c9a13107d95bbd0e75c36f04aa1"
+                },
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-05/filename_helper/public/verified.stderr.bin",
+                  "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "filename_helper_result_order",
+          "runs": {
+            "Emuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/native/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "490ba830237702b6867234558b0501df738ae9e93c3fa4c890386aadc5cdd44f"
+                },
+                "csv/CHARA0.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/native/csv/CHARA0.CSV",
+                  "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+                },
+                "csv/CHARA10.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/native/csv/CHARA10.CSV",
+                  "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+                },
+                "csv/CHARA20.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/native/csv/CHARA20.CSV",
+                  "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+                },
+                "csv/GAMEBASE.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/native/csv/GAMEBASE.CSV",
+                  "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/native/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                },
+                "dat/chara_loadchara-boundary.dat": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/native/dat/chara_loadchara-boundary.dat",
+                  "sha256": "9290979141fae446213fda93c11272025624e15b5330675b3211ef371a820e70"
+                }
+              },
+              "receipt": {
+                "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/native/RUN.json",
+                "sha256": "ed67a5a789396f74e14372ad9aa87d0c91f189b57df096015b05d522ebda2b7d"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/native/emuera.log",
+                  "sha256": "eda9e70b1c84b070bab7aee2f433219c6b6a179c7dbe5fc60a42ca5aee4986a7"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "inputs": {
+                "ERB/SEARCHBOUND01.ERB": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/public/ERB/SEARCHBOUND01.ERB",
+                  "sha256": "490ba830237702b6867234558b0501df738ae9e93c3fa4c890386aadc5cdd44f"
+                },
+                "csv/CHARA0.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/public/csv/CHARA0.CSV",
+                  "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+                },
+                "csv/CHARA10.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/public/csv/CHARA10.CSV",
+                  "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+                },
+                "csv/CHARA20.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/public/csv/CHARA20.CSV",
+                  "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+                },
+                "csv/GAMEBASE.CSV": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/public/csv/GAMEBASE.CSV",
+                  "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f"
+                },
+                "emuera.config": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/public/emuera.config",
+                  "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                },
+                ".pyemuera/character-data/chara_loadchara-boundary.dat": {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/public/.pyemuera/character-data/chara_loadchara-boundary.dat",
+                  "sha256": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+                }
+              },
+              "receipt": {
+                "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/public/RUN.json",
+                "sha256": "0e82ade3fd601408812661f137e999abbdad8aac71c6c54c2074eb7a66da91ae"
+              },
+              "observations": [
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/public/.pyemuera/logs/emuera.log",
+                  "sha256": "eda9e70b1c84b070bab7aee2f433219c6b6a179c7dbe5fc60a42ca5aee4986a7",
+                  "availability": "raw bytes retained in the frozen archive"
+                },
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/public/verified.stdout.bin",
+                  "sha256": "18e2c9cb8815c63a88d1b95cdf5e70fcb2a8e93978a0704e2294c7511e63e4a6"
+                },
+                {
+                  "member": "evidence/loadchara-boundaries-20261115/retries/retry-06/filename_helper_result_order/public/verified.stderr.bin",
+                  "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/csv/CHARA0.CSV",
+          "role": "historical Emuera input",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/csv/CHARA10.CSV",
+          "role": "historical Emuera input",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/csv/CHARA20.CSV",
+          "role": "historical Emuera input",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/csv/GAMEBASE.CSV",
+          "role": "historical Emuera input",
+          "sha256": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/Emuera/dat/chara_loadchara-boundary.dat",
+          "role": "historical generated Native-format character save fixture",
+          "sha256": "d1987e2cd254ed16105cf90ba297a3ae43a11e36f6d8956eeea8c8e8513603d6"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/csv/CHARA0.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/csv/CHARA10.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/csv/CHARA20.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/csv/GAMEBASE.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/.pyemuera/character-data/chara_loadchara-boundary.dat",
+          "role": "historical generated Native-format character save fixture",
+          "sha256": "d7e1e77d17b21326a138a822b1d8ed16ae4d7c8950b5d3dd6b17f7bdef2359f0"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/csv/CHARA0.CSV",
+          "role": "historical Emuera input",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/csv/CHARA10.CSV",
+          "role": "historical Emuera input",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/csv/CHARA20.CSV",
+          "role": "historical Emuera input",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/csv/GAMEBASE.CSV",
+          "role": "historical Emuera input",
+          "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/Emuera/dat/chara_loadchara-boundary.dat",
+          "role": "historical generated Native-format character save fixture",
+          "sha256": "9290979141fae446213fda93c11272025624e15b5330675b3211ef371a820e70"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/csv/CHARA0.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/csv/CHARA10.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/csv/CHARA20.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/csv/GAMEBASE.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/.pyemuera/character-data/chara_loadchara-boundary.dat",
+          "role": "historical generated Native-format character save fixture",
+          "sha256": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/csv/CHARA0.CSV",
+          "role": "historical Emuera input",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/csv/CHARA10.CSV",
+          "role": "historical Emuera input",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/csv/CHARA20.CSV",
+          "role": "historical Emuera input",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/csv/GAMEBASE.CSV",
+          "role": "historical Emuera input",
+          "sha256": "a823956dc4d08c1f08ce7ea9097b36f1ffef6b3111a610878d65a6159e0c2546"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/Emuera/dat/chara_loadchara-boundary.dat",
+          "role": "historical generated Native-format character save fixture",
+          "sha256": "9290979141fae446213fda93c11272025624e15b5330675b3211ef371a820e70"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "9c54eb2460cf36ac3a4ecdca5b9d9b183144601304c05dde9e0ace961464b9d0"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/csv/CHARA0.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/csv/CHARA10.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/csv/CHARA20.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/csv/GAMEBASE.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "a823956dc4d08c1f08ce7ea9097b36f1ffef6b3111a610878d65a6159e0c2546"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/.pyemuera/character-data/chara_loadchara-boundary.dat",
+          "role": "historical generated Native-format character save fixture",
+          "sha256": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "93b639ea29b44ada37bd07080aa6f7050e3ee6a09b475baeeb13514b332391cc"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/csv/CHARA0.CSV",
+          "role": "historical Emuera input",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/csv/CHARA10.CSV",
+          "role": "historical Emuera input",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/csv/CHARA20.CSV",
+          "role": "historical Emuera input",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/csv/GAMEBASE.CSV",
+          "role": "historical Emuera input",
+          "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/Emuera/dat/chara_loadchara-boundary.dat",
+          "role": "historical generated Native-format character save fixture",
+          "sha256": "9290979141fae446213fda93c11272025624e15b5330675b3211ef371a820e70"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "93b639ea29b44ada37bd07080aa6f7050e3ee6a09b475baeeb13514b332391cc"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/csv/CHARA0.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/csv/CHARA10.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/csv/CHARA20.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/csv/GAMEBASE.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/.pyemuera/character-data/chara_loadchara-boundary.dat",
+          "role": "historical generated Native-format character save fixture",
+          "sha256": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical Emuera input",
+          "sha256": "490ba830237702b6867234558b0501df738ae9e93c3fa4c890386aadc5cdd44f"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/csv/CHARA0.CSV",
+          "role": "historical Emuera input",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/csv/CHARA10.CSV",
+          "role": "historical Emuera input",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/csv/CHARA20.CSV",
+          "role": "historical Emuera input",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/csv/GAMEBASE.CSV",
+          "role": "historical Emuera input",
+          "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/emuera.config",
+          "role": "historical Emuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/Emuera/dat/chara_loadchara-boundary.dat",
+          "role": "historical generated Native-format character save fixture",
+          "sha256": "9290979141fae446213fda93c11272025624e15b5330675b3211ef371a820e70"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/ERB/SEARCHBOUND01.ERB",
+          "role": "historical PyEmuera input",
+          "sha256": "490ba830237702b6867234558b0501df738ae9e93c3fa4c890386aadc5cdd44f"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/csv/CHARA0.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/csv/CHARA10.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/csv/CHARA20.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/csv/GAMEBASE.CSV",
+          "role": "historical PyEmuera input",
+          "sha256": "dd4192a4c8e75352fe0d0a0f707d01b21060881c2568522206eb9d214c21f45f"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/emuera.config",
+          "role": "historical PyEmuera input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/.pyemuera/character-data/chara_loadchara-boundary.dat",
+          "role": "historical generated Native-format character save fixture",
+          "sha256": "ac729d65e36c646cc290a80ec05ceab439a1664f503750f2ebd3df05180f8981"
+        }
+      ],
+      "outputs": {
+        "PyEmuera": [
+          {
+            "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/corrupt/PyEmuera/verified.stdout.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "a9faa73014fe54d4ad4b97d4745ca95d4b767cbfdddd79f379dc14d0c9b642d3"
+          },
+          {
+            "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/identity_mismatch/PyEmuera/verified.stdout.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "a9faa73014fe54d4ad4b97d4745ca95d4b767cbfdddd79f379dc14d0c9b642d3"
+          },
+          {
+            "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/version_mismatch/PyEmuera/verified.stdout.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "a9faa73014fe54d4ad4b97d4745ca95d4b767cbfdddd79f379dc14d0c9b642d3"
+          },
+          {
+            "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper/PyEmuera/verified.stdout.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "728e1bb37479826aeb6ee5d7605a29c1abd80c9a13107d95bbd0e75c36f04aa1"
+          },
+          {
+            "file": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115/filename_helper_result_order/PyEmuera/verified.stdout.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "18e2c9cb8815c63a88d1b95cdf5e70fcb2a8e93978a0704e2294c7511e63e4a6"
+          }
+        ]
+      },
+      "scope": "Five adjudicated character-save conditions. The per-engine receipts bind save, CSV, ERB, and configuration bytes."
+    },
+    "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115": {
+      "historical_verdict": "different_scoped",
+      "comparison": {
+        "member": "evidence/varsize-exact-20261115/conditions.json",
+        "sha256": "304857d1897be3369688d08f7d241e6ef2b5ad0cb8dbb953de9c62fb82ae1bc2"
+      },
+      "conditions": [
+        {
+          "id": "three-d-valid-result",
+          "runs": {
+            "Emuera": {
+              "runs": [
+                {
+                  "route": "native-01",
+                  "receipt": {
+                    "member": "evidence/varsize-exact-20261115/three-d-valid-result/native-01/probe.json",
+                    "sha256": "2c95efe374d19d3ce6c551f9d6cdf7399d47d26f6b7f8898a46d90d2faa9fa07"
+                  },
+                  "inputs": {
+                    "ERB/SEARCHBOUND01.ERB": {
+                      "member": "evidence/varsize-exact-20261115/three-d-valid-result/native-01/ERB/SEARCHBOUND01.ERB",
+                      "sha256": "ae902a64a76d017dbe7a055d1461012ab6d15c3b2b6f555b435893eb6bc1fa97"
+                    },
+                    "emuera.config": {
+                      "member": "evidence/varsize-exact-20261115/three-d-valid-result/native-01/emuera.config",
+                      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                    },
+                    "csv/VariableSize.CSV": {
+                      "member": "evidence/varsize-exact-20261115/three-d-valid-result/native-01/csv/VariableSize.CSV",
+                      "sha256": "f7963daf50db85ee096ec42d1aa688f2417bc213e5ce9f2f6f4f1e6e449d63e1"
+                    }
+                  }
+                },
+                {
+                  "route": "native-02",
+                  "receipt": {
+                    "member": "evidence/varsize-exact-20261115/three-d-valid-result/native-02/probe.json",
+                    "sha256": "127ca4f0f4802ca3879eba84a2592605d7ed99e5df9b5703e25f80324fe47649"
+                  },
+                  "inputs": {
+                    "ERB/SEARCHBOUND01.ERB": {
+                      "member": "evidence/varsize-exact-20261115/three-d-valid-result/native-02/ERB/SEARCHBOUND01.ERB",
+                      "sha256": "ae902a64a76d017dbe7a055d1461012ab6d15c3b2b6f555b435893eb6bc1fa97"
+                    },
+                    "emuera.config": {
+                      "member": "evidence/varsize-exact-20261115/three-d-valid-result/native-02/emuera.config",
+                      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                    },
+                    "csv/VariableSize.CSV": {
+                      "member": "evidence/varsize-exact-20261115/three-d-valid-result/native-02/csv/VariableSize.CSV",
+                      "sha256": "f7963daf50db85ee096ec42d1aa688f2417bc213e5ce9f2f6f4f1e6e449d63e1"
+                    }
+                  }
+                }
+              ],
+              "observations": [
+                {
+                  "member": "evidence/varsize-exact-20261115/three-d-valid-result/native-01/emuera.log",
+                  "sha256": "cf0a0363862ece612051f829466b68fbb735a278ed6bcd76a410cd7e7f6fc5c1"
+                },
+                {
+                  "member": "evidence/varsize-exact-20261115/three-d-valid-result/native-02/emuera.log",
+                  "sha256": "cf0a0363862ece612051f829466b68fbb735a278ed6bcd76a410cd7e7f6fc5c1"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "runs": [
+                {
+                  "route": "py",
+                  "receipt": {
+                    "member": "evidence/varsize-exact-20261115/three-d-valid-result/py/verified-public-pyz.json",
+                    "sha256": "6cf689803a72d0d7caefa89ea29dff8bef93e2e0abf965c12f5897cee630df97"
+                  },
+                  "inputs": {
+                    "ERB/SEARCHBOUND01.ERB": {
+                      "member": "evidence/varsize-exact-20261115/three-d-valid-result/py/ERB/SEARCHBOUND01.ERB",
+                      "sha256": "ae902a64a76d017dbe7a055d1461012ab6d15c3b2b6f555b435893eb6bc1fa97"
+                    },
+                    "csv/VariableSize.CSV": {
+                      "member": "evidence/varsize-exact-20261115/three-d-valid-result/py/csv/VariableSize.CSV",
+                      "sha256": "f7963daf50db85ee096ec42d1aa688f2417bc213e5ce9f2f6f4f1e6e449d63e1"
+                    },
+                    "emuera.config": {
+                      "member": "evidence/varsize-exact-20261115/three-d-valid-result/py/emuera.config",
+                      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                    }
+                  }
+                }
+              ],
+              "observations": [
+                {
+                  "member": "evidence/varsize-exact-20261115/three-d-valid-result/py/.pyemuera/logs/emuera.log",
+                  "sha256": "cf0a0363862ece612051f829466b68fbb735a278ed6bcd76a410cd7e7f6fc5c1",
+                  "availability": "raw bytes retained in the frozen archive"
+                },
+                {
+                  "member": "evidence/varsize-exact-20261115/three-d-valid-result/py/verified.stdout.bin",
+                  "sha256": "40dc9ee8cb7da6072043e199d08c4087267e3bb4af85590480a06e12249c476c"
+                },
+                {
+                  "member": "evidence/varsize-exact-20261115/three-d-valid-result/py/verified.stderr.bin",
+                  "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "scalar-day",
+          "runs": {
+            "Emuera": {
+              "runs": [
+                {
+                  "route": "native-01",
+                  "receipt": {
+                    "member": "evidence/varsize-exact-20261115/scalar-day/native-01/probe.json",
+                    "sha256": "ff074c19bcc0c125ce0354a9a46b843f97061e44a6e71cd10240ea9b8bc99232"
+                  },
+                  "inputs": {
+                    "ERB/SEARCHBOUND01.ERB": {
+                      "member": "evidence/varsize-exact-20261115/scalar-day/native-01/ERB/SEARCHBOUND01.ERB",
+                      "sha256": "f359ece1735590d71caed1ff4816d696f314722ba0fe8e9046e70676e805f717"
+                    },
+                    "emuera.config": {
+                      "member": "evidence/varsize-exact-20261115/scalar-day/native-01/emuera.config",
+                      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                    }
+                  }
+                },
+                {
+                  "route": "native-02",
+                  "receipt": {
+                    "member": "evidence/varsize-exact-20261115/scalar-day/native-02/probe.json",
+                    "sha256": "a46e3a5c338f12d53596c82276788415c223f94e0b750006eee3597981a8a8d3"
+                  },
+                  "inputs": {
+                    "ERB/SEARCHBOUND01.ERB": {
+                      "member": "evidence/varsize-exact-20261115/scalar-day/native-02/ERB/SEARCHBOUND01.ERB",
+                      "sha256": "f359ece1735590d71caed1ff4816d696f314722ba0fe8e9046e70676e805f717"
+                    },
+                    "emuera.config": {
+                      "member": "evidence/varsize-exact-20261115/scalar-day/native-02/emuera.config",
+                      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                    }
+                  }
+                }
+              ],
+              "observations": [
+                {
+                  "member": "evidence/varsize-exact-20261115/scalar-day/native-01/emuera.log",
+                  "sha256": "ccca097fb2b8ed6471c26585f43e8964d6be1146001c0448b717d4784162dfb9"
+                },
+                {
+                  "member": "evidence/varsize-exact-20261115/scalar-day/native-02/emuera.log",
+                  "sha256": "ccca097fb2b8ed6471c26585f43e8964d6be1146001c0448b717d4784162dfb9"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "runs": [
+                {
+                  "route": "py",
+                  "receipt": {
+                    "member": "evidence/varsize-exact-20261115/scalar-day/py/verified-public-pyz.json",
+                    "sha256": "8dffb1d8178ac23b009be98b1f848f5719d5d3adb28de9dbc3bbe2be86a70c92"
+                  },
+                  "inputs": {
+                    "ERB/SEARCHBOUND01.ERB": {
+                      "member": "evidence/varsize-exact-20261115/scalar-day/py/ERB/SEARCHBOUND01.ERB",
+                      "sha256": "f359ece1735590d71caed1ff4816d696f314722ba0fe8e9046e70676e805f717"
+                    },
+                    "emuera.config": {
+                      "member": "evidence/varsize-exact-20261115/scalar-day/py/emuera.config",
+                      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                    }
+                  }
+                }
+              ],
+              "observations": [
+                {
+                  "member": "evidence/varsize-exact-20261115/scalar-day/py/.pyemuera/logs/emuera.log",
+                  "sha256": "ccca097fb2b8ed6471c26585f43e8964d6be1146001c0448b717d4784162dfb9",
+                  "availability": "raw bytes retained in the frozen archive"
+                },
+                {
+                  "member": "evidence/varsize-exact-20261115/scalar-day/py/verified.stdout.bin",
+                  "sha256": "a1d098331cd1c540b5bb0930ce3f519332cb46f3f2af2867e57bc2b1c60df943"
+                },
+                {
+                  "member": "evidence/varsize-exact-20261115/scalar-day/py/verified.stderr.bin",
+                  "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "scalar-rand",
+          "runs": {
+            "Emuera": {
+              "runs": [
+                {
+                  "route": "native-01",
+                  "receipt": {
+                    "member": "evidence/varsize-exact-20261115/scalar-rand/native-01/probe.json",
+                    "sha256": "82dbb52577bf9f8658925704c9ec9d379fee2b1d6f365e645a25cb7ec4afa070"
+                  },
+                  "inputs": {
+                    "ERB/SEARCHBOUND01.ERB": {
+                      "member": "evidence/varsize-exact-20261115/scalar-rand/native-01/ERB/SEARCHBOUND01.ERB",
+                      "sha256": "d78cbd83ef73d96e009acb7ca81c74c3d1ff6c0f3c96da4596333d55bd4671a3"
+                    },
+                    "emuera.config": {
+                      "member": "evidence/varsize-exact-20261115/scalar-rand/native-01/emuera.config",
+                      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                    }
+                  }
+                },
+                {
+                  "route": "native-02",
+                  "receipt": {
+                    "member": "evidence/varsize-exact-20261115/scalar-rand/native-02/probe.json",
+                    "sha256": "621a43baa8661aa8a41d377a5e3dc70d9b222b1ede9fee5c9a00f246641a590b"
+                  },
+                  "inputs": {
+                    "ERB/SEARCHBOUND01.ERB": {
+                      "member": "evidence/varsize-exact-20261115/scalar-rand/native-02/ERB/SEARCHBOUND01.ERB",
+                      "sha256": "d78cbd83ef73d96e009acb7ca81c74c3d1ff6c0f3c96da4596333d55bd4671a3"
+                    },
+                    "emuera.config": {
+                      "member": "evidence/varsize-exact-20261115/scalar-rand/native-02/emuera.config",
+                      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                    }
+                  }
+                }
+              ],
+              "observations": [
+                {
+                  "member": "evidence/varsize-exact-20261115/scalar-rand/native-01/emuera.log",
+                  "sha256": "df0bffcba79144aa3bbbbbbd8776fbf28c9f9715ff6059876cbe6a183069ac79"
+                },
+                {
+                  "member": "evidence/varsize-exact-20261115/scalar-rand/native-02/emuera.log",
+                  "sha256": "df0bffcba79144aa3bbbbbbd8776fbf28c9f9715ff6059876cbe6a183069ac79"
+                }
+              ]
+            },
+            "PyEmuera": {
+              "runs": [
+                {
+                  "route": "py",
+                  "receipt": {
+                    "member": "evidence/varsize-exact-20261115/scalar-rand/py/verified-public-pyz.json",
+                    "sha256": "e36c9ca8ab0d41ffb0eac04879c150b599b29320dc1c6f92931d96be19b6519f"
+                  },
+                  "inputs": {
+                    "ERB/SEARCHBOUND01.ERB": {
+                      "member": "evidence/varsize-exact-20261115/scalar-rand/py/ERB/SEARCHBOUND01.ERB",
+                      "sha256": "d78cbd83ef73d96e009acb7ca81c74c3d1ff6c0f3c96da4596333d55bd4671a3"
+                    },
+                    "emuera.config": {
+                      "member": "evidence/varsize-exact-20261115/scalar-rand/py/emuera.config",
+                      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+                    }
+                  }
+                }
+              ],
+              "observations": [
+                {
+                  "member": "evidence/varsize-exact-20261115/scalar-rand/py/verified.stdout.bin",
+                  "sha256": "74710eda70a2d7b6fee53f9c3451b8f554452bfae549714513c82a59d24022d8"
+                },
+                {
+                  "member": "evidence/varsize-exact-20261115/scalar-rand/py/verified.stderr.bin",
+                  "sha256": "3466cef0816b60a698094f3b97e63b364e3242039ac23003c67e87b27043fbf6"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/three-d-valid-result/native-01/ERB/SEARCHBOUND01.ERB",
+          "role": "historical native-01 input",
+          "sha256": "ae902a64a76d017dbe7a055d1461012ab6d15c3b2b6f555b435893eb6bc1fa97"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/three-d-valid-result/native-01/emuera.config",
+          "role": "historical native-01 input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/three-d-valid-result/native-01/csv/VariableSize.CSV",
+          "role": "historical native-01 input",
+          "sha256": "f7963daf50db85ee096ec42d1aa688f2417bc213e5ce9f2f6f4f1e6e449d63e1"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/three-d-valid-result/native-02/ERB/SEARCHBOUND01.ERB",
+          "role": "historical native-02 input",
+          "sha256": "ae902a64a76d017dbe7a055d1461012ab6d15c3b2b6f555b435893eb6bc1fa97"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/three-d-valid-result/native-02/emuera.config",
+          "role": "historical native-02 input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/three-d-valid-result/native-02/csv/VariableSize.CSV",
+          "role": "historical native-02 input",
+          "sha256": "f7963daf50db85ee096ec42d1aa688f2417bc213e5ce9f2f6f4f1e6e449d63e1"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/three-d-valid-result/py/ERB/SEARCHBOUND01.ERB",
+          "role": "historical py input",
+          "sha256": "ae902a64a76d017dbe7a055d1461012ab6d15c3b2b6f555b435893eb6bc1fa97"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/three-d-valid-result/py/csv/VariableSize.CSV",
+          "role": "historical py input",
+          "sha256": "f7963daf50db85ee096ec42d1aa688f2417bc213e5ce9f2f6f4f1e6e449d63e1"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/three-d-valid-result/py/emuera.config",
+          "role": "historical py input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-day/native-01/ERB/SEARCHBOUND01.ERB",
+          "role": "historical native-01 input",
+          "sha256": "f359ece1735590d71caed1ff4816d696f314722ba0fe8e9046e70676e805f717"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-day/native-01/emuera.config",
+          "role": "historical native-01 input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-day/native-02/ERB/SEARCHBOUND01.ERB",
+          "role": "historical native-02 input",
+          "sha256": "f359ece1735590d71caed1ff4816d696f314722ba0fe8e9046e70676e805f717"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-day/native-02/emuera.config",
+          "role": "historical native-02 input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-day/py/ERB/SEARCHBOUND01.ERB",
+          "role": "historical py input",
+          "sha256": "f359ece1735590d71caed1ff4816d696f314722ba0fe8e9046e70676e805f717"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-day/py/emuera.config",
+          "role": "historical py input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-rand/native-01/ERB/SEARCHBOUND01.ERB",
+          "role": "historical native-01 input",
+          "sha256": "d78cbd83ef73d96e009acb7ca81c74c3d1ff6c0f3c96da4596333d55bd4671a3"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-rand/native-01/emuera.config",
+          "role": "historical native-01 input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-rand/native-02/ERB/SEARCHBOUND01.ERB",
+          "role": "historical native-02 input",
+          "sha256": "d78cbd83ef73d96e009acb7ca81c74c3d1ff6c0f3c96da4596333d55bd4671a3"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-rand/native-02/emuera.config",
+          "role": "historical native-02 input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-rand/py/ERB/SEARCHBOUND01.ERB",
+          "role": "historical py input",
+          "sha256": "d78cbd83ef73d96e009acb7ca81c74c3d1ff6c0f3c96da4596333d55bd4671a3"
+        },
+        {
+          "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-rand/py/emuera.config",
+          "role": "historical py input",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ],
+      "outputs": {
+        "PyEmuera": [
+          {
+            "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/three-d-valid-result/PyEmuera/verified.stdout.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "40dc9ee8cb7da6072043e199d08c4087267e3bb4af85590480a06e12249c476c"
+          },
+          {
+            "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-day/PyEmuera/verified.stdout.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "a1d098331cd1c540b5bb0930ce3f519332cb46f3f2af2867e57bc2b1c60df943"
+          },
+          {
+            "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-rand/PyEmuera/verified.stdout.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "74710eda70a2d7b6fee53f9c3451b8f554452bfae549714513c82a59d24022d8"
+          },
+          {
+            "file": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115/scalar-rand/PyEmuera/verified.stderr.bin",
+            "role": "historical PyEmuera output",
+            "sha256": "3466cef0816b60a698094f3b97e63b364e3242039ac23003c67e87b27043fbf6"
+          }
+        ]
+      },
+      "scope": "Three executed dimensions and scalar controls. The attempted short RESULT capacity was rejected during setup; see the original limit recorded for the case."
+    }
+  }
+}

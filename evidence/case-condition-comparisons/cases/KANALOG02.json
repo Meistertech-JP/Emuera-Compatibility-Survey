@@ -1,0 +1,107 @@
+{
+  "case_id": "KANALOG02",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "843ad3d2224174a799213cd6019a2c87a140a93e10044b9bac800830a790b819"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "ERB/KANALOG02.ERB": {
+        "path": "evidence/kana-encode-reset-original-historical/inputs/ab5052153327ca3577dab899bd13780fe01bc7dfa1f14c4fe9b623809c4c35d5/KANALOG02.ERB",
+        "sha256": "ab5052153327ca3577dab899bd13780fe01bc7dfa1f14c4fe9b623809c4c35d5"
+      },
+      "emuera.config": {
+        "path": "evidence/kana-encode-reset-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/kana-encode-reset-original-historical/KANALOG02/native.log",
+        "sha256": "81f6a29681f2a1794afe833deb5ea8260e197b6c932ba51541b093d1b886aee3",
+        "encoding": "utf-16"
+      },
+      "pyemuera-emuera.log": {
+        "path": "evidence/kana-encode-reset-original-historical/KANALOG02/pyemuera-emuera.log",
+        "sha256": "16704927b4bb7babf62046b0bc0e775493b0525d252cb9ac0fb68b8afb1bdcf1",
+        "encoding": "utf-16"
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "300a",
+    "historical_cli_exit_code": null,
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE",
+      "ｱ"
+    ],
+    "native_natural_exit_observed": false,
+    "native_stop_line": null,
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "archived_cli_bytes_equal": {
+          "pyemuera-emuera.log": true
+        },
+        "history_bytes_match_native": false,
+        "mismatched_lines": [
+          {
+            "line": 3,
+            "native": "ｱ",
+            "pyemuera": "あ"
+          }
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/784b902f2c58a41fd1688bbc0831c112765e3cb248b073fbf02d1d8ae014408c.bin",
+            "size": 98,
+            "sha256": "784b902f2c58a41fd1688bbc0831c112765e3cb248b073fbf02d1d8ae014408c"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee.bin",
+            "size": 216,
+            "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/16704927b4bb7babf62046b0bc0e775493b0525d252cb9ac0fb68b8afb1bdcf1.bin",
+            "size": 56,
+            "sha256": "16704927b4bb7babf62046b0bc0e775493b0525d252cb9ac0fb68b8afb1bdcf1"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "archived_cli_bytes_equal": {
+          "pyemuera-emuera.log": false
+        },
+        "history_bytes_match_native": true,
+        "mismatched_lines": [],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8eb43f07b85b5f6478139c183f3b74523f7bd90916efa79c119eecd78cf71e3e.bin",
+            "size": 97,
+            "sha256": "8eb43f07b85b5f6478139c183f3b74523f7bd90916efa79c119eecd78cf71e3e"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/81f6a29681f2a1794afe833deb5ea8260e197b6c932ba51541b093d1b886aee3.bin",
+            "size": 56,
+            "sha256": "81f6a29681f2a1794afe833deb5ea8260e197b6c932ba51541b093d1b886aee3"
+          }
+        }
+      }
+    },
+    "scope": "For index failures compare the marker sequence, stop line and diagnostic text. For kana and reset compare the saved output history. No Native exit or state beyond the recorded window is inferred."
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>後続観測 / Successor observations</title>
+<style>body{font:16px/1.65 system-ui,sans-serif;max-width:70rem;margin:2rem auto;padding:0 1rem;color:#182a3a}section{border-top:1px solid #b6c9d8;margin:1.5rem 0;padding:0 0 1rem}pre{background:#eef2f7;padding:.8rem;overflow:auto}a{color:#07568f;overflow-wrap:anywhere}code{overflow-wrap:anywhere}dd{margin-left:1rem}</style>
+</head><body>
+<nav><a href="../../index.html">オフライン入口 / Offline entry</a> · <a href="readback.json">照合記録 / Comparison data (JSON)</a></nav>
+<h1>未到達だった3ケースの後続観測</h1>
+<p lang="en">Successor observations for three historical cases that did not reach the planned observation point.</p>
+<p>旧試行の判定と実測を取得したケースの判定はそのままです。元の調査で保存した本家ログを使い、CONVERTとUnicodeは3.1.0.dev1候補でも再実行しました。</p>
+<p lang="en">Historical verdicts are retained. The comparisons use saved Native logs. CONVERT and Unicode were also replayed with the 3.1.0.dev1 candidate.</p>
+<section>
+<h2>CONVERT</h2>
+<dl><dt>旧ケース / Historical case</dt><dd><code>CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116</code> (blocked)</dd>
+<dt>実測を取得したケース / Observed cases</dt><dd><code>CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116</code></dd></dl>
+<p lang="ja">基数1の式で、本家と3.1.0.dev1候補は第2引数を評価して9行目で停止しました。3.0.0の保存ログでは第1引数も評価されています。</p><p lang="en">With radix 1, Native and the 3.1.0.dev1 candidate evaluate argument 2 and stop on line 9. The 3.0.0 log also records evaluation of argument 1.</p>
+<h3>Emuera1824+v24</h3><pre>BEFORE CONVERT_EXPR_RADIX_1
+ARG2 COUNT=1 ORDER=2 INT=777 STR=[SENTINEL]</pre><h3>PyEmuera 3.0.0</h3><pre>BEFORE CONVERT_EXPR_RADIX_1
+ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]
+ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]</pre><h3>PyEmuera 3.1.0.dev1</h3><pre>BEFORE CONVERT_EXPR_RADIX_1
+ARG2 COUNT=1 ORDER=2 INT=777 STR=[SENTINEL]
+ERB/SLICE_RADIX.ERB:9: E_ARGUMENT: CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません</pre>
+<details><summary>原ログと再実行出力 / Raw logs and replay output</summary><ul><li><a href="../../evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116/0/native.log">observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116/0/native.log</a></li><li><a href="../../evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116/0/stdout.bin">observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116/0/stdout.bin</a></li><li><a href="../../evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116/0/stderr.bin">observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116/0/stderr.bin</a></li><li><a href="CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116/stdout.bin">3.1.0.dev1 stdout</a></li><li><a href="CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116/stderr.bin">3.1.0.dev1 stderr</a></li></ul></details>
+</section>
+<section>
+<h2>Unicode</h2>
+<dl><dt>旧ケース / Historical case</dt><dd><code>UNICODE_UNIT_REGEX_OBSERVER_INVALID_STRLENU_20261116</code> (blocked)</dd>
+<dt>実測を取得したケース / Observed cases</dt><dd><code>UNICODE_UNIT_REGEX_OBSERVER_20261116</code></dd></dl>
+<p lang="ja">正負の対照とサロゲートの数を、本家2回分、3.0.0、3.1.0.dev1候補で照合しました。</p><p lang="en">The positive and negative controls and the surrogate counts matched in two Native runs, 3.0.0 and the 3.1.0.dev1 candidate.</p>
+<h3>Emuera1824+v24 / PyEmuera 3.0.0 / PyEmuera 3.1.0.dev1</h3><pre>PATTERN=[\u0041] HIGH=[\uD83D] LOW=[\uDE00]
+CTRL_A=1
+CTRL_B=0
+SUBSTRING_1 LEN=1 HIGH=1 LOW=0 REPLACEMENT=0
+SUBSTRING_2 LEN=1 HIGH=0 LOW=1 REPLACEMENT=0
+SUBSTRINGU_1 LEN=1 HIGH=1 LOW=0 REPLACEMENT=0
+SUBSTRINGU_2 LEN=1 HIGH=0 LOW=1 REPLACEMENT=0
+DONE_UNICODE_OBSERVER</pre>
+<details><summary>原ログと再実行出力 / Raw logs and replay output</summary><ul><li><a href="../../evidence/bounded-expression-archived-observations/UNICODE_UNIT_REGEX_OBSERVER_20261116/native-01/emuera.log">bounded-expression-archived-observations/UNICODE_UNIT_REGEX_OBSERVER_20261116/native-01/emuera.log</a></li><li><a href="../../evidence/bounded-expression-archived-observations/UNICODE_UNIT_REGEX_OBSERVER_20261116/native-02/emuera.log">bounded-expression-archived-observations/UNICODE_UNIT_REGEX_OBSERVER_20261116/native-02/emuera.log</a></li><li><a href="../../evidence/bounded-expression-archived-observations/UNICODE_UNIT_REGEX_OBSERVER_20261116/public-01/stdout.bin">bounded-expression-archived-observations/UNICODE_UNIT_REGEX_OBSERVER_20261116/public-01/stdout.bin</a></li><li><a href="UNICODE_UNIT_REGEX_OBSERVER_20261116/stdout.bin">3.1.0.dev1 stdout</a></li><li><a href="UNICODE_UNIT_REGEX_OBSERVER_20261116/stderr.bin">3.1.0.dev1 stderr</a></li></ul></details>
+</section>
+<section>
+<h2>SAVEVAR / LOADVAR</h2>
+<dl><dt>旧ケース / Historical case</dt><dd><code>VARSAVE207_UNREACHED_PLAN</code> (unverified)</dd>
+<dt>実測を取得したケース / Observed cases</dt><dd><code>VARSAVE207_SAVEVAR_STOP / VARSAVE207_LOADVAR_STOP</code></dd></dl>
+<p lang="ja">保存・復元後の観測は20項目中0件です。以下は別の2ケースで到達した停止境界です。</p><p lang="en">Zero of the 20 post-command observations were reached. These stops were observed in two separate cases.</p>
+<h3>VARSAVE207_SAVEVAR_STOP</h3><pre>Emuera1824+v24 L15: この機能は現バージョンでは使えません
+PyEmuera 3.0.0 / 3.1.0.dev1 L15: E_SOURCE_UNIMPLEMENTED</pre><h3>VARSAVE207_LOADVAR_STOP</h3><pre>Emuera1824+v24 L15: この機能は現バージョンでは使えません
+PyEmuera 3.0.0 / 3.1.0.dev1 L15: E_SOURCE_UNIMPLEMENTED</pre>
+<details><summary>原ログと再実行出力 / Raw logs and replay output</summary><ul><li><a href="../../evidence/varsave207-original-historical/VARSAVE207_SAVEVAR_STOP/native.log">varsave207-original-historical/VARSAVE207_SAVEVAR_STOP/native.log</a></li><li><a href="../../evidence/varsave-ref-stop-replays-198/VARSAVE207_SAVEVAR_STOP/3.1.0.dev1/stderr.bin">varsave-ref-stop-replays-198/VARSAVE207_SAVEVAR_STOP/3.1.0.dev1/stderr.bin</a></li><li><a href="../../evidence/varsave207-original-historical/VARSAVE207_LOADVAR_STOP/native.log">varsave207-original-historical/VARSAVE207_LOADVAR_STOP/native.log</a></li><li><a href="../../evidence/varsave-ref-stop-replays-198/VARSAVE207_LOADVAR_STOP/3.1.0.dev1/stderr.bin">varsave-ref-stop-replays-198/VARSAVE207_LOADVAR_STOP/3.1.0.dev1/stderr.bin</a></li></ul></details>
+</section>
+</body></html>

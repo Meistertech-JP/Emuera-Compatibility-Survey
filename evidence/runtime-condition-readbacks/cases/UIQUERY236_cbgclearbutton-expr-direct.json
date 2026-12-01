@@ -1,0 +1,155 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "UIQUERY236_cbgclearbutton-expr-direct": {
+      "historical_verdict": "different_scoped",
+      "index": "uiquery236-original-historical",
+      "inputs": [
+        {
+          "file": "UIQUERY236_cbgclearbutton-expr-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "ddcdf5479a51f06dc88a98f3f75fed865f5fe82c45575c299a229eabf8368e5c",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "UIQUERY236_cbgclearbutton-expr-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "UIQUERY236_cbgclearbutton-expr-direct/outputs/Emuera/native-01/emuera.log",
+            "sha256": "bd9d2fe51a46fe60929005d4692b7f45f9699d213925201b594bce6336f51d4d",
+            "role": "original Native OUTPUTLOG"
+          },
+          {
+            "file": "UIQUERY236_cbgclearbutton-expr-direct/outputs/Emuera/native-02/emuera.log",
+            "sha256": "bd9d2fe51a46fe60929005d4692b7f45f9699d213925201b594bce6336f51d4d",
+            "role": "original Native OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "UIQUERY236_cbgclearbutton-expr-direct/outputs/PyEmuera/cli.stdout.bin",
+            "sha256": "cc17fb51332b90686b262ef90f804ba16098606bbc52b1f0c1ab1f9b9e56a8b6",
+            "role": "original PyEmuera CLI stdout; target resolution/loader observation"
+          },
+          {
+            "file": "UIQUERY236_cbgclearbutton-expr-direct/outputs/PyEmuera/cli.stderr.bin",
+            "sha256": "88e58d964cda56164df892bb98d3bdcf4274fc43958558dbc0dd93f8437065cb",
+            "role": "original PyEmuera CLI stderr; target resolution/loader observation"
+          }
+        ]
+      },
+      "native_lines": [
+        "Now Loading...",
+        "BEGIN236 cbgclearbutton-expr-direct",
+        "OBS236 V=1 R=701 A=0",
+        "DONE236"
+      ],
+      "native_terminal_marker": true,
+      "native_natural_exit": "unobserved",
+      "scope": {
+        "native_raw_repeats_identical": true,
+        "native_selected_rows": [
+          [
+            "OBS236 V=1 R=701 A=0",
+            "DONE236"
+          ],
+          [
+            "OBS236 V=1 R=701 A=0",
+            "DONE236"
+          ]
+        ],
+        "native_process_natural_exit_observed": false,
+        "pyemuera_target_observation": "E_FUNCTION/E_LOAD recognition or loader rejection",
+        "pyemuera_target_body_executed": false,
+        "gui_visual_state_observed": false,
+        "scope": "public target resolution unavailable; Native selected return and continuation observed",
+        "limitations": "CLI proves target recognition/loader rejection only; target body and GUI state were not observed."
+      },
+      "comparison_ignoring_outputlog_notice": "native_continues_candidate_requires_graphics_host",
+      "visual_gui_comparison": "unobserved",
+      "current_and_public": {
+        "public": {
+          "started_utc": "2026-11-28T19:31:36.358071+00:00",
+          "finished_utc": "2026-11-28T19:31:36.755016+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "7",
+            "E_FUNCTION",
+            "Unknown function @CBGCLEARBUTTON"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgclearbutton-expr-direct",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgclearbutton-expr-direct"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/cc17fb51332b90686b262ef90f804ba16098606bbc52b1f0c1ab1f9b9e56a8b6.bin",
+              "sha256": "cc17fb51332b90686b262ef90f804ba16098606bbc52b1f0c1ab1f9b9e56a8b6"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/88e58d964cda56164df892bb98d3bdcf4274fc43958558dbc0dd93f8437065cb.bin",
+              "sha256": "88e58d964cda56164df892bb98d3bdcf4274fc43958558dbc0dd93f8437065cb"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/f9c8bab99767f48d64168155880d703538ac0f17ec75bb370bf0da121cf948a1.bin",
+              "sha256": "f9c8bab99767f48d64168155880d703538ac0f17ec75bb370bf0da121cf948a1"
+            }
+          }
+        },
+        "candidate": {
+          "started_utc": "2026-11-28T19:31:36.756015+00:00",
+          "finished_utc": "2026-11-28T19:31:37.217088+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "7",
+            "E_UNSUPPORTED",
+            "CBGCLEARBUTTON requires the Emuera graphics host"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgclearbutton-expr-direct",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgclearbutton-expr-direct"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/cc17fb51332b90686b262ef90f804ba16098606bbc52b1f0c1ab1f9b9e56a8b6.bin",
+              "sha256": "cc17fb51332b90686b262ef90f804ba16098606bbc52b1f0c1ab1f9b9e56a8b6"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/631bfc3f1c13dd6f9646ee7490f9d06fe13b2d4e622d326c39ceb3b4cd6d15bb.bin",
+              "sha256": "631bfc3f1c13dd6f9646ee7490f9d06fe13b2d4e622d326c39ceb3b4cd6d15bb"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/f9c8bab99767f48d64168155880d703538ac0f17ec75bb370bf0da121cf948a1.bin",
+              "sha256": "f9c8bab99767f48d64168155880d703538ac0f17ec75bb370bf0da121cf948a1"
+            }
+          }
+        }
+      }
+    }
+  }
+}

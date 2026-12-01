@@ -1,0 +1,163 @@
+{
+  "survey_sha256": "0580f759c062502af6aa583e7a4dd8c7a92f8931efe0f30acf4cc2614ce1f0e1",
+  "path_readback_sha256": "de2f82b5ab8c79be0af9b7dedc634ec887e52eb86f7a558dfec3e6fa0e6da524",
+  "verified_conditions": 10,
+  "cases": {
+    "tail_truncation": {
+      "case_id": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115",
+      "archived_verdict": "different_scoped",
+      "compared": {
+        "changed_values": {
+          "CORRUPT_GLOBAL0": [
+            "50",
+            "900"
+          ],
+          "CORRUPT_GLOBAL1": [
+            "-51",
+            "901"
+          ],
+          "CORRUPT_GLOBALS0": [
+            "[BUILTIN0]",
+            "[SENTINEL0]"
+          ],
+          "CORRUPT_GLOBALS1": [
+            "[BUILTIN1]",
+            "[SENTINEL1]"
+          ]
+        },
+        "both_continued": true
+      }
+    },
+    "second_global_integer_invalid": {
+      "case_id": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115",
+      "archived_verdict": "different_scoped",
+      "compared": {
+        "changed_values": {
+          "CORRUPT_GLOBAL0": [
+            "50",
+            "900"
+          ]
+        },
+        "both_continued": true
+      }
+    },
+    "corrupt": {
+      "case_id": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115",
+      "archived_verdict": "different_scoped",
+      "compared": {
+        "native_markers": [
+          "BEFORE=77|3|0|10|20"
+        ],
+        "public_markers": [
+          "BEFORE=77|3|0|10|20",
+          "AFTER=0|3|0|10|20",
+          "DONE_LOADCHARA_BOUNDARY"
+        ],
+        "native_stop_line": 7
+      }
+    },
+    "identity_mismatch": {
+      "case_id": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115",
+      "archived_verdict": "different_scoped",
+      "compared": {
+        "native_markers": [
+          "BEFORE=77|3|0|10|20",
+          "AFTER=0|3|0|10|20",
+          "DONE_LOADCHARA_BOUNDARY"
+        ],
+        "public_markers": [
+          "BEFORE=77|3|0|10|20",
+          "AFTER=0|3|0|10|20",
+          "DONE_LOADCHARA_BOUNDARY"
+        ],
+        "native_stop_line": null
+      }
+    },
+    "version_mismatch": {
+      "case_id": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115",
+      "archived_verdict": "different_scoped",
+      "compared": {
+        "native_markers": [
+          "BEFORE=77|3|0|10|20",
+          "AFTER=0|3|0|10|20",
+          "DONE_LOADCHARA_BOUNDARY"
+        ],
+        "public_markers": [
+          "BEFORE=77|3|0|10|20",
+          "AFTER=0|3|0|10|20",
+          "DONE_LOADCHARA_BOUNDARY"
+        ],
+        "native_stop_line": null
+      }
+    },
+    "filename_helper": {
+      "case_id": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115",
+      "archived_verdict": "different_scoped",
+      "compared": {
+        "native_markers": [
+          "BEFORE=77|3|0|10|20",
+          "AFTER=0|3|0|10|20|CALLS=1",
+          "DONE_LOADCHARA_HELPER"
+        ],
+        "public_markers": [
+          "BEFORE=77|3|0|10|20",
+          "AFTER=0|3|0|10|20|CALLS=1",
+          "DONE_LOADCHARA_HELPER"
+        ],
+        "native_stop_line": null
+      }
+    },
+    "filename_helper_result_order": {
+      "case_id": "LOADCHARA_CORRUPT_ID_VERSION_HELPER_20261115",
+      "archived_verdict": "different_scoped",
+      "compared": {
+        "native_markers": [
+          "BEFORE=77|3|0|10|20",
+          "AFTER=0|3|0|10|20|CALLS=1|SEEN_RESULT=77",
+          "DONE_LOADCHARA_ORDER"
+        ],
+        "public_markers": [
+          "BEFORE=77|3|0|10|20",
+          "AFTER=0|3|0|10|20|CALLS=1|SEEN_RESULT=77",
+          "DONE_LOADCHARA_ORDER"
+        ],
+        "native_stop_line": null
+      }
+    },
+    "three-d-valid-result": {
+      "case_id": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115",
+      "archived_verdict": "different_scoped",
+      "compared": {
+        "markers": [
+          "BEFORE_VARSIZE3D",
+          "AFTER_VARSIZE3D RESULT=[2,3,4]"
+        ],
+        "observed_result_equal": true
+      }
+    },
+    "scalar-day": {
+      "case_id": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115",
+      "archived_verdict": "different_scoped",
+      "compared": {
+        "markers": [
+          "BEFORE_SCALAR_VARSIZE",
+          "AFTER_SCALAR_VARSIZE RESULT=1000"
+        ],
+        "observed_result_equal": true
+      }
+    },
+    "scalar-rand": {
+      "case_id": "VARSIZE_3D_SCALAR_RESULT_BOUNDS_20261115",
+      "archived_verdict": "different_scoped",
+      "compared": {
+        "markers": [
+          "BEFORE_SCALAR_VARSIZE"
+        ],
+        "both_stop_line": 3,
+        "native_rejects_scalar": true,
+        "public_reports_unknown_variable": true
+      }
+    }
+  },
+  "scope": "Selected Native and recorded public CLI output observations: input/provenance coverage and current f8fb behavior are separate. Native process exit or unprinted state is not inferred."
+}

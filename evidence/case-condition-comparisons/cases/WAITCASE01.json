@@ -1,0 +1,117 @@
+{
+  "case_id": "WAITCASE01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "options": [
+      ".",
+      "--wait"
+    ],
+    "stdin_hex": "300a",
+    "comparison": "selected_history_or_failure_boundary",
+    "native_full_log": [
+      "Now Loading...",
+      "BEFORE_WAIT",
+      "0",
+      "AFTER_WAIT"
+    ],
+    "expected_selected_rows": [
+      "Now Loading...",
+      "BEFORE_WAIT",
+      "AFTER_WAIT"
+    ],
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "observed_rows": [
+          "Now Loading...",
+          "BEFORE_WAIT",
+          "AFTER_WAIT"
+        ],
+        "diagnostic": null,
+        "saved_public_stream_byte_match": {
+          "stdout": false
+        },
+        "saved_public_history_byte_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/094d005529d0f00873d2fa72281015c4eeb352e8a7da2c1e8c859517e7934fac.bin",
+            "sha256": "094d005529d0f00873d2fa72281015c4eeb352e8a7da2c1e8c859517e7934fac"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/32bccf8a6dc63010f6367f14c4f69f69fd5f9c7e257b6dcdfc8f18cf851f7e9f.bin",
+            "sha256": "32bccf8a6dc63010f6367f14c4f69f69fd5f9c7e257b6dcdfc8f18cf851f7e9f"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "observed_rows": [
+          "Now Loading...",
+          "BEFORE_WAIT",
+          "AFTER_WAIT"
+        ],
+        "diagnostic": null,
+        "saved_public_stream_byte_match": null,
+        "saved_public_history_byte_match": null,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/094d005529d0f00873d2fa72281015c4eeb352e8a7da2c1e8c859517e7934fac.bin",
+            "sha256": "094d005529d0f00873d2fa72281015c4eeb352e8a7da2c1e8c859517e7934fac"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/32bccf8a6dc63010f6367f14c4f69f69fd5f9c7e257b6dcdfc8f18cf851f7e9f.bin",
+            "sha256": "32bccf8a6dc63010f6367f14c4f69f69fd5f9c7e257b6dcdfc8f18cf851f7e9f"
+          }
+        }
+      }
+    },
+    "native_configuration_binding": null,
+    "fixture_refs": [
+      {
+        "file": "WAITCASE01/ERB/WAITCASE01.ERB",
+        "sha256": "28a8b6c0765076ea138afffb44b034de5d687fb0e109ac940c5b3ae0983b9c28",
+        "role": "historical_case_fixture",
+        "path": "evidence/phase2-registered-fixtures-and-inputs/WAITCASE01/ERB/WAITCASE01.ERB"
+      },
+      {
+        "file": "WAITCASE01/input-tape.txt",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "role": "historical_input_tape",
+        "path": "evidence/phase2-registered-fixtures-and-inputs/WAITCASE01/input-tape.txt"
+      }
+    ],
+    "archived_outputs": {
+      "emuera-emuera.log": {
+        "path": "evidence/phase2-case-registered-observations/WAITCASE01/emuera-emuera.log",
+        "sha256": "01758a3edbfc82da83294c6913878a6f0bf30e8ea377ef8b99c9311cb0e4b645",
+        "encoding": "utf-16"
+      },
+      "pyemuera-stdout.bin": {
+        "path": "evidence/phase2-case-registered-observations/WAITCASE01/pyemuera-stdout.bin",
+        "sha256": "c0fad7a3aea235289b495c51b64a6ea1e6130cea7ba8c07719d66b4077bb29bb",
+        "encoding": "cp932"
+      },
+      "pyemuera-outputlog.bin": {
+        "path": "evidence/phase2-case-registered-observations/WAITCASE01/pyemuera-outputlog.bin",
+        "sha256": "32bccf8a6dc63010f6367f14c4f69f69fd5f9c7e257b6dcdfc8f18cf851f7e9f",
+        "encoding": "utf-16"
+      }
+    },
+    "historical_scope": "Native crop/log and Py stdout/log; both record before and after markers; one input supplied at active WAIT",
+    "native_execution_timing_measured": false
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "case_id": "TRYCGOTOFORM01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "a84516a36c34121c576ffec5ad550e18400b70c466311e571b69ca1d5dcddf0f"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "The recovered Native display crop and the 3.1.0 candidate show AFTER_TRYCGOTOFORM and AFTER_ENDCATCH with no CATCH_BODY. PyEmuera 3.0.0 shows CATCH_BODY and AFTER_ENDCATCH. The Native crop records display output; natural exit was unobserved.",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_TRYCGOTOFORM",
+      "AFTER_TRYCGOTOFORM",
+      "AFTER_ENDCATCH"
+    ],
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/TRYCGOTOFORM01.ERB": {
+        "path": "evidence/try-flow-original-historical/inputs/58aa557bd2c87de378c051edf6257507269380bb7bf32c4561090a0e5f7dcd77/TRYCGOTOFORM01.ERB",
+        "sha256": "58aa557bd2c87de378c051edf6257507269380bb7bf32c4561090a0e5f7dcd77"
+      },
+      "emuera.config": {
+        "path": "evidence/try-flow-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native-visual-comparison.json": {
+        "path": "evidence/try-flow-original-historical/TRYCGOTOFORM01/native-visual-comparison.json",
+        "sha256": "2407df5ca8e4a359901876329de86d58562fcd8c7d0b26c68151ae18a5a75c45",
+        "encoding": "utf-8"
+      },
+      "stdout.bin": {
+        "path": "evidence/try-flow-original-historical/TRYCGOTOFORM01/stdout.bin",
+        "sha256": "5ae21ebea6ac48737b3bd6147a1e50f25d1f8345a8ec72bba2407bfbd64f8002",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/try-flow-original-historical/TRYCGOTOFORM01/stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "encoding": "cp932"
+      },
+      "native-display.png": {
+        "path": "evidence/try-flow-original-historical/native-crops/738ecc87bba2a1bb79c58c912ae68758819ed866baf2a5b7ee8ad4ef07609336.png",
+        "sha256": "738ecc87bba2a1bb79c58c912ae68758819ed866baf2a5b7ee8ad4ef07609336",
+        "encoding": null
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "checks": {
+          "no_catch_body_in_stdout": false,
+          "selected_matches_native": false
+        },
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE_TRYCGOTOFORM",
+          "CATCH_BODY",
+          "AFTER_ENDCATCH"
+        ],
+        "diagnostics": [],
+        "selected_matches_native": false,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5ae21ebea6ac48737b3bd6147a1e50f25d1f8345a8ec72bba2407bfbd64f8002.bin",
+            "size": 65,
+            "sha256": "5ae21ebea6ac48737b3bd6147a1e50f25d1f8345a8ec72bba2407bfbd64f8002"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "checks": {
+          "no_catch_body_in_stdout": true,
+          "selected_matches_native": true
+        },
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE_TRYCGOTOFORM",
+          "AFTER_TRYCGOTOFORM",
+          "AFTER_ENDCATCH"
+        ],
+        "diagnostics": [],
+        "selected_matches_native": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3d4804c7f9c80eb9e3d5e8a85bafec324e606a2401cc80e4aef18f52777ef7ca.bin",
+            "size": 73,
+            "sha256": "3d4804c7f9c80eb9e3d5e8a85bafec324e606a2401cc80e4aef18f52777ef7ca"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    }
+  }
+}

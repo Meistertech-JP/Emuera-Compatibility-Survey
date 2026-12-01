@@ -1,0 +1,144 @@
+{
+  "case_id": "LOADDENY01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "5484b01511f1b922546d73939da1cc2b715696274d3ac84892412899ddb10f00",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/cases/LOADDENY01",
+        "value": {
+          "historical_verdict": "different_scoped",
+          "native_lines": [
+            "Now Loading...",
+            "BEFORE",
+            "LOADDENY.ERBの8行目でエラーが発生しました:Emuera1824+v24",
+            "LOADGAME",
+            "エラー内容：@EVENTTRAIN中でSAVEGAME/LOADGAME命令を実行することはできません",
+            "現在の関数：@EVENTTRAIN（LOADDENY.ERBの7行目）",
+            "関数呼び出しスタック："
+          ],
+          "source_index": {
+            "path": "evidence/save-load-permission-original-historical/index.json",
+            "sha256": "244f1381bab893f54c37aeec0b9c262bd40bab1752c7bd9f67b95c2639a82753"
+          },
+          "archived_inputs": {
+            "ERB/LOADDENY.ERB": {
+              "path": "evidence/save-load-permission-original-historical/inputs/a997d5db4ad3779e3af94a8fcdc351fa10a3118255a884cea21badb320375ad1/LOADDENY.ERB",
+              "sha256": "a997d5db4ad3779e3af94a8fcdc351fa10a3118255a884cea21badb320375ad1"
+            },
+            "emuera.config": {
+              "path": "evidence/save-load-permission-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            }
+          },
+          "archived_outputs": {
+            "native.log": {
+              "path": "evidence/save-load-permission-original-historical/LOADDENY01/native.log",
+              "sha256": "6dbf3f3a2a7b1b13c5c586644174d5cd9e0b0119db8dba401d5bd7e6aee2e918",
+              "encoding": "utf-16"
+            },
+            "replay-stdout.bin": {
+              "path": "evidence/save-load-permission-original-historical/LOADDENY01/replay-stdout.bin",
+              "sha256": "c963296beff4405987337b4496c3b264816c128a9168eb737090ce958c4065e9",
+              "encoding": "cp932"
+            },
+            "archived-stdout.txt": {
+              "path": "evidence/save-load-permission-original-historical/LOADDENY01/archived-stdout.txt",
+              "sha256": "55169e64a0e6d00338dc4e2735826879667ea2d69be786ffc6d01cbda2f912fc",
+              "encoding": "utf-8"
+            },
+            "stderr.bin": {
+              "path": "evidence/save-load-permission-original-historical/LOADDENY01/stderr.bin",
+              "sha256": "fe20ce74c4c1c269eda7e3a0217060e698ee58653c5a9a710d32c29748b25ccb",
+              "encoding": "cp932"
+            }
+          },
+          "comparison_scope": "Native reports that LOADGAME cannot run in @EVENTTRAIN. PyEmuera enters the corresponding slot menu then stops at E_INPUT_EOF.",
+          "limits": "One denied @EVENTTRAIN context. Does not test slot selection or all BEGIN/function contexts. No product code changed.",
+          "native_reference": "preserved observation",
+          "runs": {
+            "public": {
+              "exit_code": 1,
+              "selected_matches_native": false,
+              "stdin_hex": "",
+              "streams": {
+                "stdout.bin": {
+                  "path": "LOADDENY01/public/stdout.bin",
+                  "sha256": "c963296beff4405987337b4496c3b264816c128a9168eb737090ce958c4065e9",
+                  "size": 503
+                },
+                "stderr.bin": {
+                  "path": "LOADDENY01/public/stderr.bin",
+                  "sha256": "fe20ce74c4c1c269eda7e3a0217060e698ee58653c5a9a710d32c29748b25ccb",
+                  "size": 137
+                }
+              }
+            },
+            "candidate": {
+              "exit_code": 1,
+              "selected_matches_native": true,
+              "stdin_hex": "",
+              "streams": {
+                "stdout.bin": {
+                  "path": "LOADDENY01/candidate/stdout.bin",
+                  "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+                  "size": 24
+                },
+                "stderr.bin": {
+                  "path": "LOADDENY01/candidate/stderr.bin",
+                  "sha256": "0617128d3c259afa1d8c5508ba9cab2355014216158f5e0a201450750dc665b8",
+                  "size": 129
+                }
+              }
+            },
+            "current": {
+              "exit_code": 1,
+              "selected_matches_native": true,
+              "stdin_hex": "",
+              "streams": {
+                "stdout.bin": {
+                  "path": "LOADDENY01/current/stdout.bin",
+                  "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+                  "size": 24
+                },
+                "stderr.bin": {
+                  "path": "LOADDENY01/current/stderr.bin",
+                  "sha256": "0617128d3c259afa1d8c5508ba9cab2355014216158f5e0a201450750dc665b8",
+                  "size": 129
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/rechecked_original_saved_condition",
+        "value": {
+          "condition_confirmation": "confirmed_finite",
+          "scope": "In the archived @EVENTTRAIN fixture, Native rejects LOADGAME at line 8. Public 3.0.0 displayed a slot menu and then hit EOF. The current replay rejects before the menu at the corresponding line.",
+          "actual_output_markers": [
+            "Native: LOADGAME, line 8, @EVENTTRAIN",
+            "3.0.0: slot menu, then E_INPUT_EOF",
+            "current: permission diagnostic, line 8, no slot menu"
+          ],
+          "additional_saved_evidence_sha256": {
+            "evidence/case-condition-comparisons/retained-assets/0617128d3c259afa1d8c5508ba9cab2355014216158f5e0a201450750dc665b8.txt": "0617128d3c259afa1d8c5508ba9cab2355014216158f5e0a201450750dc665b8",
+            "evidence/case-condition-comparisons/retained-assets/c963296beff4405987337b4496c3b264816c128a9168eb737090ce958c4065e9.txt": "c963296beff4405987337b4496c3b264816c128a9168eb737090ce958c4065e9",
+            "evidence/parser-timing-original-historical/PARFORCE01/stdout.bin": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "evidence/save-load-permission-original-historical/LOADDENY01/archived-stdout.txt": "55169e64a0e6d00338dc4e2735826879667ea2d69be786ffc6d01cbda2f912fc",
+            "evidence/save-load-permission-original-historical/LOADDENY01/native.log": "6dbf3f3a2a7b1b13c5c586644174d5cd9e0b0119db8dba401d5bd7e6aee2e918",
+            "evidence/save-load-permission-original-historical/LOADDENY01/replay-stdout.bin": "c963296beff4405987337b4496c3b264816c128a9168eb737090ce958c4065e9",
+            "evidence/save-load-permission-original-historical/LOADDENY01/stderr.bin": "fe20ce74c4c1c269eda7e3a0217060e698ee58653c5a9a710d32c29748b25ccb",
+            "evidence/save-load-permission-original-historical/inputs/a997d5db4ad3779e3af94a8fcdc351fa10a3118255a884cea21badb320375ad1/LOADDENY.ERB": "a997d5db4ad3779e3af94a8fcdc351fa10a3118255a884cea21badb320375ad1",
+            "evidence/save-load-permission-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

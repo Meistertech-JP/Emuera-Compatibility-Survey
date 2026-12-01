@@ -1,0 +1,172 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "GRAPHICS232_gcreatefromfile-expression-invalid-id": {
+      "historical_verdict": "different_scoped",
+      "index": "graphics232-observed-historical",
+      "inputs": [
+        {
+          "file": "GRAPHICS232_gcreatefromfile-expression-invalid-id/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "d0b9ca7e7a12759b5e83f2048b4491ed98c83b76aa485edb58f5fbcfa53deb3d",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "GRAPHICS232_gcreatefromfile-expression-invalid-id/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "GRAPHICS232_gcreatefromfile-expression-invalid-id/outputs/Emuera/native-01/emuera.log",
+            "sha256": "c61b990812009f20e2e1c213ec746c448b84102ec4e7e907314e966ef8cf39e3",
+            "role": "original Native OUTPUTLOG"
+          },
+          {
+            "file": "GRAPHICS232_gcreatefromfile-expression-invalid-id/outputs/Emuera/native-02/emuera.log",
+            "sha256": "c61b990812009f20e2e1c213ec746c448b84102ec4e7e907314e966ef8cf39e3",
+            "role": "original Native OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "GRAPHICS232_gcreatefromfile-expression-invalid-id/outputs/PyEmuera/emuera.log",
+            "sha256": "72365fea030a66c38d7028594dccdbf104a18ed82f7f2f40b2bb377dbfa5025e",
+            "role": "original PyEmuera CLI OUTPUTLOG"
+          },
+          {
+            "file": "GRAPHICS232_gcreatefromfile-expression-invalid-id/outputs/PyEmuera/cli.stdout.bin",
+            "sha256": "371e34baa113e083e32cf281735b7de4dff580af83be1103f22af2d1e64f6783",
+            "role": "original PyEmuera CLI stdout; target-resolution/loader stop scope"
+          },
+          {
+            "file": "GRAPHICS232_gcreatefromfile-expression-invalid-id/outputs/PyEmuera/cli.stderr.bin",
+            "sha256": "ebca7dd31ba1f457773b3f9b9acfaf5b6047ede659432d21c08690b0a5db6902",
+            "role": "original PyEmuera CLI stderr; target-resolution/loader stop scope"
+          }
+        ]
+      },
+      "native_lines": [
+        "Now Loading...",
+        "BEGIN232 gcreatefromfile-expression-invalid-id",
+        "ENTER_ERROR",
+        "SEARCHBOUND01.ERBの9行目でエラーが発生しました:Emuera1824+v24",
+        "B=GCREATEFROMFILE(ZZ232ID(-1),ZZ232FILE(\"MISSING232.BMP\"))",
+        "エラー内容：GCREATEFROMFILE関数:GraphicsIDに負の値(-1)が指定されました",
+        "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+        "関数呼び出しスタック："
+      ],
+      "native_terminal_marker": false,
+      "native_natural_exit": "unobserved",
+      "scope": {
+        "same_fixture_input_identity_all_three_routes": true,
+        "native_repeat_logs_byte_identical": true,
+        "native_done_marker_but_natural_exit_not_observed": false,
+        "pyemuera_target_body_executed": false,
+        "gui_observation": "unobserved; no screenshot evidence",
+        "native_error_diagnostic": "not exported in saved OUTPUTLOG; do not infer absence of fatal state",
+        "case_scope": "Native selected behavior vs public target availability",
+        "axes": {
+          "output": "raw Native repeats equal; cross-engine diagnostic/output differs",
+          "state": "Native selected return/RESULT/RESULTS/existence/dimensions/pixels captured only for returning cases; public unavailable",
+          "evaluation": "Native helper sequence captured only after returning calls; public post-error sequence unobserved",
+          "exception": "Native invalid-ID error predicted by exact source; runtime diagnostic not exported; public code/location captured",
+          "GUI": "unobserved; no screenshots"
+        },
+        "scenario": "invalid-id",
+        "target": "expression_function:GCREATEFROMFILE",
+        "limitations": "Native saved OUTPUTLOG observations only; native runtime diagnostic and GUI not observed. PyEmuera evidence is CLI resolution/load behavior only; post-error state and GUI unobserved."
+      },
+      "comparison_ignoring_outputlog_notice": "pre_fault_output_stop_and_diagnostic_match",
+      "visual_gui_comparison": "unobserved",
+      "current_and_public": {
+        "public": {
+          "started_utc": "2026-11-28T19:31:40.468976+00:00",
+          "finished_utc": "2026-11-28T19:31:40.884833+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "9",
+            "E_FUNCTION",
+            "Unknown function @GCREATEFROMFILE"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN232 gcreatefromfile-expression-invalid-id",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "ENTER_ERROR",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN232 gcreatefromfile-expression-invalid-id",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "ENTER_ERROR"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/371e34baa113e083e32cf281735b7de4dff580af83be1103f22af2d1e64f6783.bin",
+              "sha256": "371e34baa113e083e32cf281735b7de4dff580af83be1103f22af2d1e64f6783"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/ebca7dd31ba1f457773b3f9b9acfaf5b6047ede659432d21c08690b0a5db6902.bin",
+              "sha256": "ebca7dd31ba1f457773b3f9b9acfaf5b6047ede659432d21c08690b0a5db6902"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/72365fea030a66c38d7028594dccdbf104a18ed82f7f2f40b2bb377dbfa5025e.bin",
+              "sha256": "72365fea030a66c38d7028594dccdbf104a18ed82f7f2f40b2bb377dbfa5025e"
+            }
+          }
+        },
+        "candidate": {
+          "started_utc": "2026-11-28T19:31:40.886832+00:00",
+          "finished_utc": "2026-11-28T19:31:41.359051+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "9",
+            "E_ARGUMENT",
+            "GCREATEFROMFILE関数:GraphicsIDに負の値(-1)が指定されました"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN232 gcreatefromfile-expression-invalid-id",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+            "ENTER_ERROR",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN232 gcreatefromfile-expression-invalid-id",
+            "※※※ログファイルをemuera.logに出力しました※※※",
+            "ENTER_ERROR"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/371e34baa113e083e32cf281735b7de4dff580af83be1103f22af2d1e64f6783.bin",
+              "sha256": "371e34baa113e083e32cf281735b7de4dff580af83be1103f22af2d1e64f6783"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/9f43ffbe679d25ea79790c048c95efa54631cfac9d23ee3092453b9856b03f1b.bin",
+              "sha256": "9f43ffbe679d25ea79790c048c95efa54631cfac9d23ee3092453b9856b03f1b"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/72365fea030a66c38d7028594dccdbf104a18ed82f7f2f40b2bb377dbfa5025e.bin",
+              "sha256": "72365fea030a66c38d7028594dccdbf104a18ed82f7f2f40b2bb377dbfa5025e"
+            }
+          }
+        }
+      }
+    }
+  }
+}

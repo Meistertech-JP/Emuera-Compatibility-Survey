@@ -1,0 +1,372 @@
+{
+  "case_id": "SWAPCHARA_SELF_BOUNDARY_POINTERS_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "0bd1d2a3101a9eece2f2f17cd84632a7a5b4b841e201ae4263eb30869851aa23",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/criteria/SWAPCHARA_SELF_BOUNDARY_POINTERS_20261115",
+        "value": {
+          "invocation": "Five fresh fixture conditions, each run once in isolated Native Emuera1824+v24 and once against published PyEmuera 3.0.0 via CPython 3.12.10 -I; no synthetic keyboard input.",
+          "fixtures_and_initial_state": "Three roster records NO=0/10/20. Conditions cover self-swap, distinct role-index 0,2 swap, ordered helper indices returning 0/2, negative index, and CHARANUM=3 boundary.",
+          "observation_points_and_comparison": "Decode Native UTF-16 logs and public CP932 streams. Compare selected BEFORE/AFTER/DONE text and state for successful conditions; compare command line and before/after marker placement for boundary failures. Verify pinned pyz/input hashes unchanged.",
+          "scenario_verdict": "matched_scoped",
+          "limitations": "Native natural exit/code unobserved after five-second cleanup. One execution per new condition and engine. Selected role/NO state only; exact diagnostics and full character record are outside scope."
+        }
+      },
+      {
+        "source_pointer": "/conditions/11",
+        "value": {
+          "family": "SWAPCHARA",
+          "condition": "self-swap",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\nBEFORE\r\nAFTER N=3|NO0=0|NO1=10|NO2=20|T=0:0|M=0:0|A=0:0\r\nDONE\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+                "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+                "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+                "ERB/SEARCHBOUND01.ERB": "99467add655b9040534fe8464f8f8e7d15e3441f0a189e74f6e1470aa1317da5"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\nBEFORE\r\nAFTER N=3|NO0=0|NO1=10|NO2=20|T=0:0|M=0:0|A=0:0\r\nDONE\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+                "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+                "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+                "ERB/SEARCHBOUND01.ERB": "99467add655b9040534fe8464f8f8e7d15e3441f0a189e74f6e1470aa1317da5"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/conditions/12",
+        "value": {
+          "family": "SWAPCHARA",
+          "condition": "role-pointers",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\nBEFORE N=3|T=1:10|M=0:0|A=2:20\r\nAFTER N=3|T=1:10|M=0:20|A=2:0|N0=20|N1=10|N2=0\r\nDONE\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+                "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+                "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+                "ERB/SEARCHBOUND01.ERB": "69d768bfc0e4b4adff94f6d2e2d6f3bb983538360836790116511c3ea070eeef"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\nBEFORE N=3|T=1:10|M=0:0|A=2:20\r\nAFTER N=3|T=1:10|M=0:20|A=2:0|N0=20|N1=10|N2=0\r\nDONE\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+                "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+                "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+                "ERB/SEARCHBOUND01.ERB": "69d768bfc0e4b4adff94f6d2e2d6f3bb983538360836790116511c3ea070eeef"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/conditions/13",
+        "value": {
+          "family": "SWAPCHARA",
+          "condition": "negative",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\nBEFORE\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:4: E_CHARACTER: Invalid character index\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+                "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+                "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+                "ERB/SEARCHBOUND01.ERB": "999828c00db7ffcd63f442bcc281a955f7ad68d679303c79b522f2862bea0754"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\nBEFORE\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:4: E_CHARACTER: Invalid character index\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+                "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+                "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+                "ERB/SEARCHBOUND01.ERB": "999828c00db7ffcd63f442bcc281a955f7ad68d679303c79b522f2862bea0754"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/conditions/14",
+        "value": {
+          "family": "SWAPCHARA",
+          "condition": "charanum",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\nBEFORE\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:4: E_CHARACTER: Invalid character index\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+                "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+                "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+                "ERB/SEARCHBOUND01.ERB": "b4b92139d340497b2b57e4e9d59904d159f86d3284962bb526d7eb7b04920f47"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\nBEFORE\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:4: E_CHARACTER: Invalid character index\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+                "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+                "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+                "ERB/SEARCHBOUND01.ERB": "b4b92139d340497b2b57e4e9d59904d159f86d3284962bb526d7eb7b04920f47"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/conditions/15",
+        "value": {
+          "family": "SWAPCHARA",
+          "condition": "helper-order",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\nBEFORE=3|0\r\nAFTER=3|12|20|10|0\r\nDONE\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+                "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+                "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+                "ERB/SEARCHBOUND01.ERB": "a4897540ee2b535798745688c719f280669fca2980046e583024e779d9776134"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\nBEFORE=3|0\r\nAFTER=3|12|20|10|0\r\nDONE\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+                "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+                "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+                "ERB/SEARCHBOUND01.ERB": "a4897540ee2b535798745688c719f280669fca2980046e583024e779d9776134"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/readback/SWAPCHARA_SELF_BOUNDARY_POINTERS_20261115",
+        "value": {
+          "scope": "Native natural exit/code unobserved after five-second cleanup. One execution per new condition and engine. Selected role/NO state only; exact diagnostics and full character record are outside scope.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_roster\": {\n    \"conditions\": {\n      \"self-swap\": {\n        \"selected_markers\": [\n          \"BEFORE\",\n          \"AFTER N=3|NO0=0|NO1=10|NO2=20|T=0:0|M=0:0|A=0:0\",\n          \"DONE\"\n        ],\n        \"current_cli_stop_line\": null,\n        \"current_cli_exit\": 0,\n        \"released_cli_exit\": 0\n      },\n      \"role-pointers\": {\n        \"selected_markers\": [\n          \"BEFORE N=3|T=1:10|M=0:0|A=2:20\",\n          \"AFTER N=3|T=1:10|M=0:20|A=2:0|N0=20|N1=10|N2=0\",\n          \"DONE\"\n        ],\n        \"current_cli_stop_line\": null,\n        \"current_cli_exit\": 0,\n        \"released_cli_exit\": 0\n      },\n      \"negative\": {\n        \"selected_markers\": [\n          \"BEFORE\"\n        ],\n        \"current_cli_stop_line\": 4,\n        \"current_cli_exit\": 1,\n        \"released_cli_exit\": 1\n      },\n      \"charanum\": {\n        \"selected_markers\": [\n          \"BEFORE\"\n        ],\n        \"current_cli_stop_line\": 4,\n        \"current_cli_exit\": 1,\n        \"released_cli_exit\": 1\n      },\n      \"helper-order\": {\n        \"selected_markers\": [\n          \"BEFORE=3|0\",\n          \"AFTER=3|12|20|10|0\",\n          \"DONE\"\n        ],\n        \"current_cli_stop_line\": null,\n        \"current_cli_exit\": 0,\n        \"released_cli_exit\": 0\n      }\n    }\n  }\n}"
+          ],
+          "evidence_count": 14,
+          "condition_review": {
+            "saved_roster": {
+              "conditions": {
+                "self-swap": {
+                  "selected_markers": [
+                    "BEFORE",
+                    "AFTER N=3|NO0=0|NO1=10|NO2=20|T=0:0|M=0:0|A=0:0",
+                    "DONE"
+                  ],
+                  "current_cli_stop_line": null,
+                  "current_cli_exit": 0,
+                  "released_cli_exit": 0
+                },
+                "role-pointers": {
+                  "selected_markers": [
+                    "BEFORE N=3|T=1:10|M=0:0|A=2:20",
+                    "AFTER N=3|T=1:10|M=0:20|A=2:0|N0=20|N1=10|N2=0",
+                    "DONE"
+                  ],
+                  "current_cli_stop_line": null,
+                  "current_cli_exit": 0,
+                  "released_cli_exit": 0
+                },
+                "negative": {
+                  "selected_markers": [
+                    "BEFORE"
+                  ],
+                  "current_cli_stop_line": 4,
+                  "current_cli_exit": 1,
+                  "released_cli_exit": 1
+                },
+                "charanum": {
+                  "selected_markers": [
+                    "BEFORE"
+                  ],
+                  "current_cli_stop_line": 4,
+                  "current_cli_exit": 1,
+                  "released_cli_exit": 1
+                },
+                "helper-order": {
+                  "selected_markers": [
+                    "BEFORE=3|0",
+                    "AFTER=3|12|20|10|0",
+                    "DONE"
+                  ],
+                  "current_cli_stop_line": null,
+                  "current_cli_exit": 0,
+                  "released_cli_exit": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

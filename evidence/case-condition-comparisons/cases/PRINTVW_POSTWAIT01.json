@@ -1,0 +1,140 @@
+{
+  "case_id": "PRINTVW_POSTWAIT01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "unverified",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "cc4b9e2397dfd7f35ac7b398c8fe4713a8dbd0fe78abbebafdfe6876a90e5cbd",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/new_native_comparison",
+        "value": {
+          "new_run": "C2-PRINTVW-POSTWAIT01-20261129-audit-01",
+          "input": "ABC via owned RichEdit, then Return keydown/keyup",
+          "before_visual": "BEFORE_PRINTVW, 17, no AFTER_PRINTVW",
+          "after_visual": "BEFORE_PRINTVW, 17, ABC, AFTER_PRINTVW",
+          "emulator_and_fixture_sha256": {
+            "Emuera1824+v24.exe": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "ERB/PRINTVW02.ERB": "65a9eee1300ad15dabc5688a9fafdd995f631463ccab1615ee770b0fc42dcee4"
+          },
+          "exclusive_run": "NATIVE_LOCK exclusive-create, check MEASURE_LOCK absent before and after acquisition",
+          "closed_desktop": true,
+          "natural_exit_observed": false,
+          "crops": {
+            "before": {
+              "crop_sha256": "89ad9cf11f56fab6618f1fa5c35378751f6edd37c9bec3625e2a8a03bb8ea3ef",
+              "capture_sha256": "48328d1dbe746bd982f2466ef4fc1c066309e2688298b46d117647c59ddfea91",
+              "window_crop_bounds": [
+                0,
+                357,
+                165,
+                461
+              ]
+            },
+            "after-ABC-Return": {
+              "crop_sha256": "d60188edf6b2a7557be7151bae44f75a83331f1b45513df37d1126a5f07a6405",
+              "capture_sha256": "72f110669c649850f0adaaa655f2a66aafa25aff5d9dd09bd9274ced6c9970b6",
+              "window_crop_bounds": [
+                0,
+                357,
+                165,
+                461
+              ]
+            }
+          },
+          "source_probe_sha256": "c114ba1873eebd2e381bf5aa55ec70647bd66f60a282492014ad769861e8bb72"
+        }
+      },
+      {
+        "source_pointer": "/fresh_cli_runs",
+        "value": {
+          "3.0.0": {
+            "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+            "rc": 0,
+            "tape_hex": "4142430d0a"
+          },
+          "5ab5": {
+            "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+            "rc": 0,
+            "tape_hex": "4142430d0a"
+          }
+        }
+      },
+      {
+        "source_pointer": "/retained_empty_enter_comparison",
+        "value": {
+          "condition_confirmation": "confirmed_historical_wait_resume",
+          "scope": "In the archived Native empty-Enter crops the after marker is absent before Enter and appears afterwards. On identical historical ERB and configuration, release PyEmuera consumes LF and demonstrates the same continuation markers. GUI pixels and the Native natural exit are outside this comparison. The newer ABC + Return run has its own record.",
+          "input_tape_hex": "0a",
+          "fixture_sha256": {
+            "ERB/PRINTVW02.ERB": "65a9eee1300ad15dabc5688a9fafdd995f631463ccab1615ee770b0fc42dcee4",
+            "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          },
+          "pyemuera_3_0_0_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "native_before_markers": [
+            "BEFORE_PRINTVW",
+            "17"
+          ],
+          "native_after_markers": [
+            "BEFORE_PRINTVW",
+            "17",
+            "AFTER_PRINTVW"
+          ],
+          "pyemuera_stdout_sha256": "c087c48a9e6070ac3ca208d8cb5f3166abfb36fab13a1fe9743908f2d915fc72",
+          "pyemuera_returncode": 0
+        }
+      }
+    ],
+    "omitted_field_counts": {},
+    "windows_followup": {
+      "case_id": "PRINTVW_POSTWAIT01",
+      "historical_verdict": "unverified",
+      "source_probe_sha256": "c114ba1873eebd2e381bf5aa55ec70647bd66f60a282492014ad769861e8bb72",
+      "native_run": {
+        "id": "C2-PRINTVW-POSTWAIT01-20261129-audit-01",
+        "input_utf8_hex": "414243",
+        "scope": {
+          "before": "BEFORE_PRINTVW, 17, no AFTER_PRINTVW",
+          "after": "BEFORE_PRINTVW, 17, ABC, AFTER_PRINTVW"
+        },
+        "artifacts": {
+          "ERB/PRINTVW02.ERB": "65a9eee1300ad15dabc5688a9fafdd995f631463ccab1615ee770b0fc42dcee4",
+          "Emuera1824+v24.exe": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "events": {
+          "create_process_ok": true,
+          "set_text_ok": true,
+          "keydown_posted": true,
+          "keyup_posted": true,
+          "closed_desktop": true,
+          "retained_visuals_are_window_crops_only": true
+        },
+        "natural_exit_observed": false
+      },
+      "crop_xyxy": [
+        0,
+        357,
+        165,
+        461
+      ],
+      "images": [
+        {
+          "path": "evidence/printvw-postwait-followup/PRINTVW_POSTWAIT01/before.png",
+          "sha256": "89ad9cf11f56fab6618f1fa5c35378751f6edd37c9bec3625e2a8a03bb8ea3ef",
+          "bytes": 684,
+          "source_capture_sha256": "48328d1dbe746bd982f2466ef4fc1c066309e2688298b46d117647c59ddfea91"
+        },
+        {
+          "path": "evidence/printvw-postwait-followup/PRINTVW_POSTWAIT01/after-ABC-Return.png",
+          "sha256": "d60188edf6b2a7557be7151bae44f75a83331f1b45513df37d1126a5f07a6405",
+          "bytes": 899,
+          "source_capture_sha256": "72f110669c649850f0adaaa655f2a66aafa25aff5d9dd09bd9274ced6c9970b6"
+        }
+      ]
+    }
+  }
+}

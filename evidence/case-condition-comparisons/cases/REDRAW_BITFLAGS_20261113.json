@@ -1,0 +1,152 @@
+{
+  "case_id": "REDRAW_BITFLAGS_20261113",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "a84516a36c34121c576ffec5ad550e18400b70c466311e571b69ca1d5dcddf0f"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Method and expression status, sentinel and helper call count. Native repaint timing is outside comparison.",
+    "native_lines": [
+      "Now Loading...",
+      "METHOD_NEGATIVE_ONE INT=1 STR=[SENTINEL]",
+      "EXPR_NEGATIVE_ONE VALUE=1 R=1 STR=[SENTINEL]",
+      "METHOD_TWO INT=0 STR=[SENTINEL]",
+      "EXPR_TWO VALUE=0 R=0 STR=[SENTINEL]",
+      "METHOD_HELPER_TWO INT=0 STR=[SENTINEL]",
+      "EXPR_HELPER_TWO VALUE=0 R=0 STR=[SENTINEL]",
+      "HELPER_CALLS=1",
+      "REDRAW_BITS_DONE"
+    ],
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "emuera.config": {
+        "path": "evidence/remaining-cli-comparison-originals-20261113-17/REDRAW_BITFLAGS_20261113/fixture/emuera.config",
+        "size": 2164,
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/remaining-cli-comparison-originals-20261113-17/REDRAW_BITFLAGS_20261113/fixture/ERB/SEARCHBOUND01.ERB",
+        "size": 713,
+        "sha256": "154b9d6b1ed4ee3106cb25a0de82b3bf318c891317b2d7aca40142197b50d6f1"
+      }
+    },
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/REDRAW_BITFLAGS_20261113/native.log",
+          "size": 586,
+          "sha256": "a8ce0d175adce6fdfc4e31e06a5109f8085adb7a032161e1b3c1590df6d5451f"
+        }
+      ],
+      "PyEmuera": {
+        "pyemuera-emuera.log": {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/REDRAW_BITFLAGS_20261113/public.log",
+          "size": 592,
+          "sha256": "4b5b50e116b044faeec46dead0a29b35614cf51b695fed32d51a2d447c4ae970"
+        },
+        "stderr.bin": {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/REDRAW_BITFLAGS_20261113/public.stderr.bin",
+          "size": 216,
+          "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        },
+        "stdout.bin": {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/REDRAW_BITFLAGS_20261113/public.stdout.bin",
+          "size": 353,
+          "sha256": "303dab2e04df10e8b6e41aa737c0973fca16fe6d406181f98b6f6fe1eaa3178c"
+        }
+      }
+    },
+    "replay_inputs": {
+      "paths": [
+        "emuera.config",
+        "ERB/SEARCHBOUND01.ERB"
+      ],
+      "python_flags": [],
+      "arguments": [
+        "."
+      ],
+      "stdin_hex": ""
+    },
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "history_bytes_match_native": false,
+        "selected_lines": [
+          "Now Loading...",
+          "METHOD_NEGATIVE_ONE INT=-1 STR=[SENTINEL]",
+          "EXPR_NEGATIVE_ONE VALUE=-1 R=-1 STR=[SENTINEL]",
+          "METHOD_TWO INT=2 STR=[SENTINEL]",
+          "EXPR_TWO VALUE=2 R=2 STR=[SENTINEL]",
+          "METHOD_HELPER_TWO INT=2 STR=[SENTINEL]",
+          "EXPR_HELPER_TWO VALUE=2 R=2 STR=[SENTINEL]",
+          "HELPER_CALLS=1",
+          "REDRAW_BITS_DONE"
+        ],
+        "archived_cli_byte_matches": {
+          "pyemuera-emuera.log": true,
+          "stderr.bin": true,
+          "stdout.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/303dab2e04df10e8b6e41aa737c0973fca16fe6d406181f98b6f6fe1eaa3178c.bin",
+            "sha256": "303dab2e04df10e8b6e41aa737c0973fca16fe6d406181f98b6f6fe1eaa3178c",
+            "size": 353
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee.bin",
+            "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee",
+            "size": 216
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/4b5b50e116b044faeec46dead0a29b35614cf51b695fed32d51a2d447c4ae970.bin",
+            "sha256": "4b5b50e116b044faeec46dead0a29b35614cf51b695fed32d51a2d447c4ae970",
+            "size": 592
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "history_bytes_match_native": true,
+        "selected_lines": [
+          "Now Loading...",
+          "METHOD_NEGATIVE_ONE INT=1 STR=[SENTINEL]",
+          "EXPR_NEGATIVE_ONE VALUE=1 R=1 STR=[SENTINEL]",
+          "METHOD_TWO INT=0 STR=[SENTINEL]",
+          "EXPR_TWO VALUE=0 R=0 STR=[SENTINEL]",
+          "METHOD_HELPER_TWO INT=0 STR=[SENTINEL]",
+          "EXPR_HELPER_TWO VALUE=0 R=0 STR=[SENTINEL]",
+          "HELPER_CALLS=1",
+          "REDRAW_BITS_DONE"
+        ],
+        "archived_cli_byte_matches": {
+          "pyemuera-emuera.log": false,
+          "stderr.bin": true,
+          "stdout.bin": false
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5e1b5a16fe0ce709c4ac0192eccf4f503e0af652e45ca42b65b128fa0f587991.bin",
+            "sha256": "5e1b5a16fe0ce709c4ac0192eccf4f503e0af652e45ca42b65b128fa0f587991",
+            "size": 350
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee.bin",
+            "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee",
+            "size": 216
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/a8ce0d175adce6fdfc4e31e06a5109f8085adb7a032161e1b3c1590df6d5451f.bin",
+            "sha256": "a8ce0d175adce6fdfc4e31e06a5109f8085adb7a032161e1b3c1590df6d5451f",
+            "size": 586
+          }
+        }
+      }
+    }
+  }
+}

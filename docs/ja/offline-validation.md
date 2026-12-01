@@ -55,6 +55,8 @@ python -I -B tools/query.py SEARCH02_STRFINDU_A_NEG1
 
 結果の `case_register_projection_availability` と `case_register_projection` を確認してください。関連するsurvey・traceの状態が `NOT_INSTALLED` または `SNAPSHOT_MISMATCH` なら、その資料との照合は行われていません。検索時には投影ファイルのhash・件数と該当行などを検査しますが、詳細欄は検索結果に出力されず、全caseの意味を検証するものではありません。
 
+主シナリオの保存証拠を直接調べるには、`python -I -B tools/query.py --case-evidence OPCONT262_strcmp-ge` を実行します。`supplemental_evidence` に追加観測を照合するための `record_path`、`record_sha256`、該当レコードが指定されていれば `record_pointer` が表示されます。`related_case_observations` には、観測式を訂正した後続試行などのケースID、元の試行との関係、出典とSHA-256が表示されます。関連ケースの結果はそのIDで別途検索できます。元の判定は `historical_verdict` で確認できます。
+
 ## 旧形式の参照と保存観測
 
 候補のルートから保存証拠の検証を実行します。
@@ -64,6 +66,10 @@ python -B tools/verify_saved_evidence.py
 ```
 
 検証器は、旧形式索引と保存観測の対応を照合します。同梱バイト列のサイズとハッシュ、派生参照のケースID・ポインター・出典ハッシュを確認し、非公開原本にパスが載っていないことを検査します。出力は展開した候補内の記録の内訳です。[旧形式の証拠参照](results.md#旧形式の証拠参照)も参照してください。
+
+## 観測式を訂正した演算子の後続試行
+
+`python -I -B tools/verify_operator_followups.py` で、OPCONT262とOPISOLATED263に対応する後続43ケースを保存ログから照合できます。元と後続のERBを突き合わせ、登録された長さ取得の訂正だけが適用されたことを確認します。両側のマーカー、ヘルパーの呼び出し順、診断の停止位置から、観測範囲で一致36件・差異7件を再集計します。呼び出されない関数を含む5件は、関数本体の挙動を判定に含めません。元のケース判定は各行の `original_verdict` に表示します。
 
 ## 確認できる範囲
 

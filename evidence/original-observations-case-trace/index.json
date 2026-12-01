@@ -1,0 +1,2114 @@
+{
+  "cases": {
+    "ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115": {
+      "source": "evidence/aggregate-find-original-historical/index.json",
+      "source_pointer": "/cases/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115",
+      "survey_pointer": "/main_scenarios/1996",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "ERB/ARRAYMSORT176.ERH": {
+          "path": "evidence/aggregate-find-original-historical/inputs/deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "bytes": 89
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/aggregate-find-original-historical/inputs/0bfd61816a382aefc9d146e6a3fc93e261f1157f82af0bdb55acc5a357b6ea76/SEARCHBOUND01.ERB",
+          "sha256": "0bfd61816a382aefc9d146e6a3fc93e261f1157f82af0bdb55acc5a357b6ea76",
+          "bytes": 501
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/native.log",
+            "sha256": "7252fdfa5c640bf2d900eaca899d0cd1709ab29309f6eeec424cd3d469dd9f49",
+            "bytes": 672
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN",
+            "BEFORE MAXARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+            "SEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24",
+            "PRINTFORML VALUE MAXARRAY_END_OVERRUN VALUE={MAXARRAY(ZZKEY,0,5)}",
+            "エラー内容：MAXARRAY命令の第3引数(5)は配列ZZKEYの範囲外です",
+            "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+            "関数呼び出しスタック："
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/stdout.bin",
+            "sha256": "24ff594f1ac6084d710fbb39edec415bbcb0396bb9a2c405b6f56e12f77a01bf",
+            "bytes": 147
+          },
+          "encoding": "cp932",
+          "lines": [
+            "BEGIN",
+            "BEFORE MAXARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/stderr.bin",
+            "sha256": "a11b32d844239773f75fb1356d68674c2f0de7e0e40579cf4c03c510985f4f24",
+            "bytes": 219
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/SEARCHBOUND01.ERB:16: E_INDEX: MAXARRAY: invalid range 0:5",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": null,
+      "scope": null,
+      "preview": "公開版の出力は同じ入力で再実行し、保存されたハッシュと照合済み。\nReleased output was replayed on the same inputs and checked against the saved hashes.\n\n本家保存ログ / Archived Native log\nBEGIN\nBEFORE MAXARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nSEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24\nPRINTFORML VALUE MAXARRAY_END_OVERRUN VALUE={MAXARRAY(ZZKEY,0,5)}\nエラー内容：MAXARRAY命令の第3引数(5)は配列ZZKEYの範囲外です\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\n関数呼び出しスタック：\n\n公開版標準出力 / Release stdout\nBEGIN\nBEFORE MAXARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]\n\n公開版標準エラー / Release stderr\nERB/SEARCHBOUND01.ERB:16: E_INDEX: MAXARRAY: invalid range 0:5\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16\n\n公開版終了コード / Release exit code: 1"
+    },
+    "ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115": {
+      "source": "evidence/aggregate-find-original-historical/index.json",
+      "source_pointer": "/cases/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115",
+      "survey_pointer": "/main_scenarios/1997",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "ERB/ARRAYMSORT176.ERH": {
+          "path": "evidence/aggregate-find-original-historical/inputs/deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "bytes": 89
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/aggregate-find-original-historical/inputs/9ae210b6f21598ff160a07632434f98476eb6612a457c6e3e840d584962b46f5/SEARCHBOUND01.ERB",
+          "sha256": "9ae210b6f21598ff160a07632434f98476eb6612a457c6e3e840d584962b46f5",
+          "bytes": 511
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/native.log",
+            "sha256": "d0fdf74acdf558da38196e68eb1066ef9ff861a545b04b8690260d33ac70a485",
+            "bytes": 688
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN",
+            "BEFORE MAXARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+            "SEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24",
+            "PRINTFORML VALUE MAXARRAY_NEGATIVE_START VALUE={MAXARRAY(ZZKEY,-1,4)}",
+            "エラー内容：MAXARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です",
+            "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+            "関数呼び出しスタック："
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/stdout.bin",
+            "sha256": "a6409fab9196f773f2c2ab532d5327cba1c4d9d88e4ffeae3419829363f15dda",
+            "bytes": 150
+          },
+          "encoding": "cp932",
+          "lines": [
+            "BEGIN",
+            "BEFORE MAXARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/stderr.bin",
+            "sha256": "9e9f04430cf28ccdaf5d30d320c968f1a6a05793af2a0b43dc86acbbb10db54e",
+            "bytes": 220
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/SEARCHBOUND01.ERB:16: E_INDEX: MAXARRAY: invalid range -1:4",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": null,
+      "scope": null,
+      "preview": "公開版の出力は同じ入力で再実行し、保存されたハッシュと照合済み。\nReleased output was replayed on the same inputs and checked against the saved hashes.\n\n本家保存ログ / Archived Native log\nBEGIN\nBEFORE MAXARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nSEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24\nPRINTFORML VALUE MAXARRAY_NEGATIVE_START VALUE={MAXARRAY(ZZKEY,-1,4)}\nエラー内容：MAXARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\n関数呼び出しスタック：\n\n公開版標準出力 / Release stdout\nBEGIN\nBEFORE MAXARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]\n\n公開版標準エラー / Release stderr\nERB/SEARCHBOUND01.ERB:16: E_INDEX: MAXARRAY: invalid range -1:4\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16\n\n公開版終了コード / Release exit code: 1"
+    },
+    "ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115": {
+      "source": "evidence/aggregate-find-original-historical/index.json",
+      "source_pointer": "/cases/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115",
+      "survey_pointer": "/main_scenarios/1998",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "ERB/ARRAYMSORT176.ERH": {
+          "path": "evidence/aggregate-find-original-historical/inputs/deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "bytes": 89
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/aggregate-find-original-historical/inputs/21b42329e563b9f871cdbe3e77485aebf2c391ec83181c5a50d8243b349aeff7/SEARCHBOUND01.ERB",
+          "sha256": "21b42329e563b9f871cdbe3e77485aebf2c391ec83181c5a50d8243b349aeff7",
+          "bytes": 501
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/native.log",
+            "sha256": "abdc9432f68ffccf5b6b2a1f383ca75563583fd431ea52e790f4b2288e6c84c3",
+            "bytes": 672
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN",
+            "BEFORE MINARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+            "SEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24",
+            "PRINTFORML VALUE MINARRAY_END_OVERRUN VALUE={MINARRAY(ZZKEY,0,5)}",
+            "エラー内容：MINARRAY命令の第3引数(5)は配列ZZKEYの範囲外です",
+            "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+            "関数呼び出しスタック："
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/stdout.bin",
+            "sha256": "361152fbf5c61671220a22904866ec3e6bb3288569ed66c9ec3eed1e4e46b9a9",
+            "bytes": 147
+          },
+          "encoding": "cp932",
+          "lines": [
+            "BEGIN",
+            "BEFORE MINARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/stderr.bin",
+            "sha256": "dbeedc5e9831b94a93a43098bd31510baa577672799c1d28ba71d0996fb0d132",
+            "bytes": 219
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/SEARCHBOUND01.ERB:16: E_INDEX: MINARRAY: invalid range 0:5",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": null,
+      "scope": null,
+      "preview": "公開版の出力は同じ入力で再実行し、保存されたハッシュと照合済み。\nReleased output was replayed on the same inputs and checked against the saved hashes.\n\n本家保存ログ / Archived Native log\nBEGIN\nBEFORE MINARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nSEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24\nPRINTFORML VALUE MINARRAY_END_OVERRUN VALUE={MINARRAY(ZZKEY,0,5)}\nエラー内容：MINARRAY命令の第3引数(5)は配列ZZKEYの範囲外です\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\n関数呼び出しスタック：\n\n公開版標準出力 / Release stdout\nBEGIN\nBEFORE MINARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]\n\n公開版標準エラー / Release stderr\nERB/SEARCHBOUND01.ERB:16: E_INDEX: MINARRAY: invalid range 0:5\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16\n\n公開版終了コード / Release exit code: 1"
+    },
+    "ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115": {
+      "source": "evidence/aggregate-find-original-historical/index.json",
+      "source_pointer": "/cases/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115",
+      "survey_pointer": "/main_scenarios/1999",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "ERB/ARRAYMSORT176.ERH": {
+          "path": "evidence/aggregate-find-original-historical/inputs/deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "bytes": 89
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/aggregate-find-original-historical/inputs/8db56f44f11040db8512124ac96a0ce112665fd783174b328e37e4e19c47bcce/SEARCHBOUND01.ERB",
+          "sha256": "8db56f44f11040db8512124ac96a0ce112665fd783174b328e37e4e19c47bcce",
+          "bytes": 511
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/native.log",
+            "sha256": "39d4f45c57518b000aa52268f18210c13e6aa462aba5759082f8827a2d113428",
+            "bytes": 688
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN",
+            "BEFORE MINARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+            "SEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24",
+            "PRINTFORML VALUE MINARRAY_NEGATIVE_START VALUE={MINARRAY(ZZKEY,-1,4)}",
+            "エラー内容：MINARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です",
+            "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+            "関数呼び出しスタック："
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/stdout.bin",
+            "sha256": "55f65591f9e4a7d8972d5fae70ea0e7062093583887da4d10801493ec114d9ae",
+            "bytes": 150
+          },
+          "encoding": "cp932",
+          "lines": [
+            "BEGIN",
+            "BEFORE MINARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/stderr.bin",
+            "sha256": "ec52602bf63292c8fe9a6e95d50a3f58d82fb778e2f695d3764a5a64b2259d0c",
+            "bytes": 220
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/SEARCHBOUND01.ERB:16: E_INDEX: MINARRAY: invalid range -1:4",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": null,
+      "scope": null,
+      "preview": "公開版の出力は同じ入力で再実行し、保存されたハッシュと照合済み。\nReleased output was replayed on the same inputs and checked against the saved hashes.\n\n本家保存ログ / Archived Native log\nBEGIN\nBEFORE MINARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nSEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24\nPRINTFORML VALUE MINARRAY_NEGATIVE_START VALUE={MINARRAY(ZZKEY,-1,4)}\nエラー内容：MINARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\n関数呼び出しスタック：\n\n公開版標準出力 / Release stdout\nBEGIN\nBEFORE MINARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]\n\n公開版標準エラー / Release stderr\nERB/SEARCHBOUND01.ERB:16: E_INDEX: MINARRAY: invalid range -1:4\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16\n\n公開版終了コード / Release exit code: 1"
+    },
+    "ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115": {
+      "source": "evidence/aggregate-find-original-historical/index.json",
+      "source_pointer": "/cases/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115",
+      "survey_pointer": "/main_scenarios/2001",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "ERB/ARRAYMSORT176.ERH": {
+          "path": "evidence/aggregate-find-original-historical/inputs/deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "bytes": 89
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/aggregate-find-original-historical/inputs/05ec84ec762667264c605255fb64202322b9474e09114ea7c73d1b7cb073087f/SEARCHBOUND01.ERB",
+          "sha256": "05ec84ec762667264c605255fb64202322b9474e09114ea7c73d1b7cb073087f",
+          "bytes": 501
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/native.log",
+            "sha256": "d9a5fa5f72882b5b18d0d39e4a70181dd4ef7a838d8199d606fb9ca8768adab9",
+            "bytes": 672
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN",
+            "BEFORE SUMARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+            "SEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24",
+            "PRINTFORML VALUE SUMARRAY_END_OVERRUN VALUE={SUMARRAY(ZZKEY,0,5)}",
+            "エラー内容：SUMARRAY命令の第3引数(5)は配列ZZKEYの範囲外です",
+            "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+            "関数呼び出しスタック："
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/stdout.bin",
+            "sha256": "ccd32f98d919b35ad9111e51f9c9d449580021ea79692702480e9e26d71a82e1",
+            "bytes": 147
+          },
+          "encoding": "cp932",
+          "lines": [
+            "BEGIN",
+            "BEFORE SUMARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/stderr.bin",
+            "sha256": "3a4055c767b653cced81e0d0e650e2bd094654a023363962161b527ec9a475fb",
+            "bytes": 219
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/SEARCHBOUND01.ERB:16: E_INDEX: SUMARRAY: invalid range 0:5",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": null,
+      "scope": null,
+      "preview": "公開版の出力は同じ入力で再実行し、保存されたハッシュと照合済み。\nReleased output was replayed on the same inputs and checked against the saved hashes.\n\n本家保存ログ / Archived Native log\nBEGIN\nBEFORE SUMARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nSEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24\nPRINTFORML VALUE SUMARRAY_END_OVERRUN VALUE={SUMARRAY(ZZKEY,0,5)}\nエラー内容：SUMARRAY命令の第3引数(5)は配列ZZKEYの範囲外です\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\n関数呼び出しスタック：\n\n公開版標準出力 / Release stdout\nBEGIN\nBEFORE SUMARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]\n\n公開版標準エラー / Release stderr\nERB/SEARCHBOUND01.ERB:16: E_INDEX: SUMARRAY: invalid range 0:5\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16\n\n公開版終了コード / Release exit code: 1"
+    },
+    "ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115": {
+      "source": "evidence/aggregate-find-original-historical/index.json",
+      "source_pointer": "/cases/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115",
+      "survey_pointer": "/main_scenarios/2002",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "ERB/ARRAYMSORT176.ERH": {
+          "path": "evidence/aggregate-find-original-historical/inputs/deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7/ARRAYMSORT176.ERH",
+          "sha256": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+          "bytes": 89
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/aggregate-find-original-historical/inputs/247608813ddef0dcf9dee321cee6a7470d51418899a2b144639b4242b8306ed8/SEARCHBOUND01.ERB",
+          "sha256": "247608813ddef0dcf9dee321cee6a7470d51418899a2b144639b4242b8306ed8",
+          "bytes": 511
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/native.log",
+            "sha256": "742061a5cbead7ab26ff3ff94e645629291ace572e74e96c3ffdb348ea0c4674",
+            "bytes": 688
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN",
+            "BEFORE SUMARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+            "SEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24",
+            "PRINTFORML VALUE SUMARRAY_NEGATIVE_START VALUE={SUMARRAY(ZZKEY,-1,4)}",
+            "エラー内容：SUMARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です",
+            "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+            "関数呼び出しスタック："
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/stdout.bin",
+            "sha256": "56d806acab8eb0a4014223547b881650653faa1cad75ccc19034477dec5e35d3",
+            "bytes": 150
+          },
+          "encoding": "cp932",
+          "lines": [
+            "BEGIN",
+            "BEFORE SUMARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/stderr.bin",
+            "sha256": "5c4575e27901ec9bd86b4f46c8c90d4260ad2b8b12a2aebd527dc7cb366792a5",
+            "bytes": 220
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/SEARCHBOUND01.ERB:16: E_INDEX: SUMARRAY: invalid range -1:4",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": null,
+      "scope": null,
+      "preview": "公開版の出力は同じ入力で再実行し、保存されたハッシュと照合済み。\nReleased output was replayed on the same inputs and checked against the saved hashes.\n\n本家保存ログ / Archived Native log\nBEGIN\nBEFORE SUMARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]\nSEARCHBOUND01.ERBの16行目でエラーが発生しました:Emuera1824+v24\nPRINTFORML VALUE SUMARRAY_NEGATIVE_START VALUE={SUMARRAY(ZZKEY,-1,4)}\nエラー内容：SUMARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\n関数呼び出しスタック：\n\n公開版標準出力 / Release stdout\nBEGIN\nBEFORE SUMARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]\n\n公開版標準エラー / Release stderr\nERB/SEARCHBOUND01.ERB:16: E_INDEX: SUMARRAY: invalid range -1:4\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16\n\n公開版終了コード / Release exit code: 1"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4": {
+      "source": "evidence/aggregate-find-original-historical/index.json",
+      "source_pointer": "/cases/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4",
+      "survey_pointer": "/main_scenarios/2824",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "csv/CHARA10.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12/CHARA10.CSV",
+          "sha256": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+          "bytes": 34
+        },
+        "csv/CHARA20.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245/CHARA20.CSV",
+          "sha256": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+          "bytes": 40
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f6815dd4561b86b7b782854f8581a551995ebe1567d5fa2e0e124584ab577cd6/MAIN.ERB",
+          "sha256": "f6815dd4561b86b7b782854f8581a551995ebe1567d5fa2e0e124584ab577cd6",
+          "bytes": 1698
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/native.log",
+            "sha256": "c14dd7a66f41a1cc665140d7015dcacc351006a82594d3fe5e9709b732601391",
+            "bytes": 1232
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN FC_END4",
+            "BEFORE FC_END4 R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_END4 S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_END4 A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_END4 COUNT=0 ORDER=0",
+            "HELP FC_END4 STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_END4 STEP=3 COUNT=2 ORDER=13",
+            "HELP FC_END4 STEP=4 COUNT=3 ORDER=134",
+            "MAIN.ERBの30行目でエラーが発生しました:Emuera1824+v24",
+            "FINDCHARA CFLAG:0:ZZFC_END4X1(),ZZFC_END4X2(),ZZFC_END4X3(),ZZFC_END4X4()",
+            "エラー内容：関数の第4引数(4)はキャラクタ位置の範囲外です",
+            "現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）",
+            "関数呼び出しスタック："
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/stdout.bin",
+            "sha256": "5de55f3e78b1e1134f69beefc788ba2fb80033477ba8f161f2afc706abad4f82",
+            "bytes": 485
+          },
+          "encoding": "cp932",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN FC_END4",
+            "BEFORE FC_END4 R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_END4 S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_END4 A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_END4 COUNT=0 ORDER=0",
+            "HELP FC_END4 STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_END4 STEP=2 COUNT=2 ORDER=12",
+            "HELP FC_END4 STEP=3 COUNT=3 ORDER=123",
+            "HELP FC_END4 STEP=4 COUNT=4 ORDER=1234"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/stderr.bin",
+            "sha256": "be236eeea195367633213c418dd6203f24eb8ef53a8a786ccccedb654e6e4a27",
+            "bytes": 202
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/MAIN.ERB:30: E_INDEX: FINDCHARA: invalid range 0:4",
+            "  at @SYSTEM_TITLE ERB/MAIN.ERB:30"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": null,
+      "scope": null,
+      "preview": "公開版の出力は同じ入力で再実行し、保存されたハッシュと照合済み。\nReleased output was replayed on the same inputs and checked against the saved hashes.\n\n本家保存ログ / Archived Native log\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN FC_END4\nBEFORE FC_END4 R0=777 R1=778 R2=779\nSTR_BEFORE FC_END4 S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_END4 A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_END4 COUNT=0 ORDER=0\nHELP FC_END4 STEP=1 COUNT=1 ORDER=1\nHELP FC_END4 STEP=3 COUNT=2 ORDER=13\nHELP FC_END4 STEP=4 COUNT=3 ORDER=134\nMAIN.ERBの30行目でエラーが発生しました:Emuera1824+v24\nFINDCHARA CFLAG:0:ZZFC_END4X1(),ZZFC_END4X2(),ZZFC_END4X3(),ZZFC_END4X4()\nエラー内容：関数の第4引数(4)はキャラクタ位置の範囲外です\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n公開版標準出力 / Release stdout\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN FC_END4\nBEFORE FC_END4 R0=777 R1=778 R2=779\nSTR_BEFORE FC_END4 S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_END4 A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_END4 COUNT=0 ORDER=0\nHELP FC_END4 STEP=1 COUNT=1 ORDER=1\nHELP FC_END4 STEP=2 COUNT=2 ORDER=12\nHELP FC_END4 STEP=3 COUNT=3 ORDER=123\nHELP FC_END4 STEP=4 COUNT=4 ORDER=1234\n\n公開版標準エラー / Release stderr\nERB/MAIN.ERB:30: E_INDEX: FINDCHARA: invalid range 0:4\n  at @SYSTEM_TITLE ERB/MAIN.ERB:30\n\n公開版終了コード / Release exit code: 1"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE": {
+      "source": "evidence/aggregate-find-original-historical/index.json",
+      "source_pointer": "/cases/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE",
+      "survey_pointer": "/main_scenarios/2823",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "csv/CHARA10.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12/CHARA10.CSV",
+          "sha256": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+          "bytes": 34
+        },
+        "csv/CHARA20.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245/CHARA20.CSV",
+          "sha256": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+          "bytes": 40
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f579c7e31ba1472f61b5388e6dea2f126d9dd75231d4fc9165c068253da456d2/MAIN.ERB",
+          "sha256": "f579c7e31ba1472f61b5388e6dea2f126d9dd75231d4fc9165c068253da456d2",
+          "bytes": 1803
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/native.log",
+            "sha256": "6d518cde1224b7b6c57aefd1b5ec839ffb9db9792ace82fff993116a8c628149",
+            "bytes": 1330
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN FC_NEGATIVE",
+            "BEFORE FC_NEGATIVE R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_NEGATIVE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_NEGATIVE A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_NEGATIVE COUNT=0 ORDER=0",
+            "HELP FC_NEGATIVE STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_NEGATIVE STEP=3 COUNT=2 ORDER=13",
+            "HELP FC_NEGATIVE STEP=4 COUNT=3 ORDER=134",
+            "MAIN.ERBの30行目でエラーが発生しました:Emuera1824+v24",
+            "FINDCHARA CFLAG:0:ZZFC_NEGATIVEX1(),ZZFC_NEGATIVEX2(),ZZFC_NEGATIVEX3(),ZZFC_NEGATIVEX4()",
+            "エラー内容：関数の第3引数(-1)はキャラクタ位置の範囲外です",
+            "現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）",
+            "関数呼び出しスタック："
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/stdout.bin",
+            "sha256": "3f987b79cfdf92cc18dae203b8e9d8dadfcefb40a31bb8e8233c6f88753dc07f",
+            "bytes": 521
+          },
+          "encoding": "cp932",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN FC_NEGATIVE",
+            "BEFORE FC_NEGATIVE R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_NEGATIVE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_NEGATIVE A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_NEGATIVE COUNT=0 ORDER=0",
+            "HELP FC_NEGATIVE STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_NEGATIVE STEP=2 COUNT=2 ORDER=12",
+            "HELP FC_NEGATIVE STEP=3 COUNT=3 ORDER=123",
+            "HELP FC_NEGATIVE STEP=4 COUNT=4 ORDER=1234"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/stderr.bin",
+            "sha256": "953ba9b541eb2d1615ef65bf744d8fffd1f0551801bd15f44e1ef91dceab5709",
+            "bytes": 203
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/MAIN.ERB:30: E_INDEX: FINDCHARA: invalid range -1:3",
+            "  at @SYSTEM_TITLE ERB/MAIN.ERB:30"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": null,
+      "scope": null,
+      "preview": "公開版の出力は同じ入力で再実行し、保存されたハッシュと照合済み。\nReleased output was replayed on the same inputs and checked against the saved hashes.\n\n本家保存ログ / Archived Native log\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN FC_NEGATIVE\nBEFORE FC_NEGATIVE R0=777 R1=778 R2=779\nSTR_BEFORE FC_NEGATIVE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_NEGATIVE A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_NEGATIVE COUNT=0 ORDER=0\nHELP FC_NEGATIVE STEP=1 COUNT=1 ORDER=1\nHELP FC_NEGATIVE STEP=3 COUNT=2 ORDER=13\nHELP FC_NEGATIVE STEP=4 COUNT=3 ORDER=134\nMAIN.ERBの30行目でエラーが発生しました:Emuera1824+v24\nFINDCHARA CFLAG:0:ZZFC_NEGATIVEX1(),ZZFC_NEGATIVEX2(),ZZFC_NEGATIVEX3(),ZZFC_NEGATIVEX4()\nエラー内容：関数の第3引数(-1)はキャラクタ位置の範囲外です\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n公開版標準出力 / Release stdout\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN FC_NEGATIVE\nBEFORE FC_NEGATIVE R0=777 R1=778 R2=779\nSTR_BEFORE FC_NEGATIVE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_NEGATIVE A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_NEGATIVE COUNT=0 ORDER=0\nHELP FC_NEGATIVE STEP=1 COUNT=1 ORDER=1\nHELP FC_NEGATIVE STEP=2 COUNT=2 ORDER=12\nHELP FC_NEGATIVE STEP=3 COUNT=3 ORDER=123\nHELP FC_NEGATIVE STEP=4 COUNT=4 ORDER=1234\n\n公開版標準エラー / Release stderr\nERB/MAIN.ERB:30: E_INDEX: FINDCHARA: invalid range -1:3\n  at @SYSTEM_TITLE ERB/MAIN.ERB:30\n\n公開版終了コード / Release exit code: 1"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FC_REVERSE": {
+      "source": "evidence/aggregate-find-original-historical/index.json",
+      "source_pointer": "/cases/FINDCHARA_METHOD_BOUNDARY_20261116_FC_REVERSE",
+      "survey_pointer": "/main_scenarios/2822",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "csv/CHARA10.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12/CHARA10.CSV",
+          "sha256": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+          "bytes": 34
+        },
+        "csv/CHARA20.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245/CHARA20.CSV",
+          "sha256": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+          "bytes": 40
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/aggregate-find-original-historical/inputs/0f0fb455dec42084442ea71e769623048f3abbee9e948be5f844b340d0447dd1/MAIN.ERB",
+          "sha256": "0f0fb455dec42084442ea71e769623048f3abbee9e948be5f844b340d0447dd1",
+          "bytes": 1776
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_REVERSE/native.log",
+            "sha256": "2020092fb643c4c18d0d7022ca3f7bb8c0c6db4ab54637bd6d0011bdf597c69b",
+            "bytes": 1596
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN FC_REVERSE",
+            "BEFORE FC_REVERSE R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_REVERSE A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_REVERSE COUNT=0 ORDER=0",
+            "HELP FC_REVERSE STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_REVERSE STEP=3 COUNT=2 ORDER=13",
+            "HELP FC_REVERSE STEP=4 COUNT=3 ORDER=134",
+            "HELP FC_REVERSE STEP=2 COUNT=4 ORDER=1342",
+            "AFTER FC_REVERSE",
+            "OBS FC_REVERSE R0=-1 R1=778 R2=779",
+            "STR_OBS FC_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FC_REVERSE A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FC_REVERSE COUNT=4 ORDER=1342",
+            "ROSTER FC_REVERSE N=3 NO=10,20,10",
+            "CFLAG FC_REVERSE 4,7,4",
+            "NAMES FC_REVERSE [Ten],[Twenty],[Ten]",
+            "DONE FC_REVERSE"
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_REVERSE/stdout.bin",
+            "sha256": "4eb1e2bec0a1df416f01523232a24d9a38ea727e13ac44765dc91a8a5cf36d78",
+            "bytes": 512
+          },
+          "encoding": "cp932",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN FC_REVERSE",
+            "BEFORE FC_REVERSE R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_REVERSE A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_REVERSE COUNT=0 ORDER=0",
+            "HELP FC_REVERSE STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_REVERSE STEP=2 COUNT=2 ORDER=12",
+            "HELP FC_REVERSE STEP=3 COUNT=3 ORDER=123",
+            "HELP FC_REVERSE STEP=4 COUNT=4 ORDER=1234"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_REVERSE/stderr.bin",
+            "sha256": "6c4efa8e725d5851815f6042be4307e25f09db546e2755b9c195eecd8fc6707b",
+            "bytes": 202
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/MAIN.ERB:30: E_INDEX: FINDCHARA: invalid range 2:1",
+            "  at @SYSTEM_TITLE ERB/MAIN.ERB:30"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": null,
+      "scope": null,
+      "preview": "公開版の出力は同じ入力で再実行し、保存されたハッシュと照合済み。\nReleased output was replayed on the same inputs and checked against the saved hashes.\n\n本家保存ログ / Archived Native log\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN FC_REVERSE\nBEFORE FC_REVERSE R0=777 R1=778 R2=779\nSTR_BEFORE FC_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_REVERSE A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_REVERSE COUNT=0 ORDER=0\nHELP FC_REVERSE STEP=1 COUNT=1 ORDER=1\nHELP FC_REVERSE STEP=3 COUNT=2 ORDER=13\nHELP FC_REVERSE STEP=4 COUNT=3 ORDER=134\nHELP FC_REVERSE STEP=2 COUNT=4 ORDER=1342\nAFTER FC_REVERSE\nOBS FC_REVERSE R0=-1 R1=778 R2=779\nSTR_OBS FC_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FC_REVERSE A0=761116 F9=861116 M=951116\nTRACE_OBS FC_REVERSE COUNT=4 ORDER=1342\nROSTER FC_REVERSE N=3 NO=10,20,10\nCFLAG FC_REVERSE 4,7,4\nNAMES FC_REVERSE [Ten],[Twenty],[Ten]\nDONE FC_REVERSE\n\n公開版標準出力 / Release stdout\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN FC_REVERSE\nBEFORE FC_REVERSE R0=777 R1=778 R2=779\nSTR_BEFORE FC_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_REVERSE A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_REVERSE COUNT=0 ORDER=0\nHELP FC_REVERSE STEP=1 COUNT=1 ORDER=1\nHELP FC_REVERSE STEP=2 COUNT=2 ORDER=12\nHELP FC_REVERSE STEP=3 COUNT=3 ORDER=123\nHELP FC_REVERSE STEP=4 COUNT=4 ORDER=1234\n\n公開版標準エラー / Release stderr\nERB/MAIN.ERB:30: E_INDEX: FINDCHARA: invalid range 2:1\n  at @SYSTEM_TITLE ERB/MAIN.ERB:30\n\n公開版終了コード / Release exit code: 1"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4": {
+      "source": "evidence/aggregate-find-original-historical/index.json",
+      "source_pointer": "/cases/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4",
+      "survey_pointer": "/main_scenarios/2827",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "csv/CHARA10.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12/CHARA10.CSV",
+          "sha256": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+          "bytes": 34
+        },
+        "csv/CHARA20.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245/CHARA20.CSV",
+          "sha256": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+          "bytes": 40
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f3b4e4e3670e561fd977978676737fc4a87d056e4f078849e2ecee417ada8c34/MAIN.ERB",
+          "sha256": "f3b4e4e3670e561fd977978676737fc4a87d056e4f078849e2ecee417ada8c34",
+          "bytes": 1702
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/native.log",
+            "sha256": "6679ad62e20b5f47657b81729b4917e761c99631b0ccef989ef33fa7a94285cc",
+            "bytes": 1240
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN FL_END4",
+            "BEFORE FL_END4 R0=777 R1=778 R2=779",
+            "STR_BEFORE FL_END4 S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FL_END4 A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FL_END4 COUNT=0 ORDER=0",
+            "HELP FL_END4 STEP=1 COUNT=1 ORDER=1",
+            "HELP FL_END4 STEP=3 COUNT=2 ORDER=13",
+            "HELP FL_END4 STEP=4 COUNT=3 ORDER=134",
+            "MAIN.ERBの30行目でエラーが発生しました:Emuera1824+v24",
+            "FINDLASTCHARA CFLAG:0:ZZFL_END4X1(),ZZFL_END4X2(),ZZFL_END4X3(),ZZFL_END4X4()",
+            "エラー内容：関数の第4引数(4)はキャラクタ位置の範囲外です",
+            "現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）",
+            "関数呼び出しスタック："
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/stdout.bin",
+            "sha256": "0dc1af1bebbb6e178d7a5f80fb6f2f54bd4263eea537b70b880aa1620dbe212c",
+            "bytes": 485
+          },
+          "encoding": "cp932",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN FL_END4",
+            "BEFORE FL_END4 R0=777 R1=778 R2=779",
+            "STR_BEFORE FL_END4 S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FL_END4 A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FL_END4 COUNT=0 ORDER=0",
+            "HELP FL_END4 STEP=1 COUNT=1 ORDER=1",
+            "HELP FL_END4 STEP=2 COUNT=2 ORDER=12",
+            "HELP FL_END4 STEP=3 COUNT=3 ORDER=123",
+            "HELP FL_END4 STEP=4 COUNT=4 ORDER=1234"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/stderr.bin",
+            "sha256": "f3011abd01afb9bf22c690d86d4ea7d500e385c14a5d47877144a10df5745322",
+            "bytes": 206
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/MAIN.ERB:30: E_INDEX: FINDLASTCHARA: invalid range 0:4",
+            "  at @SYSTEM_TITLE ERB/MAIN.ERB:30"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": null,
+      "scope": null,
+      "preview": "公開版の出力は同じ入力で再実行し、保存されたハッシュと照合済み。\nReleased output was replayed on the same inputs and checked against the saved hashes.\n\n本家保存ログ / Archived Native log\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN FL_END4\nBEFORE FL_END4 R0=777 R1=778 R2=779\nSTR_BEFORE FL_END4 S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FL_END4 A0=761116 F9=861116 M=951116\nTRACE_BEFORE FL_END4 COUNT=0 ORDER=0\nHELP FL_END4 STEP=1 COUNT=1 ORDER=1\nHELP FL_END4 STEP=3 COUNT=2 ORDER=13\nHELP FL_END4 STEP=4 COUNT=3 ORDER=134\nMAIN.ERBの30行目でエラーが発生しました:Emuera1824+v24\nFINDLASTCHARA CFLAG:0:ZZFL_END4X1(),ZZFL_END4X2(),ZZFL_END4X3(),ZZFL_END4X4()\nエラー内容：関数の第4引数(4)はキャラクタ位置の範囲外です\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n公開版標準出力 / Release stdout\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN FL_END4\nBEFORE FL_END4 R0=777 R1=778 R2=779\nSTR_BEFORE FL_END4 S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FL_END4 A0=761116 F9=861116 M=951116\nTRACE_BEFORE FL_END4 COUNT=0 ORDER=0\nHELP FL_END4 STEP=1 COUNT=1 ORDER=1\nHELP FL_END4 STEP=2 COUNT=2 ORDER=12\nHELP FL_END4 STEP=3 COUNT=3 ORDER=123\nHELP FL_END4 STEP=4 COUNT=4 ORDER=1234\n\n公開版標準エラー / Release stderr\nERB/MAIN.ERB:30: E_INDEX: FINDLASTCHARA: invalid range 0:4\n  at @SYSTEM_TITLE ERB/MAIN.ERB:30\n\n公開版終了コード / Release exit code: 1"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE": {
+      "source": "evidence/aggregate-find-original-historical/index.json",
+      "source_pointer": "/cases/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE",
+      "survey_pointer": "/main_scenarios/2826",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "csv/CHARA10.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12/CHARA10.CSV",
+          "sha256": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+          "bytes": 34
+        },
+        "csv/CHARA20.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245/CHARA20.CSV",
+          "sha256": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+          "bytes": 40
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f40603a94398ad50e4402ae6c6aaa52d9e784fd1c804862d469258397eee9b2f/MAIN.ERB",
+          "sha256": "f40603a94398ad50e4402ae6c6aaa52d9e784fd1c804862d469258397eee9b2f",
+          "bytes": 1807
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/native.log",
+            "sha256": "773403252bd5ba94e6cc98732a652a8ff5d3a3c5b5457fbcd9059078d93504b7",
+            "bytes": 1338
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN FL_NEGATIVE",
+            "BEFORE FL_NEGATIVE R0=777 R1=778 R2=779",
+            "STR_BEFORE FL_NEGATIVE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FL_NEGATIVE A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FL_NEGATIVE COUNT=0 ORDER=0",
+            "HELP FL_NEGATIVE STEP=1 COUNT=1 ORDER=1",
+            "HELP FL_NEGATIVE STEP=3 COUNT=2 ORDER=13",
+            "HELP FL_NEGATIVE STEP=4 COUNT=3 ORDER=134",
+            "MAIN.ERBの30行目でエラーが発生しました:Emuera1824+v24",
+            "FINDLASTCHARA CFLAG:0:ZZFL_NEGATIVEX1(),ZZFL_NEGATIVEX2(),ZZFL_NEGATIVEX3(),ZZFL_NEGATIVEX4()",
+            "エラー内容：関数の第3引数(-1)はキャラクタ位置の範囲外です",
+            "現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）",
+            "関数呼び出しスタック："
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/stdout.bin",
+            "sha256": "24d57d8cf22b7be409c82a9f523bb53da9938db0b362611502d26b8e44dc450a",
+            "bytes": 521
+          },
+          "encoding": "cp932",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN FL_NEGATIVE",
+            "BEFORE FL_NEGATIVE R0=777 R1=778 R2=779",
+            "STR_BEFORE FL_NEGATIVE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FL_NEGATIVE A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FL_NEGATIVE COUNT=0 ORDER=0",
+            "HELP FL_NEGATIVE STEP=1 COUNT=1 ORDER=1",
+            "HELP FL_NEGATIVE STEP=2 COUNT=2 ORDER=12",
+            "HELP FL_NEGATIVE STEP=3 COUNT=3 ORDER=123",
+            "HELP FL_NEGATIVE STEP=4 COUNT=4 ORDER=1234"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/stderr.bin",
+            "sha256": "14a8b5d7de8f70a6339768e02ac08c69c6faf7b527c8a8a9f40aa7190e59afd6",
+            "bytes": 207
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/MAIN.ERB:30: E_INDEX: FINDLASTCHARA: invalid range -1:3",
+            "  at @SYSTEM_TITLE ERB/MAIN.ERB:30"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": null,
+      "scope": null,
+      "preview": "公開版の出力は同じ入力で再実行し、保存されたハッシュと照合済み。\nReleased output was replayed on the same inputs and checked against the saved hashes.\n\n本家保存ログ / Archived Native log\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN FL_NEGATIVE\nBEFORE FL_NEGATIVE R0=777 R1=778 R2=779\nSTR_BEFORE FL_NEGATIVE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FL_NEGATIVE A0=761116 F9=861116 M=951116\nTRACE_BEFORE FL_NEGATIVE COUNT=0 ORDER=0\nHELP FL_NEGATIVE STEP=1 COUNT=1 ORDER=1\nHELP FL_NEGATIVE STEP=3 COUNT=2 ORDER=13\nHELP FL_NEGATIVE STEP=4 COUNT=3 ORDER=134\nMAIN.ERBの30行目でエラーが発生しました:Emuera1824+v24\nFINDLASTCHARA CFLAG:0:ZZFL_NEGATIVEX1(),ZZFL_NEGATIVEX2(),ZZFL_NEGATIVEX3(),ZZFL_NEGATIVEX4()\nエラー内容：関数の第3引数(-1)はキャラクタ位置の範囲外です\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n公開版標準出力 / Release stdout\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN FL_NEGATIVE\nBEFORE FL_NEGATIVE R0=777 R1=778 R2=779\nSTR_BEFORE FL_NEGATIVE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FL_NEGATIVE A0=761116 F9=861116 M=951116\nTRACE_BEFORE FL_NEGATIVE COUNT=0 ORDER=0\nHELP FL_NEGATIVE STEP=1 COUNT=1 ORDER=1\nHELP FL_NEGATIVE STEP=2 COUNT=2 ORDER=12\nHELP FL_NEGATIVE STEP=3 COUNT=3 ORDER=123\nHELP FL_NEGATIVE STEP=4 COUNT=4 ORDER=1234\n\n公開版標準エラー / Release stderr\nERB/MAIN.ERB:30: E_INDEX: FINDLASTCHARA: invalid range -1:3\n  at @SYSTEM_TITLE ERB/MAIN.ERB:30\n\n公開版終了コード / Release exit code: 1"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FL_REVERSE": {
+      "source": "evidence/aggregate-find-original-historical/index.json",
+      "source_pointer": "/cases/FINDCHARA_METHOD_BOUNDARY_20261116_FL_REVERSE",
+      "survey_pointer": "/main_scenarios/2825",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "csv/CHARA10.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12/CHARA10.CSV",
+          "sha256": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+          "bytes": 34
+        },
+        "csv/CHARA20.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245/CHARA20.CSV",
+          "sha256": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+          "bytes": 40
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/aggregate-find-original-historical/inputs/36b5c9bd61b9d43062755d7f44c763bb826ca293a2b07b65bb9e4e0aa039c888/MAIN.ERB",
+          "sha256": "36b5c9bd61b9d43062755d7f44c763bb826ca293a2b07b65bb9e4e0aa039c888",
+          "bytes": 1780
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_REVERSE/native.log",
+            "sha256": "32e0bd1c032b8e3aa29ca90aecfc4d9cbe47faa3289ec2b9d2c1fa5cf600724c",
+            "bytes": 1596
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN FL_REVERSE",
+            "BEFORE FL_REVERSE R0=777 R1=778 R2=779",
+            "STR_BEFORE FL_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FL_REVERSE A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FL_REVERSE COUNT=0 ORDER=0",
+            "HELP FL_REVERSE STEP=1 COUNT=1 ORDER=1",
+            "HELP FL_REVERSE STEP=3 COUNT=2 ORDER=13",
+            "HELP FL_REVERSE STEP=4 COUNT=3 ORDER=134",
+            "HELP FL_REVERSE STEP=2 COUNT=4 ORDER=1342",
+            "AFTER FL_REVERSE",
+            "OBS FL_REVERSE R0=-1 R1=778 R2=779",
+            "STR_OBS FL_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FL_REVERSE A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FL_REVERSE COUNT=4 ORDER=1342",
+            "ROSTER FL_REVERSE N=3 NO=10,20,10",
+            "CFLAG FL_REVERSE 4,7,4",
+            "NAMES FL_REVERSE [Ten],[Twenty],[Ten]",
+            "DONE FL_REVERSE"
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_REVERSE/stdout.bin",
+            "sha256": "51722b3d1dc1d934d393fb176e7d09e22004f66559579f438e399058889b5c71",
+            "bytes": 512
+          },
+          "encoding": "cp932",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN FL_REVERSE",
+            "BEFORE FL_REVERSE R0=777 R1=778 R2=779",
+            "STR_BEFORE FL_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FL_REVERSE A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FL_REVERSE COUNT=0 ORDER=0",
+            "HELP FL_REVERSE STEP=1 COUNT=1 ORDER=1",
+            "HELP FL_REVERSE STEP=2 COUNT=2 ORDER=12",
+            "HELP FL_REVERSE STEP=3 COUNT=3 ORDER=123",
+            "HELP FL_REVERSE STEP=4 COUNT=4 ORDER=1234"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_REVERSE/stderr.bin",
+            "sha256": "fc4e31335bf3b313d04f449561af05e46be06ef74bacdbe53f86121f2a2b3c8e",
+            "bytes": 206
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/MAIN.ERB:30: E_INDEX: FINDLASTCHARA: invalid range 2:1",
+            "  at @SYSTEM_TITLE ERB/MAIN.ERB:30"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": null,
+      "scope": null,
+      "preview": "公開版の出力は同じ入力で再実行し、保存されたハッシュと照合済み。\nReleased output was replayed on the same inputs and checked against the saved hashes.\n\n本家保存ログ / Archived Native log\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN FL_REVERSE\nBEFORE FL_REVERSE R0=777 R1=778 R2=779\nSTR_BEFORE FL_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FL_REVERSE A0=761116 F9=861116 M=951116\nTRACE_BEFORE FL_REVERSE COUNT=0 ORDER=0\nHELP FL_REVERSE STEP=1 COUNT=1 ORDER=1\nHELP FL_REVERSE STEP=3 COUNT=2 ORDER=13\nHELP FL_REVERSE STEP=4 COUNT=3 ORDER=134\nHELP FL_REVERSE STEP=2 COUNT=4 ORDER=1342\nAFTER FL_REVERSE\nOBS FL_REVERSE R0=-1 R1=778 R2=779\nSTR_OBS FL_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FL_REVERSE A0=761116 F9=861116 M=951116\nTRACE_OBS FL_REVERSE COUNT=4 ORDER=1342\nROSTER FL_REVERSE N=3 NO=10,20,10\nCFLAG FL_REVERSE 4,7,4\nNAMES FL_REVERSE [Ten],[Twenty],[Ten]\nDONE FL_REVERSE\n\n公開版標準出力 / Release stdout\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN FL_REVERSE\nBEFORE FL_REVERSE R0=777 R1=778 R2=779\nSTR_BEFORE FL_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FL_REVERSE A0=761116 F9=861116 M=951116\nTRACE_BEFORE FL_REVERSE COUNT=0 ORDER=0\nHELP FL_REVERSE STEP=1 COUNT=1 ORDER=1\nHELP FL_REVERSE STEP=2 COUNT=2 ORDER=12\nHELP FL_REVERSE STEP=3 COUNT=3 ORDER=123\nHELP FL_REVERSE STEP=4 COUNT=4 ORDER=1234\n\n公開版標準エラー / Release stderr\nERB/MAIN.ERB:30: E_INDEX: FINDLASTCHARA: invalid range 2:1\n  at @SYSTEM_TITLE ERB/MAIN.ERB:30\n\n公開版終了コード / Release exit code: 1"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_NORMAL": {
+      "source": "evidence/aggregate-find-original-historical/index.json",
+      "source_pointer": "/cases/FINDCHARA_METHOD_BOUNDARY_20261116_NORMAL",
+      "survey_pointer": "/main_scenarios/2821",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/aggregate-find-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "csv/CHARA10.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12/CHARA10.CSV",
+          "sha256": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+          "bytes": 34
+        },
+        "csv/CHARA20.CSV": {
+          "path": "evidence/aggregate-find-original-historical/inputs/66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245/CHARA20.CSV",
+          "sha256": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+          "bytes": 40
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/aggregate-find-original-historical/inputs/de1c205e7c055eea3291c01fc7e49d7616c58cb7bceb452d2142f463a002aa85/MAIN.ERB",
+          "sha256": "de1c205e7c055eea3291c01fc7e49d7616c58cb7bceb452d2142f463a002aa85",
+          "bytes": 12570
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_NORMAL/native.log",
+            "sha256": "076436c88b8a1d39080240d7d90b6bb9d2c4d56f99e1c633f6e3c8f40690c80d",
+            "bytes": 12112
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN NORMAL",
+            "BEFORE FC_WIDE R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_WIDE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_WIDE A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_WIDE COUNT=0 ORDER=0",
+            "HELP FC_WIDE STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_WIDE STEP=3 COUNT=2 ORDER=13",
+            "HELP FC_WIDE STEP=4 COUNT=3 ORDER=134",
+            "HELP FC_WIDE STEP=2 COUNT=4 ORDER=1342",
+            "AFTER FC_WIDE",
+            "OBS FC_WIDE R0=0 R1=778 R2=779",
+            "STR_OBS FC_WIDE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FC_WIDE A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FC_WIDE COUNT=4 ORDER=1342",
+            "ROSTER FC_WIDE N=3 NO=10,20,10",
+            "CFLAG FC_WIDE 4,7,4",
+            "NAMES FC_WIDE [Ten],[Twenty],[Ten]",
+            "BEFORE FC_ABSENT R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_ABSENT A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_ABSENT COUNT=0 ORDER=0",
+            "HELP FC_ABSENT STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_ABSENT STEP=3 COUNT=2 ORDER=13",
+            "HELP FC_ABSENT STEP=4 COUNT=3 ORDER=134",
+            "HELP FC_ABSENT STEP=2 COUNT=4 ORDER=1342",
+            "AFTER FC_ABSENT",
+            "OBS FC_ABSENT R0=-1 R1=778 R2=779",
+            "STR_OBS FC_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FC_ABSENT A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FC_ABSENT COUNT=4 ORDER=1342",
+            "ROSTER FC_ABSENT N=3 NO=10,20,10",
+            "CFLAG FC_ABSENT 4,7,4",
+            "NAMES FC_ABSENT [Ten],[Twenty],[Ten]",
+            "BEFORE FC_NARROW R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_NARROW S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_NARROW A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_NARROW COUNT=0 ORDER=0",
+            "HELP FC_NARROW STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_NARROW STEP=3 COUNT=2 ORDER=13",
+            "HELP FC_NARROW STEP=4 COUNT=3 ORDER=134",
+            "HELP FC_NARROW STEP=2 COUNT=4 ORDER=1342",
+            "AFTER FC_NARROW",
+            "OBS FC_NARROW R0=2 R1=778 R2=779",
+            "STR_OBS FC_NARROW S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FC_NARROW A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FC_NARROW COUNT=4 ORDER=1342",
+            "ROSTER FC_NARROW N=3 NO=10,20,10",
+            "CFLAG FC_NARROW 4,7,4",
+            "NAMES FC_NARROW [Ten],[Twenty],[Ten]",
+            "BEFORE FC_EMPTY R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_EMPTY A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_EMPTY COUNT=0 ORDER=0",
+            "HELP FC_EMPTY STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_EMPTY STEP=3 COUNT=2 ORDER=13",
+            "HELP FC_EMPTY STEP=4 COUNT=3 ORDER=134",
+            "HELP FC_EMPTY STEP=2 COUNT=4 ORDER=1342",
+            "AFTER FC_EMPTY",
+            "OBS FC_EMPTY R0=-1 R1=778 R2=779",
+            "STR_OBS FC_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FC_EMPTY A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FC_EMPTY COUNT=4 ORDER=1342",
+            "ROSTER FC_EMPTY N=3 NO=10,20,10",
+            "CFLAG FC_EMPTY 4,7,4",
+            "NAMES FC_EMPTY [Ten],[Twenty],[Ten]",
+            "BEFORE FC_NAME_HIT R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_NAME_HIT A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_NAME_HIT COUNT=0 ORDER=0",
+            "HELP FC_NAME_HIT STEP=3 COUNT=1 ORDER=3",
+            "HELP FC_NAME_HIT STEP=4 COUNT=2 ORDER=34",
+            "HELP FC_NAME_HIT STEP=2 COUNT=3 ORDER=342",
+            "AFTER FC_NAME_HIT",
+            "OBS FC_NAME_HIT R0=0 R1=778 R2=779",
+            "STR_OBS FC_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FC_NAME_HIT A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FC_NAME_HIT COUNT=3 ORDER=342",
+            "ROSTER FC_NAME_HIT N=3 NO=10,20,10",
+            "CFLAG FC_NAME_HIT 4,7,4",
+            "NAMES FC_NAME_HIT [Ten],[Twenty],[Ten]",
+            "BEFORE FC_NAME_ABSENT R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_NAME_ABSENT A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_NAME_ABSENT COUNT=0 ORDER=0",
+            "HELP FC_NAME_ABSENT STEP=3 COUNT=1 ORDER=3",
+            "HELP FC_NAME_ABSENT STEP=4 COUNT=2 ORDER=34",
+            "HELP FC_NAME_ABSENT STEP=2 COUNT=3 ORDER=342",
+            "AFTER FC_NAME_ABSENT",
+            "OBS FC_NAME_ABSENT R0=-1 R1=778 R2=779",
+            "STR_OBS FC_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FC_NAME_ABSENT A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FC_NAME_ABSENT COUNT=3 ORDER=342",
+            "ROSTER FC_NAME_ABSENT N=3 NO=10,20,10",
+            "CFLAG FC_NAME_ABSENT 4,7,4",
+            "NAMES FC_NAME_ABSENT [Ten],[Twenty],[Ten]",
+            "BEFORE FL_EMPTY R0=777 R1=778 R2=779",
+            "STR_BEFORE FL_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FL_EMPTY A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FL_EMPTY COUNT=0 ORDER=0",
+            "HELP FL_EMPTY STEP=1 COUNT=1 ORDER=1",
+            "HELP FL_EMPTY STEP=3 COUNT=2 ORDER=13",
+            "HELP FL_EMPTY STEP=4 COUNT=3 ORDER=134",
+            "HELP FL_EMPTY STEP=2 COUNT=4 ORDER=1342",
+            "AFTER FL_EMPTY",
+            "OBS FL_EMPTY R0=-1 R1=778 R2=779",
+            "STR_OBS FL_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FL_EMPTY A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FL_EMPTY COUNT=4 ORDER=1342",
+            "ROSTER FL_EMPTY N=3 NO=10,20,10",
+            "CFLAG FL_EMPTY 4,7,4",
+            "NAMES FL_EMPTY [Ten],[Twenty],[Ten]",
+            "BEFORE FL_NAME_HIT R0=777 R1=778 R2=779",
+            "STR_BEFORE FL_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FL_NAME_HIT A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FL_NAME_HIT COUNT=0 ORDER=0",
+            "HELP FL_NAME_HIT STEP=3 COUNT=1 ORDER=3",
+            "HELP FL_NAME_HIT STEP=4 COUNT=2 ORDER=34",
+            "HELP FL_NAME_HIT STEP=2 COUNT=3 ORDER=342",
+            "AFTER FL_NAME_HIT",
+            "OBS FL_NAME_HIT R0=2 R1=778 R2=779",
+            "STR_OBS FL_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FL_NAME_HIT A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FL_NAME_HIT COUNT=3 ORDER=342",
+            "ROSTER FL_NAME_HIT N=3 NO=10,20,10",
+            "CFLAG FL_NAME_HIT 4,7,4",
+            "NAMES FL_NAME_HIT [Ten],[Twenty],[Ten]",
+            "BEFORE FL_NAME_ABSENT R0=777 R1=778 R2=779",
+            "STR_BEFORE FL_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FL_NAME_ABSENT A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FL_NAME_ABSENT COUNT=0 ORDER=0",
+            "HELP FL_NAME_ABSENT STEP=3 COUNT=1 ORDER=3",
+            "HELP FL_NAME_ABSENT STEP=4 COUNT=2 ORDER=34",
+            "HELP FL_NAME_ABSENT STEP=2 COUNT=3 ORDER=342",
+            "AFTER FL_NAME_ABSENT",
+            "OBS FL_NAME_ABSENT R0=-1 R1=778 R2=779",
+            "STR_OBS FL_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FL_NAME_ABSENT A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FL_NAME_ABSENT COUNT=3 ORDER=342",
+            "ROSTER FL_NAME_ABSENT N=3 NO=10,20,10",
+            "CFLAG FL_NAME_ABSENT 4,7,4",
+            "NAMES FL_NAME_ABSENT [Ten],[Twenty],[Ten]",
+            "DONE NORMAL"
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_NORMAL/stdout.bin",
+            "sha256": "d5ee2559eaf3296c5e103d528eed0fa9e7e8d2aea6f57c2f5f0d1cb51e64f683",
+            "bytes": 6347
+          },
+          "encoding": "cp932",
+          "lines": [
+            "SETUP N=3 NO=10,20,10 CF=4,7,4",
+            "SETUP_NAMES [Ten],[Twenty],[Ten]",
+            "BEGIN NORMAL",
+            "BEFORE FC_WIDE R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_WIDE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_WIDE A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_WIDE COUNT=0 ORDER=0",
+            "HELP FC_WIDE STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_WIDE STEP=2 COUNT=2 ORDER=12",
+            "HELP FC_WIDE STEP=3 COUNT=3 ORDER=123",
+            "HELP FC_WIDE STEP=4 COUNT=4 ORDER=1234",
+            "AFTER FC_WIDE",
+            "OBS FC_WIDE R0=0 R1=778 R2=779",
+            "STR_OBS FC_WIDE S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FC_WIDE A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FC_WIDE COUNT=4 ORDER=1234",
+            "ROSTER FC_WIDE N=3 NO=10,20,10",
+            "CFLAG FC_WIDE 4,7,4",
+            "NAMES FC_WIDE [Ten],[Twenty],[Ten]",
+            "BEFORE FC_ABSENT R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_ABSENT A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_ABSENT COUNT=0 ORDER=0",
+            "HELP FC_ABSENT STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_ABSENT STEP=2 COUNT=2 ORDER=12",
+            "HELP FC_ABSENT STEP=3 COUNT=3 ORDER=123",
+            "HELP FC_ABSENT STEP=4 COUNT=4 ORDER=1234",
+            "AFTER FC_ABSENT",
+            "OBS FC_ABSENT R0=-1 R1=778 R2=779",
+            "STR_OBS FC_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FC_ABSENT A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FC_ABSENT COUNT=4 ORDER=1234",
+            "ROSTER FC_ABSENT N=3 NO=10,20,10",
+            "CFLAG FC_ABSENT 4,7,4",
+            "NAMES FC_ABSENT [Ten],[Twenty],[Ten]",
+            "BEFORE FC_NARROW R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_NARROW S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_NARROW A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_NARROW COUNT=0 ORDER=0",
+            "HELP FC_NARROW STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_NARROW STEP=2 COUNT=2 ORDER=12",
+            "HELP FC_NARROW STEP=3 COUNT=3 ORDER=123",
+            "HELP FC_NARROW STEP=4 COUNT=4 ORDER=1234",
+            "AFTER FC_NARROW",
+            "OBS FC_NARROW R0=2 R1=778 R2=779",
+            "STR_OBS FC_NARROW S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FC_NARROW A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FC_NARROW COUNT=4 ORDER=1234",
+            "ROSTER FC_NARROW N=3 NO=10,20,10",
+            "CFLAG FC_NARROW 4,7,4",
+            "NAMES FC_NARROW [Ten],[Twenty],[Ten]",
+            "BEFORE FC_EMPTY R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_EMPTY A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_EMPTY COUNT=0 ORDER=0",
+            "HELP FC_EMPTY STEP=1 COUNT=1 ORDER=1",
+            "HELP FC_EMPTY STEP=2 COUNT=2 ORDER=12",
+            "HELP FC_EMPTY STEP=3 COUNT=3 ORDER=123",
+            "HELP FC_EMPTY STEP=4 COUNT=4 ORDER=1234",
+            "AFTER FC_EMPTY",
+            "OBS FC_EMPTY R0=-1 R1=778 R2=779",
+            "STR_OBS FC_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FC_EMPTY A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FC_EMPTY COUNT=4 ORDER=1234",
+            "ROSTER FC_EMPTY N=3 NO=10,20,10",
+            "CFLAG FC_EMPTY 4,7,4",
+            "NAMES FC_EMPTY [Ten],[Twenty],[Ten]",
+            "BEFORE FC_NAME_HIT R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_NAME_HIT A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_NAME_HIT COUNT=0 ORDER=0",
+            "HELP FC_NAME_HIT STEP=2 COUNT=1 ORDER=2",
+            "HELP FC_NAME_HIT STEP=3 COUNT=2 ORDER=23",
+            "HELP FC_NAME_HIT STEP=4 COUNT=3 ORDER=234",
+            "AFTER FC_NAME_HIT",
+            "OBS FC_NAME_HIT R0=0 R1=778 R2=779",
+            "STR_OBS FC_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FC_NAME_HIT A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FC_NAME_HIT COUNT=3 ORDER=234",
+            "ROSTER FC_NAME_HIT N=3 NO=10,20,10",
+            "CFLAG FC_NAME_HIT 4,7,4",
+            "NAMES FC_NAME_HIT [Ten],[Twenty],[Ten]",
+            "BEFORE FC_NAME_ABSENT R0=777 R1=778 R2=779",
+            "STR_BEFORE FC_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FC_NAME_ABSENT A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FC_NAME_ABSENT COUNT=0 ORDER=0",
+            "HELP FC_NAME_ABSENT STEP=2 COUNT=1 ORDER=2",
+            "HELP FC_NAME_ABSENT STEP=3 COUNT=2 ORDER=23",
+            "HELP FC_NAME_ABSENT STEP=4 COUNT=3 ORDER=234",
+            "AFTER FC_NAME_ABSENT",
+            "OBS FC_NAME_ABSENT R0=-1 R1=778 R2=779",
+            "STR_OBS FC_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FC_NAME_ABSENT A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FC_NAME_ABSENT COUNT=3 ORDER=234",
+            "ROSTER FC_NAME_ABSENT N=3 NO=10,20,10",
+            "CFLAG FC_NAME_ABSENT 4,7,4",
+            "NAMES FC_NAME_ABSENT [Ten],[Twenty],[Ten]",
+            "BEFORE FL_EMPTY R0=777 R1=778 R2=779",
+            "STR_BEFORE FL_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FL_EMPTY A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FL_EMPTY COUNT=0 ORDER=0",
+            "HELP FL_EMPTY STEP=1 COUNT=1 ORDER=1",
+            "HELP FL_EMPTY STEP=2 COUNT=2 ORDER=12",
+            "HELP FL_EMPTY STEP=3 COUNT=3 ORDER=123",
+            "HELP FL_EMPTY STEP=4 COUNT=4 ORDER=1234",
+            "AFTER FL_EMPTY",
+            "OBS FL_EMPTY R0=-1 R1=778 R2=779",
+            "STR_OBS FL_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FL_EMPTY A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FL_EMPTY COUNT=4 ORDER=1234",
+            "ROSTER FL_EMPTY N=3 NO=10,20,10",
+            "CFLAG FL_EMPTY 4,7,4",
+            "NAMES FL_EMPTY [Ten],[Twenty],[Ten]",
+            "BEFORE FL_NAME_HIT R0=777 R1=778 R2=779",
+            "STR_BEFORE FL_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FL_NAME_HIT A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FL_NAME_HIT COUNT=0 ORDER=0",
+            "HELP FL_NAME_HIT STEP=2 COUNT=1 ORDER=2",
+            "HELP FL_NAME_HIT STEP=3 COUNT=2 ORDER=23",
+            "HELP FL_NAME_HIT STEP=4 COUNT=3 ORDER=234",
+            "AFTER FL_NAME_HIT",
+            "OBS FL_NAME_HIT R0=2 R1=778 R2=779",
+            "STR_OBS FL_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FL_NAME_HIT A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FL_NAME_HIT COUNT=3 ORDER=234",
+            "ROSTER FL_NAME_HIT N=3 NO=10,20,10",
+            "CFLAG FL_NAME_HIT 4,7,4",
+            "NAMES FL_NAME_HIT [Ten],[Twenty],[Ten]",
+            "BEFORE FL_NAME_ABSENT R0=777 R1=778 R2=779",
+            "STR_BEFORE FL_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_BEFORE FL_NAME_ABSENT A0=761116 F9=861116 M=951116",
+            "TRACE_BEFORE FL_NAME_ABSENT COUNT=0 ORDER=0",
+            "HELP FL_NAME_ABSENT STEP=2 COUNT=1 ORDER=2",
+            "HELP FL_NAME_ABSENT STEP=3 COUNT=2 ORDER=23",
+            "HELP FL_NAME_ABSENT STEP=4 COUNT=3 ORDER=234",
+            "AFTER FL_NAME_ABSENT",
+            "OBS FL_NAME_ABSENT R0=-1 R1=778 R2=779",
+            "STR_OBS FL_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+            "GUARD_OBS FL_NAME_ABSENT A0=761116 F9=861116 M=951116",
+            "TRACE_OBS FL_NAME_ABSENT COUNT=3 ORDER=234",
+            "ROSTER FL_NAME_ABSENT N=3 NO=10,20,10",
+            "CFLAG FL_NAME_ABSENT 4,7,4",
+            "NAMES FL_NAME_ABSENT [Ten],[Twenty],[Ten]",
+            "DONE NORMAL"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_NORMAL/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "bytes": 110
+          },
+          "encoding": "cp932",
+          "lines": [],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 0,
+      "origin": null,
+      "scope": null,
+      "preview": "公開版の出力は同じ入力で再実行し、保存されたハッシュと照合済み。\nReleased output was replayed on the same inputs and checked against the saved hashes.\n\n本家保存ログ / Archived Native log\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN NORMAL\nBEFORE FC_WIDE R0=777 R1=778 R2=779\nSTR_BEFORE FC_WIDE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_WIDE A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_WIDE COUNT=0 ORDER=0\nHELP FC_WIDE STEP=1 COUNT=1 ORDER=1\nHELP FC_WIDE STEP=3 COUNT=2 ORDER=13\nHELP FC_WIDE STEP=4 COUNT=3 ORDER=134\nHELP FC_WIDE STEP=2 COUNT=4 ORDER=1342\nAFTER FC_WIDE\nOBS FC_WIDE R0=0 R1=778 R2=779\nSTR_OBS FC_WIDE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FC_WIDE A0=761116 F9=861116 M=951116\nTRACE_OBS FC_WIDE COUNT=4 ORDER=1342\nROSTER FC_WIDE N=3 NO=10,20,10\nCFLAG FC_WIDE 4,7,4\nNAMES FC_WIDE [Ten],[Twenty],[Ten]\nBEFORE FC_ABSENT R0=777 R1=778 R2=779\nSTR_BEFORE FC_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_ABSENT A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_ABSENT COUNT=0 ORDER=0\nHELP FC_ABSENT STEP=1 COUNT=1 ORDER=1\nHELP FC_ABSENT STEP=3 COUNT=2 ORDER=13\nHELP FC_ABSENT STEP=4 COUNT=3 ORDER=134\nHELP FC_ABSENT STEP=2 COUNT=4 ORDER=1342\nAFTER FC_ABSENT\nOBS FC_ABSENT R0=-1 R1=778 R2=779\nSTR_OBS FC_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FC_ABSENT A0=761116 F9=861116 M=951116\nTRACE_OBS FC_ABSENT COUNT=4 ORDER=1342\nROSTER FC_ABSENT N=3 NO=10,20,10\nCFLAG FC_ABSENT 4,7,4\nNAMES FC_ABSENT [Ten],[Twenty],[Ten]\nBEFORE FC_NARROW R0=777 R1=778 R2=779\nSTR_BEFORE FC_NARROW S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_NARROW A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_NARROW COUNT=0 ORDER=0\nHELP FC_NARROW STEP=1 COUNT=1 ORDER=1\nHELP FC_NARROW STEP=3 COUNT=2 ORDER=13\nHELP FC_NARROW STEP=4 COUNT=3 ORDER=134\nHELP FC_NARROW STEP=2 COUNT=4 ORDER=1342\nAFTER FC_NARROW\nOBS FC_NARROW R0=2 R1=778 R2=779\nSTR_OBS FC_NARROW S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FC_NARROW A0=761116 F9=861116 M=951116\nTRACE_OBS FC_NARROW COUNT=4 ORDER=1342\nROSTER FC_NARROW N=3 NO=10,20,10\nCFLAG FC_NARROW 4,7,4\nNAMES FC_NARROW [Ten],[Twenty],[Ten]\nBEFORE FC_EMPTY R0=777 R1=778 R2=779\nSTR_BEFORE FC_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_EMPTY A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_EMPTY COUNT=0 ORDER=0\nHELP FC_EMPTY STEP=1 COUNT=1 ORDER=1\nHELP FC_EMPTY STEP=3 COUNT=2 ORDER=13\nHELP FC_EMPTY STEP=4 COUNT=3 ORDER=134\nHELP FC_EMPTY STEP=2 COUNT=4 ORDER=1342\nAFTER FC_EMPTY\nOBS FC_EMPTY R0=-1 R1=778 R2=779\nSTR_OBS FC_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FC_EMPTY A0=761116 F9=861116 M=951116\nTRACE_OBS FC_EMPTY COUNT=4 ORDER=1342\nROSTER FC_EMPTY N=3 NO=10,20,10\nCFLAG FC_EMPTY 4,7,4\nNAMES FC_EMPTY [Ten],[Twenty],[Ten]\nBEFORE FC_NAME_HIT R0=777 R1=778 R2=779\nSTR_BEFORE FC_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_NAME_HIT A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_NAME_HIT COUNT=0 ORDER=0\nHELP FC_NAME_HIT STEP=3 COUNT=1 ORDER=3\nHELP FC_NAME_HIT STEP=4 COUNT=2 ORDER=34\nHELP FC_NAME_HIT STEP=2 COUNT=3 ORDER=342\nAFTER FC_NAME_HIT\nOBS FC_NAME_HIT R0=0 R1=778 R2=779\nSTR_OBS FC_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FC_NAME_HIT A0=761116 F9=861116 M=951116\nTRACE_OBS FC_NAME_HIT COUNT=3 ORDER=342\nROSTER FC_NAME_HIT N=3 NO=10,20,10\nCFLAG FC_NAME_HIT 4,7,4\nNAMES FC_NAME_HIT [Ten],[Twenty],[Ten]\nBEFORE FC_NAME_ABSENT R0=777 R1=778 R2=779\nSTR_BEFORE FC_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_NAME_ABSENT A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_NAME_ABSENT COUNT=0 ORDER=0\nHELP FC_NAME_ABSENT STEP=3 COUNT=1 ORDER=3\nHELP FC_NAME_ABSENT STEP=4 COUNT=2 ORDER=34\nHELP FC_NAME_ABSENT STEP=2 COUNT=3 ORDER=342\nAFTER FC_NAME_ABSENT\nOBS FC_NAME_ABSENT R0=-1 R1=778 R2=779\nSTR_OBS FC_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FC_NAME_ABSENT A0=761116 F9=861116 M=951116\nTRACE_OBS FC_NAME_ABSENT COUNT=3 ORDER=342\nROSTER FC_NAME_ABSENT N=3 NO=10,20,10\nCFLAG FC_NAME_ABSENT 4,7,4\nNAMES FC_NAME_ABSENT [Ten],[Twenty],[Ten]\nBEFORE FL_EMPTY R0=777 R1=778 R2=779\nSTR_BEFORE FL_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FL_EMPTY A0=761116 F9=861116 M=951116\nTRACE_BEFORE FL_EMPTY COUNT=0 ORDER=0\nHELP FL_EMPTY STEP=1 COUNT=1 ORDER=1\nHELP FL_EMPTY STEP=3 COUNT=2 ORDER=13\nHELP FL_EMPTY STEP=4 COUNT=3 ORDER=134\nHELP FL_EMPTY STEP=2 COUNT=4 ORDER=1342\nAFTER FL_EMPTY\nOBS FL_EMPTY R0=-1 R1=778 R2=779\nSTR_OBS FL_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FL_EMPTY A0=761116 F9=861116 M=951116\nTRACE_OBS FL_EMPTY COUNT=4 ORDER=1342\nROSTER FL_EMPTY N=3 NO=10,20,10\nCFLAG FL_EMPTY 4,7,4\nNAMES FL_EMPTY [Ten],[Twenty],[Ten]\nBEFORE FL_NAME_HIT R0=777 R1=778 R2=779\nSTR_BEFORE FL_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FL_NAME_HIT A0=761116 F9=861116 M=951116\nTRACE_BEFORE FL_NAME_HIT COUNT=0 ORDER=0\nHELP FL_NAME_HIT STEP=3 COUNT=1 ORDER=3\nHELP FL_NAME_HIT STEP=4 COUNT=2 ORDER=34\nHELP FL_NAME_HIT STEP=2 COUNT=3 ORDER=342\nAFTER FL_NAME_HIT\nOBS FL_NAME_HIT R0=2 R1=778 R2=779\nSTR_OBS FL_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FL_NAME_HIT A0=761116 F9=861116 M=951116\nTRACE_OBS FL_NAME_HIT COUNT=3 ORDER=342\nROSTER FL_NAME_HIT N=3 NO=10,20,10\nCFLAG FL_NAME_HIT 4,7,4\nNAMES FL_NAME_HIT [Ten],[Twenty],[Ten]\nBEFORE FL_NAME_ABSENT R0=777 R1=778 R2=779\nSTR_BEFORE FL_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FL_NAME_ABSENT A0=761116 F9=861116 M=951116\nTRACE_BEFORE FL_NAME_ABSENT COUNT=0 ORDER=0\nHELP FL_NAME_ABSENT STEP=3 COUNT=1 ORDER=3\nHELP FL_NAME_ABSENT STEP=4 COUNT=2 ORDER=34\nHELP FL_NAME_ABSENT STEP=2 COUNT=3 ORDER=342\nAFTER FL_NAME_ABSENT\nOBS FL_NAME_ABSENT R0=-1 R1=778 R2=779\nSTR_OBS FL_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FL_NAME_ABSENT A0=761116 F9=861116 M=951116\nTRACE_OBS FL_NAME_ABSENT COUNT=3 ORDER=342\nROSTER FL_NAME_ABSENT N=3 NO=10,20,10\nCFLAG FL_NAME_ABSENT 4,7,4\nNAMES FL_NAME_ABSENT [Ten],[Twenty],[Ten]\nDONE NORMAL\n\n公開版標準出力 / Release stdout\nSETUP N=3 NO=10,20,10 CF=4,7,4\nSETUP_NAMES [Ten],[Twenty],[Ten]\nBEGIN NORMAL\nBEFORE FC_WIDE R0=777 R1=778 R2=779\nSTR_BEFORE FC_WIDE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_WIDE A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_WIDE COUNT=0 ORDER=0\nHELP FC_WIDE STEP=1 COUNT=1 ORDER=1\nHELP FC_WIDE STEP=2 COUNT=2 ORDER=12\nHELP FC_WIDE STEP=3 COUNT=3 ORDER=123\nHELP FC_WIDE STEP=4 COUNT=4 ORDER=1234\nAFTER FC_WIDE\nOBS FC_WIDE R0=0 R1=778 R2=779\nSTR_OBS FC_WIDE S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FC_WIDE A0=761116 F9=861116 M=951116\nTRACE_OBS FC_WIDE COUNT=4 ORDER=1234\nROSTER FC_WIDE N=3 NO=10,20,10\nCFLAG FC_WIDE 4,7,4\nNAMES FC_WIDE [Ten],[Twenty],[Ten]\nBEFORE FC_ABSENT R0=777 R1=778 R2=779\nSTR_BEFORE FC_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_ABSENT A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_ABSENT COUNT=0 ORDER=0\nHELP FC_ABSENT STEP=1 COUNT=1 ORDER=1\nHELP FC_ABSENT STEP=2 COUNT=2 ORDER=12\nHELP FC_ABSENT STEP=3 COUNT=3 ORDER=123\nHELP FC_ABSENT STEP=4 COUNT=4 ORDER=1234\nAFTER FC_ABSENT\nOBS FC_ABSENT R0=-1 R1=778 R2=779\nSTR_OBS FC_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FC_ABSENT A0=761116 F9=861116 M=951116\nTRACE_OBS FC_ABSENT COUNT=4 ORDER=1234\nROSTER FC_ABSENT N=3 NO=10,20,10\nCFLAG FC_ABSENT 4,7,4\nNAMES FC_ABSENT [Ten],[Twenty],[Ten]\nBEFORE FC_NARROW R0=777 R1=778 R2=779\nSTR_BEFORE FC_NARROW S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_NARROW A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_NARROW COUNT=0 ORDER=0\nHELP FC_NARROW STEP=1 COUNT=1 ORDER=1\nHELP FC_NARROW STEP=2 COUNT=2 ORDER=12\nHELP FC_NARROW STEP=3 COUNT=3 ORDER=123\nHELP FC_NARROW STEP=4 COUNT=4 ORDER=1234\nAFTER FC_NARROW\nOBS FC_NARROW R0=2 R1=778 R2=779\nSTR_OBS FC_NARROW S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FC_NARROW A0=761116 F9=861116 M=951116\nTRACE_OBS FC_NARROW COUNT=4 ORDER=1234\nROSTER FC_NARROW N=3 NO=10,20,10\nCFLAG FC_NARROW 4,7,4\nNAMES FC_NARROW [Ten],[Twenty],[Ten]\nBEFORE FC_EMPTY R0=777 R1=778 R2=779\nSTR_BEFORE FC_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_EMPTY A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_EMPTY COUNT=0 ORDER=0\nHELP FC_EMPTY STEP=1 COUNT=1 ORDER=1\nHELP FC_EMPTY STEP=2 COUNT=2 ORDER=12\nHELP FC_EMPTY STEP=3 COUNT=3 ORDER=123\nHELP FC_EMPTY STEP=4 COUNT=4 ORDER=1234\nAFTER FC_EMPTY\nOBS FC_EMPTY R0=-1 R1=778 R2=779\nSTR_OBS FC_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FC_EMPTY A0=761116 F9=861116 M=951116\nTRACE_OBS FC_EMPTY COUNT=4 ORDER=1234\nROSTER FC_EMPTY N=3 NO=10,20,10\nCFLAG FC_EMPTY 4,7,4\nNAMES FC_EMPTY [Ten],[Twenty],[Ten]\nBEFORE FC_NAME_HIT R0=777 R1=778 R2=779\nSTR_BEFORE FC_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_NAME_HIT A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_NAME_HIT COUNT=0 ORDER=0\nHELP FC_NAME_HIT STEP=2 COUNT=1 ORDER=2\nHELP FC_NAME_HIT STEP=3 COUNT=2 ORDER=23\nHELP FC_NAME_HIT STEP=4 COUNT=3 ORDER=234\nAFTER FC_NAME_HIT\nOBS FC_NAME_HIT R0=0 R1=778 R2=779\nSTR_OBS FC_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FC_NAME_HIT A0=761116 F9=861116 M=951116\nTRACE_OBS FC_NAME_HIT COUNT=3 ORDER=234\nROSTER FC_NAME_HIT N=3 NO=10,20,10\nCFLAG FC_NAME_HIT 4,7,4\nNAMES FC_NAME_HIT [Ten],[Twenty],[Ten]\nBEFORE FC_NAME_ABSENT R0=777 R1=778 R2=779\nSTR_BEFORE FC_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FC_NAME_ABSENT A0=761116 F9=861116 M=951116\nTRACE_BEFORE FC_NAME_ABSENT COUNT=0 ORDER=0\nHELP FC_NAME_ABSENT STEP=2 COUNT=1 ORDER=2\nHELP FC_NAME_ABSENT STEP=3 COUNT=2 ORDER=23\nHELP FC_NAME_ABSENT STEP=4 COUNT=3 ORDER=234\nAFTER FC_NAME_ABSENT\nOBS FC_NAME_ABSENT R0=-1 R1=778 R2=779\nSTR_OBS FC_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FC_NAME_ABSENT A0=761116 F9=861116 M=951116\nTRACE_OBS FC_NAME_ABSENT COUNT=3 ORDER=234\nROSTER FC_NAME_ABSENT N=3 NO=10,20,10\nCFLAG FC_NAME_ABSENT 4,7,4\nNAMES FC_NAME_ABSENT [Ten],[Twenty],[Ten]\nBEFORE FL_EMPTY R0=777 R1=778 R2=779\nSTR_BEFORE FL_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FL_EMPTY A0=761116 F9=861116 M=951116\nTRACE_BEFORE FL_EMPTY COUNT=0 ORDER=0\nHELP FL_EMPTY STEP=1 COUNT=1 ORDER=1\nHELP FL_EMPTY STEP=2 COUNT=2 ORDER=12\nHELP FL_EMPTY STEP=3 COUNT=3 ORDER=123\nHELP FL_EMPTY STEP=4 COUNT=4 ORDER=1234\nAFTER FL_EMPTY\nOBS FL_EMPTY R0=-1 R1=778 R2=779\nSTR_OBS FL_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FL_EMPTY A0=761116 F9=861116 M=951116\nTRACE_OBS FL_EMPTY COUNT=4 ORDER=1234\nROSTER FL_EMPTY N=3 NO=10,20,10\nCFLAG FL_EMPTY 4,7,4\nNAMES FL_EMPTY [Ten],[Twenty],[Ten]\nBEFORE FL_NAME_HIT R0=777 R1=778 R2=779\nSTR_BEFORE FL_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FL_NAME_HIT A0=761116 F9=861116 M=951116\nTRACE_BEFORE FL_NAME_HIT COUNT=0 ORDER=0\nHELP FL_NAME_HIT STEP=2 COUNT=1 ORDER=2\nHELP FL_NAME_HIT STEP=3 COUNT=2 ORDER=23\nHELP FL_NAME_HIT STEP=4 COUNT=3 ORDER=234\nAFTER FL_NAME_HIT\nOBS FL_NAME_HIT R0=2 R1=778 R2=779\nSTR_OBS FL_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FL_NAME_HIT A0=761116 F9=861116 M=951116\nTRACE_OBS FL_NAME_HIT COUNT=3 ORDER=234\nROSTER FL_NAME_HIT N=3 NO=10,20,10\nCFLAG FL_NAME_HIT 4,7,4\nNAMES FL_NAME_HIT [Ten],[Twenty],[Ten]\nBEFORE FL_NAME_ABSENT R0=777 R1=778 R2=779\nSTR_BEFORE FL_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_BEFORE FL_NAME_ABSENT A0=761116 F9=861116 M=951116\nTRACE_BEFORE FL_NAME_ABSENT COUNT=0 ORDER=0\nHELP FL_NAME_ABSENT STEP=2 COUNT=1 ORDER=2\nHELP FL_NAME_ABSENT STEP=3 COUNT=2 ORDER=23\nHELP FL_NAME_ABSENT STEP=4 COUNT=3 ORDER=234\nAFTER FL_NAME_ABSENT\nOBS FL_NAME_ABSENT R0=-1 R1=778 R2=779\nSTR_OBS FL_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]\nGUARD_OBS FL_NAME_ABSENT A0=761116 F9=861116 M=951116\nTRACE_OBS FL_NAME_ABSENT COUNT=3 ORDER=234\nROSTER FL_NAME_ABSENT N=3 NO=10,20,10\nCFLAG FL_NAME_ABSENT 4,7,4\nNAMES FL_NAME_ABSENT [Ten],[Twenty],[Ten]\nDONE NORMAL\n\n公開版終了コード / Release exit code: 0"
+    },
+    "ACTIVE_REAL_20261116_GETKEYTRIGGERED_256": {
+      "source": "evidence/active-real-original-historical/index.json",
+      "source_pointer": "/cases/ACTIVE_REAL_20261116_GETKEYTRIGGERED_256",
+      "survey_pointer": "/main_scenarios/2717",
+      "historical_verdict": "matched_scoped",
+      "inputs": {
+        "ERB/ACTIVE.ERB": {
+          "path": "evidence/active-real-original-historical/inputs/e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c/ACTIVE.ERB",
+          "sha256": "e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c",
+          "bytes": 2149
+        },
+        "emuera.config": {
+          "path": "evidence/active-real-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_GETKEYTRIGGERED_256/native.log",
+            "sha256": "6d4aeb7bc74e0c1992948ec702f7105629050f6609e2dc7987139304dd8cc95d",
+            "bytes": 3268
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=1 PHASE=0 R0=701 R1=861116",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "BEFORE GETKEYTRIGGERED_256 ACTIVE=1 COUNT=0 R0=701",
+            "AFTER GETKEYTRIGGERED_256 ACTIVE=1 COUNT=1 KEY=256 VALUE=0 R0=701",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "public.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_GETKEYTRIGGERED_256/public.log",
+            "sha256": "2fb2453b5c485b1bed0affd0158e7bf6b21af38aa76d52065a7c4eb14954b83a",
+            "bytes": 3122
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "BEFORE GETKEYTRIGGERED_256 ACTIVE=1 COUNT=0 R0=701",
+            "AFTER GETKEYTRIGGERED_256 ACTIVE=1 COUNT=1 KEY=256 VALUE=0 R0=701",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "公開版保存ログ / Archived release log"
+        }
+      },
+      "released_exit_code": null,
+      "origin": {
+        "native": "Complete Native transcript copied from the historical session text with CRLF and UTF-16LE BOM restored; SHA-256 matches both completed Native runs.",
+        "public": "Reconstructed from the byte-verified Native transcript and the archived public readback state sequence. SHA-256 matches the original public run."
+      },
+      "scope": "Normal desktop, owned foreground window or genuine classic console. Only finite samples of key 65 being released. The Native startup-active observation precedes the shared inactive/active/inactive sequence. Press/hold and broad keyboard equivalence remain unobserved in this run.",
+      "preview": "共有実行から当該条件とウィンドウ状態を抜粋。キー65は離した状態。両ログとも保存記録から復元し、原ログのSHA-256と照合済み。\nExcerpt from the shared run with window state. Key 65 was released. Both recovered logs match the recorded original SHA-256.\n\n本家保存ログ / Archived Native log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=1 PHASE=0 R0=701 R1=861116\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nBEFORE GETKEYTRIGGERED_256 ACTIVE=1 COUNT=0 R0=701\nAFTER GETKEYTRIGGERED_256 ACTIVE=1 COUNT=1 KEY=256 VALUE=0 R0=701\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL\n\n公開版保存ログ / Archived release log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nBEFORE GETKEYTRIGGERED_256 ACTIVE=1 COUNT=0 R0=701\nAFTER GETKEYTRIGGERED_256 ACTIVE=1 COUNT=1 KEY=256 VALUE=0 R0=701\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL"
+    },
+    "ACTIVE_REAL_20261116_GETKEYTRIGGERED_65": {
+      "source": "evidence/active-real-original-historical/index.json",
+      "source_pointer": "/cases/ACTIVE_REAL_20261116_GETKEYTRIGGERED_65",
+      "survey_pointer": "/main_scenarios/2718",
+      "historical_verdict": "matched_scoped",
+      "inputs": {
+        "ERB/ACTIVE.ERB": {
+          "path": "evidence/active-real-original-historical/inputs/e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c/ACTIVE.ERB",
+          "sha256": "e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c",
+          "bytes": 2149
+        },
+        "emuera.config": {
+          "path": "evidence/active-real-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_GETKEYTRIGGERED_65/native.log",
+            "sha256": "6d4aeb7bc74e0c1992948ec702f7105629050f6609e2dc7987139304dd8cc95d",
+            "bytes": 3268
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=1 PHASE=0 R0=701 R1=861116",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "BEFORE GETKEYTRIGGERED_65 ACTIVE=1 COUNT=0 R0=701",
+            "AFTER GETKEYTRIGGERED_65 ACTIVE=1 COUNT=1 KEY=65 VALUE=0 R0=701",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "public.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_GETKEYTRIGGERED_65/public.log",
+            "sha256": "2fb2453b5c485b1bed0affd0158e7bf6b21af38aa76d52065a7c4eb14954b83a",
+            "bytes": 3122
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "BEFORE GETKEYTRIGGERED_65 ACTIVE=1 COUNT=0 R0=701",
+            "AFTER GETKEYTRIGGERED_65 ACTIVE=1 COUNT=1 KEY=65 VALUE=0 R0=701",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "公開版保存ログ / Archived release log"
+        }
+      },
+      "released_exit_code": null,
+      "origin": {
+        "native": "Complete Native transcript copied from the historical session text with CRLF and UTF-16LE BOM restored; SHA-256 matches both completed Native runs.",
+        "public": "Reconstructed from the byte-verified Native transcript and the archived public readback state sequence. SHA-256 matches the original public run."
+      },
+      "scope": "Normal desktop, owned foreground window or genuine classic console. Only finite samples of key 65 being released. The Native startup-active observation precedes the shared inactive/active/inactive sequence. Press/hold and broad keyboard equivalence remain unobserved in this run.",
+      "preview": "共有実行から当該条件とウィンドウ状態を抜粋。キー65は離した状態。両ログとも保存記録から復元し、原ログのSHA-256と照合済み。\nExcerpt from the shared run with window state. Key 65 was released. Both recovered logs match the recorded original SHA-256.\n\n本家保存ログ / Archived Native log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=1 PHASE=0 R0=701 R1=861116\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nBEFORE GETKEYTRIGGERED_65 ACTIVE=1 COUNT=0 R0=701\nAFTER GETKEYTRIGGERED_65 ACTIVE=1 COUNT=1 KEY=65 VALUE=0 R0=701\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL\n\n公開版保存ログ / Archived release log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nBEFORE GETKEYTRIGGERED_65 ACTIVE=1 COUNT=0 R0=701\nAFTER GETKEYTRIGGERED_65 ACTIVE=1 COUNT=1 KEY=65 VALUE=0 R0=701\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL"
+    },
+    "ACTIVE_REAL_20261116_GETKEYTRIGGERED_NEG1": {
+      "source": "evidence/active-real-original-historical/index.json",
+      "source_pointer": "/cases/ACTIVE_REAL_20261116_GETKEYTRIGGERED_NEG1",
+      "survey_pointer": "/main_scenarios/2716",
+      "historical_verdict": "matched_scoped",
+      "inputs": {
+        "ERB/ACTIVE.ERB": {
+          "path": "evidence/active-real-original-historical/inputs/e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c/ACTIVE.ERB",
+          "sha256": "e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c",
+          "bytes": 2149
+        },
+        "emuera.config": {
+          "path": "evidence/active-real-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_GETKEYTRIGGERED_NEG1/native.log",
+            "sha256": "6d4aeb7bc74e0c1992948ec702f7105629050f6609e2dc7987139304dd8cc95d",
+            "bytes": 3268
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=1 PHASE=0 R0=701 R1=861116",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "BEFORE GETKEYTRIGGERED_NEG1 ACTIVE=1 COUNT=0 R0=701",
+            "AFTER GETKEYTRIGGERED_NEG1 ACTIVE=1 COUNT=1 KEY=-1 VALUE=0 R0=701",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "public.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_GETKEYTRIGGERED_NEG1/public.log",
+            "sha256": "2fb2453b5c485b1bed0affd0158e7bf6b21af38aa76d52065a7c4eb14954b83a",
+            "bytes": 3122
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "BEFORE GETKEYTRIGGERED_NEG1 ACTIVE=1 COUNT=0 R0=701",
+            "AFTER GETKEYTRIGGERED_NEG1 ACTIVE=1 COUNT=1 KEY=-1 VALUE=0 R0=701",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "公開版保存ログ / Archived release log"
+        }
+      },
+      "released_exit_code": null,
+      "origin": {
+        "native": "Complete Native transcript copied from the historical session text with CRLF and UTF-16LE BOM restored; SHA-256 matches both completed Native runs.",
+        "public": "Reconstructed from the byte-verified Native transcript and the archived public readback state sequence. SHA-256 matches the original public run."
+      },
+      "scope": "Normal desktop, owned foreground window or genuine classic console. Only finite samples of key 65 being released. The Native startup-active observation precedes the shared inactive/active/inactive sequence. Press/hold and broad keyboard equivalence remain unobserved in this run.",
+      "preview": "共有実行から当該条件とウィンドウ状態を抜粋。キー65は離した状態。両ログとも保存記録から復元し、原ログのSHA-256と照合済み。\nExcerpt from the shared run with window state. Key 65 was released. Both recovered logs match the recorded original SHA-256.\n\n本家保存ログ / Archived Native log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=1 PHASE=0 R0=701 R1=861116\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nBEFORE GETKEYTRIGGERED_NEG1 ACTIVE=1 COUNT=0 R0=701\nAFTER GETKEYTRIGGERED_NEG1 ACTIVE=1 COUNT=1 KEY=-1 VALUE=0 R0=701\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL\n\n公開版保存ログ / Archived release log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nBEFORE GETKEYTRIGGERED_NEG1 ACTIVE=1 COUNT=0 R0=701\nAFTER GETKEYTRIGGERED_NEG1 ACTIVE=1 COUNT=1 KEY=-1 VALUE=0 R0=701\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL"
+    },
+    "ACTIVE_REAL_20261116_GETKEY_256": {
+      "source": "evidence/active-real-original-historical/index.json",
+      "source_pointer": "/cases/ACTIVE_REAL_20261116_GETKEY_256",
+      "survey_pointer": "/main_scenarios/2714",
+      "historical_verdict": "matched_scoped",
+      "inputs": {
+        "ERB/ACTIVE.ERB": {
+          "path": "evidence/active-real-original-historical/inputs/e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c/ACTIVE.ERB",
+          "sha256": "e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c",
+          "bytes": 2149
+        },
+        "emuera.config": {
+          "path": "evidence/active-real-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_GETKEY_256/native.log",
+            "sha256": "6d4aeb7bc74e0c1992948ec702f7105629050f6609e2dc7987139304dd8cc95d",
+            "bytes": 3268
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=1 PHASE=0 R0=701 R1=861116",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "BEFORE GETKEY_256 ACTIVE=1 COUNT=0 R0=701",
+            "AFTER GETKEY_256 ACTIVE=1 COUNT=1 KEY=256 VALUE=0 R0=701",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "public.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_GETKEY_256/public.log",
+            "sha256": "2fb2453b5c485b1bed0affd0158e7bf6b21af38aa76d52065a7c4eb14954b83a",
+            "bytes": 3122
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "BEFORE GETKEY_256 ACTIVE=1 COUNT=0 R0=701",
+            "AFTER GETKEY_256 ACTIVE=1 COUNT=1 KEY=256 VALUE=0 R0=701",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "公開版保存ログ / Archived release log"
+        }
+      },
+      "released_exit_code": null,
+      "origin": {
+        "native": "Complete Native transcript copied from the historical session text with CRLF and UTF-16LE BOM restored; SHA-256 matches both completed Native runs.",
+        "public": "Reconstructed from the byte-verified Native transcript and the archived public readback state sequence. SHA-256 matches the original public run."
+      },
+      "scope": "Normal desktop, owned foreground window or genuine classic console. Only finite samples of key 65 being released. The Native startup-active observation precedes the shared inactive/active/inactive sequence. Press/hold and broad keyboard equivalence remain unobserved in this run.",
+      "preview": "共有実行から当該条件とウィンドウ状態を抜粋。キー65は離した状態。両ログとも保存記録から復元し、原ログのSHA-256と照合済み。\nExcerpt from the shared run with window state. Key 65 was released. Both recovered logs match the recorded original SHA-256.\n\n本家保存ログ / Archived Native log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=1 PHASE=0 R0=701 R1=861116\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nBEFORE GETKEY_256 ACTIVE=1 COUNT=0 R0=701\nAFTER GETKEY_256 ACTIVE=1 COUNT=1 KEY=256 VALUE=0 R0=701\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL\n\n公開版保存ログ / Archived release log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nBEFORE GETKEY_256 ACTIVE=1 COUNT=0 R0=701\nAFTER GETKEY_256 ACTIVE=1 COUNT=1 KEY=256 VALUE=0 R0=701\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL"
+    },
+    "ACTIVE_REAL_20261116_GETKEY_65": {
+      "source": "evidence/active-real-original-historical/index.json",
+      "source_pointer": "/cases/ACTIVE_REAL_20261116_GETKEY_65",
+      "survey_pointer": "/main_scenarios/2715",
+      "historical_verdict": "matched_scoped",
+      "inputs": {
+        "ERB/ACTIVE.ERB": {
+          "path": "evidence/active-real-original-historical/inputs/e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c/ACTIVE.ERB",
+          "sha256": "e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c",
+          "bytes": 2149
+        },
+        "emuera.config": {
+          "path": "evidence/active-real-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_GETKEY_65/native.log",
+            "sha256": "6d4aeb7bc74e0c1992948ec702f7105629050f6609e2dc7987139304dd8cc95d",
+            "bytes": 3268
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=1 PHASE=0 R0=701 R1=861116",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "BEFORE GETKEY_65 ACTIVE=1 COUNT=0 R0=701",
+            "AFTER GETKEY_65 ACTIVE=1 COUNT=1 KEY=65 VALUE=0 R0=701",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "public.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_GETKEY_65/public.log",
+            "sha256": "2fb2453b5c485b1bed0affd0158e7bf6b21af38aa76d52065a7c4eb14954b83a",
+            "bytes": 3122
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "BEFORE GETKEY_65 ACTIVE=1 COUNT=0 R0=701",
+            "AFTER GETKEY_65 ACTIVE=1 COUNT=1 KEY=65 VALUE=0 R0=701",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "公開版保存ログ / Archived release log"
+        }
+      },
+      "released_exit_code": null,
+      "origin": {
+        "native": "Complete Native transcript copied from the historical session text with CRLF and UTF-16LE BOM restored; SHA-256 matches both completed Native runs.",
+        "public": "Reconstructed from the byte-verified Native transcript and the archived public readback state sequence. SHA-256 matches the original public run."
+      },
+      "scope": "Normal desktop, owned foreground window or genuine classic console. Only finite samples of key 65 being released. The Native startup-active observation precedes the shared inactive/active/inactive sequence. Press/hold and broad keyboard equivalence remain unobserved in this run.",
+      "preview": "共有実行から当該条件とウィンドウ状態を抜粋。キー65は離した状態。両ログとも保存記録から復元し、原ログのSHA-256と照合済み。\nExcerpt from the shared run with window state. Key 65 was released. Both recovered logs match the recorded original SHA-256.\n\n本家保存ログ / Archived Native log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=1 PHASE=0 R0=701 R1=861116\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nBEFORE GETKEY_65 ACTIVE=1 COUNT=0 R0=701\nAFTER GETKEY_65 ACTIVE=1 COUNT=1 KEY=65 VALUE=0 R0=701\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL\n\n公開版保存ログ / Archived release log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nBEFORE GETKEY_65 ACTIVE=1 COUNT=0 R0=701\nAFTER GETKEY_65 ACTIVE=1 COUNT=1 KEY=65 VALUE=0 R0=701\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL"
+    },
+    "ACTIVE_REAL_20261116_GETKEY_NEG1": {
+      "source": "evidence/active-real-original-historical/index.json",
+      "source_pointer": "/cases/ACTIVE_REAL_20261116_GETKEY_NEG1",
+      "survey_pointer": "/main_scenarios/2713",
+      "historical_verdict": "matched_scoped",
+      "inputs": {
+        "ERB/ACTIVE.ERB": {
+          "path": "evidence/active-real-original-historical/inputs/e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c/ACTIVE.ERB",
+          "sha256": "e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c",
+          "bytes": 2149
+        },
+        "emuera.config": {
+          "path": "evidence/active-real-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_GETKEY_NEG1/native.log",
+            "sha256": "6d4aeb7bc74e0c1992948ec702f7105629050f6609e2dc7987139304dd8cc95d",
+            "bytes": 3268
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=1 PHASE=0 R0=701 R1=861116",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "BEFORE GETKEY_NEG1 ACTIVE=1 COUNT=0 R0=701",
+            "AFTER GETKEY_NEG1 ACTIVE=1 COUNT=1 KEY=-1 VALUE=0 R0=701",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "public.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_GETKEY_NEG1/public.log",
+            "sha256": "2fb2453b5c485b1bed0affd0158e7bf6b21af38aa76d52065a7c4eb14954b83a",
+            "bytes": 3122
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "BEFORE GETKEY_NEG1 ACTIVE=1 COUNT=0 R0=701",
+            "AFTER GETKEY_NEG1 ACTIVE=1 COUNT=1 KEY=-1 VALUE=0 R0=701",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "公開版保存ログ / Archived release log"
+        }
+      },
+      "released_exit_code": null,
+      "origin": {
+        "native": "Complete Native transcript copied from the historical session text with CRLF and UTF-16LE BOM restored; SHA-256 matches both completed Native runs.",
+        "public": "Reconstructed from the byte-verified Native transcript and the archived public readback state sequence. SHA-256 matches the original public run."
+      },
+      "scope": "Normal desktop, owned foreground window or genuine classic console. Only finite samples of key 65 being released. The Native startup-active observation precedes the shared inactive/active/inactive sequence. Press/hold and broad keyboard equivalence remain unobserved in this run.",
+      "preview": "共有実行から当該条件とウィンドウ状態を抜粋。キー65は離した状態。両ログとも保存記録から復元し、原ログのSHA-256と照合済み。\nExcerpt from the shared run with window state. Key 65 was released. Both recovered logs match the recorded original SHA-256.\n\n本家保存ログ / Archived Native log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=1 PHASE=0 R0=701 R1=861116\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nBEFORE GETKEY_NEG1 ACTIVE=1 COUNT=0 R0=701\nAFTER GETKEY_NEG1 ACTIVE=1 COUNT=1 KEY=-1 VALUE=0 R0=701\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL\n\n公開版保存ログ / Archived release log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nBEFORE GETKEY_NEG1 ACTIVE=1 COUNT=0 R0=701\nAFTER GETKEY_NEG1 ACTIVE=1 COUNT=1 KEY=-1 VALUE=0 R0=701\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL"
+    },
+    "ACTIVE_REAL_20261116_ISACTIVE_010": {
+      "source": "evidence/active-real-original-historical/index.json",
+      "source_pointer": "/cases/ACTIVE_REAL_20261116_ISACTIVE_010",
+      "survey_pointer": "/main_scenarios/2712",
+      "historical_verdict": "matched_scoped",
+      "inputs": {
+        "ERB/ACTIVE.ERB": {
+          "path": "evidence/active-real-original-historical/inputs/e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c/ACTIVE.ERB",
+          "sha256": "e62925464bc91c0660fe8279c1453da86bf05ecc83071bddc83e9b8637de466c",
+          "bytes": 2149
+        },
+        "emuera.config": {
+          "path": "evidence/active-real-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_ISACTIVE_010/native.log",
+            "sha256": "6d4aeb7bc74e0c1992948ec702f7105629050f6609e2dc7987139304dd8cc95d",
+            "bytes": 3268
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=1 PHASE=0 R0=701 R1=861116",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "public.log": {
+          "asset": {
+            "path": "evidence/active-real-original-historical/ACTIVE_REAL_20261116_ISACTIVE_010/public.log",
+            "sha256": "2fb2453b5c485b1bed0affd0158e7bf6b21af38aa76d52065a7c4eb14954b83a",
+            "bytes": 3122
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEGIN OWN_ACTIVE_CONTROL",
+            "STATE ACTIVE=0 PHASE=0 R0=701 R1=861116",
+            "PHASE INITIAL_INACTIVE",
+            "STATE ACTIVE=1 PHASE=1 R0=701 R1=861116",
+            "PHASE OWN_ACTIVE",
+            "SENTINELS R0=701 R1=861116 RS=[KEY_KEEP]",
+            "STATE ACTIVE=0 PHASE=2 R0=701 R1=861116",
+            "PHASE FINAL_INACTIVE",
+            "DONE OWN_ACTIVE_CONTROL"
+          ],
+          "label": "公開版保存ログ / Archived release log"
+        }
+      },
+      "released_exit_code": null,
+      "origin": {
+        "native": "Complete Native transcript copied from the historical session text with CRLF and UTF-16LE BOM restored; SHA-256 matches both completed Native runs.",
+        "public": "Reconstructed from the byte-verified Native transcript and the archived public readback state sequence. SHA-256 matches the original public run."
+      },
+      "scope": "Normal desktop, owned foreground window or genuine classic console. Only finite samples of key 65 being released. The Native startup-active observation precedes the shared inactive/active/inactive sequence. Press/hold and broad keyboard equivalence remain unobserved in this run.",
+      "preview": "共有実行から当該条件とウィンドウ状態を抜粋。キー65は離した状態。両ログとも保存記録から復元し、原ログのSHA-256と照合済み。\nExcerpt from the shared run with window state. Key 65 was released. Both recovered logs match the recorded original SHA-256.\n\n本家保存ログ / Archived Native log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=1 PHASE=0 R0=701 R1=861116\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL\n\n公開版保存ログ / Archived release log\nBEGIN OWN_ACTIVE_CONTROL\nSTATE ACTIVE=0 PHASE=0 R0=701 R1=861116\nPHASE INITIAL_INACTIVE\nSTATE ACTIVE=1 PHASE=1 R0=701 R1=861116\nPHASE OWN_ACTIVE\nSENTINELS R0=701 R1=861116 RS=[KEY_KEEP]\nSTATE ACTIVE=0 PHASE=2 R0=701 R1=861116\nPHASE FINAL_INACTIVE\nDONE OWN_ACTIVE_CONTROL"
+    },
+    "COLORORDER02": {
+      "source": "evidence/expression-boundary-original-historical/index.json",
+      "source_pointer": "/cases/COLORORDER02",
+      "survey_pointer": "/main_scenarios/193",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "ERB/MAIN.ERB": {
+          "path": "evidence/expression-boundary-original-historical/inputs/0216ec88296be8edded786cb9bd59939d57f13204b277d8de74181f1a6e2de31/MAIN.ERB",
+          "sha256": "0216ec88296be8edded786cb9bd59939d57f13204b277d8de74181f1a6e2de31",
+          "bytes": 144
+        },
+        "emuera.config": {
+          "path": "evidence/expression-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "input-tape.txt": {
+          "path": "evidence/expression-boundary-original-historical/inputs/13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354/input-tape.txt",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "bytes": 3
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/expression-boundary-original-historical/COLORORDER02/native.log",
+            "sha256": "72756240cf66db1331078cdaab1465809458adb0c161018d256f32d560d7170d",
+            "bytes": 346
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "BEFORE",
+            "MAIN.ERBの3行目でエラーが発生しました:Emuera1824+v24",
+            "A=COLOR_FROMRGB(1,256,ZZ_VALUE())",
+            "エラー内容：第２引数が0から255の範囲外です",
+            "現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）",
+            "関数呼び出しスタック："
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/expression-boundary-original-historical/COLORORDER02/stdout.bin",
+            "sha256": "d4e46ea4d8c7e34b07a05b0f0a4079fb4fc32e38376d78005ed49c8a1937adc2",
+            "bytes": 36
+          },
+          "encoding": "cp932",
+          "lines": [
+            "BEFORE",
+            "VALUE_EVAL"
+          ],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/expression-boundary-original-historical/COLORORDER02/stderr.bin",
+            "sha256": "a72ecc1989173edc1cb7bcce4a5ac3ffe0fe13364f2d89471685503262e00c00",
+            "bytes": 93
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/MAIN.ERB:3: E_ARGUMENT: RGB component outside 0..255",
+            "  at @SYSTEM_TITLE ERB/MAIN.ERB:3"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": {
+        "native": "Original Native log verified against the frozen register and run record.",
+        "public": "Original PyEmuera 3.0.0 streams verified against the frozen register."
+      },
+      "scope": "With component 2 set to 256, only PyEmuera 3.0.0 emits the third-argument side-effect marker.",
+      "preview": "本家保存ログ / Archived Native log\nBEFORE\nMAIN.ERBの3行目でエラーが発生しました:Emuera1824+v24\nA=COLOR_FROMRGB(1,256,ZZ_VALUE())\nエラー内容：第２引数が0から255の範囲外です\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n公開版標準出力 / Release stdout\nBEFORE\nVALUE_EVAL\n\n公開版標準エラー / Release stderr\nERB/MAIN.ERB:3: E_ARGUMENT: RGB component outside 0..255\n  at @SYSTEM_TITLE ERB/MAIN.ERB:3\n\n公開版終了コード / Release exit code: 1"
+    },
+    "GETSPCHARAEMPTY01": {
+      "source": "evidence/expression-boundary-original-historical/index.json",
+      "source_pointer": "/cases/GETSPCHARAEMPTY01",
+      "survey_pointer": "/main_scenarios/196",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "ERB/MAIN.ERB": {
+          "path": "evidence/expression-boundary-original-historical/inputs/986a7f47fabdac8cffb698e1783cb02ad9a6dd3b5076ccc69b79b045723ecced/MAIN.ERB",
+          "sha256": "986a7f47fabdac8cffb698e1783cb02ad9a6dd3b5076ccc69b79b045723ecced",
+          "bytes": 94
+        },
+        "emuera.config": {
+          "path": "evidence/expression-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "input-tape.txt": {
+          "path": "evidence/expression-boundary-original-historical/inputs/5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9/input-tape.txt",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "bytes": 1
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/expression-boundary-original-historical/GETSPCHARAEMPTY01/native.log",
+            "sha256": "67052069b59ba1077ac1a1f6fb72d7aa9e4f5d09c148d6381ea9300e44c50d4a",
+            "bytes": 404
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "MAIN.ERBの2行目でエラーが発生しました:Emuera1824+v24",
+            "PRINTFORML RESULT={GETSPCHARA(0)}",
+            "エラー内容：SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)",
+            "現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）",
+            "関数呼び出しスタック："
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "stdout.bin": {
+          "asset": {
+            "path": "evidence/expression-boundary-original-historical/GETSPCHARAEMPTY01/stdout.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "bytes": 16
+          },
+          "encoding": "cp932",
+          "lines": [],
+          "label": "公開版標準出力 / Release stdout"
+        },
+        "stderr.bin": {
+          "asset": {
+            "path": "evidence/expression-boundary-original-historical/GETSPCHARAEMPTY01/stderr.bin",
+            "sha256": "1e14d6271641ab55427b4d58319147f930808a630045d9be161c8de9a29c362b",
+            "bytes": 276
+          },
+          "encoding": "utf-8",
+          "lines": [
+            "ERB/MAIN.ERB:2: E_ARGUMENT: SP�L�����֌W�̋@�\\�͕W���ł͎g�p�ł��܂���(�݊����I�v�V�����uSP�L�������g�p����v��ON�ɂ��Ă�������)",
+            "  at @SYSTEM_TITLE ERB/MAIN.ERB:2"
+          ],
+          "label": "公開版標準エラー / Release stderr"
+        },
+        "replay-stderr-cp932.bin": {
+          "asset": {
+            "path": "evidence/expression-boundary-original-historical/GETSPCHARAEMPTY01/replay-stderr-cp932.bin",
+            "sha256": "9829f87eec6663ac67b911989d68c16370507e43df02714df444583da4ff2514",
+            "bytes": 165
+          },
+          "encoding": "cp932",
+          "lines": [
+            "ERB/MAIN.ERB:2: E_ARGUMENT: SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)",
+            "  at @SYSTEM_TITLE ERB/MAIN.ERB:2"
+          ],
+          "label": "再実行の標準エラー / Replay stderr"
+        }
+      },
+      "released_exit_code": 1,
+      "origin": {
+        "native": "Original Native log verified against the frozen register and run record.",
+        "public": "The supplemental pinned replay reproduces the archived stderr after UTF-8 replacement decoding and re-encoding. The CP932 replay matches the Native diagnostic message. The frozen scenario verdict describes the original captured surfaces."
+      },
+      "scope": "SP disabled and empty roster. Both engines stop on line 2. Message comparison uses the CP932 replay.",
+      "preview": "本家保存ログ / Archived Native log\nMAIN.ERBの2行目でエラーが発生しました:Emuera1824+v24\nPRINTFORML RESULT={GETSPCHARA(0)}\nエラー内容：SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\n関数呼び出しスタック：\n\n公開版標準エラー / Release stderr\nERB/MAIN.ERB:2: E_ARGUMENT: SP�L�����֌W�̋@�\\�͕W���ł͎g�p�ł��܂���(�݊����I�v�V�����uSP�L�������g�p����v��ON�ɂ��Ă�������)\n  at @SYSTEM_TITLE ERB/MAIN.ERB:2\n\n公開版終了コード / Release exit code: 1"
+    },
+    "STRFINDU_EMPTY_END01": {
+      "source": "evidence/expression-boundary-original-historical/index.json",
+      "source_pointer": "/cases/STRFINDU_EMPTY_END01",
+      "survey_pointer": "/main_scenarios/268",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "ERB/STRFINDU01.ERB": {
+          "path": "evidence/expression-boundary-original-historical/inputs/6c9687acfc388696710c7904bdb0799ed611ae60d3563a2c222074ba2fa3a6e1/STRFINDU01.ERB",
+          "sha256": "6c9687acfc388696710c7904bdb0799ed611ae60d3563a2c222074ba2fa3a6e1",
+          "bytes": 88
+        },
+        "emuera.config": {
+          "path": "evidence/expression-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164
+        },
+        "input-tape.txt": {
+          "path": "evidence/expression-boundary-original-historical/inputs/9e4c59bb9e5ca6ca840eb57555c3f45692474ff6c1379d3579eec60e18667cbe/input-tape.txt",
+          "sha256": "9e4c59bb9e5ca6ca840eb57555c3f45692474ff6c1379d3579eec60e18667cbe",
+          "bytes": 4
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "asset": {
+            "path": "evidence/expression-boundary-original-historical/STRFINDU_EMPTY_END01/native.log",
+            "sha256": "92bf83bdec3615c91594bbedd5649becea1dec8ed1b2c8c3c0c2637e10d21c71",
+            "bytes": 68
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "RESULT=-1",
+            "DONE"
+          ],
+          "label": "本家保存ログ / Archived Native log"
+        },
+        "engine-saved.log": {
+          "asset": {
+            "path": "evidence/expression-boundary-original-historical/STRFINDU_EMPTY_END01/engine-saved.log",
+            "sha256": "5bc176732806c86ff738a0cb712f6b45505434063510f8a3f1075333606c4f9e",
+            "bytes": 66
+          },
+          "encoding": "utf-16",
+          "lines": [
+            "RESULT=3",
+            "DONE"
+          ],
+          "label": "公開版の保存ログ / Saved release engine log"
+        }
+      },
+      "released_exit_code": null,
+      "origin": {
+        "native": "Two original Native OUTPUTLOG files are byte identical.",
+        "public": "Pinned 3.0.0 replay OUTPUTLOG is byte identical to the original frozen output."
+      },
+      "scope": "Saved OUTPUTLOG window ends before the INPUT; process exit is outside its scope.",
+      "preview": "本家保存ログ / Archived Native log\nRESULT=-1\nDONE\n\n公開版の保存ログ / Saved release engine log\nRESULT=3\nDONE"
+    }
+  },
+  "sources": {
+    "evidence/aggregate-find-original-historical/index.json": {
+      "path": "evidence/aggregate-find-original-historical/index.json",
+      "sha256": "97685f0989aa58f36f98cfa9daa45b26fec6dd3d86f114a14a5a0be71365b827",
+      "bytes": 21001
+    },
+    "evidence/active-real-original-historical/index.json": {
+      "path": "evidence/active-real-original-historical/index.json",
+      "sha256": "6e51655ff3e682eebefc2645c01000405a7ad022d1e8661ca4ec14615932572d",
+      "bytes": 21923
+    },
+    "evidence/expression-boundary-original-historical/index.json": {
+      "path": "evidence/expression-boundary-original-historical/index.json",
+      "sha256": "51199cdf16be9fe5347e2baee0725d70d64ef7a991971a0e1c2072b108173733",
+      "bytes": 11729
+    }
+  },
+  "engine_sha256": {
+    "native": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "released": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+  }
+}

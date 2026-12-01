@@ -1,0 +1,100 @@
+{
+  "case_id": "GRAPHICS232_gsave-expression-positive",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "unverified",
+    "observations": [
+      {
+        "source_pointer": "/followup/graphics232-exact-01/GRAPHICS232_gsave-expression-positive",
+        "value": {
+          "scope_ja": "本家の再実行ではGSAVEが成功し、PNGを保存。両PyEmuera CLIは先行するGCREATEFROMFILEで停止。",
+          "scope_en": "On the Native rerun, GSAVE succeeded and saved a PNG. Both PyEmuera CLI builds stopped at the earlier GCREATEFROMFILE.",
+          "receipt_sha256": "77f81956bef2d8f8bbcc57e44b4ec20c5ee77737e762993da36aa082066250fc",
+          "observation": {
+            "run_id": "graphics232-exact-01",
+            "pins": {
+              "survey": "edf9e06cbfb8f21ecce2a2876fcc8c7fedf8ee5f91d5e0d53c5ecd9df7a042a6",
+              "baseline": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+              "candidate": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+              "native": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964"
+            },
+            "inputs": {
+              "ERB/SEARCHBOUND01.ERB": "0a9681797f232d6bc1b30c9eae1da040249b7506ccda1ec42a881b166a4347b9",
+              "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "resources/PIX232.BMP": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210"
+            },
+            "native_markers": [
+              "OBS_SAVE",
+              "RET=1",
+              "R=701",
+              "RS=sentinel232",
+              "EVAL=12",
+              "EXISTS=1",
+              "W=4",
+              "H=3",
+              "P00=4281640448",
+              "P32=4283891853",
+              "END_SAVE",
+              "OBS_NEGATIVE_SLOT",
+              "RET=0",
+              "R=701",
+              "RS=sentinel232",
+              "EVAL=12",
+              "EXISTS=1",
+              "W=4",
+              "H=3",
+              "P00=4281640448",
+              "P32=4283891853",
+              "END_NEGATIVE_SLOT",
+              "OBS_OVER_SLOT",
+              "RET=0",
+              "R=701",
+              "RS=sentinel232",
+              "EVAL=12",
+              "EXISTS=1",
+              "W=4",
+              "H=3",
+              "P00=4281640448",
+              "P32=4283891853",
+              "END_OVER_SLOT",
+              "DONE232"
+            ],
+            "native": {
+              "desktop_created": true,
+              "process_created": true,
+              "input_sent": false,
+              "outcome": "forced_termination",
+              "exit_code": null,
+              "desktop_closed": true,
+              "created": {
+                "emuera.log": {
+                  "sha256": "77227d7a13292fd1a07eb16a6c9cab0d04a1585e82ce1294000739d3f57e5163",
+                  "size": 1590
+                },
+                "img0232.png": {
+                  "sha256": "e472b24e3b0c7f488f86a8d2a5b28a23c9687fde82303f8933e7fd7e1f8e49ef",
+                  "size": 166
+                }
+              },
+              "raw_matches_original": true,
+              "done_marker": true
+            },
+            "cli_stop": {
+              "baseline": [
+                "ERB/SEARCHBOUND01.ERB:8: E_FUNCTION: Unknown function @GCREATEFROMFILE"
+              ],
+              "candidate": [
+                "ERB/SEARCHBOUND01.ERB:8: E_UNSUPPORTED: GCREATEFROMFILE requires the Emuera graphics host"
+              ]
+            },
+            "cli_exits": {
+              "baseline": 1,
+              "candidate": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

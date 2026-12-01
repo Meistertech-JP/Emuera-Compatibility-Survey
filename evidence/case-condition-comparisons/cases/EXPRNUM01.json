@@ -1,0 +1,103 @@
+{
+  "case_id": "EXPRNUM01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "85ffe4975759e5d39b53303aa3f912b6a7b69464b06e3d6e6246681898bda565"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "ERB/EXPRNUM01.ERB": {
+        "file": "EXPRNUM01/inputs/1/ERB/EXPRNUM01.ERB",
+        "sha256": "a9c49dca7b7da9c9595c84a497c117b633512f3d01c09bfa9668484b0e8ce361",
+        "role": "historical_fixture",
+        "archive_member": "evidence/expr-isnumeric-20261112-01/runs/isolated-native-1529ab6e52114a1fb47df7107c385b74/ERB/EXPRNUM01.ERB",
+        "path": "evidence/legacy-visual-archived-observations/EXPRNUM01/inputs/1/ERB/EXPRNUM01.ERB"
+      },
+      "emuera.config": {
+        "file": "EXPRNUM01/inputs/1/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "historical_config",
+        "archive_member": "evidence/expr-isnumeric-20261112-01/runs/isolated-native-1529ab6e52114a1fb47df7107c385b74/emuera.config",
+        "path": "evidence/legacy-visual-archived-observations/EXPRNUM01/inputs/1/emuera.config"
+      }
+    },
+    "archived_outputs": {
+      "native": [
+        {
+          "file": "EXPRNUM01/display-01.bmp",
+          "sha256": "09a28b552fd3e71c1a1d898285f01cadad104b17a8ce0716231168d0dbf07fcd",
+          "role": "historical Native output crop",
+          "archive_member": "evidence/expr-isnumeric-20261112-01/screenshots/native-fresh-EXPRNUM01-30d3cfdd-display.bmp",
+          "path": "evidence/legacy-visual-archived-observations/EXPRNUM01/display-01.bmp"
+        }
+      ],
+      "public_stdout": {
+        "file": "EXPRNUM01/stdout-01.txt",
+        "sha256": "6c9fb5ae4eb1df4b47228a795a5bab4d0999e48b3cbb9ccb69aaaba84d5a3437",
+        "role": "historical_cli_output",
+        "archive_member": "evidence/expr-isnumeric-20261112-01/py.stdout.bin",
+        "path": "evidence/legacy-visual-archived-observations/EXPRNUM01/stdout-01.txt"
+      }
+    },
+    "native_markers": [
+      "ISNUMERIC(\"123\")=1",
+      "ISNUMERIC(\"-1.25\")=1",
+      "ISNUMERIC(\"12X\")=0",
+      "DONE"
+    ],
+    "native_observation_source": "Visible markers previously transcribed in the pinned archived crop index.",
+    "original_comparison_scope": "Successful Native run isolated-native-1529ab6e52114a1fb47df7107c385b74 crop shows return values 1,1,0 and DONE; Py stdout shows the same values and DONE. Historical failed/literal-output attempts are retained and separated in the classification correction. Native remained at INPUT wait; natural exit is unobserved.",
+    "limitations": "Three string inputs only. Empty, exponent, length boundaries, fullwidth input, invalid arguments, diagnostics/error location, and alternate culture remain untested. This is not byte-exact GUI/terminal output equivalence; Native natural termination and post-input behavior are unobserved.",
+    "native_natural_exit_observed": false,
+    "options": [
+      ".",
+      "--no-wait"
+    ],
+    "stdin_hex": "300a",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "archived_stdout_byte_equal": false,
+        "selected_native_markers_in_order": true,
+        "forbidden_marker_absent": null,
+        "cli_continued_after_lf": null,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/58d17b1c5f7fe4037f818ad88c7de03da0df1d9853e3ab56e1188e4a7a31bb4f.bin",
+            "sha256": "58d17b1c5f7fe4037f818ad88c7de03da0df1d9853e3ab56e1188e4a7a31bb4f",
+            "size": 89
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "archived_stdout_byte_equal": false,
+        "selected_native_markers_in_order": true,
+        "forbidden_marker_absent": null,
+        "cli_continued_after_lf": null,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/58d17b1c5f7fe4037f818ad88c7de03da0df1d9853e3ab56e1188e4a7a31bb4f.bin",
+            "sha256": "58d17b1c5f7fe4037f818ad88c7de03da0df1d9853e3ab56e1188e4a7a31bb4f",
+            "size": 89
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      }
+    }
+  }
+}

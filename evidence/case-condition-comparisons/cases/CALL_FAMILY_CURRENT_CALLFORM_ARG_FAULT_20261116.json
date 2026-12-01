@@ -1,0 +1,163 @@
+{
+  "case_id": "CALL_FAMILY_CURRENT_CALLFORM_ARG_FAULT_20261116",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "comparison_source_survey_sha256": "39bf5e0e6139328d85086ad216af8575119a40fd5ea76521a0eefcf72302c949"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "scope": "Selected own body/lookup/default/evaluation/return/stop markers; literal diagnostic wrapper equality excluded, actual JUMP wrapper-stack omission retained.",
+    "comparison_normalization": "Remove blank lines and OUTPUTLOG notices from selected pre-error markers.",
+    "original_limitations": "Known JUMP wrapper-stack omission retained. Error state after failure unobserved; raw channels and exact actual argv preserved, Native wrapper0 is not natural exit.",
+    "native_natural_exit_observed": false,
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "ARG A=2 B=21",
+      "REVIEW.ERBの9行目でエラーが発生しました:Emuera1824+v24",
+      "CALLFORM %RNAME()%,RARG(),1/(E-E)",
+      "エラー内容：0による除算が行なわれました",
+      "現在の関数：@SYSTEM_TITLE（REVIEW.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_stop_line": 9,
+    "native_diagnostic": "0による除算が行なわれました",
+    "archived_inputs": {
+      "ERB/REVIEW.ERB": {
+        "file": "callform_arg_fault/ERB/REVIEW.ERB",
+        "sha256": "ae058cb2a9e2bfeefc8af7f68b8636ad69af2c84127bb6ab4ad3df218e08ce33",
+        "role": "historical_fixture",
+        "archive_member": "evidence/callform-arg-fault-comparison-20261116/CALLFORM_ARG_FAULT/native-01/ERB/REVIEW.ERB",
+        "path": "evidence/method-call-archived-observations/callform_arg_fault/ERB/REVIEW.ERB",
+        "size": 398
+      },
+      "emuera.config": {
+        "file": "callform_arg_fault/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "historical_config",
+        "archive_member": "evidence/callform-arg-fault-comparison-20261116/CALLFORM_ARG_FAULT/native-01/emuera.config",
+        "path": "evidence/method-call-archived-observations/callform_arg_fault/emuera.config",
+        "size": 2164
+      }
+    },
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "file": "callform_arg_fault/native-01.log",
+          "sha256": "776ef5ca72393c53b5cc19cd6d444d9a28a7f6f3b9f88bd9c3f074dff856a462",
+          "role": "native_saved_log",
+          "archive_member": "evidence/callform-arg-fault-comparison-20261116/CALLFORM_ARG_FAULT/native-01/emuera.log",
+          "path": "evidence/method-call-archived-observations/callform_arg_fault/native-01.log",
+          "size": 440
+        },
+        {
+          "file": "callform_arg_fault/native-02.log",
+          "sha256": "776ef5ca72393c53b5cc19cd6d444d9a28a7f6f3b9f88bd9c3f074dff856a462",
+          "role": "native_saved_log",
+          "archive_member": "evidence/callform-arg-fault-comparison-20261116/CALLFORM_ARG_FAULT/native-02/emuera.log",
+          "path": "evidence/method-call-archived-observations/callform_arg_fault/native-02.log",
+          "size": 440
+        }
+      ],
+      "PyEmuera": [
+        {
+          "file": "callform_arg_fault/stdout.bin",
+          "sha256": "5522f60371b658b1f8002b95a0e3c780c85c5461805d1901a55808afbe1e67b4",
+          "role": "historical_cli_output",
+          "archive_member": "evidence/callform-arg-fault-comparison-20261116/CALLFORM_ARG_FAULT/public-01/stdout.bin",
+          "path": "evidence/method-call-archived-observations/callform_arg_fault/stdout.bin",
+          "size": 96
+        },
+        {
+          "file": "callform_arg_fault/stderr.bin",
+          "sha256": "2d65d9478512d08d55134160f96b2d21a9d345bce23b76990018da40a1efced6",
+          "role": "historical_cli_diagnostic",
+          "archive_member": "evidence/callform-arg-fault-comparison-20261116/CALLFORM_ARG_FAULT/public-01/stderr.bin",
+          "path": "evidence/method-call-archived-observations/callform_arg_fault/stderr.bin",
+          "size": 203
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE",
+          "ARG A=2 B=21"
+        ],
+        "native_fault_line_message_match": true,
+        "historical_cli_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "diagnostics": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/REVIEW.ERB:9: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/REVIEW.ERB:9"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5522f60371b658b1f8002b95a0e3c780c85c5461805d1901a55808afbe1e67b4.bin",
+            "sha256": "5522f60371b658b1f8002b95a0e3c780c85c5461805d1901a55808afbe1e67b4",
+            "size": 96
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2d65d9478512d08d55134160f96b2d21a9d345bce23b76990018da40a1efced6.bin",
+            "sha256": "2d65d9478512d08d55134160f96b2d21a9d345bce23b76990018da40a1efced6",
+            "size": 203
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9.bin",
+            "sha256": "17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9",
+            "size": 50
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE",
+          "ARG A=2 B=21"
+        ],
+        "native_fault_line_message_match": true,
+        "historical_cli_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "diagnostics": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/REVIEW.ERB:9: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/REVIEW.ERB:9"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5522f60371b658b1f8002b95a0e3c780c85c5461805d1901a55808afbe1e67b4.bin",
+            "sha256": "5522f60371b658b1f8002b95a0e3c780c85c5461805d1901a55808afbe1e67b4",
+            "size": 96
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2d65d9478512d08d55134160f96b2d21a9d345bce23b76990018da40a1efced6.bin",
+            "sha256": "2d65d9478512d08d55134160f96b2d21a9d345bce23b76990018da40a1efced6",
+            "size": 203
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9.bin",
+            "sha256": "17557e17f03d6bdd3325d51e67691728668dd5bf150568d0eb4de1e06e912fc9",
+            "size": 50
+          }
+        }
+      }
+    }
+  }
+}

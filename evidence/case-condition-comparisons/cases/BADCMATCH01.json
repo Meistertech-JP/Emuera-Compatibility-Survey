@@ -1,0 +1,115 @@
+{
+  "case_id": "BADCMATCH01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "fixture_index": "evidence/pilot-match-errors-historical/index.json",
+    "inputs": [
+      {
+        "path": "evidence/pilot-match-errors-historical/BADCMATCH01/ERB/BADCMATCH01.ERB",
+        "sha256": "83200f39551d6cc50a73bd0c2d6320db7dabd88707038ea5a8dc1dba5b8ea8bd",
+        "size": 146,
+        "role": "exact input shared by both engines",
+        "destination": "ERB/BADCMATCH01.ERB"
+      },
+      {
+        "path": "evidence/pilot-match-errors-historical/BADCMATCH01/native/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "historical Native configuration",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/pilot-match-errors-historical/BADCMATCH01/native.log",
+          "sha256": "3eda79a1ec2cc7e08f1a80a57448d5f3fda5940c672fb0ee26c7466e1492df55",
+          "size": 392,
+          "role": "historical Emuera log"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/pilot-match-errors-historical/BADCMATCH01/stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "size": 24,
+          "role": "historical PyEmuera stdout"
+        },
+        {
+          "path": "evidence/pilot-match-errors-historical/BADCMATCH01/stderr.bin",
+          "sha256": "98db3fd5ce67a5316e29a31d0ca0ac263478dac5cf522e6dbe66a43d7333c25f",
+          "size": 101,
+          "role": "historical PyEmuera stderr"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T20:44:14.129174+00:00",
+        "finished_utc": "2026-11-28T20:44:14.525424+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "size": 24
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/98db3fd5ce67a5316e29a31d0ca0ac263478dac5cf522e6dbe66a43d7333c25f.bin",
+            "sha256": "98db3fd5ce67a5316e29a31d0ca0ac263478dac5cf522e6dbe66a43d7333c25f",
+            "size": 101
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T20:44:14.525424+00:00",
+        "finished_utc": "2026-11-28T20:44:14.971706+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "size": 24
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/769a5136e09886d6923d11af17cf04a288213c4262816e9436d91b76d6058442.bin",
+            "sha256": "769a5136e09886d6923d11af17cf04a288213c4262816e9436d91b76d6058442",
+            "size": 138
+          }
+        }
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "stop_line": 8,
+        "diagnostic": "ERB/BADCMATCH01.ERB:8: E_INDEX: CMATCH: invalid range 0:3",
+        "scope": "The original run receipt links both sides to the exact script and data. Native configuration is retained separately. Scope is saved log bytes or stop markers."
+      },
+      "candidate": {
+        "selected": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "stop_line": 8,
+        "diagnostic": "ERB/BADCMATCH01.ERB:8: E_INDEX: CMATCH関数の範囲指定がキャラクタ配列の範囲を超えています(0～3)",
+        "scope": "The original run receipt links both sides to the exact script and data. Native configuration is retained separately. Scope is saved log bytes or stop markers."
+      }
+    }
+  }
+}

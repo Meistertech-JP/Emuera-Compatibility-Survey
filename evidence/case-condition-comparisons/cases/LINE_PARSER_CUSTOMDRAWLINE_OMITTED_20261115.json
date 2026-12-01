@@ -1,0 +1,154 @@
+{
+  "case_id": "LINE_PARSER_CUSTOMDRAWLINE_OMITTED_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "5e40d8edef896355f6a10056c16f40a36c3f5f658061077b4ecaf3833b75a95a"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "scope": "Compare the reached pre-fault state and the diagnostics at line 7. Native GUI natural exit and post-fault state are outside this scope.",
+    "native_lines": [
+      "Now Loading...",
+      "LDG_CUSTOMDRAWLINE_BEFORE",
+      "LDG_CUSTOMDRAWLINE_BEFORE_STATE RESULT=701 RESULTS=[sentinel]",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "SEARCHBOUND01.ERBの7行目でエラーが発生しました:Emuera1824+v24",
+      "CUSTOMDRAWLINE",
+      "エラー内容：引数が設定されていません",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_CUSTOMDRAWLINE_OMITTED_20261115/SEARCHBOUND01.ERB",
+        "sha256": "0af6cca4a4236f8453018105bfa7c2e6092c420fbf5cb8c10c1bd66d06a09a69",
+        "role": "original_fixture",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/customdrawline-missing/native-01/ERB/SEARCHBOUND01.ERB",
+        "size": 324
+      },
+      "emuera.config": {
+        "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_CUSTOMDRAWLINE_OMITTED_20261115/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "original_settings",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/customdrawline-missing/native-01/emuera.config",
+        "size": 2164
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_CUSTOMDRAWLINE_OMITTED_20261115/native.log",
+        "sha256": "145e5af4f19794ad1b87e2adf997589cbbe09c86bdb2a8814ecd477e3ae5f00d",
+        "role": "historical_emuera_log",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/customdrawline-missing/native-01/emuera.log",
+        "size": 562
+      },
+      "stdout.bin": {
+        "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_CUSTOMDRAWLINE_OMITTED_20261115/public.stdout.bin",
+        "sha256": "a109fe4964e69f02c58e4c6177a4102be428dc03e79daf4b1dd60f7f96224029",
+        "role": "historical_pyemuera_stdout",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/customdrawline-missing/public-01/verified.stdout.bin",
+        "size": 164
+      },
+      "stderr.bin": {
+        "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_CUSTOMDRAWLINE_OMITTED_20261115/public.stderr.bin",
+        "sha256": "aa5b683a86c4a354a2750a4a3f283bca161fd23a32169a2cea14ec39bd6c7c09",
+        "role": "historical_pyemuera_stderr",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/customdrawline-missing/public-01/verified.stderr.bin",
+        "size": 227
+      }
+    },
+    "source_index": {
+      "path": "evidence/rend-draw-originals-20261115/case-index.json",
+      "sha256": "b1bac381a59b24180de8e8c4914d64ca2645b9dd54c01a093f94f923332f3c60",
+      "size": 7890
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_matches_native": false,
+        "selected_markers": [
+          "LDG_CUSTOMDRAWLINE_BEFORE",
+          "LDG_CUSTOMDRAWLINE_BEFORE_STATE RESULT=701 RESULTS=[sentinel]"
+        ],
+        "stdout_lines": [
+          "Now Loading...",
+          "LDG_CUSTOMDRAWLINE_BEFORE",
+          "LDG_CUSTOMDRAWLINE_BEFORE_STATE RESULT=701 RESULTS=[sentinel]",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr_lines": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/SEARCHBOUND01.ERB:7: E_ARGUMENT: GETLINESTR関数の引数が空文字列です",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/a109fe4964e69f02c58e4c6177a4102be428dc03e79daf4b1dd60f7f96224029.bin",
+            "sha256": "a109fe4964e69f02c58e4c6177a4102be428dc03e79daf4b1dd60f7f96224029",
+            "size": 164
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/aa5b683a86c4a354a2750a4a3f283bca161fd23a32169a2cea14ec39bd6c7c09.bin",
+            "sha256": "aa5b683a86c4a354a2750a4a3f283bca161fd23a32169a2cea14ec39bd6c7c09",
+            "size": 227
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/a24fe99fc977036418d2cfaa0cb6bb7385c3da1b41a2a3151cb3017fd4bd9e13.bin",
+            "sha256": "a24fe99fc977036418d2cfaa0cb6bb7385c3da1b41a2a3151cb3017fd4bd9e13",
+            "size": 214
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_matches_native": true,
+        "selected_markers": [
+          "LDG_CUSTOMDRAWLINE_BEFORE",
+          "LDG_CUSTOMDRAWLINE_BEFORE_STATE RESULT=701 RESULTS=[sentinel]"
+        ],
+        "stdout_lines": [
+          "Now Loading...",
+          "LDG_CUSTOMDRAWLINE_BEFORE",
+          "LDG_CUSTOMDRAWLINE_BEFORE_STATE RESULT=701 RESULTS=[sentinel]",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr_lines": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/SEARCHBOUND01.ERB:7: E_ARGUMENT: 引数が設定されていません",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/a109fe4964e69f02c58e4c6177a4102be428dc03e79daf4b1dd60f7f96224029.bin",
+            "sha256": "a109fe4964e69f02c58e4c6177a4102be428dc03e79daf4b1dd60f7f96224029",
+            "size": 164
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/da943814b74800e81a3c0f2bd8b1f54cc9b382c95d534d51267f604c40b6a6de.bin",
+            "sha256": "da943814b74800e81a3c0f2bd8b1f54cc9b382c95d534d51267f604c40b6a6de",
+            "size": 217
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/a24fe99fc977036418d2cfaa0cb6bb7385c3da1b41a2a3151cb3017fd4bd9e13.bin",
+            "sha256": "a24fe99fc977036418d2cfaa0cb6bb7385c3da1b41a2a3151cb3017fd4bd9e13",
+            "size": 214
+          }
+        }
+      }
+    }
+  }
+}

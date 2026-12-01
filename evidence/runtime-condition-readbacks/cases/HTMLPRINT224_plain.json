@@ -1,0 +1,136 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "HTMLPRINT224_plain": {
+      "historical_verdict": "matched_scoped",
+      "inputs": [
+        {
+          "file": "HTMLPRINT224_plain/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "bde5634d316e50750b04af7e6a65e04dec636cfd0d8952fde259b503746db6e9",
+          "role": "original exact historical input"
+        },
+        {
+          "file": "HTMLPRINT224_plain/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original exact historical input"
+        }
+      ],
+      "archived_outputs": {
+        "Emuera": [
+          {
+            "file": "HTMLPRINT224_plain/native-01/emuera.log",
+            "sha256": "6cb7f1c11ebf9049043edb23175c4be67c92fd11bdf2b7d80bb0f62f4ef51b54",
+            "role": "original Native OUTPUTLOG"
+          },
+          {
+            "file": "HTMLPRINT224_plain/native-02/emuera.log",
+            "sha256": "6cb7f1c11ebf9049043edb23175c4be67c92fd11bdf2b7d80bb0f62f4ef51b54",
+            "role": "original Native OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "HTMLPRINT224_plain/public/.pyemuera/logs/emuera.log",
+            "sha256": "ed947b75fe17aceef9b54b780f7dcb86f624d4d72758fec4d933d80d331abb27",
+            "role": "original PyEmuera OUTPUTLOG"
+          }
+        ]
+      },
+      "archived_runs": {
+        "native-01": {
+          "receipt_sha256": "7e44165159d7f1aa3180d947f66ad9b7eccfc1d52086d404ca23862f1b61510d",
+          "natural_exit_observed": false
+        },
+        "native-02": {
+          "receipt_sha256": "3ef900ecb80f478fbe39537263feae3ab61ded64edc006d8ec30947b0cc77575",
+          "natural_exit_observed": false
+        },
+        "public": {
+          "receipt_sha256": "9690325318574e0a1437c8508e77a979a0a8b3cf5d57f6a764a9f505c5c5f6ff",
+          "exit": 0
+        }
+      },
+      "historical_scope": "valid short HTML_PRINT and expression readback; axes={'raw_export_bytes_equal': False, 'layout_physical_rows_equal': False, 'payload_physical_rows_equal': True, 'selected_markup_and_plain_fields_equal': True, 'state_eval_lines_equal': True, 'error': 'none observed through DONE', 'GUI': 'not observed; no screenshot/input; no rendering/interaction claim'}; selected Native/public fields={'native': {'HTML': \"<p align='left'><nobr>PLAIN224 &amp; &lt; &gt; &quot; &apos; A B</nobr></p>\", 'ZERO': \"<p align='left'><nobr>PLAIN224 &amp; &lt; &gt; &quot; &apos; A B</nobr></p>\", 'INPUT_PLAIN': 'PLAIN224 & < > \" \\' A B', 'READBACK_PLAIN': 'PLAIN224 & < > \" \\' A B'}, 'public': {'HTML': \"<p align='left'><nobr>PLAIN224 &amp; &lt; &gt; &quot; &apos; A B</nobr></p>\", 'ZERO': \"<p align='left'><nobr>PLAIN224 &amp; &lt; &gt; &quot; &apos; A B</nobr></p>\", 'INPUT_PLAIN': 'PLAIN224 & < > \" \\' A B', 'READBACK_PLAIN': 'PLAIN224 & < > \" \\' A B'}}",
+      "observations": {
+        "public": {
+          "returncode": 0,
+          "started_utc": "2026-11-28T19:29:32.644853+00:00",
+          "finished_utc": "2026-11-28T19:29:33.060976+00:00",
+          "observations": {
+            "fields": {
+              "HTML": "<p align='left'><nobr>PLAIN224 &amp; &lt; &gt; &quot; &apos; A B</nobr></p>",
+              "ZERO": "<p align='left'><nobr>PLAIN224 &amp; &lt; &gt; &quot; &apos; A B</nobr></p>",
+              "INPUT_PLAIN": "PLAIN224 & < > \" ' A B",
+              "READBACK_PLAIN": "PLAIN224 & < > \" ' A B"
+            },
+            "payload_physical_rows": [
+              "PLAIN224 & < > \" ' A B"
+            ],
+            "state_eval_lines": [
+              "OBS224 STATE R=701 A=0"
+            ]
+          },
+          "native_history_byte_match": false,
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/1d46f91be4bbbb3ef63c5ed9d784ee8757f85f2a41aaca7453137f3579c8b8b3.bin",
+              "sha256": "1d46f91be4bbbb3ef63c5ed9d784ee8757f85f2a41aaca7453137f3579c8b8b3"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+              "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/ed947b75fe17aceef9b54b780f7dcb86f624d4d72758fec4d933d80d331abb27.bin",
+              "sha256": "ed947b75fe17aceef9b54b780f7dcb86f624d4d72758fec4d933d80d331abb27"
+            }
+          }
+        },
+        "candidate": {
+          "returncode": 0,
+          "started_utc": "2026-11-28T19:29:33.061998+00:00",
+          "finished_utc": "2026-11-28T19:29:33.529160+00:00",
+          "observations": {
+            "fields": {
+              "HTML": "<p align='left'><nobr>PLAIN224 &amp; &lt; &gt; &quot; &apos; A B</nobr></p>",
+              "ZERO": "<p align='left'><nobr>PLAIN224 &amp; &lt; &gt; &quot; &apos; A B</nobr></p>",
+              "INPUT_PLAIN": "PLAIN224 & < > \" ' A B",
+              "READBACK_PLAIN": "PLAIN224 & < > \" ' A B"
+            },
+            "payload_physical_rows": [
+              "PLAIN224 & < > \" ' A B"
+            ],
+            "state_eval_lines": [
+              "OBS224 STATE R=701 A=0"
+            ]
+          },
+          "native_history_byte_match": false,
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/1d46f91be4bbbb3ef63c5ed9d784ee8757f85f2a41aaca7453137f3579c8b8b3.bin",
+              "sha256": "1d46f91be4bbbb3ef63c5ed9d784ee8757f85f2a41aaca7453137f3579c8b8b3"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+              "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/ed947b75fe17aceef9b54b780f7dcb86f624d4d72758fec4d933d80d331abb27.bin",
+              "sha256": "ed947b75fe17aceef9b54b780f7dcb86f624d4d72758fec4d933d80d331abb27"
+            }
+          }
+        }
+      },
+      "gui_interaction": "unobserved"
+    }
+  }
+}

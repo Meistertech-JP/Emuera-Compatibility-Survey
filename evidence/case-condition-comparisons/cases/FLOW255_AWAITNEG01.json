@@ -1,0 +1,113 @@
+{
+  "case_id": "FLOW255_AWAITNEG01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/flow255-original-historical/AWAITNEG01/inputs/MAIN.ERB",
+        "sha256": "4a739a8f0c1e366a25b7918d76ae2accec260e543ab832da5fd7861f5c158960",
+        "size": 54,
+        "role": "exact historical ERB/ERH/config input",
+        "destination": "ERB/MAIN.ERB"
+      },
+      {
+        "path": "evidence/flow255-original-historical/AWAITNEG01/inputs/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "exact historical ERB/ERH/config input",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/flow255-original-historical/AWAITNEG01/outputs/Emuera/native-legacy/emuera.log",
+        "sha256": "244d7726b1206781b31fccac212d2a3815d6871df19ffb7be8049efef40a316c",
+        "size": 292,
+        "role": "original Native OUTPUTLOG"
+      },
+      {
+        "path": "evidence/flow255-original-historical/AWAITNEG01/outputs/PyEmuera/verified.stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "size": 16,
+        "role": "original PyEmuera CLI stdout"
+      },
+      {
+        "path": "evidence/flow255-original-historical/AWAITNEG01/outputs/PyEmuera/verified.stderr.bin",
+        "sha256": "2c742333f04af24785e9d4a60b1b638ab12f5f6b20c35d30dcd8c08f8e48855b",
+        "size": 101,
+        "role": "original PyEmuera CLI stderr"
+      }
+    ],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Exact old AWAIT target rejection, same instruction line and absent following marker; diagnostic bytes/wording are not compared.",
+    "limitations": "Finite AWAIT/QUIT boundaries and helper skip observation only. No elapsed-time equivalence, general wait/input behavior, GUI equivalence, or broader flow compatibility claim.",
+    "native_observation_mode": "saved Native OUTPUTLOG",
+    "native_markers": [
+      "MAIN.ERBの2行目でエラーが発生しました:Emuera1824+v24"
+    ],
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:46:35.988960+00:00",
+        "finished_utc": "2026-11-28T21:46:36.400110+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2c742333f04af24785e9d4a60b1b638ab12f5f6b20c35d30dcd8c08f8e48855b.bin",
+            "sha256": "2c742333f04af24785e9d4a60b1b638ab12f5f6b20c35d30dcd8c08f8e48855b",
+            "size": 101
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/MAIN.ERB",
+          "line": "2",
+          "code": "E_ARGUMENT",
+          "body": "AWAIT命令:負の値(-1)が指定されました"
+        },
+        "observed_rows": [
+          "Now Loading..."
+        ]
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:46:36.402112+00:00",
+        "finished_utc": "2026-11-28T21:46:36.841856+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/2c742333f04af24785e9d4a60b1b638ab12f5f6b20c35d30dcd8c08f8e48855b.bin",
+            "sha256": "2c742333f04af24785e9d4a60b1b638ab12f5f6b20c35d30dcd8c08f8e48855b",
+            "size": 101
+          }
+        },
+        "diagnostic": {
+          "file": "ERB/MAIN.ERB",
+          "line": "2",
+          "code": "E_ARGUMENT",
+          "body": "AWAIT命令:負の値(-1)が指定されました"
+        },
+        "observed_rows": [
+          "Now Loading..."
+        ]
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

@@ -1,0 +1,1195 @@
+{
+  "scope": "元のエラーを残した計測用ERBで、停止前に実際に到達した箇所を観測。停止後の状態は観測範囲外。旧判定を維持。\nThe derived fixture retains the original error. Only observations before the fatal stop are compared. Historical verdicts are preserved.",
+  "base_survey_sha256": "dc8d007aea59efee7124a488f909165b573ae88226c21762efb836ba042e9d08",
+  "cases": {
+    "FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115": {
+      "family": "edge",
+      "historical_verdict": "different_scoped",
+      "scope": "値を求める関数が呼ばれる前 / Before invoking the value helper",
+      "target_line": 20,
+      "filename": "SEARCHBOUND01.ERB",
+      "original_fixture_sha256": "4d2d836e3eec8be99a64c0602e6f9a19cac01551f1ce2ba2d75c327986713f12",
+      "files": [
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/csv/CHARA10.CSV",
+          "label": "csv/CHARA10.CSV",
+          "sha256": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+          "size": 204
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/csv/CHARA20.CSV",
+          "label": "csv/CHARA20.CSV",
+          "sha256": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+          "size": 204
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/ERB/SEARCHBOUND01.ERB",
+          "label": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "fca7cd8a8b74fcda1be314a9e87d89efb1a725b6e63430ebfd3b16c441112bed",
+          "size": 1006
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "e5ccf763884ad3d6051871bc2183ab2b3ea984b642a14f7123d51c251c27c541",
+          "size": 834
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "a9a2b5ca21849a3d45ab020c8c47cf9608be5c94acd7bc6dbfd50298db98eb76",
+          "size": 110
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "976b814d4bcf111a27c31a73668ff4c5c4f320dbb662490650bd8ed8b1a51fc8",
+          "size": 278
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "24b1ec4292c6e302d7a6b8b893fed0775b0c2b690036ef910e8dcc3d888a9edf",
+          "size": 146
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "d64cda9d8c9f68c8be270d649f7131ba14abee628745fb14c95003598e6ddc01",
+          "size": 232
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 69,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 0,
+            "order": 0,
+            "slots_kept": 1,
+            "probe_value": 888
+          },
+          "flow": {
+            "helpers": [],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 69,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 0,
+            "order": 0,
+            "slots_kept": 1,
+            "probe_value": 888
+          },
+          "flow": {
+            "helpers": [],
+            "value_helper": 1,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 69,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 0,
+            "order": 0,
+            "slots_kept": 1,
+            "probe_value": 888
+          },
+          "flow": {
+            "helpers": [],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "元のエラーを残した計測用ERBで、停止前に実際に到達した箇所を観測。停止後の状態は観測範囲外。旧判定を維持。\nThe derived fixture retains the original error. Only observations before the fatal stop are compared. Historical verdicts are preserved.\n\n値を求める関数が呼ばれる前 / Before invoking the value helper\n\nEmuera1824+v24\nEDGE121 LC=1 LEN=69 EQ=1 FIND=0 POP=0 COUNT=0 ORDER=0 KEPT=1 VALUE=888\n\nPyEmuera 3.0.0\nVALUE_EVAL B=1 RESULT=777 RESULTS=[SENTINEL]\nEDGE121 LC=1 LEN=69 EQ=1 FIND=0 POP=0 COUNT=0 ORDER=0 KEPT=1 VALUE=888\n\nPyEmuera 3.1.0.dev1\nEDGE121 LC=1 LEN=69 EQ=1 FIND=0 POP=0 COUNT=0 ORDER=0 KEPT=1 VALUE=888"
+    },
+    "FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115": {
+      "family": "edge",
+      "historical_verdict": "different_scoped",
+      "scope": "値を求める関数が呼ばれる前 / Before invoking the value helper",
+      "target_line": 20,
+      "filename": "SEARCHBOUND01.ERB",
+      "original_fixture_sha256": "57b74d812fe06b655e723b9d475c658fdae1a0743198ed82d39a8d2b43031fca",
+      "files": [
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/csv/CHARA10.CSV",
+          "label": "csv/CHARA10.CSV",
+          "sha256": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+          "size": 204
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/csv/CHARA20.CSV",
+          "label": "csv/CHARA20.CSV",
+          "sha256": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+          "size": 204
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/ERB/SEARCHBOUND01.ERB",
+          "label": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "151610139370b52ef8ecf1b30ddb412c9e388060f12b571bdd9a3a67db154839",
+          "size": 1026
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "323f7316bfefbe327fa73ca7e3d31ddd77797b2c01078081f44307182d89651f",
+          "size": 850
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "bf7430636dca66135b14e67155add0717c0503d1b18503da495c2756ac01e58e",
+          "size": 114
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "ff734a7a60b00919e56b0e12a6fdad5c37af1dd1d96d9f760b8b4139691f3d85",
+          "size": 282
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "24b1ec4292c6e302d7a6b8b893fed0775b0c2b690036ef910e8dcc3d888a9edf",
+          "size": 146
+        },
+        {
+          "path": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "468b124a094cbb3bb663123e5ac441618a0e55a1f97e2206100c1b0361cb9f63",
+          "size": 236
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 73,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 0,
+            "order": 0,
+            "slots_kept": 1,
+            "probe_value": 888
+          },
+          "flow": {
+            "helpers": [],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 73,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 0,
+            "order": 0,
+            "slots_kept": 1,
+            "probe_value": 888
+          },
+          "flow": {
+            "helpers": [],
+            "value_helper": 1,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 73,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 0,
+            "order": 0,
+            "slots_kept": 1,
+            "probe_value": 888
+          },
+          "flow": {
+            "helpers": [],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "元のエラーを残した計測用ERBで、停止前に実際に到達した箇所を観測。停止後の状態は観測範囲外。旧判定を維持。\nThe derived fixture retains the original error. Only observations before the fatal stop are compared. Historical verdicts are preserved.\n\n値を求める関数が呼ばれる前 / Before invoking the value helper\n\nEmuera1824+v24\nEDGE121 LC=1 LEN=73 EQ=1 FIND=0 POP=0 COUNT=0 ORDER=0 KEPT=1 VALUE=888\n\nPyEmuera 3.0.0\nVALUE_EVAL B=1 RESULT=777 RESULTS=[SENTINEL]\nEDGE121 LC=1 LEN=73 EQ=1 FIND=0 POP=0 COUNT=0 ORDER=0 KEPT=1 VALUE=888\n\nPyEmuera 3.1.0.dev1\nEDGE121 LC=1 LEN=73 EQ=1 FIND=0 POP=0 COUNT=0 ORDER=0 KEPT=1 VALUE=888"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4": {
+      "family": "edge",
+      "historical_verdict": "different_scoped",
+      "scope": "最後に到達した引数関数の内部 / Inside the final reached argument helper",
+      "target_line": 31,
+      "filename": "MAIN.ERB",
+      "original_fixture_sha256": "f6815dd4561b86b7b782854f8581a551995ebe1567d5fa2e0e124584ab577cd6",
+      "files": [
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/csv/CHARA10.CSV",
+          "label": "csv/CHARA10.CSV",
+          "sha256": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+          "size": 34
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/csv/CHARA20.CSV",
+          "label": "csv/CHARA20.CSV",
+          "sha256": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+          "size": 40
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/ERB/MAIN.ERB",
+          "label": "ERB/MAIN.ERB",
+          "sha256": "6baa3cbf2e306e0809be88c69e72fc0fa35cdfb02b1444ec317113e704337d2f",
+          "size": 2152
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "1ac5557f974372b626b40e45941f96ff1f29e23226634da22be6421869e45d07",
+          "size": 1376
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "2e7fd511e72cd73743bf91a3111ea29bff239bd50322a9b918e5c835845f5b80",
+          "size": 202
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "27590df824dbb863273ee1ae71636b38a8ecbc0099a560c89f7e27eebd8e2e0c",
+          "size": 572
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "6d19eca958101120a7fb36511c390fde02107ecda81cd6f6c5b8b824c2226441",
+          "size": 238
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "d49709dbb964c686e117c1f6c10691a9eec9908356ab3db925e0a077ad2e2425",
+          "size": 531
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 37,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 3,
+            "order": 134,
+            "slots_kept": 1,
+            "probe_value": 3
+          },
+          "flow": {
+            "helpers": [
+              1,
+              3,
+              4
+            ],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 4,
+            "length": 38,
+            "equals": 0,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 4,
+            "order": 1234,
+            "slots_kept": 1,
+            "probe_value": 3
+          },
+          "flow": {
+            "helpers": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 37,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 3,
+            "order": 134,
+            "slots_kept": 1,
+            "probe_value": 3
+          },
+          "flow": {
+            "helpers": [
+              1,
+              3,
+              4
+            ],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "元のエラーを残した計測用ERBで、停止前に実際に到達した箇所を観測。停止後の状態は観測範囲外。旧判定を維持。\nThe derived fixture retains the original error. Only observations before the fatal stop are compared. Historical verdicts are preserved.\n\n最後に到達した引数関数の内部 / Inside the final reached argument helper\n\nEmuera1824+v24\nHELP FC_END4 STEP=1 COUNT=1 ORDER=1\nHELP FC_END4 STEP=3 COUNT=2 ORDER=13\nHELP FC_END4 STEP=4 COUNT=3 ORDER=134\nEDGE121 LC=3 LEN=37 EQ=1 FIND=0 POP=0 COUNT=3 ORDER=134 KEPT=1 VALUE=3\n\nPyEmuera 3.0.0\nHELP FC_END4 STEP=1 COUNT=1 ORDER=1\nHELP FC_END4 STEP=2 COUNT=2 ORDER=12\nHELP FC_END4 STEP=3 COUNT=3 ORDER=123\nHELP FC_END4 STEP=4 COUNT=4 ORDER=1234\nEDGE121 LC=4 LEN=38 EQ=0 FIND=0 POP=0 COUNT=4 ORDER=1234 KEPT=1 VALUE=3\n\nPyEmuera 3.1.0.dev1\nHELP FC_END4 STEP=1 COUNT=1 ORDER=1\nHELP FC_END4 STEP=3 COUNT=2 ORDER=13\nHELP FC_END4 STEP=4 COUNT=3 ORDER=134\nEDGE121 LC=3 LEN=37 EQ=1 FIND=0 POP=0 COUNT=3 ORDER=134 KEPT=1 VALUE=3"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE": {
+      "family": "edge",
+      "historical_verdict": "different_scoped",
+      "scope": "最後に到達した引数関数の内部 / Inside the final reached argument helper",
+      "target_line": 31,
+      "filename": "MAIN.ERB",
+      "original_fixture_sha256": "f579c7e31ba1472f61b5388e6dea2f126d9dd75231d4fc9165c068253da456d2",
+      "files": [
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/csv/CHARA10.CSV",
+          "label": "csv/CHARA10.CSV",
+          "sha256": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+          "size": 34
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/csv/CHARA20.CSV",
+          "label": "csv/CHARA20.CSV",
+          "sha256": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+          "size": 40
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/ERB/MAIN.ERB",
+          "label": "ERB/MAIN.ERB",
+          "sha256": "f514556c75d4521e6ff13b6286b3a52b3f86e776a24cf9330f6455158597fce7",
+          "size": 2261
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "cfbcb7a0c96e2e9b2c6c4e276e2bc15b449903a0eb8ac120f01f0fa2703597e5",
+          "size": 1474
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "1d90180060c49f5932263953c29863ddb4f5dfe6bf24b894802ead04c2219cfd",
+          "size": 203
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "0b8b587ef41a397c8725d900cfeec793e9b72274f2c95dcd8743c9d4df29b045",
+          "size": 608
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "75c4b6ef824da32c99c6256239d721ea03bda7ad41497c44da992123af0d9277",
+          "size": 239
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "7e2a42ca06cb40e362ce3592174f955271523fc7eeadfc3a35aa5e1e8214a3e1",
+          "size": 563
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 41,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 3,
+            "order": 134,
+            "slots_kept": 1,
+            "probe_value": 3
+          },
+          "flow": {
+            "helpers": [
+              1,
+              3,
+              4
+            ],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 4,
+            "length": 42,
+            "equals": 0,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 4,
+            "order": 1234,
+            "slots_kept": 1,
+            "probe_value": 3
+          },
+          "flow": {
+            "helpers": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 41,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 3,
+            "order": 134,
+            "slots_kept": 1,
+            "probe_value": 3
+          },
+          "flow": {
+            "helpers": [
+              1,
+              3,
+              4
+            ],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "元のエラーを残した計測用ERBで、停止前に実際に到達した箇所を観測。停止後の状態は観測範囲外。旧判定を維持。\nThe derived fixture retains the original error. Only observations before the fatal stop are compared. Historical verdicts are preserved.\n\n最後に到達した引数関数の内部 / Inside the final reached argument helper\n\nEmuera1824+v24\nHELP FC_NEGATIVE STEP=1 COUNT=1 ORDER=1\nHELP FC_NEGATIVE STEP=3 COUNT=2 ORDER=13\nHELP FC_NEGATIVE STEP=4 COUNT=3 ORDER=134\nEDGE121 LC=3 LEN=41 EQ=1 FIND=0 POP=0 COUNT=3 ORDER=134 KEPT=1 VALUE=3\n\nPyEmuera 3.0.0\nHELP FC_NEGATIVE STEP=1 COUNT=1 ORDER=1\nHELP FC_NEGATIVE STEP=2 COUNT=2 ORDER=12\nHELP FC_NEGATIVE STEP=3 COUNT=3 ORDER=123\nHELP FC_NEGATIVE STEP=4 COUNT=4 ORDER=1234\nEDGE121 LC=4 LEN=42 EQ=0 FIND=0 POP=0 COUNT=4 ORDER=1234 KEPT=1 VALUE=3\n\nPyEmuera 3.1.0.dev1\nHELP FC_NEGATIVE STEP=1 COUNT=1 ORDER=1\nHELP FC_NEGATIVE STEP=3 COUNT=2 ORDER=13\nHELP FC_NEGATIVE STEP=4 COUNT=3 ORDER=134\nEDGE121 LC=3 LEN=41 EQ=1 FIND=0 POP=0 COUNT=3 ORDER=134 KEPT=1 VALUE=3"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4": {
+      "family": "edge",
+      "historical_verdict": "different_scoped",
+      "scope": "最後に到達した引数関数の内部 / Inside the final reached argument helper",
+      "target_line": 31,
+      "filename": "MAIN.ERB",
+      "original_fixture_sha256": "f3b4e4e3670e561fd977978676737fc4a87d056e4f078849e2ecee417ada8c34",
+      "files": [
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/csv/CHARA10.CSV",
+          "label": "csv/CHARA10.CSV",
+          "sha256": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+          "size": 34
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/csv/CHARA20.CSV",
+          "label": "csv/CHARA20.CSV",
+          "sha256": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+          "size": 40
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/ERB/MAIN.ERB",
+          "label": "ERB/MAIN.ERB",
+          "sha256": "186a8234f880dea28e95c88c72cef34d05374ef89babe767c71168325fb010eb",
+          "size": 2156
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "877a5910ff3dff6c9ffc7821b2820bfad1caa424d9ce97370aeda65fdd7664f2",
+          "size": 1384
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "c5823a8bebb061694ce5eb0124d0348c3df396092c45ee58bafb1dfe2127908f",
+          "size": 206
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "e1b8881a7c150d565cd3f672618bc889f915e3d22d9b9fb35827dca89b309ba3",
+          "size": 572
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "6d19eca958101120a7fb36511c390fde02107ecda81cd6f6c5b8b824c2226441",
+          "size": 238
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "9ddb5ecad05d7d2dbfccc98cce7aa985c864ef48313dc64dbe0a5e0cf867eb44",
+          "size": 531
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 37,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 3,
+            "order": 134,
+            "slots_kept": 1,
+            "probe_value": 3
+          },
+          "flow": {
+            "helpers": [
+              1,
+              3,
+              4
+            ],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 4,
+            "length": 38,
+            "equals": 0,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 4,
+            "order": 1234,
+            "slots_kept": 1,
+            "probe_value": 3
+          },
+          "flow": {
+            "helpers": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 37,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 3,
+            "order": 134,
+            "slots_kept": 1,
+            "probe_value": 3
+          },
+          "flow": {
+            "helpers": [
+              1,
+              3,
+              4
+            ],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "元のエラーを残した計測用ERBで、停止前に実際に到達した箇所を観測。停止後の状態は観測範囲外。旧判定を維持。\nThe derived fixture retains the original error. Only observations before the fatal stop are compared. Historical verdicts are preserved.\n\n最後に到達した引数関数の内部 / Inside the final reached argument helper\n\nEmuera1824+v24\nHELP FL_END4 STEP=1 COUNT=1 ORDER=1\nHELP FL_END4 STEP=3 COUNT=2 ORDER=13\nHELP FL_END4 STEP=4 COUNT=3 ORDER=134\nEDGE121 LC=3 LEN=37 EQ=1 FIND=0 POP=0 COUNT=3 ORDER=134 KEPT=1 VALUE=3\n\nPyEmuera 3.0.0\nHELP FL_END4 STEP=1 COUNT=1 ORDER=1\nHELP FL_END4 STEP=2 COUNT=2 ORDER=12\nHELP FL_END4 STEP=3 COUNT=3 ORDER=123\nHELP FL_END4 STEP=4 COUNT=4 ORDER=1234\nEDGE121 LC=4 LEN=38 EQ=0 FIND=0 POP=0 COUNT=4 ORDER=1234 KEPT=1 VALUE=3\n\nPyEmuera 3.1.0.dev1\nHELP FL_END4 STEP=1 COUNT=1 ORDER=1\nHELP FL_END4 STEP=3 COUNT=2 ORDER=13\nHELP FL_END4 STEP=4 COUNT=3 ORDER=134\nEDGE121 LC=3 LEN=37 EQ=1 FIND=0 POP=0 COUNT=3 ORDER=134 KEPT=1 VALUE=3"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE": {
+      "family": "edge",
+      "historical_verdict": "different_scoped",
+      "scope": "最後に到達した引数関数の内部 / Inside the final reached argument helper",
+      "target_line": 31,
+      "filename": "MAIN.ERB",
+      "original_fixture_sha256": "f40603a94398ad50e4402ae6c6aaa52d9e784fd1c804862d469258397eee9b2f",
+      "files": [
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/csv/CHARA10.CSV",
+          "label": "csv/CHARA10.CSV",
+          "sha256": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+          "size": 34
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/csv/CHARA20.CSV",
+          "label": "csv/CHARA20.CSV",
+          "sha256": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+          "size": 40
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/ERB/MAIN.ERB",
+          "label": "ERB/MAIN.ERB",
+          "sha256": "413e4920e07d85b90d338106f77307e55a4acda173828653ab04ca1c28a0a793",
+          "size": 2265
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "4e9a5f61838cd0a88f1e9459beff0179f569097c22c1e4e3259e517e35087739",
+          "size": 1482
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "9dd767c1d57e107ea8ca8fc644a9f3f1190ab72c8bb9331196e720b8e19f4893",
+          "size": 207
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "a35665489f6e671fd6d7db9cf0600fdc05b11607bbb156fa7ab8b459dc0262f8",
+          "size": 608
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "75c4b6ef824da32c99c6256239d721ea03bda7ad41497c44da992123af0d9277",
+          "size": 239
+        },
+        {
+          "path": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "40b3c715f4a9e4bafd8e132ddca8f250e3c83e6f90fa09181f00d9a17e2cbbbd",
+          "size": 563
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 41,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 3,
+            "order": 134,
+            "slots_kept": 1,
+            "probe_value": 3
+          },
+          "flow": {
+            "helpers": [
+              1,
+              3,
+              4
+            ],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 4,
+            "length": 42,
+            "equals": 0,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 4,
+            "order": 1234,
+            "slots_kept": 1,
+            "probe_value": 3
+          },
+          "flow": {
+            "helpers": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 3,
+            "length": 41,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 3,
+            "order": 134,
+            "slots_kept": 1,
+            "probe_value": 3
+          },
+          "flow": {
+            "helpers": [
+              1,
+              3,
+              4
+            ],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "元のエラーを残した計測用ERBで、停止前に実際に到達した箇所を観測。停止後の状態は観測範囲外。旧判定を維持。\nThe derived fixture retains the original error. Only observations before the fatal stop are compared. Historical verdicts are preserved.\n\n最後に到達した引数関数の内部 / Inside the final reached argument helper\n\nEmuera1824+v24\nHELP FL_NEGATIVE STEP=1 COUNT=1 ORDER=1\nHELP FL_NEGATIVE STEP=3 COUNT=2 ORDER=13\nHELP FL_NEGATIVE STEP=4 COUNT=3 ORDER=134\nEDGE121 LC=3 LEN=41 EQ=1 FIND=0 POP=0 COUNT=3 ORDER=134 KEPT=1 VALUE=3\n\nPyEmuera 3.0.0\nHELP FL_NEGATIVE STEP=1 COUNT=1 ORDER=1\nHELP FL_NEGATIVE STEP=2 COUNT=2 ORDER=12\nHELP FL_NEGATIVE STEP=3 COUNT=3 ORDER=123\nHELP FL_NEGATIVE STEP=4 COUNT=4 ORDER=1234\nEDGE121 LC=4 LEN=42 EQ=0 FIND=0 POP=0 COUNT=4 ORDER=1234 KEPT=1 VALUE=3\n\nPyEmuera 3.1.0.dev1\nHELP FL_NEGATIVE STEP=1 COUNT=1 ORDER=1\nHELP FL_NEGATIVE STEP=3 COUNT=2 ORDER=13\nHELP FL_NEGATIVE STEP=4 COUNT=3 ORDER=134\nEDGE121 LC=3 LEN=41 EQ=1 FIND=0 POP=0 COUNT=3 ORDER=134 KEPT=1 VALUE=3"
+    },
+    "FUNCTION_METHOD_UNSAFE_OUTPUTLOG": {
+      "family": "edge",
+      "historical_verdict": "different_scoped",
+      "scope": "関数内の禁止OUTPUTLOG直前 / Before forbidden OUTPUTLOG inside the function",
+      "target_line": 17,
+      "filename": "SEARCHBOUND01.ERB",
+      "original_fixture_sha256": "5311ec9958cb7a51785289428d40957f5c93ed05a8a3feb5334d4dce412f62f2",
+      "files": [
+        {
+          "path": "evidence/helper-stop-readback/FUNCTION_METHOD_UNSAFE_OUTPUTLOG/ERB/SEARCHBOUND01.ERB",
+          "label": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "e4191ccbd562c9a9ab0e93c3f0e9a126f10087c3b54d9028cf9cfda40d3c0437",
+          "size": 532
+        },
+        {
+          "path": "evidence/helper-stop-readback/FUNCTION_METHOD_UNSAFE_OUTPUTLOG/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/helper-stop-readback/FUNCTION_METHOD_UNSAFE_OUTPUTLOG/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "ba1e85da99e795ef92958cadbbbd1318b71fecae7ee4957b7e3a89132b537969",
+          "size": 750
+        },
+        {
+          "path": "evidence/helper-stop-readback/FUNCTION_METHOD_UNSAFE_OUTPUTLOG/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "0c832b193914767bb4779881ebd63932d86cc16c669d3785f5ace29e34978ec9",
+          "size": 193
+        },
+        {
+          "path": "evidence/helper-stop-readback/FUNCTION_METHOD_UNSAFE_OUTPUTLOG/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "f03718a8a99990bbf74fd744b817484ef053175a1031fe1470e00ff118f98de2",
+          "size": 216
+        },
+        {
+          "path": "evidence/helper-stop-readback/FUNCTION_METHOD_UNSAFE_OUTPUTLOG/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "0c832b193914767bb4779881ebd63932d86cc16c669d3785f5ace29e34978ec9",
+          "size": 193
+        },
+        {
+          "path": "evidence/helper-stop-readback/FUNCTION_METHOD_UNSAFE_OUTPUTLOG/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "f03718a8a99990bbf74fd744b817484ef053175a1031fe1470e00ff118f98de2",
+          "size": 216
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 15,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 1,
+            "order": 0,
+            "slots_kept": 1,
+            "probe_value": 1
+          },
+          "flow": {
+            "helpers": [],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FUNCTION_METHOD_UNSAFE_OUTPUTLOG/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 15,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 1,
+            "order": 0,
+            "slots_kept": 1,
+            "probe_value": 1
+          },
+          "flow": {
+            "helpers": [],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FUNCTION_METHOD_UNSAFE_OUTPUTLOG/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 15,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 1,
+            "order": 0,
+            "slots_kept": 1,
+            "probe_value": 1
+          },
+          "flow": {
+            "helpers": [],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FUNCTION_METHOD_UNSAFE_OUTPUTLOG/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "元のエラーを残した計測用ERBで、停止前に実際に到達した箇所を観測。停止後の状態は観測範囲外。旧判定を維持。\nThe derived fixture retains the original error. Only observations before the fatal stop are compared. Historical verdicts are preserved.\n\n関数内の禁止OUTPUTLOG直前 / Before forbidden OUTPUTLOG inside the function\n\nEmuera1824+v24\nEDGE121 LC=1 LEN=15 EQ=1 FIND=0 POP=0 COUNT=1 ORDER=0 KEPT=1 VALUE=1\n\nPyEmuera 3.0.0\nEDGE121 LC=1 LEN=15 EQ=1 FIND=0 POP=0 COUNT=1 ORDER=0 KEPT=1 VALUE=1\n\nPyEmuera 3.1.0.dev1\nEDGE121 LC=1 LEN=15 EQ=1 FIND=0 POP=0 COUNT=1 ORDER=0 KEPT=1 VALUE=1"
+    },
+    "FUNCTIONS_METHOD_UNSAFE_OUTPUTLOG": {
+      "family": "edge",
+      "historical_verdict": "different_scoped",
+      "scope": "関数内の禁止OUTPUTLOG直前 / Before forbidden OUTPUTLOG inside the function",
+      "target_line": 17,
+      "filename": "SEARCHBOUND01.ERB",
+      "original_fixture_sha256": "b0b879117d1c27e8e7751447751d44e1351ce8fdb47bc43d5ea8dc0448606c74",
+      "files": [
+        {
+          "path": "evidence/helper-stop-readback/FUNCTIONS_METHOD_UNSAFE_OUTPUTLOG/ERB/SEARCHBOUND01.ERB",
+          "label": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "2a3c56087f23d26425cffd4f636a0e1aaa7e9d50257947c17b5ca1cd39522bec",
+          "size": 541
+        },
+        {
+          "path": "evidence/helper-stop-readback/FUNCTIONS_METHOD_UNSAFE_OUTPUTLOG/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/helper-stop-readback/FUNCTIONS_METHOD_UNSAFE_OUTPUTLOG/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "ee00aefae54b4d1e1799694f62bcb1279743195e0b8bf1fc2708e2100d0f5c45",
+          "size": 754
+        },
+        {
+          "path": "evidence/helper-stop-readback/FUNCTIONS_METHOD_UNSAFE_OUTPUTLOG/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "410a3b8e0683fcdd9c8b663596cc7fdb9f7c840d3e4047902be3e1538728e277",
+          "size": 194
+        },
+        {
+          "path": "evidence/helper-stop-readback/FUNCTIONS_METHOD_UNSAFE_OUTPUTLOG/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "812f90cf5fc8ced2c8e794d266624ec76030958f0493461d0133ecd257515938",
+          "size": 217
+        },
+        {
+          "path": "evidence/helper-stop-readback/FUNCTIONS_METHOD_UNSAFE_OUTPUTLOG/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "410a3b8e0683fcdd9c8b663596cc7fdb9f7c840d3e4047902be3e1538728e277",
+          "size": 194
+        },
+        {
+          "path": "evidence/helper-stop-readback/FUNCTIONS_METHOD_UNSAFE_OUTPUTLOG/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "812f90cf5fc8ced2c8e794d266624ec76030958f0493461d0133ecd257515938",
+          "size": 217
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 16,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 1,
+            "order": 0,
+            "slots_kept": 1,
+            "probe_value": 1
+          },
+          "flow": {
+            "helpers": [],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FUNCTIONS_METHOD_UNSAFE_OUTPUTLOG/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 16,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 1,
+            "order": 0,
+            "slots_kept": 1,
+            "probe_value": 1
+          },
+          "flow": {
+            "helpers": [],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FUNCTIONS_METHOD_UNSAFE_OUTPUTLOG/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "linecount_delta": 1,
+            "length": 16,
+            "equals": 1,
+            "search_index": 0,
+            "pending_length": 0,
+            "count": 1,
+            "order": 0,
+            "slots_kept": 1,
+            "probe_value": 1
+          },
+          "flow": {
+            "helpers": [],
+            "value_helper": 0,
+            "continued": false
+          },
+          "output": "evidence/helper-stop-readback/FUNCTIONS_METHOD_UNSAFE_OUTPUTLOG/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "元のエラーを残した計測用ERBで、停止前に実際に到達した箇所を観測。停止後の状態は観測範囲外。旧判定を維持。\nThe derived fixture retains the original error. Only observations before the fatal stop are compared. Historical verdicts are preserved.\n\n関数内の禁止OUTPUTLOG直前 / Before forbidden OUTPUTLOG inside the function\n\nEmuera1824+v24\nEDGE121 LC=1 LEN=16 EQ=1 FIND=0 POP=0 COUNT=1 ORDER=0 KEPT=1 VALUE=1\n\nPyEmuera 3.0.0\nEDGE121 LC=1 LEN=16 EQ=1 FIND=0 POP=0 COUNT=1 ORDER=0 KEPT=1 VALUE=1\n\nPyEmuera 3.1.0.dev1\nEDGE121 LC=1 LEN=16 EQ=1 FIND=0 POP=0 COUNT=1 ORDER=0 KEPT=1 VALUE=1"
+    },
+    "OPDEC_20261115_dec-badindex-post": {
+      "family": "index",
+      "historical_verdict": "different_scoped",
+      "scope": "添字関数の内部 / Inside the index helper",
+      "target_line": 14,
+      "filename": "REVIEW.ERB",
+      "original_fixture_sha256": "27609acb9a2ece861d42b14f25be3a7bca0ca7a8c4b80b923caceb5fddb2cb24",
+      "files": [
+        {
+          "path": "evidence/helper-stop-readback/OPDEC_20261115_dec-badindex-post/ERB/REVIEW.ERB",
+          "label": "ERB/REVIEW.ERB",
+          "sha256": "293278782844937df5de812bcf97fd98e82a3c25a746b4db69447826a529da4e",
+          "size": 1122
+        },
+        {
+          "path": "evidence/helper-stop-readback/OPDEC_20261115_dec-badindex-post/ERB/REVIEW.ERH",
+          "label": "ERB/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+          "size": 29
+        },
+        {
+          "path": "evidence/helper-stop-readback/OPDEC_20261115_dec-badindex-post/emuera.config",
+          "label": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "evidence/helper-stop-readback/OPDEC_20261115_dec-badindex-post/native.log",
+          "label": "Emuera1824+v24 error log",
+          "sha256": "00d15697a1568f3ea681c7fcceda4f34d07f0ae1c3560e03c2838fb7cceb056d",
+          "size": 560
+        },
+        {
+          "path": "evidence/helper-stop-readback/OPDEC_20261115_dec-badindex-post/public_3_0.stderr.txt",
+          "label": "PyEmuera 3.0.0 stderr",
+          "sha256": "cfeabbf5ce3b3a68a3eb31203c92a128bdc47fe36e00f13223c4e89e3e484d5b",
+          "size": 134
+        },
+        {
+          "path": "evidence/helper-stop-readback/OPDEC_20261115_dec-badindex-post/public_3_0.stdout.txt",
+          "label": "PyEmuera 3.0.0 stdout",
+          "sha256": "ef5fbd5370c39b7dd1a88946cb88a3b31a70791535231bde2311dca3fcf1c749",
+          "size": 130
+        },
+        {
+          "path": "evidence/helper-stop-readback/OPDEC_20261115_dec-badindex-post/candidate_3_1.stderr.txt",
+          "label": "PyEmuera 3.1.0.dev1 stderr",
+          "sha256": "cfeabbf5ce3b3a68a3eb31203c92a128bdc47fe36e00f13223c4e89e3e484d5b",
+          "size": 134
+        },
+        {
+          "path": "evidence/helper-stop-readback/OPDEC_20261115_dec-badindex-post/candidate_3_1.stdout.txt",
+          "label": "PyEmuera 3.1.0.dev1 stdout",
+          "sha256": "ef5fbd5370c39b7dd1a88946cb88a3b31a70791535231bde2311dca3fcf1c749",
+          "size": 130
+        }
+      ],
+      "observations": {
+        "native": {
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "exit_code": null,
+          "metrics": {
+            "call_count": 1,
+            "order": 0,
+            "index": 2,
+            "destination": 701,
+            "element0": 6,
+            "element1": 99,
+            "linecount_delta": 1,
+            "history_matches": 1,
+            "search_index": 0,
+            "pending_length": 0
+          },
+          "flow": {
+            "index_calls": 1
+          },
+          "output": "evidence/helper-stop-readback/OPDEC_20261115_dec-badindex-post/native.log"
+        },
+        "public_3_0": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit_code": 1,
+          "metrics": {
+            "call_count": 1,
+            "order": 0,
+            "index": 2,
+            "destination": 701,
+            "element0": 6,
+            "element1": 99,
+            "linecount_delta": 1,
+            "history_matches": 1,
+            "search_index": 0,
+            "pending_length": 0
+          },
+          "flow": {
+            "index_calls": 1
+          },
+          "output": "evidence/helper-stop-readback/OPDEC_20261115_dec-badindex-post/public_3_0.stdout.txt"
+        },
+        "candidate_3_1": {
+          "engine_sha256": "4f6dad82316f79f63569fad823b6a615c799374609e1b105cdff8fe05b0e68b5",
+          "exit_code": 1,
+          "metrics": {
+            "call_count": 1,
+            "order": 0,
+            "index": 2,
+            "destination": 701,
+            "element0": 6,
+            "element1": 99,
+            "linecount_delta": 1,
+            "history_matches": 1,
+            "search_index": 0,
+            "pending_length": 0
+          },
+          "flow": {
+            "index_calls": 1
+          },
+          "output": "evidence/helper-stop-readback/OPDEC_20261115_dec-badindex-post/candidate_3_1.stdout.txt"
+        }
+      },
+      "preview": "元のエラーを残した計測用ERBで、停止前に実際に到達した箇所を観測。停止後の状態は観測範囲外。旧判定を維持。\nThe derived fixture retains the original error. Only observations before the fatal stop are compared. Historical verdicts are preserved.\n\n添字関数の内部 / Inside the index helper\n\nEmuera1824+v24\nEVENT INDEX A=1\nINDEX121 A=1 B=0 IDX=2 C=701 D0=6 D1=99 LC=1 EQ=1 FIND=0 POP=0\n\nPyEmuera 3.0.0\nEVENT INDEX A=1\nINDEX121 A=1 B=0 IDX=2 C=701 D0=6 D1=99 LC=1 EQ=1 FIND=0 POP=0\n\nPyEmuera 3.1.0.dev1\nEVENT INDEX A=1\nINDEX121 A=1 B=0 IDX=2 C=701 D0=6 D1=99 LC=1 EQ=1 FIND=0 POP=0"
+    }
+  }
+}

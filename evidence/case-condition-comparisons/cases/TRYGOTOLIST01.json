@@ -1,0 +1,101 @@
+{
+  "case_id": "TRYGOTOLIST01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/flow-original-archived-observations/TRYGOTOLIST01/ERB/TRYGOTOLISTDBG01.ERB",
+        "sha256": "030f2d293c00b9302f740d878d19f3df07ad202ac353f26336bc44d45208adda",
+        "size": 335,
+        "role": "historical_fixture",
+        "destination": "ERB/TRYGOTOLISTDBG01.ERB"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/flow-original-archived-observations/TRYGOTOLIST01/native-01.log",
+        "sha256": "105fce1e12d0f066dcc46b08f9d281a9540d9ecfc95553e1acfb78ca0b5a60da",
+        "size": 68,
+        "role": "historical_native_debug_log"
+      },
+      {
+        "path": "evidence/flow-original-archived-observations/TRYGOTOLIST01/native-02.log",
+        "sha256": "105fce1e12d0f066dcc46b08f9d281a9540d9ecfc95553e1acfb78ca0b5a60da",
+        "size": 68,
+        "role": "historical_native_debug_log"
+      },
+      {
+        "path": "evidence/flow-original-archived-observations/TRYGOTOLIST01/stdout.bin",
+        "sha256": "fd8b4e025023cb0b4af53aeb2bab6278107114b6445f996000f39afca7fc5d28",
+        "size": 47,
+        "role": "historical_cli_output"
+      }
+    ],
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [
+      "TRACE_BEFORE_TRYGOTOLIST",
+      "TRACE_DEST_ENTRY",
+      "TRACE_AFTER_DEST_PRINT"
+    ],
+    "scope": "Native two logs: TRACE_BEFORE_TRYGOTOLIST, TRACE_DEST_ENTRY, TRACE_AFTER_DEST_PRINT. Py stdout: BEFORE_TRYGOTOLIST, DEST_BODY; both skip AFTER_TRYGOTOLIST.",
+    "limitations": "One unquoted local-label candidate only; invalid quoted setup excluded. Missing/multiple candidates, nesting, control-flow blocks, and other scopes remain unverified.",
+    "comparison": {
+      "native_markers": [
+        "TRACE_BEFORE_TRYGOTOLIST",
+        "TRACE_DEST_ENTRY",
+        "TRACE_AFTER_DEST_PRINT"
+      ],
+      "cli_markers": [
+        "Now Loading...",
+        "BEFORE_TRYGOTOLIST",
+        "DEST_BODY"
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T22:02:36.890033+00:00",
+        "finished_utc": "2026-11-28T22:02:37.279128+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/fd8b4e025023cb0b4af53aeb2bab6278107114b6445f996000f39afca7fc5d28.bin",
+            "sha256": "fd8b4e025023cb0b4af53aeb2bab6278107114b6445f996000f39afca7fc5d28",
+            "size": 47
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T22:02:37.279128+00:00",
+        "finished_utc": "2026-11-28T22:02:37.723442+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/fd8b4e025023cb0b4af53aeb2bab6278107114b6445f996000f39afca7fc5d28.bin",
+            "sha256": "fd8b4e025023cb0b4af53aeb2bab6278107114b6445f996000f39afca7fc5d28",
+            "size": 47
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      }
+    }
+  }
+}

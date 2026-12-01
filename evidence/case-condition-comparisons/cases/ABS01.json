@@ -1,0 +1,86 @@
+{
+  "case_id": "ABS01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "native_markers": [
+      "ABS(-17)=17",
+      "ABS(0)=0",
+      "ABS(23)=23",
+      "DONE"
+    ],
+    "scope": "Compare three ABS values and DONE before INPUT. Native natural exit is not observed.",
+    "options": [
+      "."
+    ],
+    "stdin_hex": "0a",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected": [
+          "ABS(-17)=17",
+          "ABS(0)=0",
+          "ABS(23)=23",
+          "DONE"
+        ],
+        "historical_stdout_byte_equal": true,
+        "streams": {
+          "stdout.bin": {
+            "sha256": "70766f9fa48dfb69d0c50a770680a4ada91333ea27fc6976a8029c39f5994c87",
+            "path": "evidence/case-condition-comparisons/streams/70766f9fa48dfb69d0c50a770680a4ada91333ea27fc6976a8029c39f5994c87.bin"
+          },
+          "stderr.bin": {
+            "sha256": "a21e61daa1848c94463283522102e02a3855e0e902b898720f9f3e142db42713",
+            "path": "evidence/case-condition-comparisons/streams/a21e61daa1848c94463283522102e02a3855e0e902b898720f9f3e142db42713.bin"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected": [
+          "ABS(-17)=17",
+          "ABS(0)=0",
+          "ABS(23)=23",
+          "DONE"
+        ],
+        "historical_stdout_byte_equal": true,
+        "streams": {
+          "stdout.bin": {
+            "sha256": "70766f9fa48dfb69d0c50a770680a4ada91333ea27fc6976a8029c39f5994c87",
+            "path": "evidence/case-condition-comparisons/streams/70766f9fa48dfb69d0c50a770680a4ada91333ea27fc6976a8029c39f5994c87.bin"
+          },
+          "stderr.bin": {
+            "sha256": "a21e61daa1848c94463283522102e02a3855e0e902b898720f9f3e142db42713",
+            "path": "evidence/case-condition-comparisons/streams/a21e61daa1848c94463283522102e02a3855e0e902b898720f9f3e142db42713.bin"
+          }
+        }
+      }
+    },
+    "archived_inputs": {
+      "ERB/ABS01.ERB": {
+        "path": "evidence/legacy-visual-archived-observations/ABS01/inputs/1/ERB/ABS01.ERB",
+        "sha256": "14cb6c1cb077f77e44787ab3633d6e177d9aa6bd8e423673ad05ff3ce69f1b2b"
+      },
+      "emuera.config": {
+        "path": "evidence/legacy-visual-archived-observations/ABS01/inputs/1/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native": {
+        "path": "evidence/legacy-visual-archived-observations/ABS01/display-01.png",
+        "sha256": "3ddc634f36d9ef176ab0e299c311ecc508387c92a551b364d8f8491365a77dd6"
+      },
+      "public": {
+        "path": "evidence/legacy-visual-archived-observations/ABS01/stdout-01.txt",
+        "sha256": "70766f9fa48dfb69d0c50a770680a4ada91333ea27fc6976a8029c39f5994c87"
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

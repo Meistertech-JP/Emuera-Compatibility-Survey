@@ -55,6 +55,16 @@ class FileSetManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(tool.InventoryError, 'already exists'):
             tool.create(path, self.roots)
 
+    def test_repository_git_metadata_is_excluded_from_inventory(self):
+        git_metadata = self.repo/'.git'
+        git_metadata.mkdir()
+        (git_metadata/'COMMIT_EDITMSG').write_text('first commit', encoding='utf-8')
+        self.assertEqual(tool.create(self.manifest, self.roots), 2)
+        self.assertEqual(tool.verify(self.manifest, self.roots), 2)
+        (git_metadata/'COMMIT_EDITMSG').write_text('next commit', encoding='utf-8')
+        (git_metadata/'index').write_bytes(b'new index')
+        self.assertEqual(tool.verify(self.manifest, self.roots), 2)
+
     def test_missing_extra_and_same_size_tamper_rejected(self):
         self.create()
         file = self.repo/'data'/'a.txt'

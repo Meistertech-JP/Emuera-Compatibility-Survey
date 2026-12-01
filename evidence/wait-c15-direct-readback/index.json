@@ -1,0 +1,208 @@
+{
+  "cases": {
+    "PRINTVKWC15": {
+      "historical_verdict": "unverified",
+      "original_fixture_capture": {
+        "refs": {
+          "fixture.erb": {
+            "path": "evidence/wait-c15-20261117/PRINTVKWC15/fixture.erb",
+            "sha256": "f1d7771e5afed8bca8dc8eff59fe2aa56eeaf68bf0961bb92d2afe769669707c"
+          },
+          "emuera.config": {
+            "path": "evidence/wait-c15-20261117/PRINTVKWC15/emuera.config",
+            "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          },
+          "native-before.bmp": {
+            "path": "evidence/wait-c15-20261117/PRINTVKWC15/native-before.bmp",
+            "sha256": "0d4d9b79c14a31d26788156f219093c2ef972021e9acaf131e5b0ade9646df2e"
+          },
+          "native-after.bmp": {
+            "path": "evidence/wait-c15-20261117/PRINTVKWC15/native-after.bmp",
+            "sha256": "c3d919c7e74485b36ee611da0f0a7cb42b14af778be372cb3566682f3f57523a"
+          },
+          "native-history.bin": {
+            "path": "evidence/wait-c15-20261117/PRINTVKWC15/native-history.bin",
+            "sha256": "4877f7d6ffda7aaadad2126010db091e6a6ee6fd4e104faf95d463105bd7a3f7"
+          },
+          "py-stdout.bin": {
+            "path": "evidence/wait-c15-20261117/PRINTVKWC15/py-stdout.bin",
+            "sha256": "4a8f1a279217c5c4d6715ccf473ec6075a030beb3c6d21dd87a5feb56a8fc9dd"
+          },
+          "py-stderr.bin": {
+            "path": "evidence/wait-c15-20261117/PRINTVKWC15/py-stderr.bin",
+            "sha256": "81860571fe53f28a42c7f137341aaa04725cb47ead727bb64fda732359683eb5"
+          }
+        },
+        "markers_in_order": [
+          "BEFORE_EMPTY_PRINTVKW",
+          "AFTER_EMPTY_PRINTVKW",
+          "BEFORE_FAULT_PRINTVKW",
+          "FIRST_TERM_SIDE_EFFECT"
+        ],
+        "diagnostic_line": 7,
+        "native_history_after_empty_print_line": " ",
+        "cli_stdout_after_empty_print_line": "",
+        "scope": "Marker sequence and fault location agree. Captures are Native display history and CLI stdout, so the whitespace difference is limited to those two surfaces."
+      },
+      "instrumented_followup": {
+        "source": "evidence/printwait-resumption-followup/index.json",
+        "pointer": "/cases/PRINTVKWC15",
+        "two_native_enter_runs": 2,
+        "diagnostic_line_after_enter": 9,
+        "public_eof_stop_line": 5,
+        "public_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "fixture_delta": "Two OUTPUTLOG checkpoints. The original diagnostic line 7 moves to 9.",
+        "scope": "Observed waiting and resumption, first-term side effect before the second-term fault, and absence of the post-fault marker."
+      },
+      "limits": "Natural Native process exit, post-fault variable values, and engine-internal blank-line contents were not evaluated in these captures.",
+      "files": [
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVKWC15/fixture.erb",
+          "sha256": "f1d7771e5afed8bca8dc8eff59fe2aa56eeaf68bf0961bb92d2afe769669707c",
+          "bytes": 346,
+          "label": "fixture.erb"
+        },
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVKWC15/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVKWC15/native-before.bmp",
+          "sha256": "0d4d9b79c14a31d26788156f219093c2ef972021e9acaf131e5b0ade9646df2e",
+          "bytes": 896054,
+          "label": "native-before.bmp"
+        },
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVKWC15/native-after.bmp",
+          "sha256": "c3d919c7e74485b36ee611da0f0a7cb42b14af778be372cb3566682f3f57523a",
+          "bytes": 896054,
+          "label": "native-after.bmp"
+        },
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVKWC15/native-history.bin",
+          "sha256": "4877f7d6ffda7aaadad2126010db091e6a6ee6fd4e104faf95d463105bd7a3f7",
+          "bytes": 532,
+          "label": "native-history.bin"
+        },
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVKWC15/py-stdout.bin",
+          "sha256": "4a8f1a279217c5c4d6715ccf473ec6075a030beb3c6d21dd87a5feb56a8fc9dd",
+          "bytes": 112,
+          "label": "py-stdout.bin"
+        },
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVKWC15/py-stderr.bin",
+          "sha256": "81860571fe53f28a42c7f137341aaa04725cb47ead727bb64fda732359683eb5",
+          "bytes": 103,
+          "label": "py-stderr.bin"
+        }
+      ],
+      "preview": "原ERBの比較では、空Enterの後に同じ順でマーカーを出し、7行目でゼロ除算を検出。本家の保存表示履歴では待機時に半角スペース1文字、PyEmueraの標準出力では空行。\nWith the original ERB, after empty Enter both engines emitted the markers in the same order and detected division by zero on line 7. The saved Native display history contains one ASCII space on the wait line; the CLI stdout line is empty."
+    },
+    "PRINTVDWC15": {
+      "historical_verdict": "unverified",
+      "original_fixture_capture": {
+        "refs": {
+          "fixture.erb": {
+            "path": "evidence/wait-c15-20261117/PRINTVDWC15/fixture.erb",
+            "sha256": "ab7c764d8eec97fb9d5dab821e8a8209b2279bd9882a6b2ea15e953c3f53afd7"
+          },
+          "emuera.config": {
+            "path": "evidence/wait-c15-20261117/PRINTVDWC15/emuera.config",
+            "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          },
+          "native-before.bmp": {
+            "path": "evidence/wait-c15-20261117/PRINTVDWC15/native-before.bmp",
+            "sha256": "cbfe6c85d20489bdeb921973cf3846042cefcd76324f614752d0458a789b04d4"
+          },
+          "native-after.bmp": {
+            "path": "evidence/wait-c15-20261117/PRINTVDWC15/native-after.bmp",
+            "sha256": "218d94ba02421aa208868c10de6d2dd126c1f325e9008d5fb1726f88784889af"
+          },
+          "native-history.bin": {
+            "path": "evidence/wait-c15-20261117/PRINTVDWC15/native-history.bin",
+            "sha256": "18d2c7e3aecb6493c549a9d1fa335c42e456602765c3149bc5e82f5f7a014f39"
+          },
+          "py-stdout.bin": {
+            "path": "evidence/wait-c15-20261117/PRINTVDWC15/py-stdout.bin",
+            "sha256": "ff3dde6c63b02bb7693c29f9624dae430baa45aba00a2a424e5c1d830167e8a1"
+          },
+          "py-stderr.bin": {
+            "path": "evidence/wait-c15-20261117/PRINTVDWC15/py-stderr.bin",
+            "sha256": "63297285eb2f0ffb90b77b10d025694168af53c706bc3cfedd8646bfbed89eed"
+          }
+        },
+        "markers_in_order": [
+          "BEFORE_EMPTY_PRINTVDW",
+          "AFTER_EMPTY_PRINTVDW",
+          "BEFORE_FAULT_PRINTVDW",
+          "FIRST_TERM_SIDE_EFFECT"
+        ],
+        "diagnostic_line": 7,
+        "native_history_after_empty_print_line": " ",
+        "cli_stdout_after_empty_print_line": "",
+        "scope": "Marker sequence and fault location agree. Captures are Native display history and CLI stdout, so the whitespace difference is limited to those two surfaces."
+      },
+      "instrumented_followup": {
+        "source": "evidence/printwait-resumption-followup/index.json",
+        "pointer": "/cases/PRINTVDWC15",
+        "two_native_enter_runs": 2,
+        "diagnostic_line_after_enter": 9,
+        "public_eof_stop_line": 5,
+        "public_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "fixture_delta": "Two OUTPUTLOG checkpoints. The original diagnostic line 7 moves to 9.",
+        "scope": "Observed waiting and resumption, first-term side effect before the second-term fault, and absence of the post-fault marker."
+      },
+      "limits": "Natural Native process exit, post-fault variable values, and engine-internal blank-line contents were not evaluated in these captures.",
+      "files": [
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVDWC15/fixture.erb",
+          "sha256": "ab7c764d8eec97fb9d5dab821e8a8209b2279bd9882a6b2ea15e953c3f53afd7",
+          "bytes": 346,
+          "label": "fixture.erb"
+        },
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVDWC15/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVDWC15/native-before.bmp",
+          "sha256": "cbfe6c85d20489bdeb921973cf3846042cefcd76324f614752d0458a789b04d4",
+          "bytes": 896054,
+          "label": "native-before.bmp"
+        },
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVDWC15/native-after.bmp",
+          "sha256": "218d94ba02421aa208868c10de6d2dd126c1f325e9008d5fb1726f88784889af",
+          "bytes": 896054,
+          "label": "native-after.bmp"
+        },
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVDWC15/native-history.bin",
+          "sha256": "18d2c7e3aecb6493c549a9d1fa335c42e456602765c3149bc5e82f5f7a014f39",
+          "bytes": 532,
+          "label": "native-history.bin"
+        },
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVDWC15/py-stdout.bin",
+          "sha256": "ff3dde6c63b02bb7693c29f9624dae430baa45aba00a2a424e5c1d830167e8a1",
+          "bytes": 112,
+          "label": "py-stdout.bin"
+        },
+        {
+          "path": "evidence/wait-c15-20261117/PRINTVDWC15/py-stderr.bin",
+          "sha256": "63297285eb2f0ffb90b77b10d025694168af53c706bc3cfedd8646bfbed89eed",
+          "bytes": 103,
+          "label": "py-stderr.bin"
+        }
+      ],
+      "preview": "原ERBの比較では、空Enterの後に同じ順でマーカーを出し、7行目でゼロ除算を検出。本家の保存表示履歴では待機時に半角スペース1文字、PyEmueraの標準出力では空行。\nWith the original ERB, after empty Enter both engines emitted the markers in the same order and detected division by zero on line 7. The saved Native display history contains one ASCII space on the wait line; the CLI stdout line is empty."
+    }
+  },
+  "new_execution": false,
+  "source_archive_sha256": "cd6b597775c86441c4abcfcce960f6906ed2c22094ec26eb8ffbc6bfc9e15087"
+}

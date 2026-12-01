@@ -1,0 +1,248 @@
+{
+  "cases": [
+    {
+      "case_id": "ORDER02_DIAGNOSTIC",
+      "fixture": {
+        "path": "ORDER02_DIAGNOSTIC/ORDER02.ERB",
+        "sha256": "9b02786d35a282ab4cbc0cd8658583a0959f9d009629f8d58feb20cf7cf07310",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE",
+        "A=ZZ_LHS()/ZZ_ZERO()",
+        "PRINTL AFTER",
+        "QUIT",
+        "@ZZ_LHS",
+        "#FUNCTION",
+        "PRINTL LEFT_CALLED",
+        "RETURNF 6",
+        "@ZZ_ZERO",
+        "#FUNCTION",
+        "PRINTL RIGHT_CALLED",
+        "RETURNF 0"
+      ],
+      "historical_verdict": "different_scoped",
+      "summary_ja": "右辺の関数が1回呼ばれ、左辺に入る前に両者とも3行目で停止。診断の表示形式に差がある。実行当時のエンジンの前後ハッシュは未記録。",
+      "summary_en": "Both runs called the right operand once and stopped at line 3 before calling the left operand. Diagnostic formatting differs. Historical engine pre/post hashes were not recorded.",
+      "outputs": [
+        {
+          "path": "ORDER02_DIAGNOSTIC/native-1.log",
+          "sha256": "94adb8bf9cbd6b867108046971e0ec5c67cc6694273d0db25f0e432139619c20",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "ORDER02_DIAGNOSTIC/public-stdout.txt",
+          "sha256": "8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "ORDER02_DIAGNOSTIC/public-stderr.txt",
+          "sha256": "209c79cd537eb1a1bbd3f83fe287aaed698d49252f3c5fc889061d761bc95ab6",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ]
+    },
+    {
+      "case_id": "ORDER03_DIAGNOSTIC",
+      "fixture": {
+        "path": "ORDER03_DIAGNOSTIC/ORDER03.ERB",
+        "sha256": "0574b8c6f4900e6068387b225aef3f4ed19c2d28817b252609a6a35688211cd0",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE",
+        "A=ZZ_LHS()%ZZ_ZERO()",
+        "PRINTL AFTER",
+        "QUIT",
+        "@ZZ_LHS",
+        "#FUNCTION",
+        "PRINTL LEFT_CALLED",
+        "RETURNF 6",
+        "@ZZ_ZERO",
+        "#FUNCTION",
+        "PRINTL RIGHT_CALLED",
+        "RETURNF 0"
+      ],
+      "historical_verdict": "different_scoped",
+      "summary_ja": "右辺の関数が1回呼ばれ、左辺に入る前に両者とも3行目で停止。診断の表示形式に差がある。実行当時のエンジンの前後ハッシュは未記録。",
+      "summary_en": "Both runs called the right operand once and stopped at line 3 before calling the left operand. Diagnostic formatting differs. Historical engine pre/post hashes were not recorded.",
+      "outputs": [
+        {
+          "path": "ORDER03_DIAGNOSTIC/native-1.log",
+          "sha256": "faab014035df07c5bd5cf88fa89aaf9516a3b638febdd048142d40381b7fe0e9",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "ORDER03_DIAGNOSTIC/public-stdout.txt",
+          "sha256": "8a824bd4310618bb86b61142922062f0875264db7bd0357fe291623fc7064083",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "ORDER03_DIAGNOSTIC/public-stderr.txt",
+          "sha256": "6020bebf226b47f716c638673f450ceab4258c73df842c52560232d874462766",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ]
+    },
+    {
+      "case_id": "DIVMIN01_DIAGNOSTIC",
+      "fixture": {
+        "path": "DIVMIN01_DIAGNOSTIC/DIVMIN01.ERB",
+        "sha256": "57c78f10d31dd91268bbf073a4db88d6744a1224030c7088583d7383bd359bf0",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "A=-9223372036854775807-1",
+        "B=-1",
+        "PRINTL BEFORE",
+        "C=A / B",
+        "PRINTFORML RESULT={C}",
+        "PRINTL DONE",
+        "INPUT",
+        "QUIT"
+      ],
+      "historical_verdict": "different_scoped",
+      "summary_ja": "Int64最小値と−1を使い、両者ともBEFOREを出力後、5行目で停止。本家はOverflowException、公開版はE_ARITH。",
+      "summary_en": "With Int64 minimum and −1 both runs printed BEFORE and stopped at line 5. Native reported OverflowException and the public engine reported E_ARITH.",
+      "outputs": [
+        {
+          "path": "DIVMIN01_DIAGNOSTIC/native-1.log",
+          "sha256": "b54c68cac9a479a856df9c64e11902fca4fe3ae1b609a4db1e1dfc65f2b5aa56",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "DIVMIN01_DIAGNOSTIC/public-stdout.txt",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "DIVMIN01_DIAGNOSTIC/public-stderr.txt",
+          "sha256": "3123be14aab2ec81874f044fbcb6fd821672234a716f2d2e6712b4b29db5bec3",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ]
+    },
+    {
+      "case_id": "DIVMIN02_DIAGNOSTIC",
+      "fixture": {
+        "path": "DIVMIN02_DIAGNOSTIC/DIVMIN02.ERB",
+        "sha256": "f818a30f3d3477aac63f1d12ce318676f39b39efe5f41391be99353ec59c9c8d",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "A=-9223372036854775807-1",
+        "B=-1",
+        "PRINTL BEFORE",
+        "C=A % B",
+        "PRINTFORML RESULT={C}",
+        "PRINTL DONE",
+        "INPUT",
+        "QUIT"
+      ],
+      "historical_verdict": "different_scoped",
+      "summary_ja": "Int64最小値と−1を使い、両者ともBEFOREを出力後、5行目で停止。本家はOverflowException、公開版はE_ARITH。",
+      "summary_en": "With Int64 minimum and −1 both runs printed BEFORE and stopped at line 5. Native reported OverflowException and the public engine reported E_ARITH.",
+      "outputs": [
+        {
+          "path": "DIVMIN02_DIAGNOSTIC/native-1.log",
+          "sha256": "e39a097facd3fdf414b2a09a9c9d7afa5bd5ebd32d55e228720c1fdf6e0ed78d",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "DIVMIN02_DIAGNOSTIC/public-stdout.txt",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "DIVMIN02_DIAGNOSTIC/public-stderr.txt",
+          "sha256": "a2354992784d3bfe801afc7b4c13085387c1497b9c967392e817c1ed5d805cd0",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ]
+    },
+    {
+      "case_id": "SQRTNEGFAULT01",
+      "fixture": {
+        "path": "SQRTNEGFAULT01/MAIN.ERB",
+        "sha256": "752b6c0d74ba600a6e9172663448b96c501c5480f9f916516a799f7f594a7188",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL BEFORE_SQRT",
+        "RESULT:0=701",
+        "RESULT:1=702",
+        "RESULTS '= \"SENTINEL_SQRT\"",
+        "A=SQRT(ZZ_NEG())",
+        "PRINTL AFTER_SQRT",
+        "OUTPUTLOG",
+        "QUIT",
+        "@ZZ_NEG",
+        "#FUNCTION",
+        "PRINTL SQRT_HELPER_EVAL",
+        "RETURNF -1"
+      ],
+      "historical_verdict": "different_scoped",
+      "summary_ja": "引数関数を1回評価して両者とも6行目で停止。本家は負の引数を明示し、公開3.0.0は汎用の算術診断を出した。本家の自然終了は未観測。",
+      "summary_en": "Both engines evaluated the helper once and stopped at line 6. Native identified the negative argument. Public 3.0.0 reported a generic arithmetic error. Native natural exit was unobserved.",
+      "outputs": [
+        {
+          "path": "SQRTNEGFAULT01/native-1.log",
+          "sha256": "e6e28481a4587ca1ff6a410c7cc8b1ee41c5d058ce22802591fe1d4348c037b4",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "SQRTNEGFAULT01/native-2.log",
+          "sha256": "e6e28481a4587ca1ff6a410c7cc8b1ee41c5d058ce22802591fe1d4348c037b4",
+          "encoding": "utf-16",
+          "role": "native_log",
+          "mode": "native"
+        },
+        {
+          "path": "SQRTNEGFAULT01/public-stdout.txt",
+          "sha256": "abd4ccdfe0e8813a3994cd0a01a3e4665034bfa75c4cf6ce12dfcc592527d8f8",
+          "encoding": "cp932",
+          "role": "stdout",
+          "mode": "public"
+        },
+        {
+          "path": "SQRTNEGFAULT01/public-stderr.txt",
+          "sha256": "14f72039b70fdb733497cff05e68e2336dd736de41d468751f13fb04d0cba290",
+          "encoding": "cp932",
+          "role": "stderr",
+          "mode": "public"
+        }
+      ]
+    }
+  ]
+}

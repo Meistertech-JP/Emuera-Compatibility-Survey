@@ -73,6 +73,7 @@ function byCaseVerdict(id) {
     return [...data.scenarios, ...data.grammar, ...data.supplementalModes]
         .find(row => (row.i ?? row.case_id) === id)?.v;
 }
+const priorityCases = new Set(data.priorityCaseIds);
 const byId = new Map([...data.scenarios, ...data.grammar, ...data.supplementalModes].map(row => [row.i ?? row.case_id, row]));
 const nativeByCase = group(data.native.rows, row => [row.id]);
 const recoveryByCase = group(data.recovery, row => [row.id]);
@@ -143,6 +144,12 @@ function renderSaved(row) {
     const article = el('article');
     const ja = lang === 'ja';
     article.append(el('h3',row.id + ' · ' + row.source.split('/')[1]));
+    if (row.inputs?.length) article.append(disclosure(ja ? '入力ファイル' : 'Input files',row.inputs,asset => {
+        const block = el('div');
+        block.append(anchor(asset.path,asset.path.split('/').pop()),el('code',' SHA-256 ' + asset.sha256),
+            el('pre',saved.texts[asset.sha256]));
+        return block;
+    }));
     if (row.shared) article.append(el('p',ja
         ? '複数ケースで共有した実行の記録です。ログ全体がこのケース固有の出力であるとは限りません。'
         : 'This run was shared by multiple cases. The full log may include output from other cases.'));
@@ -459,6 +466,132 @@ function renderReference(row) {
                 el('p',localized(r.note)),sourceCitations({sources:r.note.source_refs}));
             part.append(note);
         }
+
+        if (r.observation) {
+            const observation = r.observation;
+            const title = observation.groups ? bilingual('保存した比較結果','Saved comparison results') :
+                bilingual('追加の実機比較（4キャラ）','Additional runtime comparison (four characters)');
+            const result = el('section');
+            result.append(el('h4',title),el('p',localized(observation.scope)));
+            for (const group of observation.groups || []) {
+                if (group.case) result.append(jump(1,group.case,group.case));
+                for (const run of group.runs) {
+                    result.append(el('pre',[run.engine,...run.lines].join('\n')));
+                }
+            }
+            for (const sample of observation.samples || []) {
+                const [start,end]=sample.indices;
+                const outcomes=sample.runs.map(run => {
+                    const text=run.stop === null
+                        ? run.value + bilingual('・継続',' and continues')
+                        : bilingual(run.stop + '行目で停止','Stops at line ' + run.stop);
+                    return run.engine + '  ' + text;
+                });
+                result.append(el('p','[' + start + ',' + end + ')'),el('pre',outcomes.join('\n')));
+            }
+            const link = el('a',bilingual('原ログ・再実行手順','Raw logs and replay instructions'));
+            link.href = evidenceLink(lang === 'ja' ? observation.ja : observation.en);
+            result.append(link);
+            part.append(result);
+        }
+
+        if (r.boundaryObservation) {
+            const details = el('details');
+            details.dataset.boundaryRequirement = r.i;
+            details.append(el('summary',bilingual('保存された境界条件の観測','Saved boundary observations')));
+            details.append(el('p',bilingual(
+                '各記録が示す観測範囲を掲載します。ケースの元の判定と、要件全体の充足は区別しています。',
+                'Each record describes its observation scope. The historical case verdict and full requirement coverage are separate.')));
+            for (const row of r.boundaryObservation) {
+                const item = el('section');
+                item.append(jump(1,row.case_id,row.case_id),el('p',row.historical_verdict));
+                if (row.attribution !== 'typed_case') {
+                    item.append(el('p',bilingual('共有fixture内の該当観測','Selected observation in a shared fixture')));
+                }
+                const scope = typeof row.scope === 'string' ? row.scope : JSON.stringify(row.scope,null,2);
+                item.append(el('pre',scope));
+                if (row.observations) item.append(el('pre',row.observations.map(
+                    v => typeof v === 'string' ? v : JSON.stringify(v)).join('\n')));
+                if (row.source_member) {
+                    const source = el('a',bilingual('元の比較票','Original comparison record'));
+                    source.href = evidenceLink(row.source_member);
+                    item.append(source);
+                }
+                details.append(item);
+            }
+            if (r.boundaryReplay) {
+                const replay = r.boundaryReplay;
+                const item = el('section');
+                item.append(el('h4',bilingual('追加の実機比較','Supplemental engine comparison')),
+                    el('p',bilingual(replay.scope.ja,replay.scope.en)));
+                const engines = {native:'Emuera1824+v24',public:'PyEmuera 3.0.0',f034:'PyEmuera 3.1.0.dev1 (f034)'};
+                for (const [engine,runs] of Object.entries(replay.engines)) {
+                    item.append(el('strong',engines[engine] || engine));
+                    for (const [phase,lines] of Object.entries(runs)) {
+                        const phases = {intact:bilingual('正常ファイル','Intact file'),
+                            corrupt:bilingual('破損ファイル','Corrupted file'),
+                            header:bilingual('正常セーブの先頭1バイトを変更','Intact save with first byte modified'),
+                            escape:bilingual('正規表現のエスケープ','Regular-expression escaping'),
+                            case_conversion:bilingual('英字とかなの混在','Mixed Latin and kana'),
+                            space:bilingual('半角空白1文字','One ASCII space')};
+                        item.append(el('p',phases[phase]),el('pre',lines.join('\n')));
+                    }
+                }
+                if (replay.archived) {
+                    const archived = replay.archived;
+                    item.append(el('h4',bilingual('補助平面文字の保存観測','Archived supplementary-character observation')),
+                        el('pre',archived.marker),anchor(archived.comparison,archived.case_id));
+                    if (replay.supplementary_current) {
+                        const link = el('p');
+                        link.append(anchor(replay.supplementary_current,
+                            bilingual('同じ入力での3.1.0.dev1（f034）比較票','Same-input replay on 3.1.0.dev1 (f034)')));
+                        item.append(link);
+                    }
+                }
+                if (replay.length_conditions) {
+                    for (const condition of replay.length_conditions) {
+                        const label = condition.condition === 'empty'
+                            ? bilingual('空文字','Empty string') : bilingual('混在文字列 AあB','Mixed string AあB');
+                        const links = el('p');
+                        for (const [engine, stream] of Object.entries(condition.outputs)) {
+                            links.append(anchor(stream.path, engines[engine] || engine), ' ');
+                        }
+                        links.append(anchor(condition.fixture,
+                            bilingual('入力ERB','Input ERB') + ' L' + condition.line));
+                        if (condition.replay) {
+                            links.append(' ', anchor(condition.replay,bilingual('比較票','Comparison record')));
+                        }
+                        item.append(el('h4',label),el('pre',condition.marker),links);
+                    }
+                    const semantics = replay.source_semantics;
+                    const links = el('p');
+                    for (const [line, label] of [[semantics.byte_length_line,'STRLENS'],[semantics.utf16_length_line,'STRLENSU']]) {
+                        const link = anchor(semantics.path,label + ' L' + line);
+                        link.href += '#L' + line;
+                        links.append(link, ' ');
+                    }
+                    const guide = anchor(lang === 'ja' ? 'harness/README.ja.md' : 'harness/README.md',
+                        bilingual('保存観測の照合と再実行','Verify saved observations and rerun'));
+                    guide.href += lang === 'ja' ? '#strlensuの境界条件' : '#strlensu-boundary-observations';
+                    links.append(guide);
+                    item.append(links);
+                }
+                const source = el('a',bilingual('比較票と原ログの参照','Comparison record and raw-log links'));
+                source.href = evidenceLink(replay.source_member);
+                item.append(source);
+                if (replay.header_corruption) {
+                    const link = el('p');
+                    link.append(anchor(replay.header_corruption,
+                        bilingual('ヘッダー改変試験の原票','Header modification evidence')));
+                    item.append(link);
+                }
+                details.append(item);
+            }
+            const index = el('a',bilingual('観測範囲と収録ファイルのSHA-256','Observation scopes and shipped file hashes'));
+            index.href = evidenceLink('evidence/boundary-observations/index.json');
+            details.append(index);
+            part.append(details);
+        }
         part.append(el('p',lang === 'ja' ? r.plain : r.t));
         if (lang === 'ja') part.append(el('h4','日本語訳'),el('p',r.ja));
         const original = el('details'); original.append(el('summary',bilingual('英語原文と出典属性','Original English and source attributes')),
@@ -536,6 +669,12 @@ function normalCard(row) {
             return item;
         }));
     } else {
+        if (section === 1 && priorityCases.has(name)) {
+            const link = anchor('evidence/priority-182-readback-20261120/index.html',
+                bilingual('このケースの保存証拠と照合範囲', 'Saved evidence and comparison scope for this case'));
+            link.hash = name;
+            article.append(link);
+        }
         if (row.t?.length) article.append(disclosure(d.related,row.t,role => {
             const key = typed(role.kind,role.name);
             return jump(0,key,key);
@@ -544,7 +683,378 @@ function normalCard(row) {
             article.append(el('p',d.modes + ' · ' + row.case_mode_count));
             article.append(el('p',d.families + ' · ' + row.grammar_family_ids.join(', ')));
         }
-        addObservations(article,nativeByCase.get(name) || [],recoveryByCase.get(name) || [],true,savedByCase.get(name) || [],[name]);
+        const historicalScope = section === 1 && data.historicalObservationScopes[name];
+        if (historicalScope) article.append(el('p', historicalScope[lang]));
+        if (section === 1) {
+            const registered = registeredObservations(data.registeredCases?.[name], lang, anchor);
+            if (registered) article.append(registered);
+        }
+        const relatedObservation = section === 1 && data.relatedCaseObservations[name];
+        if (relatedObservation) {
+            const details = el('details');
+            const heading = relatedObservation.cases.length
+                ? bilingual('関連ケースの観測結果', 'Observations from related cases')
+                : bilingual('起動条件と観測範囲', 'Launch conditions and observation scope');
+            details.append(el('summary', heading),
+                el('p', relatedObservation[lang]));
+            if (data.acceptedStopBoundaries?.[name]) {
+                details.append(el('p', bilingual('到達不能として確認した範囲', 'Accepted stop boundary')));
+            }
+            if (relatedObservation.cases.length) {
+                const cases = el('ul');
+                for (const caseId of relatedObservation.cases) {
+                    const item = el('li');
+                    item.append(caseEntry(caseId, 1));
+                    cases.append(item);
+                }
+                details.append(cases);
+            }
+            details.append(anchor(relatedObservation.source, bilingual('比較票', 'Comparison record')));
+            if (relatedObservation.scope_records) {
+                const sources = el('ul');
+                for (const record of relatedObservation.scope_records) {
+                    const item = el('li');
+                    item.append(anchor(record.path, record[lang]));
+                    sources.append(item);
+                }
+                details.append(sources);
+            }
+            article.append(details);
+        }
+        if (section === 1 && data.verification.offline.includes(name)) {
+            article.append(el('p', bilingual('保存済み出力を照合する', 'Verify the saved outputs')),
+                el('pre', 'python -I harness/verify_historical_observations.py --case ' + name),
+                el('p', bilingual('展開先のルートで実行します。入力と生出力のハッシュ、およびこのケースで観測した値を照合します。エンジンは起動しません。',
+                    'Run from the extracted package root. This checks the input and raw output hashes and the values observed in this case without starting either engine.')));
+        }
+        if (section === 1 && data.verification.nativeWindows.includes(name)) {
+            article.append(el('p', bilingual('本家Emueraのログを再実行して照合する（Windows）',
+                    'Replay the Native Emuera log on Windows')),
+                el('pre', 'python -I harness/replay_graphics232_exact.py . "path-to-Emuera1824+v24.exe" "shared-lock-dir" "new-output-dir" --case ' + name + ' --repeat 1'),
+                el('p', bilingual('展開先のルートで実行します。引用符で囲まれた3箇所を、固定版Emueraの実行ファイル、既存の共有ロック用フォルダー、新しい出力先に置き換えます。本家ログを照合する手順です。',
+                    'Run from the extracted package root. Replace the three quoted paths with the pinned Emuera executable, the existing shared lock directory, and a new output directory. This verifies the Native log.')));
+        }
+        const outputs = Object.entries(saved.runOutputs[name] || {}).filter(([, files]) => files.length);
+        const recovered = row.rawEvidence;
+        if (recovered) {
+            const indexedOutputs = Object.values(recovered.outputs).flat();
+            const onlyByteMatch = id => data.rawAssets[id].assignment === 'byte_match_only_output';
+            const groups = [
+                [bilingual('同一バイト列の入力コピー','Byte-match input copies'), recovered.inputs.byte_match_only],
+                [bilingual('共有バッチ入力','Shared batch inputs'), recovered.inputs.shared_inputs],
+                [bilingual('ケース紐付け証拠','Case-linked evidence assets'), recovered.inputs.case_linked_evidence],
+                [bilingual('ケースに紐付く過去出力','Case-attributed historical outputs'), indexedOutputs.filter(id => !onlyByteMatch(id))],
+                [bilingual('SHA一致の出力参照','SHA-matched output references'), indexedOutputs.filter(onlyByteMatch)],
+            ];
+            if (recovered.frozen_array_readback) {
+                groups.push([bilingual('照合済み保存配列入力','Verified archived array input'), [recovered.frozen_array_readback.input]]);
+                groups.push([bilingual('保存配列出力','Archived array outputs'), Object.values(recovered.frozen_array_readback.outputs).flat()]);
+            }
+            if (groups.some(([, ids]) => ids.length) || recovered.supplemental_links.length) {
+                const panel = el('details');
+                panel.append(el('summary', bilingual('証拠ファイル参照と入力の分類',
+                    'Evidence file links and input classifications')));
+                panel.append(el('p', bilingual('参照や同一入力の確認は、全条件・環境を含むシナリオ再現を意味しません。',
+                    'Asset links and verified shared inputs do not establish reproduction of the full scenario and environment.')));
+                if (indexedOutputs.some(onlyByteMatch)) panel.append(el('p', bilingual(
+                    'SHA一致の出力参照で確認できるのはファイルの内容です。実行との対応はケース別の比較票や実行記録で確認してください。',
+                    'SHA-matched output references verify content. Use the case-level comparison or run receipt for attribution.')));
+                if (recovered.supplemental_links.some(link => link.collection === 'numeric-lexical-originals-20261125')) {
+                    panel.append(el('p', bilingual(
+                        '原入力とログは17ケースで共有しています。対象ケースの BEGIN・END と観測値を比較票で確認できます。',
+                        'The original input and logs cover 17 cases. The comparison record identifies each case’s BEGIN and END markers and observed values.')));
+                }
+                if (recovered.supplemental_links.some(link =>
+                    link.collection === 'variadic261-originals-20261113' &&
+                    link.availability === 'shared_batch_marker_observations')) {
+                    panel.append(el('p', bilingual(
+                        '正常値の12ケースは原入力とログを共有しています。ケースごとのマーカーは索引で確認できます。',
+                        'The 12 normal-value cases share the original input and logs. The case index identifies each probe marker.')));
+                }
+                const sharedArrayBatch = recovered.supplemental_links.some(link =>
+                    link.collection === 'ARRAYMUTATION180_SHARED_BATCH');
+                const charaArrayBatch = recovered.supplemental_links.some(link =>
+                    link.collection === 'chara-array-invocation-161');
+                const throwAssertEvidence = recovered.supplemental_links.some(link =>
+                    link.collection === 'throw-stop-20261113-62' ||
+                    link.collection === 'assert-command-20261113-111');
+                const saveIoDeleteReadonly = recovered.supplemental_links.some(link =>
+                    link.collection === 'save-io-boundaries-20261113-204');
+                const initrandNarrowing = recovered.supplemental_links.some(link =>
+                    link.collection === 'initrand-index-narrowing-20261113-260');
+                const recoveredBatch = recovered.supplemental_links.find(
+                    link => link.source === 'recovered_historical_batch_invocation');
+                if (sharedArrayBatch) panel.append(el('p', bilingual(
+                    'この3ケースはMUT0〜MUT17を含む共有バッチログを参照します。U0159/U0162の本家レシートは同じfixtureと本家ログを示しますが、5秒後もプロセス未終了・終了コード未観測で、後処理で終了しています。U0163は公開3.0.0のバッチ出力です。凍結原票から回収した起動情報に、使用した入力・版・引数と出力のSHA-256を記録しました。',
+                    'These three cases link to shared batch logs covering MUT0–MUT17. Native receipts U0159/U0162 identify the same fixture and Native log; the process had not exited after five seconds, no exit code was observed, and cleanup terminated it. U0163 is the 3.0.0 batch output. The recovered invocation identifies the inputs, engine, arguments and output hashes.')));
+                if (recoveredBatch) {
+                    const guide = lang === 'ja' ? recoveredBatch.verification_path_ja : recoveredBatch.verification_path_en;
+                    const route = el('p');
+                    route.append(anchor(recoveredBatch.path, bilingual('PyEmuera 3.0.0の起動情報', 'PyEmuera 3.0.0 invocation')),
+                        document.createTextNode(' · '),
+                        anchor(guide, bilingual('再実行手順', 'Replay instructions')));
+                    panel.append(route);
+                }
+                if (charaArrayBatch) panel.append(el('p', bilingual(
+                    '4件は同じ元ERB・設定・共有バッチログを参照します。各ケースの対象マーカーはリンク先manifestに記載しています。CSVは空ディレクトリ、本家ログは2回とも同一SHA、自然終了は未観測です。Py側は公開3.0.0 Pyz SHAで固定しています。',
+                    'All four cases refer to the same original ERB, configuration and shared batch logs. The linked manifest lists each case’s marker selection. CSV is an empty directory; both Native logs have the same SHA, and natural exit was not observed. The Py side is pinned to the public 3.0.0 Pyz SHA.')));
+                if (throwAssertEvidence) panel.append(el('p', bilingual(
+                    'THROW01はERB 3行目のTHROWで停止し、両エンジンとも診断にTHROW_MARKERを含みます。本家はGUI診断、公開3.0.0は終了コード1とE_SCRIPTのstderrで、診断形式は異なります。ASSERT02はdebug有効のASSERT 0で、本家2回同一ログと公開--debug実行がTRACE_BEFORE_ASSERT後に停止します。通常モードのPy実行は探索的で判定根拠外です。本家probe・表示cropは非公開保持で、SHA-256を各manifestに固定しています。',
+                    'THROW01 stops at the THROW on ERB line 3 and both engines include THROW_MARKER in the diagnostic. The Native GUI window and the public 3.0.0 E_SCRIPT stderr differ in form. ASSERT02 compares debug-enabled ASSERT 0: two identical Native debug runs and the public --debug run stop after TRACE_BEFORE_ASSERT. The normal-mode Py run is exploratory and outside the verdict basis. Native probes and the display crop stay private with their SHA-256 pinned in each manifest.')));
+                if (saveIoDeleteReadonly) panel.append(el('p', bilingual(
+                    'SAVEIO204_delete_readonlyは読み込み専用save03.savへのDELDATA 3を比較します。本家2回のOSエラーログには観測runの私的saveパスが含まれるため、公開分はそのパスのみsave03.savへ置換したマスク派生で、元ログSHA-256はmanifestに保持しています。公開3.0.0はE_INTERNALのPermissionErrorで停止し、本家の自然終了は未観測です。原入力・設定・スロットのSHAは商品コミット635ec6bのmanifestに固定しています。',
+                    'SAVEIO204_delete_readonly compares DELDATA 3 against a readonly save03.sav. Both Native OS-error logs embed the observing run’s private save path, so the public copies are masked derived excerpts replacing only that path with save03.sav; the original log SHA-256 values stay pinned in the manifest. The public 3.0.0 side stops with the E_INTERNAL PermissionError and the Native natural exit was not observed. The original input, setting and slot digests are pinned to product commit 635ec6b.')));
+                if (initrandNarrowing) panel.append(el('p', bilingual(
+                    'INITRAND260の2カードは同一のZZ260入力と両エンジンの観測を共有します。通常条件は両側で同じ仮説値を再現し、負indexでは本家がNEG AFTER以降へ進むのに対し公開3.0.0はERB 19行目のE_RANDOM_STATEで停止します。比較票はrunパスをマスクした派生で、親審査時のステータスもそのまま収録しています。製品d983a6dの再生出力は本家原ログ8f6bfe64と全文一致です。',
+                    'The two INITRAND260 cards share one ZZ260 input and both-engine observations. The normal condition reproduces the same hypothesis values on both sides; at the negative index the Native run continues through NEG AFTER while public 3.0.0 stops with E_RANDOM_STATE at ERB line 19. The comparison record is republished with masked run paths and its parent-review status retained verbatim. The product replay at d983a6d reproduces the Native original log 8f6bfe64 byte-for-byte.')));
+                panel.addEventListener('toggle', () => {
+                    if (!panel.open || panel.dataset.populated) return;
+                    panel.dataset.populated = '1';
+                    for (const [title, ids] of groups) {
+                        if (!ids.length) continue;
+                        const group = el('details');
+                        group.append(el('summary', title + ' · ' + ids.length));
+                        group.addEventListener('toggle', () => {
+                            if (!group.open || group.children.length > 1) return;
+                            for (const id of ids) {
+                                const file = data.rawAssets[id];
+                                const item = el('p');
+                                const role = ({
+                                    shared_batch_original_ERB_U0164:bilingual('共有バッチERB入力 U0164','Shared batch ERB input U0164'),
+                                    shared_batch_original_ERH:bilingual('共有バッチERH入力','Shared batch ERH input'),
+                                    shared_batch_native_configuration:bilingual('本家レシート照合済み設定','Configuration checked by Native receipts'),
+                                    shared_batch_native_log_U0158_MUT0_MUT17:bilingual('共有バッチ本家ログ U0158 (MUT0–MUT17)','Shared batch Native log U0158 (MUT0–MUT17)'),
+                                    historical_shared_batch_pyemuera_log_U0163_MUT0_MUT17:bilingual('過去PyEmuera共有バッチログ U0163 (MUT0–MUT17)','Historical PyEmuera shared batch log U0163 (MUT0–MUT17)'),
+                                    shared_batch_character_array_ERB_input:bilingual('共有文字配列fixture ERB','Shared character-array fixture ERB'),
+                                    shared_batch_game_configuration:bilingual('共有文字配列設定','Shared character-array configuration'),
+                                    shared_batch_native_log_CHARARRAY0_23_two_identical_runs:bilingual('共有本家ログ CHARARRAY0–23 (2回同一)','Shared Native log CHARARRAY0–23 (two identical runs)'),
+                                    historical_shared_batch_pyemuera_3_0_log_CHARARRAY0_23:bilingual('過去PyEmuera 3.0.0ログ CHARARRAY0–23','Historical PyEmuera 3.0.0 log CHARARRAY0–23'),
+                                    shared_game_configuration:bilingual('共有ゲーム設定','Shared game configuration'),
+                                    throw01_case_fixture_ERB:bilingual('THROW01ケースERB入力','THROW01 case ERB input'),
+                                    assert02_debug_case_fixture_ERB:bilingual('ASSERT02 debugケースERB入力','ASSERT02 debug case ERB input'),
+                                    saveio204_delete_readonly_case_fixture_ERB:bilingual('SAVEIO204ケースERB入力','SAVEIO204 case ERB input'),
+                                    initrand260_shared_case_fixture_ERB:bilingual('INITRAND260共有ケースERB入力','INITRAND260 shared case ERB input'),
+                                    native_log_THROW01_single_observed_run:bilingual('本家ログ THROW01 (1回観測)','Native log THROW01 (single observed run)'),
+                                    native_log_ASSERT02_debug_two_identical_runs:bilingual('本家ログ ASSERT02 debug (2回同一)','Native log ASSERT02 debug (two identical runs)'),
+                                    native_debug_console_log_ASSERT02_two_identical_runs:bilingual('本家debugコンソールログ (2回同一)','Native debug console log (two identical runs)'),
+                                    native_log_delete_readonly_native_01_masked_derived:bilingual('本家ログ delete_readonly native-01 (マスク派生)','Native log delete_readonly native-01 (masked derived)'),
+                                    native_log_delete_readonly_native_02_masked_derived:bilingual('本家ログ delete_readonly native-02 (マスク派生)','Native log delete_readonly native-02 (masked derived)'),
+                                    native_log_ZZ260_INITRAND_two_identical_runs:bilingual('本家ログ ZZ260_INITRAND (2回同一)','Native log ZZ260_INITRAND (two identical runs)'),
+                                    historical_pyemuera_3_0_stdout_BEFORE_THROW:bilingual('過去PyEmuera 3.0.0 stdout BEFORE_THROW','Historical PyEmuera 3.0.0 stdout BEFORE_THROW'),
+                                    historical_pyemuera_3_0_stderr_E_SCRIPT_THROW_MARKER:bilingual('過去PyEmuera 3.0.0 stderr E_SCRIPT','Historical PyEmuera 3.0.0 stderr E_SCRIPT'),
+                                    historical_pyemuera_3_0_debug_stdout:bilingual('過去PyEmuera 3.0.0 debug stdout','Historical PyEmuera 3.0.0 debug stdout'),
+                                    historical_pyemuera_3_0_debug_stderr_E_ASSERT:bilingual('過去PyEmuera 3.0.0 debug stderr E_ASSERT','Historical PyEmuera 3.0.0 debug stderr E_ASSERT'),
+                                    exploratory_pyemuera_3_0_normal_mode_stdout:bilingual('探索的通常モードstdout (判定根拠外)','Exploratory normal-mode stdout (outside the verdict basis)'),
+                                    exploratory_pyemuera_3_0_normal_mode_stderr_empty:bilingual('探索的通常モードstderr (空)','Exploratory normal-mode stderr (empty)'),
+                                    historical_pyemuera_3_0_log_pre_command_snapshot:bilingual('過去PyEmuera 3.0.0ログ (コマンド前snapshot)','Historical PyEmuera 3.0.0 log (pre-command snapshot)'),
+                                    historical_pyemuera_3_0_stdout_stops_at_NEG_BEFORE:bilingual('過去PyEmuera 3.0.0 stdout (NEG BEFOREで停止)','Historical PyEmuera 3.0.0 stdout (stops at NEG BEFORE)'),
+                                    historical_pyemuera_3_0_stderr_E_RANDOM_STATE_line_19:bilingual('過去PyEmuera 3.0.0 stderr E_RANDOM_STATE 19行目','Historical PyEmuera 3.0.0 stderr E_RANDOM_STATE line 19'),
+                                    historical_pyemuera_3_0_log:bilingual('過去PyEmuera 3.0.0ログ','Historical PyEmuera 3.0.0 log'),
+                                })[file.role] || file.role;
+                                item.append(anchor(file.path, file.path), el('code',
+                                    ' · ' + role + ' · SHA-256 ' + file.sha256 + ' · ' + file.source));
+                                if (file.archive_member) item.append(el('code', ' · ' + file.archive_member));
+                                if (file.role === 'historical_native_display' || file.role === 'historical Native output crop') {
+                                    const capture = el('img');
+                                    capture.src = evidenceLink(file.path);
+                                    capture.alt = bilingual('Emuera1824+v24の保存画面', 'Saved Emuera1824+v24 display');
+                                    capture.loading = 'lazy';
+                                    capture.style.display = 'block';
+                                    capture.style.maxWidth = '100%';
+                                    item.append(capture);
+                                }
+                                if (file.preview !== undefined) item.append(el('pre', file.preview));
+                                group.append(item);
+                            }
+                        });
+                        panel.append(group);
+                    }
+                    const savedComparisons = recovered.supplemental_links.filter(
+                        link => link.source === 'saved_three_engine_observations' || link.source === 'verified_archived_launch_inputs' || link.source === 'case_bound_find_element' || link.source === 'case_bound_paired_boundary' || link.source === 'case_bound_original_observations' || link.source === 'case_bound_archived_transcripts' || link.source === 'case_bound_print_display' || link.source === 'case_bound_csv_string' || link.source === 'case_bound_historical_batch' || link.source === 'case_bound_csv_process' || link.source === 'case_bound_numeric_variadic' || link.source === 'case_bound_display_batches' || link.source === 'case_bound_operator_batches' || link.source === 'case_bound_graphics_cases' || link.source === 'case_bound_wait_and_array' || link.source === 'case_bound_grouped_graphics_bar' || link.source === 'case_bound_observation_boundary' || link.source === 'case_bound_priority_current' || link.source === 'case_bound_saved_regression' || link.source === 'case_bound_new_guard_followup' || link.source === 'case_bound_successor_boundary');
+                    if (savedComparisons.length) {
+                        panel.append(disclosure(
+                            bilingual('保存済みの比較結果', 'Saved comparison results'),
+                            savedComparisons, link => {
+                                const item = el('section');
+                                item.append(el('pre', link.preview),
+                                    anchor(link.path, bilingual('記録元を開く', 'Open source record')),
+                                    el('code', ' · SHA-256 ' + link.sha256));
+                                if (link.verification_path_ja) item.append(anchor(lang === 'ja' ? link.verification_path_ja : link.verification_path_en, bilingual('照合手順', 'Verification procedure')));
+                                for (const file of link.observation_files || []) {
+                                    const line = el('div');
+                                    line.append(anchor(file.path, file.label));
+                                    item.append(line);
+                                }
+                                return item;
+                            }));
+                    }
+                    const pairedReplays = recovered.supplemental_links.filter(link =>
+                        link.source === 'paired_launch_replay');
+                    if (pairedReplays.length) {
+                        panel.append(disclosure(
+                            bilingual('本家の保存観測とCLI再実行', 'Saved Native observations and CLI replay'),
+                            pairedReplays, link => {
+                                const item = el('section');
+                                item.append(anchor(link.path, bilingual('照合記録を開く', 'Open comparison record')),
+                                    el('code', ' · SHA-256 ' + link.sha256), el('pre', link.preview));
+                                return item;
+                            }));
+                    }
+                    const sharedStreams = recovered.supplemental_links.filter(link =>
+                        link.availability === 'shared_cli_stream_replay');
+                    if (sharedStreams.length) {
+                        panel.append(disclosure(
+                            bilingual('共有実行で再現したCLI出力', 'Reproduced CLI output from shared runs'),
+                            sharedStreams, link => {
+                                const item = el('section');
+                                item.append(el('h4', link.role),
+                                    anchor(link.path, bilingual('出力ファイル', 'Output file')),
+                                    el('code', ' · SHA-256 ' + link.sha256),
+                                    el('p', bilingual('終了コード ', 'Exit code ') + link.exit_code),
+                                    el('pre', link.preview || bilingual('（出力なし）', '(Empty output)')),
+                                    anchor(link.record_path, bilingual('入力・起動引数の索引', 'Input and launch index')));
+                                return item;
+                            }));
+                    }
+                    const newReplays = recovered.supplemental_links.filter(link =>
+                        link.availability === 'new_engine_replay_output');
+                    if (newReplays.length) {
+                        panel.append(disclosure(
+                            bilingual('原入力で新たに採取した実行結果', 'New runs on the original input'),
+                            newReplays, link => {
+                                const item = el('section');
+                                item.append(anchor(link.path, link.role),
+                                    el('code', ' · SHA-256 ' + link.sha256),
+                                    el('pre', link.preview));
+                                return item;
+                            }));
+                    }
+                    const archivedDerived = recovered.supplemental_links.filter(link =>
+                        link.availability === 'archived_derived_output');
+                    if (archivedDerived.length) {
+                        panel.append(disclosure(
+                            bilingual('保存ログの公開用写し', 'Public copies of archived logs'),
+                            archivedDerived, link => {
+                                const item = el('section');
+                                item.append(anchor(link.path, link.role),
+                                    el('code', ' · SHA-256 ' + link.sha256),
+                                    el('pre', link.preview));
+                                return item;
+                            }));
+                    }
+                    const observerFollowups = recovered.supplemental_links.filter(link =>
+                        link.availability === 'corrected_observer_followup');
+                    if (observerFollowups.length) {
+                        panel.append(el('p', bilingual(
+                            '元の試行で不足した観測について、入力条件や観測方法を調整した後続試行の結果を参照できます。',
+                            'These follow-up runs adjust the input or observation method to capture what the original run could not.')));
+                        panel.append(disclosure(
+                            bilingual('後続試行の結果', 'Follow-up results'),
+                            observerFollowups, link => {
+                                const item = el('section');
+                                item.append(anchor(link.path, link.role),
+                                    el('code', ' · SHA-256 ' + link.sha256),
+                                    ...(link.preview === undefined ? [] : [el('pre', link.preview)]));
+                                if (link.is_image) {
+                                    const image = el('img');
+                                    const src = evidenceLink(link.path);
+                                    const role = link.path.endsWith('/after-enter.png')
+                                        ? bilingual('空Enter後の本家画面', 'Native screen after empty Enter')
+                                        : bilingual('空Enter前の本家画面', 'Native screen before empty Enter');
+                                    image.src = src;
+                                    image.alt = name + ' · ' + role;
+                                    image.loading = 'lazy';
+                                    item.append(imageActions({id:name, type:'Emuera', role, path:link.path, src}, image));
+                                }
+                                return item;
+                            }));
+                    }
+                    const executionRoutes = recovered.supplemental_links.filter(
+                        link => link.source === 'portable_execution_route');
+                    if (executionRoutes.length) {
+                        panel.append(disclosure(
+                            bilingual('照合・再実行の入口', 'Verification and replay routes'),
+                            executionRoutes, link => {
+                                const section = el('section');
+                                const guide = lang === 'ja' ? link.verification_path_ja : link.verification_path_en;
+                                section.append(anchor(guide, bilingual('照合手順', 'Verification procedure')),
+                                    el('p', link.record_pointer),
+                                    anchor(link.path, bilingual('ケース別索引', 'Case index')));
+                                for (const ref of link.route_sources) {
+                                    const line = el('p');
+                                    line.append(anchor(ref.path, ref.path), el('code', ' · ' + ref.case_pointer));
+                                    section.append(line);
+                                }
+                                return section;
+                            }));
+                    }
+                    const otherLinks = recovered.supplemental_links.filter(link =>
+                        link.source !== 'portable_execution_route' &&
+                        link.source !== 'recovered_historical_batch_invocation' &&
+                        link.source !== 'saved_three_engine_observations' &&
+                        link.source !== 'verified_archived_launch_inputs' &&
+                        link.source !== 'case_bound_find_element' &&
+                        link.source !== 'case_bound_paired_boundary' &&
+                        link.source !== 'case_bound_original_observations' &&
+                        link.source !== 'case_bound_archived_transcripts' &&
+                        link.source !== 'case_bound_print_display' &&
+                        link.source !== 'case_bound_csv_string' &&
+                        link.source !== 'case_bound_historical_batch' &&
+                        link.source !== 'case_bound_csv_process' &&
+                        link.source !== 'case_bound_numeric_variadic' &&
+                        link.source !== 'case_bound_display_batches' &&
+                        link.source !== 'case_bound_operator_batches' &&
+                        link.source !== 'case_bound_graphics_cases' &&
+                        link.source !== 'case_bound_wait_and_array' &&
+                        link.source !== 'case_bound_grouped_graphics_bar' &&
+                        link.source !== 'case_bound_observation_boundary' &&
+                        link.source !== 'case_bound_priority_current' &&
+                        link.source !== 'case_bound_saved_regression' &&
+                        link.source !== 'case_bound_new_guard_followup' &&
+                        link.source !== 'case_bound_successor_boundary' &&
+                        !['new_engine_replay_output', 'corrected_observer_followup', 'archived_derived_output', 'shared_cli_stream_replay'].includes(link.availability));
+                    if (otherLinks.length) {
+                        const refs = el('details');
+                        refs.append(el('summary', bilingual(
+                            charaArrayBatch ? '共有バッチ範囲と照合元' : (throwAssertEvidence || saveIoDeleteReadonly || initrandNarrowing) ? '回収証拠の範囲と固定元' : 'fixture-layoutと本家実行レシート',
+                            charaArrayBatch ? 'Shared batch scope and pinned source' : (throwAssertEvidence || saveIoDeleteReadonly || initrandNarrowing) ? 'Recovered evidence scope and pinned sources' : 'Fixture layout and Native run receipts')));
+                        refs.addEventListener('toggle', () => {
+                            if (!refs.open || refs.children.length > 1) return;
+                            for (const link of otherLinks) {
+                                const item = el('p');
+                                if (link.path) {
+                                    item.append(anchor(link.path, link.role + ' · ' + link.path),
+                                        el('code', ' · SHA-256 ' + link.sha256 + ' · ' + link.source));
+                                } else if (link.availability === 'py_original_input_receipt_not_included') {
+                                    item.append(el('span', bilingual(
+                                        'U0163の過去Py出力に対応する元入力レシートは、この参照セットに含まれません。',
+                                        'The original input receipt paired with the historical U0163 Py output is not included in this reference set.')));
+                                } else item.append(el('pre', JSON.stringify(link, null, 2)));
+                                refs.append(item);
+                            }
+                        });
+                        panel.append(refs);
+                    }
+                });
+                article.append(panel);
+            }
+        }
+        addObservations(article,nativeByCase.get(name) || [],recoveryByCase.get(name) || [],!outputs.length,savedByCase.get(name) || [],[name]);
+        if (outputs.length) {
+            const panel = el('details');
+            panel.append(el('summary', bilingual('実行ログの全文', 'Full run logs')));
+            panel.append(el('p', bilingual('複数の条件を含むログがあります。このケースへの到達は、該当する値・マーカー・診断で確認してください。',
+                'Some runs cover multiple conditions. Check the value, marker or diagnostic for this case to verify it was reached.')));
+            for (const [engine, files] of outputs) {
+                panel.append(disclosure(engine, files, file => {
+                    const item = el('section');
+                    item.append(anchor(file.path, file.path), el('code', ' SHA-256 ' + file.sha256),
+                        el('pre', saved.texts[file.sha256]));
+                    return item;
+                }));
+            }
+            article.append(panel);
+        }
     }
     return article;
 }
@@ -607,17 +1117,25 @@ function localize(limit=30) {
     get('referenceHelp').href = '../reference/README' + (lang === 'ja' ? '.ja' : '') + '.md';
     get('glossary').textContent = bilingual('専門用語の対訳','Bilingual glossary');
     get('glossary').href = '../reference/glossary.html';
+    get('arrayColorMatrix').textContent = bilingual('多次元配列・ColorMatrixの比較（15条件）','Multidimensional arrays and ColorMatrix comparison (15 conditions)');
+    get('arrayColorMatrix').href = evidenceLink('evidence/array-and-colormatrix-20261201/index.html');
     const {mainTotal,mainReadable,mainRaw,mainExcerptOnly} = saved.coverage;
     const format = number => number.toLocaleString(lang);
     get('coverage').textContent = lang === 'ja'
         ? '主シナリオ ' + format(mainReadable) + ' / ' + format(mainTotal) + ' 件で実行結果を閲覧できます。ログ本文または画面あり ' + format(mainRaw) + ' 件、観測の抜粋のみ ' + format(mainExcerptOnly) + ' 件。'
         : 'Execution results are readable for ' + format(mainReadable) + ' of ' + format(mainTotal) + ' main scenarios. ' + format(mainRaw) + ' have log text or captures, and ' + format(mainExcerptOnly) + ' have observation excerpts only.';
     if (data.frozenResults) {
+        const readable = new Set([...saved.coverage.mainCaseIds, ...frozen.map(row => row.id)]);
+        const followupOnly = data.scenarios.filter(row => !readable.has(row.i)
+            && row.rawEvidence?.supplemental_links.some(link =>
+                link.availability === 'corrected_observer_followup' && link.preview?.trim())).length;
         get('coverage').textContent = lang === 'ja'
-            ? '主シナリオ ' + format(mainReadable + frozen.length) + ' / ' + format(mainTotal)
+            ? '主シナリオ ' + format(readable.size) + ' / ' + format(mainTotal)
               + ' 件で保存された結果を閲覧できます。原ログ・画面や比較票からの抜粋を含みます。'
-            : 'Saved results are readable for ' + format(mainReadable + frozen.length) + ' of ' + format(mainTotal)
-              + ' main scenarios, including original logs, screen captures, and excerpts from comparison records.';
+              + (followupOnly ? ' 別の ' + format(followupOnly) + ' 件では、観測用コードを調整した後続試行の結果を閲覧できます。' : '')
+            : 'Saved results are readable for ' + format(readable.size) + ' of ' + format(mainTotal)
+              + ' main scenarios, including original logs, screen captures, and excerpts from comparison records.'
+              + (followupOnly ? ' A further ' + format(followupOnly) + ' have readable follow-up results obtained with adjusted observation code.' : '');
     }
     get('language').textContent = lang === 'ja' ? 'English' : '日本語';
     get('searchLabel').textContent = d.search;

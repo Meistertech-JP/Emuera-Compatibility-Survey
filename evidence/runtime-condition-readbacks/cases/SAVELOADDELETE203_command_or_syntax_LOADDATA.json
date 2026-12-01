@@ -1,0 +1,134 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "cases": {
+    "SAVELOADDELETE203_command_or_syntax_LOADDATA": {
+      "historical_verdict": "matched_scoped",
+      "scope": "Normal own-format persistence: selected17 fields restored, GLOBAL0 mutation retained, SYSTEM_LOADEND→EVENTLOAD, old callstack abandoned, slot3 deleted/missing delete continues, CHKDATA1/0/1 and caption agree. SAVEDATA helpers2/order12 and sentinels unchanged; raw logs match.",
+      "input_refs": [
+        {
+          "file": "SAVELOADDELETE203/native-01/ERB/SAVE203.ERH",
+          "sha256": "a4dbb21306a5f06ad0c5357c4eb36244578e56cc992e0b015eb0aef6e450c372",
+          "role": "exact historical input"
+        },
+        {
+          "file": "SAVELOADDELETE203/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "14df9486b7fe5908df2d6f41c74e0968a596e19a4e8878c963507a5cdbc90437",
+          "role": "exact historical input"
+        },
+        {
+          "file": "SAVELOADDELETE203/native-01/csv/CHARA0.CSV",
+          "sha256": "36eba93a83514316810761bcd23049880b79fbefc1d3b418f8848420ab916e3c",
+          "role": "exact historical input"
+        },
+        {
+          "file": "SAVELOADDELETE203/native-01/csv/CHARA10.CSV",
+          "sha256": "e91ab333c3bf0573d1be7230b2f2a1872203305c7ff818f07e2596317def077a",
+          "role": "exact historical input"
+        },
+        {
+          "file": "SAVELOADDELETE203/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact historical input"
+        }
+      ],
+      "archive_output_refs": {
+        "Emuera": [
+          {
+            "file": "SAVELOADDELETE203/native-01/emuera.log",
+            "sha256": "3632696655a2030c24456dacc01f9b2f2ff9f86a790ce8323bb3770c4c5ff8ce",
+            "role": "original Emuera OUTPUTLOG"
+          },
+          {
+            "file": "SAVELOADDELETE203/native-02/emuera.log",
+            "sha256": "3632696655a2030c24456dacc01f9b2f2ff9f86a790ce8323bb3770c4c5ff8ce",
+            "role": "original Emuera OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "SAVELOADDELETE203/py/.pyemuera/logs/emuera.log",
+            "sha256": "3632696655a2030c24456dacc01f9b2f2ff9f86a790ce8323bb3770c4c5ff8ce",
+            "role": "original PyEmuera OUTPUTLOG"
+          }
+        ]
+      },
+      "native_natural_exit": "unobserved",
+      "results": {
+        "shared": {
+          "options": [
+            "--debug",
+            "."
+          ],
+          "stdin_hex": "",
+          "comparison": "native_history_byte_match",
+          "selected": [
+            "SYSTEM_LOADEND",
+            "RESTORED DAY=31",
+            "RESTORED MONEY=12345",
+            "RESTORED FLAG0=456",
+            "RESTORED SAVESTR0=[saved]",
+            "RESTORED CHARANUM=2",
+            "RESTORED NO0=0",
+            "RESTORED NO1=10",
+            "RESTORED CFLAG0=91",
+            "RESTORED CFLAG1=92",
+            "RESTORED TARGET=1",
+            "RESTORED MASTER=0",
+            "RESTORED ASSI=-1",
+            "RESTORED UDN0=77",
+            "RESTORED UDN1=88",
+            "RESTORED UDS0=[SAVEDLEFT]",
+            "RESTORED UDS1=[SAVEDRIGHT]",
+            "RESTORED GLOBAL0=999",
+            "EVENTLOAD"
+          ],
+          "runs": {
+            "public": {
+              "exit_code": 0,
+              "start_utc": "2026-11-28T19:34:24.658734+00:00",
+              "end_utc": "2026-11-28T19:34:25.157125+00:00",
+              "streams": {
+                "stdout.bin": {
+                  "path": "evidence/runtime-condition-readbacks/streams/9e9393a8c64573bb3acddf55126a4d98b13108b476aba931079114de8d2544d5.bin",
+                  "sha256": "9e9393a8c64573bb3acddf55126a4d98b13108b476aba931079114de8d2544d5"
+                },
+                "stderr.bin": {
+                  "path": "evidence/runtime-condition-readbacks/streams/9805a618505b1f5e5f103b8c698d3d619cdcfe31d4e73bf34ada4a3483c16d7b.bin",
+                  "sha256": "9805a618505b1f5e5f103b8c698d3d619cdcfe31d4e73bf34ada4a3483c16d7b"
+                },
+                "pyemuera-emuera.log": {
+                  "path": "evidence/runtime-condition-readbacks/streams/3632696655a2030c24456dacc01f9b2f2ff9f86a790ce8323bb3770c4c5ff8ce.bin",
+                  "sha256": "3632696655a2030c24456dacc01f9b2f2ff9f86a790ce8323bb3770c4c5ff8ce"
+                }
+              }
+            },
+            "candidate": {
+              "exit_code": 0,
+              "start_utc": "2026-11-28T19:34:25.157125+00:00",
+              "end_utc": "2026-11-28T19:34:25.691649+00:00",
+              "streams": {
+                "stdout.bin": {
+                  "path": "evidence/runtime-condition-readbacks/streams/9e9393a8c64573bb3acddf55126a4d98b13108b476aba931079114de8d2544d5.bin",
+                  "sha256": "9e9393a8c64573bb3acddf55126a4d98b13108b476aba931079114de8d2544d5"
+                },
+                "stderr.bin": {
+                  "path": "evidence/runtime-condition-readbacks/streams/9805a618505b1f5e5f103b8c698d3d619cdcfe31d4e73bf34ada4a3483c16d7b.bin",
+                  "sha256": "9805a618505b1f5e5f103b8c698d3d619cdcfe31d4e73bf34ada4a3483c16d7b"
+                },
+                "pyemuera-emuera.log": {
+                  "path": "evidence/runtime-condition-readbacks/streams/3632696655a2030c24456dacc01f9b2f2ff9f86a790ce8323bb3770c4c5ff8ce.bin",
+                  "sha256": "3632696655a2030c24456dacc01f9b2f2ff9f86a790ce8323bb3770c4c5ff8ce"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "unresolved": {}
+}

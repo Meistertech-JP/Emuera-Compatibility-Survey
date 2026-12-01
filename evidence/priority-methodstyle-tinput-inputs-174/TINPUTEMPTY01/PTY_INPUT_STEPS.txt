@@ -1,0 +1,8 @@
+PyEmuera 3.0.0 timed-input blank-line observation
+
+Command: python -I PyEmuera-3.0.0.pyz --wait game
+Two separate fresh runtime directories, each with a copy of the pinned pyz and the same ERB fixture. Interaction was through an isolated exec PTY, not the user's desktop console.
+
+Both runs: sent an empty line at TINPUT. PyEmuera immediately emitted RESULT=42; AFTER_TINPUT_EMPTY, selecting the declared default. Then sent 0 at the fixture's trailing INPUT; the process exited with code 0.
+
+This is a normalized note from the interactive tool output, not a raw PTY byte capture. Raw engine OUTPUTLOG and emuera.log bytes for both runs are retained in py/run01 and py/run02.

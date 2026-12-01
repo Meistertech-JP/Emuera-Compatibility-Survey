@@ -1,0 +1,94 @@
+{
+  "case_id": "CONVERT_EXPLORATORY_ROUTING_LITERAL_FAILURE_20261116",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "unverified",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "3b61ae1605396f6486a548b3e45aded96dc8e736f8da7f6a9d086d11ddbd7774",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/results/0",
+        "value": {
+          "case_id": "CONVERT_EXPLORATORY_ROUTING_LITERAL_FAILURE_20261116",
+          "registered_verdict": "unverified",
+          "original_case": "CONVERT_ROUTING_RADICES_20261116",
+          "native_original_sha256": "7bbe810012e39f9ef87381c4d6d10e53b6554dd7a41cc3e70ee889dea1dd177d",
+          "original_public_stdout_sha256": "fbe74afb5f6f0f130d718ba0cc0a079305c0553b40240b0f23e4a600d95b7315",
+          "original_public_stderr_sha256": "0bb43520ca8a1c31a4081cfd096be3a83a71b0c95c00d2a8998653abcdcebb81",
+          "scoped_observation": "Six calls only: expression+method variants at CV0/CV1/CV2. Native B evaluation marker is 21; public 3.0.0 B is 12. Both stop with E_SYNTAX at MAIN.ERB:71 on literal 9223372036854775808, before CV3 and DONE.",
+          "fresh_runs": {
+            "public-3.0.0": {
+              "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+              "argv": [
+                "python",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "."
+              ],
+              "returncode": 1,
+              "stdout_sha256": "fbe74afb5f6f0f130d718ba0cc0a079305c0553b40240b0f23e4a600d95b7315",
+              "stdout_matches_original_public": true,
+              "stderr_sha256": "0bb43520ca8a1c31a4081cfd096be3a83a71b0c95c00d2a8998653abcdcebb81",
+              "stderr_matches_original_public": true,
+              "six_expected_lines_present": false,
+              "cv3_or_done_present": false
+            },
+            "5ab5": {
+              "pyz_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+              "argv": [
+                "python",
+                "-I",
+                "PyEmuera-3.1.0.dev1.pyz",
+                "."
+              ],
+              "returncode": 1,
+              "stdout_sha256": "66ff5ef434f94f1c044140fe52718fbc56b8718075bf2b237eb2a3a46fe7dbb8",
+              "stdout_matches_original_public": false,
+              "stderr_sha256": "0bb43520ca8a1c31a4081cfd096be3a83a71b0c95c00d2a8998653abcdcebb81",
+              "stderr_matches_original_public": true,
+              "six_expected_lines_present": true,
+              "cv3_or_done_present": false
+            }
+          },
+          "candidate_comparison_to_native": {
+            "public-3.0.0": {
+              "six_native_lines_present": true,
+              "observed_helper_counter_B": 12
+            },
+            "5ab5": {
+              "six_native_lines_present": true,
+              "observed_helper_counter_B": 21
+            }
+          },
+          "narrow_scope_guard": "The failure is a boundary of this exploratory fixture/run, not a general CONVERT spec or a measurement of MinValue conversion. The over-range literal fails during parsing/evaluation before CV3 call markers; no completed routing case is claimed."
+        }
+      },
+      {
+        "source_pointer": "/readback/CONVERT_EXPLORATORY_ROUTING_LITERAL_FAILURE_20261116",
+        "value": {
+          "scope": "Six calls before an overflowing literal stops all engines on line 71. B=21 in Native/current, 12 in public. CV3 and DONE were not reached; original verdict remains unverified.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_misc\": {\n    \"observations\": [\n      \"CV0_EXPR OUT=[1010] R=777 RS=[KEEP] A=2 B=21 C=71\",\n      \"CV0_METHOD OUT=[HOLD] R=777 RS=[1010] A=2 B=21 C=71\",\n      \"CV1_EXPR OUT=[10] R=777 RS=[KEEP] A=2 B=21 C=71\",\n      \"CV1_METHOD OUT=[HOLD] R=777 RS=[10] A=2 B=21 C=71\",\n      \"CV2_EXPR OUT=[a] R=777 RS=[KEEP] A=2 B=21 C=71\",\n      \"CV2_METHOD OUT=[HOLD] R=777 RS=[a] A=2 B=21 C=71\"\n    ]\n  }\n}"
+          ],
+          "evidence_count": 6,
+          "condition_review": {
+            "saved_misc": {
+              "observations": [
+                "CV0_EXPR OUT=[1010] R=777 RS=[KEEP] A=2 B=21 C=71",
+                "CV0_METHOD OUT=[HOLD] R=777 RS=[1010] A=2 B=21 C=71",
+                "CV1_EXPR OUT=[10] R=777 RS=[KEEP] A=2 B=21 C=71",
+                "CV1_METHOD OUT=[HOLD] R=777 RS=[10] A=2 B=21 C=71",
+                "CV2_EXPR OUT=[a] R=777 RS=[KEEP] A=2 B=21 C=71",
+                "CV2_METHOD OUT=[HOLD] R=777 RS=[a] A=2 B=21 C=71"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

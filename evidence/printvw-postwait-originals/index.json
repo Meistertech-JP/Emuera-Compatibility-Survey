@@ -1,0 +1,69 @@
+{
+  "schema": "survey-archived-printvw-postwait/1",
+  "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "freeze_inventory_sha256": "0fad84890d7c84e3c15c31d4412d12c665743f1049e8fb4d114787c928c97eae",
+  "cases": {
+    "PRINTVW_POSTWAIT01": {
+      "historical_verdict": "unverified",
+      "inputs": [
+        {
+          "file": "ERB/PRINTVW02.ERB",
+          "sha256": "65a9eee1300ad15dabc5688a9fafdd995f631463ccab1615ee770b0fc42dcee4",
+          "role": "historical fixture",
+          "archive_member": "evidence/printvw-wait-resume-20261113-98/variants/PRINTVW02/ERB/PRINTVW02.ERB"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "native-before-wait-crop.png",
+            "sha256": "971bf524d92fc219acc8fcebcf99864bd3e2fd2317fa54508086a47c20e31ce7",
+            "role": "historical Native output crop",
+            "archive_member": "evidence/printvw-wait-resume-20261113-98/native-before-wait-crop.png"
+          },
+          {
+            "file": "native-after-key-crop.png",
+            "sha256": "6b48d4f0cde9644b1903d8096d8dc6c584b1fa3d3b96d60d079740d20acd37f8",
+            "role": "historical Native output crop",
+            "archive_member": "evidence/printvw-wait-resume-20261113-98/native-after-key-crop.png"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "py.stdout.txt",
+            "sha256": "c087c48a9e6070ac3ca208d8cb5f3166abfb36fab13a1fe9743908f2d915fc72",
+            "role": "historical PyEmuera stdout",
+            "archive_member": "evidence/printvw-wait-resume-20261113-98/py.stdout.txt"
+          },
+          {
+            "file": "py.stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "role": "historical PyEmuera stderr",
+            "archive_member": "evidence/printvw-wait-resume-20261113-98/py.stderr.txt"
+          }
+        ]
+      },
+      "public_run": {
+        "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "stdin_hex": "0a",
+        "returncode": 0
+      },
+      "observed_native": {
+        "before_picture": [
+          "Now Loading...",
+          "BEFORE_PRINTVW"
+        ],
+        "after_picture": [
+          "Now Loading...",
+          "BEFORE_PRINTVW",
+          "17",
+          "ABC"
+        ],
+        "after_printvw_marker_observed": false,
+        "wait_release_observed": false
+      },
+      "comparison_limit_en": "The Native images show the numeric output and letters in the input field. Continuation after PRINTVW is observed only on PyEmuera.",
+      "comparison_limit_ja": "本家の保存画像では数値と入力欄の文字を確認できる。PRINTVW 後の継続マーカーがあるのは PyEmuera の出力のみ。"
+    }
+  }
+}

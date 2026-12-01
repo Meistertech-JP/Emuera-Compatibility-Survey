@@ -1,0 +1,106 @@
+{
+  "case_id": "POWERINFINITY",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "native_lines": [
+      "Now Loading...",
+      "SEARCHBOUND01.ERBの3行目でエラーが発生しました:Emuera1824+v24",
+      "POWER A, 2, 1024",
+      "エラー内容：累乗結果が無限大です",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_diagnostic": {
+      "line": 3,
+      "body": "累乗結果が無限大です"
+    },
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/power-unicode-original-historical/inputs/4df76c352f27b0f353d2df47449590d334d9e6d487af3eff29a1e01e28ebab12/SEARCHBOUND01.ERB",
+        "sha256": "4df76c352f27b0f353d2df47449590d334d9e6d487af3eff29a1e01e28ebab12"
+      },
+      "emuera.config": {
+        "path": "evidence/power-unicode-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/power-unicode-original-historical/POWERINFINITY/native.log",
+        "sha256": "3e86d7c4b83d710bffcdec614196a42997dd21537ca072e7fccdd7f564e81b4d",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/power-unicode-original-historical/POWERINFINITY/stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/power-unicode-original-historical/POWERINFINITY/stderr.bin",
+        "sha256": "b5a911959a9165a04ffba13c1a3ad65e792305431f640541be9b79283f8d0f4f",
+        "encoding": "cp932"
+      }
+    },
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:3: E_ARITH: 累乗結果が無限大です",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3"
+        ],
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b5a911959a9165a04ffba13c1a3ad65e792305431f640541be9b79283f8d0f4f.bin",
+            "sha256": "b5a911959a9165a04ffba13c1a3ad65e792305431f640541be9b79283f8d0f4f",
+            "size": 100
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:3: E_ARITH: 累乗結果が無限大です",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3"
+        ],
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b5a911959a9165a04ffba13c1a3ad65e792305431f640541be9b79283f8d0f4f.bin",
+            "sha256": "b5a911959a9165a04ffba13c1a3ad65e792305431f640541be9b79283f8d0f4f",
+            "size": 100
+          }
+        }
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_natural_exit_observed": false,
+    "scope": "First diagnostic location and message, and output before it. After-fault state was not observed."
+  }
+}

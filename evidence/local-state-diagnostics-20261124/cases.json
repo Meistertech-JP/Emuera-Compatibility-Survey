@@ -1,0 +1,111 @@
+{
+  "cases": [
+    {
+      "case_id": "DYNAMIC_RECURSIVE_LOCAL_20261115",
+      "fixture": {
+        "path": "DYNAMIC_RECURSIVE_LOCAL_20261115/SEARCHBOUND01.ERB",
+        "sha256": "fa78f4b129b1acda5f123ca3f7f8230a86d03bde55122da14e41be7c69574990",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL DYN_BEGIN",
+        "CALL DYNTEXT",
+        "CALL DYNTEXT",
+        "CALL DYNREC",
+        "PRINTL DYN_DONE",
+        "OUTPUTLOG",
+        "QUIT",
+        "",
+        "@DYNTEXT",
+        "#DIMS DYNAMIC DYN_TEXT",
+        "DYN_TEXT = \"fresh\"",
+        "PRINTFORML TEXT_INIT=%DYN_TEXT%",
+        "DYN_TEXT = %DYN_TEXT%/x",
+        "PRINTFORML TEXT_AFTER=%DYN_TEXT%",
+        "RETURN",
+        "",
+        "@DYNREC",
+        "#DIMS DYNAMIC DYN_REC_TEXT",
+        "DYN_DEPTH++",
+        "IF DYN_DEPTH == 1",
+        " DYN_REC_TEXT = \"outer\"",
+        " PRINTL ENTER_OUTER",
+        " CALL DYNREC",
+        " PRINTFORML RESUME_OUTER=%DYN_REC_TEXT%",
+        "ELSE",
+        " DYN_REC_TEXT = \"inner\"",
+        " PRINTFORML ENTER_INNER=%DYN_REC_TEXT%",
+        "ENDIF",
+        "DYN_DEPTH--",
+        "RETURN"
+      ],
+      "additional_inputs": {
+        "ERB/DYNAMICBOUND01.ERH": {
+          "path": "DYNAMIC_RECURSIVE_LOCAL_20261115/DYNAMICBOUND01.ERH",
+          "sha256": "88a4ee42f17324a525cbf2df6e8da5cbf6b9a495a260fb2c1005a2caa4c5aa64",
+          "encoding": "utf-8-sig"
+        }
+      },
+      "outputs": [
+        {
+          "path": "DYNAMIC_RECURSIVE_LOCAL_20261115/native-01.log",
+          "sha256": "413c1fe9d3f55e9d2d822f5edf24f62c20e37e2fe4b0229cfc887301becba2ba",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "DYNAMIC_RECURSIVE_LOCAL_20261115/native-02.log",
+          "sha256": "413c1fe9d3f55e9d2d822f5edf24f62c20e37e2fe4b0229cfc887301becba2ba",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "DYNAMIC_RECURSIVE_LOCAL_20261115/py-01.log",
+          "sha256": "413c1fe9d3f55e9d2d822f5edf24f62c20e37e2fe4b0229cfc887301becba2ba",
+          "encoding": "utf-16",
+          "mode": "public-01",
+          "role": "emuera_log"
+        }
+      ],
+      "summary_ja": "内側の呼出しで inner、外側へ復帰すると outer。本家2回と公開3.0.0で保存ログが原バイト一致した。",
+      "summary_en": "The inner call showed inner and the resumed outer call showed outer. Both native logs and the public 3.0.0 log are byte-identical."
+    },
+    {
+      "case_id": "OUTPUTLOG_CONTROL_20261114",
+      "fixture": {
+        "path": "OUTPUTLOG_CONTROL_20261114/OUTPUTLOG_COLLISION.ERB",
+        "sha256": "aa24409042f73593834811b69bb399899fdcee7890a884853519ea5da1d2d9b8",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "PRINTL OUTPUTLOG_COLLISION_PROBE_BEGIN",
+        "OUTPUTLOG",
+        "PRINTL OUTPUTLOG_COLLISION_PROBE_AFTER",
+        "QUIT"
+      ],
+      "additional_inputs": {},
+      "outputs": [
+        {
+          "path": "OUTPUTLOG_CONTROL_20261114/native-control.log",
+          "sha256": "6ffdafd1fba70c09e4b5e7060efd99871fdd9dc8d4a7f4bbcc897ebf35c6b697",
+          "encoding": "utf-16",
+          "mode": "native-control",
+          "role": "native_log"
+        },
+        {
+          "path": "OUTPUTLOG_CONTROL_20261114/py-control.log",
+          "sha256": "6ffdafd1fba70c09e4b5e7060efd99871fdd9dc8d4a7f4bbcc897ebf35c6b697",
+          "encoding": "utf-16",
+          "mode": "public-01",
+          "role": "emuera_log"
+        }
+      ],
+      "summary_ja": "ログ出力先を通常どおり書き込める対照条件で、各エンジンが保存したログを表示する。",
+      "summary_en": "Logs written by each engine in the control run with a writable output destination."
+    }
+  ]
+}

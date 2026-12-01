@@ -1,0 +1,160 @@
+{
+  "native_source": {
+    "path": "vendor/emuera/Emuera1824-v24-with-notices.zip",
+    "sha256": "b0c2bd639868728e8b0b591c3da3d323a4537209300fb74d3829def4837cea85",
+    "nested_archive_sha256": "fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
+    "source_member": "Emuera1824+v24/src1824+v24/src1824/Emuera/GameData/Function/Creator.Method.cs",
+    "source_member_sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+    "lines": [
+      3180,
+      3200
+    ]
+  },
+  "reference_indexes": {
+    "evidence/graphics-operator-and-regex-replays-current/index.json": "d0b7af161c2d6cc24bc9a441c0a72cecb352949ad4f79cb43492349c1cee8fd4",
+    "evidence/graphics38-native-replay-20261126/index.json": "7adb33aacec1f6c91173c1d1b6eb3870cf3e9268b8fa068349d606642e3015ca"
+  },
+  "cases": {
+    "GRAPHICS233_gsetpen-expr-positive": {
+      "historical_verdict": "unverified",
+      "statement": "LOCAL = GSETPEN(MARK(1,233),MARK(2,4279312947))",
+      "references": {
+        "fixture": {
+          "path": "evidence/multi-group-101-20261117/assets/b19cf28513562061160e8ce8c07fade3a50d0e2ff5d397af89c96d83c8716e58.bin",
+          "sha256": "b19cf28513562061160e8ce8c07fade3a50d0e2ff5d397af89c96d83c8716e58"
+        },
+        "config": {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "history": {
+          "path": "evidence/multi-group-101-20261117/assets/799dbff33c53d22e73ccadca5226f2c62da33c322ba04d91b4927fd0df3bca38.bin",
+          "sha256": "799dbff33c53d22e73ccadca5226f2c62da33c322ba04d91b4927fd0df3bca38"
+        }
+      },
+      "native_stop": "index_out_of_range_before_pen_assignment",
+      "candidate": {
+        "started_utc": "2026-12-01T06:25:13.953653+00:00",
+        "engine_sha256": "ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081",
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/GRAPHICS233.ERB:21: E_UNSUPPORTED: GSETPEN requires the Emuera graphics host"
+        ],
+        "streams_sha256": {
+          "stdout.bin": "4c6522d3055eaf2980bed45a47d5ad0a4c89d1b2ed17dbd161ce7b64675042f9",
+          "stderr.bin": "145223d20305ce03d231c105f760a862d46eca9b376343404edf28565464a4cc"
+        },
+        "run_id": "gsetpen-boundary-20261201/GRAPHICS233_gsetpen-expr-positive",
+        "inputs": "Case fixture and configuration SHA-256 are listed in references. The new working copy has an empty CSV directory.",
+        "command": "python -I -Xutf8 -B <pinned-candidate.pyz> <work-directory> --no-wait",
+        "input": "empty stdin"
+      }
+    },
+    "GRAPHICS233_gsetpen-expr-arity3": {
+      "historical_verdict": "different_scoped",
+      "statement": "LOCAL = GSETPEN(233,4279312947,1)",
+      "references": {
+        "fixture": {
+          "path": "evidence/multi-group-101-20261117/assets/2d342779882ffa066d653832a87a8cfed88496f7b14c0a4c18b88034d939c6be.bin",
+          "sha256": "2d342779882ffa066d653832a87a8cfed88496f7b14c0a4c18b88034d939c6be"
+        },
+        "config": {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "history": {
+          "path": "evidence/multi-group-101-20261117/assets/f229f90017805e71cfbedc93c247d8a33d408cf013a1072309806b1e8c9833d7.bin",
+          "sha256": "f229f90017805e71cfbedc93c247d8a33d408cf013a1072309806b1e8c9833d7"
+        }
+      },
+      "native_stop": "argument_count_rejected",
+      "candidate": {
+        "started_utc": "2026-12-01T06:25:14.939203+00:00",
+        "engine_sha256": "ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081",
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/GRAPHICS233.ERB:9: E_ARGUMENT: GSETPEN関数:引数の数が間違っています"
+        ],
+        "streams_sha256": {
+          "stdout.bin": "713e4e5e151e08067237069fbe23fb59804202936db539a9f2187b7c4aa47dab",
+          "stderr.bin": "786689ab1fe842a1568db1ad891283f5b1037277b5ef79f84234a3117401eb2d"
+        },
+        "run_id": "gsetpen-boundary-20261201/GRAPHICS233_gsetpen-expr-arity3",
+        "inputs": "Case fixture and configuration SHA-256 are listed in references. The new working copy has an empty CSV directory.",
+        "command": "python -I -Xutf8 -B <pinned-candidate.pyz> <work-directory> --no-wait",
+        "input": "empty stdin"
+      }
+    },
+    "GRAPHICS233_gsetpen-method-positive": {
+      "historical_verdict": "unverified",
+      "statement": "GSETPEN MARK(1,233),MARK(2,4279312947)",
+      "references": {
+        "fixture": {
+          "path": "evidence/multi-group-101-20261117/assets/9defe6872e26c61db43018ae0ad4a99ab659bc3db887ca62b519596ba2b2a57a.bin",
+          "sha256": "9defe6872e26c61db43018ae0ad4a99ab659bc3db887ca62b519596ba2b2a57a"
+        },
+        "config": {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "history": {
+          "path": "evidence/multi-group-101-20261117/assets/7e382260e322d10f9ed68cc5e0db7ab685833dbe415d5025fcf6c17b21aeafec.bin",
+          "sha256": "7e382260e322d10f9ed68cc5e0db7ab685833dbe415d5025fcf6c17b21aeafec"
+        }
+      },
+      "native_stop": "index_out_of_range_before_pen_assignment",
+      "candidate": {
+        "started_utc": "2026-12-01T06:25:16.585310+00:00",
+        "engine_sha256": "ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081",
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/GRAPHICS233.ERB:21: E_UNSUPPORTED: GSETPEN requires the Emuera graphics host"
+        ],
+        "streams_sha256": {
+          "stdout.bin": "3df2e354705818818e4a8c3b0856ad0cb2424e4090cfa1031aceb73c39c8960b",
+          "stderr.bin": "145223d20305ce03d231c105f760a862d46eca9b376343404edf28565464a4cc"
+        },
+        "run_id": "gsetpen-boundary-20261201/GRAPHICS233_gsetpen-method-positive",
+        "inputs": "Case fixture and configuration SHA-256 are listed in references. The new working copy has an empty CSV directory.",
+        "command": "python -I -Xutf8 -B <pinned-candidate.pyz> <work-directory> --no-wait",
+        "input": "empty stdin"
+      }
+    },
+    "GRAPHICS233_gsetpen-method-arity3": {
+      "historical_verdict": "different_scoped",
+      "statement": "GSETPEN 233,4279312947,1",
+      "references": {
+        "fixture": {
+          "path": "evidence/multi-group-101-20261117/assets/7e02f01fe65750fa7c61eb5c13353f4bc9c0456323b41c415313fd04d7e87ecd.bin",
+          "sha256": "7e02f01fe65750fa7c61eb5c13353f4bc9c0456323b41c415313fd04d7e87ecd"
+        },
+        "config": {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "history": {
+          "path": "evidence/multi-group-101-20261117/assets/309da33d5b032e2816b752703f875c304a0d73c963c78771ac081e79a101b27c.bin",
+          "sha256": "309da33d5b032e2816b752703f875c304a0d73c963c78771ac081e79a101b27c"
+        }
+      },
+      "native_stop": "argument_count_rejected",
+      "candidate": {
+        "started_utc": "2026-12-01T06:25:18.062371+00:00",
+        "engine_sha256": "ad38872c93fceb5461c29a8f17c7617cff48bc35725966bda20dd2f0da5fe081",
+        "exit_code": 1,
+        "diagnostics": [
+          "ERB/GRAPHICS233.ERB:9: E_ARGUMENT: GSETPEN関数:引数の数が間違っています"
+        ],
+        "streams_sha256": {
+          "stdout.bin": "19efc0883d7c03b836b4e98e1c6d26392494889383fc4382eaf04f50a15f4f96",
+          "stderr.bin": "786689ab1fe842a1568db1ad891283f5b1037277b5ef79f84234a3117401eb2d"
+        },
+        "run_id": "gsetpen-boundary-20261201/GRAPHICS233_gsetpen-method-arity3",
+        "inputs": "Case fixture and configuration SHA-256 are listed in references. The new working copy has an empty CSV directory.",
+        "command": "python -I -Xutf8 -B <pinned-candidate.pyz> <work-directory> --no-wait",
+        "input": "empty stdin"
+      }
+    }
+  },
+  "scope": "Native observations are retained historical output and replay receipts. Candidate runs are new, using the archived fixtures. No successful pen assignment or resulting viewport was observed."
+}

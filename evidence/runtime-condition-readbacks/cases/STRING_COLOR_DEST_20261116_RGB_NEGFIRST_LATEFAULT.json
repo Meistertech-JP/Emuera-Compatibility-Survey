@@ -1,0 +1,117 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "STRING_COLOR_DEST_20261116_RGB_NEGFIRST_LATEFAULT": {
+      "historical_verdict": "different_scoped",
+      "native_pre_fault_rows": [
+        "Now Loading...",
+        "BEGIN RGB_NEGFIRST_LATEFAULT",
+        "BEFORE RGB_NEGFIRST_LATEFAULT R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+        "TRACE ARG=1 C=1 O=1"
+      ],
+      "native_stop_line": 19,
+      "native_error_body": "第１引数が0から255の範囲外です",
+      "observations": {
+        "public": {
+          "pre_fault_rows": [
+            "Now Loading...",
+            "BEGIN RGB_NEGFIRST_LATEFAULT",
+            "BEFORE RGB_NEGFIRST_LATEFAULT R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=1 C=1 O=1",
+            "TRACE ARG=FAULT C=2 O=12"
+          ],
+          "exit_code": 1,
+          "diagnostic": {
+            "line": 54,
+            "code": "E_ARITH",
+            "body": "0による除算が行なわれました"
+          },
+          "selected_observations_match": false,
+          "diagnostic_body_matches_native": false,
+          "streams": {
+            "stdout.bin": "5967d00cd8d9bc6ab0967c6acee96378242c566ef628e277602e478e6202a017",
+            "stderr.bin": "ecf35737aed59fc9c52331d29b394601df402a24a3fe90ff13c0c5b76cd9a4d2",
+            "pyemuera-emuera.log": "4de5bf06b7b4feac73f6fde2c16d4e85dc675fa24a1d1499e4fb8fc657af63ec"
+          }
+        },
+        "candidate": {
+          "pre_fault_rows": [
+            "Now Loading...",
+            "BEGIN RGB_NEGFIRST_LATEFAULT",
+            "BEFORE RGB_NEGFIRST_LATEFAULT R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=1 C=1 O=1"
+          ],
+          "exit_code": 1,
+          "diagnostic": {
+            "line": 19,
+            "code": "E_ARGUMENT",
+            "body": "第１引数が0から255の範囲外です"
+          },
+          "selected_observations_match": true,
+          "diagnostic_body_matches_native": true,
+          "streams": {
+            "stdout.bin": "bf7e0086c525f72eb7c7743c776e75c39496833abf93db991080f1c254f02a4f",
+            "stderr.bin": "28086a0bc227f574af738c6240b6a2ee7b1bc8479cdfe4e09972c0882c98a2dc",
+            "pyemuera-emuera.log": "4de5bf06b7b4feac73f6fde2c16d4e85dc675fa24a1d1499e4fb8fc657af63ec"
+          }
+        }
+      },
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/verbatim-channels-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/verbatim-channels-original-historical/inputs/6b2be8949c9d558d394589dffeeec9e02d6f946240b942581c8cfd580549f1fa/MAIN.ERB",
+          "sha256": "6b2be8949c9d558d394589dffeeec9e02d6f946240b942581c8cfd580549f1fa"
+        },
+        "ERB/STATE.ERH": {
+          "path": "evidence/verbatim-channels-original-historical/inputs/61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc/STATE.ERH",
+          "sha256": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc"
+        }
+      },
+      "archived_outputs": {
+        "primary-native-01/emuera.log": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_RGB_NEGFIRST_LATEFAULT/primary-native-01/emuera.log",
+          "sha256": "aedc2cc84d9e4a597e2e7da6a8f5f39a5defd283c04681273f7ee333ab4fb7c9",
+          "encoding": "utf-16"
+        },
+        "primary-native-01/stderr.bin": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_RGB_NEGFIRST_LATEFAULT/primary-native-01/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "encoding": "cp932"
+        },
+        "primary-native-02/emuera.log": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_RGB_NEGFIRST_LATEFAULT/primary-native-02/emuera.log",
+          "sha256": "aedc2cc84d9e4a597e2e7da6a8f5f39a5defd283c04681273f7ee333ab4fb7c9",
+          "encoding": "utf-16"
+        },
+        "primary-native-02/stderr.bin": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_RGB_NEGFIRST_LATEFAULT/primary-native-02/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "encoding": "cp932"
+        },
+        "primary-public-01/stdout.bin": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_RGB_NEGFIRST_LATEFAULT/primary-public-01/stdout.bin",
+          "sha256": "5967d00cd8d9bc6ab0967c6acee96378242c566ef628e277602e478e6202a017",
+          "encoding": "cp932"
+        },
+        "primary-public-01/stderr.bin": {
+          "path": "evidence/verbatim-channels-original-historical/STRING_COLOR_DEST_20261116_RGB_NEGFIRST_LATEFAULT/primary-public-01/stderr.bin",
+          "sha256": "ecf35737aed59fc9c52331d29b394601df402a24a3fe90ff13c0c5b76cd9a4d2",
+          "encoding": "cp932"
+        }
+      },
+      "post_fault_state": "unobserved"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "case_id": "DYNAMIC_STATIC_CONFLICT_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/historical-run-inputs-nine/assets/38901086f6be79cc/SEARCHBOUND01.ERB",
+        "sha256": "38901086f6be79cca1e9b983322a52b306ccf727f957638d62d312eccf14686b",
+        "bytes": 168,
+        "label": "ERB/SEARCHBOUND01.ERB"
+      },
+      "emuera.config": {
+        "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "bytes": 2164,
+        "label": "emuera.config"
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_refs": [
+      {
+        "engine": "Emuera",
+        "path": "evidence/historical-run-inputs-nine/observations/DYNAMIC_STATIC_CONFLICT_20261115/dc7d604619b9face-emuera.log",
+        "sha256": "dc7d604619b9facea352a426fdfe4be893e00efecf26b45b340e4ba7847d848f",
+        "role": "native-01/emuera.log",
+        "source": "historical_case_output_verified_against_run_receipt"
+      },
+      {
+        "engine": "Emuera",
+        "path": "evidence/historical-run-inputs-nine/observations/DYNAMIC_STATIC_CONFLICT_20261115/dc7d604619b9face-emuera.log",
+        "sha256": "dc7d604619b9facea352a426fdfe4be893e00efecf26b45b340e4ba7847d848f",
+        "role": "native-02/emuera.log",
+        "source": "historical_case_output_verified_against_run_receipt"
+      }
+    ],
+    "native_lines": [
+      "Now Loading...",
+      "警告Lv2:SEARCHBOUND01.ERB:9行目:STATICとDYNAMICキーワードは同時に指定できません",
+      "#DIM DYNAMIC STATIC DYN_BAD_VALUE",
+      "ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "※互換性オプション「解釈不可能な行があっても実行する」により強制的に動作させることができます",
+      "emuera.logにログを出力します"
+    ],
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:22:54.752874+00:00",
+        "finished_utc": "2026-11-28T21:22:55.025548+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/944e27546b2830cb6627c5a6592bde47faf098dd5cad8d00b359b5de46918390.bin",
+            "sha256": "944e27546b2830cb6627c5a6592bde47faf098dd5cad8d00b359b5de46918390",
+            "size": 84
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:22:55.026551+00:00",
+        "finished_utc": "2026-11-28T21:22:55.331274+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/1bc10c5d44d54e34306739dd6e42b506339b7376ca8894397f35afcac8a00cb9.bin",
+            "sha256": "1bc10c5d44d54e34306739dd6e42b506339b7376ca8894397f35afcac8a00cb9",
+            "size": 89
+          }
+        }
+      }
+    },
+    "archived_outputs": [
+      {
+        "engine": "Emuera",
+        "path": "evidence/historical-run-inputs-nine/observations/DYNAMIC_STATIC_CONFLICT_20261115/dc7d604619b9face-emuera.log",
+        "sha256": "dc7d604619b9facea352a426fdfe4be893e00efecf26b45b340e4ba7847d848f",
+        "role": "native-01/emuera.log",
+        "source": "historical_case_output_verified_against_run_receipt"
+      },
+      {
+        "engine": "Emuera",
+        "path": "evidence/historical-run-inputs-nine/observations/DYNAMIC_STATIC_CONFLICT_20261115/dc7d604619b9face-emuera.log",
+        "sha256": "dc7d604619b9facea352a426fdfe4be893e00efecf26b45b340e4ba7847d848f",
+        "role": "native-02/emuera.log",
+        "source": "historical_case_output_verified_against_run_receipt"
+      },
+      {
+        "engine": "PyEmuera",
+        "path": "evidence/historical-run-inputs-nine/observations/DYNAMIC_STATIC_CONFLICT_20261115/944e27546b2830cb-verified.stderr.bin",
+        "sha256": "944e27546b2830cb6627c5a6592bde47faf098dd5cad8d00b359b5de46918390",
+        "role": "py-01/verified.stderr.bin",
+        "source": "historical_case_output_verified_against_run_receipt"
+      },
+      {
+        "engine": "PyEmuera",
+        "path": "evidence/historical-run-inputs-nine/observations/DYNAMIC_STATIC_CONFLICT_20261115/349ce4891601bef4-verified.stdout.bin",
+        "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "role": "py-01/verified.stdout.bin",
+        "source": "historical_case_output_verified_against_run_receipt"
+      }
+    ],
+    "scope": "Archived Native diagnostics and observed execution boundary only; Native exit and unprinted state unobserved."
+  }
+}

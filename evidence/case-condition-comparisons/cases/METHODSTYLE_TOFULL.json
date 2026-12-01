@@ -1,0 +1,100 @@
+{
+  "case_id": "METHODSTYLE_TOFULL",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/4ce0a5561d251fa04ebd6bb6e7a987084c7816c0a1120279e8d2322397aeaabc.bin",
+            "sha256": "4ce0a5561d251fa04ebd6bb6e7a987084c7816c0a1120279e8d2322397aeaabc",
+            "size": 217
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/4c9e77780421e3e407202b306d3845c1974f9fd22f11a7d9b48c81b270aa7426.bin",
+            "sha256": "4c9e77780421e3e407202b306d3845c1974f9fd22f11a7d9b48c81b270aa7426",
+            "size": 310
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/4ce0a5561d251fa04ebd6bb6e7a987084c7816c0a1120279e8d2322397aeaabc.bin",
+            "sha256": "4ce0a5561d251fa04ebd6bb6e7a987084c7816c0a1120279e8d2322397aeaabc",
+            "size": 217
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/4c9e77780421e3e407202b306d3845c1974f9fd22f11a7d9b48c81b270aa7426.bin",
+            "sha256": "4c9e77780421e3e407202b306d3845c1974f9fd22f11a7d9b48c81b270aa7426",
+            "size": 310
+          }
+        }
+      }
+    },
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/methodstyle-boundaries-original-historical/inputs/54e8b2d69955e93afb3a621ab5e756b192a78bd5ea8f2d05914d3c4f87ec492b/SEARCHBOUND01.ERB",
+        "sha256": "54e8b2d69955e93afb3a621ab5e756b192a78bd5ea8f2d05914d3c4f87ec492b"
+      },
+      "emuera.config": {
+        "path": "evidence/methodstyle-boundaries-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/methodstyle-boundaries-original-historical/METHODSTYLE_TOFULL/native.log",
+        "sha256": "4c9e77780421e3e407202b306d3845c1974f9fd22f11a7d9b48c81b270aa7426",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/methodstyle-boundaries-original-historical/METHODSTYLE_TOFULL/stdout.bin",
+        "sha256": "4ce0a5561d251fa04ebd6bb6e7a987084c7816c0a1120279e8d2322397aeaabc",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/methodstyle-boundaries-original-historical/METHODSTYLE_TOFULL/stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "encoding": "cp932"
+      },
+      "pyemuera-emuera.log": {
+        "path": "evidence/methodstyle-boundaries-original-historical/METHODSTYLE_TOFULL/pyemuera-emuera.log",
+        "sha256": "4c9e77780421e3e407202b306d3845c1974f9fd22f11a7d9b48c81b270aa7426",
+        "encoding": "utf-16"
+      }
+    },
+    "scope": "Each command runs on mixed-width text and an empty string. The log shows one helper evaluation per call and the resulting RESULTS value.",
+    "native_lines": [
+      "Now Loading...",
+      "TOHALFMIX COUNT=1 RESULT=[Az ｶﾞｶﾞ]",
+      "TOHALFEMPTY COUNT=1 RESULT=[]",
+      "TOFULLMIX COUNT=1 RESULT=[Ａｚ　ガガ]",
+      "TOFULLEMPTY COUNT=1 RESULT=[]",
+      "DONE"
+    ]
+  }
+}

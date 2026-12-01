@@ -1,0 +1,99 @@
+{
+  "case_id": "CHARA_CURRENT_NORMAL_OFF_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "2edaa32b8b401e96bba2b4b903e961c9099d8273c6e5e9999efdfd82b4b9d59a",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/registered_scope/CHARA_CURRENT_NORMAL_OFF_20261115",
+        "value": {
+          "scenario_verdict": "different_scoped",
+          "observation_points_and_comparison": "GETCHARA off skips optional helper in Native/public evaluates it (normal count difference and isolated fault difference). On both call helpers then fault; GETSPCHARA off rejects before ID helper, on calls ID once then faults. Normal-on completed returns preserve independent expression RESULT777, method routes numeric return and RESULTS sentinel; normal-off/on cases credited only to actual invoked targets.",
+          "limitations": "Selected exact input/state only; no post-error final state or natural Native exit inferred. Public stdout used when log is only a pretarget snapshot. Historical original receipts remain separate; supplied normal-on fresh specifically fills independent numeric sentinel, not old-run backfill."
+        }
+      },
+      {
+        "source_pointer": "/runs/CHARA_CURRENT_NORMAL_OFF_20261115~1current-5ab5",
+        "value": {
+          "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+          "returncode": 0,
+          "raw_stdout_matches_archived_public": false,
+          "markers": {
+            "selected": [
+              "CL_SETUP ID=0 OPT=0 R=0 S=[] V=0 N=3",
+              "CL_GETCHARA_expr_10_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_GETCHARA_expr_10_AFTER ID=1 OPT=0 R=777 S=[SENTINEL] V=0 N=3",
+              "CL_GETCHARA_cmd_10_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_GETCHARA_cmd_10_AFTER ID=1 OPT=0 R=0 S=[SENTINEL] V=-888 N=3",
+              "CL_GETCHARA_expr_99_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_GETCHARA_expr_99_AFTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-1 N=3",
+              "CL_GETCHARA_cmd_99_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_GETCHARA_cmd_99_AFTER ID=1 OPT=0 R=-1 S=[SENTINEL] V=-888 N=3",
+              "CL_DONE"
+            ],
+            "reference": "native"
+          }
+        }
+      },
+      {
+        "source_pointer": "/runs/CHARA_CURRENT_NORMAL_OFF_20261115~1released-3.0.0",
+        "value": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "returncode": 0,
+          "raw_stdout_matches_archived_public": true,
+          "markers": {
+            "selected": [
+              "CL_SETUP ID=0 OPT=0 R=0 S=[] V=0 N=3",
+              "CL_GETCHARA_expr_10_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_FLAG_ENTER ID=1 OPT=1 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_GETCHARA_expr_10_AFTER ID=1 OPT=1 R=777 S=[SENTINEL] V=0 N=3",
+              "CL_GETCHARA_cmd_10_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_FLAG_ENTER ID=1 OPT=1 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_GETCHARA_cmd_10_AFTER ID=1 OPT=1 R=0 S=[SENTINEL] V=-888 N=3",
+              "CL_GETCHARA_expr_99_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_FLAG_ENTER ID=1 OPT=1 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_GETCHARA_expr_99_AFTER ID=1 OPT=1 R=777 S=[SENTINEL] V=-1 N=3",
+              "CL_GETCHARA_cmd_99_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_FLAG_ENTER ID=1 OPT=1 R=777 S=[SENTINEL] V=-888 N=3",
+              "CL_GETCHARA_cmd_99_AFTER ID=1 OPT=1 R=-1 S=[SENTINEL] V=-888 N=3",
+              "CL_DONE"
+            ],
+            "reference": "archived_3.0.0"
+          }
+        }
+      },
+      {
+        "source_pointer": "/readback/CHARA_CURRENT_NORMAL_OFF_20261115",
+        "value": {
+          "scope": "Fixed normal setup and registered method/expression targets. The recorded current selected markers follow Native. Error cases and other IDs are separate.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_routing\": {\n    \"optional_helper_calls_native_and_public\": [\n      0,\n      4\n    ]\n  }\n}"
+          ],
+          "evidence_count": 7,
+          "condition_review": {
+            "saved_routing": {
+              "optional_helper_calls_native_and_public": [
+                0,
+                4
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

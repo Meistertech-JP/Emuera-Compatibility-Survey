@@ -1,0 +1,51 @@
+{
+  "case_id": "TRYCGOTOFORM02",
+  "targets": [
+    {
+      "kind": "command_or_syntax",
+      "name": "TRYCGOTOFORM"
+    },
+    {
+      "kind": "structural_syntax",
+      "name": "TRYCGOTOFORM"
+    }
+  ],
+  "scenario_verdict": "different_scoped",
+  "fixture_sha256": "07b8860e94c68bad33212c3bc6bbe11a67c19c2ba5090225e7aed8c0945566dc",
+  "public_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+  "native": {
+    "probes": [
+      "native-cases/TRYCGOTOFORM02-43fa0591/probe.json"
+    ],
+    "isolated_desktop": true,
+    "input_sent": false,
+    "fixture_stable": true,
+    "capture": "runs/native-fresh-TRYCGOTOFORM02-9774c00e-display.png",
+    "independent_runs": 1,
+    "ordered_visible_markers": [
+      "BEFORE_TRYCGOTOFORM",
+      "AFTER_TRYCGOTOFORM"
+    ],
+    "catch_body_visible": false
+  },
+  "pyemuera": {
+    "result_file": "TRYCGOTOFORM02.result.json",
+    "returncode": 0,
+    "stderr_empty": true,
+    "ordered_markers": [
+      "BEFORE_TRYCGOTOFORM",
+      "CATCH_BODY",
+      "AFTER_ENDCATCH"
+    ],
+    "catch_body_visible": true,
+    "isolated_python": true,
+    "source_tree_imported": false
+  },
+  "comparison": "Native with missing target MISSING continued to AFTER_TRYCGOTOFORM and showed no CATCH_BODY; PyEmuera entered CATCH_BODY and continued after ENDCATCH. This is a scoped control-flow mismatch.",
+  "source_analysis": "Native GOTO_Instruction pre-resolves constant targets. When the target is absent at compile/setup time, SetJumpTo leaves JumpTo null; DoInstruction returns from its constant branch before the runtime try-catch jump. Py runtime checks existence and unconditionally routes a missing TRY target to the compiled CATCH block. This explanation is consistent with the observed output; the exact Native argument IsConst value is not separately exposed by this harness.",
+  "limitations": [
+    "One missing TRYCGOTOFORM target with a CATCH/ENDCATCH block. Existing targets, runtime-changing names and malformed catch pairings remain untested.",
+    "Native process lifetime is not compared.",
+    "No product code changed."
+  ]
+}

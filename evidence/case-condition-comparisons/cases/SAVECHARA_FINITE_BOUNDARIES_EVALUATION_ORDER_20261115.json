@@ -1,0 +1,436 @@
+{
+  "case_id": "SAVECHARA_FINITE_BOUNDARIES_EVALUATION_ORDER_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "0bd1d2a3101a9eece2f2f17cd84632a7a5b4b841e201ae4263eb30869851aa23",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/criteria/SAVECHARA_FINITE_BOUNDARIES_EVALUATION_ORDER_20261115",
+        "value": {
+          "invocation": "Pinned Native Emuera1824+v24 in isolated desktop (no synthetic keyboard input; 5s observation and cleanup); published pyz launched directly with isolated Python and pre/post hash receipt.",
+          "fixtures_and_initial_state": "Same CHARA0/10/20, CHARANUM=3, pinned config and isolated per-case copies. Includes duplicate IDs, negative literal, dynamic negative variable with a later function side effect, ID=CHARANUM, directory collision sentinel, and ordered successful dynamic arguments.",
+          "observation_points_and_comparison": "Raw native emuera.log/probe and public stdout/stderr/receipt hashes are indexed in the reviewed COMPARISON.json; public pyz and inputs remained unchanged during each public run.",
+          "scenario_verdict": "different_scoped",
+          "limitations": "Finite conditions only; Native natural exit unobserved after 5-second cleanup; each condition once; own-format saves not cross-loaded; initial OUTPUTLOG-in-function attempt preserved but excluded; no product code change."
+        }
+      },
+      {
+        "source_pointer": "/conditions/5",
+        "value": {
+          "family": "SAVECHARA",
+          "condition": "duplicate",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:6: E_ARGUMENT: SAVECHARA duplicate character registration index\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:6\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "b8bfe2696b61e44f9ba2be15291ca8d810ca4345a0b006a11ec84951f44e5787"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:6: E_ARGUMENT: 命令の引数解析中に特定できないエラーが発生\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:6\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "b8bfe2696b61e44f9ba2be15291ca8d810ca4345a0b006a11ec84951f44e5787"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/conditions/6",
+        "value": {
+          "family": "SAVECHARA",
+          "condition": "negative_late_helper_clean",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\nLATER_ARGUMENT_EVALUATED\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:7: E_INDEX: SAVECHARA registration index outside character list\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "6dd89db441dbc381a90a90781ae6833d4e4a6f5b85fccf3d9bd86275e4f9a8e6"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:7: E_INDEX: SAVECHARA命令:キャラ登録番号は正の値でなければなりません\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "6dd89db441dbc381a90a90781ae6833d4e4a6f5b85fccf3d9bd86275e4f9a8e6"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/conditions/7",
+        "value": {
+          "family": "SAVECHARA",
+          "condition": "dynamic_bad_id_later",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\nLATER_ARGUMENT_EVALUATED\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:7: E_INDEX: SAVECHARA registration index outside character list\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "602135d21f7a9f50b11e22ea1715c2afff7b5c9aaac7fda7bf73d612ae146cea"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:7: E_INDEX: SAVECHARAの第3引数に負の値(-1)が指定されました\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "602135d21f7a9f50b11e22ea1715c2afff7b5c9aaac7fda7bf73d612ae146cea"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/conditions/8",
+        "value": {
+          "family": "SAVECHARA",
+          "condition": "index_equal_charanum",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:6: E_INDEX: SAVECHARA registration index outside character list\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:6\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "6eefd56ffa5f1b078cb9edd50a4ab428174d6da1a1ba6b25a804afdc6c16c86d"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:6: E_INDEX: SAVECHARAの第3引数の値がキャラ登録番号の範囲を超えています\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:6\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "6eefd56ffa5f1b078cb9edd50a4ab428174d6da1a1ba6b25a804afdc6c16c86d"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/conditions/9",
+        "value": {
+          "family": "SAVECHARA",
+          "condition": "filename_directory_collision",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:6: E_SAVE_IO: セーブデータを保存できません: 保存先のファイル名が既存のフォルダと衝突しています (.pyemuera/character-data/chara_save-boundary-collision.dat)\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:6\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "97202726c81a37569c75d66872c185be56af1c036fdac1af5cb7941972d85803",
+                ".pyemuera/character-data/chara_save-boundary-collision.dat/sentinel.txt": "8119c7011d497574186df93b8621ca7f0959e01ce4c9b931fb6c60c3619e5f51"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\n",
+              "stderr": "ERB/SEARCHBOUND01.ERB:6: E_SAVE_IO: セーブデータを保存できません: 保存先のファイル名が既存のフォルダと衝突しています (.pyemuera/character-data/chara_save-boundary-collision.dat)\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:6\r\n",
+              "exit": 1,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "97202726c81a37569c75d66872c185be56af1c036fdac1af5cb7941972d85803",
+                ".pyemuera/character-data/chara_save-boundary-collision.dat/sentinel.txt": "8119c7011d497574186df93b8621ca7f0959e01ce4c9b931fb6c60c3619e5f51"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/conditions/10",
+        "value": {
+          "family": "SAVECHARA",
+          "condition": "ordered_success",
+          "runs": {
+            "released-3.0.0": {
+              "stdout": "Now Loading...\r\nORDER=1234|RESULT=0|COUNT=3\r\nDONE_SAVECHARA_ORDER\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "b683191d5cc531c826accbaf6e7d5b93592724b37ba47cc8a67458cef085df57"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-3.0.0.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            },
+            "current-5ab5": {
+              "stdout": "Now Loading...\r\nORDER=1234|RESULT=0|COUNT=3\r\nDONE_SAVECHARA_ORDER\r\n※※※ログファイルをemuera.logに出力しました※※※\r\n",
+              "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+              "exit": 0,
+              "inputs": {
+                "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+                "csv/CHARA0.CSV": "2c68f2150af27b3ca9fde7379432ab676b417b92216e2839ae9d7b737d048bf8",
+                "csv/CHARA10.CSV": "1740a7899196c2d88b0779ffc598b87572d02dbc44508ee6e006918880ecf02c",
+                "csv/CHARA20.CSV": "a4eaa67bc40520e9d8c9641e440b4a68d0739c9cf0d7926cc109668bc0507178",
+                "csv/GAMEBASE.CSV": "bebcf937082212e4a231765e8cf1ccc927f57cca8d4671fc1205f826b174a5f3",
+                "ERB/SEARCHBOUND01.ERB": "b683191d5cc531c826accbaf6e7d5b93592724b37ba47cc8a67458cef085df57"
+              },
+              "argv": [
+                "-X",
+                "utf8=0",
+                "-I",
+                "PyEmuera-api-selectable-restored.pyz",
+                "--debug",
+                "--layout",
+                "raw",
+                "--encoding",
+                "auto",
+                "."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "source_pointer": "/readback/SAVECHARA_FINITE_BOUNDARIES_EVALUATION_ORDER_20261115",
+        "value": {
+          "scope": "Finite conditions only; Native natural exit unobserved after 5-second cleanup; each condition once; own-format saves not cross-loaded; initial OUTPUTLOG-in-function attempt preserved but excluded; no product code change.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_roster\": {\n    \"conditions\": {\n      \"duplicate\": {\n        \"selected_markers\": [],\n        \"current_cli_stop_line\": 6,\n        \"current_cli_exit\": 1,\n        \"released_cli_exit\": 1\n      },\n      \"negative_late_helper_clean\": {\n        \"selected_markers\": [],\n        \"current_cli_stop_line\": 7,\n        \"current_cli_exit\": 1,\n        \"released_cli_exit\": 1\n      },\n      \"dynamic_bad_id_later\": {\n        \"selected_markers\": [],\n        \"current_cli_stop_line\": 7,\n        \"current_cli_exit\": 1,\n        \"released_cli_exit\": 1\n      },\n      \"index_equal_charanum\": {\n        \"selected_markers\": [],\n        \"current_cli_stop_line\": 6,\n        \"current_cli_exit\": 1,\n        \"released_cli_exit\": 1\n      },\n      \"filename_directory_collision\": {\n        \"selected_markers\": [],\n        \"current_cli_stop_line\": 6,\n        \"current_cli_exit\": 1,\n        \"released_cli_exit\": 1\n      },\n      \"ordered_success\": {\n        \"selected_markers\": [\n          \"ORDER=1234|RESULT=0|COUNT=3\",\n          \"DONE_SAVECHARA_ORDER\"\n        ],\n        \"current_cli_stop_line\": null,\n        \"current_cli_exit\": 0,\n        \"released_cli_exit\": 0\n      }\n    }\n  }\n}"
+          ],
+          "evidence_count": 18,
+          "condition_review": {
+            "saved_roster": {
+              "conditions": {
+                "duplicate": {
+                  "selected_markers": [],
+                  "current_cli_stop_line": 6,
+                  "current_cli_exit": 1,
+                  "released_cli_exit": 1
+                },
+                "negative_late_helper_clean": {
+                  "selected_markers": [],
+                  "current_cli_stop_line": 7,
+                  "current_cli_exit": 1,
+                  "released_cli_exit": 1
+                },
+                "dynamic_bad_id_later": {
+                  "selected_markers": [],
+                  "current_cli_stop_line": 7,
+                  "current_cli_exit": 1,
+                  "released_cli_exit": 1
+                },
+                "index_equal_charanum": {
+                  "selected_markers": [],
+                  "current_cli_stop_line": 6,
+                  "current_cli_exit": 1,
+                  "released_cli_exit": 1
+                },
+                "filename_directory_collision": {
+                  "selected_markers": [],
+                  "current_cli_stop_line": 6,
+                  "current_cli_exit": 1,
+                  "released_cli_exit": 1
+                },
+                "ordered_success": {
+                  "selected_markers": [
+                    "ORDER=1234|RESULT=0|COUNT=3",
+                    "DONE_SAVECHARA_ORDER"
+                  ],
+                  "current_cli_stop_line": null,
+                  "current_cli_exit": 0,
+                  "released_cli_exit": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

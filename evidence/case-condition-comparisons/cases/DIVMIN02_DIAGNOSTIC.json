@@ -1,0 +1,98 @@
+{
+  "case_id": "DIVMIN02_DIAGNOSTIC",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "family": "divmod_replay",
+    "runs": {
+      "public": {
+        "start_utc": "2026-11-28T20:03:51.286873+00:00",
+        "end_utc": "2026-11-28T20:03:51.652430+00:00",
+        "exit_code": 1,
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "size": 24
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/a2354992784d3bfe801afc7b4c13085387c1497b9c967392e817c1ed5d805cd0.bin",
+            "sha256": "a2354992784d3bfe801afc7b4c13085387c1497b9c967392e817c1ed5d805cd0",
+            "size": 93
+          }
+        }
+      },
+      "candidate": {
+        "start_utc": "2026-11-28T20:03:51.653473+00:00",
+        "end_utc": "2026-11-28T20:03:52.065709+00:00",
+        "exit_code": 1,
+        "files": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "size": 24
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/097f7add1c87e35b6695ff776e0be71ae7113eadd791363a17842f33ca5f8541.bin",
+            "sha256": "097f7add1c87e35b6695ff776e0be71ae7113eadd791363a17842f33ca5f8541",
+            "size": 139
+          }
+        },
+        "diagnostic": "ERB/DIVMIN02.ERB:5: E_ARITH: System.OverflowException:算術演算の結果オーバーフローが発生しました。"
+      }
+    },
+    "archive_members": {
+      "ERB/DIVMIN02.ERB": {
+        "path": "evidence/arithmetic-diagnostics-20261124/DIVMIN02_DIAGNOSTIC/DIVMIN02.ERB",
+        "sha256": "f818a30f3d3477aac63f1d12ce318676f39b39efe5f41391be99353ec59c9c8d"
+      },
+      "native_config": {
+        "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log": {
+        "path": "evidence/arithmetic-diagnostics-20261124/DIVMIN02_DIAGNOSTIC/native-1.log",
+        "sha256": "e39a097facd3fdf414b2a09a9c9d7afa5bd5ebd32d55e228720c1fdf6e0ed78d"
+      },
+      "stdout.bin": {
+        "path": "evidence/arithmetic-diagnostics-20261124/DIVMIN02_DIAGNOSTIC/public-stdout.txt",
+        "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a"
+      },
+      "stderr.bin": {
+        "path": "evidence/arithmetic-diagnostics-20261124/DIVMIN02_DIAGNOSTIC/public-stderr.txt",
+        "sha256": "a2354992784d3bfe801afc7b4c13085387c1497b9c967392e817c1ed5d805cd0"
+      }
+    },
+    "historical_invocation_sha256": {
+      "native_receipt_sha256": "b2ed6440e1badabb999c7b485ece725f949d28ed17b2c6227bc20982d9389eba",
+      "public_receipt_sha256": "0ba437a0e843f713eefa77904129a72565ab4d3ebcb3dcca8743e16bc7c0ebe6"
+    },
+    "cli_options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE",
+      "DIVMIN02.ERBの5行目で予期しないエラーが発生しました:Emuera1824+v24",
+      "System.OverflowException:算術演算の結果オーバーフローが発生しました。",
+      "   場所 MinorShift.Emuera.GameData.Expression.OperatorMethodManager.ModIntInt.GetIntValue(ExpressionMediator exm, IOperandTerm[] arguments)",
+      "",
+      "   場所 MinorShift.Emuera.GameProc.Function.FunctionIdentifier.SET_Instruction.DoInstruction(ExpressionMediator exm, InstructionLine func, ProcessState state)",
+      "",
+      "   場所 MinorShift.Emuera.GameProc.Process.runScriptProc()",
+      "",
+      "   場所 MinorShift.Emuera.GameProc.Process.DoScript()"
+    ],
+    "compared_native_output": [
+      "Now Loading...",
+      "BEFORE"
+    ],
+    "native_natural_exit_observed": false
+  }
+}

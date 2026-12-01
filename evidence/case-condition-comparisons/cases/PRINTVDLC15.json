@@ -1,0 +1,135 @@
+{
+  "case_id": "PRINTVDLC15",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "3e96fb8a7a532f3b85cdfae949baf186dd9f4ce50264b8e4746eaf6f799c2741"
+  },
+  "shared_conditions": {
+    "options": [
+      ".",
+      "--debug",
+      "--no-wait"
+    ],
+    "stdin_hex": "",
+    "comparison_source_survey_sha256": "7ed84b17c5bb21af1b73d3944146b89bbd00363f51e4f0f7393b52d764705d88"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_EMPTY_PRINTVDL",
+      " ",
+      "AFTER_EMPTY_PRINTVDL",
+      "BEFORE_FAULT_PRINTVDL",
+      "FIRST_TERM_SIDE_EFFECT"
+    ],
+    "native_diagnostic": {
+      "filename": "PRINTVDLC15.ERB",
+      "line": 7,
+      "body": "0による除算が行なわれました"
+    },
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/PRINTVDLC15.ERB": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/printvdlc15/fixture/ERB/PRINTVDLC15.ERB",
+        "size": 346,
+        "sha256": "949a9a3e630fa1e5474da6e64508bb8145305ac02fcda00d1466ca7c479c15da"
+      },
+      "emuera.config": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/printvdlc15/fixture/emuera.config",
+        "size": 2164,
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/printvdlc15/native.log",
+        "size": 532,
+        "sha256": "ac0f2ba89e6b6f32434276872f0f612bdf6604e5cfbba9728f1c5ca0b2d69af2"
+      },
+      "public.stdout.bin": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/printvdlc15/public.stdout.bin",
+        "size": 110,
+        "sha256": "35ed6029adb40c723e210d62a17772f2d09e7fa66b3e07c3c2e481157af032ff"
+      },
+      "public.stderr.bin": {
+        "root": "repo",
+        "path": "evidence/print-and-transfer-originals-20261116/printvdlc15/public.stderr.bin",
+        "size": 103,
+        "sha256": "28b08f6fecef7c47eecb07e1a5044f12d09fd779debecbd2841ee5b58203c05f"
+      }
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE_EMPTY_PRINTVDL",
+          "",
+          "AFTER_EMPTY_PRINTVDL",
+          "BEFORE_FAULT_PRINTVDL",
+          "FIRST_TERM_SIDE_EFFECT"
+        ],
+        "selected_matches_native": false,
+        "diagnostics": [
+          "ERB/PRINTVDLC15.ERB:7: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/PRINTVDLC15.ERB:7"
+        ],
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/35ed6029adb40c723e210d62a17772f2d09e7fa66b3e07c3c2e481157af032ff.bin",
+            "sha256": "35ed6029adb40c723e210d62a17772f2d09e7fa66b3e07c3c2e481157af032ff",
+            "size": 110
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/28b08f6fecef7c47eecb07e1a5044f12d09fd779debecbd2841ee5b58203c05f.bin",
+            "sha256": "28b08f6fecef7c47eecb07e1a5044f12d09fd779debecbd2841ee5b58203c05f",
+            "size": 103
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "Now Loading...",
+          "BEFORE_EMPTY_PRINTVDL",
+          " ",
+          "AFTER_EMPTY_PRINTVDL",
+          "BEFORE_FAULT_PRINTVDL",
+          "FIRST_TERM_SIDE_EFFECT"
+        ],
+        "selected_matches_native": true,
+        "diagnostics": [
+          "ERB/PRINTVDLC15.ERB:7: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/PRINTVDLC15.ERB:7"
+        ],
+        "archived_cli_bytes_equal": {
+          "stdout.bin": false,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/939a782ffc4802d3b73dc4b6c1843d4d279be102fe0f5877d803062120900cbd.bin",
+            "sha256": "939a782ffc4802d3b73dc4b6c1843d4d279be102fe0f5877d803062120900cbd",
+            "size": 111
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/28b08f6fecef7c47eecb07e1a5044f12d09fd779debecbd2841ee5b58203c05f.bin",
+            "sha256": "28b08f6fecef7c47eecb07e1a5044f12d09fd779debecbd2841ee5b58203c05f",
+            "size": 103
+          }
+        }
+      }
+    },
+    "scope": "Selected output, forced empty row and first diagnostic. This comparison excludes log-file save notices, the PRINTDATA startup warning, one Native display wrap, and internal state after failure. Archived streams retain them."
+  }
+}

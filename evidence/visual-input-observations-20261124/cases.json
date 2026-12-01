@@ -1,0 +1,897 @@
+{
+  "cases": [
+    {
+      "case_id": "AWAITOMIT01",
+      "input_condition_ja": "両方とも引数省略の AWAIT を実行。Nativeの画像取得後に末尾INPUT用の x が送られたことが記録されている。PyEmueraには末尾INPUT用の 0 をリプレイした。比較対象は入力前に到達する UNREACHABLE のみ。",
+      "input_condition_en": "Both execute AWAIT with its argument omitted. The Native record says x was sent for the trailing INPUT after the crop. PyEmuera replayed 0 for that INPUT. The comparison is limited to UNREACHABLE, which appears before that input.",
+      "comparison_ja": "省略引数の AWAIT 後に両エンジンで UNREACHABLE へ到達した。これは明示的な負数を渡すケースとの比較ではなく、省略時だけの限定確認。",
+      "comparison_en": "Both engines reach UNREACHABLE after AWAIT with the argument omitted. This is a scoped check of omission; it does not generalize to explicit negative values.",
+      "limitations_ja": "待ち時間やタイミングの一致は未確認。Nativeの成功経路にemuera.logはなく、Native自然終了コードも未観測。PyEmueraの末尾INPUTには0、Nativeは画像取得後にxを送信しており、その後の入力処理は比較しない。",
+      "limitations_en": "Wait timing is not compared. The Native success path produced no emuera.log and its natural exit code was not observed. PyEmuera supplied 0 to the trailing INPUT; Native sent x after the crop, so post-input behavior is outside the comparison.",
+      "registry_sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+      "inputs": [
+        {
+          "path": "inputs/AWAITOMIT01/AWAITOMIT01.ERB",
+          "sha256": "e5b45627ddcda67796f6f4b11f1819156e909e6e6e7671b29ac29e05431203ce"
+        },
+        {
+          "path": "inputs/AWAITOMIT01/replay-input.txt",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        {
+          "path": "inputs/AWAITOMIT01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/AWAITOMIT01/native-screen.png",
+          "sha256": "ee686b3408be502f14eb9b5ad627051828946f4b0b7846b56a0127371311aced",
+          "role": "screen",
+          "mode": "Emuera",
+          "description_ja": "Native画面クロップでは、末尾INPUTへの入力前に UNREACHABLE が見える。",
+          "description_en": "The Native screen crop shows UNREACHABLE before input to the trailing INPUT.",
+          "text": "Now Loading...\nUNREACHABLE"
+        },
+        {
+          "path": "assets/AWAITOMIT01/pyemuera-stdout.bin",
+          "sha256": "334f1411a50fc7f0798e6aebef619c1df80129e39663d587242017bb5a2fc706",
+          "role": "stdout",
+          "mode": "PyEmuera",
+          "description_ja": "PyEmuera標準出力は UNREACHABLE の後、末尾INPUTの値 0 を記録する。",
+          "description_en": "PyEmuera stdout records UNREACHABLE followed by 0 for the trailing INPUT.",
+          "text": "Now Loading...\r\nUNREACHABLE\r\n0\r\n"
+        }
+      ]
+    },
+    {
+      "case_id": "P35_VALID_ISOLATED_20261112",
+      "input_condition_ja": "Nativeは隔離デスクトップ上の対象RichEditへ 42 を設定してEnterを送った。PyEmueraは同一ERBのSHAで、標準入力に 42\\n を渡した。入力経路は異なる。",
+      "input_condition_en": "Native set 42 in its owned RichEdit on an isolated desktop and posted Enter. PyEmuera ran the same ERB hash and received 42\\n on stdin. The input paths differ.",
+      "comparison_ja": "単一の有効値について、両画面/出力で入力値と結果 42 を確認した視覚的な限定一致。プロンプトやエコーのバイト一致は主張しない。",
+      "comparison_en": "For one valid value, both the Native crop and PyEmuera stdout show input/result 42. This is a visual, single-input match; prompt and echo bytes are not compared.",
+      "limitations_ja": "有効値42の1回のみ。無効入力の再試行、IME、別端末、入力消費の一般化、Native自然終了コードは対象外。後続ハッシュ再確認JSONが別画像を参照するが、その画像は今回確認したsurvey-evidence rootには存在しない。本bundleにはcase-evidenceが直接登録する画像だけを含める。",
+      "limitations_en": "One valid value, 42, was tested. Invalid retries, IME, other terminals, general input-consumption behavior, and Native natural exit are not claimed. A later hash-recheck JSON names a separate image that was not present in the inspected survey-evidence root; this bundle includes only the image directly listed by case-evidence.",
+      "registry_sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+      "inputs": [
+        {
+          "path": "inputs/P35_VALID_ISOLATED_20261112/P35_VALID_ISOLATED_20261112.ERB",
+          "sha256": "1706ef111d20f7c813a3dd8ab24142cb2607578c41f78986b9de69290d012a19"
+        },
+        {
+          "path": "inputs/P35_VALID_ISOLATED_20261112/pyemuera-stdin.txt",
+          "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "derived_verbatim_from_record": true
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/P35_VALID_ISOLATED_20261112/native-screen.bmp",
+          "sha256": "be876bece5cf66b5fff0975e101ae67205a603cbd2a3d88d30da5ea35db13a77",
+          "role": "screen",
+          "mode": "Emuera",
+          "description_ja": "Native画面クロップには入力表示と結果として 42 が表示される。",
+          "description_en": "The Native screen crop shows 42 as the entered value and the displayed result.",
+          "text": "Now Loading...\n42\n42"
+        },
+        {
+          "path": "assets/P35_VALID_ISOLATED_20261112/pyemuera-stdout.txt",
+          "sha256": "4350076accc6b941ded5d859d075205a25e80a68abb443a3aff213e732382574",
+          "role": "stdout",
+          "mode": "PyEmuera",
+          "description_ja": "PyEmuera標準出力は入力プロンプト、入力値 42、結果 42 を保持する。",
+          "description_en": "PyEmuera stdout preserves the prompt, entered 42, and result 42.",
+          "text": "Now Loading...\r\n> 42\r\n42\r\n"
+        }
+      ]
+    },
+    {
+      "case_id": "CHARALOOKUP01",
+      "input_condition_ja": "CHARA1.CSVから1人を追加。明示CFLAG行なし、SPキャラ設定有効。PyEmueraの末尾INPUTは 0。Native probeには x とEnterの送信記録があるが、取得クロップとの時刻順はNATIVE_RUNSに明記されていない。",
+      "input_condition_en": "One character is added from CHARA1.CSV with no explicit CFLAG row and SP-character mode enabled. PyEmuera uses 0 for the trailing INPUT. The Native probe records x and Enter, but NATIVE_RUNS does not establish their timing relative to the crop.",
+      "comparison_ja": "訂正版のNativeクロップとPyEmuera標準出力は COUNT、通常検索のhit/miss、SP検索のhit/miss、後続到達を一致して示す。1つのCSV構成に限る。",
+      "comparison_en": "The corrected Native crop and PyEmuera stdout agree on count, normal hit/miss, SP hit/miss, and continuation. The result is limited to this one CSV layout.",
+      "limitations_ja": "CHARA1.CSVの1行・CFLAG省略・SP有効の条件のみ。他のCSV配置やIDへの一般化は未確認。初期Native probeは別のMAIN SHAを記録したため採用せず、訂正版再確認JSONが登録fixture SHAと選定クロップSHAの一致を記録する。旧状態の画面SHA 207725…は同梱しない。Nativeの末尾入力タイミングは未確定。",
+      "limitations_en": "Only one CHARA1.CSV row, omitted CFLAG, and SP-enabled setting were tested. Other CSV layouts/IDs are unassessed. The initial Native probe records a different MAIN SHA and is not used; the corrected recheck JSON ties the registered fixture SHA to the selected crop SHA. The older-state image SHA 207725… is excluded. Native trailing-input timing remains unresolved.",
+      "registry_sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+      "inputs": [
+        {
+          "path": "inputs/CHARALOOKUP01/CHARALOOKUP01.ERB",
+          "sha256": "b4133d265ddad94deba71a105f4c637f4d56ef78aecc48ea3c98898bd222fc67"
+        },
+        {
+          "path": "inputs/CHARALOOKUP01/CSV/CHARA1.CSV",
+          "sha256": "159a757533c3c171742be3b033db97a8acf17d51a90320eb2adcc10f0a946f02"
+        },
+        {
+          "path": "inputs/CHARALOOKUP01/emuera.config",
+          "sha256": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24"
+        },
+        {
+          "path": "inputs/CHARALOOKUP01/replay-input.txt",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/CHARALOOKUP01/native-screen.png",
+          "sha256": "2fdc6c4255425c5f9f1d5448feafbcfc06485f2d073cc65beef29c22c9d5b6d1",
+          "role": "screen",
+          "mode": "Emuera",
+          "description_ja": "訂正版比較票が指定するNativeクロップには全検索値と AFTER_CHARA_LOOKUP が読める。",
+          "description_en": "The Native crop selected by the corrected comparison record shows all lookup values and AFTER_CHARA_LOOKUP.",
+          "text": "Now Loading...\nCOUNT=1\nNORMAL_MATCH=0\nNORMAL_MISS=-1\nSP_MATCH=-1\nSP_MISS=-1\nAFTER_CHARA_LOOKUP"
+        },
+        {
+          "path": "assets/CHARALOOKUP01/pyemuera-stdout.bin",
+          "sha256": "34164e01fba05450b34eb139eee1e372effa398f65bb2ff40a3c2353e14e3d6a",
+          "role": "stdout",
+          "mode": "PyEmuera",
+          "description_ja": "PyEmuera標準出力は同じ検索値と後続マーカーを出力し、末尾INPUTへ 0 を使う。",
+          "description_en": "PyEmuera stdout shows the same lookup values and continuation marker, then uses 0 for the trailing INPUT.",
+          "text": "Now Loading...\r\nCOUNT=1\r\nNORMAL_MATCH=0\r\nNORMAL_MISS=-1\r\nSP_MATCH=-1\r\nSP_MISS=-1\r\nAFTER_CHARA_LOOKUP\r\n0\r\n"
+        }
+      ]
+    },
+    {
+      "case_id": "PARCOV01",
+      "input_condition_ja": "Nativeは隔離デスクトップ上で入力なしに画面を取得。PyEmueraにはWAITKEYのためのWAITKEY入力と末尾INPUTの整数42を与えた。観測時点が異なる。",
+      "input_condition_en": "Native was captured on an isolated desktop with no input sent. PyEmuera received WAITKEY to satisfy the wait and integer 42 for the trailing INPUT. The observations are at different points in execution.",
+      "comparison_ja": "A=17の表示値と改行だけを限定比較。Nativeは待機位置で止まった画面、PyEmueraは入力後に進んだstdoutで、画面全体・バイト一致ではない。",
+      "comparison_en": "Only the displayed value A=17 and its newline are in scope. Native is captured at the wait; PyEmuera stdout advances after input. This is not full-screen or byte-for-byte equality.",
+      "limitations_ja": "整数1値・各エンジン1回のみ。Nativeの後続命令実行と自然終了コードは未観測。PRINTVWの他の値型、書式、エラー、全画面一致は未確認。PyEmueraのWait/input条件はNativeと異なる。",
+      "limitations_en": "One integer value and one run per engine. Native post-wait execution and natural exit code are unobserved. Other PRINTVW types, formatting, errors, and full-screen equivalence are untested. PyEmuera's wait/input conditions differ from Native.",
+      "registry_sha256": "8d3a3dd1b3e87403df8e518461fbe12439bd1810195c29d4eb2747fd9e8efb94",
+      "inputs": [
+        {
+          "path": "inputs/PARCOV01/PARCOV01.ERB",
+          "sha256": "9e86c11b7a912c288f726fa07ff0cdfc584dba981befbf21deeaf60b56bb35fb"
+        },
+        {
+          "path": "inputs/PARCOV01/replay-inputs.txt",
+          "sha256": "63077f2093ec1b6f71c19fe678bfc51bda96a783f08437d73f27dbf60d1d0033"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "assets/PARCOV01/native-screen.bmp",
+          "sha256": "0d2012085381ae77874e4d502c07f231fca1c83eb06f34a93c8da3b640b4886f",
+          "role": "screen",
+          "mode": "Emuera",
+          "description_ja": "Nativeクロップには PRINTVW の値 17 が見え、次の AFTERWAIT はまだ見えない。",
+          "description_en": "The Native crop shows PRINTVW value 17; AFTERWAIT is not yet visible.",
+          "text": "Now Loading...\n17"
+        },
+        {
+          "path": "assets/PARCOV01/pyemuera-stdout.bin",
+          "sha256": "7a11349e7f44da35644f2dcec9cf47a6d911d30d741642b259d0a48a1a792d79",
+          "role": "stdout",
+          "mode": "PyEmuera",
+          "description_ja": "PyEmuera標準出力は 17 の後に WAITKEYを越え、AFTERWAITとINPUT値42まで記録する。",
+          "description_en": "PyEmuera stdout records 17, then proceeds through WAITKEY to AFTERWAIT and INPUT value 42.",
+          "text": "Now Loading...\r\n17\r\nAFTERWAIT\r\n42\r\n"
+        }
+      ]
+    },
+    {
+      "case_id": "STRCMP01",
+      "comparison_ja": "EQ/NE、空文字、日本語一致の4結果は保存Native画面と保存CLIの対応行で一致。",
+      "comparison_en": "The four EQ/NE, empty-string, and Japanese equality results match between the saved Native display and the corresponding CLI rows.",
+      "limitations_ja": "これは2026-11-13の保存記録（公開側PyEmuera 3.0.0）であり、再実行ではない。Native画像は同一プロセス内の2回のcapture sampleから保持された表示cropで、独立した再実行や自然終了の証拠ではない。probeは760x461のNative client領域と1,401,494-byteのcapture出力を記録するが、その全画面BMPはcase-evidenceに保存されていない。保持BMPの原SHA/寸法は確認した一方、全画面とのcrop座標は未記録。",
+      "limitations_en": "These are retained historical records from 2026-11-13 (public PyEmuera 3.0.0), not reruns. The Native images are retained display crops from two capture samples in one process, not independent reruns or proof of natural exit. The probe reports a 760x461 Native client area and a 1,401,494-byte capture output, but that full-frame BMP is not retained in case-evidence. The preserved crop BMP hashes and dimensions are verified; its crop coordinates relative to the full frame were not recorded.",
+      "input_condition_ja": "元のERBと設定ファイルを使用。比較した式は下記の行番号と値に対応します。",
+      "input_condition_en": "Original ERB and configuration. The listed source lines identify the expressions compared.",
+      "inputs": [
+        {
+          "path": "inputs/STRCMP01.ERB",
+          "sha256": "42f8260eaee7be6f7b94a81c9c473f242131eea46a1dda7713a2bc5f71865350"
+        },
+        {
+          "path": "inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ],
+      "selected_source_lines": [
+        {
+          "line": 6,
+          "text": "PRINTFORML EQ={STR:0 == STR:1}"
+        },
+        {
+          "line": 7,
+          "text": "PRINTFORML NE={STR:0 != STR:1}"
+        },
+        {
+          "line": 8,
+          "text": "PRINTFORML EMPTY={STR:2 == \"\"}"
+        },
+        {
+          "line": 9,
+          "text": "PRINTFORML JP={STR:3 == \"あ\"}"
+        }
+      ],
+      "selected_values": [
+        {
+          "row": "EQ",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "0"
+          ],
+          "cli_values": [
+            "0"
+          ],
+          "match": true
+        },
+        {
+          "row": "NE",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "1"
+          ],
+          "cli_values": [
+            "1"
+          ],
+          "match": true
+        },
+        {
+          "row": "EMPTY",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "1"
+          ],
+          "cli_values": [
+            "1"
+          ],
+          "match": true
+        },
+        {
+          "row": "JP",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "1"
+          ],
+          "cli_values": [
+            "1"
+          ],
+          "match": true
+        }
+      ],
+      "shared_row_differences": {},
+      "comparison_record": {
+        "record": "STRCMP01",
+        "original_case": "STRCMP01",
+        "operators": [
+          "==",
+          "!="
+        ],
+        "verdict": "matched_scoped",
+        "scope": "String EQ/NE plus empty/Japanese equality; Native/Py values 0,1,1,1."
+      },
+      "comparison_ticket_sha256": "981b00b72c676ad29a373a0ff2c9bb5acfcb679e9f28d990feded6a57bc46b58",
+      "outputs": [
+        {
+          "path": "images/original/STRCMP01.bmp",
+          "sha256": "a98dfca20570e23b76ea26987c875f8903aa71afa59e43d05c7fb1bd9ffc9b05",
+          "role": "screen",
+          "mode": "Emuera",
+          "text": "Now Loading...\nEQ=0\nNE=1\nEMPTY=1\nJP=1\nDONE"
+        },
+        {
+          "path": "cli/STRCMP01/stdout.txt",
+          "sha256": "64914b9f57e4bc69439f9a7edeab09c9eacd7f0563ae715f387a9311e2ded0da",
+          "role": "stdout",
+          "mode": "PyEmuera",
+          "text": "Now Loading...\r\nEQ=0\r\nNE=1\r\nEMPTY=1\r\nJP=1\r\nDONE\r\n> 0\r\n"
+        }
+      ]
+    },
+    {
+      "case_id": "STRCMP02_CONTROLS",
+      "comparison_ja": "対象の>,<対照値（CASEの2値、EMPTYとJPの各先頭値）はCLIと一致する。共有画面には別対象の>=行もあり、2行の後半値はCLIと異なる。",
+      "comparison_en": "The selected > and < controls (both CASE values and the first EMPTY/JP values) match the CLI. The shared display also contains >= rows from the separate primary case; their second values differ.",
+      "limitations_ja": "これは2026-11-13の保存記録（公開側PyEmuera 3.0.0）であり、再実行ではない。Native画像は同一プロセス内の2回のcapture sampleから保持された表示cropで、独立した再実行や自然終了の証拠ではない。probeは760x461のNative client領域と1,401,494-byteのcapture出力を記録するが、その全画面BMPはcase-evidenceに保存されていない。保持BMPの原SHA/寸法は確認した一方、全画面とのcrop座標は未記録。",
+      "limitations_en": "These are retained historical records from 2026-11-13 (public PyEmuera 3.0.0), not reruns. The Native images are retained display crops from two capture samples in one process, not independent reruns or proof of natural exit. The probe reports a 760x461 Native client area and a 1,401,494-byte capture output, but that full-frame BMP is not retained in case-evidence. The preserved crop BMP hashes and dimensions are verified; its crop coordinates relative to the full frame were not recorded.",
+      "input_condition_ja": "元のERBと設定ファイルを使用。比較した式は下記の行番号と値に対応します。",
+      "input_condition_en": "Original ERB and configuration. The listed source lines identify the expressions compared.",
+      "inputs": [
+        {
+          "path": "inputs/STRCMP02.ERB",
+          "sha256": "13b83abd128bb942ce6e26ad4cb41f366f32645b3f8bf8e77288e2aba4fc3b28"
+        },
+        {
+          "path": "inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ],
+      "selected_source_lines": [
+        {
+          "line": 7,
+          "text": "PRINTFORML CASE={STR:0 > STR:1},{STR:0 < STR:1}"
+        },
+        {
+          "line": 8,
+          "text": "PRINTFORML EMPTY={STR:2 < STR:0},{STR:0 >= STR:2}"
+        },
+        {
+          "line": 9,
+          "text": "PRINTFORML JP={STR:3 < STR:4},{STR:3 >= STR:4}"
+        }
+      ],
+      "selected_values": [
+        {
+          "row": "CASE",
+          "selected_value_indices": [
+            0,
+            1
+          ],
+          "display_values": [
+            "1",
+            "0"
+          ],
+          "cli_values": [
+            "1",
+            "0"
+          ],
+          "match": true
+        },
+        {
+          "row": "EMPTY",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "1"
+          ],
+          "cli_values": [
+            "1"
+          ],
+          "match": true
+        },
+        {
+          "row": "JP",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "1"
+          ],
+          "cli_values": [
+            "1"
+          ],
+          "match": true
+        }
+      ],
+      "shared_row_differences": {
+        "EMPTY": {
+          "display": [
+            "1",
+            "0"
+          ],
+          "cli": [
+            "1",
+            "1"
+          ]
+        },
+        "JP": {
+          "display": [
+            "1",
+            "1"
+          ],
+          "cli": [
+            "1",
+            "0"
+          ]
+        }
+      },
+      "comparison_record": {
+        "record": "STRCMP02_CONTROLS",
+        "original_case": "STRCMP02",
+        "operators": [
+          ">",
+          "<"
+        ],
+        "verdict": "matched_scoped",
+        "scope": "Case controls abc>ABC=1, abc<ABC=0, empty<abc=1, あ<い=1."
+      },
+      "comparison_ticket_sha256": "981b00b72c676ad29a373a0ff2c9bb5acfcb679e9f28d990feded6a57bc46b58",
+      "outputs": [
+        {
+          "path": "images/original/STRCMP02_CONTROLS.bmp",
+          "sha256": "a7885ab772aa582485b7ab4996372bca1e77c566e7489765aa5b2f40c594641a",
+          "role": "screen",
+          "mode": "Emuera",
+          "text": "Now Loading...\nCASE=1,0\nEMPTY=1,0\nJP=1,1\nDONE"
+        },
+        {
+          "path": "cli/STRCMP02_CONTROLS/stdout.txt",
+          "sha256": "ea3c737cd0457e96291bc9d860ff14ed0580925c0dc1db5734ede6bb3d19ac54",
+          "role": "stdout",
+          "mode": "PyEmuera",
+          "text": "Now Loading...\r\nCASE=1,0\r\nEMPTY=1,1\r\nJP=1,0\r\nDONE\r\n> 0\r\n"
+        }
+      ]
+    },
+    {
+      "case_id": "STRCMP03_CONTROLS",
+      "comparison_ja": "対象の厳密比較C/DはCLIとともに1,1。共有出力中のA/Bは別対象の文字列>=条件で、Native画面0,1、CLI1,0。",
+      "comparison_en": "The selected strict-comparison controls C/D are 1,1 in both. A/B in the shared output belong to the separate string >= case and differ: Native 0,1, CLI 1,0.",
+      "limitations_ja": "これは2026-11-13の保存記録（公開側PyEmuera 3.0.0）であり、再実行ではない。Native画像は同一プロセス内の2回のcapture sampleから保持された表示cropで、独立した再実行や自然終了の証拠ではない。probeは760x461のNative client領域と1,401,494-byteのcapture出力を記録するが、その全画面BMPはcase-evidenceに保存されていない。保持BMPの原SHA/寸法は確認した一方、全画面とのcrop座標は未記録。",
+      "limitations_en": "These are retained historical records from 2026-11-13 (public PyEmuera 3.0.0), not reruns. The Native images are retained display crops from two capture samples in one process, not independent reruns or proof of natural exit. The probe reports a 760x461 Native client area and a 1,401,494-byte capture output, but that full-frame BMP is not retained in case-evidence. The preserved crop BMP hashes and dimensions are verified; its crop coordinates relative to the full frame were not recorded.",
+      "input_condition_ja": "元のERBと設定ファイルを使用。比較した式は下記の行番号と値に対応します。",
+      "input_condition_en": "Original ERB and configuration. The listed source lines identify the expressions compared.",
+      "inputs": [
+        {
+          "path": "inputs/STRCMP03.ERB",
+          "sha256": "7a82963d79662dddd4bcfc0275fa1bdb23a3c801f0570d4ff7e85172b21a27e6"
+        },
+        {
+          "path": "inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ],
+      "selected_source_lines": [
+        {
+          "line": 8,
+          "text": "C=STR:0 > STR:1"
+        },
+        {
+          "line": 9,
+          "text": "D=STR:2 < STR:3"
+        }
+      ],
+      "selected_values": [
+        {
+          "row": "C",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "1"
+          ],
+          "cli_values": [
+            "1"
+          ],
+          "match": true
+        },
+        {
+          "row": "D",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "1"
+          ],
+          "cli_values": [
+            "1"
+          ],
+          "match": true
+        }
+      ],
+      "shared_row_differences": {
+        "A": {
+          "display": [
+            "0"
+          ],
+          "cli": [
+            "1"
+          ]
+        },
+        "B": {
+          "display": [
+            "1"
+          ],
+          "cli": [
+            "0"
+          ]
+        }
+      },
+      "comparison_record": {
+        "record": "STRCMP03_CONTROLS",
+        "original_case": "STRCMP03",
+        "operators": [
+          ">",
+          "<"
+        ],
+        "verdict": "matched_scoped",
+        "scope": "Assigned controls C/D are1,1 in both."
+      },
+      "comparison_ticket_sha256": "981b00b72c676ad29a373a0ff2c9bb5acfcb679e9f28d990feded6a57bc46b58",
+      "outputs": [
+        {
+          "path": "images/original/STRCMP03_CONTROLS.bmp",
+          "sha256": "bdb424b8e0d5c3be1375194eb9e742e20c73b966c5aec13808314eae26c73e3e",
+          "role": "screen",
+          "mode": "Emuera",
+          "text": "Now Loading...\nA=0,B=1,C=1,D=1\nDONE"
+        },
+        {
+          "path": "cli/STRCMP03_CONTROLS/stdout.txt",
+          "sha256": "047e620c89f0ecd72b8d3f6cf792eaca85c6f016ac3cc27724d05239fcddaef1",
+          "role": "stdout",
+          "mode": "PyEmuera",
+          "text": "Now Loading...\r\nA=1,B=0,C=1,D=1\r\nDONE\r\n> 0\r\n"
+        }
+      ]
+    },
+    {
+      "case_id": "STRCMP04_INTEGER_GE",
+      "comparison_ja": "対象の整数>=対照C/D/Eは画面・CLIとも1,0,1。共有出力のA/Bは別対象の文字列比較で値が異なる。",
+      "comparison_en": "The selected integer >= controls C/D/E are 1,0,1 in both screen and CLI. A/B in the shared output are string comparisons from another case and differ.",
+      "limitations_ja": "これは2026-11-13の保存記録（公開側PyEmuera 3.0.0）であり、再実行ではない。Native画像は同一プロセス内の2回のcapture sampleから保持された表示cropで、独立した再実行や自然終了の証拠ではない。probeは760x461のNative client領域と1,401,494-byteのcapture出力を記録するが、その全画面BMPはcase-evidenceに保存されていない。保持BMPの原SHA/寸法は確認した一方、全画面とのcrop座標は未記録。",
+      "limitations_en": "These are retained historical records from 2026-11-13 (public PyEmuera 3.0.0), not reruns. The Native images are retained display crops from two capture samples in one process, not independent reruns or proof of natural exit. The probe reports a 760x461 Native client area and a 1,401,494-byte capture output, but that full-frame BMP is not retained in case-evidence. The preserved crop BMP hashes and dimensions are verified; its crop coordinates relative to the full frame were not recorded.",
+      "input_condition_ja": "元のERBと設定ファイルを使用。比較した式は下記の行番号と値に対応します。",
+      "input_condition_en": "Original ERB and configuration. The listed source lines identify the expressions compared.",
+      "inputs": [
+        {
+          "path": "inputs/STRCMP04.ERB",
+          "sha256": "dcc4ced169e3e1d8b8c5aa37718379642fe1d14fd3dbf5fdb425eaee0d1028e7"
+        },
+        {
+          "path": "inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ],
+      "selected_source_lines": [
+        {
+          "line": 6,
+          "text": "C=3 >= 3"
+        },
+        {
+          "line": 7,
+          "text": "D=3 >= 4"
+        },
+        {
+          "line": 8,
+          "text": "E=4 >= 3"
+        }
+      ],
+      "selected_values": [
+        {
+          "row": "C",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "1"
+          ],
+          "cli_values": [
+            "1"
+          ],
+          "match": true
+        },
+        {
+          "row": "D",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "0"
+          ],
+          "cli_values": [
+            "0"
+          ],
+          "match": true
+        },
+        {
+          "row": "E",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "1"
+          ],
+          "cli_values": [
+            "1"
+          ],
+          "match": true
+        }
+      ],
+      "shared_row_differences": {
+        "A": {
+          "display": [
+            "0"
+          ],
+          "cli": [
+            "1"
+          ]
+        },
+        "B": {
+          "display": [
+            "0"
+          ],
+          "cli": [
+            "1"
+          ]
+        }
+      },
+      "comparison_record": {
+        "record": "STRCMP04_INTEGER_GE",
+        "original_case": "STRCMP04",
+        "operators": [
+          ">="
+        ],
+        "verdict": "matched_scoped",
+        "scope": "Integer >= controls3>=3,3>=4,4>=3 are1,0,1. No integer <= control in this fixture."
+      },
+      "comparison_ticket_sha256": "981b00b72c676ad29a373a0ff2c9bb5acfcb679e9f28d990feded6a57bc46b58",
+      "outputs": [
+        {
+          "path": "images/original/STRCMP04_INTEGER_GE.bmp",
+          "sha256": "3d2623215e53ec0c31022cb2d0196e13677681731259b6b9595217747bd91f01",
+          "role": "screen",
+          "mode": "Emuera",
+          "text": "Now Loading...\nA=0,B=0,C=1,D=0,E=1\nDONE"
+        },
+        {
+          "path": "cli/STRCMP04_INTEGER_GE/stdout.txt",
+          "sha256": "869bd54859d41baf7b189dbcead3a59c4cd0705a6cc0af7d710b0e3c2085aab3",
+          "role": "stdout",
+          "mode": "PyEmuera",
+          "text": "Now Loading...\r\nA=1,B=1,C=1,D=0,E=1\r\nDONE\r\n> 0\r\n"
+        }
+      ]
+    },
+    {
+      "case_id": "STRCMP05_CONTROLS",
+      "comparison_ja": "対象の不等文字列A/Bと整数<=D/E/Fは画面・CLIとも1,0および1,0,1。Cの等値文字列<=行は別対象で、画面0・CLI1。",
+      "comparison_en": "The selected unequal-string A/B and integer <= D/E/F controls match at 1,0 and 1,0,1. C is the equal-string <= case and differs: screen 0, CLI 1.",
+      "limitations_ja": "これは2026-11-13の保存記録（公開側PyEmuera 3.0.0）であり、再実行ではない。Native画像は同一プロセス内の2回のcapture sampleから保持された表示cropで、独立した再実行や自然終了の証拠ではない。probeは760x461のNative client領域と1,401,494-byteのcapture出力を記録するが、その全画面BMPはcase-evidenceに保存されていない。保持BMPの原SHA/寸法は確認した一方、全画面とのcrop座標は未記録。",
+      "limitations_en": "These are retained historical records from 2026-11-13 (public PyEmuera 3.0.0), not reruns. The Native images are retained display crops from two capture samples in one process, not independent reruns or proof of natural exit. The probe reports a 760x461 Native client area and a 1,401,494-byte capture output, but that full-frame BMP is not retained in case-evidence. The preserved crop BMP hashes and dimensions are verified; its crop coordinates relative to the full frame were not recorded.",
+      "input_condition_ja": "元のERBと設定ファイルを使用。比較した式は下記の行番号と値に対応します。",
+      "input_condition_en": "Original ERB and configuration. The listed source lines identify the expressions compared.",
+      "inputs": [
+        {
+          "path": "inputs/STRCMP05.ERB",
+          "sha256": "19b7fcfd598d027b9303ffe65bad36cc6da9671d6c03a38c77abc34f862163d6"
+        },
+        {
+          "path": "inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ],
+      "selected_source_lines": [
+        {
+          "line": 4,
+          "text": "A=STR:0 <= STR:1"
+        },
+        {
+          "line": 5,
+          "text": "B=STR:1 <= STR:0"
+        },
+        {
+          "line": 7,
+          "text": "D=3 <= 4"
+        },
+        {
+          "line": 8,
+          "text": "E=4 <= 3"
+        },
+        {
+          "line": 9,
+          "text": "F=3 <= 3"
+        }
+      ],
+      "selected_values": [
+        {
+          "row": "A",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "1"
+          ],
+          "cli_values": [
+            "1"
+          ],
+          "match": true
+        },
+        {
+          "row": "B",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "0"
+          ],
+          "cli_values": [
+            "0"
+          ],
+          "match": true
+        },
+        {
+          "row": "D",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "1"
+          ],
+          "cli_values": [
+            "1"
+          ],
+          "match": true
+        },
+        {
+          "row": "E",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "0"
+          ],
+          "cli_values": [
+            "0"
+          ],
+          "match": true
+        },
+        {
+          "row": "F",
+          "selected_value_indices": [
+            0
+          ],
+          "display_values": [
+            "1"
+          ],
+          "cli_values": [
+            "1"
+          ],
+          "match": true
+        }
+      ],
+      "shared_row_differences": {
+        "C": {
+          "display": [
+            "0"
+          ],
+          "cli": [
+            "1"
+          ]
+        }
+      },
+      "comparison_record": {
+        "record": "STRCMP05_CONTROLS",
+        "original_case": "STRCMP05",
+        "operators": [
+          "<="
+        ],
+        "verdict": "matched_scoped",
+        "scope": "Unequal strings a<=b,b<=a 1,0; integer <= controls3<=4,4<=3,3<=3 are1,0,1."
+      },
+      "comparison_ticket_sha256": "981b00b72c676ad29a373a0ff2c9bb5acfcb679e9f28d990feded6a57bc46b58",
+      "outputs": [
+        {
+          "path": "images/original/STRCMP05_CONTROLS.bmp",
+          "sha256": "20171260c8e308b8f19598c4f9a96ed6619884c7c656f70dd001f3b9fc365af5",
+          "role": "screen",
+          "mode": "Emuera",
+          "text": "Now Loading...\nA=1,B=0,C=0,D=1,E=0,F=1\nDONE"
+        },
+        {
+          "path": "cli/STRCMP05_CONTROLS/stdout.txt",
+          "sha256": "602c8579c1bf9f2e9982b50f68a2f7ab5cf11778e66b4efb780f2d4442b01117",
+          "role": "stdout",
+          "mode": "PyEmuera",
+          "text": "Now Loading...\r\nA=1,B=0,C=1,D=1,E=0,F=1\r\nDONE\r\n> 0\r\n"
+        }
+      ]
+    },
+    {
+      "case_id": "DIVSIGN01",
+      "comparison_ja": "3つの符号組の商・剰余行はNative画面と保存CLIの値が一致する。",
+      "comparison_en": "The quotient/remainder rows for all three sign combinations match between the Native display and saved CLI output.",
+      "limitations_ja": "これは2026-11-13の保存記録（公開側PyEmuera 3.0.0）であり、再実行ではない。Native画像は同一プロセス内の2回のcapture sampleから保持された表示cropで、独立した再実行や自然終了の証拠ではない。probeは760x461のNative client領域と1,401,494-byteのcapture出力を記録するが、その全画面BMPはcase-evidenceに保存されていない。保持BMPの原SHA/寸法は確認した一方、全画面とのcrop座標は未記録。",
+      "limitations_en": "These are retained historical records from 2026-11-13 (public PyEmuera 3.0.0), not reruns. The Native images are retained display crops from two capture samples in one process, not independent reruns or proof of natural exit. The probe reports a 760x461 Native client area and a 1,401,494-byte capture output, but that full-frame BMP is not retained in case-evidence. The preserved crop BMP hashes and dimensions are verified; its crop coordinates relative to the full frame were not recorded.",
+      "input_condition_ja": "元のERBと設定ファイルを使用。比較した式は下記の行番号と値に対応します。",
+      "input_condition_en": "Original ERB and configuration. The listed source lines identify the expressions compared.",
+      "inputs": [
+        {
+          "path": "inputs/DIVSIGN01.ERB",
+          "sha256": "3ac5e2322c0a15b061629b31e81d4c09936a85c7ad555da8f36f5aa2373e7fc4"
+        },
+        {
+          "path": "inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ],
+      "selected_source_lines": [
+        {
+          "line": 4,
+          "text": "PRINTFORML NPOS={A/B},{A%B}"
+        },
+        {
+          "line": 7,
+          "text": "PRINTFORML PNEG={A/B},{A%B}"
+        },
+        {
+          "line": 10,
+          "text": "PRINTFORML NNEG={A/B},{A%B}"
+        }
+      ],
+      "selected_values": [
+        {
+          "row": "NPOS",
+          "selected_value_indices": [
+            0,
+            1
+          ],
+          "display_values": [
+            "-2",
+            "-1"
+          ],
+          "cli_values": [
+            "-2",
+            "-1"
+          ],
+          "match": true
+        },
+        {
+          "row": "PNEG",
+          "selected_value_indices": [
+            0,
+            1
+          ],
+          "display_values": [
+            "-2",
+            "1"
+          ],
+          "cli_values": [
+            "-2",
+            "1"
+          ],
+          "match": true
+        },
+        {
+          "row": "NNEG",
+          "selected_value_indices": [
+            0,
+            1
+          ],
+          "display_values": [
+            "2",
+            "-1"
+          ],
+          "cli_values": [
+            "2",
+            "-1"
+          ],
+          "match": true
+        }
+      ],
+      "shared_row_differences": {},
+      "comparison_record": {
+        "case_id": "DIVSIGN01",
+        "source": "DIVSIGN01",
+        "operators": [
+          "/",
+          "%"
+        ],
+        "verdict": "matched_scoped",
+        "scope": "Three signed pairs(-7,3),(7,-3),(-7,-3): quotient/remainder -2/-1, -2/1, 2/-1 and DONE match visually."
+      },
+      "comparison_ticket_sha256": "ae334344440a90f4f0bff4fdb3bd59940ee263c942fd94093017f83779c53a03",
+      "outputs": [
+        {
+          "path": "images/original/DIVSIGN01.bmp",
+          "sha256": "91210ec7244f0095283d09f67b1939640d97801010134a5e2bd4edb2901bc2b6",
+          "role": "screen",
+          "mode": "Emuera",
+          "text": "Now Loading...\nNPOS=-2,-1\nPNEG=-2,1\nNNEG=2,-1\nDONE"
+        },
+        {
+          "path": "cli/DIVSIGN01/stdout.txt",
+          "sha256": "958c21472ef74e9a054c35c969abe25a8dc4335efb28245eff793ca05de48c8d",
+          "role": "stdout",
+          "mode": "PyEmuera",
+          "text": "Now Loading...\r\nNPOS=-2,-1\r\nPNEG=-2,1\r\nNNEG=2,-1\r\nDONE\r\n> 0\r\n"
+        }
+      ]
+    }
+  ]
+}

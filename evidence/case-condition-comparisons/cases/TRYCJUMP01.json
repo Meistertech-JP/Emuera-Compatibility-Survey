@@ -1,0 +1,102 @@
+{
+  "case_id": "TRYCJUMP01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/flow-original-archived-observations/TRYCJUMP01/ERB/TRYCJUMPDBG01.ERB",
+        "sha256": "dad99739806334b8c492572413cf34fbf850a0ae71cca10e5512c2737fd82d51",
+        "size": 336,
+        "role": "historical_fixture",
+        "destination": "ERB/TRYCJUMPDBG01.ERB"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/flow-original-archived-observations/TRYCJUMP01/native-01.log",
+        "sha256": "6c2c3c8d8c1a32e41164b024253acc19d11cc3f35b59583f26091260ecac668b",
+        "size": 63,
+        "role": "historical_native_debug_log"
+      },
+      {
+        "path": "evidence/flow-original-archived-observations/TRYCJUMP01/native-02.log",
+        "sha256": "6c2c3c8d8c1a32e41164b024253acc19d11cc3f35b59583f26091260ecac668b",
+        "size": 63,
+        "role": "historical_native_debug_log"
+      },
+      {
+        "path": "evidence/flow-original-archived-observations/TRYCJUMP01/stdout.bin",
+        "sha256": "ace5f18ad5d0c65a5fbb223376211583f7af2b500ef20cf50c81bc2b730abc34",
+        "size": 61,
+        "role": "historical_cli_output"
+      }
+    ],
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [
+      "TRACE_BEFORE_TRYCJUMP",
+      "TRACE_CATCH_BODY",
+      "TRACE_AFTER_ENDCATCH"
+    ],
+    "scope": "Two Native debug-console logs agree: TRACE_BEFORE_TRYCJUMP, TRACE_CATCH_BODY, TRACE_AFTER_ENDCATCH; TRACE_AFTER_TRYCJUMP absent. Py stdout on same instrumented ERB: BEFORE_TRYCJUMP, CATCH_BODY, AFTER_ENDCATCH; AFTER_TRYCJUMP absent.",
+    "limitations": "One missing literal target with simple paired CATCH/ENDCATCH only. Defined targets, arguments, dynamic names, nested/malformed catches and process lifetime remain unverified. Earlier screen capture was incomplete; developer console logs provide the final verdict.",
+    "comparison": {
+      "native_markers": [
+        "TRACE_BEFORE_TRYCJUMP",
+        "TRACE_CATCH_BODY",
+        "TRACE_AFTER_ENDCATCH"
+      ],
+      "cli_markers": [
+        "Now Loading...",
+        "BEFORE_TRYCJUMP",
+        "CATCH_BODY",
+        "AFTER_ENDCATCH"
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T22:02:36.839966+00:00",
+        "finished_utc": "2026-11-28T22:02:37.232967+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ace5f18ad5d0c65a5fbb223376211583f7af2b500ef20cf50c81bc2b730abc34.bin",
+            "sha256": "ace5f18ad5d0c65a5fbb223376211583f7af2b500ef20cf50c81bc2b730abc34",
+            "size": 61
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T22:02:37.232967+00:00",
+        "finished_utc": "2026-11-28T22:02:37.671300+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ace5f18ad5d0c65a5fbb223376211583f7af2b500ef20cf50c81bc2b730abc34.bin",
+            "sha256": "ace5f18ad5d0c65a5fbb223376211583f7af2b500ef20cf50c81bc2b730abc34",
+            "size": 61
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          }
+        }
+      }
+    }
+  }
+}

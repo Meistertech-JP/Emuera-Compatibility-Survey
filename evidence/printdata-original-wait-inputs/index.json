@@ -1,0 +1,608 @@
+{
+  "cases": {
+    "PRINT_DATA_DELTA_CHOICE_GOOD_PRINTDATAW": {
+      "batch": "BATCH003",
+      "stdin_hex": "0a",
+      "historical_prompt_stdout_sha256": "4afe20dfda2e45a54ea51c091e0074628fba313bdfbb1da0f07165e809284d79",
+      "runs": {
+        "public": {
+          "stream_sha256": {
+            "stdout": "59a630e706b4479ffb666674488ddffed1e86de3c3bb3b2912c18060aeef7b14",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        },
+        "candidate": {
+          "stream_sha256": {
+            "stdout": "59a630e706b4479ffb666674488ddffed1e86de3c3bb3b2912c18060aeef7b14",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        }
+      },
+      "historical_verdict": "matched_scoped",
+      "files": [
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/59a630e706b4479ffb666674488ddffed1e86de3c3bb3b2912c18060aeef7b14.bin",
+          "sha256": "59a630e706b4479ffb666674488ddffed1e86de3c3bb3b2912c18060aeef7b14",
+          "bytes": 1850,
+          "label": "public stdout with original LF"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "public stderr with original LF"
+        },
+        {
+          "path": "evidence/printdata-61-20261117/assets/BATCH003/public-01/receipt-after.json",
+          "sha256": "585836a32534ee557d18441025fbfb904bcbc3fbfed17e47413a6cb1575a50da",
+          "bytes": 2674,
+          "label": "Original after receipt"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/1f921aca372a9f377f27ac0bf182bebce5098c6917c99e1f01aba9d81ce82830.bin",
+          "sha256": "1f921aca372a9f377f27ac0bf182bebce5098c6917c99e1f01aba9d81ce82830",
+          "bytes": 320,
+          "label": "WAIT_BEFORE.json"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/4afe20dfda2e45a54ea51c091e0074628fba313bdfbb1da0f07165e809284d79.bin",
+          "sha256": "4afe20dfda2e45a54ea51c091e0074628fba313bdfbb1da0f07165e809284d79",
+          "bytes": 992,
+          "label": "WAIT_BEFORE_STDOUT.bin"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/3a0455f04796b45a7ab0f73df6cd70bdca084fbc0ec8f5fb4ad09cfa98853590.bin",
+          "sha256": "3a0455f04796b45a7ab0f73df6cd70bdca084fbc0ec8f5fb4ad09cfa98853590",
+          "bytes": 178,
+          "label": "WAIT_INPUT_RECEIPT.json"
+        }
+      ],
+      "original_files": {
+        "WAIT_BEFORE.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/1f921aca372a9f377f27ac0bf182bebce5098c6917c99e1f01aba9d81ce82830.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/CHOICE_GOOD_PRINTDATAW/public-01/WAIT_BEFORE.json",
+          "sha256": "1f921aca372a9f377f27ac0bf182bebce5098c6917c99e1f01aba9d81ce82830"
+        },
+        "WAIT_BEFORE_STDOUT.bin": {
+          "path": "evidence/printdata-original-wait-inputs/assets/4afe20dfda2e45a54ea51c091e0074628fba313bdfbb1da0f07165e809284d79.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/CHOICE_GOOD_PRINTDATAW/public-01/WAIT_BEFORE_STDOUT.bin",
+          "sha256": "4afe20dfda2e45a54ea51c091e0074628fba313bdfbb1da0f07165e809284d79"
+        },
+        "WAIT_INPUT_RECEIPT.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/3a0455f04796b45a7ab0f73df6cd70bdca084fbc0ec8f5fb4ad09cfa98853590.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/CHOICE_GOOD_PRINTDATAW/public-01/WAIT_INPUT_RECEIPT.json",
+          "sha256": "3a0455f04796b45a7ab0f73df6cd70bdca084fbc0ec8f5fb4ad09cfa98853590"
+        }
+      },
+      "preview": "原票の入力はLF (0a) 1回 / The archived input is one LF byte (0a)\n状態10項目が一致 / Ten state fields agree\nNative {'BEFORE': True, 'AFTER': True}; 3.0.0 {'BEFORE': True, 'AFTER': True}; 3.1.0 {'BEFORE': True, 'AFTER': True}\n[\"777\", \"776\", \"PLAN_RESULT_STRING\", \"0\", \"90,92\", \"PLAN_LOCAL_STRING\", \"2\", \"12\", \"42\", \"42\"]"
+    },
+    "PRINT_DATA_DELTA_CHOICE_GOOD_PRINTDATAKW": {
+      "batch": "BATCH006",
+      "stdin_hex": "0a",
+      "historical_prompt_stdout_sha256": "1cf4bc5d0003a7e985f7860ad9dad5dc3d2da4b24787ff35736875478b170df3",
+      "runs": {
+        "public": {
+          "stream_sha256": {
+            "stdout": "c8e9d417c81d583fefef415039e435261d72775918a2df228ccd6d5bb3612646",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        },
+        "candidate": {
+          "stream_sha256": {
+            "stdout": "c8e9d417c81d583fefef415039e435261d72775918a2df228ccd6d5bb3612646",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        }
+      },
+      "historical_verdict": "matched_scoped",
+      "files": [
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/c8e9d417c81d583fefef415039e435261d72775918a2df228ccd6d5bb3612646.bin",
+          "sha256": "c8e9d417c81d583fefef415039e435261d72775918a2df228ccd6d5bb3612646",
+          "bytes": 1883,
+          "label": "public stdout with original LF"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "public stderr with original LF"
+        },
+        {
+          "path": "evidence/printdata-61-20261117/assets/BATCH006/public-01/receipt-after.json",
+          "sha256": "3a4888befc47ad6fc02220910f3940839fc539903c0fc738f45a4e1885d089c0",
+          "bytes": 2675,
+          "label": "Original after receipt"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/c3d0f947381fd6d28195c7102a1100431d16040302f81149ab9de2ebbcf40a1f.bin",
+          "sha256": "c3d0f947381fd6d28195c7102a1100431d16040302f81149ab9de2ebbcf40a1f",
+          "bytes": 322,
+          "label": "WAIT_BEFORE.json"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/1cf4bc5d0003a7e985f7860ad9dad5dc3d2da4b24787ff35736875478b170df3.bin",
+          "sha256": "1cf4bc5d0003a7e985f7860ad9dad5dc3d2da4b24787ff35736875478b170df3",
+          "bytes": 1009,
+          "label": "WAIT_BEFORE_STDOUT.bin"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/d89e41000df88489e6349a125b607dd26e59487cf75f993dde4447220cff6151.bin",
+          "sha256": "d89e41000df88489e6349a125b607dd26e59487cf75f993dde4447220cff6151",
+          "bytes": 180,
+          "label": "WAIT_INPUT_RECEIPT.json"
+        }
+      ],
+      "original_files": {
+        "WAIT_BEFORE.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/c3d0f947381fd6d28195c7102a1100431d16040302f81149ab9de2ebbcf40a1f.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/CHOICE_GOOD_PRINTDATAKW/public-01/WAIT_BEFORE.json",
+          "sha256": "c3d0f947381fd6d28195c7102a1100431d16040302f81149ab9de2ebbcf40a1f"
+        },
+        "WAIT_BEFORE_STDOUT.bin": {
+          "path": "evidence/printdata-original-wait-inputs/assets/1cf4bc5d0003a7e985f7860ad9dad5dc3d2da4b24787ff35736875478b170df3.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/CHOICE_GOOD_PRINTDATAKW/public-01/WAIT_BEFORE_STDOUT.bin",
+          "sha256": "1cf4bc5d0003a7e985f7860ad9dad5dc3d2da4b24787ff35736875478b170df3"
+        },
+        "WAIT_INPUT_RECEIPT.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/d89e41000df88489e6349a125b607dd26e59487cf75f993dde4447220cff6151.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/CHOICE_GOOD_PRINTDATAKW/public-01/WAIT_INPUT_RECEIPT.json",
+          "sha256": "d89e41000df88489e6349a125b607dd26e59487cf75f993dde4447220cff6151"
+        }
+      },
+      "preview": "原票の入力はLF (0a) 1回 / The archived input is one LF byte (0a)\n状態10項目が一致 / Ten state fields agree\nNative {'BEFORE': True, 'AFTER': True}; 3.0.0 {'BEFORE': True, 'AFTER': True}; 3.1.0 {'BEFORE': True, 'AFTER': True}\n[\"777\", \"776\", \"PLAN_RESULT_STRING\", \"0\", \"90,92\", \"PLAN_LOCAL_STRING\", \"2\", \"12\", \"42\", \"42\"]"
+    },
+    "PRINT_DATA_DELTA_CHOICE_GOOD_PRINTDATADW": {
+      "batch": "BATCH009",
+      "stdin_hex": "0a",
+      "historical_prompt_stdout_sha256": "48e75418abab07d011090ec51d4c09a2312ef4acebcfa21bb25ee1dbf81a1076",
+      "runs": {
+        "public": {
+          "stream_sha256": {
+            "stdout": "9bfd85917e543726479a069a2269dc0aef519e82ce1408b5e4040541b5c04271",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        },
+        "candidate": {
+          "stream_sha256": {
+            "stdout": "9bfd85917e543726479a069a2269dc0aef519e82ce1408b5e4040541b5c04271",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        }
+      },
+      "historical_verdict": "matched_scoped",
+      "files": [
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/9bfd85917e543726479a069a2269dc0aef519e82ce1408b5e4040541b5c04271.bin",
+          "sha256": "9bfd85917e543726479a069a2269dc0aef519e82ce1408b5e4040541b5c04271",
+          "bytes": 1883,
+          "label": "public stdout with original LF"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "public stderr with original LF"
+        },
+        {
+          "path": "evidence/printdata-61-20261117/assets/BATCH009/public-01/receipt-after.json",
+          "sha256": "70ba1cfcc8ea069f662b1548f9708959b7904199fa4b8ae386e4a48d2e88cf75",
+          "bytes": 2675,
+          "label": "Original after receipt"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/5094fcb837a5c83723af40733efac84d9b34509dbd350b6fe34aca48db5c7bfd.bin",
+          "sha256": "5094fcb837a5c83723af40733efac84d9b34509dbd350b6fe34aca48db5c7bfd",
+          "bytes": 322,
+          "label": "WAIT_BEFORE.json"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/48e75418abab07d011090ec51d4c09a2312ef4acebcfa21bb25ee1dbf81a1076.bin",
+          "sha256": "48e75418abab07d011090ec51d4c09a2312ef4acebcfa21bb25ee1dbf81a1076",
+          "bytes": 1009,
+          "label": "WAIT_BEFORE_STDOUT.bin"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/50bccf03cd92367f4a10429869656824f01f74a46b24ff22b3b1c0b98402ffa4.bin",
+          "sha256": "50bccf03cd92367f4a10429869656824f01f74a46b24ff22b3b1c0b98402ffa4",
+          "bytes": 180,
+          "label": "WAIT_INPUT_RECEIPT.json"
+        }
+      ],
+      "original_files": {
+        "WAIT_BEFORE.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/5094fcb837a5c83723af40733efac84d9b34509dbd350b6fe34aca48db5c7bfd.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/CHOICE_GOOD_PRINTDATADW/public-01/WAIT_BEFORE.json",
+          "sha256": "5094fcb837a5c83723af40733efac84d9b34509dbd350b6fe34aca48db5c7bfd"
+        },
+        "WAIT_BEFORE_STDOUT.bin": {
+          "path": "evidence/printdata-original-wait-inputs/assets/48e75418abab07d011090ec51d4c09a2312ef4acebcfa21bb25ee1dbf81a1076.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/CHOICE_GOOD_PRINTDATADW/public-01/WAIT_BEFORE_STDOUT.bin",
+          "sha256": "48e75418abab07d011090ec51d4c09a2312ef4acebcfa21bb25ee1dbf81a1076"
+        },
+        "WAIT_INPUT_RECEIPT.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/50bccf03cd92367f4a10429869656824f01f74a46b24ff22b3b1c0b98402ffa4.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/CHOICE_GOOD_PRINTDATADW/public-01/WAIT_INPUT_RECEIPT.json",
+          "sha256": "50bccf03cd92367f4a10429869656824f01f74a46b24ff22b3b1c0b98402ffa4"
+        }
+      },
+      "preview": "原票の入力はLF (0a) 1回 / The archived input is one LF byte (0a)\n状態10項目が一致 / Ten state fields agree\nNative {'BEFORE': True, 'AFTER': True}; 3.0.0 {'BEFORE': True, 'AFTER': True}; 3.1.0 {'BEFORE': True, 'AFTER': True}\n[\"777\", \"776\", \"PLAN_RESULT_STRING\", \"0\", \"90,92\", \"PLAN_LOCAL_STRING\", \"2\", \"12\", \"42\", \"42\"]"
+    },
+    "PRINT_DATA_DELTA_COUNTED_PRINTSW": {
+      "batch": "BATCH054",
+      "stdin_hex": "0a",
+      "historical_prompt_stdout_sha256": "a008b972d96ddcae31d1c109e8858f04f917c04e1901217eb68b23f88b0aefb2",
+      "runs": {
+        "public": {
+          "stream_sha256": {
+            "stdout": "706f3e417a9b1a4c88f27d3fba4bbd1fc4fb655f90a466696a226ceaecf67c3b",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        },
+        "candidate": {
+          "stream_sha256": {
+            "stdout": "706f3e417a9b1a4c88f27d3fba4bbd1fc4fb655f90a466696a226ceaecf67c3b",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        }
+      },
+      "historical_verdict": "matched_scoped",
+      "files": [
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/706f3e417a9b1a4c88f27d3fba4bbd1fc4fb655f90a466696a226ceaecf67c3b.bin",
+          "sha256": "706f3e417a9b1a4c88f27d3fba4bbd1fc4fb655f90a466696a226ceaecf67c3b",
+          "bytes": 869,
+          "label": "public stdout with original LF"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "public stderr with original LF"
+        },
+        {
+          "path": "evidence/printdata-61-20261117/assets/BATCH054/public-01/receipt-after.json",
+          "sha256": "c8f0df549889425a99f7f36a0821b0f47621def4895a6951aa5ea86836daa8f4",
+          "bytes": 2667,
+          "label": "Original after receipt"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/869454ba8b652651ce0b3c9f606732fdd507d714bc2afe6659c6d257941be2a2.bin",
+          "sha256": "869454ba8b652651ce0b3c9f606732fdd507d714bc2afe6659c6d257941be2a2",
+          "bytes": 313,
+          "label": "WAIT_BEFORE.json"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/a008b972d96ddcae31d1c109e8858f04f917c04e1901217eb68b23f88b0aefb2.bin",
+          "sha256": "a008b972d96ddcae31d1c109e8858f04f917c04e1901217eb68b23f88b0aefb2",
+          "bytes": 468,
+          "label": "WAIT_BEFORE_STDOUT.bin"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/a055deb1f2d4a84d084526ab8a89c7ed38c38b4d3c92745c1ce4a3e97ccf027e.bin",
+          "sha256": "a055deb1f2d4a84d084526ab8a89c7ed38c38b4d3c92745c1ce4a3e97ccf027e",
+          "bytes": 171,
+          "label": "WAIT_INPUT_RECEIPT.json"
+        }
+      ],
+      "original_files": {
+        "WAIT_BEFORE.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/869454ba8b652651ce0b3c9f606732fdd507d714bc2afe6659c6d257941be2a2.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/COUNTED_PRINTSW/public-01/WAIT_BEFORE.json",
+          "sha256": "869454ba8b652651ce0b3c9f606732fdd507d714bc2afe6659c6d257941be2a2"
+        },
+        "WAIT_BEFORE_STDOUT.bin": {
+          "path": "evidence/printdata-original-wait-inputs/assets/a008b972d96ddcae31d1c109e8858f04f917c04e1901217eb68b23f88b0aefb2.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/COUNTED_PRINTSW/public-01/WAIT_BEFORE_STDOUT.bin",
+          "sha256": "a008b972d96ddcae31d1c109e8858f04f917c04e1901217eb68b23f88b0aefb2"
+        },
+        "WAIT_INPUT_RECEIPT.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/a055deb1f2d4a84d084526ab8a89c7ed38c38b4d3c92745c1ce4a3e97ccf027e.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/COUNTED_PRINTSW/public-01/WAIT_INPUT_RECEIPT.json",
+          "sha256": "a055deb1f2d4a84d084526ab8a89c7ed38c38b4d3c92745c1ce4a3e97ccf027e"
+        }
+      },
+      "preview": "原票の入力はLF (0a) 1回 / The archived input is one LF byte (0a)\n状態10項目が一致 / Ten state fields agree\nNative {'BEFORE': True, 'AFTER': True}; 3.0.0 {'BEFORE': True, 'AFTER': True}; 3.1.0 {'BEFORE': True, 'AFTER': True}\n[\"777\", \"776\", \"PLAN_RESULT_STRING\", \"99\", \"90,92\", \"PLAN_LOCAL_STRING\", \"1\", \"4\", \"14\", \"14\"]"
+    },
+    "PRINT_DATA_DELTA_COUNTED_PRINTFORMW": {
+      "batch": "BATCH055",
+      "stdin_hex": "0a",
+      "historical_prompt_stdout_sha256": "2a2755ae1875bc49ad38f47a83439a4495ff1b3586443d3590687f9a7f8017fb",
+      "runs": {
+        "public": {
+          "stream_sha256": {
+            "stdout": "d9ce3dea41673540634bf37d1a35dd6c9185e19834513fa15b84a3a89fe873c4",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        },
+        "candidate": {
+          "stream_sha256": {
+            "stdout": "d9ce3dea41673540634bf37d1a35dd6c9185e19834513fa15b84a3a89fe873c4",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        }
+      },
+      "historical_verdict": "matched_scoped",
+      "files": [
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/d9ce3dea41673540634bf37d1a35dd6c9185e19834513fa15b84a3a89fe873c4.bin",
+          "sha256": "d9ce3dea41673540634bf37d1a35dd6c9185e19834513fa15b84a3a89fe873c4",
+          "bytes": 961,
+          "label": "public stdout with original LF"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "public stderr with original LF"
+        },
+        {
+          "path": "evidence/printdata-61-20261117/assets/BATCH055/public-01/receipt-after.json",
+          "sha256": "9c6a44e3a513bec312c89d4cfb4267684956bebeee04574d76eac423c5184f5e",
+          "bytes": 2670,
+          "label": "Original after receipt"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/3ced521fb92d12fd17c4b113d85fc50613ba1d2701c313a788e3b82598f4cb31.bin",
+          "sha256": "3ced521fb92d12fd17c4b113d85fc50613ba1d2701c313a788e3b82598f4cb31",
+          "bytes": 317,
+          "label": "WAIT_BEFORE.json"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/2a2755ae1875bc49ad38f47a83439a4495ff1b3586443d3590687f9a7f8017fb.bin",
+          "sha256": "2a2755ae1875bc49ad38f47a83439a4495ff1b3586443d3590687f9a7f8017fb",
+          "bytes": 541,
+          "label": "WAIT_BEFORE_STDOUT.bin"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/0a391660a54302d6b4253df613701c7d5a21f2478ac83d1608e6b74b2f062fed.bin",
+          "sha256": "0a391660a54302d6b4253df613701c7d5a21f2478ac83d1608e6b74b2f062fed",
+          "bytes": 175,
+          "label": "WAIT_INPUT_RECEIPT.json"
+        }
+      ],
+      "original_files": {
+        "WAIT_BEFORE.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/3ced521fb92d12fd17c4b113d85fc50613ba1d2701c313a788e3b82598f4cb31.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/COUNTED_PRINTFORMW/public-01/WAIT_BEFORE.json",
+          "sha256": "3ced521fb92d12fd17c4b113d85fc50613ba1d2701c313a788e3b82598f4cb31"
+        },
+        "WAIT_BEFORE_STDOUT.bin": {
+          "path": "evidence/printdata-original-wait-inputs/assets/2a2755ae1875bc49ad38f47a83439a4495ff1b3586443d3590687f9a7f8017fb.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/COUNTED_PRINTFORMW/public-01/WAIT_BEFORE_STDOUT.bin",
+          "sha256": "2a2755ae1875bc49ad38f47a83439a4495ff1b3586443d3590687f9a7f8017fb"
+        },
+        "WAIT_INPUT_RECEIPT.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/0a391660a54302d6b4253df613701c7d5a21f2478ac83d1608e6b74b2f062fed.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/COUNTED_PRINTFORMW/public-01/WAIT_INPUT_RECEIPT.json",
+          "sha256": "0a391660a54302d6b4253df613701c7d5a21f2478ac83d1608e6b74b2f062fed"
+        }
+      },
+      "preview": "原票の入力はLF (0a) 1回 / The archived input is one LF byte (0a)\n状態10項目が一致 / Ten state fields agree\nNative {'BEFORE': True, 'AFTER': True}; 3.0.0 {'BEFORE': True, 'AFTER': True}; 3.1.0 {'BEFORE': True, 'AFTER': True}\n[\"777\", \"776\", \"PLAN_RESULT_STRING\", \"99\", \"90,92\", \"PLAN_LOCAL_STRING\", \"2\", \"24\", \"14\", \"14\"]"
+    },
+    "PRINT_DATA_DELTA_COUNTED_PRINTFORMSW": {
+      "batch": "BATCH056",
+      "stdin_hex": "0a",
+      "historical_prompt_stdout_sha256": "5b7a07704009d17a3b26753f2a667ebf172abdbacd8aac1f9a38245a7fc78ad5",
+      "runs": {
+        "public": {
+          "stream_sha256": {
+            "stdout": "d0d0be0438f25578f40d0ae9d3b5c2fb6c7a4a7725e28da72a7df14154a5ca85",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        },
+        "candidate": {
+          "stream_sha256": {
+            "stdout": "d0d0be0438f25578f40d0ae9d3b5c2fb6c7a4a7725e28da72a7df14154a5ca85",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        }
+      },
+      "historical_verdict": "matched_scoped",
+      "files": [
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/d0d0be0438f25578f40d0ae9d3b5c2fb6c7a4a7725e28da72a7df14154a5ca85.bin",
+          "sha256": "d0d0be0438f25578f40d0ae9d3b5c2fb6c7a4a7725e28da72a7df14154a5ca85",
+          "bytes": 970,
+          "label": "public stdout with original LF"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "public stderr with original LF"
+        },
+        {
+          "path": "evidence/printdata-61-20261117/assets/BATCH056/public-01/receipt-after.json",
+          "sha256": "2c294d0c9d20c7e29a0e91996626fa37d5574ee40999a7ce8eb51cf705c6c0b2",
+          "bytes": 2671,
+          "label": "Original after receipt"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/c5ab7c664a6ed28b48e116b36fd8c8509d306513aeaeef2f804e06dd933e654e.bin",
+          "sha256": "c5ab7c664a6ed28b48e116b36fd8c8509d306513aeaeef2f804e06dd933e654e",
+          "bytes": 318,
+          "label": "WAIT_BEFORE.json"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/5b7a07704009d17a3b26753f2a667ebf172abdbacd8aac1f9a38245a7fc78ad5.bin",
+          "sha256": "5b7a07704009d17a3b26753f2a667ebf172abdbacd8aac1f9a38245a7fc78ad5",
+          "bytes": 544,
+          "label": "WAIT_BEFORE_STDOUT.bin"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/fc1580dc3a7c47c41e0e6dac00a30b7bd1cacad66bb572918fa6eb2f50cc7f9b.bin",
+          "sha256": "fc1580dc3a7c47c41e0e6dac00a30b7bd1cacad66bb572918fa6eb2f50cc7f9b",
+          "bytes": 176,
+          "label": "WAIT_INPUT_RECEIPT.json"
+        }
+      ],
+      "original_files": {
+        "WAIT_BEFORE.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/c5ab7c664a6ed28b48e116b36fd8c8509d306513aeaeef2f804e06dd933e654e.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/COUNTED_PRINTFORMSW/public-01/WAIT_BEFORE.json",
+          "sha256": "c5ab7c664a6ed28b48e116b36fd8c8509d306513aeaeef2f804e06dd933e654e"
+        },
+        "WAIT_BEFORE_STDOUT.bin": {
+          "path": "evidence/printdata-original-wait-inputs/assets/5b7a07704009d17a3b26753f2a667ebf172abdbacd8aac1f9a38245a7fc78ad5.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/COUNTED_PRINTFORMSW/public-01/WAIT_BEFORE_STDOUT.bin",
+          "sha256": "5b7a07704009d17a3b26753f2a667ebf172abdbacd8aac1f9a38245a7fc78ad5"
+        },
+        "WAIT_INPUT_RECEIPT.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/fc1580dc3a7c47c41e0e6dac00a30b7bd1cacad66bb572918fa6eb2f50cc7f9b.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/COUNTED_PRINTFORMSW/public-01/WAIT_INPUT_RECEIPT.json",
+          "sha256": "fc1580dc3a7c47c41e0e6dac00a30b7bd1cacad66bb572918fa6eb2f50cc7f9b"
+        }
+      },
+      "preview": "原票の入力はLF (0a) 1回 / The archived input is one LF byte (0a)\n状態10項目が一致 / Ten state fields agree\nNative {'BEFORE': True, 'AFTER': True}; 3.0.0 {'BEFORE': True, 'AFTER': True}; 3.1.0 {'BEFORE': True, 'AFTER': True}\n[\"777\", \"776\", \"PLAN_RESULT_STRING\", \"99\", \"90,92\", \"PLAN_LOCAL_STRING\", \"2\", \"52\", \"14\", \"14\"]"
+    },
+    "PRINT_DATA_DELTA_EMPTY_PRINTFORMSW": {
+      "batch": "BATCH057",
+      "stdin_hex": "0a",
+      "historical_prompt_stdout_sha256": "53ee4f52312f39cd6d40fe5a82c1780d5df29303f5eea2139288d7a085d1ae68",
+      "runs": {
+        "public": {
+          "stream_sha256": {
+            "stdout": "d6facf5857f7403661d94d8a4ed0e9ff834fbbcb18a7bd9a13c226ebb60bb341",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        },
+        "candidate": {
+          "stream_sha256": {
+            "stdout": "d6facf5857f7403661d94d8a4ed0e9ff834fbbcb18a7bd9a13c226ebb60bb341",
+            "stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "prior_public_match": {
+            "stdout": true,
+            "stderr": true
+          },
+          "exit_code": 0
+        }
+      },
+      "historical_verdict": "matched_scoped",
+      "files": [
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/d6facf5857f7403661d94d8a4ed0e9ff834fbbcb18a7bd9a13c226ebb60bb341.bin",
+          "sha256": "d6facf5857f7403661d94d8a4ed0e9ff834fbbcb18a7bd9a13c226ebb60bb341",
+          "bytes": 888,
+          "label": "public stdout with original LF"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "public stderr with original LF"
+        },
+        {
+          "path": "evidence/printdata-61-20261117/assets/BATCH057/public-01/receipt-after.json",
+          "sha256": "67301c5dd14d6d9de109c71ce48437083aa768e8acde9f8bd2bdd1c6137e748a",
+          "bytes": 2669,
+          "label": "Original after receipt"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/352a1b3988496d10039307eee89ff2a62b76347afc3764b899c4058acc112b02.bin",
+          "sha256": "352a1b3988496d10039307eee89ff2a62b76347afc3764b899c4058acc112b02",
+          "bytes": 316,
+          "label": "WAIT_BEFORE.json"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/53ee4f52312f39cd6d40fe5a82c1780d5df29303f5eea2139288d7a085d1ae68.bin",
+          "sha256": "53ee4f52312f39cd6d40fe5a82c1780d5df29303f5eea2139288d7a085d1ae68",
+          "bytes": 475,
+          "label": "WAIT_BEFORE_STDOUT.bin"
+        },
+        {
+          "path": "evidence/printdata-original-wait-inputs/assets/fbcb3c79f106382e095333647ccfcb28346fac6d71502c85af04341f5fa9dd97.bin",
+          "sha256": "fbcb3c79f106382e095333647ccfcb28346fac6d71502c85af04341f5fa9dd97",
+          "bytes": 174,
+          "label": "WAIT_INPUT_RECEIPT.json"
+        }
+      ],
+      "original_files": {
+        "WAIT_BEFORE.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/352a1b3988496d10039307eee89ff2a62b76347afc3764b899c4058acc112b02.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/EMPTY_PRINTFORMSW/public-01/WAIT_BEFORE.json",
+          "sha256": "352a1b3988496d10039307eee89ff2a62b76347afc3764b899c4058acc112b02"
+        },
+        "WAIT_BEFORE_STDOUT.bin": {
+          "path": "evidence/printdata-original-wait-inputs/assets/53ee4f52312f39cd6d40fe5a82c1780d5df29303f5eea2139288d7a085d1ae68.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/EMPTY_PRINTFORMSW/public-01/WAIT_BEFORE_STDOUT.bin",
+          "sha256": "53ee4f52312f39cd6d40fe5a82c1780d5df29303f5eea2139288d7a085d1ae68"
+        },
+        "WAIT_INPUT_RECEIPT.json": {
+          "path": "evidence/printdata-original-wait-inputs/assets/fbcb3c79f106382e095333647ccfcb28346fac6d71502c85af04341f5fa9dd97.bin",
+          "original_archive_member": "command-coverage-20261111/evidence/print-data-delta-execution-20261116/runs/EMPTY_PRINTFORMSW/public-01/WAIT_INPUT_RECEIPT.json",
+          "sha256": "fbcb3c79f106382e095333647ccfcb28346fac6d71502c85af04341f5fa9dd97"
+        }
+      },
+      "preview": "原票の入力はLF (0a) 1回 / The archived input is one LF byte (0a)\n状態10項目が一致 / Ten state fields agree\nNative {'BEFORE': True, 'AFTER': True}; 3.0.0 {'BEFORE': True, 'AFTER': True}; 3.1.0 {'BEFORE': True, 'AFTER': True}\n[\"777\", \"776\", \"PLAN_RESULT_STRING\", \"99\", \"90,92\", \"PLAN_LOCAL_STRING\", \"1\", \"6\", \"14\", \"14\"]"
+    }
+  },
+  "frozen_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "scope": "The public 3.0.0 input receipt, prompt, both CLI replays and unchanged original verdict. Native keyboard input is not inferred."
+}

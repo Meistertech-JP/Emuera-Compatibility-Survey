@@ -1,0 +1,109 @@
+{
+  "case_id": "INACTIVECAND225_chkvardata_absent",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "fixture_index": "evidence/archived-command-group-observations/index.json",
+    "archived_inputs": {
+      "emuera.config": {
+        "path": "evidence/archived-command-group-observations/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/archived-command-group-observations/inputs/d36b312b3507dedbf9bb0b5639a5834bd7171ebc081852e4eb8d88953aff04ea/SEARCHBOUND01.ERB",
+        "sha256": "d36b312b3507dedbf9bb0b5639a5834bd7171ebc081852e4eb8d88953aff04ea"
+      }
+    },
+    "archived_outputs": {
+      "native-01.log": {
+        "path": "evidence/archived-command-group-observations/INACTIVECAND225_chkvardata_absent/native-01.log",
+        "sha256": "40830b5ba2b3e2470933a3d8d492606c4aaf67bd75c3bd46c17614996cbd7e17",
+        "encoding": "utf-16"
+      },
+      "native-02.log": {
+        "path": "evidence/archived-command-group-observations/INACTIVECAND225_chkvardata_absent/native-02.log",
+        "sha256": "40830b5ba2b3e2470933a3d8d492606c4aaf67bd75c3bd46c17614996cbd7e17",
+        "encoding": "utf-16"
+      },
+      "pyemuera-stdout.bin": {
+        "path": "evidence/archived-command-group-observations/INACTIVECAND225_chkvardata_absent/pyemuera-stdout.bin",
+        "sha256": "6154b2785fb613c8cb0e0cc43b6b1a189daad2c21d9a880c021ffb51399dbf5c",
+        "encoding": "utf-8-sig"
+      },
+      "pyemuera-stderr.bin": {
+        "path": "evidence/archived-command-group-observations/INACTIVECAND225_chkvardata_absent/pyemuera-stderr.bin",
+        "sha256": "ecfebad0331775de8ea9e9f1637257ad0337a98ec0d8b97417c4f930c81faf4f",
+        "encoding": "utf-8-sig"
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [
+      "Now Loading...",
+      "BEGIN225_chkvardata_absent",
+      "SEARCHBOUND01.ERBの4行目でエラーが発生しました:Emuera1824+v24",
+      "RESULT:8=CHKVARDATA(\"probe225\")",
+      "エラー内容：\"CHKVARDATA\"は解釈できない識別子です",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "scope": "absent: {'name_resolution': 'both unresolved at executed line4', 'full_diagnostic_text': 'different', 'native_builtin_execution': 'not applicable; inactive candidate', 'natural_exit': 'unobserved'}; not active Native builtin coverage.",
+    "frozen_register_observation_sha256": "26d747e267b03f3cf0feed7851f0ae07cc246fdd733f3d554ac44d7054caffb0",
+    "comparison": {
+      "unresolved_in_both": "CHKVARDATA",
+      "stop_line": 4,
+      "native_diagnostic": "エラー内容：\"CHKVARDATA\"は解釈できない識別子です",
+      "candidate_diagnostic": {
+        "file": "SEARCHBOUND01.ERB",
+        "line": "4",
+        "code": "E_FUNCTION",
+        "body": "Unknown function @CHKVARDATA"
+      }
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "started_utc": "2026-11-28T21:56:28.611030+00:00",
+        "finished_utc": "2026-11-28T21:56:29.008911+00:00",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6154b2785fb613c8cb0e0cc43b6b1a189daad2c21d9a880c021ffb51399dbf5c.bin",
+            "sha256": "6154b2785fb613c8cb0e0cc43b6b1a189daad2c21d9a880c021ffb51399dbf5c",
+            "size": 44
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ecfebad0331775de8ea9e9f1637257ad0337a98ec0d8b97417c4f930c81faf4f.bin",
+            "sha256": "ecfebad0331775de8ea9e9f1637257ad0337a98ec0d8b97417c4f930c81faf4f",
+            "size": 111
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "started_utc": "2026-11-28T21:56:29.008911+00:00",
+        "finished_utc": "2026-11-28T21:56:29.451380+00:00",
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6154b2785fb613c8cb0e0cc43b6b1a189daad2c21d9a880c021ffb51399dbf5c.bin",
+            "sha256": "6154b2785fb613c8cb0e0cc43b6b1a189daad2c21d9a880c021ffb51399dbf5c",
+            "size": 44
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ecfebad0331775de8ea9e9f1637257ad0337a98ec0d8b97417c4f930c81faf4f.bin",
+            "sha256": "ecfebad0331775de8ea9e9f1637257ad0337a98ec0d8b97417c4f930c81faf4f",
+            "size": 111
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

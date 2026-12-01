@@ -1,0 +1,127 @@
+{
+  "case_id": "PRINTFORMKW01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "inputs": [
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW01/inputs/PRINTFORMKW01.ERB",
+        "sha256": "2d710b5185fd9459d663a0766e8b28ca58c072de3ece87792e3fb5bc11f96b5c",
+        "size": 167,
+        "role": "historical_fixture",
+        "destination": "ERB/PRINTFORMKW01.ERB"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW01/inputs/inputs.txt",
+        "sha256": "1428be65ea403f988fc19974c4beeb56b324e802de8ddbd6c3022c0fd0ee60de",
+        "size": 5,
+        "role": "historical_input_tape",
+        "destination": "inputs.txt"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW01/inputs/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "role": "historical_config",
+        "destination": "emuera.config"
+      }
+    ],
+    "archived_outputs": [
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW01/outputs/crops/01-native-wait-crop-PRINTFORMKW01-2bf5f522.png",
+        "sha256": "f1ba8b1356654d2ff3573cc3ca7a262f9524364c8159018ebccfb9f6342ac8eb",
+        "size": 999,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW01/outputs/crops/02-native-printformkw-crop-isolated-PRINTFORMKW01-2bf5f522.png",
+        "sha256": "65163588e8bb471d4ed1bd279114047d8066f313d49d4a94016b1d10a870274e",
+        "size": 1297,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW01/outputs/crops/03-native-wait-crop-PRINTFORMKW01-31a0aa6e.png",
+        "sha256": "f1ba8b1356654d2ff3573cc3ca7a262f9524364c8159018ebccfb9f6342ac8eb",
+        "size": 999,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW01/outputs/crops/04-native-printformkw-crop-isolated-PRINTFORMKW01-31a0aa6e.png",
+        "sha256": "65163588e8bb471d4ed1bd279114047d8066f313d49d4a94016b1d10a870274e",
+        "size": 1297,
+        "role": "historical Native output crop"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW01/outputs/PyEmuera.stdout.bin",
+        "sha256": "ae4724a15ec26c046a94fc76fd76ecdf11170341aafaa9a8509d5516ef19515f",
+        "size": 48,
+        "role": "historical_cli_output"
+      },
+      {
+        "path": "evidence/print-wait-archived-observations/PRINTFORMKW01/outputs/PyEmuera.stderr.bin",
+        "sha256": "cecf515ba4da669818a4f6ac1983159c4d1f64b819010d6d9713371380fe116f",
+        "size": 157,
+        "role": "historical_cli_diagnostic"
+      }
+    ],
+    "flags": [],
+    "options": [
+      "--debug",
+      "--inputs",
+      "inputs.txt",
+      "."
+    ],
+    "stdin_hex": "",
+    "native_lines": [],
+    "scope": "Two Native wait crops show the value before the marker; post-Enter crops show the following marker. Py replay exits 0 and prints corresponding value and marker lines. Native comparison is visual only.",
+    "limitations": "One form literal without placeholders under FORCEKANA 0. No Native byte-output comparison or natural exit observation. Form substitution, alternate values/modes/errors and other keys remain open.",
+    "comparison": {
+      "selected_after_input_markers": [
+        "あアｱ A",
+        "<PRINTFORMKW_END>"
+      ],
+      "native_source": "archived screen crops and original scoped comparison"
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T22:02:33.272876+00:00",
+        "finished_utc": "2026-11-28T22:02:33.676511+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ae4724a15ec26c046a94fc76fd76ecdf11170341aafaa9a8509d5516ef19515f.bin",
+            "sha256": "ae4724a15ec26c046a94fc76fd76ecdf11170341aafaa9a8509d5516ef19515f",
+            "size": 48
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/cecf515ba4da669818a4f6ac1983159c4d1f64b819010d6d9713371380fe116f.bin",
+            "sha256": "cecf515ba4da669818a4f6ac1983159c4d1f64b819010d6d9713371380fe116f",
+            "size": 157
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T22:02:33.676511+00:00",
+        "finished_utc": "2026-11-28T22:02:34.130645+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/ae4724a15ec26c046a94fc76fd76ecdf11170341aafaa9a8509d5516ef19515f.bin",
+            "sha256": "ae4724a15ec26c046a94fc76fd76ecdf11170341aafaa9a8509d5516ef19515f",
+            "size": 48
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/defd5bff0c2c544d0bc401c2944205594f6340f28ab67f2427b1993a35f7b3ae.bin",
+            "sha256": "defd5bff0c2c544d0bc401c2944205594f6340f28ab67f2427b1993a35f7b3ae",
+            "size": 51
+          }
+        }
+      }
+    }
+  }
+}

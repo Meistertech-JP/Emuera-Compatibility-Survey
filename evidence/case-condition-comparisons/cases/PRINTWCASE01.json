@@ -1,0 +1,149 @@
+{
+  "case_id": "PRINTWCASE01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "options": [
+      "."
+    ],
+    "stdin_hex": "780a300a",
+    "comparison": "selected_history_or_failure_boundary",
+    "native_full_log": [
+      "Now Loading...",
+      "日本語 A  B",
+      "x",
+      "AFTER_PRINTW"
+    ],
+    "expected_selected_rows": [
+      "Now Loading...",
+      "日本語 A  B",
+      "AFTER_PRINTW"
+    ],
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "observed_rows": [
+          "Now Loading...",
+          "日本語 A  B",
+          "AFTER_PRINTW"
+        ],
+        "diagnostic": null,
+        "saved_public_stream_byte_match": {
+          "stdout": false,
+          "stderr": true
+        },
+        "saved_public_history_byte_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/040437839cefe0de8dc232b98a35d50c5652c338337f6e25a70706bd848f516d.bin",
+            "sha256": "040437839cefe0de8dc232b98a35d50c5652c338337f6e25a70706bd848f516d"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/c3e42dc9218b3b8a823a6295576cc06191e53da62f5a9811446f437d97a66011.bin",
+            "sha256": "c3e42dc9218b3b8a823a6295576cc06191e53da62f5a9811446f437d97a66011"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "observed_rows": [
+          "Now Loading...",
+          "日本語 A  B",
+          "AFTER_PRINTW"
+        ],
+        "diagnostic": null,
+        "saved_public_stream_byte_match": null,
+        "saved_public_history_byte_match": null,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/040437839cefe0de8dc232b98a35d50c5652c338337f6e25a70706bd848f516d.bin",
+            "sha256": "040437839cefe0de8dc232b98a35d50c5652c338337f6e25a70706bd848f516d"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/c3e42dc9218b3b8a823a6295576cc06191e53da62f5a9811446f437d97a66011.bin",
+            "sha256": "c3e42dc9218b3b8a823a6295576cc06191e53da62f5a9811446f437d97a66011"
+          }
+        }
+      }
+    },
+    "native_configuration_binding": {
+      "historical_verdict": "matched_scoped",
+      "inputs": [
+        {
+          "file": "configurations/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "Native configuration only",
+          "path": "evidence/phase2-native-config-links-181/configurations/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config"
+        }
+      ],
+      "outputs": {},
+      "native_run_bindings": [
+        {
+          "probe_member": "phase2-printw-unicode-20261112-30/results/PRINTWCASE01/native/probe.json",
+          "probe_sha256": "e8d834eb6ffb51fea03a78e3f9f8843262e177154d1fbecd8c0413692cc69a63",
+          "config_donor": "phase2-printw-unicode-20261112-30/runs/isolated-native-b317475c431b4023abae7edec3685af9/emuera.config",
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "recorded_fixture_hashes": {
+            "ERB/MAIN.ERB": "fa821198457e772629c15a131399ce2458799018ee19fd982d4c4f80076b8933"
+          },
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "public_log": "evidence/phase2-case-registered-observations/PRINTWCASE01/emuera-emuera.log",
+          "public_log_sha256": "755206162c03a9dabe2de46fe749596988340990006d30f38f78e110fda8ce8d",
+          "asset": "configurations/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config"
+        }
+      ],
+      "scope": "The registered Native probe binds the configuration hash to the original ERB and the saved log. A byte-identical archive copy is included. PyEmuera configuration is not attested here."
+    },
+    "fixture_refs": [
+      {
+        "file": "PRINTWCASE01/ERB/MAIN.ERB",
+        "sha256": "fa821198457e772629c15a131399ce2458799018ee19fd982d4c4f80076b8933",
+        "role": "historical_case_fixture",
+        "path": "evidence/phase2-registered-fixtures-and-inputs/PRINTWCASE01/ERB/MAIN.ERB"
+      },
+      {
+        "file": "PRINTWCASE01/input-tape.txt",
+        "sha256": "970a15eadf04ea669895a3193c3cc6124d1d01a7da0a224dd6a3b5bf5a4e076c",
+        "role": "historical_input_tape",
+        "path": "evidence/phase2-registered-fixtures-and-inputs/PRINTWCASE01/input-tape.txt"
+      }
+    ],
+    "archived_outputs": {
+      "emuera-emuera.log": {
+        "path": "evidence/phase2-case-registered-observations/PRINTWCASE01/emuera-emuera.log",
+        "sha256": "755206162c03a9dabe2de46fe749596988340990006d30f38f78e110fda8ce8d",
+        "encoding": "utf-16"
+      },
+      "pyemuera-stdout.bin": {
+        "path": "evidence/phase2-case-registered-observations/PRINTWCASE01/pyemuera-stdout.bin",
+        "sha256": "d43843f6f9a2f683281de9bf562f5333e2cd8c743d4547f41f6ca1275b9c1f63",
+        "encoding": "cp932"
+      },
+      "pyemuera-stderr.bin": {
+        "path": "evidence/phase2-case-registered-observations/PRINTWCASE01/pyemuera-stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "encoding": "utf-8-sig"
+      },
+      "pyemuera-emuera.log": {
+        "path": "evidence/phase2-case-registered-observations/PRINTWCASE01/pyemuera-emuera.log",
+        "sha256": "c3e42dc9218b3b8a823a6295576cc06191e53da62f5a9811446f437d97a66011",
+        "encoding": "utf-16"
+      }
+    },
+    "historical_scope": "Both display Japanese A double-space B and reach following marker after wait/resume; input echo/prompt differs",
+    "native_execution_timing_measured": false
+  }
+}

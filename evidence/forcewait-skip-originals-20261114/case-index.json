@@ -1,0 +1,76 @@
+{
+  "case_id": "FORCEWAITSKIP02",
+  "historical_verdict": "different_scoped",
+  "frozen_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "original_input": {
+    "fixtures": [
+      {
+        "path": "evidence/forcewait-skip-originals-20261114/fixture/ERB/FORCEWAITSKIP02.ERB",
+        "sha256": "1a56f126b43e3e05216426adee8077ab7814146db68d01fde41d4cb2cd133f42",
+        "role": "original_fixture",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/phase2-forcewait-extended-20261114/pilot/variants/FORCEWAITSKIP02/ERB/FORCEWAITSKIP02.ERB"
+      }
+    ],
+    "config_files": [
+      {
+        "path": "evidence/forcewait-skip-originals-20261114/fixture/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "original_configuration",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/phase2-forcewait-extended-20261114/public-02/emuera.config"
+      }
+    ],
+    "data_files": [
+      {
+        "path": "evidence/forcewait-skip-originals-20261114/fixture/inputs.txt",
+        "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "role": "historical_input_tape",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/phase2-forcewait-extended-20261114/public-02/inputs.txt"
+      }
+    ]
+  },
+  "engine_outputs": {
+    "Emuera": [
+      {
+        "path": "evidence/forcewait-skip-originals-20261114/native.log",
+        "sha256": "fbe4c42ba5140048724591c91fa844015ae5eb8b8ef869966fe9b1058b6035b8",
+        "role": "native_history",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/phase2-forcewait-extended-20261114/results/FORCEWAITSKIP02/attempt-02/native-emuera.log"
+      },
+      {
+        "path": "evidence/forcewait-skip-originals-20261114/native-before-input-crop.png",
+        "sha256": "105efd33bec155f966c8ee86835655e6574909d5bdaf37ec4e0be460cf5eefa2",
+        "role": "native_crop_before_input",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/phase2-forcewait-extended-20261114/results/FORCEWAITSKIP02/attempt-02/native-before-input-crop.png"
+      },
+      {
+        "path": "evidence/forcewait-skip-originals-20261114/native-after-input-crop.png",
+        "sha256": "3723254dc06c25f7ce2f2a4552e27718fd00402bd69d756eaf08ec801306bd95",
+        "role": "native_crop_after_input",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/phase2-forcewait-extended-20261114/results/FORCEWAITSKIP02/attempt-02/native-after-input-crop.png"
+      }
+    ],
+    "PyEmuera": [
+      {
+        "path": "evidence/forcewait-skip-originals-20261114/public.stdout.bin",
+        "sha256": "14e4c49ce650f18208416e7f93268203a96c7403687f8391592c9076ccc5c429",
+        "role": "historical_pyemuera_stdout",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/phase2-forcewait-extended-20261114/public-02/stdout.bin"
+      },
+      {
+        "path": "evidence/forcewait-skip-originals-20261114/public.stderr.bin",
+        "sha256": "e47e6f00faaf109f5f7c01e5938344fc5c7cb45a8a934a673c5b38cab4fae794",
+        "role": "historical_pyemuera_stderr",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/phase2-forcewait-extended-20261114/public-02/stderr.bin"
+      }
+    ]
+  },
+  "scope": "Emuera reached AFTER_FORCEWAIT_SKIP before the one key submission, then INPUT accepted 42. Historical PyEmuera consumed the line during FORCEWAIT and stopped at INPUT. Native natural exit was not observed."
+}

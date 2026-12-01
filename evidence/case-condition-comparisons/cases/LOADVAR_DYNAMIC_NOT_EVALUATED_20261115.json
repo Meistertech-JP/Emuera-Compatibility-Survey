@@ -1,0 +1,124 @@
+{
+  "case_id": "LOADVAR_DYNAMIC_NOT_EVALUATED_20261115",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "e5456003864cb94857b7c14d313f470f1d2357456a77c19ae6378a48d55f7ad2"
+  },
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "scope": "Both engines report the unsupported command at line 5. The division-by-zero probe and AFTER_LOADVAR marker are absent from the observations.",
+    "native_lines": [
+      "Now Loading...",
+      "BEFORE_LOADVAR",
+      "SEARCHBOUND01.ERBの5行目でエラーが発生しました:Emuera1824+v24",
+      "LOADVAR SUBSTRING(RESULTS:0,0,1/(RESULT-1))",
+      "エラー内容：この機能は現バージョンでは使えません",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_stop_line": 5,
+    "native_diagnostic": "この機能は現バージョンでは使えません",
+    "native_natural_exit_observed": false,
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/loadvar-dynamic-original-historical/inputs/d85f40a64ac158d4f2d189e619e1ab998e0bb1c9d1b86ecab8fe0b8e3b104e63/SEARCHBOUND01.ERB",
+        "sha256": "d85f40a64ac158d4f2d189e619e1ab998e0bb1c9d1b86ecab8fe0b8e3b104e63"
+      },
+      "emuera.config": {
+        "path": "evidence/loadvar-dynamic-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/loadvar-dynamic-original-historical/LOADVAR_DYNAMIC_NOT_EVALUATED_20261115/native.log",
+        "sha256": "969f79c145340a31af28b985f7a6291476a29323f420a2c336a18cc6449b0996",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/loadvar-dynamic-original-historical/LOADVAR_DYNAMIC_NOT_EVALUATED_20261115/stdout.bin",
+        "sha256": "b07fb28b87e6a7e403f4ef696a9e2314246cd4d77cd2caff6d53b69d962e3978",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/loadvar-dynamic-original-historical/LOADVAR_DYNAMIC_NOT_EVALUATED_20261115/stderr.bin",
+        "sha256": "56e07b70c396e35219a3a1ab88f67a76b450327ed30bb9230b3186b748dee740",
+        "encoding": "cp932"
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "checks": {
+          "native_stop_line_match": true,
+          "native_diagnostic_body_match": false,
+          "native_before_lines_match": true,
+          "after_or_divzero_absent": true
+        },
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:5: E_SOURCE_UNIMPLEMENTED: LOADVAR is NotImplCodeEE in the supplied src1824; no fake success implementation",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5"
+        ],
+        "selected_lines": [
+          "BEFORE_LOADVAR"
+        ],
+        "archived_cli_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b07fb28b87e6a7e403f4ef696a9e2314246cd4d77cd2caff6d53b69d962e3978.bin",
+            "sha256": "b07fb28b87e6a7e403f4ef696a9e2314246cd4d77cd2caff6d53b69d962e3978",
+            "size": 32
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/56e07b70c396e35219a3a1ab88f67a76b450327ed30bb9230b3186b748dee740.bin",
+            "sha256": "56e07b70c396e35219a3a1ab88f67a76b450327ed30bb9230b3186b748dee740",
+            "size": 175
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "checks": {
+          "native_stop_line_match": true,
+          "native_diagnostic_body_match": false,
+          "native_before_lines_match": true,
+          "after_or_divzero_absent": true
+        },
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:5: E_SOURCE_UNIMPLEMENTED: LOADVAR is NotImplCodeEE in the supplied src1824; no fake success implementation",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5"
+        ],
+        "selected_lines": [
+          "BEFORE_LOADVAR"
+        ],
+        "archived_cli_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/b07fb28b87e6a7e403f4ef696a9e2314246cd4d77cd2caff6d53b69d962e3978.bin",
+            "sha256": "b07fb28b87e6a7e403f4ef696a9e2314246cd4d77cd2caff6d53b69d962e3978",
+            "size": 32
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/56e07b70c396e35219a3a1ab88f67a76b450327ed30bb9230b3186b748dee740.bin",
+            "sha256": "56e07b70c396e35219a3a1ab88f67a76b450327ed30bb9230b3186b748dee740",
+            "size": 175
+          }
+        }
+      }
+    }
+  }
+}

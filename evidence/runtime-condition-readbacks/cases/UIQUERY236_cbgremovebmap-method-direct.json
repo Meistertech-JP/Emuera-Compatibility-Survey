@@ -1,0 +1,149 @@
+{
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engine_sha256": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "options": [
+    "--debug",
+    "."
+  ],
+  "stdin_hex": "",
+  "cases": {
+    "UIQUERY236_cbgremovebmap-method-direct": {
+      "historical_verdict": "different_scoped",
+      "index": "uiquery236-original-historical",
+      "inputs": [
+        {
+          "file": "UIQUERY236_cbgremovebmap-method-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "6f148e75120798244d38e882a3c85e684140f64f0906c785fd6003fc50558945",
+          "role": "exact ERB fixture"
+        },
+        {
+          "file": "UIQUERY236_cbgremovebmap-method-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config"
+        }
+      ],
+      "outputs": {
+        "Emuera": [
+          {
+            "file": "UIQUERY236_cbgremovebmap-method-direct/outputs/Emuera/native-01/emuera.log",
+            "sha256": "ec210f98a479cdc340e239f48a657eea25b78584993b2c918c2e4bcfa5abcadc",
+            "role": "original Native OUTPUTLOG"
+          },
+          {
+            "file": "UIQUERY236_cbgremovebmap-method-direct/outputs/Emuera/native-02/emuera.log",
+            "sha256": "ec210f98a479cdc340e239f48a657eea25b78584993b2c918c2e4bcfa5abcadc",
+            "role": "original Native OUTPUTLOG"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "UIQUERY236_cbgremovebmap-method-direct/outputs/PyEmuera/cli.stdout.bin",
+            "sha256": "367a6a8a8047d0713377e911efdf25f397f58c541f2aae2ccea96f8f8ddf128e",
+            "role": "original PyEmuera CLI stdout; target resolution/loader observation"
+          },
+          {
+            "file": "UIQUERY236_cbgremovebmap-method-direct/outputs/PyEmuera/cli.stderr.bin",
+            "sha256": "f974ab57ab4f622c99f9cbc8067def4f3a495c7b59645a2bdb158a0aa2a7fe97",
+            "role": "original PyEmuera CLI stderr; target resolution/loader observation"
+          }
+        ]
+      },
+      "native_lines": [
+        "Now Loading...",
+        "BEGIN236 cbgremovebmap-method-direct",
+        "OBS236 V=702 R=1 A=0",
+        "DONE236"
+      ],
+      "native_terminal_marker": true,
+      "native_natural_exit": "unobserved",
+      "scope": {
+        "native_raw_repeats_identical": true,
+        "native_selected_rows": [
+          [
+            "OBS236 V=702 R=1 A=0",
+            "DONE236"
+          ],
+          [
+            "OBS236 V=702 R=1 A=0",
+            "DONE236"
+          ]
+        ],
+        "native_process_natural_exit_observed": false,
+        "pyemuera_target_observation": "E_FUNCTION/E_LOAD recognition or loader rejection",
+        "pyemuera_target_body_executed": false,
+        "gui_visual_state_observed": false,
+        "scope": "public target resolution unavailable; Native selected return and continuation observed",
+        "limitations": "CLI proves target recognition/loader rejection only; target body and GUI state were not observed."
+      },
+      "comparison_ignoring_outputlog_notice": "native_continues_candidate_requires_graphics_host",
+      "visual_gui_comparison": "unobserved",
+      "current_and_public": {
+        "public": {
+          "started_utc": "2026-11-28T19:31:37.218086+00:00",
+          "finished_utc": "2026-11-28T19:31:37.554833+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "7",
+            "E_LOAD",
+            "ERBコードに解釈不可能な行があるためEmueraを終了します"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "警告Lv2:SEARCHBOUND01.ERB:7行目:解釈できない行です",
+            "CBGREMOVEBMAP",
+            "ERBコードに解釈不可能な行があるためEmueraを終了します"
+          ],
+          "outputlog_lines": null,
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/367a6a8a8047d0713377e911efdf25f397f58c541f2aae2ccea96f8f8ddf128e.bin",
+              "sha256": "367a6a8a8047d0713377e911efdf25f397f58c541f2aae2ccea96f8f8ddf128e"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/f974ab57ab4f622c99f9cbc8067def4f3a495c7b59645a2bdb158a0aa2a7fe97.bin",
+              "sha256": "f974ab57ab4f622c99f9cbc8067def4f3a495c7b59645a2bdb158a0aa2a7fe97"
+            }
+          }
+        },
+        "candidate": {
+          "started_utc": "2026-11-28T19:31:37.555837+00:00",
+          "finished_utc": "2026-11-28T19:31:37.997904+00:00",
+          "exit_code": 1,
+          "diagnostic": [
+            "7",
+            "E_UNSUPPORTED",
+            "CBGREMOVEBMAP requires the Emuera graphics host"
+          ],
+          "done": false,
+          "stdout_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgremovebmap-method-direct",
+            "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+          ],
+          "outputlog_lines": [
+            "Now Loading...",
+            "BEGIN236 cbgremovebmap-method-direct"
+          ],
+          "streams": {
+            "stdout.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/f62a6f655631bab6cf87712e35f54bb86f1ed0f202d8ed48049026b818109945.bin",
+              "sha256": "f62a6f655631bab6cf87712e35f54bb86f1ed0f202d8ed48049026b818109945"
+            },
+            "stderr.bin": {
+              "path": "evidence/runtime-condition-readbacks/streams/71f24d5b721dd30afb2d4fb5e0531b2dcd4cfc4240e1da7c26b4e9612c41f57a.bin",
+              "sha256": "71f24d5b721dd30afb2d4fb5e0531b2dcd4cfc4240e1da7c26b4e9612c41f57a"
+            },
+            "pyemuera-emuera.log": {
+              "path": "evidence/runtime-condition-readbacks/streams/f982a9620342b9f99b9f410be4036c61b0e148961db15b006c2c751f349a2433.bin",
+              "sha256": "f982a9620342b9f99b9f410be4036c61b0e148961db15b006c2c751f349a2433"
+            }
+          }
+        }
+      }
+    }
+  }
+}

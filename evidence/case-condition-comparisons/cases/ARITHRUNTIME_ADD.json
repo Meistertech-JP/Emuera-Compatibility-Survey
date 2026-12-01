@@ -1,0 +1,195 @@
+{
+  "case_id": "ARITHRUNTIME_ADD",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "group": "arithmetic-runtime-20261113-143",
+    "selected_conditions": [
+      {
+        "marker": "AR0",
+        "operator": "+",
+        "expression": "E+F",
+        "left": "0",
+        "right": "0",
+        "kind": "runtime_variables",
+        "observed_line": "AR0 VALUE=0 COUNT=0 ORDER=0",
+        "verdict": "matched_scoped"
+      },
+      {
+        "marker": "AR1",
+        "operator": "+",
+        "expression": "E+F",
+        "left": "(-7)",
+        "right": "3",
+        "kind": "runtime_variables",
+        "observed_line": "AR1 VALUE=-4 COUNT=0 ORDER=0",
+        "verdict": "matched_scoped"
+      },
+      {
+        "marker": "AR2",
+        "operator": "+",
+        "expression": "E+F",
+        "left": "7",
+        "right": "(-3)",
+        "kind": "runtime_variables",
+        "observed_line": "AR2 VALUE=4 COUNT=0 ORDER=0",
+        "verdict": "matched_scoped"
+      },
+      {
+        "marker": "AR3",
+        "operator": "+",
+        "expression": "E+F",
+        "left": "9223372036854775807",
+        "right": "1",
+        "kind": "runtime_variables",
+        "observed_line": "AR3 VALUE=-9223372036854775808 COUNT=0 ORDER=0",
+        "verdict": "matched_scoped"
+      },
+      {
+        "marker": "AR4",
+        "operator": "+",
+        "expression": "E+F",
+        "left": "(-9223372036854775807-1)",
+        "right": "(-1)",
+        "kind": "runtime_variables",
+        "observed_line": "AR4 VALUE=9223372036854775807 COUNT=0 ORDER=0",
+        "verdict": "matched_scoped"
+      },
+      {
+        "marker": "AR5",
+        "operator": "+",
+        "expression": "E+F",
+        "left": "9223372036854775807",
+        "right": "2",
+        "kind": "runtime_variables",
+        "observed_line": "AR5 VALUE=-9223372036854775807 COUNT=0 ORDER=0",
+        "verdict": "matched_scoped"
+      },
+      {
+        "marker": "AR6",
+        "operator": "+",
+        "expression": "ZZ_L()+ZZ_R()",
+        "kind": "side_effect",
+        "observed_line": "AR6 VALUE=8 COUNT=2 ORDER=12",
+        "verdict": "matched_scoped"
+      },
+      {
+        "marker": "AR21",
+        "operator": "+",
+        "expression": "+ZZ_L()",
+        "kind": "unary_side_effect",
+        "observed_line": "AR21 VALUE=5 COUNT=1 ORDER=1",
+        "verdict": "matched_scoped"
+      },
+      {
+        "marker": "AR23",
+        "operator": "+",
+        "expression": "ZZ_SL()+ZZ_SR()",
+        "kind": "string_side_effect",
+        "observed_line": "AR23 VALUE=[AB] COUNT=2 ORDER=12",
+        "verdict": "matched_scoped"
+      }
+    ],
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "history_byte_equal_to_native_twice": true,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9110af7110600f13b8b2e560390adb7cfced3b39f8124e6ab664108b1c27dad3.bin",
+            "sha256": "9110af7110600f13b8b2e560390adb7cfced3b39f8124e6ab664108b1c27dad3",
+            "size": 957
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/78b3284d6bb9a758402d1dc1796141b7507f27203aca99879d424cdcb7938982.bin",
+            "sha256": "78b3284d6bb9a758402d1dc1796141b7507f27203aca99879d424cdcb7938982",
+            "size": 1800
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "history_byte_equal_to_native_twice": true,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9110af7110600f13b8b2e560390adb7cfced3b39f8124e6ab664108b1c27dad3.bin",
+            "sha256": "9110af7110600f13b8b2e560390adb7cfced3b39f8124e6ab664108b1c27dad3",
+            "size": 957
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/78b3284d6bb9a758402d1dc1796141b7507f27203aca99879d424cdcb7938982.bin",
+            "sha256": "78b3284d6bb9a758402d1dc1796141b7507f27203aca99879d424cdcb7938982",
+            "size": 1800
+          }
+        }
+      }
+    },
+    "frozen_comparison_sha256": "e1ffce9b258147999f547837f097c97c783af68061e195a5a09d5d03c4d8f784",
+    "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "native_export_sha256": "78b3284d6bb9a758402d1dc1796141b7507f27203aca99879d424cdcb7938982",
+    "input_sha256": {
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "ERB/SEARCHBOUND01.ERB": "52dd310ae9fbd0d37fb050f3da8c35d41a3f4a49887b07f3f7c8a0ae4bfbb5be"
+    },
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "original_limits": "Selected signed variable operands and helper expressions only. Invalid types/destinations, further mixed precedence and unary MinValue warning behavior are outside this added group. Native alive at5s then terminated; natural exit unobserved. Earlier warning evidence remains independently scoped.",
+    "scope": "Conditions shown are assigned by the original case operator or ternary result type. Cases in the same group share one replay per PyEmuera version.",
+    "archived_inputs": {
+      "emuera.config": {
+        "path": "evidence/array-sort-split-upcheck-archived-observations/ARRAYSORTCOMMAND182/inputs/native-01/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164
+      },
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/operator-normal-6-20261117/assets/OPNORMAL273_E143/inputs/ERB/SEARCHBOUND01.ERB",
+        "sha256": "52dd310ae9fbd0d37fb050f3da8c35d41a3f4a49887b07f3f7c8a0ae4bfbb5be",
+        "size": 2216
+      }
+    },
+    "archived_outputs": {
+      "native-01": {
+        "path": "evidence/operator-normal-6-20261117/assets/OPNORMAL273_E143/native-01/emuera.log",
+        "sha256": "78b3284d6bb9a758402d1dc1796141b7507f27203aca99879d424cdcb7938982",
+        "size": 1800
+      },
+      "native-02": {
+        "path": "evidence/operator-normal-6-20261117/assets/OPNORMAL273_E143/native-02/emuera.log",
+        "sha256": "78b3284d6bb9a758402d1dc1796141b7507f27203aca99879d424cdcb7938982",
+        "size": 1800
+      },
+      "public_history": {
+        "path": "evidence/operator-normal-6-20261117/assets/OPNORMAL273_E143/native-01/emuera.log",
+        "sha256": "78b3284d6bb9a758402d1dc1796141b7507f27203aca99879d424cdcb7938982",
+        "size": 1800
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

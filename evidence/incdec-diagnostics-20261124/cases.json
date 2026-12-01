@@ -1,0 +1,126 @@
+{
+  "cases": [
+    {
+      "case_id": "INCDEC08_INC_NONLV_DIAGNOSTIC",
+      "fixture": {
+        "path": "INCDEC08_INC_NONLV_DIAGNOSTIC/REVIEW.ERB",
+        "sha256": "3cd8d456189527ea6d51e73e7a00aa609a442d3d0ff1fdcaccac9854c090218a",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "A=0",
+        "B=0",
+        "C=701",
+        "E=0",
+        "F=0",
+        "ZZREVD:0=6",
+        "ZZREVD:1=99",
+        "LOCALS '= \"ab\"",
+        "ZZREVS '= \"ab\"",
+        "PRINTL REVIEW BEFORE inc-nonlvalue",
+        "C=++(A+1)",
+        "PRINTFORML REVIEW AFTER C={C}",
+        "PRINTFORML REVIEW STATE A={A} B={B}",
+        "PRINTFORML REVIEW STATE D0={ZZREVD:0} D1={ZZREVD:1}",
+        "PRINTFORML REVIEW STATE S=[%LOCALS%]",
+        "PRINTL REVIEW DONE inc-nonlvalue",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "outputs": [
+        {
+          "path": "INCDEC08_INC_NONLV_DIAGNOSTIC/native-01.log",
+          "sha256": "7f19a9c5251b169a77e811bbb9b86c41b183047e18d1c67651ac70a686ac0242",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "INCDEC08_INC_NONLV_DIAGNOSTIC/native-02.log",
+          "sha256": "7f19a9c5251b169a77e811bbb9b86c41b183047e18d1c67651ac70a686ac0242",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "INCDEC08_INC_NONLV_DIAGNOSTIC/stdout.txt",
+          "sha256": "af240fdc364662f09aa7aa3f64b132436d9e459d0090ea43b72e9f68452e27d5",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "INCDEC08_INC_NONLV_DIAGNOSTIC/stderr.txt",
+          "sha256": "4e2c14f63bf8f330c133f11f2f285c4eb4437f9af211a096589b21e8150d8306",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ],
+      "summary_ja": "BEFORE の後、両者とも12行目で停止。停止位置が一致し、診断文は異なる。停止後の変数値は未観測。",
+      "summary_en": "Both engines stopped at line 12 after BEFORE. Their stop locations agree and the diagnostic text differs. Post-error variable values were unobserved."
+    },
+    {
+      "case_id": "INCDEC08_DEC_NONLV_DIAGNOSTIC",
+      "fixture": {
+        "path": "INCDEC08_DEC_NONLV_DIAGNOSTIC/REVIEW.ERB",
+        "sha256": "607b35d5c9f6af1ad5381df771d0a457e711fb77533ab74a58f7812f45867ddb",
+        "encoding": "utf-8-sig"
+      },
+      "input_lines": [
+        "@SYSTEM_TITLE",
+        "A=0",
+        "B=0",
+        "C=701",
+        "E=0",
+        "F=0",
+        "ZZREVD:0=6",
+        "ZZREVD:1=99",
+        "LOCALS '= \"ab\"",
+        "ZZREVS '= \"ab\"",
+        "PRINTL REVIEW BEFORE dec-nonlvalue",
+        "C=--(A+1)",
+        "PRINTFORML REVIEW AFTER C={C}",
+        "PRINTFORML REVIEW STATE A={A} B={B}",
+        "PRINTFORML REVIEW STATE D0={ZZREVD:0} D1={ZZREVD:1}",
+        "PRINTFORML REVIEW STATE S=[%LOCALS%]",
+        "PRINTL REVIEW DONE dec-nonlvalue",
+        "OUTPUTLOG",
+        "QUIT"
+      ],
+      "outputs": [
+        {
+          "path": "INCDEC08_DEC_NONLV_DIAGNOSTIC/native-01.log",
+          "sha256": "7db2ad72cd79c8175736376671d052334632fd74e99e9c19b58b43c8029a3a2c",
+          "encoding": "utf-16",
+          "mode": "native-01",
+          "role": "native_log"
+        },
+        {
+          "path": "INCDEC08_DEC_NONLV_DIAGNOSTIC/native-02.log",
+          "sha256": "7db2ad72cd79c8175736376671d052334632fd74e99e9c19b58b43c8029a3a2c",
+          "encoding": "utf-16",
+          "mode": "native-02",
+          "role": "native_log"
+        },
+        {
+          "path": "INCDEC08_DEC_NONLV_DIAGNOSTIC/stdout.txt",
+          "sha256": "ac7bf992857ea862d609e845083f46ca698d75c99dd8a29db3e41f90737784b5",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stdout"
+        },
+        {
+          "path": "INCDEC08_DEC_NONLV_DIAGNOSTIC/stderr.txt",
+          "sha256": "4e2c14f63bf8f330c133f11f2f285c4eb4437f9af211a096589b21e8150d8306",
+          "encoding": "cp932",
+          "mode": "public-01",
+          "role": "stderr"
+        }
+      ],
+      "summary_ja": "BEFORE の後、両者とも12行目で停止。停止位置が一致し、診断文は異なる。停止後の変数値は未観測。",
+      "summary_en": "Both engines stopped at line 12 after BEFORE. Their stop locations agree and the diagnostic text differs. Post-error variable values were unobserved."
+    }
+  ]
+}

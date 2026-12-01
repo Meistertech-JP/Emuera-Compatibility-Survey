@@ -1,0 +1,151 @@
+{
+  "case_id": "BITINDEXEFFECT185_INVERTBIT",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "selected_conditions": [
+      {
+        "marker": "INDEXBIT4",
+        "command": "INVERTBIT",
+        "bits": [
+          0
+        ],
+        "initial": [
+          7,
+          8,
+          16,
+          32
+        ],
+        "native": "INDEXBIT4 DATA=7,6,16,32 IDX=2 COUNT=3 ORDER=211",
+        "py": "INDEXBIT4 DATA=6,8,16,32 IDX=1 COUNT=2 ORDER=12",
+        "verdict": "different_scoped"
+      },
+      {
+        "marker": "INDEXBIT5",
+        "command": "INVERTBIT",
+        "bits": [
+          0,
+          2
+        ],
+        "initial": [
+          7,
+          8,
+          16,
+          32
+        ],
+        "native": "INDEXBIT5 DATA=7,6,16,20 IDX=4 COUNT=6 ORDER=211311",
+        "py": "INDEXBIT5 DATA=2,8,16,32 IDX=1 COUNT=3 ORDER=123",
+        "verdict": "different_scoped"
+      }
+    ],
+    "native_export_sha256": "b78eb8512570ee5568a9121f1ea9fae3f7db3c031b5ec5b9ffcd699639aa80bf",
+    "original_comparison_sha256": "b8783ed63495baf48b41dc06a35c8e097cd254cc06e760cbb7dfcadba662808f",
+    "input_sha256": {
+      "ERB/SEARCHBOUND01.ERB": "f0fa84dd7a58ad2b49b4bb81506c2dd44b1ef1ff4d060e71db34cefdf65668ef",
+      "ERB/BIT185.ERH": "31e6db4ae1144afa9603005bdc89da7fe26297a558156937981c893d06147376",
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    },
+    "native_natural_exit_observed": false,
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "history_matches_native": false,
+        "stored_cli_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/a946291ef89c05bdcbdcbe18cef99687894b3aeb075b0304d19a75f1e6220e46.bin",
+            "size": 377,
+            "sha256": "a946291ef89c05bdcbdcbe18cef99687894b3aeb075b0304d19a75f1e6220e46"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/8ecc5865fd05c3aa1441ba18c6219a1526645c6474a06a2b68fbf44a8630b3f8.bin",
+            "size": 640,
+            "sha256": "8ecc5865fd05c3aa1441ba18c6219a1526645c6474a06a2b68fbf44a8630b3f8"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "history_matches_native": true,
+        "stored_cli_byte_matches": {
+          "stdout.bin": false,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9e3f8cd6518650ae6fdbd4c921f1fe3e616aa5eef0793861457a3f7efa447789.bin",
+            "size": 389,
+            "sha256": "9e3f8cd6518650ae6fdbd4c921f1fe3e616aa5eef0793861457a3f7efa447789"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/b78eb8512570ee5568a9121f1ea9fae3f7db3c031b5ec5b9ffcd699639aa80bf.bin",
+            "size": 664,
+            "sha256": "b78eb8512570ee5568a9121f1ea9fae3f7db3c031b5ec5b9ffcd699639aa80bf"
+          }
+        }
+      }
+    },
+    "scope": "Two bit-index conditions per command. All three case IDs share a single launch per PyEmuera version. Final array data, helper count and evaluation order are compared from the exported history.",
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/bit185-original-historical/inputs/f0fa84dd7a58ad2b49b4bb81506c2dd44b1ef1ff4d060e71db34cefdf65668ef/SEARCHBOUND01.ERB",
+        "sha256": "f0fa84dd7a58ad2b49b4bb81506c2dd44b1ef1ff4d060e71db34cefdf65668ef",
+        "size": 2065
+      },
+      "ERB/BIT185.ERH": {
+        "path": "evidence/bit185-original-historical/inputs/31e6db4ae1144afa9603005bdc89da7fe26297a558156937981c893d06147376/BIT185.ERH",
+        "sha256": "31e6db4ae1144afa9603005bdc89da7fe26297a558156937981c893d06147376",
+        "size": 19
+      },
+      "emuera.config": {
+        "path": "evidence/array-sort-split-upcheck-archived-observations/ARRAYSORTCOMMAND182/inputs/native-01/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164
+      }
+    },
+    "archived_outputs": {
+      "native-01": {
+        "path": "evidence/bit185-original-historical/BITINDEXEFFECT185_INVERTBIT/native.log",
+        "sha256": "b78eb8512570ee5568a9121f1ea9fae3f7db3c031b5ec5b9ffcd699639aa80bf",
+        "size": 664
+      },
+      "native-02": {
+        "path": "evidence/bit185-original-historical/BITINDEXEFFECT185_INVERTBIT/native.log",
+        "sha256": "b78eb8512570ee5568a9121f1ea9fae3f7db3c031b5ec5b9ffcd699639aa80bf",
+        "size": 664
+      },
+      "public raw stdout.bin": {
+        "path": "evidence/bit185-original-historical/BITINDEXEFFECT185_INVERTBIT/stdout.bin",
+        "sha256": "a946291ef89c05bdcbdcbe18cef99687894b3aeb075b0304d19a75f1e6220e46",
+        "size": 377
+      },
+      "public raw stderr.bin": {
+        "path": "evidence/array-sort-split-upcheck-archived-observations/SPLITCOMMAND191/outputs/py/verified.stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "size": 110
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "case_id": "PARFORCE01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "family": "parser-timing",
+    "archived_inputs": {
+      "ERB/PARFORCE01.ERB": {
+        "path": "evidence/parser-timing-original-historical/inputs/423a522b626fed7de4bb6b86b465f6fe49cb36a000b70d24f00164ac5f903342/PARFORCE01.ERB",
+        "sha256": "423a522b626fed7de4bb6b86b465f6fe49cb36a000b70d24f00164ac5f903342"
+      },
+      "emuera.config": {
+        "path": "evidence/parser-timing-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/parser-timing-original-historical/PARFORCE01/native.log",
+        "sha256": "6e8988c96ae4ab992ae3cf659d7fd8cc7b7b50a24a22af1346ce75dd8180dc4c",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/parser-timing-original-historical/PARFORCE01/stdout.bin",
+        "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/parser-timing-original-historical/PARFORCE01/stderr.bin",
+        "sha256": "60dd4c107e805b761d6ede301064a3bc9fa0d1b4f3b38c5cd46439ebb7a85859",
+        "encoding": "cp932"
+      }
+    },
+    "native_input_names": [
+      "ERB/PARFORCE01.ERB",
+      "emuera.config"
+    ],
+    "cli_input_names": [
+      "ERB/PARFORCE01.ERB",
+      "emuera.config"
+    ],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "native_prefix": [
+      "Now Loading...",
+      "BEFORE"
+    ],
+    "native_diagnostic": {
+      "file": "PARFORCE01.ERB",
+      "line": 3,
+      "body": "命令FORCEKANAの引数が指定可能な範囲(0～3)を超えています"
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:40:06.859097+00:00",
+        "finished_utc": "2026-11-28T21:40:07.257252+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "size": 24
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/60dd4c107e805b761d6ede301064a3bc9fa0d1b4f3b38c5cd46439ebb7a85859.bin",
+            "sha256": "60dd4c107e805b761d6ede301064a3bc9fa0d1b4f3b38c5cd46439ebb7a85859",
+            "size": 206
+          }
+        },
+        "trace": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "diagnostic": {
+          "file": "PARFORCE01.ERB",
+          "line": 3,
+          "body": "FORCEKANA requires 0..3",
+          "code": "E_ARGUMENT"
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:40:07.258251+00:00",
+        "finished_utc": "2026-11-28T21:40:07.704775+00:00",
+        "exit_code": 1,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "size": 24
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/7c22e7865f20414d59a327aaa42d1a49594e32861e3f4bee39540591c8ea065c.bin",
+            "sha256": "7c22e7865f20414d59a327aaa42d1a49594e32861e3f4bee39540591c8ea065c",
+            "size": 132
+          }
+        },
+        "trace": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "diagnostic": {
+          "file": "PARFORCE01.ERB",
+          "line": 3,
+          "body": "命令FORCEKANAの引数が指定可能な範囲(0～3)を超えています",
+          "code": "E_ARGUMENT"
+        }
+      }
+    },
+    "comparison": {
+      "public": {
+        "prefix_matches_native": true,
+        "physical_lines_match_native": true,
+        "fault_matches_native": false
+      },
+      "candidate": {
+        "prefix_matches_native": true,
+        "physical_lines_match_native": true,
+        "fault_matches_native": true
+      }
+    },
+    "scope": "Compare case-bound archived Native text to the CLI output through the recorded boundary. Only OUTPUTLOG notices are removed; CSVCSTR long rows are also compared after concatenation. Data-query save inputs are format-specific. Native natural exit and unprinted state were not observed."
+  }
+}

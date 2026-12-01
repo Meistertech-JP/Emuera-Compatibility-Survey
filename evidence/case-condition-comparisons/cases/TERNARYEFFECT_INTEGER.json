@@ -1,0 +1,153 @@
+{
+  "case_id": "TERNARYEFFECT_INTEGER",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "group": "ternary-effects-20261113-144",
+    "selected_conditions": [
+      {
+        "marker": "TERN0",
+        "kind": "integer",
+        "condition": 0,
+        "expression": "ZZ_COND()?ZZ_TRUE()#ZZ_FALSE()",
+        "observed_line": "TERN0 VALUE=20 COUNT=2 ORDER=13",
+        "verdict": "matched_scoped"
+      },
+      {
+        "marker": "TERN1",
+        "kind": "integer",
+        "condition": -2,
+        "expression": "ZZ_COND()?ZZ_TRUE()#ZZ_FALSE()",
+        "observed_line": "TERN1 VALUE=10 COUNT=2 ORDER=12",
+        "verdict": "matched_scoped"
+      },
+      {
+        "marker": "TERN2",
+        "kind": "integer",
+        "condition": 3,
+        "expression": "ZZ_COND()?ZZ_TRUE()#ZZ_FALSE()",
+        "observed_line": "TERN2 VALUE=10 COUNT=2 ORDER=12",
+        "verdict": "matched_scoped"
+      },
+      {
+        "marker": "TERN3",
+        "kind": "integer",
+        "condition": 0,
+        "expression": "ZZ_COND()?ZZ_BAD()#ZZ_FALSE()",
+        "unselected_error": true,
+        "observed_line": "TERN3 VALUE=20 COUNT=2 ORDER=13",
+        "verdict": "matched_scoped"
+      },
+      {
+        "marker": "TERN4",
+        "kind": "integer",
+        "condition": 1,
+        "expression": "ZZ_COND()?ZZ_TRUE()#ZZ_BAD()",
+        "unselected_error": true,
+        "observed_line": "TERN4 VALUE=10 COUNT=2 ORDER=12",
+        "verdict": "matched_scoped"
+      }
+    ],
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "history_byte_equal_to_native_twice": true,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9d9b5142eecc52a7ff569c23a0c9f7df54adba1f7fdefd9094f67ecb984517ce.bin",
+            "sha256": "9d9b5142eecc52a7ff569c23a0c9f7df54adba1f7fdefd9094f67ecb984517ce",
+            "size": 423
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/14ea2fdca559513f56c19008e0c2bcc0a5d4a446612c510362c66d199022fde0.bin",
+            "sha256": "14ea2fdca559513f56c19008e0c2bcc0a5d4a446612c510362c66d199022fde0",
+            "size": 732
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "history_byte_equal_to_native_twice": true,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/9d9b5142eecc52a7ff569c23a0c9f7df54adba1f7fdefd9094f67ecb984517ce.bin",
+            "sha256": "9d9b5142eecc52a7ff569c23a0c9f7df54adba1f7fdefd9094f67ecb984517ce",
+            "size": 423
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "size": 110
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/14ea2fdca559513f56c19008e0c2bcc0a5d4a446612c510362c66d199022fde0.bin",
+            "sha256": "14ea2fdca559513f56c19008e0c2bcc0a5d4a446612c510362c66d199022fde0",
+            "size": 732
+          }
+        }
+      }
+    },
+    "frozen_comparison_sha256": "6436112b948892f5c5fed216a1ac6d5b908820efbeacf7f94d7746ec29a222e7",
+    "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "native_export_sha256": "14ea2fdca559513f56c19008e0c2bcc0a5d4a446612c510362c66d199022fde0",
+    "input_sha256": {
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "ERB/SEARCHBOUND01.ERB": "5f373b40055fa5384f29e04bd72fe2de0d68685bcbdb270db65321a802f72207"
+    },
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "original_limits": "Ten fixed integer/string branch cases with condition0/-2/3 or0/1; nested ternaries, mixed branch types and selected error paths remain open. Native alive after5s then terminated; natural exit unobserved.",
+    "scope": "Conditions shown are assigned by the original case operator or ternary result type. Cases in the same group share one replay per PyEmuera version.",
+    "archived_inputs": {
+      "emuera.config": {
+        "path": "evidence/array-sort-split-upcheck-archived-observations/ARRAYSORTCOMMAND182/inputs/native-01/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164
+      },
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/operator-normal-6-20261117/assets/OPNORMAL273_E144/inputs/ERB/SEARCHBOUND01.ERB",
+        "sha256": "5f373b40055fa5384f29e04bd72fe2de0d68685bcbdb270db65321a802f72207",
+        "size": 1413
+      }
+    },
+    "archived_outputs": {
+      "native-01": {
+        "path": "evidence/operator-normal-6-20261117/assets/OPNORMAL273_E144/native-01/emuera.log",
+        "sha256": "14ea2fdca559513f56c19008e0c2bcc0a5d4a446612c510362c66d199022fde0",
+        "size": 732
+      },
+      "native-02": {
+        "path": "evidence/operator-normal-6-20261117/assets/OPNORMAL273_E144/native-02/emuera.log",
+        "sha256": "14ea2fdca559513f56c19008e0c2bcc0a5d4a446612c510362c66d199022fde0",
+        "size": 732
+      },
+      "public_history": {
+        "path": "evidence/operator-normal-6-20261117/assets/OPNORMAL273_E144/native-01/emuera.log",
+        "sha256": "14ea2fdca559513f56c19008e0c2bcc0a5d4a446612c510362c66d199022fde0",
+        "size": 732
+      }
+    },
+    "native_natural_exit_observed": false
+  }
+}

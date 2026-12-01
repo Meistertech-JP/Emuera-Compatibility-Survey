@@ -1,0 +1,161 @@
+{
+  "case_id": "TRYFORM_TCCF_CALLEE_FAULT_20261116",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "native_lines": [
+      "BEFORE",
+      "NAME N=1 A=0 O=1",
+      "ARG N=1 A=1 O=12",
+      "BODY_ENTER X=41 N=1 A=1 O=12"
+    ],
+    "native_diagnostic": {
+      "file": "CASE.ERB",
+      "line": 42,
+      "message": "0による除算が行なわれました\r",
+      "owner": "@TG_DEST",
+      "first_diagnostic": "CASE.ERBの42行目でエラーが発生しました"
+    },
+    "native_natural_exit_observed": false,
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "input_sha256": {
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "ERB/CASE.ERB": "0c1e2b16105ddb384aa595e4ba16db95c3ab629b65911503d916f57ad2cefd8e",
+      "ERB/Header.ERH": "8b72f7150fae9042bd87808daa8ebc1caa5fe11d19e41dc16f93ae50b5bd94d7"
+    },
+    "archived_output_sha256": {
+      "native-01/emuera.log": "5a58546d542076d75c5feba89e1891ad9801bf93a800ad88f19b2b42880033e1",
+      "native-02/emuera.log": "5a58546d542076d75c5feba89e1891ad9801bf93a800ad88f19b2b42880033e1",
+      "public-01/stdout.bin": "539c51979db5c0307d46d01935753256842afd9636375b963dbdfa7b1c324777",
+      "public-01/stderr.bin": "a8acd5fb20ba124d0d975fbce04c813695192d8305863f7bbeb76735b54d38dc"
+    },
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "selected_lines": [
+          "BEFORE",
+          "NAME N=1 A=0 O=1",
+          "ARG N=1 A=1 O=12",
+          "BODY_ENTER X=41 N=1 A=1 O=12"
+        ],
+        "saved_stream_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "diagnostics": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/CASE.ERB:42: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/CASE.ERB:12",
+          "  at @TG_DEST ERB/CASE.ERB:42"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/539c51979db5c0307d46d01935753256842afd9636375b963dbdfa7b1c324777.bin",
+            "size": 206,
+            "sha256": "539c51979db5c0307d46d01935753256842afd9636375b963dbdfa7b1c324777"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/a8acd5fb20ba124d0d975fbce04c813695192d8305863f7bbeb76735b54d38dc.bin",
+            "size": 232,
+            "sha256": "a8acd5fb20ba124d0d975fbce04c813695192d8305863f7bbeb76735b54d38dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/db4f290337c61bf1fc1c58f313ec840a5076d44b7e08e2fafa2801495053eaca.bin",
+            "size": 246,
+            "sha256": "db4f290337c61bf1fc1c58f313ec840a5076d44b7e08e2fafa2801495053eaca"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "selected_lines": [
+          "BEFORE",
+          "NAME N=1 A=0 O=1",
+          "ARG N=1 A=1 O=12",
+          "BODY_ENTER X=41 N=1 A=1 O=12"
+        ],
+        "saved_stream_byte_matches": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "diagnostics": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/CASE.ERB:42: E_ARITH: 0による除算が行なわれました",
+          "  at @SYSTEM_TITLE ERB/CASE.ERB:12",
+          "  at @TG_DEST ERB/CASE.ERB:42"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/539c51979db5c0307d46d01935753256842afd9636375b963dbdfa7b1c324777.bin",
+            "size": 206,
+            "sha256": "539c51979db5c0307d46d01935753256842afd9636375b963dbdfa7b1c324777"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/a8acd5fb20ba124d0d975fbce04c813695192d8305863f7bbeb76735b54d38dc.bin",
+            "size": 232,
+            "sha256": "a8acd5fb20ba124d0d975fbce04c813695192d8305863f7bbeb76735b54d38dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/db4f290337c61bf1fc1c58f313ec840a5076d44b7e08e2fafa2801495053eaca.bin",
+            "size": 246,
+            "sha256": "db4f290337c61bf1fc1c58f313ec840a5076d44b7e08e2fafa2801495053eaca"
+          }
+        }
+      }
+    },
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "scope": "Fixed ERB, macro header and config in all three stored runs. Compare argument and name order, continuation/catch markers and first arithmetic error. Unobserved post-fault state is outside the comparison.",
+    "frozen_case_root": "command-coverage-20261111/evidence/try-form-goto-execution-20261116/TCCF_CALLEE_FAULT",
+    "archived_inputs": {
+      "emuera.config": {
+        "path": "evidence/array-sort-split-upcheck-archived-observations/ARRAYSORTCOMMAND182/inputs/native-01/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164
+      },
+      "ERB/CASE.ERB": {
+        "path": "evidence/tryform-20261116-session-readback/TCCF_CALLEE_FAULT/CASE.ERB",
+        "sha256": "0c1e2b16105ddb384aa595e4ba16db95c3ab629b65911503d916f57ad2cefd8e",
+        "size": 917
+      },
+      "ERB/Header.ERH": {
+        "path": "evidence/paired-launch-replays-20261127/execution-condition-assets/8b72f7150fae9042bd87808daa8ebc1caa5fe11d19e41dc16f93ae50b5bd94d7.ERH",
+        "sha256": "8b72f7150fae9042bd87808daa8ebc1caa5fe11d19e41dc16f93ae50b5bd94d7",
+        "size": 117
+      }
+    },
+    "archived_outputs": {
+      "native-01/emuera.log": {
+        "path": "evidence/case-condition-comparisons/frozen-case-assets/TRYFORM_TCCF_CALLEE_FAULT_20261116/native-01/emuera.log",
+        "sha256": "5a58546d542076d75c5feba89e1891ad9801bf93a800ad88f19b2b42880033e1",
+        "size": 670,
+        "frozen_member": "command-coverage-20261111/evidence/try-form-goto-execution-20261116/TCCF_CALLEE_FAULT/native-01/emuera.log"
+      },
+      "native-02/emuera.log": {
+        "path": "evidence/case-condition-comparisons/frozen-case-assets/TRYFORM_TCCF_CALLEE_FAULT_20261116/native-02/emuera.log",
+        "sha256": "5a58546d542076d75c5feba89e1891ad9801bf93a800ad88f19b2b42880033e1",
+        "size": 670,
+        "frozen_member": "command-coverage-20261111/evidence/try-form-goto-execution-20261116/TCCF_CALLEE_FAULT/native-02/emuera.log"
+      },
+      "public-01/stdout.bin": {
+        "path": "evidence/case-condition-comparisons/frozen-case-assets/TRYFORM_TCCF_CALLEE_FAULT_20261116/public-01/stdout.bin",
+        "sha256": "539c51979db5c0307d46d01935753256842afd9636375b963dbdfa7b1c324777",
+        "size": 206,
+        "frozen_member": "command-coverage-20261111/evidence/try-form-goto-execution-20261116/TCCF_CALLEE_FAULT/public-01/stdout.bin"
+      },
+      "public-01/stderr.bin": {
+        "path": "evidence/case-condition-comparisons/frozen-case-assets/TRYFORM_TCCF_CALLEE_FAULT_20261116/public-01/stderr.bin",
+        "sha256": "a8acd5fb20ba124d0d975fbce04c813695192d8305863f7bbeb76735b54d38dc",
+        "size": 232,
+        "frozen_member": "command-coverage-20261111/evidence/try-form-goto-execution-20261116/TCCF_CALLEE_FAULT/public-01/stderr.bin"
+      }
+    }
+  }
+}

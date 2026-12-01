@@ -1,0 +1,458 @@
+{
+  "COLORNEGFAULT01": {
+    "reason_ja": "本家は6行目の第1引数で停止し、後続のヘルパーを呼ばなかった。3.0.0はヘルパーの評価印を表示し、13行目の算術エラーで停止した。",
+    "reason_en": "Native stopped on the first argument at line 6 without calling the later helper. PyEmuera 3.0.0 evaluated that helper and stopped on its arithmetic fault at line 13.",
+    "records": [
+      {
+        "label": "MAIN.ERB",
+        "text": "@SYSTEM_TITLE\nPRINTL BEFORE\nRESULT:0=701\nRESULT:1=702\nRESULTS '= \"AUTO_SENT\"\nA=COLOR_FROMRGB(-1,ZZ_FAULT(),0)\nPRINTL AFTER\nOUTPUTLOG\nQUIT\n@ZZ_FAULT\n#FUNCTION\nPRINTL FAULT_HELPER_EVAL\nRETURNF 1/(RESULT:0-701)\r\n",
+        "encoding": "cp932",
+        "source_sha256": "de0e6f09197eb4a1a690c9c924cf072fe7ee56f37e6061082cb1433c10a93335"
+      },
+      {
+        "label": "emuera.config",
+        "text": "大文字小文字の違いを無視する:YES\r\n_Rename.csvを利用する:NO\r\n_Replace.csvを利用する:YES\r\nマウスを使用する:YES\r\nメニューを使用する:YES\r\nデバッグコマンドを使用する:NO\r\n多重起動を許可する:YES\r\nオートセーブを行なう:YES\r\nキーボードマクロを使用する:YES\r\nウィンドウの高さを可変にする:YES\r\n描画インターフェース:TEXTRENDERER\r\nウィンドウ幅:760\r\nウィンドウ高さ:480\r\nウィンドウ位置X:0\r\nウィンドウ位置Y:0\r\n起動時のウィンドウ位置を指定する:NO\r\n起動時にウィンドウを最大化する:NO\r\n履歴ログの行数:5000\r\nPRINTCを並べる数:3\r\nPRINTCの文字数:25\r\nフォント名:ＭＳ ゴシック\r\nフォントサイズ:18\r\n一行の高さ:19\r\n文字色:192,192,192\r\n背景色:0,0,0\r\n選択中文字色:255,255,0\r\n履歴文字色:192,192,192\r\nフレーム毎秒:5\r\n最大スキップフレーム数:3\r\nスクロール行数:1\r\n無限ループ警告までのミリ秒数:5000\r\n表示する最低警告レベル:1\r\nロード時にレポートを表示する:NO\r\nロード時に引数を解析する:NO\r\n呼び出されなかった関数を無視する:YES\r\n関数が見つからない警告の扱い:IGNORE\r\n関数が呼び出されなかった警告の扱い:IGNORE\r\nボタンの途中で行を折りかえさない:NO\r\nサブディレクトリを検索する:NO\r\n読み込み順をファイル名順にソートする:NO\r\n表示するセーブデータ数:20\r\neramaker互換性に関する警告を表示する:YES\r\nシステム関数の上書きを許可する:YES\r\nシステム関数が上書きされたとき警告を表示する:YES\r\n関連づけるテキストエディタ:notepad\r\nテキストエディタコマンドライン指定:USER_SETTING\r\nエディタに渡す行指定引数:\r\n同名の非イベント関数が複数定義されたとき警告する:NO\r\n解釈不可能な行があっても実行する:NO\r\nCALLNAMEが空文字列の時にNAMEを代入する:NO\r\nセーブデータをsavフォルダ内に作成する:NO\r\n擬似変数RANDの仕様をeramakerに合わせる:NO\r\n関数・属性については大文字小文字を無視しない:NO\r\n全角スペースをホワイトスペースに含める:YES\r\nセーブデータをUTF-8で保存する:NO\r\nver1739以前の非ボタン折り返しを再現する:NO\r\n内部で使用する東アジア言語:JAPANESE\r\nONEINPUT系命令でマウスによる2文字以上の入力を許可する:NO\r\nイベント関数のCALLを許可する:NO\r\nSPキャラを使用する:NO\r\nセーブデータをバイナリ形式で保存する:NO\r\nユーザー関数の全ての引数の省略を許可する:NO\r\nユーザー関数の引数に自動的にTOSTRを補完する:NO\r\nFORM中の三連記号を展開しない:NO\r\nTIMESの計算をeramakerにあわせる:NO\r\nキャラクタ変数の引数を補完しない:NO\r\n文字列変数の代入に文字列式を強制する:NO\r\n",
+        "encoding": "cp932",
+        "source_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      {
+        "label": "Emuera 1",
+        "text": "Now Loading...\r\nBEFORE\r\nMAIN.ERBの6行目でエラーが発生しました:Emuera1824+v24\r\nA=COLOR_FROMRGB(-1,ZZ_FAULT(),0)\r\nエラー内容：第１引数が0から255の範囲外です\r\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "3b43e03e904dc89dd213b99d4df68f8ac2cc8cfc0ad5dea9540d1723531b287d"
+      },
+      {
+        "label": "Emuera 2",
+        "text": "Now Loading...\r\nBEFORE\r\nMAIN.ERBの6行目でエラーが発生しました:Emuera1824+v24\r\nA=COLOR_FROMRGB(-1,ZZ_FAULT(),0)\r\nエラー内容：第１引数が0から255の範囲外です\r\n現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "3b43e03e904dc89dd213b99d4df68f8ac2cc8cfc0ad5dea9540d1723531b287d"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stdout",
+        "text": "Now Loading...\r\nBEFORE\r\nFAULT_HELPER_EVAL\r\n",
+        "encoding": "cp932",
+        "source_sha256": "2760cad9a06a5c67423888951effe7722cd818f4549bbcc8679a5ce46fcccd6f"
+      },
+      {
+        "label": "PyEmuera 3.0.0 stderr",
+        "text": "ERB/MAIN.ERB:13: E_ARITH: 0による除算が行なわれました\r\n  at @SYSTEM_TITLE ERB/MAIN.ERB:6\r\n  at @ZZ_FAULT ERB/MAIN.ERB:13\r\n",
+        "encoding": "cp932",
+        "source_sha256": "1ca349d4f287f7272fdf9c7256b8e54c1e32dc7458e3b79eb00ee13d2b6bd171"
+      }
+    ]
+  },
+  "DYNAMIC_STATIC_CONFLICT_20261115": {
+    "reason_ja": "STATIC と DYNAMIC の同時指定を本家は9行目で警告。3.0.0は同じ行を無効な変数名として報告。宣言の前後に置いた実行マーカーは両者とも未到達。",
+    "reason_en": "Native warned that STATIC and DYNAMIC conflict on line 9. PyEmuera 3.0.0 reported an invalid variable name at that line. Neither run printed the surrounding execution markers.",
+    "records": [
+      {
+        "label": "SEARCHBOUND01.ERB",
+        "text": "@SYSTEM_TITLE\r\nPRINTL BEFORE_BAD_DECL\r\nCALL DYNBAD\r\nPRINTL AFTER_BAD_DECL\r\nOUTPUTLOG\r\nQUIT\r\n\r\n@DYNBAD\r\n#DIM DYNAMIC STATIC DYN_BAD_VALUE\r\nDYN_BAD_VALUE = 1\r\nRETURN\r\n",
+        "encoding": "utf-8-sig",
+        "source_sha256": "38901086f6be79cca1e9b983322a52b306ccf727f957638d62d312eccf14686b"
+      },
+      {
+        "label": "emuera.config",
+        "text": "大文字小文字の違いを無視する:YES\r\n_Rename.csvを利用する:NO\r\n_Replace.csvを利用する:YES\r\nマウスを使用する:YES\r\nメニューを使用する:YES\r\nデバッグコマンドを使用する:NO\r\n多重起動を許可する:YES\r\nオートセーブを行なう:YES\r\nキーボードマクロを使用する:YES\r\nウィンドウの高さを可変にする:YES\r\n描画インターフェース:TEXTRENDERER\r\nウィンドウ幅:760\r\nウィンドウ高さ:480\r\nウィンドウ位置X:0\r\nウィンドウ位置Y:0\r\n起動時のウィンドウ位置を指定する:NO\r\n起動時にウィンドウを最大化する:NO\r\n履歴ログの行数:5000\r\nPRINTCを並べる数:3\r\nPRINTCの文字数:25\r\nフォント名:ＭＳ ゴシック\r\nフォントサイズ:18\r\n一行の高さ:19\r\n文字色:192,192,192\r\n背景色:0,0,0\r\n選択中文字色:255,255,0\r\n履歴文字色:192,192,192\r\nフレーム毎秒:5\r\n最大スキップフレーム数:3\r\nスクロール行数:1\r\n無限ループ警告までのミリ秒数:5000\r\n表示する最低警告レベル:1\r\nロード時にレポートを表示する:NO\r\nロード時に引数を解析する:NO\r\n呼び出されなかった関数を無視する:YES\r\n関数が見つからない警告の扱い:IGNORE\r\n関数が呼び出されなかった警告の扱い:IGNORE\r\nボタンの途中で行を折りかえさない:NO\r\nサブディレクトリを検索する:NO\r\n読み込み順をファイル名順にソートする:NO\r\n表示するセーブデータ数:20\r\neramaker互換性に関する警告を表示する:YES\r\nシステム関数の上書きを許可する:YES\r\nシステム関数が上書きされたとき警告を表示する:YES\r\n関連づけるテキストエディタ:notepad\r\nテキストエディタコマンドライン指定:USER_SETTING\r\nエディタに渡す行指定引数:\r\n同名の非イベント関数が複数定義されたとき警告する:NO\r\n解釈不可能な行があっても実行する:NO\r\nCALLNAMEが空文字列の時にNAMEを代入する:NO\r\nセーブデータをsavフォルダ内に作成する:NO\r\n擬似変数RANDの仕様をeramakerに合わせる:NO\r\n関数・属性については大文字小文字を無視しない:NO\r\n全角スペースをホワイトスペースに含める:YES\r\nセーブデータをUTF-8で保存する:NO\r\nver1739以前の非ボタン折り返しを再現する:NO\r\n内部で使用する東アジア言語:JAPANESE\r\nONEINPUT系命令でマウスによる2文字以上の入力を許可する:NO\r\nイベント関数のCALLを許可する:NO\r\nSPキャラを使用する:NO\r\nセーブデータをバイナリ形式で保存する:NO\r\nユーザー関数の全ての引数の省略を許可する:NO\r\nユーザー関数の引数に自動的にTOSTRを補完する:NO\r\nFORM中の三連記号を展開しない:NO\r\nTIMESの計算をeramakerにあわせる:NO\r\nキャラクタ変数の引数を補完しない:NO\r\n文字列変数の代入に文字列式を強制する:NO\r\n",
+        "encoding": "cp932",
+        "source_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      {
+        "label": "native-01/emuera.log",
+        "text": "Now Loading...\r\n警告Lv2:SEARCHBOUND01.ERB:9行目:STATICとDYNAMICキーワードは同時に指定できません\r\n#DIM DYNAMIC STATIC DYN_BAD_VALUE\r\nERBコードに解釈不可能な行があるためEmueraを終了します\r\n※互換性オプション「解釈不可能な行があっても実行する」により強制的に動作させることができます\r\nemuera.logにログを出力します\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "dc7d604619b9facea352a426fdfe4be893e00efecf26b45b340e4ba7847d848f"
+      },
+      {
+        "label": "native-02/emuera.log",
+        "text": "Now Loading...\r\n警告Lv2:SEARCHBOUND01.ERB:9行目:STATICとDYNAMICキーワードは同時に指定できません\r\n#DIM DYNAMIC STATIC DYN_BAD_VALUE\r\nERBコードに解釈不可能な行があるためEmueraを終了します\r\n※互換性オプション「解釈不可能な行があっても実行する」により強制的に動作させることができます\r\nemuera.logにログを出力します\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "dc7d604619b9facea352a426fdfe4be893e00efecf26b45b340e4ba7847d848f"
+      },
+      {
+        "label": "verified.stdout.bin",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "verified.stderr.bin",
+        "text": "ERB/SEARCHBOUND01.ERB:9: E_DECLARATION: Invalid variable name STATIC DYN_BAD_VALUE\r\n",
+        "encoding": "cp932",
+        "source_sha256": "944e27546b2830cb6627c5a6592bde47faf098dd5cad8d00b359b5de46918390"
+      }
+    ]
+  },
+  "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115": {
+    "reason_ja": "前景色・背景色の15条件。単一の整数で −1 または 16777216 を指定した場合、本家の読戻しは 16777215 または 0、3.0.0は引数エラー。RGB成分指定は、定数か実行時の式か、後続にゼロ除算があるかで結果が変わる。以下のラベルは条件別。",
+    "reason_en": "Fifteen foreground and background conditions. For packed -1 and 16777216, Native reads back 16777215 and 0 respectively, while 3.0.0 rejects the argument. Component-form results depend on constant versus runtime inputs and errors in later expressions.",
+    "records": [
+      {
+        "label": "packed-color-negative ERB",
+        "text": "@SYSTEM_TITLE\r\nSETCOLOR -1\r\nGETCOLOR\r\nPRINTFORML VALUE={RESULT}\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "cc58e2664ebe74c7b9b415d620699ed8e9a095de1e847c2577c4c6c425bb1db6"
+      },
+      {
+        "label": "emuera.config",
+        "text": "大文字小文字の違いを無視する:YES\r\n_Rename.csvを利用する:NO\r\n_Replace.csvを利用する:YES\r\nマウスを使用する:YES\r\nメニューを使用する:YES\r\nデバッグコマンドを使用する:NO\r\n多重起動を許可する:YES\r\nオートセーブを行なう:YES\r\nキーボードマクロを使用する:YES\r\nウィンドウの高さを可変にする:YES\r\n描画インターフェース:TEXTRENDERER\r\nウィンドウ幅:760\r\nウィンドウ高さ:480\r\nウィンドウ位置X:0\r\nウィンドウ位置Y:0\r\n起動時のウィンドウ位置を指定する:NO\r\n起動時にウィンドウを最大化する:NO\r\n履歴ログの行数:5000\r\nPRINTCを並べる数:3\r\nPRINTCの文字数:25\r\nフォント名:ＭＳ ゴシック\r\nフォントサイズ:18\r\n一行の高さ:19\r\n文字色:192,192,192\r\n背景色:0,0,0\r\n選択中文字色:255,255,0\r\n履歴文字色:192,192,192\r\nフレーム毎秒:5\r\n最大スキップフレーム数:3\r\nスクロール行数:1\r\n無限ループ警告までのミリ秒数:5000\r\n表示する最低警告レベル:1\r\nロード時にレポートを表示する:NO\r\nロード時に引数を解析する:NO\r\n呼び出されなかった関数を無視する:YES\r\n関数が見つからない警告の扱い:IGNORE\r\n関数が呼び出されなかった警告の扱い:IGNORE\r\nボタンの途中で行を折りかえさない:NO\r\nサブディレクトリを検索する:NO\r\n読み込み順をファイル名順にソートする:NO\r\n表示するセーブデータ数:20\r\neramaker互換性に関する警告を表示する:YES\r\nシステム関数の上書きを許可する:YES\r\nシステム関数が上書きされたとき警告を表示する:YES\r\n関連づけるテキストエディタ:notepad\r\nテキストエディタコマンドライン指定:USER_SETTING\r\nエディタに渡す行指定引数:\r\n同名の非イベント関数が複数定義されたとき警告する:NO\r\n解釈不可能な行があっても実行する:NO\r\nCALLNAMEが空文字列の時にNAMEを代入する:NO\r\nセーブデータをsavフォルダ内に作成する:NO\r\n擬似変数RANDの仕様をeramakerに合わせる:NO\r\n関数・属性については大文字小文字を無視しない:NO\r\n全角スペースをホワイトスペースに含める:YES\r\nセーブデータをUTF-8で保存する:NO\r\nver1739以前の非ボタン折り返しを再現する:NO\r\n内部で使用する東アジア言語:JAPANESE\r\nONEINPUT系命令でマウスによる2文字以上の入力を許可する:NO\r\nイベント関数のCALLを許可する:NO\r\nSPキャラを使用する:NO\r\nセーブデータをバイナリ形式で保存する:NO\r\nユーザー関数の全ての引数の省略を許可する:NO\r\nユーザー関数の引数に自動的にTOSTRを補完する:NO\r\nFORM中の三連記号を展開しない:NO\r\nTIMESの計算をeramakerにあわせる:NO\r\nキャラクタ変数の引数を補完しない:NO\r\n文字列変数の代入に文字列式を強制する:NO\r\n",
+        "encoding": "cp932",
+        "source_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      {
+        "label": "packed-color-negative Emuera",
+        "text": "Now Loading...\r\nVALUE=16777215\r\nAFTER\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "dcdd7a82626d069728d6d504f088e6c1b5748edab55a7434c77d13b61d601db1"
+      },
+      {
+        "label": "packed-color-negative 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "packed-color-negative 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:2: E_ARGUMENT: Invalid RGB color\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2\r\n",
+        "encoding": "cp932",
+        "source_sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+      },
+      {
+        "label": "packed-color-overflow ERB",
+        "text": "@SYSTEM_TITLE\r\nSETCOLOR 16777216\r\nGETCOLOR\r\nPRINTFORML VALUE={RESULT}\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "cc4c8e0fd16dd5e1f26213e9b623dcacfe566264a824fb665cc22c54029da91e"
+      },
+      {
+        "label": "packed-color-overflow Emuera",
+        "text": "Now Loading...\r\nVALUE=0\r\nAFTER\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b"
+      },
+      {
+        "label": "packed-color-overflow 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "packed-color-overflow 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:2: E_ARGUMENT: Invalid RGB color\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2\r\n",
+        "encoding": "cp932",
+        "source_sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+      },
+      {
+        "label": "packed-bgcolor-negative ERB",
+        "text": "@SYSTEM_TITLE\r\nSETBGCOLOR -1\r\nGETBGCOLOR\r\nPRINTFORML VALUE={RESULT}\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "cf3b0272b5212baf7a1f9ff22fb86b28fbc0131baa47193a32f542d87fcde07c"
+      },
+      {
+        "label": "packed-bgcolor-negative Emuera",
+        "text": "Now Loading...\r\nVALUE=16777215\r\nAFTER\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "dcdd7a82626d069728d6d504f088e6c1b5748edab55a7434c77d13b61d601db1"
+      },
+      {
+        "label": "packed-bgcolor-negative 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "packed-bgcolor-negative 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:2: E_ARGUMENT: Invalid RGB color\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2\r\n",
+        "encoding": "cp932",
+        "source_sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+      },
+      {
+        "label": "packed-bgcolor-overflow ERB",
+        "text": "@SYSTEM_TITLE\r\nSETBGCOLOR 16777216\r\nGETBGCOLOR\r\nPRINTFORML VALUE={RESULT}\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "fa71e4f13081dd886d9880b14eecc724fc5694adb68ecc65960ba85fcc9ca52d"
+      },
+      {
+        "label": "packed-bgcolor-overflow Emuera",
+        "text": "Now Loading...\r\nVALUE=0\r\nAFTER\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b"
+      },
+      {
+        "label": "packed-bgcolor-overflow 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "packed-bgcolor-overflow 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:2: E_ARGUMENT: Invalid RGB color\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2\r\n",
+        "encoding": "cp932",
+        "source_sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+      },
+      {
+        "label": "rgb-valid-edges ERB",
+        "text": "@SYSTEM_TITLE\r\nSETCOLOR 0,0,0\r\nGETCOLOR\r\nPRINTFORML COLOR_BLACK={RESULT}\r\nSETCOLOR 255,255,255\r\nGETCOLOR\r\nPRINTFORML COLOR_WHITE={RESULT}\r\nSETBGCOLOR 0,0,0\r\nGETBGCOLOR\r\nPRINTFORML BGCOLOR_BLACK={RESULT}\r\nSETBGCOLOR 255,255,255\r\nGETBGCOLOR\r\nPRINTFORML BGCOLOR_WHITE={RESULT}\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "9caee914ec0bcc3a8ca7b88c23162b6b1cca3668a6db46d4d3d50bdf9e1c6355"
+      },
+      {
+        "label": "rgb-valid-edges Emuera",
+        "text": "Now Loading...\r\nCOLOR_BLACK=0\r\nCOLOR_WHITE=16777215\r\nBGCOLOR_BLACK=0\r\nBGCOLOR_WHITE=16777215\r\nAFTER\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "725ce9ab340f8d2cf50b0f40ed92bd6d90d571e98d9791d524f70b4d90590eab"
+      },
+      {
+        "label": "rgb-valid-edges 3.0.0 stdout",
+        "text": "Now Loading...\r\nCOLOR_BLACK=0\r\nCOLOR_WHITE=16777215\r\nBGCOLOR_BLACK=0\r\nBGCOLOR_WHITE=16777215\r\nAFTER\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\n",
+        "encoding": "cp932",
+        "source_sha256": "ace2df31a294d999722cdf0c2ed3e565abcb75cc379621a96864e0074e12e5ce"
+      },
+      {
+        "label": "rgb-valid-edges 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\n[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "encoding": "cp932",
+        "source_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+      },
+      {
+        "label": "bgcolor-constant-component-overflow ERB",
+        "text": "@SYSTEM_TITLE\r\nSETBGCOLOR 256,0,0\r\nGETBGCOLOR\r\nPRINTFORML VALUE={RESULT}\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "57be0a5db3ed46a7d952d7d14c3471f9f760636f69fcbe463d2e13fe7d1ef780"
+      },
+      {
+        "label": "bgcolor-constant-component-overflow Emuera",
+        "text": "Now Loading...\r\nVALUE=0\r\nAFTER\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b"
+      },
+      {
+        "label": "bgcolor-constant-component-overflow 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "bgcolor-constant-component-overflow 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:2: E_ARGUMENT: SETBGCOLORの引数に255を超える値が指定されました\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2\r\n",
+        "encoding": "cp932",
+        "source_sha256": "16940286e5faf412713d69e02e7d023e65290462cd460a1449b9f9a2198a3e4c"
+      },
+      {
+        "label": "color-runtime-component-overflow ERB",
+        "text": "@SYSTEM_TITLE\r\nFLAG:0=256\r\nFLAG:1=0\r\nFLAG:2=0\r\nSETCOLOR FLAG:0,FLAG:1,FLAG:2\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "bd7586b2a42b8dd6501c02dcba291c004859f9eeb4f5fecf37aae2834b4bdce4"
+      },
+      {
+        "label": "color-runtime-component-overflow Emuera",
+        "text": "Now Loading...\r\nSEARCHBOUND01.ERBの5行目でエラーが発生しました:Emuera1824+v24\r\nSETCOLOR FLAG:0,FLAG:1,FLAG:2\r\nエラー内容：SETCOLORの引数に255を超える値が指定されました\r\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "c5406f773946a1d7668f29f065cf68a37aa7c9fd7dcc3c4a54dfd472460a02b3"
+      },
+      {
+        "label": "color-runtime-component-overflow 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "color-runtime-component-overflow 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:5: E_ARGUMENT: SETCOLORの引数に255を超える値が指定されました\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5\r\n",
+        "encoding": "cp932",
+        "source_sha256": "09e27774177a0a582fe07f8d396f2486e4922f92900abc263807fb44dfb2d49b"
+      },
+      {
+        "label": "bgcolor-runtime-component-overflow ERB",
+        "text": "@SYSTEM_TITLE\r\nFLAG:0=256\r\nFLAG:1=0\r\nFLAG:2=0\r\nSETBGCOLOR FLAG:0,FLAG:1,FLAG:2\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "c17eabf4eef9ac67cc4e502fa9789de98646022373f909c2d64b37bded6b24b7"
+      },
+      {
+        "label": "bgcolor-runtime-component-overflow Emuera",
+        "text": "Now Loading...\r\nSEARCHBOUND01.ERBの5行目でエラーが発生しました:Emuera1824+v24\r\nSETBGCOLOR FLAG:0,FLAG:1,FLAG:2\r\nエラー内容：SETCOLORの引数に255を超える値が指定されました\r\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "eeddbdf71f77d673eaff63cd41fd1fa2abcddba1181ba26b9f2f2b9252521a38"
+      },
+      {
+        "label": "bgcolor-runtime-component-overflow 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "bgcolor-runtime-component-overflow 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:5: E_ARGUMENT: SETBGCOLORの引数に255を超える値が指定されました\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5\r\n",
+        "encoding": "cp932",
+        "source_sha256": "ddccbb1f99243e0b25d037a60df825fd5f45cb25ddbe2047b2425a2e7ee6c9c8"
+      },
+      {
+        "label": "color-evaluate-components-before-range-check ERB",
+        "text": "@SYSTEM_TITLE\r\nFLAG:0=256\r\nFLAG:1=1\r\nSETCOLOR FLAG:0,0,FLAG:1/0\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "7c056dfd99116b19897926f6378bfa082af9fe601bf8903f680246187d4330d6"
+      },
+      {
+        "label": "color-evaluate-components-before-range-check Emuera",
+        "text": "Now Loading...\r\nSEARCHBOUND01.ERBの4行目でエラーが発生しました:Emuera1824+v24\r\nSETCOLOR FLAG:0,0,FLAG:1/0\r\nエラー内容：0による除算が行なわれました\r\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "29cdead453b0ef4a353ee65393303d624d1a883133859a6b46cc2358c0aaf25c"
+      },
+      {
+        "label": "color-evaluate-components-before-range-check 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "color-evaluate-components-before-range-check 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:4: E_ARITH: 0による除算が行なわれました\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4\r\n",
+        "encoding": "cp932",
+        "source_sha256": "17ca7eea1c9a1d59b0957e9fe7d2ac4c836c1080b12483f003044a0a4b6573c2"
+      },
+      {
+        "label": "bgcolor-evaluate-components-before-range-check ERB",
+        "text": "@SYSTEM_TITLE\r\nFLAG:0=256\r\nFLAG:1=0\r\nFLAG:2=1\r\nFLAG:3=0\r\nSETBGCOLOR FLAG:0,FLAG:1,FLAG:2/FLAG:3\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "e5e3e287d6147dfe1b5905a1658cac3bda5cd719c447aded5fc5fc2721a4d71d"
+      },
+      {
+        "label": "bgcolor-evaluate-components-before-range-check Emuera",
+        "text": "Now Loading...\r\nSEARCHBOUND01.ERBの6行目でエラーが発生しました:Emuera1824+v24\r\nSETBGCOLOR FLAG:0,FLAG:1,FLAG:2/FLAG:3\r\nエラー内容：0による除算が行なわれました\r\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "0507a75df46d4c1a6ef8ebed7bf48dd6dc55d6b796f7bfd18efcb0f4c7599ea4"
+      },
+      {
+        "label": "bgcolor-evaluate-components-before-range-check 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "bgcolor-evaluate-components-before-range-check 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:6: E_ARITH: 0による除算が行なわれました\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:6\r\n",
+        "encoding": "cp932",
+        "source_sha256": "d13bb5a58344305fb5c5c2f9e2f6668b42b1cd9e69ca0bd7b1668152d2fcef6f"
+      },
+      {
+        "label": "color-dynamic-packed-negative ERB",
+        "text": "@SYSTEM_TITLE\r\nFLAG:0=-1\r\nSETCOLOR FLAG:0\r\nGETCOLOR\r\nPRINTFORML VALUE={RESULT}\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "bfd98eaa3e401c28b07c0e836ee3a6e0f4a52077552c734a42269c2b78a938ed"
+      },
+      {
+        "label": "color-dynamic-packed-negative Emuera",
+        "text": "Now Loading...\r\nVALUE=16777215\r\nAFTER\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "dcdd7a82626d069728d6d504f088e6c1b5748edab55a7434c77d13b61d601db1"
+      },
+      {
+        "label": "color-dynamic-packed-negative 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "color-dynamic-packed-negative 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:3: E_ARGUMENT: Invalid RGB color\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3\r\n",
+        "encoding": "cp932",
+        "source_sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+      },
+      {
+        "label": "color-dynamic-packed-overflow ERB",
+        "text": "@SYSTEM_TITLE\r\nFLAG:0=16777216\r\nSETCOLOR FLAG:0\r\nGETCOLOR\r\nPRINTFORML VALUE={RESULT}\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "41204af7c6c6d3c7fd86beca6ac008d82bd5bb026b9d9d9bf56bb34a677c4625"
+      },
+      {
+        "label": "color-dynamic-packed-overflow Emuera",
+        "text": "Now Loading...\r\nVALUE=0\r\nAFTER\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b"
+      },
+      {
+        "label": "color-dynamic-packed-overflow 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "color-dynamic-packed-overflow 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:3: E_ARGUMENT: Invalid RGB color\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3\r\n",
+        "encoding": "cp932",
+        "source_sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+      },
+      {
+        "label": "bgcolor-dynamic-packed-negative ERB",
+        "text": "@SYSTEM_TITLE\r\nFLAG:0=-1\r\nSETBGCOLOR FLAG:0\r\nGETBGCOLOR\r\nPRINTFORML VALUE={RESULT}\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "abccd27025c3fa34ad22512dd3758d039ee900d4249c5e88b948a2fe95bcfd09"
+      },
+      {
+        "label": "bgcolor-dynamic-packed-negative Emuera",
+        "text": "Now Loading...\r\nVALUE=16777215\r\nAFTER\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "dcdd7a82626d069728d6d504f088e6c1b5748edab55a7434c77d13b61d601db1"
+      },
+      {
+        "label": "bgcolor-dynamic-packed-negative 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "bgcolor-dynamic-packed-negative 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:3: E_ARGUMENT: Invalid RGB color\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3\r\n",
+        "encoding": "cp932",
+        "source_sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+      },
+      {
+        "label": "bgcolor-dynamic-packed-overflow ERB",
+        "text": "@SYSTEM_TITLE\r\nFLAG:0=16777216\r\nSETBGCOLOR FLAG:0\r\nGETBGCOLOR\r\nPRINTFORML VALUE={RESULT}\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "075632270a64a13ea86e50d1260362c439c41085aca22175a7b32424531c35b2"
+      },
+      {
+        "label": "bgcolor-dynamic-packed-overflow Emuera",
+        "text": "Now Loading...\r\nVALUE=0\r\nAFTER\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b"
+      },
+      {
+        "label": "bgcolor-dynamic-packed-overflow 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "bgcolor-dynamic-packed-overflow 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:3: E_ARGUMENT: Invalid RGB color\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3\r\n",
+        "encoding": "cp932",
+        "source_sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+      },
+      {
+        "label": "color-constant-component-overflow ERB",
+        "text": "@SYSTEM_TITLE\r\nSETCOLOR 256,0,0\r\nGETCOLOR\r\nPRINTFORML VALUE={RESULT}\r\nPRINTL AFTER\r\nOUTPUTLOG\r\nQUIT\r\n",
+        "encoding": "cp932",
+        "source_sha256": "431308e09e4fa4605a175b45abe7662d1aaf42f644166d4e6d339624616cd8f3"
+      },
+      {
+        "label": "color-constant-component-overflow Emuera",
+        "text": "Now Loading...\r\nSEARCHBOUND01.ERBの2行目でエラーが発生しました:Emuera1824+v24\r\nSETCOLOR 256,0,0\r\nエラー内容：SETCOLORの引数に255を超える値が指定されました\r\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "encoding": "utf-16-le-bom",
+        "source_sha256": "04e973dcd990214fe6465194526e3b965ed67006a207abf4264b805e722cea4f"
+      },
+      {
+        "label": "color-constant-component-overflow 3.0.0 stdout",
+        "text": "Now Loading...\r\n",
+        "encoding": "cp932",
+        "source_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+      },
+      {
+        "label": "color-constant-component-overflow 3.0.0 stderr",
+        "text": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/SEARCHBOUND01.ERB:2: E_ARGUMENT: SETCOLORの引数に255を超える値が指定されました\r\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2\r\n",
+        "encoding": "cp932",
+        "source_sha256": "c55d77b7366967159fcd9d20db750a74164dc613d6a7f255e25d3bcb2edcbab1"
+      }
+    ]
+  }
+}

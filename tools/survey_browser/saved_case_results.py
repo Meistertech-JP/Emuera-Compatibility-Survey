@@ -146,7 +146,7 @@ def collect(root, survey, native, recovery):
                 for field, value in node.items():
                     if field in NONOUTPUT or field in {'path', 'sha256', 'encoding', 'role'}:
                         continue
-                    next_mode = field if re.fullmatch(r'(?:native|public|py)(?:[-_][\w-]+)?', field) else mode
+                    next_mode = field if re.fullmatch(r'(?:native|public|py|pyemuera)(?:[-_][\w-]+)?', field) else mode
                     if field in OUTPUT_KEYS and isinstance(value, str):
                         walk_path(value, node.get(field + '_sha256'), None, field, next_mode)
                     elif isinstance(value, (dict, list)):
@@ -285,6 +285,81 @@ def collect(root, survey, native, recovery):
     recovery_ids = {ids.get(row['id'].casefold(), row['id']) for row in recovery if
                     (row['type'] != 'projection' and row['fields']) or row['fields'].get('recovered')}
     with_result = pinned_native | recovery_ids | {row['id'] for row in records}
+    previous_result = with_result.copy()
+    source = group('native-screen-counterparts') / 'cases.json'
+    for row in load(source)['cases']:
+        cid = row['case_id']
+        if cid not in main_ids:
+            raise ValueError(f'Unknown native capture case: {cid}')
+        add(cid, source, pick(row, 'outputs'))
+        assets = records[-1]['assets']
+        if len(assets) != len(row['outputs']) or not all(
+            a.get('image') and a['mode'] == 'Emuera' for a in assets
+        ):
+            raise ValueError(f'Missing native screen capture for {cid}')
+        with_result.add(cid)
+    source = group('py300-counterpart-streams') / 'cases.json'
+    for row in load(source)['cases']:
+        cid = row['case_id']
+        if cid not in main_ids:
+            raise ValueError(f'Unknown saved stream case: {cid}')
+        add(cid, source, {'outputs': row['outputs']}, label='PyEmuera 3.0.0')
+        if {a['role'] for a in records[-1]['assets']} != {'stdout', 'stderr'}:
+            raise ValueError(f'Incomplete stream pair: {cid}')
+        with_result.add(cid)
+    for bundle in ('visual-input-observations', 'character-pilot-outputlog', 'input-default-outputlog', 'print-mode-outputlog', 'printformk-outputlog', 'numeric-stop-readback'):
+        source = group(bundle) / 'cases.json'
+        for row in load(source)['cases']:
+            cid = row['case_id']
+            if cid not in main_ids:
+                raise ValueError(f'Unknown comparison case: {cid}')
+            inputs = []
+            for entry in row['inputs']:
+                asset = read_asset(source.parent, entry['path'], entry['sha256'], entry.get('encoding'))
+                if not asset:
+                    raise ValueError(f'Missing case input for {cid}')
+                inputs.append(asset)
+            add(cid, source, pick(row, 'input_condition_ja input_condition_en selected_source_lines selected_values shared_row_differences comparison_ja comparison_en limitations_ja limitations_en scope_ja scope_en outputs'))
+            result = records[-1]
+            if {a['mode'] for a in result['assets']} != {'Emuera', 'PyEmuera'}:
+                raise ValueError(f'Incomplete saved comparison: {cid}')
+            result['inputs'] = inputs
+            with_result.add(cid)
+    for bundle in ('arithmetic-diagnostics', 'money-format-diagnostics', 'character-add-diagnostics',
+                   'parser-input-diagnostics', 'const-diagnostics', 'numeric-method-diagnostics',
+                   'incdec-diagnostics', 'minmax-argument-diagnostics', 'catch-diagnostics',
+                   'operator-overflow-diagnostics', 'try-transfer-diagnostics', 'local-state-diagnostics',
+                   'plain-assignment-diagnostics', 'wait-search-diagnostics'):
+        folder = group(bundle)
+        source = folder / 'cases.json'
+        for row in load(source)['cases']:
+            cid = row['case_id']
+            if cid not in main_ids:
+                raise ValueError(f'Unknown diagnostic case: {cid}')
+            fixture = row['fixture']
+            digest = fixture['sha256']
+            if not read_asset(folder, fixture['path'], digest, fixture['encoding']):
+                raise ValueError(f'Missing fixture for {cid}')
+            if texts[digest].splitlines() != row['input_lines']:
+                raise ValueError(f'Input listing differs for {cid}')
+            if 'replacement' in row:
+                csv = row['replacement']
+                if not read_asset(folder, csv['path'], csv['sha256'], csv['encoding']):
+                    raise ValueError(f'Missing replacement CSV for {cid}')
+                if texts[csv['sha256']].splitlines() != row['replacement_lines']:
+                    raise ValueError(f'Replacement CSV listing differs for {cid}')
+                config = row['engine_config']
+                if config['repository_path'] != 'harness/fixtures/emuera.config' or (
+                    sha256((root / config['repository_path']).read_bytes()).hexdigest() != config['sha256']
+                ):
+                    raise ValueError(f'Configuration differs for {cid}')
+            for name, item in row.get('additional_inputs', {}).items():
+                if not read_asset(folder, item['path'], item['sha256'], item['encoding']):
+                    raise ValueError(f'Missing input {name} for {cid}')
+            add(cid, source, pick(row, 'fixture input_lines additional_inputs replacement replacement_lines engine_config summary_ja summary_en outputs'))
+            if len(records[-1]['assets']) != len(row['outputs']):
+                raise ValueError(f'Incomplete saved output for {cid}')
+            with_result.add(cid)
     with_raw = {row['id'] for row in records if row['assets']} | {
         ids.get(row['id'].casefold(), row['id']) for row in native['rows'] if any(
             a['role'] in OUTPUT_ROLES and (a['sha256'] in native['texts'] or a['role'].startswith('image'))
@@ -293,9 +368,25 @@ def collect(root, survey, native, recovery):
         'mainTotal': len(main_ids), 'mainReadable': len(with_result & main_ids),
         'mainRaw': len(with_raw & main_ids), 'mainExcerptOnly': len((with_result - with_raw) & main_ids),
         'mainPrevious': len((pinned_native | recovery_ids) & main_ids),
+        'revisionNewCaseIds': sorted(with_result - previous_result),
         'caseIds': sorted(with_result), 'mainCaseIds': sorted(with_result & main_ids),
         'mainRawCaseIds': sorted(with_raw & main_ids),
         'sourceCounts': {path: len(cases) for path, cases in sorted(sources.items())},
     }
-    return {'records': records, 'texts': texts, 'coverage': coverage}
+    run_outputs = {}
+    index = load(root / 'results/run-output-availability-2412.json')
+    for row in index['cases']:
+        cid = row['case_id']
+        if cid not in main_ids or cid in run_outputs:
+            raise ValueError(f'Invalid run output case: {cid}')
+        sides = {}
+        for engine in ('Emuera', 'PyEmuera'):
+            sides[engine] = []
+            for entry in row[engine]['files']:
+                asset = read_asset(root, entry['path'], entry['sha256'], None)
+                if not asset:
+                    raise ValueError(f'Unreadable run output for {cid}: {entry["path"]}')
+                sides[engine].append(asset)
+        run_outputs[cid] = sides
+    return {'records': records, 'texts': texts, 'coverage': coverage, 'runOutputs': run_outputs}
 

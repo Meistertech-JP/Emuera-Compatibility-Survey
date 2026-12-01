@@ -1,0 +1,404 @@
+{
+  "schema": "rand-live-original-state-readback/1",
+  "source": "evidence/rand-live-original-historical/index.json",
+  "source_sha256": "a644dc5a9c5fb00e903f214d5388c72288a6a7d67a44424b89f44e472645fc57",
+  "engine_sha256": {
+    "native": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+  },
+  "frozen_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "scope_ja": "固定シード0で式と命令形を比較した6件。上限0・−1の4件ではヘルパーが1回動いた後に拒否され、乱数状態625要素と結果の書き込み先は変化しませんでした。上限Int64.MaxValueの2件では戻り値、書き込み先、乱数状態625要素が本家と公開3.0.0で一致しました。本家側の拒否後の値は記録用の観測経路で採取されています。",
+  "scope_en": "Six expression and command-form cases with fixed seed zero. In the four zero or negative-bound cases, the helper ran once and the call was rejected without changing the 625-slot RNG state or return destination. At Int64.MaxValue, the return value, destination and all 625 slots agree between Native and public 3.0.0. Native rejection state was read in the recorded observation path.",
+  "original_debugger_availability_ja": "デバッガー原票に作業環境の絶対パスが含まれるため、原票のSHA-256と値の照合結果を収録しました。公開済みの追試と本家状態は参照先で読めます。",
+  "original_debugger_availability_en": "The debugger originals include host-specific absolute paths. This report carries their hashes and the state comparisons. The public replay and Native state are available through the cited members.",
+  "cases": {
+    "RAND_LIVE_PARENT_20261116_EXPR_MAXVALUE": {
+      "case_id": "RAND_LIVE_PARENT_20261116_EXPR_MAXVALUE",
+      "historical_verdict": "matched_scoped",
+      "seed": 0,
+      "bound": 9223372036854775807,
+      "target_line": 19,
+      "form": "expression",
+      "before": {
+        "native-before.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_MAXVALUE/native-before.txt",
+          "sha256": "77270d9a585ba6269de134a99abc38ccb59e857dbf0e0d174cf2a8bf06619860",
+          "encoding": "utf-8-sig"
+        },
+        "native-before-verify.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_MAXVALUE/native-before-verify.txt",
+          "sha256": "91f8fe277199a29d6e2a22dfb695b0c1fb9a4d05a0f20aeecf9945d84e163f77",
+          "encoding": "utf-8-sig"
+        },
+        "public-before.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_MAXVALUE/public-before.txt",
+          "sha256": "77270d9a585ba6269de134a99abc38ccb59e857dbf0e0d174cf2a8bf06619860",
+          "encoding": "utf-8-sig"
+        },
+        "public-before-verify.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_MAXVALUE/public-before-verify.txt",
+          "sha256": "91f8fe277199a29d6e2a22dfb695b0c1fb9a4d05a0f20aeecf9945d84e163f77",
+          "encoding": "utf-8-sig"
+        }
+      },
+      "native_after": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_MAXVALUE/native-after.txt",
+        "sha256": "69250464876075c00b3fdd3ff4399b4bce1a30c70f2a88b613cec2e72ecae3e3",
+        "encoding": "utf-8-sig"
+      },
+      "case_log": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_MAXVALUE/native.log",
+        "sha256": "e5a9d330ce77b3d42dd9f9a6a2bfe6f8f55165e7f534aad9ab87898287711dfc",
+        "encoding": "utf-16"
+      },
+      "rng_slot_count": 625,
+      "before_slot_624": 624,
+      "after_slot_624": 2,
+      "all_slots_equal_at_start": true,
+      "before_vs_after_all_slots_equal": false,
+      "selected_after_state": {
+        "R": 777,
+        "S": "RNG_SENTINEL",
+        "OUT": 3318214320664290314,
+        "SENT": 999,
+        "HELP": 1
+      },
+      "public_original_after": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_MAXVALUE/public-after.txt",
+        "sha256": "69250464876075c00b3fdd3ff4399b4bce1a30c70f2a88b613cec2e72ecae3e3",
+        "encoding": "utf-8-sig"
+      },
+      "return_destination": "OUT"
+    },
+    "RAND_LIVE_PARENT_20261116_EXPR_NEGONE": {
+      "case_id": "RAND_LIVE_PARENT_20261116_EXPR_NEGONE",
+      "historical_verdict": "different_scoped",
+      "seed": 0,
+      "bound": -1,
+      "target_line": 19,
+      "form": "expression",
+      "before": {
+        "native-before.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_NEGONE/native-before.txt",
+          "sha256": "089d3fcdd46c9891e5e6b9613cc2da26ec75cace28dfab75b2cab9544def0a74",
+          "encoding": "utf-8-sig"
+        },
+        "native-before-verify.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_NEGONE/native-before-verify.txt",
+          "sha256": "d4fe1a086d2582e445577e69c7cc1a078a13bd3b7f608d23f9ff675441e1f5d3",
+          "encoding": "utf-8-sig"
+        },
+        "public-before.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_NEGONE/public-before.txt",
+          "sha256": "089d3fcdd46c9891e5e6b9613cc2da26ec75cace28dfab75b2cab9544def0a74",
+          "encoding": "utf-8-sig"
+        },
+        "public-before-verify.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_NEGONE/public-before-verify.txt",
+          "sha256": "d4fe1a086d2582e445577e69c7cc1a078a13bd3b7f608d23f9ff675441e1f5d3",
+          "encoding": "utf-8-sig"
+        }
+      },
+      "native_after": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_NEGONE/native-after.txt",
+        "sha256": "ad2212583647d0310d6147f34cf4250dbd2782c977f3f934dd5592342be2b427",
+        "encoding": "utf-8-sig"
+      },
+      "case_log": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_NEGONE/native.log",
+        "sha256": "54a31f85612aeed86a21ecf112f33af4434d564bff655094b6d99e53af45e6b9",
+        "encoding": "utf-16"
+      },
+      "rng_slot_count": 625,
+      "before_slot_624": 624,
+      "after_slot_624": 624,
+      "all_slots_equal_at_start": true,
+      "before_vs_after_all_slots_equal": true,
+      "selected_after_state": {
+        "R": 777,
+        "S": "RNG_SENTINEL",
+        "OUT": 888,
+        "SENT": 999,
+        "HELP": 1
+      },
+      "original_debugger": {
+        "member": "evidence/rand-live-state-followup-20261116/runs/EXPR_NEGONE/public-01/AFTER_REJECT.pdb.json",
+        "sha256": "4cec84c87eefac6beeb0cf6d3c8cdd4a793b597260076b8fae5ca51f0049008e"
+      },
+      "public_after_replay": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_NEGONE/public-after-replay.json",
+        "sha256": "bb83e41f47c7794fb52f2aab82c1449846d08469325bef22634613963badd55e",
+        "encoding": "utf-8"
+      },
+      "public_diagnostic": {
+        "code": "E_ARGUMENT",
+        "message": "RAND upper bound must exceed lower bound",
+        "line": 19
+      },
+      "public_original_and_replay_all_rng_slots_equal": true,
+      "live_rng_and_snapshot_buffer_are_distinct": true
+    },
+    "RAND_LIVE_PARENT_20261116_EXPR_ZERO": {
+      "case_id": "RAND_LIVE_PARENT_20261116_EXPR_ZERO",
+      "historical_verdict": "different_scoped",
+      "seed": 0,
+      "bound": 0,
+      "target_line": 19,
+      "form": "expression",
+      "before": {
+        "native-before.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_ZERO/native-before.txt",
+          "sha256": "375df9bfdec01aa11f2c8eeddf8abf5421acbdb9180c7ea4b7b8c05d67aa8ae0",
+          "encoding": "utf-8-sig"
+        },
+        "native-before-verify.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_ZERO/native-before-verify.txt",
+          "sha256": "e9eac0d3daa1e5129e5f8e7b650a10aeef03705d59df52f8c87f30fa6f8c196b",
+          "encoding": "utf-8-sig"
+        },
+        "public-before.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_ZERO/public-before.txt",
+          "sha256": "375df9bfdec01aa11f2c8eeddf8abf5421acbdb9180c7ea4b7b8c05d67aa8ae0",
+          "encoding": "utf-8-sig"
+        },
+        "public-before-verify.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_ZERO/public-before-verify.txt",
+          "sha256": "e9eac0d3daa1e5129e5f8e7b650a10aeef03705d59df52f8c87f30fa6f8c196b",
+          "encoding": "utf-8-sig"
+        }
+      },
+      "native_after": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_ZERO/native-after.txt",
+        "sha256": "95b7ef8c3a4a334e288d4861549cdf2088330c72763a2b73e7bd0cd2e6622c04",
+        "encoding": "utf-8-sig"
+      },
+      "case_log": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_ZERO/native.log",
+        "sha256": "2edf6c3936d609a93a21974075648b668a5956358275ec91ad9da6f2c63839cd",
+        "encoding": "utf-16"
+      },
+      "rng_slot_count": 625,
+      "before_slot_624": 624,
+      "after_slot_624": 624,
+      "all_slots_equal_at_start": true,
+      "before_vs_after_all_slots_equal": true,
+      "selected_after_state": {
+        "R": 777,
+        "S": "RNG_SENTINEL",
+        "OUT": 888,
+        "SENT": 999,
+        "HELP": 1
+      },
+      "original_debugger": {
+        "member": "evidence/rand-live-state-followup-20261116/runs/EXPR_ZERO/public-01/AFTER_REJECT.pdb.json",
+        "sha256": "8984afa9e4c3d8fc3846d157695056f1d317e56f3266fd7ac575f932b488d62a"
+      },
+      "public_after_replay": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_EXPR_ZERO/public-after-replay.json",
+        "sha256": "3b917e01a2b92fedf7bc1a50671bcc275b760e284ed8bac7b95a05c066924ed5",
+        "encoding": "utf-8"
+      },
+      "public_diagnostic": {
+        "code": "E_ARGUMENT",
+        "message": "RAND upper bound must exceed lower bound",
+        "line": 19
+      },
+      "public_original_and_replay_all_rng_slots_equal": true,
+      "live_rng_and_snapshot_buffer_are_distinct": true
+    },
+    "RAND_LIVE_PARENT_20261116_METHOD_MAXVALUE": {
+      "case_id": "RAND_LIVE_PARENT_20261116_METHOD_MAXVALUE",
+      "historical_verdict": "matched_scoped",
+      "seed": 0,
+      "bound": 9223372036854775807,
+      "target_line": 19,
+      "form": "method_as_command",
+      "before": {
+        "native-before.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_MAXVALUE/native-before.txt",
+          "sha256": "496aeb6c8a1ee8d8dff55683e6b0956c260ba308af3012a7b84f2b70753efb29",
+          "encoding": "utf-8-sig"
+        },
+        "native-before-verify.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_MAXVALUE/native-before-verify.txt",
+          "sha256": "9f7324382c05a9ee1e1e95b8ed9a25ef3fb9b79371de188a4ad180b88fd56348",
+          "encoding": "utf-8-sig"
+        },
+        "public-before.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_MAXVALUE/public-before.txt",
+          "sha256": "496aeb6c8a1ee8d8dff55683e6b0956c260ba308af3012a7b84f2b70753efb29",
+          "encoding": "utf-8-sig"
+        },
+        "public-before-verify.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_MAXVALUE/public-before-verify.txt",
+          "sha256": "9f7324382c05a9ee1e1e95b8ed9a25ef3fb9b79371de188a4ad180b88fd56348",
+          "encoding": "utf-8-sig"
+        }
+      },
+      "native_after": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_MAXVALUE/native-after.txt",
+        "sha256": "689abfb40a12001053b8a60ba4c383b5dab5b522581751b0a433859209f7251a",
+        "encoding": "utf-8-sig"
+      },
+      "case_log": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_MAXVALUE/native.log",
+        "sha256": "2e34753b007356f2923f4e822d8925481844afa1d5c3692e8cc08b5d4afad6be",
+        "encoding": "utf-16"
+      },
+      "rng_slot_count": 625,
+      "before_slot_624": 624,
+      "after_slot_624": 2,
+      "all_slots_equal_at_start": true,
+      "before_vs_after_all_slots_equal": false,
+      "selected_after_state": {
+        "R": 3318214320664290314,
+        "S": "RNG_SENTINEL",
+        "OUT": 888,
+        "SENT": 999,
+        "HELP": 1
+      },
+      "public_original_after": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_MAXVALUE/public-after.txt",
+        "sha256": "689abfb40a12001053b8a60ba4c383b5dab5b522581751b0a433859209f7251a",
+        "encoding": "utf-8-sig"
+      },
+      "return_destination": "R"
+    },
+    "RAND_LIVE_PARENT_20261116_METHOD_NEGONE": {
+      "case_id": "RAND_LIVE_PARENT_20261116_METHOD_NEGONE",
+      "historical_verdict": "different_scoped",
+      "seed": 0,
+      "bound": -1,
+      "target_line": 19,
+      "form": "method_as_command",
+      "before": {
+        "native-before.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_NEGONE/native-before.txt",
+          "sha256": "df50fbf7b848d6d5fcee68298f649e14f517e1c15d86b4b99385d8634fbf8fd1",
+          "encoding": "utf-8-sig"
+        },
+        "native-before-verify.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_NEGONE/native-before-verify.txt",
+          "sha256": "78259cfb85caf478fcdadadf551cccdd30f01fe0c06d35015d38c9f2b65d9469",
+          "encoding": "utf-8-sig"
+        },
+        "public-before.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_NEGONE/public-before.txt",
+          "sha256": "df50fbf7b848d6d5fcee68298f649e14f517e1c15d86b4b99385d8634fbf8fd1",
+          "encoding": "utf-8-sig"
+        },
+        "public-before-verify.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_NEGONE/public-before-verify.txt",
+          "sha256": "78259cfb85caf478fcdadadf551cccdd30f01fe0c06d35015d38c9f2b65d9469",
+          "encoding": "utf-8-sig"
+        }
+      },
+      "native_after": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_NEGONE/native-after.txt",
+        "sha256": "792c76528d58f860883a7fc8ce586ad4f62e71401b3fc55ec27bba55c4e2c703",
+        "encoding": "utf-8-sig"
+      },
+      "case_log": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_NEGONE/native.log",
+        "sha256": "d64fd53fdb847eb698e0662b0444f514ce7a83bf90748f9ae083faec6935c580",
+        "encoding": "utf-16"
+      },
+      "rng_slot_count": 625,
+      "before_slot_624": 624,
+      "after_slot_624": 624,
+      "all_slots_equal_at_start": true,
+      "before_vs_after_all_slots_equal": true,
+      "selected_after_state": {
+        "R": 777,
+        "S": "RNG_SENTINEL",
+        "OUT": 888,
+        "SENT": 999,
+        "HELP": 1
+      },
+      "original_debugger": {
+        "member": "evidence/rand-live-state-followup-20261116/runs/METHOD_NEGONE/public-01/AFTER_REJECT.pdb.json",
+        "sha256": "35acde2410c60bea811c8963a391c6b574ebbaf4f18acd4f777e05c221748feb"
+      },
+      "public_after_replay": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_NEGONE/public-after-replay.json",
+        "sha256": "095ef0d8c272de35a5eba5c650002c04c45354964ccc5db80c599e1504b32d76",
+        "encoding": "utf-8"
+      },
+      "public_diagnostic": {
+        "code": "E_ARGUMENT",
+        "message": "RAND upper bound must exceed lower bound",
+        "line": 19
+      },
+      "public_original_and_replay_all_rng_slots_equal": true,
+      "live_rng_and_snapshot_buffer_are_distinct": true
+    },
+    "RAND_LIVE_PARENT_20261116_METHOD_ZERO": {
+      "case_id": "RAND_LIVE_PARENT_20261116_METHOD_ZERO",
+      "historical_verdict": "different_scoped",
+      "seed": 0,
+      "bound": 0,
+      "target_line": 19,
+      "form": "method_as_command",
+      "before": {
+        "native-before.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_ZERO/native-before.txt",
+          "sha256": "cfa62d6919ace65e35d1846179cc9d830f6912a4d6524cc3a08b8e95b2a6afee",
+          "encoding": "utf-8-sig"
+        },
+        "native-before-verify.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_ZERO/native-before-verify.txt",
+          "sha256": "ab5b2482252e06586c062e2ab260cd52b2706784bcd2cda6cb4d79bfad78c4f7",
+          "encoding": "utf-8-sig"
+        },
+        "public-before.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_ZERO/public-before.txt",
+          "sha256": "cfa62d6919ace65e35d1846179cc9d830f6912a4d6524cc3a08b8e95b2a6afee",
+          "encoding": "utf-8-sig"
+        },
+        "public-before-verify.txt": {
+          "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_ZERO/public-before-verify.txt",
+          "sha256": "ab5b2482252e06586c062e2ab260cd52b2706784bcd2cda6cb4d79bfad78c4f7",
+          "encoding": "utf-8-sig"
+        }
+      },
+      "native_after": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_ZERO/native-after.txt",
+        "sha256": "4088e274392a82464327892d99d8916f12f1ded3b9347d286773f6e88e3cea1f",
+        "encoding": "utf-8-sig"
+      },
+      "case_log": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_ZERO/native.log",
+        "sha256": "b613ee9220627385b013c3439fbc5d9954b7134d4e6264d953e7aa67386a81f9",
+        "encoding": "utf-16"
+      },
+      "rng_slot_count": 625,
+      "before_slot_624": 624,
+      "after_slot_624": 624,
+      "all_slots_equal_at_start": true,
+      "before_vs_after_all_slots_equal": true,
+      "selected_after_state": {
+        "R": 777,
+        "S": "RNG_SENTINEL",
+        "OUT": 888,
+        "SENT": 999,
+        "HELP": 1
+      },
+      "original_debugger": {
+        "member": "evidence/rand-live-state-followup-20261116/runs/METHOD_ZERO/public-01/AFTER_REJECT.pdb.json",
+        "sha256": "ab1392f02069e793465f4dc1a9c6abc92f5793af77c8b5e9b149d462f686aacd"
+      },
+      "public_after_replay": {
+        "path": "evidence/rand-live-original-historical/RAND_LIVE_PARENT_20261116_METHOD_ZERO/public-after-replay.json",
+        "sha256": "7b42a4441ff45f5c6126519f9265969a257a131bb82f8d2f3c9f54896df7625e",
+        "encoding": "utf-8"
+      },
+      "public_diagnostic": {
+        "code": "E_ARGUMENT",
+        "message": "RAND upper bound must exceed lower bound",
+        "line": 19
+      },
+      "public_original_and_replay_all_rng_slots_equal": true,
+      "live_rng_and_snapshot_buffer_are_distinct": true
+    }
+  }
+}

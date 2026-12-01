@@ -1,0 +1,56 @@
+{
+  "case_id": "P32_TEXT_LOG_20261112",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "516c72ee0488038452494023b5b3fb64171de299749bf0b1721e239b265b2480",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/historical_scope/P32_TEXT_LOG_20261112",
+        "value": "Native and Py OUTPUTLOG raw bytes match (112 bytes); CHARANUM=1 and NAME0=A. Py exits 0; Native still alive after 60 seconds and was stopped by cleanup, so natural exit is unobserved."
+      },
+      {
+        "source_pointer": "/runs/P32~13.0.0",
+        "value": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit": 0,
+          "compared_native_log_sha256": "342710ee8070d8d1ad77571a022b75b00bfa6c6a581a71760326baee6677f606",
+          "native_log_raw_equal": true,
+          "log_bytes": 112
+        }
+      },
+      {
+        "source_pointer": "/runs/P32~15ab5",
+        "value": {
+          "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+          "exit": 0,
+          "compared_native_log_sha256": "342710ee8070d8d1ad77571a022b75b00bfa6c6a581a71760326baee6677f606",
+          "native_log_raw_equal": true,
+          "log_bytes": 112
+        }
+      },
+      {
+        "source_pointer": "/rechecked_original_saved_condition",
+        "value": {
+          "condition_confirmation": "confirmed_finite",
+          "scope": "The original character CSV and ERB are linked. Native, archived PyEmuera and both saved CLI replays produced identical OUTPUTLOG bytes. Native natural exit is outside this observation.",
+          "actual_output_markers": [
+            "CHARANUM=1",
+            "NAME0=A"
+          ],
+          "additional_saved_evidence_sha256": {
+            "evidence/character-pilot-outputlog-20261124/P32/ERB/P32.ERB": "14682a092b9b9fd60358d69549f5fb66396b39a8092f8274d88eec61edf12d13",
+            "evidence/character-pilot-outputlog-20261124/P32/PY.emuera.log": "342710ee8070d8d1ad77571a022b75b00bfa6c6a581a71760326baee6677f606",
+            "evidence/character-pilot-outputlog-20261124/P32/csv/CHARA1.CSV": "159a757533c3c171742be3b033db97a8acf17d51a90320eb2adcc10f0a946f02",
+            "evidence/character-pilot-outputlog-20261124/P32/emuera.log": "342710ee8070d8d1ad77571a022b75b00bfa6c6a581a71760326baee6677f606",
+            "evidence/specialized-fixture-input-links-186/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "case_id": "CONFIG_METHOD_STOP_GETCONFIGS_CMD_OPPOSITE_20261116",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "archived_inputs": {
+      "emuera.config": {
+        "path": "evidence/config-stopped-state-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "ERB/CONFIGGUARD.ERB": {
+        "path": "evidence/config-stopped-state-historical/inputs/48b41568b4a0be83993d6fbadf60dbdbb18262f9437e78c6496500108d2bc8fb/CONFIGGUARD.ERB",
+        "sha256": "48b41568b4a0be83993d6fbadf60dbdbb18262f9437e78c6496500108d2bc8fb"
+      }
+    },
+    "archived_outputs": {
+      "native-registered-stop.json": {
+        "path": "evidence/config-stopped-state-historical/CONFIG_METHOD_STOP_GETCONFIGS_CMD_OPPOSITE_20261116/native-registered-stop.json",
+        "sha256": "137d3f36d8ff57e6e15e95dea8c307e42fdb11d0b9a22aa4937122c6acbea022",
+        "encoding": "utf-8"
+      },
+      "pyemuera-debugger-stop.json": {
+        "path": "evidence/config-stopped-state-historical/CONFIG_METHOD_STOP_GETCONFIGS_CMD_OPPOSITE_20261116/pyemuera-debugger-stop.json",
+        "sha256": "cd053dbe59a805dc4d374d83beeee9c90b0a516b5a40bced63e14f986a5b3e30",
+        "encoding": "utf-8"
+      }
+    },
+    "native_selected_slots": {
+      "RESULT:0": 777,
+      "RESULT:1": 0,
+      "RESULTS:0": "SENTINEL"
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:25:31.648794+00:00",
+        "finished_utc": "2026-11-28T21:25:32.045646+00:00",
+        "observer_exit_code": 0,
+        "advisories": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "outcome": "error",
+        "fault": {
+          "file": "CONFIGGUARD.ERB",
+          "line": 13,
+          "body": "GETCONFIGS関数:型が違います（GETCONFIG関数を使用してください）",
+          "formatted": "ERB/CONFIGGUARD.ERB:13: E_TYPE: GETCONFIGS関数:型が違います（GETCONFIG関数を使用してください）"
+        },
+        "selected_slots": {
+          "RESULT:0": 777,
+          "RESULT:1": 0,
+          "RESULTS:0": "SENTINEL"
+        },
+        "streams": {
+          "state_observer": {
+            "path": "evidence/case-condition-comparisons/streams/652eb3dba6bd206617c0aeeaebd4e57a692f7a6e0eac3ea4648aeea4edec14f9.bin",
+            "sha256": "652eb3dba6bd206617c0aeeaebd4e57a692f7a6e0eac3ea4648aeea4edec14f9",
+            "size": 646
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:25:32.045646+00:00",
+        "finished_utc": "2026-11-28T21:25:32.498391+00:00",
+        "observer_exit_code": 0,
+        "advisories": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "outcome": "error",
+        "fault": {
+          "file": "CONFIGGUARD.ERB",
+          "line": 13,
+          "body": "GETCONFIGS関数:型が違います（GETCONFIG関数を使用してください）",
+          "formatted": "ERB/CONFIGGUARD.ERB:13: E_TYPE: GETCONFIGS関数:型が違います（GETCONFIG関数を使用してください）"
+        },
+        "selected_slots": {
+          "RESULT:0": 777,
+          "RESULT:1": 0,
+          "RESULTS:0": "SENTINEL"
+        },
+        "streams": {
+          "state_observer": {
+            "path": "evidence/case-condition-comparisons/streams/652eb3dba6bd206617c0aeeaebd4e57a692f7a6e0eac3ea4648aeea4edec14f9.bin",
+            "sha256": "652eb3dba6bd206617c0aeeaebd4e57a692f7a6e0eac3ea4648aeea4edec14f9",
+            "size": 646
+          }
+        }
+      }
+    },
+    "native_natural_exit_observed": false,
+    "scope": "Three selected slots only. Native reference is the frozen registered observation, not the original debugger snapshots. The CLI process exit and unprinted VM state are not compared."
+  }
+}

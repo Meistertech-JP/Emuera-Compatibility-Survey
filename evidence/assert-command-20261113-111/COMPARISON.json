@@ -1,0 +1,110 @@
+{
+  "case_id": "ASSERT01+ASSERT02",
+  "target": {
+    "kind": "command_or_syntax",
+    "name": "ASSERT"
+  },
+  "case_verdicts": {
+    "ASSERT01": "matched_scoped",
+    "ASSERT02": "different_scoped"
+  },
+  "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+  "fixtures": {
+    "ASSERT01": {
+      "file": "evidence/assert-command-20261113-111/variants/ASSERT01/ERB/ASSERT01.ERB",
+      "sha256": "22700590dc4bb4d7913fb96899bde3dc2cbb2daa2f301bf9dc8f23dbe9ab06fa"
+    },
+    "ASSERT02": {
+      "file": "evidence/assert-command-20261113-111/variants/ASSERT02/ERB/ASSERT02.ERB",
+      "sha256": "9c166f53b1dc89494303d7b792c8c48698f3e38aed09a628cdf96603b34b7e48"
+    }
+  },
+  "native_runs": {
+    "ASSERT01": [
+      {
+        "probe": "evidence/assert-command-20261113-111/native-cases/ASSERT01-2b8b6389/probe.json",
+        "probe_sha256": "15d47f7178634e683bdd1409c37a7e5050639143567d3f5a0f8031e7581c1160",
+        "console_log": "evidence/assert-command-20261113-111/native-cases/ASSERT01-2b8b6389/debug/console.log",
+        "console_log_sha256": "7173fb3e66a65e916dc8284c407fa31da66f3a8ab286df468f2f615cded25c12",
+        "console_text_cp932": "TRACE_BEFORE_ASSERT\r\nTRACE_AFTER_ASSERT\r\n",
+        "native_input": "@DEBUG only; sent to isolated desktop rich edit",
+        "process_exit_code_after_debug_dialog_handling": 0,
+        "fixture_hashes_unchanged": true,
+        "native_artifacts_unchanged": true
+      },
+      {
+        "probe": "evidence/assert-command-20261113-111/native-cases/ASSERT01-ab5d65e2/probe.json",
+        "probe_sha256": "248dc8759aa5bf81bc91cd621ac72778b45b023396c1206917cec86794452918",
+        "console_log": "evidence/assert-command-20261113-111/native-cases/ASSERT01-ab5d65e2/debug/console.log",
+        "console_log_sha256": "7173fb3e66a65e916dc8284c407fa31da66f3a8ab286df468f2f615cded25c12",
+        "console_text_cp932": "TRACE_BEFORE_ASSERT\r\nTRACE_AFTER_ASSERT\r\n",
+        "native_input": "@DEBUG only; sent to isolated desktop rich edit",
+        "process_exit_code_after_debug_dialog_handling": 0,
+        "fixture_hashes_unchanged": true,
+        "native_artifacts_unchanged": true
+      }
+    ],
+    "ASSERT02": [
+      {
+        "probe": "evidence/assert-command-20261113-111/native-cases/ASSERT02-956905b2/probe.json",
+        "probe_sha256": "1b41c22774fea539863b1ae3e6958cc4034862984924883e7eddbb98cd3db76f",
+        "console_log": "evidence/assert-command-20261113-111/native-cases/ASSERT02-956905b2/debug/console.log",
+        "console_log_sha256": "c9866f2649918ead9e3c842008de408c2bd45b678977ce1378a07eb7d7860ced",
+        "console_text_cp932": "TRACE_BEFORE_ASSERT\r\nASSERT02.ERBの3行目でエラーが発生しました:Emuera1824+v24\r\nASSERT 0\r\nエラー内容：ASSERT文の引数が0です\r\n現在の関数：@SYSTEM_TITLE（ASSERT02.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "native_input": "@DEBUG only; sent to isolated desktop rich edit",
+        "process_exit_code_after_debug_dialog_handling": 0,
+        "fixture_hashes_unchanged": true,
+        "native_artifacts_unchanged": true
+      },
+      {
+        "probe": "evidence/assert-command-20261113-111/native-cases/ASSERT02-ccfe5ddd/probe.json",
+        "probe_sha256": "1954bb65a34ff92d04b1a60c7c1de76dc9ffdaf65731f6d1197863b3769badc7",
+        "console_log": "evidence/assert-command-20261113-111/native-cases/ASSERT02-ccfe5ddd/debug/console.log",
+        "console_log_sha256": "c9866f2649918ead9e3c842008de408c2bd45b678977ce1378a07eb7d7860ced",
+        "console_text_cp932": "TRACE_BEFORE_ASSERT\r\nASSERT02.ERBの3行目でエラーが発生しました:Emuera1824+v24\r\nASSERT 0\r\nエラー内容：ASSERT文の引数が0です\r\n現在の関数：@SYSTEM_TITLE（ASSERT02.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+        "native_input": "@DEBUG only; sent to isolated desktop rich edit",
+        "process_exit_code_after_debug_dialog_handling": 0,
+        "fixture_hashes_unchanged": true,
+        "native_artifacts_unchanged": true
+      }
+    ]
+  },
+  "py_results": {
+    "ASSERT01": {
+      "result": "evidence/assert-command-20261113-111/assert01-py-debug.result.json",
+      "result_sha256": "4b978af37060ce320415ddd55837991fcd967fda45ecac77efcabc8a020fdd0b",
+      "stdout_file": "evidence/assert-command-20261113-111/assert01-py-debug.stdout.bin",
+      "stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "stderr_file": "evidence/assert-command-20261113-111/assert01-py-debug.stderr.bin",
+      "stderr_sha256": "7173fb3e66a65e916dc8284c407fa31da66f3a8ab286df468f2f615cded25c12",
+      "returncode": 0,
+      "stdout": "Now Loading...\r\n",
+      "stderr": "TRACE_BEFORE_ASSERT\r\nTRACE_AFTER_ASSERT\r\n",
+      "source_tree_imported": false
+    },
+    "ASSERT02": {
+      "result": "evidence/assert-command-20261113-111/assert02-py-debug.result.json",
+      "result_sha256": "efd540bf3245937383177b4045e5c43a39eded1823b879f427687ca864a335f5",
+      "stdout_file": "evidence/assert-command-20261113-111/assert02-py-debug.stdout.bin",
+      "stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "stderr_file": "evidence/assert-command-20261113-111/assert02-py-debug.stderr.bin",
+      "stderr_sha256": "e6f83d735e1e624131421aec1b9ccb2582ba6c51553d213a0de65ff77deb057b",
+      "returncode": 1,
+      "stdout": "Now Loading...\r\n",
+      "stderr": "TRACE_BEFORE_ASSERT\r\nERB/ASSERT02.ERB:3: E_ASSERT: ASSERT failed: 0\r\n  at @SYSTEM_TITLE ERB/ASSERT02.ERB:3\r\n",
+      "source_tree_imported": false
+    }
+  },
+  "normal_mode_attempts": "Unobserved: Native was launched without debug from the title surface and no command started; excluded from verdict. Py normal mode is also only noted as exploratory because no matched Native execution was observed.",
+  "source_hashes": {
+    "native-source": "d568a47e7a0465f8ef1345d6627186bf78c44d95baa15f5f6d9e4f8e81165cf6",
+    "native-argparser": "bbc250ea8e15dc21d1e8deda0816f4b5ba2791f38b1ff5393427e55b0c183465",
+    "native-scriptproc": "a8ca985524493e15e3beceb94487851947075b25241f00268efb3871a28a40bf",
+    "py-runtime": "cc98a538f63b75c4571dd4c6eaaee8a7060f5d067754bcba6908a1d9a507444d",
+    "py-cli": "6465208c85968cc63abfe1db06b2e7b1b12a69379ab43c5330f3b8d74dded0b5"
+  },
+  "product_code_changed": false,
+  "scope": "ASSERT 1 success path and ASSERT 0 stop path with debug explicitly enabled; diagnostic text differs at ASSERT 0."
+}

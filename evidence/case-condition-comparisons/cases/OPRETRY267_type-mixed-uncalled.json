@@ -1,0 +1,61 @@
+{
+  "case_id": "OPRETRY267_type-mixed-uncalled",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "source_receipt_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/cases/OPRETRY267_type-mixed-uncalled",
+        "value": {
+          "scope": "Inherited helper-path targets only; not execution of every listed syntax",
+          "observer_changes": [
+            {
+              "line": 13,
+              "before": "PRINTFORML REVIEW AFTER C={C} A={A} B={B} D0={ZZREVD:0} D1={ZZREVD:1} SLEN={STRLENU(LOCALS)}",
+              "after": "PRINTFORML REVIEW AFTER C={C} A={A} B={B} D0={ZZREVD:0} D1={ZZREVD:1} SLEN={STRLENSU(LOCALS)}",
+              "role": "adapted_AFTER_observer",
+              "semantic_trigger_changed": false
+            }
+          ],
+          "comparison": {
+            "native_status": "OBSERVED_DONE",
+            "public_status": "OBSERVED_DONE",
+            "native_first_fault_line": null,
+            "public_first_fault_line": null,
+            "public_error_code": null,
+            "native_markers": [
+              "REVIEW BEFORE type-mixed-uncalled",
+              "REVIEW AFTER C=701 A=0 B=0 D0=6 D1=99 SLEN=2",
+              "REVIEW DONE type-mixed-uncalled"
+            ],
+            "public_markers": [
+              "REVIEW BEFORE type-mixed-uncalled",
+              "REVIEW AFTER C=701 A=0 B=0 D0=6 D1=99 SLEN=2",
+              "REVIEW DONE type-mixed-uncalled"
+            ],
+            "reason": "Both Native runs and public have identical BEFORE/AFTER/DONE readbacks. Uncalled body has zero execution credit.",
+            "uncalled_body_execution_credit": false,
+            "after_fatal_state_inference": false
+          },
+          "observed_engines": {
+            "native-01": {
+              "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+              "status": "OBSERVED_DONE"
+            },
+            "native-02": {
+              "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+              "status": "OBSERVED_DONE"
+            },
+            "public-01": {
+              "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+              "status": "OBSERVED_DONE"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

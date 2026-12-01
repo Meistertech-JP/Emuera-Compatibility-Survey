@@ -1,0 +1,54 @@
+{
+  "case_id": "WAITTWAITSKIP01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "72c834a6d712319bda4c0beeeb69daa9a0d2275704dfbc8e71aff207e989cdd0",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/results/WAITTWAITSKIP01",
+        "value": {
+          "case": "WAITTWAITSKIP01",
+          "historical_verdict": "matched_scoped",
+          "native_scope": "Native log: BEFORE_WAIT_TWAIT_SKIP, AFTER_WAIT_TWAIT_SKIP, 42, AFTER_TRAILING_INPUT.",
+          "replays": {
+            "public-3.0.0": {
+              "transport": "Windows PTY",
+              "input_order": [
+                "wait for AFTER_WAIT_TWAIT_SKIP",
+                "42 at trailing INPUT"
+              ],
+              "exit_code": 0,
+              "raw_log_sha256": "67e757f3a582b98a198049bc7b71bb2a543c81acc37df02b25e6dedd79a25630"
+            },
+            "5ab5": {
+              "transport": "Windows PTY",
+              "input_order": [
+                "wait for AFTER_WAIT_TWAIT_SKIP",
+                "42 at trailing INPUT"
+              ],
+              "exit_code": 0,
+              "raw_log_sha256": "67e757f3a582b98a198049bc7b71bb2a543c81acc37df02b25e6dedd79a25630"
+            }
+          },
+          "comparison": "Both fresh engine logs match Native SHA 67e757f3a582b98a198049bc7b71bb2a543c81acc37df02b25e6dedd79a25630 byte for byte.",
+          "timing_limit": "Tape is 42 LF; no timestamp for key entry."
+        }
+      },
+      {
+        "source_pointer": "/readback/WAITTWAITSKIP01",
+        "value": {
+          "scope": "Tape is 42 LF; no timestamp for key entry.",
+          "actual_output_markers": [
+            "Native log: BEFORE_WAIT_TWAIT_SKIP, AFTER_WAIT_TWAIT_SKIP, 42, AFTER_TRAILING_INPUT.",
+            "Both fresh engine logs match Native SHA 67e757f3a582b98a198049bc7b71bb2a543c81acc37df02b25e6dedd79a25630 byte for byte."
+          ]
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

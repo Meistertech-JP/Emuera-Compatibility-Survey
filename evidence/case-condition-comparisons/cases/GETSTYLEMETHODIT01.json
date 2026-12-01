@@ -1,0 +1,124 @@
+{
+  "case_id": "GETSTYLEMETHODIT01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "fixture_index": "evidence/misc-exact-archived-observations/index.json",
+    "inputs": [
+      {
+        "path": "evidence/misc-exact-archived-observations/GETSTYLEMETHODIT01/ERB/GETSTYLEMETHODIT01.ERB",
+        "sha256": "aedc2408694cea372bc3ae6e3accd10384c45b773331c5fe074b7b0fdf3a6bd9",
+        "size": 472,
+        "role": "historical_fixture",
+        "destination": "ERB/GETSTYLEMETHODIT01.ERB"
+      }
+    ],
+    "archived_outputs": {
+      "Emuera": [
+        {
+          "path": "evidence/misc-exact-archived-observations/GETSTYLEMETHODIT01/native-01.log",
+          "sha256": "2be70d6c07d1ce125ceeff5bc491dab59221ca5d2966bb873603204811713426",
+          "size": 68,
+          "role": "historical_native_debug_log"
+        },
+        {
+          "path": "evidence/misc-exact-archived-observations/GETSTYLEMETHODIT01/native-02.log",
+          "sha256": "2be70d6c07d1ce125ceeff5bc491dab59221ca5d2966bb873603204811713426",
+          "size": 68,
+          "role": "historical_native_debug_log"
+        }
+      ],
+      "PyEmuera": [
+        {
+          "path": "evidence/misc-exact-archived-observations/GETSTYLEMETHODIT01/py-py.stdout.bin",
+          "sha256": "5eb00890aeab4ce18742d8a6d51fcb6a89d25a3a9b7f4cb77b1632f9ef6ea98e",
+          "size": 113,
+          "role": "historical_cli_output"
+        }
+      ]
+    },
+    "runs": {
+      "public": {
+        "started_utc": "2026-11-28T21:00:01.813609+00:00",
+        "finished_utc": "2026-11-28T21:00:02.308049+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5eb00890aeab4ce18742d8a6d51fcb6a89d25a3a9b7f4cb77b1632f9ef6ea98e.bin",
+            "sha256": "5eb00890aeab4ce18742d8a6d51fcb6a89d25a3a9b7f4cb77b1632f9ef6ea98e",
+            "size": 113
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/44d7dbed417cf87a31507e6e951700e23f0daad427aceb770c89ac9adce62ac5.bin",
+            "sha256": "44d7dbed417cf87a31507e6e951700e23f0daad427aceb770c89ac9adce62ac5",
+            "size": 106
+          }
+        }
+      },
+      "candidate": {
+        "started_utc": "2026-11-28T21:00:02.308049+00:00",
+        "finished_utc": "2026-11-28T21:00:02.830518+00:00",
+        "exit_code": 0,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/5eb00890aeab4ce18742d8a6d51fcb6a89d25a3a9b7f4cb77b1632f9ef6ea98e.bin",
+            "sha256": "5eb00890aeab4ce18742d8a6d51fcb6a89d25a3a9b7f4cb77b1632f9ef6ea98e",
+            "size": 113
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/44d7dbed417cf87a31507e6e951700e23f0daad427aceb770c89ac9adce62ac5.bin",
+            "sha256": "44d7dbed417cf87a31507e6e951700e23f0daad427aceb770c89ac9adce62ac5",
+            "size": 106
+          }
+        }
+      }
+    },
+    "flags": [],
+    "options": [
+      "."
+    ],
+    "stdin_hex": "",
+    "original_cli_options_recorded": false,
+    "comparison": {
+      "public": {
+        "selected": [
+          "Now Loading...",
+          "GETSTYLE_R0=2",
+          "GETSTYLE_R1=825100",
+          "GETSTYLE_RS=[GETSTYLE_SENTINEL]",
+          "DONE_GETSTYLE_METHOD_ITALIC"
+        ],
+        "native": [
+          "GETSTYLE_R0=2",
+          "GETSTYLE_R1=825100",
+          "GETSTYLE_RS=[GETSTYLE_SENTINEL]"
+        ],
+        "recorded_channel": "stdout.bin",
+        "scope": "Native was run twice on fresh isolated desktops. Both debug logs report GETSTYLE_R0=2, GETSTYLE_R1=825100, GETSTYLE_RS=[GETSTYLE_SENTINEL]. Public pyz exits 0 and prints the same values and DONE_GETSTYLE_METHOD_ITALIC.",
+        "limitations": "Only the method-form italic bit 2 state, RESULT:1/RESULTS sentinels, and continuation are covered; no pixel equivalence or exhaustive style/font compatibility claim."
+      },
+      "candidate": {
+        "selected": [
+          "Now Loading...",
+          "GETSTYLE_R0=2",
+          "GETSTYLE_R1=825100",
+          "GETSTYLE_RS=[GETSTYLE_SENTINEL]",
+          "DONE_GETSTYLE_METHOD_ITALIC"
+        ],
+        "native": [
+          "GETSTYLE_R0=2",
+          "GETSTYLE_R1=825100",
+          "GETSTYLE_RS=[GETSTYLE_SENTINEL]"
+        ],
+        "recorded_channel": "stdout.bin",
+        "scope": "Native was run twice on fresh isolated desktops. Both debug logs report GETSTYLE_R0=2, GETSTYLE_R1=825100, GETSTYLE_RS=[GETSTYLE_SENTINEL]. Public pyz exits 0 and prints the same values and DONE_GETSTYLE_METHOD_ITALIC.",
+        "limitations": "Only the method-form italic bit 2 state, RESULT:1/RESULTS sentinels, and continuation are covered; no pixel equivalence or exhaustive style/font compatibility claim."
+      }
+    }
+  }
+}

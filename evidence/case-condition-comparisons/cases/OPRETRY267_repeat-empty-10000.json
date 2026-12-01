@@ -1,0 +1,63 @@
+{
+  "case_id": "OPRETRY267_repeat-empty-10000",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "source_receipt_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/cases/OPRETRY267_repeat-empty-10000",
+        "value": {
+          "scope": "Inherited helper-path targets only; not execution of every listed syntax",
+          "observer_changes": [
+            {
+              "line": 17,
+              "before": "PRINTFORML REVIEW AFTER C={C} A={A} B={B} D0={ZZREVD:0} D1={ZZREVD:1} SLEN={STRLENU(LOCALS)}",
+              "after": "PRINTFORML REVIEW AFTER C={C} A={A} B={B} D0={ZZREVD:0} D1={ZZREVD:1} SLEN={STRLENSU(LOCALS)}",
+              "role": "adapted_AFTER_observer",
+              "semantic_trigger_changed": false
+            }
+          ],
+          "comparison": {
+            "native_status": "OBSERVED_TARGET_ERROR",
+            "public_status": "OBSERVED_DONE",
+            "native_first_fault_line": 16,
+            "public_first_fault_line": null,
+            "public_error_code": null,
+            "native_markers": [
+              "REVIEW BEFORE repeat-empty-10000",
+              "EVENT STRLEFT A=1 B=1",
+              "EVENT RIGHT A=2 B=12"
+            ],
+            "public_markers": [
+              "REVIEW BEFORE repeat-empty-10000",
+              "EVENT STRLEFT A=1 B=1",
+              "EVENT RIGHT A=2 B=12",
+              "REVIEW AFTER C=701 A=2 B=12 D0=6 D1=99 SLEN=0",
+              "REVIEW DONE repeat-empty-10000"
+            ],
+            "reason": "Actual guard/reach/event/readback differs; see raw source line, public code and marker sequence. No post-fatal values inferred.",
+            "uncalled_body_execution_credit": false,
+            "after_fatal_state_inference": false
+          },
+          "observed_engines": {
+            "native-01": {
+              "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+              "status": "OBSERVED_TARGET_ERROR"
+            },
+            "native-02": {
+              "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+              "status": "OBSERVED_TARGET_ERROR"
+            },
+            "public-01": {
+              "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+              "status": "OBSERVED_DONE"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

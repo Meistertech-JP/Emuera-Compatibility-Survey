@@ -1,0 +1,2041 @@
+{
+  "basis_sha256": "c35c8285ac1cf891ac13afbf6ce5322c592a4cc7ea3249ff13074438d04d4e5e",
+  "candidate_sha256": "3db83247711c749795022a324c2d2237a882604450758be67b4cffd7f7c1b10b",
+  "cases": {
+    "PRINTVW_POSTWAIT01": {
+      "family": "print_wait",
+      "historical_verdict": "unverified",
+      "files": [
+        {
+          "path": "evidence/printvw-empty-enter-followup/py/ERB/PRINTVW02.ERB",
+          "sha256": "65a9eee1300ad15dabc5688a9fafdd995f631463ccab1615ee770b0fc42dcee4",
+          "bytes": 93,
+          "label": "historical fixture"
+        },
+        {
+          "path": "evidence/printvw-empty-enter-followup/py/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "historical config"
+        },
+        {
+          "path": "evidence/printvw-empty-enter-followup/crops/before-first.png",
+          "sha256": "136b8552debf777d30da0cd253122c8e770a3b2ecb7563ae3384bbbdbb9d37ba",
+          "bytes": 685,
+          "label": "historical Native output crop"
+        },
+        {
+          "path": "evidence/printvw-empty-enter-followup/crops/after-enter.png",
+          "sha256": "32f90a9e3aaf36c31d164e3cc87f3c9ef0fbc6f1618c855180579aa4bc0a7e05",
+          "bytes": 833,
+          "label": "historical Native output crop"
+        },
+        {
+          "path": "evidence/printvw-empty-enter-followup/py/stdout.txt",
+          "sha256": "c087c48a9e6070ac3ca208d8cb5f3166abfb36fab13a1fe9743908f2d915fc72",
+          "bytes": 53,
+          "label": "Both CLI versions · Enter · stdout"
+        },
+        {
+          "path": "evidence/printvw-empty-enter-followup/py/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "label": "Both CLI versions · Enter · stderr"
+        },
+        {
+          "path": "evidence/original-run-conditions/printvw-eof-stdout.bin",
+          "sha256": "840ddc40bf2e77c95c878a320718f5cc1e50805c831cb0a0cd690ae5568b504b",
+          "bytes": 38,
+          "label": "Both CLI versions · EOF · stdout"
+        },
+        {
+          "path": "evidence/original-run-conditions/printvw-eof-stderr.bin",
+          "sha256": "08608f6930a79331affc6602e9837bb4ca51d306cf4371b706bddc4142372201",
+          "bytes": 141,
+          "label": "Both CLI versions · EOF · stderr"
+        }
+      ],
+      "observation": {
+        "scope": "New runs of the two CLI engines. Native Enter observation uses the archived before/after crops. EOF is a separate CLI-only control.",
+        "historical_case_id": "PRINTVW_POSTWAIT01",
+        "origin_marker_before_enter": [
+          "BEFORE_PRINTVW",
+          "17"
+        ],
+        "origin_marker_after_enter": [
+          "BEFORE_PRINTVW",
+          "17",
+          "AFTER_PRINTVW"
+        ],
+        "original_verdict": "unverified",
+        "engine_sha256": {
+          "release": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "candidate": "3db83247711c749795022a324c2d2237a882604450758be67b4cffd7f7c1b10b"
+        },
+        "inputs": {
+          "ERB/PRINTVW02.ERB": "65a9eee1300ad15dabc5688a9fafdd995f631463ccab1615ee770b0fc42dcee4",
+          "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "runs": {
+          "release": {
+            "enter": {
+              "exit": 0,
+              "tape_hex": "0a",
+              "markers": [
+                "BEFORE_PRINTVW",
+                "17",
+                "AFTER_PRINTVW"
+              ],
+              "stdout_sha256": "c087c48a9e6070ac3ca208d8cb5f3166abfb36fab13a1fe9743908f2d915fc72",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "eof": {
+              "exit": 1,
+              "tape_hex": "",
+              "markers": [
+                "BEFORE_PRINTVW",
+                "17"
+              ],
+              "stdout_sha256": "840ddc40bf2e77c95c878a320718f5cc1e50805c831cb0a0cd690ae5568b504b",
+              "stderr_sha256": "08608f6930a79331affc6602e9837bb4ca51d306cf4371b706bddc4142372201"
+            }
+          },
+          "candidate": {
+            "enter": {
+              "exit": 0,
+              "tape_hex": "0a",
+              "markers": [
+                "BEFORE_PRINTVW",
+                "17",
+                "AFTER_PRINTVW"
+              ],
+              "stdout_sha256": "c087c48a9e6070ac3ca208d8cb5f3166abfb36fab13a1fe9743908f2d915fc72",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "eof": {
+              "exit": 1,
+              "tape_hex": "",
+              "markers": [
+                "BEFORE_PRINTVW",
+                "17"
+              ],
+              "stdout_sha256": "840ddc40bf2e77c95c878a320718f5cc1e50805c831cb0a0cd690ae5568b504b",
+              "stderr_sha256": "08608f6930a79331affc6602e9837bb4ca51d306cf4371b706bddc4142372201"
+            }
+          }
+        }
+      },
+      "preview": "空Enter後に、本家の保存画面と公開・現行CLIの出力で AFTER_PRINTVW を確認。EOFのCLIでは待機後の行に到達しない。\nAfter empty Enter, the Native capture and both CLI outputs show AFTER_PRINTVW. With EOF, the CLI does not reach the line after the wait."
+    },
+    "VARSAVE207_SAVEVAR_STOP": {
+      "family": "unsupported_variable_io",
+      "historical_verdict": "matched_scoped",
+      "files": [
+        {
+          "path": "evidence/varsave207-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/varsave207-original-historical/inputs/bbd9ac02d38e420ed524d6090f8db44163e9a1da8f466423cb829cfde031fc1d/VARS207.ERH",
+          "sha256": "bbd9ac02d38e420ed524d6090f8db44163e9a1da8f466423cb829cfde031fc1d",
+          "bytes": 141,
+          "label": "ERB/VARS207.ERH"
+        },
+        {
+          "path": "evidence/varsave207-original-historical/inputs/18e24f5a17276277cd45ea3e7ee48524d4e0a259b6431fd1d73fd5ff281404c9/SEARCHBOUND01.ERB",
+          "sha256": "18e24f5a17276277cd45ea3e7ee48524d4e0a259b6431fd1d73fd5ff281404c9",
+          "bytes": 1396,
+          "label": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/varsave207-original-historical/VARSAVE207_SAVEVAR_STOP/native.log",
+          "sha256": "4a1122f77baa6aa50123708b56b97b377bd05913c56e078d396b9a7af5c97bcc",
+          "bytes": 562,
+          "label": "Native output log"
+        },
+        {
+          "path": "evidence/varsave207-original-historical/VARSAVE207_SAVEVAR_STOP/stdout.bin",
+          "sha256": "a025850724608eeacc8d21e86177ba4bdcda5e200611f77a15c27acc7956e4c3",
+          "bytes": 87,
+          "label": "Public and current CLI · stdout"
+        },
+        {
+          "path": "evidence/varsave207-original-historical/VARSAVE207_SAVEVAR_STOP/stderr.bin",
+          "sha256": "9bf93dc39f3354c09a7d1f1217fde9699ae45af143915ff36428bf1af1d5ca27",
+          "bytes": 287,
+          "label": "Public and current CLI · stderr"
+        },
+        {
+          "path": "evidence/varsave207-original-historical/VARSAVE207_SAVEVAR_STOP/pyemuera-emuera.log",
+          "sha256": "c3fb46a4afde45716e2b07e06464f852eaaf8caf256c5799b93e99dcf1d26d6a",
+          "bytes": 60,
+          "label": "Public and current CLI · history"
+        }
+      ],
+      "observation": {
+        "stop_line": 15,
+        "exit": 1,
+        "initial_marker": "BEFORE_SAVE",
+        "started_utc": "2026-11-28T12:21:47.024526+00:00",
+        "finished_utc": "2026-11-28T12:21:48.453747+00:00",
+        "native_source": {
+          "archive_sha256": "fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
+          "member": "Emuera1824+v24/src1824+v24/src1824/Emuera/GameProc/Function/Instraction.Child.cs",
+          "sha256": "c5f2284eb16409e4b6319b14eb009ceaa6520367e9f5aa5cba533828a732fce4",
+          "throw_lines": [
+            1444,
+            1462
+          ]
+        }
+      },
+      "preview": "BEFORE_SAVE\n本家と現行CLIは15行目で停止。v24の当該命令本体は冒頭で未実装例外を返す。\nNative and current CLI stop at line 15. The v24 instruction body throws the unsupported-feature exception before file I/O."
+    },
+    "VARSAVE207_LOADVAR_STOP": {
+      "family": "unsupported_variable_io",
+      "historical_verdict": "matched_scoped",
+      "files": [
+        {
+          "path": "evidence/varsave207-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "emuera.config"
+        },
+        {
+          "path": "evidence/varsave207-original-historical/inputs/bbd9ac02d38e420ed524d6090f8db44163e9a1da8f466423cb829cfde031fc1d/VARS207.ERH",
+          "sha256": "bbd9ac02d38e420ed524d6090f8db44163e9a1da8f466423cb829cfde031fc1d",
+          "bytes": 141,
+          "label": "ERB/VARS207.ERH"
+        },
+        {
+          "path": "evidence/varsave207-original-historical/inputs/c00b142d1881be40d04eea1325ccf70c75f1da15cf049096b96782c71fe6de54/SEARCHBOUND01.ERB",
+          "sha256": "c00b142d1881be40d04eea1325ccf70c75f1da15cf049096b96782c71fe6de54",
+          "bytes": 438,
+          "label": "ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/varsave207-original-historical/VARSAVE207_LOADVAR_STOP/native.log",
+          "sha256": "e22d6473401f5d6ea6721b211fae7b5a6c91af650ab93597d5a726b683b96be4",
+          "bytes": 450,
+          "label": "Native output log"
+        },
+        {
+          "path": "evidence/varsave207-original-historical/VARSAVE207_LOADVAR_STOP/stdout.bin",
+          "sha256": "fc5324959e40ee4c13857c65cc36052f53fcc8b9049c3cd1cb1d38c968dcad9c",
+          "bytes": 90,
+          "label": "Public and current CLI · stdout"
+        },
+        {
+          "path": "evidence/varsave207-original-historical/VARSAVE207_LOADVAR_STOP/stderr.bin",
+          "sha256": "976b677ca76e54ac4ced11c634ca6c157175dbb35016ea36d7c71ba9b4610633",
+          "bytes": 287,
+          "label": "Public and current CLI · stderr"
+        },
+        {
+          "path": "evidence/varsave207-original-historical/VARSAVE207_LOADVAR_STOP/pyemuera-emuera.log",
+          "sha256": "d3fbfbddc4dbae20b86607a3dee99d5c921be534246733ba24fd4d1082763dcb",
+          "bytes": 66,
+          "label": "Public and current CLI · history"
+        }
+      ],
+      "observation": {
+        "stop_line": 15,
+        "exit": 1,
+        "initial_marker": "BEFORE_MISSING",
+        "started_utc": "2026-11-28T12:21:48.461749+00:00",
+        "finished_utc": "2026-11-28T12:21:50.104033+00:00",
+        "native_source": {
+          "archive_sha256": "fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
+          "member": "Emuera1824+v24/src1824+v24/src1824/Emuera/GameProc/Function/Instraction.Child.cs",
+          "sha256": "c5f2284eb16409e4b6319b14eb009ceaa6520367e9f5aa5cba533828a732fce4",
+          "throw_lines": [
+            1444,
+            1462
+          ]
+        }
+      },
+      "preview": "BEFORE_MISSING\n本家と現行CLIは15行目で停止。v24の当該命令本体は冒頭で未実装例外を返す。\nNative and current CLI stop at line 15. The v24 instruction body throws the unsupported-feature exception before file I/O."
+    },
+    "SUMARRREVERSE": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/SUMARRREVERSE/input.ERB",
+          "sha256": "72718532e7fa85023e84ba3b1e51aaa357a4019fe54b3a6cd8d81e70ddcf3053",
+          "bytes": 140,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/SUMARRREVERSE/emuera.log",
+          "sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/SUMARRREVERSE/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/SUMARRREVERSE/pyemuera.stderr.bin",
+          "sha256": "30cb32693355a6484c3279178347a7944766d1f781357bf300d8dfb5025aa757",
+          "bytes": 107,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/30cb32693355a6484c3279178347a7944766d1f781357bf300d8dfb5025aa757.bin",
+          "sha256": "30cb32693355a6484c3279178347a7944766d1f781357bf300d8dfb5025aa757",
+          "bytes": 107,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/69e541e4ccbba8dfff55d4b7d4f03c0caea04c59c19eb82d9903d577976081cf.bin",
+          "sha256": "69e541e4ccbba8dfff55d4b7d4f03c0caea04c59c19eb82d9903d577976081cf",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/SUMARRREVERSE/emuera.log",
+          "sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/SUMARRREVERSE.ERB": "72718532e7fa85023e84ba3b1e51aaa357a4019fe54b3a6cd8d81e70ddcf3053"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/SUMARRREVERSE.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "a17b1d7c2d90b056af98073b77174846b29a0de92b462a8f9473d24bae76a685",
+        "original_public_receipt_sha256": "9593b0569853dfbb27d2c9d86b63952d7e9b3b13f35eb849cf998a87a3044817"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "MAXARREMPTY": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXARREMPTY/input.ERB",
+          "sha256": "0ad687c772d7529bb257d7f240ba4e66ce26f6d697b30ffefeca73ce1d8787d0",
+          "bytes": 140,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXARREMPTY/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXARREMPTY/pyemuera.stderr.bin",
+          "sha256": "c1b279fca17e2521c4522be4dca21334cf3bc07df4e4b5a248db3b48cddcda08",
+          "bytes": 96,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/c1b279fca17e2521c4522be4dca21334cf3bc07df4e4b5a248db3b48cddcda08.bin",
+          "sha256": "c1b279fca17e2521c4522be4dca21334cf3bc07df4e4b5a248db3b48cddcda08",
+          "bytes": 96,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f.bin",
+          "sha256": "5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/MAXARREMPTY.ERB": "0ad687c772d7529bb257d7f240ba4e66ce26f6d697b30ffefeca73ce1d8787d0"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/MAXARREMPTY.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "829e972e91b205b1d1a9323d7c18b9b4d29ab1bf9c6bab11122ea1a3f519cfeb",
+        "original_public_receipt_sha256": "2d123b27d47f3bc18683007acf25e9e516367dbcf2dd885222d47d84178b03fd"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "MAXARRREVERSE": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXARRREVERSE/input.ERB",
+          "sha256": "c2fec706454694ad41b2a1f163fec943356e350006f9a20f985f47236c876895",
+          "bytes": 140,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXARRREVERSE/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXARRREVERSE/pyemuera.stderr.bin",
+          "sha256": "0d67d533b1cf0afb090f3f1f9b2253a31f2ee300e3092f717e0ecaa58504eb3c",
+          "bytes": 107,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/0d67d533b1cf0afb090f3f1f9b2253a31f2ee300e3092f717e0ecaa58504eb3c.bin",
+          "sha256": "0d67d533b1cf0afb090f3f1f9b2253a31f2ee300e3092f717e0ecaa58504eb3c",
+          "bytes": 107,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f.bin",
+          "sha256": "76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/MAXARRREVERSE.ERB": "c2fec706454694ad41b2a1f163fec943356e350006f9a20f985f47236c876895"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/MAXARRREVERSE.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "a85843815fe206a037595ec20d693cc667720caa428901e0138a9d0b1d9df67d",
+        "original_public_receipt_sha256": "b2042ca4ecc7607c37340badb98469bb6aae146520de6f3c67f73b852e5e8115"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "MINARREMPTY": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINARREMPTY/input.ERB",
+          "sha256": "8bc5519fcbb5ef74a55a91c1e5b2b9c1899a2d580e86e9f3852185677902169e",
+          "bytes": 140,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINARREMPTY/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINARREMPTY/pyemuera.stderr.bin",
+          "sha256": "81aae4efb559a78c1d311cf651914549e537fae42da3c41dd55896ba09dc762a",
+          "bytes": 96,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/81aae4efb559a78c1d311cf651914549e537fae42da3c41dd55896ba09dc762a.bin",
+          "sha256": "81aae4efb559a78c1d311cf651914549e537fae42da3c41dd55896ba09dc762a",
+          "bytes": 96,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f.bin",
+          "sha256": "5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/MINARREMPTY.ERB": "8bc5519fcbb5ef74a55a91c1e5b2b9c1899a2d580e86e9f3852185677902169e"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/MINARREMPTY.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "105296a5d8e65b8461f2b0593f375cde997a437f60b79e6b697c3e6c9a17ff13",
+        "original_public_receipt_sha256": "2674304031dbb7aca9168df17a92652384f9adef45e5e11e8beeb97f61532c70"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "MINARRREVERSE": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINARRREVERSE/input.ERB",
+          "sha256": "01c86178743c6521e14b8a8386e2cf8442d185c30a33312e1954a7a6c968f75c",
+          "bytes": 140,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINARRREVERSE/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINARRREVERSE/pyemuera.stderr.bin",
+          "sha256": "460cf308d0cb6932cc2c39f093bd0ad67934e7aed4b07e1756903f8507911a19",
+          "bytes": 107,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/460cf308d0cb6932cc2c39f093bd0ad67934e7aed4b07e1756903f8507911a19.bin",
+          "sha256": "460cf308d0cb6932cc2c39f093bd0ad67934e7aed4b07e1756903f8507911a19",
+          "bytes": 107,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f.bin",
+          "sha256": "76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/MINARRREVERSE.ERB": "01c86178743c6521e14b8a8386e2cf8442d185c30a33312e1954a7a6c968f75c"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/MINARRREVERSE.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "7ff85a0971e9fd6c089757dc352031fdd0a86193dc1ad7926faf2eb184fcdbbd",
+        "original_public_receipt_sha256": "e1cca01387edfcbc93a017c33f20136e56630f5514fb9a7c0c7a7d4da33323db"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "SUMCARRREVERSE": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/SUMCARRREVERSE/input.ERB",
+          "sha256": "02d4000006d8f6ab5bda1b81f888ed751a9f51e8f6257412490f977ab2afe564",
+          "bytes": 201,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/SUMCARRREVERSE/emuera.log",
+          "sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/SUMCARRREVERSE/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/SUMCARRREVERSE/pyemuera.stderr.bin",
+          "sha256": "8b4e6f8c38759e96d90c827535b4f6ea515f3c6a42613ce2a062c4c0e620f6e5",
+          "bytes": 112,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/8b4e6f8c38759e96d90c827535b4f6ea515f3c6a42613ce2a062c4c0e620f6e5.bin",
+          "sha256": "8b4e6f8c38759e96d90c827535b4f6ea515f3c6a42613ce2a062c4c0e620f6e5",
+          "bytes": 112,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/69e541e4ccbba8dfff55d4b7d4f03c0caea04c59c19eb82d9903d577976081cf.bin",
+          "sha256": "69e541e4ccbba8dfff55d4b7d4f03c0caea04c59c19eb82d9903d577976081cf",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/SUMCARRREVERSE/emuera.log",
+          "sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/SUMCARRREVERSE.ERB": "02d4000006d8f6ab5bda1b81f888ed751a9f51e8f6257412490f977ab2afe564"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/SUMCARRREVERSE.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "d0806db0cbe0661d0fd92b8056f9a6a074216cb4fc264a43b47f1f2f6bcffd5f",
+        "original_public_receipt_sha256": "24956a5730e9a40b432dd99a99a8528c910e315c006cf20fac060e283996b243"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "MAXCARREMPTY": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXCARREMPTY/input.ERB",
+          "sha256": "ac9c24971e539cf09f68bdedca2a1af02ef117c44f6938abee885104c1563142",
+          "bytes": 201,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXCARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXCARREMPTY/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXCARREMPTY/pyemuera.stderr.bin",
+          "sha256": "aa20cf7880552b7c3623a6c6d44ca8323f83c5e29ecb99d5bbe3c6809a1d72f4",
+          "bytes": 100,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/aa20cf7880552b7c3623a6c6d44ca8323f83c5e29ecb99d5bbe3c6809a1d72f4.bin",
+          "sha256": "aa20cf7880552b7c3623a6c6d44ca8323f83c5e29ecb99d5bbe3c6809a1d72f4",
+          "bytes": 100,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f.bin",
+          "sha256": "5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXCARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/MAXCARREMPTY.ERB": "ac9c24971e539cf09f68bdedca2a1af02ef117c44f6938abee885104c1563142"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/MAXCARREMPTY.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "a5d4cca7fe919c451b80d25249b0d6dfa08f0fcb44caec0ece4da95ea79d243b",
+        "original_public_receipt_sha256": "a150ec628c630a16f611aeb80b610e1297c4d95dae3c2c4251aaee03ce228720"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "MAXCARRREVERSE": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXCARRREVERSE/input.ERB",
+          "sha256": "d564fbd949e464e7e268eacd39e491dd852be002b3805bbb7a733bb9b7f7a535",
+          "bytes": 201,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXCARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXCARRREVERSE/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXCARRREVERSE/pyemuera.stderr.bin",
+          "sha256": "6f763bec9d615dd74132374728f621e7488f84c60946fcbf37bba7b84bc85962",
+          "bytes": 112,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/6f763bec9d615dd74132374728f621e7488f84c60946fcbf37bba7b84bc85962.bin",
+          "sha256": "6f763bec9d615dd74132374728f621e7488f84c60946fcbf37bba7b84bc85962",
+          "bytes": 112,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f.bin",
+          "sha256": "76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MAXCARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/MAXCARRREVERSE.ERB": "d564fbd949e464e7e268eacd39e491dd852be002b3805bbb7a733bb9b7f7a535"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/MAXCARRREVERSE.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "d07b0c823469c4731498cb1736397405e7dd4e35c7cec1fd5828ea6f17ad53fa",
+        "original_public_receipt_sha256": "f85d5d1a6f91a7421c74a52e040474570bd0a11190ae93117e0bace3e6d5100a"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "MINCARREMPTY": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINCARREMPTY/input.ERB",
+          "sha256": "9eacea5b6ddc7e4f6f19e1a502e2ac08006cb67d9e36c52b07d99c40fa0b89e9",
+          "bytes": 201,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINCARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINCARREMPTY/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINCARREMPTY/pyemuera.stderr.bin",
+          "sha256": "242fafe06dcc454e7f0eb26e98c45cb9e32ab7401505b68e4ac7bbac6e808b00",
+          "bytes": 100,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/242fafe06dcc454e7f0eb26e98c45cb9e32ab7401505b68e4ac7bbac6e808b00.bin",
+          "sha256": "242fafe06dcc454e7f0eb26e98c45cb9e32ab7401505b68e4ac7bbac6e808b00",
+          "bytes": 100,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f.bin",
+          "sha256": "5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINCARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/MINCARREMPTY.ERB": "9eacea5b6ddc7e4f6f19e1a502e2ac08006cb67d9e36c52b07d99c40fa0b89e9"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/MINCARREMPTY.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "e294dc0496228ed27523a21d6c3feb3d771095271e8a55bbc8d5339fd32c2308",
+        "original_public_receipt_sha256": "db26497b2579eb482ec80b56b96b2607cadcdb39a89bba851244e9868fbf49f5"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "MINCARRREVERSE": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINCARRREVERSE/input.ERB",
+          "sha256": "68cec71ae96bd8cb3d27bcdb4f32bdee700884e0678e68e3cf12a680413226dd",
+          "bytes": 201,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINCARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINCARRREVERSE/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINCARRREVERSE/pyemuera.stderr.bin",
+          "sha256": "36595a0cd63c7d27654dfe7f9cd9ef90d943cca1c9ac55834c64f77fee9b84cf",
+          "bytes": 112,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/36595a0cd63c7d27654dfe7f9cd9ef90d943cca1c9ac55834c64f77fee9b84cf.bin",
+          "sha256": "36595a0cd63c7d27654dfe7f9cd9ef90d943cca1c9ac55834c64f77fee9b84cf",
+          "bytes": 112,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f.bin",
+          "sha256": "76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/MINCARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/MINCARRREVERSE.ERB": "68cec71ae96bd8cb3d27bcdb4f32bdee700884e0678e68e3cf12a680413226dd"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/MINCARRREVERSE.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "618e780a1e95450d63500f1309024f72ef72aeeff3b786ac750338584064e18f",
+        "original_public_receipt_sha256": "8db2fcb389c6062b2b398561107ba269d2e3363d9cca51f07d316f06c05003bd"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "CMDSUMARRREVERSE": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDSUMARRREVERSE/input.ERB",
+          "sha256": "7e5e5028812322784854ccf39ac00009ed241f89b82ae3ce8738035c714ef87f",
+          "bytes": 147,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDSUMARRREVERSE/emuera.log",
+          "sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDSUMARRREVERSE/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDSUMARRREVERSE/pyemuera.stderr.bin",
+          "sha256": "d6968f01b95aa289e719d498b27746bb81f897cdf99ac5785c92bf5c0dd7915b",
+          "bytes": 113,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/d6968f01b95aa289e719d498b27746bb81f897cdf99ac5785c92bf5c0dd7915b.bin",
+          "sha256": "d6968f01b95aa289e719d498b27746bb81f897cdf99ac5785c92bf5c0dd7915b",
+          "bytes": 113,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/69e541e4ccbba8dfff55d4b7d4f03c0caea04c59c19eb82d9903d577976081cf.bin",
+          "sha256": "69e541e4ccbba8dfff55d4b7d4f03c0caea04c59c19eb82d9903d577976081cf",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDSUMARRREVERSE/emuera.log",
+          "sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/CMDSUMARRREVERSE.ERB": "7e5e5028812322784854ccf39ac00009ed241f89b82ae3ce8738035c714ef87f"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/CMDSUMARRREVERSE.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "3de6789ce772c44a20f65d6fa5c555361681050fa5f47e25aa926976028b3c8e",
+        "original_public_receipt_sha256": "d798c93302bed464d130dff6e76180863d0a401e63aa0912db80432bf017fdae"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "CMDMAXARREMPTY": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXARREMPTY/input.ERB",
+          "sha256": "f64ddcf6c47c2fa1933df8a6cc4a6eab6ac94e8ce9b6d93c785ce32f971df035",
+          "bytes": 147,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXARREMPTY/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXARREMPTY/pyemuera.stderr.bin",
+          "sha256": "cba1f40f279bb871be7419bf92c1a622f82e578de367c53758f2c941a1f5896c",
+          "bytes": 102,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/cba1f40f279bb871be7419bf92c1a622f82e578de367c53758f2c941a1f5896c.bin",
+          "sha256": "cba1f40f279bb871be7419bf92c1a622f82e578de367c53758f2c941a1f5896c",
+          "bytes": 102,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f.bin",
+          "sha256": "5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/CMDMAXARREMPTY.ERB": "f64ddcf6c47c2fa1933df8a6cc4a6eab6ac94e8ce9b6d93c785ce32f971df035"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/CMDMAXARREMPTY.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "f3f172dbb6e1535732eb3718a54279cc7b31e4a77f014af15b4d374a685b7b3c",
+        "original_public_receipt_sha256": "bb7c3e545de3f84b7e07b84a51e7b9b752fc6630d62834b436a9f8b8d96f8439"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "CMDMAXARRREVERSE": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXARRREVERSE/input.ERB",
+          "sha256": "1d90df035ade50211c0cc65d884cc52ca9dad3dbf7245fab80978e22d5027fc0",
+          "bytes": 147,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXARRREVERSE/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXARRREVERSE/pyemuera.stderr.bin",
+          "sha256": "c84dd63b8ee8974f3846b3b75a3854ec7bd5f7717d91984a1ce88e42ec540cc9",
+          "bytes": 113,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/c84dd63b8ee8974f3846b3b75a3854ec7bd5f7717d91984a1ce88e42ec540cc9.bin",
+          "sha256": "c84dd63b8ee8974f3846b3b75a3854ec7bd5f7717d91984a1ce88e42ec540cc9",
+          "bytes": 113,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f.bin",
+          "sha256": "76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/CMDMAXARRREVERSE.ERB": "1d90df035ade50211c0cc65d884cc52ca9dad3dbf7245fab80978e22d5027fc0"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/CMDMAXARRREVERSE.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "be8bf8e710212ce867bb1878f26d8fe3f9d931b5ddfe975f60c40491b81204aa",
+        "original_public_receipt_sha256": "1afed28a77ab458d180993f65c67289e6ee5bd653896c20515469861d82dede4"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "CMDMINARREMPTY": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINARREMPTY/input.ERB",
+          "sha256": "0c03fd12c7fcfdd525435399a3e7b2da2b9b4b44f249b612e06737c5b68d5d53",
+          "bytes": 147,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINARREMPTY/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINARREMPTY/pyemuera.stderr.bin",
+          "sha256": "9bb6e5ad6dc7ce382c52a4a17005268286bceb3edf1de354f286943d2eb2b208",
+          "bytes": 102,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/9bb6e5ad6dc7ce382c52a4a17005268286bceb3edf1de354f286943d2eb2b208.bin",
+          "sha256": "9bb6e5ad6dc7ce382c52a4a17005268286bceb3edf1de354f286943d2eb2b208",
+          "bytes": 102,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f.bin",
+          "sha256": "5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/CMDMINARREMPTY.ERB": "0c03fd12c7fcfdd525435399a3e7b2da2b9b4b44f249b612e06737c5b68d5d53"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/CMDMINARREMPTY.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "a3c84ae3d90b7536a342188f40edaf10e0c280e488738dcd30c993b873b87dcc",
+        "original_public_receipt_sha256": "25af16c284c580d4b195a99e8394ddfe98832b09ea6623ab47c12db8b0de0dc7"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "CMDMINARRREVERSE": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINARRREVERSE/input.ERB",
+          "sha256": "0b76d286d364858be23b7325392761e08d80591755140b3d78b2d2b17a017017",
+          "bytes": 147,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINARRREVERSE/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINARRREVERSE/pyemuera.stderr.bin",
+          "sha256": "0d37593232921e7ebfdf4055f0f069c4cc8a595641c9c00e5115b415278f6b5d",
+          "bytes": 113,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/0d37593232921e7ebfdf4055f0f069c4cc8a595641c9c00e5115b415278f6b5d.bin",
+          "sha256": "0d37593232921e7ebfdf4055f0f069c4cc8a595641c9c00e5115b415278f6b5d",
+          "bytes": 113,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f.bin",
+          "sha256": "76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/CMDMINARRREVERSE.ERB": "0b76d286d364858be23b7325392761e08d80591755140b3d78b2d2b17a017017"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/CMDMINARRREVERSE.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "2d6b2f14c6bb052078b4400ccc6e484911d1db9d3ab2941e68739dccc1249ef1",
+        "original_public_receipt_sha256": "bae7869e0319f93846f488335afcc14486c782e5b89f75f613887f755b74c922"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "CMDSUMCARRREVERSE": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDSUMCARRREVERSE/input.ERB",
+          "sha256": "fd09685df26d0db2cec7d1058bd9202e6ddc26a8f32c286d797325e765edccec",
+          "bytes": 208,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDSUMCARRREVERSE/emuera.log",
+          "sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDSUMCARRREVERSE/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDSUMCARRREVERSE/pyemuera.stderr.bin",
+          "sha256": "d566b3bbc83bf026d763acc6c55843d83ef40197496f17da74afb74d200270fc",
+          "bytes": 118,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/d566b3bbc83bf026d763acc6c55843d83ef40197496f17da74afb74d200270fc.bin",
+          "sha256": "d566b3bbc83bf026d763acc6c55843d83ef40197496f17da74afb74d200270fc",
+          "bytes": 118,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/69e541e4ccbba8dfff55d4b7d4f03c0caea04c59c19eb82d9903d577976081cf.bin",
+          "sha256": "69e541e4ccbba8dfff55d4b7d4f03c0caea04c59c19eb82d9903d577976081cf",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDSUMCARRREVERSE/emuera.log",
+          "sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/CMDSUMCARRREVERSE.ERB": "fd09685df26d0db2cec7d1058bd9202e6ddc26a8f32c286d797325e765edccec"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/CMDSUMCARRREVERSE.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "6399607c86e95c4aea97f9d9b74b7f3177bc34670b17634c991cd7df179f6f61",
+        "original_public_receipt_sha256": "98cc5b81357921795c36b410bd68e039eff0c686791e90309ee948d77969a66d"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "CMDMAXCARREMPTY": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXCARREMPTY/input.ERB",
+          "sha256": "a3b8e4e366ef0c62360a6aa88f71c171992fff5aa839dd9fca6bf273375a3971",
+          "bytes": 208,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXCARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXCARREMPTY/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXCARREMPTY/pyemuera.stderr.bin",
+          "sha256": "a5c12f3b590c4e395974326ba9d871b34b7b105681284681c1489900851da414",
+          "bytes": 106,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/a5c12f3b590c4e395974326ba9d871b34b7b105681284681c1489900851da414.bin",
+          "sha256": "a5c12f3b590c4e395974326ba9d871b34b7b105681284681c1489900851da414",
+          "bytes": 106,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f.bin",
+          "sha256": "5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXCARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/CMDMAXCARREMPTY.ERB": "a3b8e4e366ef0c62360a6aa88f71c171992fff5aa839dd9fca6bf273375a3971"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/CMDMAXCARREMPTY.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "3cb70c45f85e9069f909921deb6c7574ccb613413ff9cb4a09a813e14ccdeed5",
+        "original_public_receipt_sha256": "e7f1ca6a487e0885afd61ba8c5e8c04fc82092eb82031060b39350cd490c8d7e"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "CMDMAXCARRREVERSE": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXCARRREVERSE/input.ERB",
+          "sha256": "9f3fc8b90d437777eb6ee8b568a79c8ed57b4a6cf8046372469600aee9c1decd",
+          "bytes": 208,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXCARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXCARRREVERSE/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXCARRREVERSE/pyemuera.stderr.bin",
+          "sha256": "2f2ac113267508d7fda708933edd70f3b729a194616f08cdca407fb49fbde5dd",
+          "bytes": 118,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/2f2ac113267508d7fda708933edd70f3b729a194616f08cdca407fb49fbde5dd.bin",
+          "sha256": "2f2ac113267508d7fda708933edd70f3b729a194616f08cdca407fb49fbde5dd",
+          "bytes": 118,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f.bin",
+          "sha256": "76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMAXCARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/CMDMAXCARRREVERSE.ERB": "9f3fc8b90d437777eb6ee8b568a79c8ed57b4a6cf8046372469600aee9c1decd"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/CMDMAXCARRREVERSE.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "ea0c0067e6d07ba36420068b92411b640caa914ba64f9eb51622f819f21f2ebd",
+        "original_public_receipt_sha256": "8fe8dcebc5206d5ec90b616e1cd7e869ff756a530c49c60ad209a8213dfbd73e"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "CMDMINCARREMPTY": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINCARREMPTY/input.ERB",
+          "sha256": "d877c5d1d88d1fd4a79522b35f625d6e289e29e5a201ad8ba8220c5b82d6105f",
+          "bytes": 208,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINCARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINCARREMPTY/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINCARREMPTY/pyemuera.stderr.bin",
+          "sha256": "6180fd778fc2815e229b309c4688a3f3a5e428e6d44140aa0340b66f9d1445a5",
+          "bytes": 106,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/6180fd778fc2815e229b309c4688a3f3a5e428e6d44140aa0340b66f9d1445a5.bin",
+          "sha256": "6180fd778fc2815e229b309c4688a3f3a5e428e6d44140aa0340b66f9d1445a5",
+          "bytes": 106,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f.bin",
+          "sha256": "5fa06732a5f5a3ae98eb9b1919d3313696977ef20adfa2904d693e08c4a1ef4f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINCARREMPTY/emuera.log",
+          "sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/CMDMINCARREMPTY.ERB": "d877c5d1d88d1fd4a79522b35f625d6e289e29e5a201ad8ba8220c5b82d6105f"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/CMDMINCARREMPTY.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "5914fc3c90faf2c99009e59aa6319f8aabed9d8efe40e89b6efbc1217f8f7ae3",
+        "original_public_receipt_sha256": "591ddc6d8a709188360b52adbb1f98bc5951de849b55571888e86143a5646d4a"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    },
+    "CMDMINCARRREVERSE": {
+      "family": "array_original_host_conditions",
+      "historical_verdict": "different_scoped",
+      "files": [
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINCARRREVERSE/input.ERB",
+          "sha256": "e0334fc9e67fa2930ec1ac5e2c9fc90cd6c97f82722ac76e0f33a51664b8de6b",
+          "bytes": 208,
+          "label": "ERB"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINCARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Emuera1824+v24 OUTPUTLOG"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINCARRREVERSE/pyemuera.stdout.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "PyEmuera 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINCARRREVERSE/pyemuera.stderr.bin",
+          "sha256": "c633efbcf97911ff3fc223686cdd78a57a4dec5d8d3822d4ab82020647325f35",
+          "bytes": 118,
+          "label": "PyEmuera 3.0.0 stderr"
+        },
+        {
+          "path": "harness/fixtures/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "bytes": 2164,
+          "label": "Emuera1824+v24 config"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+          "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+          "bytes": 24,
+          "label": "Replayed 3.0.0 stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/c633efbcf97911ff3fc223686cdd78a57a4dec5d8d3822d4ab82020647325f35.bin",
+          "sha256": "c633efbcf97911ff3fc223686cdd78a57a4dec5d8d3822d4ab82020647325f35",
+          "bytes": 118,
+          "label": "Replayed 3.0.0 stderr"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f.bin",
+          "sha256": "76e7d1e290fd1590c55f327457826eb5510c14c13d965e1749239bd56a6c334f",
+          "bytes": 116,
+          "label": "Current CLI stdout"
+        },
+        {
+          "path": "evidence/array-range-current-20/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "bytes": 110,
+          "label": "Current CLI stderr"
+        },
+        {
+          "path": "evidence/priority-182-readback-20261120/array-readback-recovery-20261124/cases/CMDMINCARRREVERSE/emuera.log",
+          "sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+          "bytes": 68,
+          "label": "Current CLI OUTPUTLOG"
+        }
+      ],
+      "observation": {
+        "fixture": {
+          "ERB/CMDMINCARRREVERSE.ERB": "e0334fc9e67fa2930ec1ac5e2c9fc90cd6c97f82722ac76e0f33a51664b8de6b"
+        },
+        "native_binary_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "original_public_binary_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "original_public_cli_flags": [
+          "--layout",
+          "raw",
+          "--encoding",
+          "auto"
+        ],
+        "original_public_archive_member_inventory": [
+          "ERB",
+          "ERB/CMDMINCARRREVERSE.ERB",
+          "csv"
+        ],
+        "original_public_exit_code": 1,
+        "native_probe_sha256": "4625a4cef0b01ac3b0e7ba10908df38bed3234f448b67c21787f5d085b04e8d5",
+        "original_public_receipt_sha256": "564dc5c14f07b0f833db622f67b6602a7bd8263268055d37b7ce2c7990f4a224"
+      },
+      "preview": "当時の実行記録で本家の設定SHAを確認。保存された公開3.0.0の実行フォルダーには設定ファイルがない。明示設定を用いた後続再生では公開版の保存stdout／stderrとバイト一致。\nThe Native run receipt records its configuration hash. The archived public 3.0.0 run directory contains no configuration file. The later explicit-config replay reproduced the archived public stdout and stderr byte for byte."
+    }
+  }
+}

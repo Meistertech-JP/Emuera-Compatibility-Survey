@@ -1,0 +1,118 @@
+{
+  "case_id": "HTMLPRINT224_lf",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "ERB/SEARCHBOUND01.ERB": {
+        "path": "evidence/htmlprint-inactive-originals-20261113/HTMLPRINT224_lf/SEARCHBOUND01.ERB",
+        "sha256": "67b2f058cf3373db0372547f03596bac965d8bc8b054cd095077bb605fc2dd18",
+        "role": "original_fixture",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/html-print-text-20261113-224/lf/native-01/ERB/SEARCHBOUND01.ERB"
+      },
+      "emuera.config": {
+        "path": "evidence/htmlprint-inactive-originals-20261113/HTMLPRINT224_lf/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "original_settings",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/html-print-text-20261113-224/lf/native-01/emuera.config"
+      }
+    },
+    "archived_outputs": {
+      "native": {
+        "path": "evidence/htmlprint-inactive-originals-20261113/HTMLPRINT224_lf/native.log",
+        "sha256": "deafb89a170faa961baaad7d9ac42e3a6f818aa5879be082af9b25be64c7d31f",
+        "role": "historical_emuera_log",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/html-print-text-20261113-224/lf/native-01/emuera.log"
+      },
+      "public": {
+        "path": "evidence/htmlprint-inactive-originals-20261113/HTMLPRINT224_lf/public.stdout.bin",
+        "sha256": "c58f5ac9b3f5f606f93a9ffc7fd124730fd028bfff32a0ea5abd7f1932a87618",
+        "role": "historical_pyemuera_stdout",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/html-print-text-20261113-224/lf/public/verified.stdout.bin"
+      },
+      "public_stderr": {
+        "path": "evidence/htmlprint-inactive-originals-20261113/HTMLPRINT224_lf/public.stderr.bin",
+        "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "role": "historical_pyemuera_stderr",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/html-print-text-20261113-224/lf/public/verified.stderr.bin"
+      }
+    },
+    "native_lines": [
+      "OBS224 HTML=[<p align='left'><nobr>LF_A224<br>LF_B224</nobr></p>]",
+      "OBS224 READBACK_PLAIN=[LF_A224LF_B224]",
+      "OBS224 INPUT_PLAIN=[LF_A224"
+    ],
+    "runs": {
+      "public": {
+        "exit_code": 0,
+        "selected_lines": [
+          "OBS224 HTML=[<p align='left'><nobr>LF_B224</nobr></p>]",
+          "OBS224 READBACK_PLAIN=[LF_B224]",
+          "OBS224 INPUT_PLAIN=[LF_A224"
+        ],
+        "historical_stdout_byte_equal": true,
+        "selected_matches_native": false,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/c58f5ac9b3f5f606f93a9ffc7fd124730fd028bfff32a0ea5abd7f1932a87618.bin",
+            "size": 245,
+            "sha256": "c58f5ac9b3f5f606f93a9ffc7fd124730fd028bfff32a0ea5abd7f1932a87618"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/65f40143c6166c476914149ae18168f9eec753974d77e204b4682d23f6870f73.bin",
+            "size": 376,
+            "sha256": "65f40143c6166c476914149ae18168f9eec753974d77e204b4682d23f6870f73"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 0,
+        "selected_lines": [
+          "OBS224 HTML=[<p align='left'><nobr>LF_A224<br>LF_B224</nobr></p>]",
+          "OBS224 READBACK_PLAIN=[LF_A224LF_B224]",
+          "OBS224 INPUT_PLAIN=[LF_A224"
+        ],
+        "historical_stdout_byte_equal": false,
+        "selected_matches_native": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/6ca53616743b54387020547b8659baa01a0eb63f96cbf046bbb61e3c64a138da.bin",
+            "size": 263,
+            "sha256": "6ca53616743b54387020547b8659baa01a0eb63f96cbf046bbb61e3c64a138da"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+            "size": 110,
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          },
+          "pyemuera-emuera.log": {
+            "path": "evidence/case-condition-comparisons/streams/deafb89a170faa961baaad7d9ac42e3a6f818aa5879be082af9b25be64c7d31f.bin",
+            "size": 412,
+            "sha256": "deafb89a170faa961baaad7d9ac42e3a6f818aa5879be082af9b25be64c7d31f"
+          }
+        }
+      }
+    },
+    "scope": "Compare full physical lines including blank lines and HTML/plain readback, excluding only the OUTPUTLOG notice.",
+    "stdin_hex": "",
+    "options": [
+      "."
+    ],
+    "native_natural_exit_observed": false
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "case_id": "FUNCTIONS_DUPLICATE_SAME",
+  "targets": [
+    {
+      "kind": "declaration",
+      "name": "#FUNCTIONS"
+    }
+  ],
+  "condition": "FUNCTIONS_DUPLICATE_SAME",
+  "verdict": "different_scoped",
+  "configuration": {
+    "same_config_for_all_engines": true,
+    "compatibility_error_line": "YES",
+    "config_sha256": "ef034f63a782c8dd7464a4c8a6f2e1cb2971e0e48357f4b10665d5de5b18e052"
+  },
+  "fixture": {
+    "path": "FUNCTIONS_DUPLICATE_SAME/fixture.ERB",
+    "sha256": "84a6cce751dc88f879d90f797aaf02457959557afce60bf42f0860d0b8e36df2",
+    "encoding": "UTF-8 with BOM, CRLF"
+  },
+  "native": {
+    "executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "runs": [
+      {
+        "name": "native-compat-01",
+        "log_path": "FUNCTIONS_DUPLICATE_SAME/native-compat-01/emuera.log",
+        "log_sha256": "7ac1904623cc60bbbb216efa72eba72bf7fcf11ec62f4abfc9e5b62740f6025e",
+        "process_created": true,
+        "process_exited_after_5s": false,
+        "cleanup_terminate_ok": true,
+        "synthetic_keyboard_events_sent": false
+      },
+      {
+        "name": "native-compat-02",
+        "log_path": "FUNCTIONS_DUPLICATE_SAME/native-compat-02/emuera.log",
+        "log_sha256": "7ac1904623cc60bbbb216efa72eba72bf7fcf11ec62f4abfc9e5b62740f6025e",
+        "process_created": true,
+        "process_exited_after_5s": false,
+        "cleanup_terminate_ok": true,
+        "synthetic_keyboard_events_sent": false
+      }
+    ],
+    "repeat_log_bytes_equal": true,
+    "log_lines": [
+      "Now Loading...",
+      "警告Lv1:SEARCHBOUND01.ERB:10行目:関数FSDUPにはすでに#FUNCTIONSが宣言されています(この行は無視されます)",
+      "#FUNCTIONS",
+      "BEFORE_FS_DUP",
+      "RET=ok",
+      "AFTER_FS_DUP"
+    ]
+  },
+  "public_pyz": {
+    "sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "returncode": 0,
+    "input_hashes_unchanged": true,
+    "log_path": "FUNCTIONS_DUPLICATE_SAME/py-compat/.pyemuera/logs/emuera.log",
+    "log_sha256": "636c3b754ceee521c20a8df224546edb23ab49480e505977c1f508b2836c93b7",
+    "log_lines": [
+      "Now Loading...",
+      "BEFORE_FS_DUP",
+      "RET=ok",
+      "AFTER_FS_DUP"
+    ],
+    "stdout_sha256": "da637cab9dbb80c5b0af3da2d95fb6e8cafb2cc477cc80b63fe174e43a5ad559",
+    "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+    "stderr_lines": [
+      "偛䕹畭牥⁡慷湲湩嵧传呕啐䱔䝏眠楲整⁳桴⁥潢湵敤⁤整瑸栠獩潴祲甠摮牥⸠祰浥敵慲氯杯㭳爠癥敩⁷瑩戠晥牯⁥桳牡湩⹧਍"
+    ]
+  },
+  "finding": "Native emits a level-1 duplicate warning, ignores the second #FUNCTIONS and returns ok; public returns ok with no corresponding warning in its run log.",
+  "limitations": [
+    "Two Native runs and one public-pyz run per condition; Native did not exit naturally within the five-second runner interval and was terminated by its isolated runner.",
+    "No screenshots or GUI-pixel equivalence claimed.",
+    "Only the named fixture and specific output, warning, return, and stop location are compared."
+  ],
+  "product_or_public_artifacts_modified": false
+}

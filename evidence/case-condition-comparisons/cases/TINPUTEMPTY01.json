@@ -1,0 +1,87 @@
+{
+  "case_id": "TINPUTEMPTY01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "0439f3f88797e7a2b39905ae52b61d268b084ff6e2391d5e6f0e87028afdaff7",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/historical_case_scope/TINPUTEMPTY01",
+        "value": {
+          "invocation": "RESULT=99; TINPUT 30000,42; print RESULT and AFTER_TINPUT_EMPTY; OUTPUTLOG; trailing INPUT; QUIT. Send blank line, then 0 to identify which wait receives the next input.",
+          "fixtures_and_initial_state": "Fixture SHA-256 1577775c6cb48b9ed60b9f4c41130ff23b171f72d1adf3bd82ea2bff40b98cd0; Native exe/config and public PyEmuera pyz hashes pinned in SOURCE_EXCERPTS.txt; Python -I copied standalone pyz via isolated PTY.",
+          "observation_points_and_comparison": "Two Native private-desktop runs consume the post-blank 0 as TINPUT value and emit RESULT=0; two Py PTY runs choose default 42 on blank and emit RESULT=42 before the following 0. Both reach continuation marker.",
+          "scenario_verdict": "different_scoped",
+          "limitations": "One TINPUT blank-input condition at 30,000ms; no timeout/default branch. No diagnostic/UI comparison, no TINPUTS/TONE variants, and Native natural exit unobserved."
+        }
+      },
+      {
+        "source_pointer": "/candidate_recipe/TINPUTEMPTY01",
+        "value": {
+          "transport": "Windows PTY via tool session",
+          "process_exit_code": 0,
+          "inputs_in_order": [
+            "empty Enter at TINPUT",
+            "0 at TINPUT before deadline",
+            "0 at trailing INPUT"
+          ],
+          "timing_scope": {
+            "input_submission": "separate sequential writes in rapid succession; no explicit sleeps",
+            "key_send_timestamps": "not captured as monotonic timestamps",
+            "comparison_limit": "Native observation: empty Enter, then 0 before timeout, then further 0 for trailing INPUT. Current replay used rapid sequential PTY writes; precise Native timestamps not available.",
+            "rapid_write_observation": "Inputs sent in consecutive calls with no intentional delay; tool-call wall time was about 0.3-0.4 seconds, not exact key-event timestamps."
+          }
+        }
+      },
+      {
+        "source_pointer": "/readback/TINPUTEMPTY01",
+        "value": {
+          "scope": "Original ERB/config and fresh current PTY; blank keeps waiting, then 0 reaches the marker.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"run_readback\": {\n    \"limitations\": [\n      \"Only this 30-second numeric TINPUT fixture with empty Enter, numeric 0 and trailing INPUT.\",\n      \"Precise event timestamps and Native natural exit unavailable. Countdown UI differs.\"\n    ],\n    \"comparison\": {\n      \"result_by_log\": {\n        \"historical/native-run01.log\": 0,\n        \"historical/native-run02.log\": 0,\n        \"historical/py-run01.log\": 42,\n        \"historical/py-run02.log\": 42,\n        \"current/emuera.log\": 0\n      },\n      \"candidate_log_matches_prior_candidate\": true,\n      \"native_only_display\": \"graphical countdown line preceding accepted 0\"\n    },\n    \"observed_checkpoints\": [\n      {\n        \"input\": \"CR\",\n        \"capture\": \"new input prompt with no RESULT marker\"\n      },\n      {\n        \"input\": \"0 CR\",\n        \"capture\": \"RESULT=0; AFTER_TINPUT_EMPTY; OUTPUTLOG written; next input prompt\"\n      },\n      {\n        \"input\": \"0 CR\",\n        \"capture\": \"normal process exit\",\n        \"exit\": 0\n      }\n    ]\n  }\n}"
+          ],
+          "evidence_count": 5,
+          "condition_review": {
+            "run_readback": {
+              "limitations": [
+                "Only this 30-second numeric TINPUT fixture with empty Enter, numeric 0 and trailing INPUT.",
+                "Precise event timestamps and Native natural exit unavailable. Countdown UI differs."
+              ],
+              "comparison": {
+                "result_by_log": {
+                  "historical/native-run01.log": 0,
+                  "historical/native-run02.log": 0,
+                  "historical/py-run01.log": 42,
+                  "historical/py-run02.log": 42,
+                  "current/emuera.log": 0
+                },
+                "candidate_log_matches_prior_candidate": true,
+                "native_only_display": "graphical countdown line preceding accepted 0"
+              },
+              "observed_checkpoints": [
+                {
+                  "input": "CR",
+                  "capture": "new input prompt with no RESULT marker"
+                },
+                {
+                  "input": "0 CR",
+                  "capture": "RESULT=0; AFTER_TINPUT_EMPTY; OUTPUTLOG written; next input prompt"
+                },
+                {
+                  "input": "0 CR",
+                  "capture": "normal process exit",
+                  "exit": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}

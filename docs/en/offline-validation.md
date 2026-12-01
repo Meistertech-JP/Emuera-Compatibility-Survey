@@ -55,6 +55,8 @@ python -I -B tools/query.py SEARCH02_STRFINDU_A_NEG1
 
 Inspect `case_register_projection_availability` and `case_register_projection` in the output. If the survey or trace state is `NOT_INSTALLED` or `SNAPSHOT_MISMATCH`, the corresponding comparison was not performed. The query checks projection hashes, counts and the matching row, among other things; it does not emit the detailed fields or validate the meaning of every case.
 
+To inspect saved evidence for a main scenario, run `python -I -B tools/query.py --case-evidence OPCONT262_strcmp-ge`. Under `supplemental_evidence`, use `record_path`, `record_sha256`, and `record_pointer` when a record is specified. When present, `related_case_observations` gives the related case IDs, their relationship to the original trial, and a source file with its SHA-256. Use one of those IDs to inspect its own results. The original verdict is available in `historical_verdict`.
+
 ## Legacy references and saved observations
 
 Run the saved-evidence verifier from the candidate root.
@@ -64,6 +66,10 @@ python -B tools/verify_saved_evidence.py
 ```
 
 The verifier checks the locator and saved-observation records. It checks the sizes and hashes of included bytes, the case IDs, pointers and source hashes for derived references, and the absence of paths for private originals. Its output summarizes the records present in the extracted candidate. See the [legacy reference guide](results.md#legacy-references).
+
+## Operator follow-ups with corrected observation expressions
+
+Run `python -I -B tools/verify_operator_followups.py` to check the 43 follow-up cases linked to OPCONT262 and OPISOLATED263 from the saved logs. The verifier compares the original and follow-up ERB and checks that only the listed length lookups changed. It recomputes 36 scoped matches and 7 scoped differences from the markers, helper-call order, and diagnostic stop lines. Five cases contain an uncalled function body whose behavior is outside the recorded scope. Each result keeps the historical case verdict in `original_verdict`.
 
 ## Limits
 

@@ -6,7 +6,10 @@ import argparse, hashlib, importlib.util, json, pathlib, re, sys
 
 EXPECTED={'C196_04','C196_05','C196_06','C196_07','C196_13','C196_14','C196_15','C196_16','C196_18','C196_19'}
 MODES=('native-01','native-02','public-01')
-TOOL_SHA256='387204bdfe5288a967176c46549ec5e9c00b1a26466a9e8bee01846a98237366'
+TOOL_SHA256 = (
+    '387204bdfe5288a967176c46549ec5e9c00b1a26466a9e8bee01846a98237366',
+    '89b18e7278b3cae5376652b0e0f516e1c8eb13a63cc2fc09b81bd4bd216965a5',
+)
 SCOPE='10 selected conditions in one shared batch; two Native modes and one Py mode; not independent case executions'
 LIMITATIONS=['Native natural termination was not observed.',
              'The original acceptance record, comparison sheet and original receipts are not included.',
@@ -63,7 +66,7 @@ def main():
         manifest=a.data.parent/'manifest.json'
         check(digest(manifest.read_bytes())==a.manifest_sha256.lower(),'manifest pin mismatch')
         tool=a.evidence_root.parent/'tools/file_set_manifest.py'
-        check(tool.is_file() and not tool.is_symlink() and digest(tool.read_bytes())==TOOL_SHA256,'verification tool unavailable or inconsistent')
+        check(tool.is_file() and not tool.is_symlink() and digest(tool.read_bytes()) in TOOL_SHA256,'verification tool unavailable or inconsistent')
         spec=importlib.util.spec_from_file_location('normal_manifest_verifier',tool)
         verifier=importlib.util.module_from_spec(spec)
         old=sys.dont_write_bytecode

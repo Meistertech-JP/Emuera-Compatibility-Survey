@@ -1,0 +1,133 @@
+{
+  "case_id": "SAVEVAR_PARSER_20261115_calc_token_charanum",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {},
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "pinned_archive_members": [
+      {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_charanum/SEARCHBOUND01.ERB",
+        "sha256": "287f1c404f84f18f6e43b68bd95a4a54b7704f3896b582879f8f7cb964237521",
+        "bytes": 114,
+        "label": "ERB/SEARCHBOUND01.ERB"
+      },
+      {
+        "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "bytes": 2164,
+        "label": "emuera.config"
+      },
+      {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_charanum/native.log",
+        "sha256": "23c7649bd196137ae8bd2348b7c60a70493176a07dc0712b8054fc9fabcada84",
+        "bytes": 446,
+        "label": "Native display history"
+      },
+      {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_charanum/public-stdout.txt",
+        "sha256": "8b8929361c3ceade83cf418cdb6039d48aa460adf9c3c62df4c7da7893b8caad",
+        "bytes": 35,
+        "label": "PyEmuera 3.0.0 stdout"
+      },
+      {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_charanum/public-stderr.txt",
+        "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+        "bytes": 175,
+        "label": "PyEmuera 3.0.0 stderr"
+      },
+      {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_charanum/public-stdout.txt",
+        "sha256": "8b8929361c3ceade83cf418cdb6039d48aa460adf9c3c62df4c7da7893b8caad",
+        "bytes": 35,
+        "label": "PyEmuera cb96d06f stdout"
+      },
+      {
+        "path": "evidence/savevar-parser-final-replay/streams/53fa210f4e0d9b2b09ca64ebfd7b4f09c7e635f15c854338adb2b630ff900a3b.bin",
+        "sha256": "53fa210f4e0d9b2b09ca64ebfd7b4f09c7e635f15c854338adb2b630ff900a3b",
+        "bytes": 173,
+        "label": "PyEmuera cb96d06f stderr"
+      }
+    ],
+    "inputs": {
+      "ERB/SEARCHBOUND01.ERB": "287f1c404f84f18f6e43b68bd95a4a54b7704f3896b582879f8f7cb964237521",
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    },
+    "runs": {
+      "public": {
+        "start_utc": "2026-11-28T20:01:35.174371+00:00",
+        "end_utc": "2026-11-28T20:01:35.585950+00:00",
+        "exit_code": 1,
+        "options": [
+          "--debug",
+          "."
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8b8929361c3ceade83cf418cdb6039d48aa460adf9c3c62df4c7da7893b8caad.bin",
+            "sha256": "8b8929361c3ceade83cf418cdb6039d48aa460adf9c3c62df4c7da7893b8caad",
+            "size": 35
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014.bin",
+            "sha256": "363a30cd88692662d2f67fd511990c363c91202e496c822c9ff0835b48ee8014",
+            "size": 175
+          }
+        }
+      },
+      "candidate": {
+        "start_utc": "2026-11-28T20:01:35.586948+00:00",
+        "end_utc": "2026-11-28T20:01:36.032206+00:00",
+        "exit_code": 1,
+        "options": [
+          ".",
+          "--no-wait",
+          "--save-format",
+          "json"
+        ],
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/8b8929361c3ceade83cf418cdb6039d48aa460adf9c3c62df4c7da7893b8caad.bin",
+            "sha256": "8b8929361c3ceade83cf418cdb6039d48aa460adf9c3c62df4c7da7893b8caad",
+            "size": 35
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/53fa210f4e0d9b2b09ca64ebfd7b4f09c7e635f15c854338adb2b630ff900a3b.bin",
+            "sha256": "53fa210f4e0d9b2b09ca64ebfd7b4f09c7e635f15c854338adb2b630ff900a3b",
+            "size": 173
+          }
+        },
+        "comparison": {
+          "line": 3,
+          "code": "E_ARGUMENT",
+          "body": "SAVEVAR命令:第3引数に変更できない変数を指定することはできません",
+          "stdout_before_stop": [
+            "Now Loading...",
+            "BEFORE_CALC_TOKEN"
+          ]
+        }
+      }
+    },
+    "native_receipt_sha256": "11a26b10174e0b3165db1663e6ce4fe2e40cffdda140d4726e8103602fa43b1c",
+    "public_receipt_sha256": "15b7631e9247eb7605dc69211ff0b014ddf155863c21472c4855126c9d06ca58",
+    "scope": "Parser diagnostic, preceding output and line 3 stop, before SAVEVAR file I/O.",
+    "replay_condition_differences": {
+      "options": {
+        "public": [
+          "--debug",
+          "."
+        ],
+        "candidate": [
+          ".",
+          "--no-wait",
+          "--save-format",
+          "json"
+        ]
+      }
+    },
+    "replay_condition_note": "以下の起動条件の差を保持しています。比較は保存記録と対応した停止までの範囲です。 / The engine-specific launch conditions are preserved below. The comparison is scoped to the recorded stopping boundary."
+  }
+}

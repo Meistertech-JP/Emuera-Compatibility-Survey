@@ -1,0 +1,118 @@
+{
+  "case_id": "ENCODEUNIHELPER190_negative_nonempty_boundary",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "c038bb8112f30fba6eb6ff530dfbcb589be232487849e445d17e9dd840f4adff"
+  },
+  "shared_conditions": {
+    "comparison_source_survey_sha256": "843ad3d2224174a799213cd6019a2c87a140a93e10044b9bac800830a790b819"
+  },
+  "observations": {
+    "historical_verdict": "different_scoped",
+    "archived_inputs": {
+      "ERB/MAIN.ERB": {
+        "path": "evidence/kana-encode-reset-original-historical/inputs/2deb6e749e99d2cc792e4e27fc35e6c82110cd2baec9c47db956ae00e29f0f47/MAIN.ERB",
+        "sha256": "2deb6e749e99d2cc792e4e27fc35e6c82110cd2baec9c47db956ae00e29f0f47"
+      }
+    },
+    "archived_outputs": {
+      "native.log": {
+        "path": "evidence/kana-encode-reset-original-historical/ENCODEUNIHELPER190_negative_nonempty_boundary/native.log",
+        "sha256": "b25374de8df23aaea34cba9c7e20ee17f44126fb8917b58da2eea93d690aaa16",
+        "encoding": "utf-16"
+      },
+      "stdout.bin": {
+        "path": "evidence/kana-encode-reset-original-historical/ENCODEUNIHELPER190_negative_nonempty_boundary/stdout.bin",
+        "sha256": "0aa7bd5e63ccbccc57e234f97cdfdc176e59bd77696bac5d150d4ec521b3e14d",
+        "encoding": "cp932"
+      },
+      "stderr.bin": {
+        "path": "evidence/kana-encode-reset-original-historical/ENCODEUNIHELPER190_negative_nonempty_boundary/stderr.bin",
+        "sha256": "d010d5837a9b551ac84220909e74518afdf1af0c0a1a488ae376ad64159d654f",
+        "encoding": "cp932"
+      }
+    },
+    "options": [
+      "--debug",
+      "."
+    ],
+    "stdin_hex": "",
+    "historical_cli_exit_code": 1,
+    "native_lines": [
+      "Now Loading...",
+      "SENTINEL_BEFORE R0=701 R1=702 S0=\"S0\" S1=\"S1\"",
+      "INDEX_HELPER_ENTRY COUNT=1 R0=701 R1=702 S0=\"S0\" S1=\"S1\"",
+      "MAIN.ERBの8行目でエラーが発生しました:Emuera1824+v24",
+      "C=ENCODETOUNI(\"A\",ZZ_IDX())",
+      "エラー内容：ENCOIDETOUNI関数の第２引数(-1)が負の値です",
+      "現在の関数：@SYSTEM_TITLE（MAIN.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "native_natural_exit_observed": false,
+    "native_stop_line": 8,
+    "runs": {
+      "public": {
+        "exit_code": 1,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": true
+        },
+        "pre_stop_lines": [
+          "Now Loading...",
+          "SENTINEL_BEFORE R0=701 R1=702 S0=\"S0\" S1=\"S1\"",
+          "INDEX_HELPER_ENTRY COUNT=1 R0=701 R1=702 S0=\"S0\" S1=\"S1\""
+        ],
+        "stop_line": 8,
+        "diagnostics": [
+          "ERB/MAIN.ERB:8: E_INDEX: UTF-16 index outside string",
+          "  at @SYSTEM_TITLE ERB/MAIN.ERB:8"
+        ],
+        "native_diagnostic_body_match": false,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/0aa7bd5e63ccbccc57e234f97cdfdc176e59bd77696bac5d150d4ec521b3e14d.bin",
+            "size": 121,
+            "sha256": "0aa7bd5e63ccbccc57e234f97cdfdc176e59bd77696bac5d150d4ec521b3e14d"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/d010d5837a9b551ac84220909e74518afdf1af0c0a1a488ae376ad64159d654f.bin",
+            "size": 89,
+            "sha256": "d010d5837a9b551ac84220909e74518afdf1af0c0a1a488ae376ad64159d654f"
+          }
+        }
+      },
+      "candidate": {
+        "exit_code": 1,
+        "archived_cli_bytes_equal": {
+          "stdout.bin": true,
+          "stderr.bin": false
+        },
+        "pre_stop_lines": [
+          "Now Loading...",
+          "SENTINEL_BEFORE R0=701 R1=702 S0=\"S0\" S1=\"S1\"",
+          "INDEX_HELPER_ENTRY COUNT=1 R0=701 R1=702 S0=\"S0\" S1=\"S1\""
+        ],
+        "stop_line": 8,
+        "diagnostics": [
+          "ERB/MAIN.ERB:8: E_INDEX: ENCOIDETOUNI関数の第２引数(-1)が負の値です",
+          "  at @SYSTEM_TITLE ERB/MAIN.ERB:8"
+        ],
+        "native_diagnostic_body_match": true,
+        "streams": {
+          "stdout.bin": {
+            "path": "evidence/case-condition-comparisons/streams/0aa7bd5e63ccbccc57e234f97cdfdc176e59bd77696bac5d150d4ec521b3e14d.bin",
+            "size": 121,
+            "sha256": "0aa7bd5e63ccbccc57e234f97cdfdc176e59bd77696bac5d150d4ec521b3e14d"
+          },
+          "stderr.bin": {
+            "path": "evidence/case-condition-comparisons/streams/accc0513a148b7fba6b155d1bd01022e4dddf79765b9e3f65f902575e4c44bc4.bin",
+            "size": 104,
+            "sha256": "accc0513a148b7fba6b155d1bd01022e4dddf79765b9e3f65f902575e4c44bc4"
+          }
+        }
+      }
+    },
+    "scope": "For index failures compare the marker sequence, stop line and diagnostic text. For kana and reset compare the saved output history. No Native exit or state beyond the recorded window is inferred."
+  }
+}

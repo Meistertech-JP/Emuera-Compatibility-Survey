@@ -1,0 +1,80 @@
+{
+  "case_id": "PRINTW01",
+  "survey_sha256": "dbf5ec919808a7052716faaba93a61d4984e56bb2ed740d587f16fa500ee2899",
+  "review_kind": "selected_retained_or_followup_observations",
+  "observations": {
+    "historical_verdict": "matched_scoped",
+    "base_survey_sha256": "ef662952f98957cfb00ea8bbb057279292831e0f28d5c81176611f8559299376",
+    "source_receipt_sha256": "bce40f82d551329050a589ba7507b00c08a57e1cd9910c58e27e9f82af9c1185",
+    "shared_run": false,
+    "observations": [
+      {
+        "source_pointer": "/historical_scopes/PRINTW01",
+        "value": "before input WAITMARK visible and AFTERWAIT absent; after ABC+Enter AFTERWAIT visible"
+      },
+      {
+        "source_pointer": "/runs/PRINTW01~13.0.0",
+        "value": {
+          "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "exit": 0,
+          "stage_captures_hex": {
+            "before_input": {
+              "stdout": "4e6f77204c6f6164696e672e2e2e0d0a574149544d41524b0d0a3e20",
+              "stderr": ""
+            },
+            "after_first_input": {
+              "stdout": "4e6f77204c6f6164696e672e2e2e0d0a574149544d41524b0d0a3e204146544552574149540d0a3e20",
+              "stderr": ""
+            }
+          },
+          "stdin_chunk_hex": [
+            "4142430a",
+            "370a"
+          ]
+        }
+      },
+      {
+        "source_pointer": "/runs/PRINTW01~15ab5",
+        "value": {
+          "engine_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+          "exit": 0,
+          "stage_captures_hex": {
+            "before_input": {
+              "stdout": "4e6f77204c6f6164696e672e2e2e0d0a574149544d41524b0d0a3e20",
+              "stderr": ""
+            },
+            "after_first_input": {
+              "stdout": "4e6f77204c6f6164696e672e2e2e0d0a574149544d41524b0d0a3e204146544552574149540d0a3e20",
+              "stderr": ""
+            }
+          },
+          "stdin_chunk_hex": [
+            "4142430a",
+            "370a"
+          ]
+        }
+      },
+      {
+        "source_pointer": "/readback/PRINTW01",
+        "value": {
+          "scope": "Wait marker occurs before ABC+Enter and the continuation afterward. Final numeric input and end-of-process comparison are outside Native evidence.",
+          "limitations": [],
+          "actual_output_markers": [
+            "{\n  \"saved_print_wait\": {\n    \"observations\": [\n      \"WAITMARK\",\n      \"ABC\",\n      \"AFTERWAIT\"\n    ]\n  }\n}"
+          ],
+          "evidence_count": 4,
+          "condition_review": {
+            "saved_print_wait": {
+              "observations": [
+                "WAITMARK",
+                "ABC",
+                "AFTERWAIT"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "omitted_field_counts": {}
+  }
+}
