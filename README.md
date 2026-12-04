@@ -6,7 +6,7 @@ Emuera runs variants written in ERB and CSV. This repository records how selecte
 
 The initial ledger contains 694 typed targets, 2,898 main scenarios, 3,359 requirements, 114 separate grammar cases, and 16 supplemental items. Later records keep the original scenario verdicts and add versioned runs, saved observations, and comparisons. A shared run can supply records for several cases, so a row count is not a count of process launches.
 
-Survey 1.2.0 is a pre-release candidate. The current 3.2.0 candidate (`4c612285…`) has 4,151 formal product regression tests. For product regression tests, use the zipapp SHA-256 to look up the formal test IDs and the matching product source, including builds that share a version number. [Changelog](CHANGELOG.md) · [Regression inventory](cases/regression-inventories/index.json)
+Survey 1.2.0 is a pre-release candidate. The `98d99c32…` candidate is registered with 4,175 formal product regression tests. For product regression tests, use the zipapp SHA-256 to look up the formal test IDs and the matching product source, including builds that share a version number. [Changelog](CHANGELOG.md) · [Regression inventory](cases/regression-inventories/index.json)
 
 The previous frozen build (`2747acdd…`) ran 4,098 formal regression IDs (PASS / SKIP / FAIL / ERROR: 4085 / 8 / 2 / 3). [Candidate results and hashes](evidence/version-comparison-3.2.0/final-candidate/README.md)
 

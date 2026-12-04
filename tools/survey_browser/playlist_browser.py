@@ -141,10 +141,17 @@ def build(root, suites):
                             entry["raw_sha256"]=r["raw_sha256"]
                         outputs.append(entry)
                     versions[ver]={"exit":run["exit_code"],"diagnostic":run["stop"],"outputs":outputs}
-            return {k:row[k] for k in ("id","title_ja","title_en","evidence")}|{
+            view = {k:row[k] for k in ("id","title_ja","title_en","evidence")}|{
                 "fixture":fixture_view(fixture,inputs),
                 "versions":versions,"item_ids":row.get("item_ids",[]),
                 "historical_markers":obs.get("historical_markers",{})}
+            if native := obs.get("native_readback"):
+                view["native_readback"] = {
+                    "output":asset("outputlog",native["path"],native["sha256"],encoding="utf-16"),
+                    "run_key":native["run_key"], "native_sha256":native["native_sha256"],
+                    "receipt":native["receipt"],
+                }
+            return view
 
         main_plan=json.loads(archive(MAIN_FIXTURE).read("plan.json"))
         if main_plan["source_archive_sha256"]!=sha256(local(MAIN_CAPTURE).read_bytes()).hexdigest():

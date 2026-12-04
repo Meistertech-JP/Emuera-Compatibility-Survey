@@ -38,6 +38,48 @@ def repository_file(root, rel):
     return target
 
 
+def _attach_native_readbacks(root, suite, rows):
+    directory = root / 'evidence/native-v24/syntax-supplemental/review05-batch' / suite
+    index = directory / 'index.json'
+    if not index.is_file():
+        return
+    data = json.loads(index.read_bytes(), object_pairs_hook=_unique_keys)
+    engines = json.loads((root / 'compatibility/engines.json').read_bytes())['engines']
+    native_pins = {build['sha256'] for engine in engines if engine['kind'] == 'native'
+                   for build in engine['builds']}
+    if data['native_sha256'] not in native_pins:
+        raise ValueError(f'Unknown Native engine in {index.name}')
+    receipts = {}
+    for digest, name in data['capture_receipts'].items():
+        if PurePosixPath(name).name != name:
+            raise ValueError(f'Invalid Native receipt member: {name!r}')
+        relative = (directory / name).relative_to(root).as_posix()
+        raw = repository_file(root, relative).read_bytes()
+        receipt = json.loads(raw, object_pairs_hook=_unique_keys)
+        if (hashlib.sha256(raw).hexdigest() != digest or receipt['mode'] != 'native'
+                or receipt['native_sha256'] != data['native_sha256']):
+            raise ValueError(f'Invalid Native readback receipt: {relative}')
+        receipts[digest] = relative, receipt
+    by_id = {row['id']: row for row in rows}
+    for case, record in data['cases'].items():
+        row = by_id[case]
+        condition = hashlib.sha256(json.dumps(row['fixture'], ensure_ascii=False,
+                                   sort_keys=True, separators=(',', ':')).encode('utf-8')).hexdigest()
+        relative, receipt = receipts[record['source_receipt_sha256']]
+        expected = receipt['runs'][condition]
+        log = repository_file(root, record['path']).read_bytes()
+        if (record['run_key'] != condition or receipt['cases'][case] != [condition]
+                or expected['input_sent'] is not False
+                or expected['outputlog_sha256'] != record['sha256']
+                or hashlib.sha256(log).hexdigest() != record['sha256']
+                or len(log) != record['bytes']):
+            raise ValueError(f'Native readback does not match its recorded condition: {case}')
+        row['observations']['native_readback'] = {
+            **record, 'native_sha256': data['native_sha256'], 'receipt': relative,
+        }
+        row['evidence'].extend((record['path'], relative))
+
+
 def load_suites(root):
     """Return {suite: [original row, ...]} in file order; reject dangling references."""
     root = Path(root).resolve()
@@ -77,6 +119,8 @@ def load_suites(root):
         suites[suite] = rows
         if suite == 'supplemental-items':
             item_ids = ids
+    _attach_native_readbacks(root, 'syntax', suites['syntax'])
+    _attach_native_readbacks(root, 'supplemental', suites['supplemental-modes'])
     return suites
 
 FINAL_REPLAY = 'evidence/version-comparison-3.2.0/final-candidate'

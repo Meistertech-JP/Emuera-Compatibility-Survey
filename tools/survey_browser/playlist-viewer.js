@@ -120,6 +120,16 @@ function plCase(article,index,id) {
             bilingual('補助項目','Supplemental item')+' · '+(lang==='ja'?playlists.items[item].title_ja:playlists.items[item].title_en)));
         article.append(nav);
     }
+    if (record.native_readback) article.append(plDisclosure(
+        bilingual('本家Emueraの保存ログ', 'Saved Native Emuera log'), () => {
+            const panel=el('div'), native=record.native_readback;
+            panel.append(el('p',bilingual('元の入力条件で取得したログです。自然終了は未確認です。',
+                'Log captured under the original input conditions. Natural termination is unverified.')),
+                el('p', el('code', 'Emuera SHA-256 ' + native.native_sha256)),
+                plBody(native.output),
+                anchor(native.receipt, bilingual('取得記録', 'Capture receipt')));
+            return panel;
+        }));
     const details=plDisclosure(plText('results'),()=>{
         const content=el('div');
         if (index===1) {
