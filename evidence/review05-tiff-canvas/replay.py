@@ -14,11 +14,11 @@ from zipfile import ZipFile
 parser = argparse.ArgumentParser(description='Compare graphics pixel readback with a saved Emuera log.')
 parser.add_argument('run', type=Path)
 parser.add_argument('output', type=Path)
-parser.add_argument('--family', choices=('TIFF', 'JPEG', 'ICO', 'JPEG-MATRIX'), default='TIFF')
+parser.add_argument('--family', choices=('TIFF', 'JPEG', 'ICO', 'JPEG-MATRIX', 'METAFILE'), default='TIFF')
 args = parser.parse_args()
 here = args.run
-# The ICO and JPEG matrix fixtures reuse the matrix probe's recorded markers.
-marker = 'TIFF' if args.family in ('ICO', 'JPEG-MATRIX') else args.family
+# These fixtures reuse the matrix probe's recorded markers.
+marker = 'TIFF' if args.family in ('ICO', 'JPEG-MATRIX', 'METAFILE') else args.family
 label = marker + '='
 done = marker + ('_VERTICAL_DONE' if args.family == 'JPEG' else '_MATRIX_DONE')
 game = here/'game'

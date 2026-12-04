@@ -74,8 +74,6 @@ const kinds = ['command_or_syntax','expression_function','method_as_command','st
 const savedIds = [...new Set([...saved.coverage.caseIds, ...frozenByCase.keys(), ...data.native.rows.map(row => row.id)])];
 const sections = [data.targets,data.scenarios,data.grammar,data.supplemental,data.legacy,
     savedIds.map(id => ({id, i:id, v:byCaseVerdict(id)}))];
-let scopedSection = -1;
-let optimizedSection = -1;
 if (playlists) {
     const withHistory=(records,historical)=>{
         const index=new Map(historical.map(row=>[row.i ?? row.case_id ?? row.id,row]));
@@ -86,31 +84,6 @@ if (playlists) {
     sections.push(withHistory(playlists.modes,data.supplementalModes));
     labels.ja.tabs.push('補助モード');
     labels.en.tabs.push('Supplemental modes');
-    if (playlists.final_replay?.gui.length) {
-        sections.push(playlists.final_replay.gui);
-        labels.ja.tabs.push(playlists.scoped_acceptance ? '前回候補のGUI観測' : '最終候補のGUI観測');
-        labels.en.tabs.push(playlists.scoped_acceptance ? 'Previous candidate GUI observations' : 'Final candidate GUI observations');
-    }
-    const scoped = playlists.scoped_acceptance;
-    if (scoped) {
-        scopedSection = sections.length;
-        const inherited = Object.entries(scoped.inheritance).map(([suite,reason])=>({suite,reason}));
-        sections.push([...inherited,...(scoped.host_comparison ? [scoped.host_comparison] : []),...scoped.results]);
-        labels.ja.tabs.push('今回の局所追試と継承根拠');
-        labels.en.tabs.push('Focused reruns and inheritance');
-    }
-    if (playlists.optimized_replay?.gui.length) {
-        optimizedSection = sections.length;
-        const optimized = playlists.optimized_replay;
-        const results = [...optimized.gui];
-        if (Object.keys(optimized.environment_followups ?? {}).length) {
-            results.push({id:'formal-comspec-followups', title:'ComSpec', scope_ja:'正式回帰の初回と追試',
-                scope_en:'Initial formal regression and reruns'});
-        }
-        sections.push(results);
-        labels.ja.tabs.push('参照GUIの描画性能');
-        labels.en.tabs.push('Reference GUI performance');
-    }
     labels.ja.scope=labels.ja.scope.replace('補助16項目','補助16項目・83モード');
     labels.en.scope=labels.en.scope.replace('16 supplemental items','16 supplemental items with 83 modes');
 }
@@ -679,91 +652,6 @@ function renderReference(row) {
 function normalCard(row) {
     const d = labels[lang];
     const article = el('article');
-    if (section===scopedSection) {
-        const scoped=playlists.scoped_acceptance;
-        if (row.id==='gui-status-geometry') {
-            article.append(el('h2',bilingual('GUIステータス表示の寸法と全文','GUI status geometry and complete text')),
-                el('p',bilingual('計測時のエンジン','Engine used for the measurements')+' · '+row.engine_sha256),
-                el('p',bilingual('GUIファイルの一致を確認した配布ソース','Distribution source matching the measured GUI files')+' · '+row.matching_host_source_zip_sha256),
-                plDisclosure(bilingual('条件別の測定値','Measurements by condition'),()=>el('pre',JSON.stringify(row.measurement.observations,null,2))),
-                anchor(row.evidence.path,bilingual('実窓の測定原票','Native window measurements')));
-        } else if (row.suite) {
-            const formal=row.suite==='regression' ? scoped.formal_comparison : null;
-            const source=formal?.measured_source_zip_sha256 || (formal ? null : scoped.historical_source_zip_sha256);
-            article.append(el('h2',row.suite+' · '+(formal ? bilingual('中間coreの全件実測','Full intermediate core run') : bilingual('過去の全件実測','Historical full run'))),
-                el('p',row.reason[lang]),
-                el('p','pyz SHA-256 '+(formal?.engine_sha256 || scoped.historical_engine_sha256)));
-            if (source) article.append(el('p',bilingual('全件実測の製品ソースZIP','Source ZIP for the full run')+' · '+source));
-            if (formal) article.append(el('p',Object.entries(formal.outcome_counts).map(([key,n])=>key+' '+n).join(' / ')),
-                el('p',bilingual('照合した試験入力一式','Compared test inputs')+' · '+formal.test_inputs_sha256));
-            article.append(anchor(formal?.ledger || scoped.historical_directory+'/'+row.suite+'.jsonl',bilingual('当時のID別原票','Original per-ID ledger')));
-            if (row.suite==='regression') {
-                article.append(el('p'),anchor(scoped.historical_directory+'/initial-failures.json',
-                    bilingual('初回のFAIL・ERRORと当時の追試','Initial failures, errors and their follow-ups')));
-                if (formal) article.append(el('p'),anchor(scoped.directory+'/core-regression-summary.json',
-                    bilingual('中間coreの初回例外と受信メッセージ','Intermediate core exception and received message')));
-                const pair=scoped.serial_comparison;
-                if (pair) {
-                    article.append(el('p'),anchor(pair.evidence.path,bilingual('同一実窓IDの直列対照','Serial comparison of the same window ID')));
-                    for (const trial of pair.trials) article.append(el('p',trial.pyz_sha256+' · '+trial.outcome));
-                }
-                if (scoped.unmeasured_affected_formal_ids.length) article.append(el('p',
-                    bilingual('影響対象のうち今回未実測','Affected IDs without a new measurement')+' · '+scoped.unmeasured_affected_formal_ids.join(', ')));
-                article.append(plDisclosure(bilingual('今回の変更の影響を受ける正式ID','Formal IDs affected by this change'),
-                    ()=>el('pre',scoped.affected_formal_ids.join('\n'))));
-            }
-        } else {
-            article.append(el('h2',row.id+' · '+row.outcome),el('p',lang==='ja'?row.scope_ja:row.scope_en),
-                el('p','pyz SHA-256 '+row.engine_sha256),
-                el('p',bilingual('追試の製品ソースZIP','Source ZIP for this rerun')+' · '+row.source_zip_sha256),
-                anchor(scoped.directory+'/results.jsonl',bilingual('今回測定した結果','Results measured in this rerun')));
-            for (const ref of row.evidence) article.append(el('p'),anchor(ref.path,ref.path));
-        }
-        return article;
-    }
-    if (section === optimizedSection && row.id === 'formal-comspec-followups') {
-        const {environment_followups: followups, formal_outcome_counts: initial} = playlists.optimized_replay;
-        article.append(el('h2', bilingual('WindowsランチャーのComSpec追試', 'Windows launcher reruns with ComSpec')),
-            el('p', bilingual('正式回帰の初回判定', 'Initial formal regression') + ' · ' +
-                ['PASS', 'SKIP', 'ERROR', 'FAIL'].map(key => key + ' ' + (initial[key] ?? 0)).join(' / ')),
-            el('p', bilingual('初回の隔離デスクトップにComSpecが渡らなかったため、標準のWindows ComSpecを復元し、同じソースとpyzで該当する2件を追試しました。',
-                'The isolated desktop omitted ComSpec. The two affected tests were rerun on the same source and pyz with the standard Windows ComSpec restored.')));
-        for (const result of Object.values(followups)) {
-            const record = el('section');
-            record.append(el('h3', result.test_id),
-                el('p', bilingual('初回', 'Initial') + ' ' + result.initial_outcome +
-                    ' / ' + bilingual('追試', 'Rerun') + ' ' + result.followup_outcome));
-            if (result.followup_date) {
-                record.append(el('p', bilingual('追試ログの保存時刻', 'Rerun log timestamp') + ' · ' + result.followup_date));
-            }
-            record.append(el('p', 'pyz SHA-256 ' + result.engine_sha256));
-            const [receipt, ledger, log] = result.evidence;
-            record.append(anchor(ledger.path, bilingual('初回原票の行', 'Initial ledger line') + ' ' + result.initial_ledger_line),
-                ' · ', anchor(receipt.path, bilingual('追試の原票', 'Rerun receipt')));
-            if (log) record.append(' · ', anchor(log.path, bilingual('テスト出力', 'Test output')));
-            article.append(record);
-        }
-        return article;
-    }
-    if (section===7 || section===optimizedSection) {
-        const measured = section===optimizedSection ? playlists.optimized_replay : playlists.final_replay;
-        article.append(el('h2',row.title),el('p',row.id+' · PyEmuera 3.2.0'),
-            el('p',lang==='ja' ? row.scope_ja : row.scope_en),
-            el('code','pyz SHA-256 '+row.engine_sha256),
-            el('p',bilingual('製品ソースZIP','Product source ZIP')+' · '+row.source_zip_sha256),
-            plDisclosure(bilingual('測定値とチェック項目','Measurements and checks'),()=>
-                el('pre',JSON.stringify(row.receipt,null,2))),
-            el('p'),anchor(measured.directory+'/gui.jsonl',bilingual('GUI観測のJSONL','GUI observation ledger')));
-        if (section===optimizedSection) {
-            article.append(el('p'),anchor(measured.directory+'/paired-measurements.json',
-                bilingual('交互計測の各試行','All alternating measurements')));
-            article.append(el('p'),anchor(measured.directory+'/summary.json',
-                bilingual('4再生リストの結果','Results of all four playlists')));
-        }
-        if (row.attachment) article.append(el('p'),anchor(measured.directory+'/'+row.attachment,
-            bilingual('ホバー追試の原票・画面・差分 (ZIP)','Hover follow-up measurements, captures and patch (ZIP)')));
-        return article;
-    }
     const name = row.n ?? row.i ?? row.case_id ?? row.id;
     const badge = el('span',verdictLabel(verdictOf(row)));
     badge.className = 'badge';
@@ -1437,14 +1325,6 @@ get('menuPin').addEventListener('click', () => {
 addEventListener('resize', syncMenuPin);
 try { if (localStorage.getItem('survey-menu-pinned') === '1') document.body.classList.add('menu-fixed'); }
 catch (error) { /* unavailable storage simply keeps the default normal mode */ }
-if (sections.length>7 && (location.hash==='#gui' || location.hash==='#gui-en')) {
-    section=7;
-    lang=location.hash==='#gui-en' ? 'en' : 'ja';
-}
-if (scopedSection>=0 && ['#scoped','#scoped-en'].includes(location.hash)) {
-    section=scopedSection;
-    lang=location.hash==='#scoped-en' ? 'en' : 'ja';
-}
 localize();
 })();
 

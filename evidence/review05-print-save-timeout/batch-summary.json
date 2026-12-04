@@ -1,0 +1,123 @@
+{
+  "engine_sha256": "5e00e07a7a8fc9bc2c7501d1d93693e8b056eb66b0b5474cf8833ee5b0722e87",
+  "native_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "cases": {
+    "TINPUTDEFAULTSIDEFX01": {
+      "native_log_sha256": "99c77f23803a06247ce8ac6745c80cdaf1975f6f999c23d2e5ee0deb0d8d1e30",
+      "observations": {
+        "42dfe37630633a395d4c4bb8dbc2d05688cec8e92224a97fa706b2c830688c69": {
+          "trace": [
+            "Now Loading...",
+            "TIMEOUT_SENTINEL",
+            "41",
+            "RESULT=41; DEFAULT_EVALS=42; AFTER_TINPUT_DEFAULT_SIDEFX"
+          ],
+          "variables": {
+            "RESULT": "41",
+            "RESULT:1": "42"
+          }
+        }
+      }
+    },
+    "SAVENOSBASE01": {
+      "native_log_sha256": "ffd6b120d5bd42a5375ab33e90f50a253fdd53a677ad76df1c64533bc1d07ffb",
+      "observations": {
+        "dda13c34b147ed79ba29560c5869bc94be2fc5d9202e20d303c8512beb279e67": {
+          "trace": [
+            "RESULT=20",
+            "DONE"
+          ],
+          "diagnostic": {}
+        },
+        "26bec34bb51eb3e452c2284513d7661559ce916e955843d0bff2bf20c3f4eb09": {
+          "trace": [
+            "RESULT=20",
+            "DONE"
+          ],
+          "diagnostic": {}
+        }
+      }
+    },
+    "PRINTMODE_A_RAW_EMPTY_20261115": {
+      "native_log_sha256": "08b73ca9e73709ca4807ec6e12d9ab2155dc9e4faca3582364398c0ae79b9ca4",
+      "observations": {
+        "5dbb936bbb421e4c4236de2f71ad0dfaf9faeed928dc356fece7ba2d27275733": {
+          "trace": [
+            " ",
+            "<AFTER_RAW_EMPTY>",
+            "RESULT=77;RESULTS=[\"KEEP\"]"
+          ],
+          "diagnostic": {}
+        }
+      }
+    },
+    "PRINTMODE_A_FORM_EMPTY_FAULT_20261115": {
+      "native_log_sha256": "2be5183eabacafdc6e32c93fad42f88bfe2c42f761bb212738512ce162f2f859",
+      "observations": {
+        "8bd710358ed9311da6e70e27facc92ea15c230d39ce7d4612b13c5f60161cd2e": {
+          "trace": [
+            "<AFTER_OMITTED_FORM>",
+            " ",
+            " ",
+            "<AFTER_OMITTED_FORM_SET>",
+            "<FIRST_INTERPOLATION_SIDE_EFFECT>"
+          ],
+          "diagnostic": {
+            "location": [
+              "printmodeform.erb",
+              13
+            ],
+            "reason": "0による除算が行なわれました"
+          }
+        }
+      }
+    },
+    "PRINTLIST214_skip_all_seven": {
+      "native_log_sha256": "928aa9c4352a61c85741d308f8e59eb3267ffa27a2597c2d23bf7de1046550f2",
+      "observations": {
+        "b29391fa7c52a5bfff9974245c35ae62b2138fb540ef4cc3097e539da3cf5eba": {
+          "trace": [
+            "STATE_BEFORE_SKIP=A1;TARGET0;RESULT777;NO0,10",
+            "STATE_AFTER_SKIP=A1;TARGET0;ABL7,3,-2,9;ITEM3,-2,9;PRICE0,120,-45",
+            "DONE"
+          ],
+          "diagnostic": {}
+        }
+      }
+    },
+    "PRINTLIST214_guard_negative": {
+      "native_log_sha256": "c86ce00f400e5a02f5ec3ef7b1762cd4bd29de4aa093def425bf0c1701881010",
+      "observations": {
+        "e4309ce277eb8f28f8b1b652b6757b94845d4880b6df43326829ddc3ca66dd2c": {
+          "trace": [
+            "GUARD_ENTER_negative"
+          ],
+          "diagnostic": {
+            "location": [
+              "searchbound01.erb",
+              6
+            ],
+            "reason": "存在しない登録キャラクタを参照しようとしました"
+          }
+        }
+      }
+    },
+    "PRINTLIST214_guard_count": {
+      "native_log_sha256": "7769b51d9ed4aed38c2c26ca44272cc86ffa21dfa767a53cf4ae6f3e251874e1",
+      "observations": {
+        "12bb47798f2226b49a40d95402cc29dbc3de9d197be21a5d15e0ef3d3bcf8608": {
+          "trace": [
+            "GUARD_ENTER_count"
+          ],
+          "diagnostic": {
+            "location": [
+              "searchbound01.erb",
+              6
+            ],
+            "reason": "存在しない登録キャラクタを参照しようとしました"
+          }
+        }
+      }
+    }
+  }
+}

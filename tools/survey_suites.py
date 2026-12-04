@@ -84,6 +84,23 @@ GUI_PERFORMANCE_REPLAY = 'evidence/version-comparison-3.2.0/gui-performance'
 REVIEW05_REPLAY = 'evidence/version-comparison-3.2.0/review-05'
 
 
+def _survey_observation(row):
+    extra = row.get('additional_observation')
+    if not extra:
+        return row
+    details = extra.get('details', {})
+    readback = details.get('additional_readback', {})
+    if 'recorded_cli_replay' not in readback:
+        return row
+    # The archived tape-player diagnostic belongs to PyEmuera. Retain the
+    # real GUI readbacks from the same condition in the public case views.
+    readback = {name: {key: value for key, value in readback[name].items() if key != 'scope'}
+                for name in ('windows', 'linux') if name in readback}
+    return {**row, 'additional_observation': {**extra, 'details': {
+        **details, 'additional_readback': readback,
+    }}}
+
+
 def load_final_replay(root, directory=FINAL_REPLAY):
     """Read the candidate identified by the product inventory and verify every playlist ID."""
     summary = root / directory / 'summary.json'
@@ -139,7 +156,8 @@ def load_final_replay(root, directory=FINAL_REPLAY):
                         outcomes[comparison['outcome']] += 1
                     if outcomes != compatibility['outcome_counts'][platform]:
                         raise ValueError(f'{name}: Native comparison tally mismatch for {platform}')
-        playlists[name] = indexed
+        playlists[name] = ({key: _survey_observation(row) for key, row in indexed.items()}
+                           if directory == REVIEW05_REPLAY and name == 'main' else indexed)
     gui = []
     if 'gui' in report:
         raw = (summary.parent/'gui.jsonl').read_bytes()

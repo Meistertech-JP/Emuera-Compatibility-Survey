@@ -198,10 +198,8 @@ function plCase(article,index,id) {
     for (const final of [playlists.final_replay,playlists.optimized_replay]) {
     const row=final?.playlists[suite]?.[id];
     if (row) article.append(plDisclosure(final===playlists.optimized_replay
-        ? bilingual('3.2.0 描画高速化後の全件実測','3.2.0 full run after GUI optimization')
-        : playlists.scoped_acceptance
-        ? bilingual('3.2.0 前回候補の全件実測','3.2.0 previous candidate full run')
-        : bilingual('3.2.0 公開前最終候補','3.2.0 final pre-release candidate'),()=>{
+        ? bilingual('3.2.0 描画高速化後の版間比較','3.2.0 version comparison after GUI optimization')
+        : bilingual('3.2.0 以前の候補の版間比較','3.2.0 version comparison for an earlier candidate'),()=>{
         const panel=el('section');
         panel.append(el('code','pyz SHA-256 '+final.engine_sha256),
             el('p',bilingual('初回全件の製品ソースZIP','Product source ZIP for the initial full run')+' · '+final.source_zip_sha256));

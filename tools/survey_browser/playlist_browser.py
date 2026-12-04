@@ -37,23 +37,21 @@ def decode(raw, encoding=None):
     return "hex", "\n".join(raw[i:i+32].hex(" ") for i in range(0,len(raw),32))
 
 
+def comparison_view(replay):
+    """Project only the Emuera-comparable playlists into the case reader."""
+    if replay is None:
+        return None
+    return {key: replay[key] for key in ("engine_sha256", "source_zip_sha256", "directory")} | {
+        "playlists": {name: replay["playlists"][name] for name in ("main", "syntax", "supplemental")},
+    }
+
+
 def build(root, suites):
-    from survey_suites import GUI_PERFORMANCE_REPLAY, REVIEW05_REPLAY, load_final_replay, load_scoped_acceptance
+    from survey_suites import GUI_PERFORMANCE_REPLAY, REVIEW05_REPLAY, load_final_replay
     root=root.resolve()
-    replay = load_final_replay(root)
-    optimized = load_final_replay(root, GUI_PERFORMANCE_REPLAY)
-    review05 = load_final_replay(root, REVIEW05_REPLAY)
-    scoped = load_scoped_acceptance(root, replay)
-    if scoped and scoped['formal_comparison']:
-        scoped['formal_comparison'].pop('rows')
-    if replay:
-        # Product test IDs have their own ledger and no scenario card.
-        replay['playlists'].pop('regression')
-        replay.pop('formal_followups')
-    if optimized:
-        optimized['playlists'].pop('regression')
-    if review05:
-        review05['playlists'].pop('regression')
+    replay = comparison_view(load_final_replay(root))
+    optimized = comparison_view(load_final_replay(root, GUI_PERFORMANCE_REPLAY))
+    review05 = comparison_view(load_final_replay(root, REVIEW05_REPLAY))
     blobs={}
     with ExitStack() as stack:
         @lru_cache(None)
@@ -161,7 +159,7 @@ def build(root, suites):
                                "outputs":outputs,"removed":run["removed"]}
             main_runs[key]={"fixture":fixture_view(recipe,inputs),
                             "versions":versions,"comparison":pair["comparison"]}
-        return {"scoped_acceptance":scoped,"final_replay":replay,"optimized_replay":optimized,"review05":review05,
+        return {"final_replay":replay,"optimized_replay":optimized,"review05":review05,
                 "bodies":blobs,"main":main_plan["cases"],"runs":main_runs,
                 "syntax":{r["id"]:augment(r,True) for r in suites["syntax"]},
                 "items":{r["id"]:r for r in suites["supplemental-items"]},

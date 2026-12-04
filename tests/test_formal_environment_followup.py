@@ -5,7 +5,9 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from survey_suites import GUI_PERFORMANCE_REPLAY, load_final_replay, repository_file
+sys.path.insert(0, str(ROOT / 'tools/survey_browser'))
+from playlist_browser import comparison_view
+from survey_suites import GUI_PERFORMANCE_REPLAY, REVIEW05_REPLAY, load_final_replay, repository_file
 
 
 class FormalEnvironmentFollowupTests(unittest.TestCase):
@@ -29,6 +31,20 @@ class FormalEnvironmentFollowupTests(unittest.TestCase):
             self.assertTrue(row['timestamp_basis'])
             for evidence in row['evidence']:
                 repository_file(ROOT, evidence['path'])
+
+    def test_case_view_uses_comparable_results_without_product_followups(self):
+        view = comparison_view(load_final_replay(ROOT, GUI_PERFORMANCE_REPLAY))
+        self.assertEqual(set(view['playlists']), {'main', 'syntax', 'supplemental'})
+        self.assertEqual(set(view), {'playlists', 'engine_sha256', 'source_zip_sha256', 'directory'})
+        review05 = load_final_replay(ROOT, REVIEW05_REPLAY)
+        row = review05['playlists']['main']['TINPUTINVALIDRETRY01']
+        readback = row['additional_observation']['details']['additional_readback']
+        self.assertEqual(set(readback), {'windows', 'linux'})
+        for observed in readback.values():
+            self.assertTrue(observed['first_wait_preserved_after_reject'])
+            self.assertEqual(observed['marker'], 'RESULT=7; AFTER_TINPUT_INVALID_RETRY')
+        self.assertEqual({row['native_compatibility'][os]['outcome'] for os in readback},
+                         {'unverified'})
 
 
 if __name__ == '__main__':
