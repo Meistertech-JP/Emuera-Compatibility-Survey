@@ -7,7 +7,7 @@ Run these commands from the survey root. Supply a PyEmuera zipapp and a new dire
 | Playlist | Scope |
 | --- | --- |
 | `main` | All 2,898 main scenarios. Cases sharing the same ERB, configuration and inputs can refer to one execution. Some cases cover a stop boundary. |
-| `regression` | All 3,925 IDs for released 3.1.0, 4,071 for the earlier 3.2.0 click-input candidate (`2e06e83a…`), 4,098 for either earlier 3.2.0 candidate (`2747acdd…` and `5206bbd7…`), 4,151 for `4c612285…`, or 4,175 for `98d99c32…`, with the matching test IDs and fixtures. |
+| `regression` | All 3,925 IDs for released 3.1.0, 4,071 for the earlier 3.2.0 click-input candidate (`2e06e83a…`), 4,098 for either earlier 3.2.0 candidate (`2747acdd…` and `5206bbd7…`), 4,151 for `4c612285…`, or 4,175 for either `98d99c32…` or `170cd638…`, with the matching test IDs and fixtures. |
 | `syntax` | All 114 separately registered grammar cases. Diagnostics and stop locations are observations for invalid input. |
 | `supplemental` | All 83 registered execution modes across 16 supplementary items. The ledger also describes the four items without an independent executable mode. |
 
