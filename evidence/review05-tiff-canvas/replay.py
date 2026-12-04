@@ -14,11 +14,13 @@ from zipfile import ZipFile
 parser = argparse.ArgumentParser(description='Compare graphics pixel readback with a saved Emuera log.')
 parser.add_argument('run', type=Path)
 parser.add_argument('output', type=Path)
-parser.add_argument('--family', choices=('TIFF', 'JPEG'), default='TIFF')
+parser.add_argument('--family', choices=('TIFF', 'JPEG', 'ICO'), default='TIFF')
 args = parser.parse_args()
 here = args.run
-label = args.family + '='
-done = args.family + ('_MATRIX_DONE' if args.family == 'TIFF' else '_VERTICAL_DONE')
+# The ICO fixture reuses the matrix probe's recorded markers.
+marker = 'TIFF' if args.family == 'ICO' else args.family
+label = marker + '='
+done = marker + ('_VERTICAL_DONE' if args.family == 'JPEG' else '_MATRIX_DONE')
 game = here/'game'
 with ZipFile(here/'input/fixture.zip') as archive:
     archive.extractall(game)
@@ -30,7 +32,7 @@ def by_case(lines):
     assert lines[-1] == done
     for line in lines[:-1]:
         if line.startswith(label):
-            i = int(re.fullmatch(label + r'(\d+) RC=1',line)[1])
+            i = int(re.fullmatch(label + r'(\d+) RC=-?\d+', line)[1])
             cases[i] = [line]
         else:
             cases[i].append(line)
