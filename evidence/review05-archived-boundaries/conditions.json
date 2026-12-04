@@ -1,0 +1,230 @@
+{
+  "engine_sha256": "55aed0caf8808bdc6bb9e22368ef1ddf32766a3e66ef603bbd7c7484cbfe2590",
+  "native_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "cases": {
+    "NUM_ASSIGN_STOPPED_STATE_BADINDEX_20261116": {
+      "condition": "num_assign_stopped_state_badindex_20261116_review05_archived_boundary",
+      "scope": {
+        "en": "Bad index 2 stops at line 14. The two destination elements and five other debugger values match Emuera at the stop.",
+        "ja": "不正な添字2で14行目に停止。停止時点での代入先2要素とデバッガーで読んだ5変数が本家と一致。"
+      },
+      "native_sources": [
+        {
+          "path": "evidence/numeric-stop-readback-20261124/DEBUG_CONSOLE_VALUE.txt",
+          "sha256": "425b0a57e8f64d68d84c322764ddf49afed663ba2a6cac45786138c9cb635c9c"
+        }
+      ],
+      "values": {
+        "file": "REVIEW.ERB",
+        "line": 14,
+        "diagnostic": "配列型変数ZZVの第１引数(2)は配列の範囲外です",
+        "state_at_stop": "V0=0|V1=0|A=2|B=1|C=701|E=11|F=2"
+      },
+      "successor": null
+    },
+    "TRAINLIFE220_dot-eventtrain": {
+      "condition": "trainlife220_dot-eventtrain_review05_archived_boundary",
+      "scope": {
+        "en": "The original DOTRAIN case matches the EVENTTRAIN, EVENTCOM and COM1 state trace and completion marker, including RESULT=701 at the first trace.",
+        "ja": "元のDOTRAIN条件で、EVENTTRAIN・EVENTCOM・COM1の状態と完了マーカーを照合。最初のRESULT=701も一致。"
+      },
+      "native_sources": [
+        {
+          "path": "evidence/trainlife220-queue-copy-observed-historical/dot-eventtrain/outputs/Emuera/native-01/emuera.log",
+          "sha256": "96dd70fd7ce0703ddab22c4ca8c162fb054844530e8e4b3db86efd278cd5888c"
+        }
+      ],
+      "values": [
+        "CASE220_START",
+        "T|EVENTTRAIN|N=0|S=0|H=0|E=0|SEL=0|P=-1|NEXT=-1|R=701|SKIP=0|UP=0|DOWN=0|CUP=0|NOW=0|SRC=0",
+        "UNREACHED_DOT_EVENTTRAIN",
+        "T|EVENTCOM|N=0|S=0|H=0|E=1|SEL=1|P=-1|NEXT=-1|R=0|SKIP=0|UP=0|DOWN=0|CUP=0|NOW=0|SRC=0",
+        "T|COM1|N=1|S=0|H=0|E=1|SEL=1|P=-1|NEXT=-1|R=0|SKIP=0|UP=0|DOWN=0|CUP=0|NOW=0|SRC=0",
+        "CASE220_DONE"
+      ],
+      "successor": null
+    },
+    "UIQUERY236_lifecycle-method": {
+      "condition": "uiquery236_lifecycle-method_review05_archived_boundary",
+      "scope": {
+        "en": "The original background/sprite method fixture reaches DONE236 and matches the returned values and selected state. Pixel placement and front-end appearance are outside this observation.",
+        "ja": "元の背景・スプライト命令形fixtureでDONE236まで進み、戻り値と記録した状態が一致。画素配置とフロントエンドの外観は別の観測。"
+      },
+      "native_sources": [
+        {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_lifecycle-method/outputs/Emuera/native-01/emuera.log",
+          "sha256": "48dd0bddfbbacfa63318fd731525f70a319911acc4089cc96ee25f549d5f9eed"
+        }
+      ],
+      "values": [
+        "SETUP236 G=1",
+        "SETUP236 S=1",
+        "STEP236 CBGSETG V=1 R=1",
+        "STEP236 CBGSETSPRITE V=1 R=1",
+        "STEP236 CBGSETBMAPG V=1 R=1",
+        "STEP236 CBGSETBUTTONSPRITE V=1 R=1",
+        "STEP236 CBGREMOVERANGE V=1 R=1",
+        "STEP236 CBGCLEARBUTTON V=1 R=1",
+        "STEP236 CBGREMOVEBMAP V=1 R=1",
+        "STEP236 CBGCLEAR V=1 R=1",
+        "OBS236 V=1 R=1 A=0",
+        "DONE236"
+      ],
+      "successor": null
+    },
+    "SELECTROLE284_CURRENT_PUBLIC": {
+      "condition": "selectrole284_current_public_review05_archived_boundary",
+      "scope": {
+        "en": "The nested fixture yields the same five debug trace markers. The separate historical fallback is covered by PILOTSELECT15_REVIEW05_READBACK.",
+        "ja": "入れ子のfixtureでデバッグ5行を照合。別fixtureのフォールバックはPILOTSELECT15_REVIEW05_READBACKを参照。"
+      },
+      "native_sources": [
+        {
+          "path": "evidence/role-and-key-archived-observations/F284_ORIGINAL_NESTED/native-1.log",
+          "sha256": "b6c8b0a8c40db57303ca50ec93415e443573f54859ff251049db4ef95273c885"
+        }
+      ],
+      "values": [
+        "TRACE_BEFORE_SELECT",
+        "TRACE_OUTER_CASE2",
+        "TRACE_INNER_CASE3",
+        "TRACE_AFTER_INNER",
+        "TRACE_AFTER_SELECT"
+      ],
+      "successor": "PILOTSELECT15_REVIEW05_READBACK"
+    },
+    "HOST247_default_host_show4": {
+      "condition": "host247_default_host_show4_review05_archived_boundary",
+      "scope": {
+        "en": "With the recorded Emuera client geometry supplied to the replay host, CLIENTWIDTH/CLIENTHEIGHT and continuation match. Current default window geometry is outside this comparison.",
+        "ja": "本家のクライアント寸法を再生ホストに与え、CLIENTWIDTH・CLIENTHEIGHTと後続処理を照合。現在の既定ウィンドウ寸法は別の観測。"
+      },
+      "native_sources": [
+        {
+          "path": "evidence/console-host-observations-originals/HOST247_default_host_show4/native-01.log",
+          "sha256": "87d46bda0b499df15c334c507532b3a7a832a80707bb456fda4322afd0661011"
+        }
+      ],
+      "values": [
+        "WIDTH243 V=760",
+        "HEIGHT243 V=461",
+        "DONE243"
+      ],
+      "successor": null
+    },
+    "CLICONSOLE228_PRECONDITION": {
+      "condition": "cliconsole228_precondition_review05_archived_boundary",
+      "scope": {
+        "en": "With the recorded Emuera client geometry supplied to the replay host, both dimension reads and DONE_CASE228 match. Classic or redirected console geometry is outside this comparison.",
+        "ja": "本家のクライアント寸法を再生ホストに与え、寸法の読取りとDONE_CASE228までの継続を照合。クラシックコンソールやリダイレクト経路の寸法は別の観測。"
+      },
+      "native_sources": [
+        {
+          "path": "evidence/cliconsole228-host-replay-followup/raw/Native-1/emuera.log",
+          "sha256": "40854107911a79b553770ec8593baca08cd77e7c5db82acca5391d1e84a9e865"
+        }
+      ],
+      "values": [
+        "CLIENTWIDTH=760",
+        "CLIENTHEIGHT=461",
+        "DONE_CASE228"
+      ],
+      "successor": null
+    },
+    "CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116": {
+      "condition": "convert_exploratory_outputlog_gate_20261116_review05_archived_boundary",
+      "scope": {
+        "en": "The original observer stops in ZZARG2 at line 25 because OUTPUTLOG is forbidden in a function. Its state marker is reached and CONVERT does not return. See the separate successor for base 1.",
+        "ja": "元の観測用ERBはOUTPUTLOGを関数内で使ったため、ZZARG2の25行目で停止。停止前の状態行まで一致し、CONVERTは戻らない。基数1の挙動は後続ケースを参照。"
+      },
+      "native_sources": [
+        {
+          "path": "evidence/blocked-historical-inputs-20261127/original-stops/42972e3f746575b9281edbaca5dd4e9d2cd95c8bbebd6563ea33cdbf1bc645f9.bin",
+          "sha256": "42972e3f746575b9281edbaca5dd4e9d2cd95c8bbebd6563ea33cdbf1bc645f9"
+        }
+      ],
+      "values": {
+        "file": "SLICE_RADIX.ERB",
+        "line": 25,
+        "diagnostic": "OUTPUTLOG命令は#FUNCTION中で使うことはできません",
+        "before_stop": [
+          "BEFORE CONVERT_EXPR_RADIX_1",
+          "ARG2 COUNT=1 ORDER=2 INT=777 STR=[SENTINEL]"
+        ]
+      },
+      "successor": "CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116"
+    },
+    "CONVERT_EXPLORATORY_ROUTING_LITERAL_FAILURE_20261116": {
+      "condition": "convert_exploratory_routing_literal_failure_20261116_review05_archived_boundary",
+      "scope": {
+        "en": "The first six conversion readbacks, including evaluation order, match. The original stops at line 71 on the out-of-range integer literal. The revised literal permits the last two conversions and completion.",
+        "ja": "先行する変換6回の結果と引数評価順が一致。原入力は71行目の整数リテラル範囲外で停止。リテラルを修正した別fixtureでは最後の2回と完了まで一致。"
+      },
+      "native_sources": [
+        {
+          "path": "evidence/historical-partial-observations/CONVERT_EXPLORATORY_ROUTING_LITERAL_FAILURE_20261116/native-1.log",
+          "sha256": "7bbe810012e39f9ef87381c4d6d10e53b6554dd7a41cc3e70ee889dea1dd177d"
+        },
+        {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_ROUTING_RADICES_SAFE_MIN_20261116_20261116/0/native.log",
+          "sha256": "01429516de40ecac361d389ecad4d8c741044015d738453dba1d47e9bd42c0fa"
+        }
+      ],
+      "values": {
+        "file": "MAIN.ERB",
+        "line": 71,
+        "diagnostic": "\"9223372036854775808\"は64ビット符号付き整数の範囲を超えています",
+        "before_stop": [
+          "BEFORE_CV0_EXPR",
+          "CV0_EXPR OUT=[1010] R=777 RS=[KEEP] A=2 B=21 C=71",
+          "BEFORE_CV0_METHOD",
+          "CV0_METHOD OUT=[HOLD] R=777 RS=[1010] A=2 B=21 C=71",
+          "BEFORE_CV1_EXPR",
+          "CV1_EXPR OUT=[10] R=777 RS=[KEEP] A=2 B=21 C=71",
+          "BEFORE_CV1_METHOD",
+          "CV1_METHOD OUT=[HOLD] R=777 RS=[10] A=2 B=21 C=71",
+          "BEFORE_CV2_EXPR",
+          "CV2_EXPR OUT=[a] R=777 RS=[KEEP] A=2 B=21 C=71",
+          "BEFORE_CV2_METHOD",
+          "CV2_METHOD OUT=[HOLD] R=777 RS=[a] A=2 B=21 C=71"
+        ],
+        "successor_completed": [
+          "CV0_EXPR OUT=[1010] R=777 RS=[KEEP] A=2 B=21 C=71",
+          "CV0_METHOD OUT=[HOLD] R=777 RS=[1010] A=2 B=21 C=71",
+          "CV1_EXPR OUT=[10] R=777 RS=[KEEP] A=2 B=21 C=71",
+          "CV1_METHOD OUT=[HOLD] R=777 RS=[10] A=2 B=21 C=71",
+          "CV2_EXPR OUT=[a] R=777 RS=[KEEP] A=2 B=21 C=71",
+          "CV2_METHOD OUT=[HOLD] R=777 RS=[a] A=2 B=21 C=71",
+          "CV3_EXPR OUT=[8000000000000000] R=777 RS=[KEEP] A=2 B=21 C=71",
+          "CV3_METHOD OUT=[HOLD] R=777 RS=[8000000000000000] A=2 B=21 C=71",
+          "DONE_CONVERT_ROUTING"
+        ]
+      },
+      "successor": "CONVERT_FINAL_CONVERT_ROUTING_RADICES_SAFE_MIN_20261116_20261116"
+    },
+    "UNICODE_UNIT_REGEX_OBSERVER_INVALID_STRLENU_20261116": {
+      "condition": "unicode_unit_regex_observer_invalid_strlenu_20261116_review05_archived_boundary",
+      "scope": {
+        "en": "The original observer prints the regex controls and then rejects the use of STRLENU as a function at line 12. The valid unicode slice observer is a separate successor.",
+        "ja": "元の観測用ERBは正規表現の対照結果を表示後、12行目のSTRLENUの関数呼び出しを拒否。正常なUnicode切り出しは別の後続ケースを参照。"
+      },
+      "native_sources": [
+        {
+          "path": "evidence/blocked-historical-inputs-20261127/original-stops/2e53b80cbb7c5032eebe3b16f0c4fbcb1fe6de8a08d51301c645b0ba198fb76e.bin",
+          "sha256": "2e53b80cbb7c5032eebe3b16f0c4fbcb1fe6de8a08d51301c645b0ba198fb76e"
+        }
+      ],
+      "values": {
+        "file": "MAIN.ERB",
+        "line": 12,
+        "diagnostic": "命令名\"STRLENU\"が関数のように使われています",
+        "before_stop": [
+          "PATTERN=[\\u0041] HIGH=[\\uD83D] LOW=[\\uDE00]",
+          "CTRL_A=1",
+          "CTRL_B=0"
+        ]
+      },
+      "successor": "UNICODE_UNIT_REGEX_OBSERVER_20261116"
+    }
+  }
+}
