@@ -112,11 +112,16 @@ function plSupplementaryEvidence(saved) {
             '主再生の判定に加え、別条件で保存された観測の出典を示します。',
             'This section shows the main replay outcomes and the sources of separately recorded observations.')),
             el('p', lang === 'ja' ? entry.scope_ja : entry.scope_en),
-            el('p', `Windows: ${outcomes.windows} · Linux: ${outcomes.linux}`),
-            el('p', anchor(ledger.path, ledger.path + ':' + ledger.line), ' · SHA-256 ', el('code', ledger.sha256)));
+            el('p', `Windows: ${outcomes.windows} · Linux: ${outcomes.linux}`));
+        const primary = el('p');
+        primary.append(anchor(ledger.path, ledger.path + ':' + ledger.line), ' · SHA-256 ', el('code', ledger.sha256));
+        panel.append(primary);
         const source = saved.observation_ledger;
-        if (source.path !== ledger.path) panel.append(el('p', bilingual('保存観測の台帳', 'Saved observation ledger') + ' · ',
-            anchor(source.path, source.path + ':' + source.line), ' · SHA-256 ', el('code', source.sha256)));
+        if (source.path !== ledger.path) {
+            const recorded = el('p', bilingual('保存観測の台帳', 'Saved observation ledger') + ' · ');
+            recorded.append(anchor(source.path, source.path + ':' + source.line), ' · SHA-256 ', el('code', source.sha256));
+            panel.append(recorded);
+        }
 
         const {evidence_locators, ...details} = entry.details;
         const sources = el('ul');
@@ -169,7 +174,7 @@ function plFormalReview() {
         const id = el('input');
         id.type = 'search';
         label.append(id);
-        const result = el('p');
+        const result = el('div');
         result.setAttribute('aria-live', 'polite');
         id.addEventListener('input', () => {
             const key = id.value.trim();
@@ -183,9 +188,10 @@ function plFormalReview() {
                 }
             } else if (key) result.textContent = bilingual('該当する試験IDがありません。', 'No exact test ID match.');
         });
-        panel.append(el('p', el('code', 'pyz SHA-256 ' + review.engine_sha256)),
-            el('p', anchor(review.directory+'/regression.jsonl', bilingual('正式回帰の全結果', 'Full formal regression ledger'))),
-            label, result);
+        const identity = el('p'), ledger = el('p');
+        identity.append(el('code', 'pyz SHA-256 ' + review.engine_sha256));
+        ledger.append(anchor(review.directory+'/regression.jsonl', bilingual('正式回帰の全結果', 'Full formal regression ledger')));
+        panel.append(identity, ledger, label, result);
         return panel;
     }));
 }
