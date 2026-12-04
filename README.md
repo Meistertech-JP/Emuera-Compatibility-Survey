@@ -6,11 +6,11 @@ Emuera runs variants written in ERB and CSV. This repository records how selecte
 
 The initial ledger contains 694 typed targets, 2,898 main scenarios, 3,359 requirements, 114 separate grammar cases, and 16 supplemental items. Later records keep the original scenario verdicts and add versioned runs, saved observations, and comparisons. A shared run can supply records for several cases, so a row count is not a count of process launches.
 
-Survey 1.2.0 is a pre-release candidate. The earlier two 3.2.0 product builds have 4,071 formal IDs (earlier click-input candidate) and 4,098 (previous frozen candidate). For product regression tests, use the zipapp SHA-256 to look up the formal test IDs and the matching product source, including builds that share a version number. [Changelog](CHANGELOG.md) · [Regression inventory](cases/regression-inventories/index.json)
+Survey 1.2.0 is a pre-release candidate. The current 3.2.0 candidate (`4c612285…`) has 4,151 formal product regression tests. For product regression tests, use the zipapp SHA-256 to look up the formal test IDs and the matching product source, including builds that share a version number. [Changelog](CHANGELOG.md) · [Regression inventory](cases/regression-inventories/index.json)
 
 The previous frozen build (`2747acdd…`) ran 4,098 formal regression IDs (PASS / SKIP / FAIL / ERROR: 4085 / 8 / 2 / 3). [Candidate results and hashes](evidence/version-comparison-3.2.0/final-candidate/README.md)
 
-Compatibility verdicts use saved Emuera 1.824+v24 observations. GUI comparisons cover input and rendering behavior observable in Emuera, including rendering performance measured against Emuera under the same conditions. PyEmuera maintains tests for its translation features, JSONL protocol, and reference-GUI-specific behavior. The product regression suite has its own playlist.
+Compatibility verdicts use saved Emuera 1.824+v24 observations. GUI comparisons cover input and rendering behavior observable in Emuera. Rendering performance measurements can use the same operations in both engines, with the environment and measurement conditions recorded. PyEmuera-specific features, such as loading translation settings and the JSONL protocol, belong to the separate product regression playlist.
 
 [Native exit confirmation comparison](evidence/version-comparison-3.2.0/exit-confirmation/README.md)
 

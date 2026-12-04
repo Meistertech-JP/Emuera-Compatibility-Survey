@@ -7,7 +7,7 @@ Run these commands from the survey root. Supply a PyEmuera zipapp and a new dire
 | Playlist | Scope |
 | --- | --- |
 | `main` | All 2,898 main scenarios. Cases sharing the same ERB, configuration and inputs can refer to one execution. Some cases cover a stop boundary. |
-| `regression` | All 3,925 IDs for released 3.1.0, 4,071 for the earlier 3.2.0 click-input candidate (`2e06e83a…`), or 4,098 for each frozen 3.2.0 candidate (`2747acdd…` and `5206bbd7…`), with the matching test IDs and fixtures. |
+| `regression` | All 3,925 IDs for released 3.1.0, 4,071 for the earlier 3.2.0 click-input candidate (`2e06e83a…`), 4,098 for either earlier 3.2.0 candidate (`2747acdd…` and `5206bbd7…`), or 4,151 for the current candidate (`4c612285…`), with the matching test IDs and fixtures. |
 | `syntax` | All 114 separately registered grammar cases. Diagnostics and stop locations are observations for invalid input. |
 | `supplemental` | All 83 registered execution modes across 16 supplementary items. The ledger also describes the four items without an independent executable mode. |
 
@@ -71,7 +71,7 @@ When two builds share a version number, `list` shows the full SHA-256 alongside 
 
 The following figures describe the previous build. Its three source archives contain the zipapp with SHA-256 `2747acdd6dc15bd4081c2a66c6bef67c40e62cd5be187631e14047d8ddbf00e2`. The source ZIP used for the four initial playlists was `3fe1b9b9ceb0ff0ff2b7a144d5551583afd4706e8e41bef7b9a4210907e5b9b9`, with reference GUI tree `6a7711ebb6081386faf9e6cf6f4d0cb88e86eeb032e69264da7a89346ab70e30`. The intermediate source ZIP with updated guides was `2cedefa1a9aacdcea7f3e2357e48b8d894fdc0e62f935b65e7713c7ff8d2dc12`. The distributed source ZIP after the hover correction is `54989d33c4d6e2abce7dfc6e10723113d0b4436a9fcfddb4cf9d08c32a41a734`, with reference GUI tree `fcc2fa4bbcf233ec370ee937e25e4eb381f9d015b875e65dbddefb52c2204132`. A normal `regression --engine` restores all 4,057 files from this distribution. The earlier 4,071-ID click-input build and the 4,098-ID frozen candidate use distinct zipapps. [Replay of the final PyEmuera 3.2.0 pre-release candidate](../../evidence/version-comparison-3.2.0/final-candidate/README.md)
 
-Compatibility verdicts use saved Emuera 1.824+v24 observations. GUI comparisons cover input and rendering behavior observable in Emuera, including rendering performance measured against Emuera under the same conditions. PyEmuera maintains tests for its translation features, JSONL protocol, and reference-GUI-specific behavior. The product regression suite has its own playlist.
+When JSONL is used to read an ERB-observable value, record how the value was obtained. Use the corresponding Native observation under the same conditions for the compatibility verdict. Protocol behavior and loading translation settings are covered by the product regression playlist. Rendering performance measured with the same operations in both engines can be reported separately from compatibility verdicts.
 
 ## Focused retesting with another zipapp
 
