@@ -69,7 +69,7 @@ class RecordsTests(unittest.TestCase):
             write_rows(root / "cases/requirements.jsonl", [
                 {"target": ["command_or_syntax", "PRINT"], "requirement": {"i": "REQ0006"}},
                 {"target": ["command_or_syntax", "PRINT"], "requirement": {"i": "REQ0007"}}])
-            write_rows(root / "cases/cases.jsonl", [{"case_id": "existing"}])
+            write_rows(root / "cases/cases.jsonl", [{"case_id": "existing"}, {"case_id": "another"}])
             (root / "compatibility/engines.json").write_text(json.dumps({"engines": [
                 {"engine": "Baseline", "builds": [{"sha256": "a" * 64}]},
                 {"engine": "Future", "builds": [{"sha256": "b" * 64}]},
@@ -84,6 +84,19 @@ class RecordsTests(unittest.TestCase):
             self.assertEqual(len(positive.by_case["STRUCTURE-TEST"]["runs"]), 2)
             self.assertEqual(positive.observations["observed-baseline"]["value"], " \n")
             self.assertEqual(positive.observations["observed-future"]["value"], "\n")
+
+            shared = deepcopy(original)
+            shared[0]["related_case_ids"] = ["existing", "another"]
+            self.assertEqual(validate(shared).presentation()["STRUCTURE-TEST"]["related_case_ids"], ["existing", "another"])
+            for links in ([], ["existing", "existing"], ["unknown"]):
+                shared[0]["related_case_ids"] = links
+                with self.assertRaisesRegex(ValueError, "invalid historical case links"):
+                    validate(shared)
+            shared[0].update(related_case_ids=["existing"], related_case_id="existing")
+            with self.assertRaisesRegex(ValueError, "use one form"):
+                validate(shared)
+            del shared[0]["related_case_ids"]
+            self.assertEqual(validate(shared).presentation()["STRUCTURE-TEST"]["related_case_ids"], ["existing"])
 
             changes = (
                 (0, "id", "existing", "duplicate case"),

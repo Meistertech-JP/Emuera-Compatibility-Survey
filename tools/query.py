@@ -2833,6 +2833,7 @@ def _case_evidence_lookup(root):
         raise ValueError('duplicate or empty case rows in the ledger')
     registry_path = 'compatibility/records.jsonl'
     registered_by_id = {}
+    followups = {}
     scope_corrections = {}
     helper_root = Path(__file__).with_name('survey_browser')
 
@@ -2854,6 +2855,8 @@ def _case_evidence_lookup(root):
                 if key in registered_by_id or (historical and historical['case_id'] != case_id):
                     raise ValueError('ambiguous registered case ID')
                 registered_by_id[key] = (case_id, group)
+                for parent in group['related_case_ids']:
+                    followups.setdefault(parent, []).append(case_id)
     route_catalog = load_helper('current_case_routes')
     active_routes = {}
     if route_catalog.ROUTE_INDEX in inventory:
@@ -3085,6 +3088,8 @@ def _case_evidence_lookup(root):
         routes = reproduction_routes(case['case_id'])
         if routes:
             result['reproduction_routes'] = routes
+        if case['case_id'] in followups:
+            result['registered_followup_ids'] = followups[case['case_id']]
         return result
 
     def lookup(term):

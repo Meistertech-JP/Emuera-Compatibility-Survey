@@ -13,13 +13,15 @@ Search by case ID, verdict or target name. A case shows its saved conditions, sc
 | Record kind | Fields in addition to `kind` and `id` |
 | --- | --- |
 | `artifact` | `path` under `evidence/`, `bytes`, lowercase `sha256`, `role`, `condition_id`, `provenance` |
-| `case` | `targets` as kind/name pairs, `requirement_ids`, `condition_id`, bilingual `purpose`, `expected_channels`; optional `related_case_id` |
+| `case` | `targets` as kind/name pairs, `requirement_ids`, `condition_id`, bilingual `purpose`, `expected_channels`; optional `related_case_id` or `related_case_ids` |
 | `run` | `case_id`, `engine_sha256`, `condition_id`, artifact IDs in `fixture` and `evidence`, `execution` with environment, outcome and record_id. Use `archive_row` for a saved run, or `repeat_of` for a new run using the saved condition. |
 | `observation` | `run_id`, `channel`, `status`, run evidence IDs and bilingual `scope`; optional selector and bilingual `correction` |
 | `comparison` | Two `observations`, `requirement_ids`, `rule` (`exact`), bilingual `scope`; optional `regression.expected_observation_id` |
 | `scope_correction` | Historical `case_id`, `previous_sha256`, and bilingual `scope` and `reason` |
 
 A bilingual object has `ja` and `en` string fields. Channels include stdout, stderr, display_history, html_readback, outputlog, state, debugger, gui, pixels, input_wait, diagnostic and save_file. The validator derives the value from the capture tagged with that channel. By default it decodes the complete UTF-8 capture. A selector can specify an `encoding`, a one-based `line`, or a JSON `pointer` for typed values. Spaces and newline sequences are preserved. Fields `value` and `verdict`, when supplied, are assertions checked against the evidence and the comparison rule. An `unobserved` or `unreachable` observation has a null value and yields an `insufficient` comparison.
+
+Use `related_case_ids` when one condition contains observations for multiple historical scenarios. Each engine execution has a single run record. Individual observations can select different values from that run's capture. The historical scenario links are searchable in the case browser, case-evidence CLI and SQLite index.
 
 Use the `row_id` of a saved entry in runs.jsonl for `archive_row` and supply an empty `execution` object. A new run for that historical condition supplies its own execution and uses the same row ID in `repeat_of`. Fixture paths and digests must match the saved row. The archived side references the original capture and selects its value. For a case-level check without an established requirement link, use an empty `requirement_ids` list. A regression export requires the condition to support a specific requirement.
 

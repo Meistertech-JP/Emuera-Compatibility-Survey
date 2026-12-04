@@ -65,7 +65,7 @@ from survey_suites import (
 TOOLS_DIR = Path(__file__).resolve().parent
 DEFAULT_ROOT = TOOLS_DIR.parent
 DEFAULT_DB = Path(tempfile.gettempdir()) / 'emuera-survey-case-index.sqlite3'
-SCHEMA_VERSION = '5'
+SCHEMA_VERSION = '6'
 
 INPUT_SLOTS = ('byte_match_only', 'shared_inputs', 'case_linked_evidence')
 OUTPUT_CATEGORY = 'output'
@@ -293,6 +293,11 @@ CREATE TABLE registered_runs (
     engine_sha256 TEXT NOT NULL, payload TEXT NOT NULL
 );
 CREATE INDEX idx_registered_runs_case ON registered_runs(case_id, engine_sha256);
+CREATE TABLE registered_case_links (
+    historical_case_id TEXT NOT NULL REFERENCES cases(case_id),
+    followup_case_id TEXT NOT NULL REFERENCES cases(case_id),
+    PRIMARY KEY (historical_case_id, followup_case_id)
+);
 CREATE TABLE registered_artifacts (
     id TEXT PRIMARY KEY, sha256 TEXT NOT NULL, payload TEXT NOT NULL
 );
@@ -1068,6 +1073,8 @@ def _ingest_registered(conn, groups):
     conn.executemany('INSERT INTO registered_artifacts VALUES(?,?,?)', (
         (key, row['sha256'], canonical_json(row)) for key, row in artifacts.items()))
     for cid, group in groups.items():
+        conn.executemany('INSERT INTO registered_case_links VALUES(?,?)',
+                         ((related, cid) for related in group['related_case_ids']))
         for row in group['runs']:
             conn.execute('INSERT INTO registered_runs VALUES(?,?,?,?)',
                          (row['id'], cid, row['engine_sha256'], canonical_json(row)))
@@ -1300,6 +1307,17 @@ def query_case(db_path, case_id, suite=None):
                     ' ON r.id=link.run_id WHERE r.case_id=?) ORDER BY a.id'),
             }.items()
         }
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='registered_case_links'").fetchone():
+            related = [item[0] for item in conn.execute(
+                'SELECT historical_case_id FROM registered_case_links WHERE followup_case_id=? ORDER BY historical_case_id',
+                (case_id,))]
+            followups = [item[0] for item in conn.execute(
+                'SELECT followup_case_id FROM registered_case_links WHERE historical_case_id=? ORDER BY followup_case_id',
+                (case_id,))]
+            if related:
+                result['related_historical_case_ids'] = related
+            if followups:
+                result['registered_followup_ids'] = followups
         links = conn.execute(
             'SELECT position, source, collection, availability, role, path,'
             ' sha256, record_path, record_pointer, payload'

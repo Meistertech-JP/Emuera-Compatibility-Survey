@@ -13,11 +13,13 @@
 | レコード種別 | `kind`・`id` に加える項目 |
 | --- | --- |
 | `artifact` | `evidence/` 内の `path`、`bytes`、小文字の `sha256`、`role`、`condition_id`、`provenance` |
-| `case` | 種別と名称の組を並べた `targets`、`requirement_ids`、`condition_id`、日英の `purpose`、`expected_channels`。後続ケースは任意の `related_case_id` |
+| `case` | 種別と名称の組を並べた `targets`、`requirement_ids`、`condition_id`、日英の `purpose`、`expected_channels`。後続ケースは任意の `related_case_id` または `related_case_ids` |
 | `run` | `case_id`、`engine_sha256`、`condition_id`、証拠IDを並べた `fixture` と `evidence`、環境・終了状態・原票IDを記した `execution`。保存実行には `archive_row`、保存条件の再実行には `repeat_of` |
 | `observation` | `run_id`、`channel`、`status`、実行の証拠IDと日英の `scope`。抽出方法は任意の `selector`、訂正理由は任意の `correction` |
 | `comparison` | 2件の `observations`、`requirement_ids`、比較規則 `rule`（`exact`）、日英の `scope`。回帰抽出には `regression.expected_observation_id` を指定 |
 | `scope_correction` | 元の `case_id`、`previous_sha256`、訂正後の説明 `scope` と理由 `reason`（日英） |
+
+一つの条件の実行で複数の歴史ケースを観測した場合は、`related_case_ids` を使います。エンジンの実行ごとに `run` を1件登録し、観測ごとに原票の該当値を指定します。関連ケースはブラウザー、証拠照会CLI、SQLiteから検索できます。
 
 日英のオブジェクトは `ja` と `en` の文字列を持ちます。標準出力、論理表示履歴、HTML読み戻し、保存ログ、結果変数、デバッガー、画素、入力待ちなどのチャンネルを区別します。値は指定チャンネルの原票から抽出し、既定はUTF-8の全文です。`selector` で文字コード `encoding`、1始まりの行番号 `line`、型付き値のJSON `pointer` を指定できます。空白と改行は保持します。任意の `value` と `verdict` は根拠と照合するためのアサーションです。`unobserved` と `unreachable` の値は null で、比較判定は `insufficient` になります。
 

@@ -21,7 +21,7 @@ FIELDS = {
     "scope_correction": {"case_id", "previous_sha256", "scope", "reason"},
 }
 OPTIONAL = {
-    "case": {"related_case_id"},
+    "case": {"related_case_id", "related_case_ids"},
     "run": {"archive_row", "repeat_of"},
     "observation": {"correction", "selector", "value"},
     "comparison": {"regression", "verdict"},
@@ -75,6 +75,15 @@ def labels(value):
 
 def distinct(values):
     return isinstance(values, list) and all(map(text, values)) and len(values) == len(set(values))
+
+
+def historical_cases(case):
+    """Read the historical case IDs attached to a registered condition."""
+    if "related_case_ids" in case:
+        return case["related_case_ids"]
+    if "related_case_id" in case:
+        return [case["related_case_id"]]
+    return []
 
 
 def stable(value):
@@ -215,9 +224,11 @@ class Records:
             channels = case["expected_channels"]
             demand(distinct(channels) and channels and set(channels) <= CHANNELS and labels(case["purpose"])
                    and text(case["condition_id"]), f"{cid}: invalid case condition")
-            if "related_case_id" in case:
-                parent = case["related_case_id"]
-                demand(parent != cid and parent in baseline, f"{cid}: unknown or cyclic predecessor")
+            parents = historical_cases(case)
+            demand(not ("related_case_id" in case and "related_case_ids" in case),
+                   f"{cid}: use one form of historical case links")
+            demand(distinct(parents) and ("related_case_ids" not in case or parents)
+                   and all(parent in baseline for parent in parents), f"{cid}: invalid historical case links")
         raw = {aid: verify_artifact(root, artifact) for aid, artifact in self.artifacts.items()}
         path_roles = {}
         for artifact in self.artifacts.values():
@@ -338,6 +349,7 @@ class Records:
                          for aid in run["fixture"] + run["evidence"]}
             result[cid] = {
                 "case": self.cases.get(cid),
+                "related_case_ids": historical_cases(self.cases.get(cid, {})),
                 "runs": [{**run, "engine": self.engines[run["engine_sha256"]]} for run in group["runs"]],
                 "observations": group["observations"], "comparisons": group["comparisons"],
                 "artifacts": artifacts,

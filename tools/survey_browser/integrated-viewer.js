@@ -26,7 +26,7 @@ const readableCases = new Set(saved.coverage.caseIds);
 const savedByCase = group(saved.records, row => [row.id]);
 const savedByTarget = group(saved.records, row => row.roles.map(role => role.kind + ':' + role.name));
 const registeredFollowups = group(Object.values(data.registeredCases || {})
-    .map(entry => entry.case).filter(row => row?.related_case_id), row => [row.related_case_id]);
+    .filter(entry => entry.case), entry => entry.related_case_ids ?? []);
 let lang = 'ja';
 
 function evidenceLink(path) {
@@ -725,16 +725,16 @@ function normalCard(row) {
         if (historicalScope) article.append(el('p', historicalScope[lang]));
         if (section === 1) {
             const group = data.registeredCases?.[name];
-            const parent = group?.case?.related_case_id;
-            if (parent) {
-                const reference = el('p', bilingual('元のケース ', 'Original case '));
-                reference.append(jump(1, parent, parent));
+            const parents = group?.related_case_ids ?? [];
+            if (parents.length) {
+                const reference = el('p', bilingual('元のケース ', 'Original cases '));
+                for (const parent of parents) reference.append(jump(1, parent, parent));
                 article.append(reference);
             }
             const followups = registeredFollowups.get(name);
             if (followups?.length) {
                 const links = el('p', bilingual('追加観測 ', 'Follow-up observations '));
-                for (const followup of followups) links.append(jump(1, followup.id, followup.id));
+                for (const {case: followup} of followups) links.append(jump(1, followup.id, followup.id));
                 article.append(links);
             }
             const registered = registeredObservations(group, lang, anchor);

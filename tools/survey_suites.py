@@ -174,7 +174,7 @@ def _attach_review05_evidence(root, report, rows, directory, previous):
                 row['supplementary_evidence'] = {**saved, 'main_replay': main_replay(row, line)}
         return
 
-    from survey_browser.compatibility_records import load as load_registered
+    from survey_browser.compatibility_records import historical_cases, load as load_registered
 
     registered = load_registered(root)
     related = json.loads(repository_file(root, 'results/related-case-observations.json').read_bytes())
@@ -238,7 +238,7 @@ def _attach_review05_evidence(root, report, rows, directory, previous):
         for target in dict.fromkeys(registered_ids):
             record = registered.cases.get(target)
             runs = registered.by_case[target]['runs']
-            if not record or record.get('related_case_id') != case or not runs:
+            if not record or case not in historical_cases(record) or not runs:
                 raise ValueError(f'{case}: unrelated or missing registered evidence {target}')
             case_links.append({'case_id': target, 'relation': 'registered_condition', 'runs': [
                 {key: run[key] for key in ('id', 'engine_sha256', 'execution', 'condition_id')} for run in runs
