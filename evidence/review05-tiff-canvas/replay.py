@@ -1,28 +1,36 @@
+import argparse
 from hashlib import sha256
 import json, re
 from pathlib import Path
 import os
 import shutil
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 from uuid import uuid4
-import sys
 from zipfile import ZipFile
 
-here = Path(sys.argv[1])
+parser = argparse.ArgumentParser(description='Compare graphics pixel readback with a saved Emuera log.')
+parser.add_argument('run', type=Path)
+parser.add_argument('output', type=Path)
+parser.add_argument('--family', choices=('TIFF', 'JPEG'), default='TIFF')
+args = parser.parse_args()
+here = args.run
+label = args.family + '='
+done = args.family + ('_MATRIX_DONE' if args.family == 'TIFF' else '_VERTICAL_DONE')
 game = here/'game'
 with ZipFile(here/'input/fixture.zip') as archive:
     archive.extractall(game)
 def selected(data):
     return [line for line in data.decode('utf-16').splitlines()
-            if line.startswith(('TIFF=', 'DIMS=', 'PIX=')) or line == 'TIFF_MATRIX_DONE']
+            if line.startswith((label, 'DIMS=', 'PIX=')) or line == done]
 def by_case(lines):
     cases = {}
-    assert lines[-1] == 'TIFF_MATRIX_DONE'
+    assert lines[-1] == done
     for line in lines[:-1]:
-        if line.startswith('TIFF='):
-            i = int(re.fullmatch(r'TIFF=(\d+) RC=1',line)[1])
+        if line.startswith(label):
+            i = int(re.fullmatch(label + r'(\d+) RC=1',line)[1])
             cases[i] = [line]
         else:
             cases[i].append(line)
@@ -56,6 +64,5 @@ receipt={'engine_sha256':sha256(engine.read_bytes()).hexdigest(),'native_log_sha
          sha256((here/'input/native.bin').read_bytes()).hexdigest(),'python':sys.version,
          'matched_cases':checked,'different_cases':sorted(actual.keys()-set(checked)),
          'actual':actual,'expected':expected}
-output = Path(sys.argv[2])
-output.write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
-print('Exact matching TIFF cases:',len(checked))
+args.output.write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
+print(f'Exact matching {args.family} cases:',len(checked))
