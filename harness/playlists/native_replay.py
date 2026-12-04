@@ -50,8 +50,10 @@ def merge_recovered_main(root, cases, recipes):
             raise ValueError(f"Unexpected prior main replay condition: {case}")
         references = condition["files"]
         directories = condition["empty_dirs"]
+        relocations = condition.get("relocations", {})
         if (not isinstance(references, dict) or not references or not isinstance(directories, list)
-                or set(condition) - {"id", "files", "empty_dirs", "replaces_condition"}):
+                or not isinstance(relocations, dict) or (relocations and not previous_key)
+                or set(condition) - {"id", "files", "empty_dirs", "replaces_condition", "relocations"}):
             raise ValueError(f"Malformed recovered main condition: {case}")
         files = {}
         for name, reference in references.items():
@@ -64,10 +66,26 @@ def merge_recovered_main(root, cases, recipes):
             path_parts(directory)
         if previous_key:
             previous = recipes[previous_key]
+            old_files = previous["files"]
+            if relocations:
+                for before, after in relocations.items():
+                    path_parts(before)
+                    path_parts(after)
+                    if before not in old_files or after in old_files or before in files:
+                        raise ValueError(f"Invalid restored input location: {case} {before}")
+                moved = {relocations.get(name, name): raw for name, raw in old_files.items()}
+                if len(moved) != len(old_files):
+                    raise ValueError(f"Restored input locations collide: {case}")
+            else:
+                moved = old_files
+            expected_directories = set(previous["empty_dirs"])
+            if not relocations:
+                expected_directories.add("CSV")
             if (previous["arguments"] != ["."] or previous["stdin_hex"] or previous.get("clock_control")
-                    or not previous["files"].keys() < files.keys()
-                    or any(files[name] != raw for name, raw in previous["files"].items())
-                    or set(directories) != set(previous["empty_dirs"]) | {"CSV"}):
+                    or not moved.keys() <= files.keys()
+                    or any(files[name] != raw for name, raw in moved.items())
+                    or (not relocations and not moved.keys() < files.keys())
+                    or set(directories) != expected_directories):
                 raise ValueError(f"Recovered main condition changes prior input: {case}")
         key = identity({name: value for name, value in condition.items() if name != "id"})
         recipes[key] = dict(files=files, arguments=["."], empty_dirs=directories, stdin_hex="")

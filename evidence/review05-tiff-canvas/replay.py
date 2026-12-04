@@ -14,11 +14,11 @@ from zipfile import ZipFile
 parser = argparse.ArgumentParser(description='Compare graphics pixel readback with a saved Emuera log.')
 parser.add_argument('run', type=Path)
 parser.add_argument('output', type=Path)
-parser.add_argument('--family', choices=('TIFF', 'JPEG', 'ICO'), default='TIFF')
+parser.add_argument('--family', choices=('TIFF', 'JPEG', 'ICO', 'JPEG-MATRIX'), default='TIFF')
 args = parser.parse_args()
 here = args.run
-# The ICO fixture reuses the matrix probe's recorded markers.
-marker = 'TIFF' if args.family == 'ICO' else args.family
+# The ICO and JPEG matrix fixtures reuse the matrix probe's recorded markers.
+marker = 'TIFF' if args.family in ('ICO', 'JPEG-MATRIX') else args.family
 label = marker + '='
 done = marker + ('_VERTICAL_DONE' if args.family == 'JPEG' else '_MATRIX_DONE')
 game = here/'game'
@@ -59,12 +59,13 @@ try:
 finally:
     context.doCleanups()
 expected = by_case(selected((here/'input/native.bin').read_bytes()))
-assert expected and expected == actual
-checked = [i for i in expected if expected[i]==actual[i]]
-assert len(checked) == len(expected)
+assert expected
+checked = [i for i in expected if expected[i] == actual.get(i)]
+different = sorted((expected.keys() | actual.keys()) - set(checked))
 receipt={'engine_sha256':sha256(engine.read_bytes()).hexdigest(),'native_log_sha256':
          sha256((here/'input/native.bin').read_bytes()).hexdigest(),'python':sys.version,
-         'matched_cases':checked,'different_cases':sorted(actual.keys()-set(checked)),
+         'matched_cases':checked,'different_cases':different,
          'actual':actual,'expected':expected}
 args.output.write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
-print(f'Exact matching {args.family} cases:',len(checked))
+print(f'Exact matching {args.family} cases: {len(checked)}/{len(expected)}')
+raise SystemExit(bool(different))
