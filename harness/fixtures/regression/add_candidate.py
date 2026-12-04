@@ -86,8 +86,8 @@ def register(source, source_sha, engine_sha, supersedes=None):
         if source_sha != active_sha:
             if supersedes != active_sha or source_sha in history:
                 raise ValueError("Specify the current source SHA to advance its registration")
-            if ids != registered["test_ids"]:
-                raise ValueError("Formal IDs changed for the same zipapp")
+            if set(registered["test_ids"]).difference(ids):
+                raise ValueError("A newer source for the same zipapp would remove formal IDs")
             history[active_sha] = {k: v for k, v in previous.items() if k != "previous_sources"}
         if history:
             stem = "3.2.0-source-" + source_sha

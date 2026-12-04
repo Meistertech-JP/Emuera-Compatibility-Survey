@@ -76,6 +76,7 @@ class BuildIdentityTests(unittest.TestCase):
                 initial_entry = current["engines"][sha(pyz)]
                 files["reference_gui.py"] = b"corrected hover priority"
                 files["tests/test_hover.py"] = b"overlap case"
+                files[build_assets.ADDED] = b'["tests.new","tests.hover"]'
                 source.write_bytes(archive(files))
                 new_sha = sha(source.read_bytes())
                 with self.assertRaisesRegex(ValueError, "current source SHA"):
@@ -84,6 +85,7 @@ class BuildIdentityTests(unittest.TestCase):
                 add_candidate.register(source, new_sha, sha(pyz))
                 updated = json.loads(index_path.read_bytes())
                 selected = regression.select(engine, updated)
+                self.assertEqual(selected["test_ids"], ["tests.hover", "tests.new", "tests.old"])
                 self.assertEqual(selected["source_zip_sha256"], new_sha)
                 self.assertEqual(updated["engines"][sha(pyz)]["previous_sources"][original_sha], initial_entry)
                 self.assertEqual(sha((books / initial_entry["inventory"]).read_bytes()), initial_entry["inventory_sha256"])
@@ -98,6 +100,11 @@ class BuildIdentityTests(unittest.TestCase):
                 regression.prepare(engine, selected, updated, release)
                 self.assertEqual({p.relative_to(release).as_posix(): p.read_bytes()
                                   for p in release.rglob("*") if p.is_file()}, files)
+                files[build_assets.ADDED] = b'["tests.hover"]'
+                source.write_bytes(archive(files))
+                with self.assertRaisesRegex(ValueError, "remove formal IDs"):
+                    add_candidate.register(source, sha(source.read_bytes()), sha(pyz), supersedes=new_sha)
+                self.assertEqual(json.loads(index_path.read_bytes()), updated)
 
 
 
