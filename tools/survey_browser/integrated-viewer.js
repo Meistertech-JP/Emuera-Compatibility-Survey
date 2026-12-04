@@ -1173,6 +1173,7 @@ function localize(limit=30) {
     get('arrayColorMatrix').href = evidenceLink('evidence/array-and-colormatrix-20261201/index.html');
     get('exitConfirmation').textContent = bilingual('終了確認の本家比較', 'Native exit confirmation comparison');
     get('exitConfirmation').href = evidenceLink('evidence/version-comparison-3.2.0/exit-confirmation/README' + (lang === 'ja' ? '.ja' : '') + '.md');
+    plFormalReview();
     const {mainTotal,mainReadable,mainRaw,mainExcerptOnly} = saved.coverage;
     const format = number => number.toLocaleString(lang);
     get('coverage').textContent = lang === 'ja'

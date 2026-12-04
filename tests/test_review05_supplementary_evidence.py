@@ -1,0 +1,169 @@
+"""Keep the recorded evidence of a separate condition out of main replay verdicts."""
+from contextlib import redirect_stdout
+from hashlib import sha256
+from io import StringIO
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+from replay_survey import main
+from survey_browser.playlist_browser import comparison_view
+from survey_suites import (REVIEW05_CURRENT_REPLAY, REVIEW05_REPLAY, _attach_review05_evidence,
+                           load_final_replay, load_preferred_review05, registered_review05_directories)
+
+FOLLOWUP_REVIEW = REVIEW05_REPLAY + '-test-release'
+
+
+class SupplementaryEvidenceTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.replay = load_final_replay(ROOT, REVIEW05_CURRENT_REPLAY)
+        cls.rows = cls.replay['playlists']['main']
+        cls.recorded = [json.loads(line) for line in
+                        (ROOT / REVIEW05_CURRENT_REPLAY / 'main.jsonl').read_bytes().splitlines()]
+
+    def test_all_and_only_the_both_host_unverified_cases(self):
+        def selected(row):
+            return ('additional_observation' in row and all(
+                row['native_compatibility'][host]['outcome'] == 'unverified' for host in ('windows', 'linux')))
+
+        expected = {row['id']: line for line, row in enumerate(self.recorded, 1) if selected(row)}
+        self.assertEqual(len(expected), 147)
+        self.assertEqual(sum('additional_observation' in row for row in self.recorded), 222)
+        self.assertEqual({case: row['supplementary_evidence']['main_replay']['ledger']['line']
+                          for case, row in self.rows.items() if 'supplementary_evidence' in row}, expected)
+        for row in self.recorded:
+            self.assertEqual(self.rows[row['id']]['native_compatibility'], row['native_compatibility'])
+        view = comparison_view(self.replay)['playlists']['main']
+        self.assertEqual({case for case, row in view.items() if 'supplementary_evidence' in row}, set(expected))
+
+    def test_boundary_links_keep_original_and_followup_conditions_distinct(self):
+        for case, successor, scope in (
+                ('CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116', 'CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116', 'line 25'),
+                ('CONVERT_EXPLORATORY_ROUTING_LITERAL_FAILURE_20261116', 'CONVERT_FINAL_CONVERT_EXPR_MINVALUE_20261116', 'line 71'),
+                ('UNICODE_UNIT_REGEX_OBSERVER_INVALID_STRLENU_20261116', 'UNICODE_UNIT_REGEX_OBSERVER_20261116', 'line 12')):
+            with self.subTest(case=case):
+                row = self.rows[case]
+                evidence = row['supplementary_evidence']
+                self.assertEqual(evidence['main_replay']['outcomes'], {'windows': 'unverified', 'linux': 'unverified'})
+                self.assertIn(scope, row['additional_observation']['scope_en'])
+                links = {link['case_id']: link for link in evidence['case_links']}
+                self.assertIn(successor, links)
+                original = links[case + '_REVIEW05_ARCHIVED_BOUNDARY']
+                self.assertEqual(original['relation'], 'registered_condition')
+                run = next(run for run in original['runs'] if run['id'].endswith('-native'))
+                self.assertIn('Archived', run['execution']['outcome'])
+                self.assertNotEqual(run['engine_sha256'], evidence['main_replay']['engine_sha256'])
+
+    def test_links_distinguish_retained_bytes_from_recorded_locations(self):
+        key = self.rows['CLASSIC243_GETKEY_65']['supplementary_evidence']['readback_files']
+        self.assertTrue(any(ref['availability'] == 'retained' for ref in key))
+        self.assertTrue(any(ref['availability'] == 'recorded_path_only' for ref in key))
+        graphics = self.rows['GRAPHICS234_addframe-expression-missing']['supplementary_evidence']['readback_files']
+        self.assertTrue(any(ref['path'].startswith('evidence/') and '/assets/' in ref['path']
+                            and ref['availability'] == 'retained' for ref in graphics))
+
+    def test_standard_cli_queries_saved_evidence_without_launching_an_engine(self):
+        case = 'CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116'
+        stream = StringIO()
+        with (patch('survey_suites.load_preferred_review05', return_value=self.replay),
+              patch('replay_survey.subprocess.call', side_effect=AssertionError('unexpected engine launch')),
+              redirect_stdout(stream)):
+            self.assertEqual(main(['main', '--mode', 'evidence', '--case', case]), 0)
+        result = json.loads(stream.getvalue())
+        self.assertEqual(result['engines_executed'], 0)
+        self.assertEqual(result['case_count'], 147)
+        self.assertEqual(set(result['cases']), {case})
+        self.assertEqual(result['cases'][case]['supplementary_evidence'], self.rows[case]['supplementary_evidence'])
+
+    def test_final_projection_keeps_historical_provenance_and_new_outcomes(self):
+        case = 'CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116'
+        outcomes = {'windows': {'outcome': 'matched_scoped'}, 'linux': {'outcome': 'unverified'}}
+        row = {'id': case, 'native_compatibility': outcomes}
+        report = {'engine_sha256': 'f' * 64, 'source_zip_sha256': 'e' * 64,
+                  'playlists': {'main': {'ledger_sha256': 'd' * 64}}}
+        _attach_review05_evidence(ROOT, report, [row], FOLLOWUP_REVIEW, self.replay)
+        saved = row['supplementary_evidence']
+        self.assertEqual(saved['main_replay']['ledger']['path'], FOLLOWUP_REVIEW + '/main.jsonl')
+        self.assertEqual(saved['observation_ledger']['path'], REVIEW05_CURRENT_REPLAY + '/main.jsonl')
+        self.assertEqual(saved['observation'], self.rows[case]['additional_observation'])
+        self.assertEqual(saved['main_replay']['outcomes'], {'windows': 'matched_scoped', 'linux': 'unverified'})
+        self.assertIs(row['native_compatibility'], outcomes)
+
+    def test_review_selection_falls_back_then_prefers_final(self):
+        with TemporaryDirectory() as temp, patch('survey_suites.load_final_replay') as loader:
+            root = Path(temp)
+            older = REVIEW05_REPLAY + '-z-first'
+            newest = REVIEW05_REPLAY + '-a-last'
+            for review, metadata in ((REVIEW05_REPLAY, {}), (REVIEW05_CURRENT_REPLAY, {}),
+                                     (FOLLOWUP_REVIEW, {}), (older, {'review_generation': 2}),
+                                     (newest, {'review_generation': 4})):
+                summary = root / review / 'summary.json'
+                summary.parent.mkdir(parents=True)
+                summary.write_text(json.dumps(metadata), encoding='utf-8')
+                self.assertIs(load_preferred_review05(root), loader.return_value)
+                selected = REVIEW05_CURRENT_REPLAY if review == FOLLOWUP_REVIEW else review
+                loader.assert_called_with(root, selected)
+            self.assertEqual(registered_review05_directories(root), [REVIEW05_REPLAY, REVIEW05_CURRENT_REPLAY,
+                                                                    older, newest])
+            (root / FOLLOWUP_REVIEW / 'summary.json').write_text('{"review_generation": 4}', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'duplicate review_generation'):
+                load_preferred_review05(root)
+
+    def test_final_review_reads_all_four_ledgers_and_uses_registered_inventory(self):
+        case = 'CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116'
+        pin, source = 'a' * 64, 'b' * 64
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            def write(path, record):
+                path = root / path
+                path.parent.mkdir(parents=True, exist_ok=True)
+                raw = json.dumps(record).encode('utf-8') + b'\n'
+                path.write_bytes(raw)
+                return sha256(raw).hexdigest()
+
+            written = write('cases/regression-inventories/final.json', {
+                'engine_sha256': pin, 'source_zip_sha256': source, 'test_ids': ['formal-id'],
+            })
+            write('cases/regression-inventories/index.json', {
+                'engines': {pin: {'inventory': 'final.json', 'inventory_sha256': written}},
+            })
+            ledgers = {}
+            for suite, name, test_id, id_field in (
+                    ('main', 'cases', case, 'case_id'), ('syntax', 'syntax', 'syntax-id', 'id'),
+                    ('supplemental', 'supplemental-modes', 'mode-id', 'id'),
+                    ('regression', None, 'formal-id', None)):
+                hosts = ('windows', 'linux')
+                row = {'id': test_id, 'platforms': {host: {'outcome': 'PASS'} for host in hosts}}
+                meta = {'count': 1}
+                if name:
+                    write(f'cases/{name}.jsonl', {id_field: test_id})
+                    expectation = write(f'{FOLLOWUP_REVIEW}/native-expectations/{suite}.jsonl', {'id': test_id})
+                    row['native_compatibility'] = {host: {'id': test_id, 'outcome': 'unverified',
+                                                         'conditions': [{}]} for host in hosts}
+                    meta['native_compatibility'] = {'expectations_sha256': expectation,
+                                                   'outcome_counts': {host: {'unverified': 1} for host in hosts}}
+                meta['ledger_sha256'] = write(f'{FOLLOWUP_REVIEW}/{suite}.jsonl', row)
+                ledgers[suite] = meta
+            write(f'{FOLLOWUP_REVIEW}/summary.json', {
+                'engine_sha256': pin, 'source_zip_sha256': source, 'playlists': ledgers,
+                'review_generation': 2,
+            })
+            final = load_final_replay(root, FOLLOWUP_REVIEW, previous={
+                'playlists': {'main': {case: self.rows[case]}},
+            })
+            view = comparison_view(final, include_regression=True)
+            self.assertEqual(view['engine_sha256'], pin)
+            self.assertEqual(set(view['playlists']), set(ledgers))
+            self.assertIn('formal-id', view['playlists']['regression'])
+            self.assertIn(FOLLOWUP_REVIEW, view['playlists']['main'][case]['supplementary_evidence']
+                          ['main_replay']['ledger']['path'])
+
+
+if __name__ == '__main__':
+    unittest.main()

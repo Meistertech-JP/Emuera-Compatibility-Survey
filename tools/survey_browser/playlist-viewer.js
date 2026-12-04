@@ -102,6 +102,93 @@ function plSources(paths) {
         return list;
     });
 }
+function plSupplementaryEvidence(saved) {
+    const title = bilingual('保存済みの補完証拠', 'Saved supplementary evidence');
+    return plDisclosure(title, () => {
+        const panel = el('section');
+        const entry = saved.observation;
+        const {ledger, outcomes} = saved.main_replay;
+        panel.append(el('p', bilingual(
+            '主再生の判定に加え、別条件で保存された観測の出典を示します。',
+            'This section shows the main replay outcomes and the sources of separately recorded observations.')),
+            el('p', lang === 'ja' ? entry.scope_ja : entry.scope_en),
+            el('p', `Windows: ${outcomes.windows} · Linux: ${outcomes.linux}`),
+            el('p', anchor(ledger.path, ledger.path + ':' + ledger.line), ' · SHA-256 ', el('code', ledger.sha256)));
+        const source = saved.observation_ledger;
+        if (source.path !== ledger.path) panel.append(el('p', bilingual('保存観測の台帳', 'Saved observation ledger') + ' · ',
+            anchor(source.path, source.path + ':' + source.line), ' · SHA-256 ', el('code', source.sha256)));
+
+        const {evidence_locators, ...details} = entry.details;
+        const sources = el('ul');
+        for (const ref of evidence_locators) {
+            const item = el('li');
+            item.append(anchor(ref.path, ref.path), ref.pointer ? ' #' + ref.pointer : '',
+                ' · SHA-256 ', el('code', ref.sha256));
+            sources.append(item);
+        }
+        for (const ref of saved.readback_files) {
+            const item = el('li');
+            const location = ref.path + (ref.line ? ':' + ref.line : '');
+            item.append(ref.availability === 'retained' ? anchor(ref.path, location) : el('code', location),
+                ' · SHA-256 ', el('code', ref.sha256));
+            if (ref.availability === 'recorded_path_only')
+                item.append(' · ', bilingual('当時の所在記録のみ', 'Recorded path only'));
+            sources.append(item);
+        }
+        panel.append(sources);
+        const labels = {
+            registered_condition: ['登録済みの観測条件', 'Registered observation condition'],
+            successor_condition: ['後続の観測条件', 'Successor condition'],
+            shared_recorded_execution: ['同じ保存実行の別ケース', 'Another case in the same recorded execution'],
+            related_observation: ['関連観測', 'Related observation'],
+        };
+        for (const link of saved.case_links) {
+            const row = el('p', bilingual(...labels[link.relation]) + ' · ');
+            row.append(jump(1, link.case_id, link.case_id));
+            panel.append(row);
+        }
+        panel.append(plDisclosure(bilingual('保存された観測範囲・値', 'Recorded scope and values'),
+            () => el('pre', JSON.stringify(details, null, 2))));
+        return panel;
+    });
+}
+function plFormalReview() {
+    const review = playlists?.review05;
+    const rows = review?.playlists.regression;
+    if (!rows) return;
+    let container = get('formalReview');
+    if (!container) {
+        container = el('section');
+        container.id = 'formalReview';
+        get('searchBar').before(container);
+    }
+    const count = Object.keys(rows).length;
+    container.replaceChildren(plDisclosure(bilingual('製品正式回帰 · 保存結果', 'Formal product regression · saved results')
+        + ' (' + count + ')', () => {
+        const panel = el('section'), label = el('label', bilingual('正式試験ID ', 'Formal test ID '));
+        const id = el('input');
+        id.type = 'search';
+        label.append(id);
+        const result = el('p');
+        result.setAttribute('aria-live', 'polite');
+        id.addEventListener('input', () => {
+            const key = id.value.trim();
+            const row = Object.hasOwn(rows, key) ? rows[key] : null;
+            result.replaceChildren();
+            if (row) {
+                for (const [host, status] of Object.entries(row.platforms)) {
+                    result.append(el('span', (host === 'windows' ? 'Windows' : 'Linux') + ' · ' + status.outcome), el('br'));
+                    if (Object.keys(status.readback ?? {}).length)
+                        result.append(el('pre', JSON.stringify(status.readback, null, 2)));
+                }
+            } else if (key) result.textContent = bilingual('該当する試験IDがありません。', 'No exact test ID match.');
+        });
+        panel.append(el('p', el('code', 'pyz SHA-256 ' + review.engine_sha256)),
+            el('p', anchor(review.directory+'/regression.jsonl', bilingual('正式回帰の全結果', 'Full formal regression ledger'))),
+            label, result);
+        return panel;
+    }));
+}
 function plCase(article,index,id) {
     if (!playlists) return;
     const group=[null,playlists.main,playlists.syntax,playlists.items,null,null,playlists.modes][index];
@@ -197,7 +284,11 @@ function plCase(article,index,id) {
                 panel.append(el('h4', os === 'windows' ? 'Windows' : 'Linux'),
                     el('p', result.outcome), el('pre', JSON.stringify(result.readback ?? {}, null, 2)));
             }
-            if (readback.additional_observation) {
+            if (readback.supplementary_evidence) {
+                panel.append(plSupplementaryEvidence(readback.supplementary_evidence));
+            }
+            if (readback.additional_observation && (!readback.supplementary_evidence ||
+                    JSON.stringify(readback.additional_observation) !== JSON.stringify(readback.supplementary_evidence.observation))) {
                 const entry = readback.additional_observation;
                 panel.append(el('h4', bilingual('追加観測', 'Additional observation')),
                     el('p', lang === 'ja' ? entry.scope_ja : entry.scope_en),

@@ -37,16 +37,19 @@ def decode(raw, encoding=None):
     return "hex", "\n".join(raw[i:i+32].hex(" ") for i in range(0,len(raw),32))
 
 
-def comparison_view(replay):
+def comparison_view(replay, *, include_regression=False):
     """Project only the Emuera-comparable playlists into the case reader."""
     if replay is None:
         return None
     playlists = {}
     bases = replay.get("platform_results_basis", {})
-    for name in ("main", "syntax", "supplemental"):
+    suites = ("main", "syntax", "supplemental")
+    if include_regression:
+        suites += ("regression",)
+    for name in suites:
         rows = replay["playlists"][name]
         # The Native comparison already shows per-platform outcomes.
-        if bases.get(name) == "native_compatibility":
+        if name != "regression" and bases.get(name) == "native_compatibility":
             rows = {case: {key: value for key, value in row.items() if key != "platforms"}
                     for case, row in rows.items()}
         playlists[name] = rows
@@ -57,13 +60,12 @@ def comparison_view(replay):
 
 def build(root, suites):
     from survey_suites import (
-        GUI_PERFORMANCE_REPLAY, REVIEW05_CURRENT_REPLAY, REVIEW05_REPLAY, load_final_replay,
+        GUI_PERFORMANCE_REPLAY, load_final_replay, load_preferred_review05,
     )
     root=root.resolve()
     replay = comparison_view(load_final_replay(root))
     optimized = comparison_view(load_final_replay(root, GUI_PERFORMANCE_REPLAY))
-    review05 = comparison_view(load_final_replay(root, REVIEW05_CURRENT_REPLAY)
-                               or load_final_replay(root, REVIEW05_REPLAY))
+    review05 = comparison_view(load_preferred_review05(root), include_regression=True)
     blobs={}
     with ExitStack() as stack:
         @lru_cache(None)

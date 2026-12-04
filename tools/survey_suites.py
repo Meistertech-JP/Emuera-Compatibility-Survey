@@ -1,8 +1,11 @@
 """Read the three additional canonical case ledgers without changing their rows."""
 from datetime import datetime
+from functools import cache
 import hashlib
 import json
 from pathlib import Path, PurePosixPath, PureWindowsPath
+
+from legacy_evidence import resolve_pointer
 
 SUITES = ('syntax', 'supplemental-items', 'supplemental-modes')
 
@@ -127,6 +130,142 @@ FINAL_REPLAY = 'evidence/version-comparison-3.2.0/final-candidate'
 GUI_PERFORMANCE_REPLAY = 'evidence/version-comparison-3.2.0/gui-performance'
 REVIEW05_REPLAY = 'evidence/version-comparison-3.2.0/review-05'
 REVIEW05_CURRENT_REPLAY = REVIEW05_REPLAY + '-current'
+REVIEW05_LEGACY_REPLAYS = (REVIEW05_REPLAY, REVIEW05_CURRENT_REPLAY)
+
+
+def registered_review05_directories(root):
+    """Return saved review directories in their recorded generation order."""
+    generations = {generation: directory for generation, directory in enumerate(REVIEW05_LEGACY_REPLAYS)
+                   if (root / directory / 'summary.json').is_file()}
+    review = PurePosixPath(REVIEW05_REPLAY)
+    for summary in sorted((root / review.parent).glob(f'{review.name}-*/summary.json')):
+        directory = summary.parent.relative_to(root).as_posix()
+        if directory in REVIEW05_LEGACY_REPLAYS:
+            continue
+        raw = repository_file(root, summary.relative_to(root).as_posix()).read_bytes()
+        report = json.loads(raw, object_pairs_hook=_unique_keys)
+        if 'review_generation' not in report:
+            continue
+        generation = report['review_generation']
+        if type(generation) is not int or generation < len(REVIEW05_LEGACY_REPLAYS) or generation in generations:
+            raise ValueError(f'{directory}: invalid or duplicate review_generation {generation!r}')
+        generations[generation] = directory
+    return [generations[generation] for generation in sorted(generations)]
+
+
+def _attach_review05_evidence(root, report, rows, directory, previous):
+    """Link the supplementary receipts for the saved, both-host unverified cases."""
+    ledger = report['playlists']['main']['ledger_sha256']
+
+    def main_replay(row, line):
+        return {
+            'engine_sha256': report['engine_sha256'],
+            'source_zip_sha256': report['source_zip_sha256'],
+            'ledger': {'path': f'{directory}/main.jsonl', 'line': line, 'sha256': ledger},
+            'outcomes': {host: result['outcome'] for host, result in row['native_compatibility'].items()},
+        }
+
+    if directory != REVIEW05_CURRENT_REPLAY:
+        if previous is None:
+            raise ValueError('Missing review-05-current evidence source')
+        for line, row in enumerate(rows, 1):
+            saved = previous['playlists']['main'][row['id']].get('supplementary_evidence')
+            if saved:
+                row['supplementary_evidence'] = {**saved, 'main_replay': main_replay(row, line)}
+        return
+
+    from survey_browser.compatibility_records import load as load_registered
+
+    registered = load_registered(root)
+    related = json.loads(repository_file(root, 'results/related-case-observations.json').read_bytes())
+    main_ids = {row['id'] for row in rows}
+
+    @cache
+    def verify_reference(path, digest):
+        raw = repository_file(root, path).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != digest:
+            raise ValueError(f'Supplementary evidence digest mismatch: {path}')
+        return raw
+
+    @cache
+    def document(path, digest):
+        return json.loads(verify_reference(path, digest), object_pairs_hook=_unique_keys)
+
+    for line, row in enumerate(rows, 1):
+        extra = row.get('additional_observation')
+        outcomes = {os: result['outcome'] for os, result in row['native_compatibility'].items()}
+        if extra is None or outcomes != {'windows': 'unverified', 'linux': 'unverified'}:
+            continue
+        case = row['id']
+        details = extra['details']
+        readback = details['additional_readback']
+        if not details['evidence_locators'] or not readback:
+            raise ValueError(f'{case}: missing supplementary evidence')
+        for ref in details['evidence_locators']:
+            path, digest, pointer = ref['path'], ref['sha256'], ref['pointer']
+            try:
+                if pointer == '':
+                    verify_reference(path, digest)
+                else:
+                    resolve_pointer(document(path, digest), pointer)
+            except (IndexError, ValueError) as exc:
+                raise ValueError(f'{case}: {path}#{pointer}: {exc}') from exc
+
+        readback_files = []
+        bases = {PurePosixPath(ref['path']).parent for ref in details['evidence_locators']}
+        files = [*readback.get('evidence', []), *(readback[key] for key in
+                 ('native_evidence', 'native_observation') if key in readback)]
+        for ref in files:
+            if 'path' not in ref:
+                continue
+            path = ref['path']
+            if path.startswith('assets/'):
+                # Some Native paths are relative to a collection index.
+                candidates = sorted((base / path).as_posix() for base in bases if (root / base / path).is_file())
+                if len(candidates) != 1:
+                    raise ValueError(f'{case}: ambiguous or missing collection-relative evidence {path}')
+                path = candidates[0]
+            retained = path.startswith('evidence/')
+            if retained:
+                verify_reference(path, ref['sha256'])
+            readback_files.append({**ref, 'path': path,
+                                   'availability': 'retained' if retained else 'recorded_path_only'})
+
+        registered_ids = readback.get('registered_case_ids', [])
+        if 'registered_case_id' in readback:
+            registered_ids = [readback['registered_case_id'], *registered_ids]
+        case_links = []
+        for target in dict.fromkeys(registered_ids):
+            record = registered.cases.get(target)
+            runs = registered.by_case[target]['runs']
+            if not record or record.get('related_case_id') != case or not runs:
+                raise ValueError(f'{case}: unrelated or missing registered evidence {target}')
+            case_links.append({'case_id': target, 'relation': 'registered_condition', 'runs': [
+                {key: run[key] for key in ('id', 'engine_sha256', 'execution', 'condition_id')} for run in runs
+            ]})
+
+        linked = {
+            'successor_case_id': 'successor_condition',
+            'same_execution_as': 'shared_recorded_execution',
+        }
+        other_cases = {readback[key]: relation for key, relation in linked.items() if key in readback}
+        relation = related.get(case, {})
+        for target in relation.get('cases', []):
+            other_cases.setdefault(target, 'related_observation')
+        for target, kind in other_cases.items():
+            if target not in main_ids or target == case:
+                raise ValueError(f'{case}: invalid supplementary case reference {target}')
+            case_links.append({'case_id': target, 'relation': kind})
+
+        main = main_replay(row, line)
+        row['supplementary_evidence'] = {
+            'provenance': 'saved_observations',
+            'main_replay': main,
+            'observation_ledger': main['ledger'],
+            'observation': _survey_observation(row)['additional_observation'],
+            'case_links': case_links,
+            'readback_files': readback_files,
+        }
 
 
 def _survey_observation(row):
@@ -146,12 +285,14 @@ def _survey_observation(row):
     }}}
 
 
-def load_final_replay(root, directory=FINAL_REPLAY):
+def load_final_replay(root, directory=FINAL_REPLAY, *, previous=None):
     """Read the candidate identified by the product inventory and verify every playlist ID."""
     summary = root / directory / 'summary.json'
     if not summary.exists():
         return None
     report = json.loads(summary.read_bytes(), object_pairs_hook=_unique_keys)
+    registered_review = 'review_generation' in report
+    review05 = directory in REVIEW05_LEGACY_REPLAYS or registered_review
     engines = json.loads((root/'cases/regression-inventories/index.json').read_bytes())['engines']
     build = engines[report['engine_sha256']]
     build = build.get('previous_sources', {}).get(report['source_zip_sha256'], build)
@@ -175,12 +316,13 @@ def load_final_replay(root, directory=FINAL_REPLAY):
         indexed = {row['id']: row for row in rows}
         if len(indexed) != len(rows) or indexed.keys() != expected or len(rows) != metadata['count']:
             raise ValueError(f'{name}: candidate playlist membership mismatch')
-        if directory in (REVIEW05_REPLAY, REVIEW05_CURRENT_REPLAY):
+        if review05:
             for row in rows:
                 if (set(row['platforms']) != {'windows', 'linux'} or
                         any(not isinstance(result.get('outcome'), str) for result in row['platforms'].values())):
                     raise ValueError(f'{name}: invalid Windows/Linux outcome for {row["id"]}')
-            if name == 'main' and sum('additional_observation' in row for row in rows) != 222:
+            if (name == 'main' and not registered_review and
+                    sum('additional_observation' in row for row in rows) != 222):
                 raise ValueError('review-05 must retain all 222 additional observation IDs')
             if name != 'regression':
                 from collections import Counter
@@ -201,8 +343,12 @@ def load_final_replay(root, directory=FINAL_REPLAY):
                         outcomes[comparison['outcome']] += 1
                     if outcomes != compatibility['outcome_counts'][platform]:
                         raise ValueError(f'{name}: Native comparison tally mismatch for {platform}')
+        if (directory == REVIEW05_CURRENT_REPLAY or registered_review) and name == 'main':
+            if registered_review and previous is None:
+                previous = load_final_replay(root, REVIEW05_CURRENT_REPLAY)
+            _attach_review05_evidence(root, report, rows, directory, previous)
         playlists[name] = ({key: _survey_observation(row) for key, row in indexed.items()}
-                           if directory in (REVIEW05_REPLAY, REVIEW05_CURRENT_REPLAY) and name == 'main' else indexed)
+                           if review05 and name == 'main' else indexed)
     gui = []
     if 'gui' in report:
         raw = (summary.parent/'gui.jsonl').read_bytes()
@@ -291,6 +437,12 @@ def load_final_replay(root, directory=FINAL_REPLAY):
             'engine_sha256': report['engine_sha256'], 'source_zip_sha256': report['source_zip_sha256'],
             'directory': directory, 'playlists': playlists, 'environments': report.get('environments'),
             'platform_results_basis': report.get('platform_results_basis', {})}
+
+
+def load_preferred_review05(root):
+    """Prefer the latest registered review, falling back to the prior review."""
+    directories = registered_review05_directories(root)
+    return load_final_replay(root, directories[-1]) if directories else None
 
 
 SCOPED_ACCEPTANCE = 'evidence/version-comparison-3.2.0/scoped-acceptance'

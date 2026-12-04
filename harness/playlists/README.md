@@ -51,6 +51,21 @@ To expose a saved log, specify a game-relative `outputlog` and `outputlog_encodi
 
 ## Inputs and recorded results
 
+In `review-05-current`, 147 of the 222 cases with additional observations had an `unverified` Native comparison in the default main replay on both Windows and Linux. List the cases or query a case's recorded scope, evidence paths and SHA-256 digests, JSON pointers, and follow-up case IDs without launching an engine.
+
+```console
+python -B -X utf8 tools/replay_survey.py main --mode evidence
+python -B -X utf8 tools/replay_survey.py main --mode evidence --case CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116
+python -B -X utf8 tools/case_database.py query CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116 --db ../survey.sqlite3
+python -B -X utf8 tools/replay_survey.py regression --mode evidence --case test_assignment_v24_r2.AssignmentV24.test_array_all_sources_precede_one_destination_resolution
+```
+
+The saved-results CLI and browser select the latest registered review for all four playlists. Supplementary observations retain their original ledger reference. SQLite also keeps the earlier results under their own build hash. A default main replay includes a read-only query command in `saved_evidence.query_argv` in `cases.jsonl` for applicable cases.
+
+In the case browser, expand **Saved supplementary evidence** under **3.2.0 review-05 · Windows and Linux results**. Use **Formal product regression · saved results** to look up a formal test ID. `recorded_path_only` identifies a location recorded at the time. Rebuild an existing SQLite index from the current files before querying it. [Earlier main replay summary](../../evidence/version-comparison-3.2.0/review-05-current/summary.json)
+
+To register a follow-up, put `main.jsonl`, `syntax.jsonl`, `supplemental.jsonl`, `regression.jsonl`, and the corresponding `native-expectations/` under `evidence/version-comparison-3.2.0/review-05-<identifier>/`. Record the ledger counts and SHA-256 digests, both-host Native comparison counts, registered product digests, and an integer `review_generation` higher than the existing generations in `summary.json`. Start at `2` for the first follow-up. After adding the receipts and sources to the Git index, run `python -B tools/update_survey.py --tracked --database ../survey.sqlite3` as part of integration.
+
 The JSONL files hold the grammar cases, supplementary items and execution modes. Each mode links to its parent items. Open the [survey browser](../../docs/survey-browser.html) to read results by case and version. [Grammar cases](../../cases/syntax.jsonl) · [Supplementary items](../../cases/supplemental-items.jsonl) · [Supplementary modes](../../cases/supplemental-modes.jsonl)
 
 To regenerate both the HTML and a searchable SQLite database from JSON and JSONL, run the following command from the survey root. [Developer guide](../../docs/en/developers.md)

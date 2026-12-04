@@ -51,6 +51,21 @@ python -B tools/replay_survey.py main --mode native --native ../engines/Emuera18
 
 ## 入力と保存済み結果
 
+`review-05-current` では、追加観測222件のうち147件の既定主再生が、Windows・Linuxともに本家比較で `unverified` でした。次のコマンドで対象ID、または指定ケースの観測範囲・原票のパスとSHA-256・JSONポインター・後続ケースを確認できます。エンジンの起動は不要です。
+
+```console
+python -B -X utf8 tools/replay_survey.py main --mode evidence
+python -B -X utf8 tools/replay_survey.py main --mode evidence --case CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116
+python -B -X utf8 tools/case_database.py query CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116 --db ../survey.sqlite3
+python -B -X utf8 tools/replay_survey.py regression --mode evidence --case test_assignment_v24_r2.AssignmentV24.test_array_all_sources_precede_one_destination_resolution
+```
+
+保存結果の照会と閲覧は、登録された最新世代の主・構文・補助・正式回帰を表示します。補完証拠の出典は元の台帳行を示し、SQLiteでは旧版もビルドのSHA-256で参照できます。通常の主再生では、該当する `cases.jsonl` の `saved_evidence.query_argv` に保存結果を開くコマンドが出ます。
+
+閲覧画面ではケースの「3.2.0 review-05 · WindowsとLinuxの結果」から「保存済みの補完証拠」を開きます。「製品正式回帰 · 保存結果」では正式試験IDで照会できます。`recorded_path_only` は当時の記録にある所在です。SQLiteを作成済みの場合は現在の資料で再構築してください。[旧主再生の集計](../../evidence/version-comparison-3.2.0/review-05-current/summary.json)
+
+後続のレビューを登録する場合は、`evidence/version-comparison-3.2.0/review-05-<識別子>/` に `main.jsonl`・`syntax.jsonl`・`supplemental.jsonl`・`regression.jsonl` と対応する `native-expectations/` を置きます。`summary.json` に各台帳の件数とSHA-256、両OSの本家比較集計、登録済み製品のSHA-256、既存世代より大きい整数の `review_generation` を記録します。後続の最初は `2` です。原票とソースを Git のインデックスに登録した後、統合時に `python -B tools/update_survey.py --tracked --database ../survey.sqlite3` を実行します。
+
 構文ケース、補助項目、補助モードは、それぞれのJSONLが正本です。モードから関連する補助項目をたどれます。ケースIDや版ごとの出力を調べるには、ブラウザで[サーベイ閲覧画面](../../docs/survey-browser.html)を開いてください。[構文ケース](../../cases/syntax.jsonl)・[補助項目](../../cases/supplemental-items.jsonl)・[補助モード](../../cases/supplemental-modes.jsonl)
 
 SQLiteを作る場合は、リポジトリのルートで次を実行します。新しいJSON・JSONLから閲覧用HTMLとデータベースをまとめて再生成できます。[開発者向け手順](../../docs/ja/developers.md)

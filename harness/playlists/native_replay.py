@@ -369,6 +369,29 @@ def import_capture(directory, suite, engine_hash, cases, recipes, encoding, root
     return capture
 
 
+def saved_main_routes(selected):
+    sys.path.insert(0, str(ROOT / 'tools'))
+    try:
+        from survey_suites import load_preferred_review05
+        replay = load_preferred_review05(ROOT)
+    finally:
+        sys.path.pop(0)
+    if replay is None:
+        return {}
+    routes = {}
+    for case in selected:
+        entry = replay['playlists']['main'].get(case, {}).get('supplementary_evidence')
+        if entry:
+            routes[case] = {
+                'provenance': entry['provenance'],
+                'recorded_main_replay': entry['main_replay'],
+                'observation_ledger': entry['observation_ledger'],
+                'query_argv': ['python', '-B', '-X', 'utf8', 'tools/replay_survey.py', 'main',
+                               '--mode', 'evidence', '--case', case],
+            }
+    return routes
+
+
 def acceptance(args, cases, recipes, selected, output):
     engine = args.engine.resolve(strict=True)
     engine_hash = sha256(engine.read_bytes()).hexdigest()
@@ -377,6 +400,7 @@ def acceptance(args, cases, recipes, selected, output):
     version_hash = sha256(version.read_bytes()).hexdigest() if version else None
     other_adapter = read_adapter(args.version_adapter, version) if version else None
     contracts = load(ROOT, args.suite, {(case, key) for case, keys in cases.items() for key in keys})
+    saved_routes = saved_main_routes(selected) if args.suite == 'main' else {}
     keys = sorted({key for case in selected for key in cases[case]})
     reuse = None
     if args.captured_run:
@@ -429,12 +453,18 @@ def acceptance(args, cases, recipes, selected, output):
             else:
                 outcome = "unverified"
             tally[outcome] += 1
-            stream.write(encode({"id": case, "outcome": outcome, "conditions": conditions}) + b"\n")
+            result = {"id": case, "outcome": outcome, "conditions": conditions}
+            if case in saved_routes:
+                result['saved_evidence'] = saved_routes[case]
+            stream.write(encode(result) + b"\n")
     if sha256(engine.read_bytes()).hexdigest() != engine_hash or (
             version and sha256(version.read_bytes()).hexdigest() != version_hash):
         raise ValueError("An engine changed during the run")
-    return {"mode": "compatibility", "engine_sha256": engine_hash, "native_sha256": NATIVE_SHA256,
-            "version_engine_sha256": version_hash, "outcomes": dict(tally)}
+    summary = {"mode": "compatibility", "engine_sha256": engine_hash, "native_sha256": NATIVE_SHA256,
+               "version_engine_sha256": version_hash, "outcomes": dict(tally)}
+    if saved_routes:
+        summary['saved_evidence'] = {'cases': len(saved_routes), 'results': 'cases.jsonl'}
+    return summary
 
 
 def main(argv=None):

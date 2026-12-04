@@ -57,9 +57,9 @@ from contextlib import ExitStack
 from zipfile import BadZipFile, ZipFile
 
 from survey_suites import (
-    GUI_PERFORMANCE_REPLAY, REVIEW05_CURRENT_REPLAY, REVIEW05_REPLAY, SUITES,
+    GUI_PERFORMANCE_REPLAY, REVIEW05_CURRENT_REPLAY, SUITES,
     load_final_replay, load_scoped_acceptance, load_suites,
-    repository_file,
+    registered_review05_directories, repository_file,
 )
 
 TOOLS_DIR = Path(__file__).resolve().parent
@@ -990,9 +990,14 @@ def derive(conn, root, catalog, iter_runs):
     scoped = load_scoped_acceptance(root, replay)
     _insert_scoped_acceptance(conn, scoped)
     optimized = load_final_replay(root, GUI_PERFORMANCE_REPLAY)
-    review05 = load_final_replay(root, REVIEW05_REPLAY)
-    review05_current = load_final_replay(root, REVIEW05_CURRENT_REPLAY)
-    for replay in (r for r in (replay, optimized, review05, review05_current) if r is not None):
+    replays = [replay, optimized]
+    previous = None
+    for directory in registered_review05_directories(root):
+        review = load_final_replay(root, directory, previous=previous)
+        if directory == REVIEW05_CURRENT_REPLAY:
+            previous = review
+        replays.append(review)
+    for replay in (r for r in replays if r is not None):
         conn.executemany('INSERT INTO formal_regression_followups VALUES(?,?,?,?,?)', (
             (replay['engine_sha256'], replay['source_zip_sha256'], replay['distribution_source_zip_sha256'], key, canonical_json(row))
             for key, row in replay['formal_followups'].items()))
@@ -1205,6 +1210,9 @@ def query_case(db_path, case_id, suite=None):
     conn = _connect_readonly(db_path)
     conn.row_factory = sqlite3.Row
     try:
+        if suite == 'regression':
+            records = _replay_results(conn, suite, case_id)
+            return {'suite': suite, 'id': case_id, 'playlist_replay_results': records} if records else None
         if suite:
             return _suite_detail(conn, case_id, suite)
         row = conn.execute('SELECT * FROM cases WHERE case_id=?',
@@ -1395,11 +1403,14 @@ def formal_regression_followups(db_path):
 
 def _print_suite(record, out):
     print(f"{record['suite']}  {record['id']}", file=out)
-    print(record['title_ja'], file=out)
-    print(record['title_en'], file=out)
+    if record['suite'] != 'regression':
+        print(record['title_ja'], file=out)
+        print(record['title_en'], file=out)
     for key in ('fixture','item_ids','observations','version_observations','evidence'):
         if key in record:
             print(f'  {key}: {canonical_json(record[key])}', file=out)
+    for pin, row in record.get('playlist_replay_results', {}).items():
+        print(f'  recorded replay {pin}: {canonical_json(row)}', file=out)
 
 
 def _print_case(result, out=sys.stdout):
@@ -1497,6 +1508,29 @@ def _print_case(result, out=sys.stdout):
                 print(f"  {canonical_json(row)}", file=out)
     if 'accepted_stop_boundary' in result:
         print(f"accepted stop boundary: {canonical_json(result['accepted_stop_boundary'])}", file=out)
+    for replay in result['playlist_replay_results'].values():
+        saved = replay.get('supplementary_evidence')
+        if saved is None:
+            continue
+        extra = saved['observation']
+        main = saved['main_replay']
+        ledger = main['ledger']
+        print('saved supplementary evidence:', file=out)
+        print('  recorded main replay: ' + ', '.join(f'{os}={outcome}'
+              for os, outcome in main['outcomes'].items()), file=out)
+        print(f"  {ledger['path']}:{ledger['line']} sha256={ledger['sha256']}", file=out)
+        source = saved['observation_ledger']
+        if source != ledger:
+            print(f"  observation source: {source['path']}:{source['line']} sha256={source['sha256']}", file=out)
+        print(f"  {extra['scope_en']}", file=out)
+        for ref in extra['details']['evidence_locators']:
+            suffix = '#' + ref['pointer'] if ref['pointer'] else ''
+            print(f"  {ref['path']}{suffix} sha256={ref['sha256']}", file=out)
+        for ref in saved['readback_files']:
+            location = f"{ref['path']}:{ref['line']}" if 'line' in ref else ref['path']
+            print(f"  [{ref['availability']}] {location} sha256={ref['sha256']}", file=out)
+        for link in saved['case_links']:
+            print(f"  {link['relation']}: {link['case_id']}", file=out)
     if 'suite_record' in result:
         _print_suite(result['suite_record'],out)
 
@@ -1552,7 +1586,7 @@ def main(argv=None):
         'query', help='print every indexed relation for one case')
     add_common(query_parser)
     query_parser.add_argument('case_id')
-    query_parser.add_argument('--suite', choices=SUITES,
+    query_parser.add_argument('--suite', choices=(*SUITES, 'regression'),
                               help='return the record in this canonical suite')
     query_parser.add_argument('--json', action='store_true',
                               help='emit the full result as JSON')
