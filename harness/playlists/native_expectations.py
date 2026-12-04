@@ -9,8 +9,13 @@ NATIVE_SHA256 = "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d896
 ENCODINGS = {"utf-8", "utf-8-sig", "utf-16", "utf-16-le", "cp932", "ascii"}
 NATIVE_STOP = re.compile(r"^([^/\\]+?\.ER[HB])の(\d+)行目でエラーが発生しました:Emuera1824\+v24$", re.I)
 NATIVE_REASON = "エラー内容："
-PYEMUERA_STOP = re.compile(r"^([^\r\n]+?):(\d+): E_[A-Z_]+: (.+)$")
-DIAGNOSTIC_CHANNELS = {"stop_location": "diagnostic", "stop_reason": "diagnostic_message"}
+NATIVE_ERH_WARNING = re.compile(r"^警告Lv2:([^/\\]+?\.ERH):([1-9]\d*)行目:この機能は現バージョンでは使えません$", re.I)
+NATIVE_ERH_ABORT = "ERHの読み込み中にエラーが発生したため処理を終了しました"
+PYEMUERA_STOP = re.compile(r"^([^\r\n]+?):(\d+): (E_[A-Z_]+): (.+)$")
+DIAGNOSTIC_CHANNELS = {
+    "stop_location": "diagnostic", "stop_reason": "diagnostic_message",
+    "erh_load_rejection": "erh_load_rejection",
+}
 
 
 def identity(value):
@@ -100,6 +105,12 @@ def load(root, suite, conditions, *, content=None):
                 if reason == line or not reason:
                     raise ValueError(f"Unrecognized Native stop reason for {row['id']}")
                 checks.append(dict(check, value=reason))
+            elif kind == "erh_load_rejection":
+                warning = NATIVE_ERH_WARNING.fullmatch(line)
+                following = dict(check["expected"], line=check["expected"]["line"] + 1)
+                if not warning or expected_line(root, following, cache) != NATIVE_ERH_ABORT:
+                    raise ValueError(f"Unrecognized Native ERH loader rejection for {row['id']}")
+                checks.append(dict(check, value=[warning[1].casefold(), int(warning[2])]))
             else:
                 checks.append(dict(check, line=line))
         contracts[key] = dict(row, checks=checks)
@@ -168,5 +179,10 @@ def pyemuera_diagnostics(stderr, exit_code):
     if len(stops) != 1:
         return {"diagnostic": [], "diagnostic_message": ""} if not stops and exit_code == 0 else {}
     stop = stops[0]
-    name = PurePosixPath(stop[1].replace("\\", "/")).name
-    return {"diagnostic": [name.casefold(), int(stop[2])], "diagnostic_message": stop[3]}
+    name = PurePosixPath(stop[1].replace("\\", "/")).name.casefold()
+    location = [name, int(stop[2])]
+    diagnostic = {"diagnostic": location, "diagnostic_message": stop[4]}
+    if (exit_code == 1 and name.endswith(".erh") and stop[3] == "E_UNSUPPORTED" and
+            stop[4] in ("ERH directive #FUNCTION", "ERH directive #FUNCTIONS")):
+        diagnostic["erh_load_rejection"] = location
+    return diagnostic

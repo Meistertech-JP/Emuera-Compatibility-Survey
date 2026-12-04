@@ -43,6 +43,10 @@ python -B tools/replay_survey.py main --mode native --native ../engines/Emuera18
 
 `matched_scoped` は記載した観測範囲での一致です。原票の欠測、取得できない値、GUIの折り返し等で意味論差を確定できないテキスト差には `unverified` を使います。既定の比較に `--version-engine` を指定すると、その版も同じ本家の観測点と照合します。双方の本家比較が確定した場合に改善・退行を判定します。
 
+CONVERTの `OUTPUTLOG` 停止とUnicodeの `STRLENU` 停止は、元の観測用ERBと修正版を別々の条件キーで照合します。元入力は停止前の出力と診断まで、修正版のCONVERTは基数1の拒否まで、修正版のUnicodeは4件の切り出しと完了マーカーまでを扱います。
+
+構文の `#FUNCTION`・`#FUNCTIONS` のERH条件では、Nativeの警告にヘッダー読み込み中止行が続く場合、警告のファイル名と行番号をPyEmueraのERH指令拒否と照合します。診断文の一致、停止後の未出力状態、本家プロセスの自然終了はこの比較の観測範囲外です。
+
 別の互換実装には `--adapter` でJSON定義を指定します。次の `argv` の例では `{engine}` が実行体、`{game}` がfixtureを展開したディレクトリ、`{arguments}` がfixtureの引数列です。カレントディレクトリは `{game}` で、標準入力に記録済みテープを渡します。固有の起動引数はランナーで対応付けます。
 
 ```json

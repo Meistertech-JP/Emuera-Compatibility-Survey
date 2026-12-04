@@ -51,6 +51,10 @@ For another engine, use `--adapter` with a JSON definition. In the example, `{en
 
 To expose a saved log, specify a game-relative `outputlog` and `outputlog_encoding`. For a diagnostic, an adapter can set `"diagnostics": "survey-json"` and a game-relative `"diagnostic_file"`. The UTF-8 file contains `{"stop":{"file":"MAIN.ERB","line":7,"message":"…"}}` with the observed ERB or ERH basename, a one-based line number and the message. Preserve any meaningful message whitespace. Use `{"stop":null}` when absence of a stop has been observed. If no file is provided by the runner, the diagnostic remains unverified. The result directory preserves the diagnostic record and its SHA-256. The bundled PyEmuera adapter interprets its stderr format.
 
+The CONVERT `OUTPUTLOG` stop and Unicode `STRLENU` stop have separate condition keys for the original and corrected observers. The originals cover output and diagnosis up to the stop. The corrected observers cover the radix-1 rejection and the four Unicode slices through the completion marker, respectively.
+
+For the `#FUNCTION` and `#FUNCTIONS` header cases, the comparator requires a Native loader warning immediately followed by an ERH load abort. The built-in PyEmuera adapter compares the header rejection location. Diagnostic wording, unprinted state after the stop, and natural Native process exit are outside this check's scope.
+
 ## Inputs and recorded results
 
 In `review-05-current`, 147 of the 222 cases with additional observations had an `unverified` Native comparison in the default main replay on both Windows and Linux. List the cases or query a case's recorded scope, evidence paths and SHA-256 digests, JSON pointers, and follow-up case IDs without launching an engine.

@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'playlists'))
-from native_replay import execute, merge_recovered_main, read_adapter
+from native_replay import execute, merge_recovered_main, plan, read_adapter
 from native_expectations import NATIVE_SHA256, change_from_native, compare, load, pyemuera_diagnostics
 
 
@@ -94,6 +94,68 @@ class NativeComparisonTest(unittest.TestCase):
         self.assertEqual(compare(contract, pyemuera_diagnostics(stderr, 1))['outcome'], 'different')
         self.assertEqual(compare(contract, pyemuera_diagnostics('', 0))['outcome'], 'different')
         self.assertEqual(compare(contract, pyemuera_diagnostics('', 1))['outcome'], 'unverified')
+
+    def test_erh_loader_rejection_requires_the_native_warning_and_loader_abort(self):
+        warning = '警告Lv2:CONTEXT.ERH:1行目:この機能は現バージョンでは使えません\r\n'
+        abort = 'ERHの読み込み中にエラーが発生したため処理を終了しました\r\n'
+        evidence = self.root / 'evidence/native.log'
+        check = self.row['checks'][0]
+        check.update(kind='erh_load_rejection', channel='erh_load_rejection')
+        check.pop('prefix')
+        for source in (warning, warning + 'unrelated\r\n' + abort, warning + abort):
+            raw = source.encode('utf-16')
+            evidence.write_bytes(raw)
+            check['expected']['sha256'] = sha256(raw).hexdigest()
+            if source != warning + abort:
+                with self.assertRaisesRegex(ValueError, 'Unrecognized Native ERH loader rejection'):
+                    self.contract()
+        contract = self.contract()
+        stderr = 'ERB/CONTEXT.ERH:1: E_UNSUPPORTED: ERH directive #FUNCTIONS\r\n'
+        observation = pyemuera_diagnostics(stderr, 1)
+        self.assertEqual(compare(contract, observation)['outcome'], 'matched_scoped')
+        self.assertEqual(compare(contract, pyemuera_diagnostics(stderr.replace(':1:', ':2:'), 1))['outcome'], 'different')
+        for output, exit_code in ((stderr, 0), (stderr + stderr, 1),
+                                  (stderr.replace('E_UNSUPPORTED', 'E_INDEX'), 1),
+                                  (stderr.replace('CONTEXT.ERH', 'CONTEXT.ERB'), 1),
+                                  (stderr.replace('#FUNCTIONS', '#OTHER'), 1)):
+            self.assertEqual(compare(contract, pyemuera_diagnostics(output, exit_code))['outcome'], 'unverified')
+        self.row['missing'] = ['native_natural_exit_or_unprinted_state_not_observed']
+        result = compare(self.contract(), observation)
+        self.assertEqual(result['checks'][0]['outcome'], 'matched')
+        self.assertEqual(result['outcome'], 'unverified')
+
+    def test_current_contracts_bind_the_six_conditions_without_changing_sealed_evidence(self):
+        root = Path(__file__).resolve().parents[2]
+        review = root / 'evidence/version-comparison-3.2.0/review-05-current'
+        summary = json.loads((review / 'summary.json').read_bytes())
+        for suite, expected in (
+                ('main', {'CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116': [4, 4],
+                          'UNICODE_UNIT_REGEX_OBSERVER_INVALID_STRLENU_20261116': [5, 8]}),
+                ('syntax', {'GRAMMAR_SW_20261116_SW_ERH_FUNCTION': [1],
+                            'GRAMMAR_RESIDUAL_20261116_ERH_FUNCTIONS': [1]})):
+            with self.subTest(suite=suite):
+                cases, _ = plan(suite)
+                conditions = {(case, key) for case, keys in cases.items() for key in keys}
+                sealed = (review / 'native-expectations' / f'{suite}.jsonl').read_bytes()
+                checksum = summary['playlists'][suite]['native_compatibility']['expectations_sha256']
+                self.assertEqual(sha256(sealed).hexdigest(), checksum)
+                previous = load(root, suite, conditions, content=sealed)
+                current = load(root, suite, conditions)
+                for case, counts in expected.items():
+                    keys = cases[case]
+                    self.assertFalse(any(row['checks'] for (cid, _), row in previous.items() if cid == case))
+                    bound = [current[case, key] for key in keys]
+                    self.assertEqual([len(row['checks']) for row in bound], counts)
+                    self.assertTrue(all(row['missing'] for row in bound))
+                    if suite == 'main':
+                        original, followup = bound
+                        self.assertTrue(all('/original-stops/' in check['expected']['path'] for check in original['checks']))
+                        self.assertTrue(all('/verified-followups/' in check['expected']['path'] for check in followup['checks']))
+                    else:
+                        check = bound[0]['checks'][0]
+                        self.assertEqual(check['kind'], 'erh_load_rejection')
+                        self.assertEqual(check['value'], ['context.erh', 1])
+                        self.assertTrue(check['expected']['path'].endswith(f'/{case}.utf16.bin'))
 
 
     def test_an_independent_adapter_supplies_a_pinned_stop_observation(self):
