@@ -61,14 +61,16 @@ def lines(text):
     return text.replace("\r\n", "\n").split("\n")
 
 
-def load(root, suite, conditions):
+def load(root, suite, conditions, *, content=None):
     """Read only case-bound contracts. A historical verdict never supplies a value."""
     path = root / "cases/native-expectations" / (suite + ".jsonl")
     contracts, cache = {}, {}
-    if not path.is_file():
-        return contracts
+    if content is None:
+        if not path.is_file():
+            return contracts
+        content = path.read_bytes()
     case_ids = {case for case, _ in conditions}
-    for line in path.read_bytes().splitlines():
+    for line in content.splitlines():
         row = json.loads(line)
         key = row["id"], row["condition_key"]
         eligible = key in conditions or (key[1] is None and key[0] in case_ids)

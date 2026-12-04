@@ -1,5 +1,7 @@
 # Replay playlists
 
+In Native compatibility mode, `summary.json` identifies the Native expectations, comparator modules and selected case conditions by SHA-256 under `replay_inputs`. It also records whether the candidate ran or its saved output was reused. The OS and Python under `comparison_host` describe the host running the comparator.
+
 [日本語](README.ja.md) · [Survey home](../../README.md)
 
 Run these commands from the survey root. Supply a PyEmuera zipapp and a new directory for each result. The examples put the engines and results beside the survey checkout.

@@ -399,7 +399,13 @@ def acceptance(args, cases, recipes, selected, output):
     version = args.version_engine.resolve(strict=True) if args.version_engine else None
     version_hash = sha256(version.read_bytes()).hexdigest() if version else None
     other_adapter = read_adapter(args.version_adapter, version) if version else None
-    contracts = load(ROOT, args.suite, {(case, key) for case, keys in cases.items() for key in keys})
+    expectation_path = ROOT / 'cases/native-expectations' / (args.suite + '.jsonl')
+    expectation_bytes = expectation_path.read_bytes() if expectation_path.is_file() else None
+    contracts = load(ROOT, args.suite, {(case, key) for case, keys in cases.items() for key in keys},
+                     content=expectation_bytes if expectation_bytes is not None else b'')
+    replay_modules = ('native_replay.py', 'native_expectations.py', 'main.py')
+    comparator = {name: sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+                  for name in replay_modules}
     saved_routes = saved_main_routes(selected) if args.suite == 'main' else {}
     keys = sorted({key for case in selected for key in cases[case]})
     reuse = None
@@ -462,6 +468,18 @@ def acceptance(args, cases, recipes, selected, output):
         raise ValueError("An engine changed during the run")
     summary = {"mode": "compatibility", "engine_sha256": engine_hash, "native_sha256": NATIVE_SHA256,
                "version_engine_sha256": version_hash, "outcomes": dict(tally)}
+    summary['replay_inputs'] = {
+        'suite': args.suite,
+        'expectations_sha256': sha256(expectation_bytes).hexdigest() if expectation_bytes is not None else None,
+        'comparator_sha256': comparator,
+        'conditions_sha256': identity({case: cases[case] for case in selected}),
+        'candidate_adapter': 'builtin-pyemuera' if args.adapter is None else identity(adapter),
+        'prior_adapter': None if version is None else
+                         ('builtin-pyemuera' if args.version_adapter is None else identity(other_adapter)),
+        'candidate_capture': 'reused' if reuse else 'executed',
+        'comparison_host': {'os': sys.platform, 'python': sys.implementation.name,
+                            'python_version': list(sys.version_info[:3])},
+    }
     if saved_routes:
         summary['saved_evidence'] = {'cases': len(saved_routes), 'results': 'cases.jsonl'}
     return summary
