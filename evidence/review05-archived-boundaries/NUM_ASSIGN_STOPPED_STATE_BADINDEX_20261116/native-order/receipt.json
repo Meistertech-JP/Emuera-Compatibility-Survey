@@ -1,0 +1,58 @@
+{
+  "case_id": "NUM_ASSIGN_STOPPED_STATE_BADINDEX_20261116",
+  "original": {
+    "fixture_sha256": "4f4f212738369913decd8ed88fab352fc27c871c0683e0e670e97e0241d7ee53",
+    "assignment_line": 14,
+    "members": {
+      "ERB/REVIEW.ERB": "4f4f212738369913decd8ed88fab352fc27c871c0683e0e670e97e0241d7ee53",
+      "ERB/REVIEW.ERH": "8b1dc71341ba12424eb7490e10886c8472502919f48f6429315e7935ab89bae7",
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    }
+  },
+  "native": {
+    "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "outputlog_sha256": "1d947027eadad5e91d778bff5cc4de9c00496fded519170e1792532dea5a4fe6",
+    "selected_lines": [
+      "REVIEW BEFORE plain-num-badindex",
+      "EVENT LEFT A=1 B=1",
+      "EVENT INDEX A=2"
+    ],
+    "observation_scope": "automatic Native log after the assignment error",
+    "process_exclusion": "harness process inventory",
+    "desktop": {
+      "desktop_created": true,
+      "process_created": true,
+      "input_sent": false,
+      "observation": {
+        "input_sent": false,
+        "checkpoint": "automatic log, after the original assignment error"
+      },
+      "outcome": "forced_termination",
+      "exit_code": null,
+      "desktop_closed": true
+    }
+  },
+  "candidate": {
+    "engine_sha256": "7daef62caf148e96776aba5d37a1de6f6729602ef3aed69c9af67623f7375ece",
+    "selected_lines": [
+      "REVIEW BEFORE plain-num-badindex",
+      "EVENT LEFT A=1 B=1",
+      "EVENT INDEX A=2"
+    ],
+    "exit_code": 1,
+    "stdout_sha256": "89157a36e1c7525bfabee7a82940a710628d513c380e8ab88f574aad7ec4903b",
+    "stderr_sha256": "f85f10f411524891fd0351be3d8543d3c267e3ba9993b0f4f835e8943d44a269"
+  },
+  "archived_exact_condition": {
+    "windows": {
+      "sha256": "85cf48674c906fb9095196781ec4755363368a5a7c78119a1fdf4508e31a7256",
+      "path": "evidence/review05-archived-boundaries/NUM_ASSIGN_STOPPED_STATE_BADINDEX_20261116/windows.json",
+      "state_at_stop": "V0=0|V1=0|A=2|B=1|C=701|E=11|F=2"
+    },
+    "linux": {
+      "sha256": "a4318b9f16cdf9b4d4cde0fec48c0cc9a406ccb6bd31aa30885e36b491f3903b",
+      "path": "evidence/review05-archived-boundaries/NUM_ASSIGN_STOPPED_STATE_BADINDEX_20261116/linux.json",
+      "state_at_stop": "V0=0|V1=0|A=2|B=1|C=701|E=11|F=2"
+    }
+  }
+}
