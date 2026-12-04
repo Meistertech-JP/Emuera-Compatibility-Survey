@@ -180,9 +180,10 @@ function plCase(article,index,id) {
                     panel.append(plDisclosure(bilingual('同じビルドのOS間照合', 'Same-build comparison across operating systems'),
                         () => el('pre', JSON.stringify(readback.platform_comparison, null, 2))));
                 }
-                panel.append(el('h4', bilingual('保存済みPyEmuera 3.1.0との版間比較', 'Comparison with saved PyEmuera 3.1.0 observations')));
+                if (readback.platforms) panel.append(el('h4', bilingual('保存済みPyEmuera 3.1.0との版間比較',
+                    'Comparison with saved PyEmuera 3.1.0 observations')));
             }
-            for (const [os, result] of Object.entries(readback.platforms)) {
+            for (const [os, result] of Object.entries(readback.platforms ?? {})) {
                 panel.append(el('h4', os === 'windows' ? 'Windows' : 'Linux'),
                     el('p', result.outcome), el('pre', JSON.stringify(result.readback ?? {}, null, 2)));
             }

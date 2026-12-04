@@ -82,6 +82,7 @@ def load_suites(root):
 FINAL_REPLAY = 'evidence/version-comparison-3.2.0/final-candidate'
 GUI_PERFORMANCE_REPLAY = 'evidence/version-comparison-3.2.0/gui-performance'
 REVIEW05_REPLAY = 'evidence/version-comparison-3.2.0/review-05'
+REVIEW05_CURRENT_REPLAY = REVIEW05_REPLAY + '-current'
 
 
 def _survey_observation(row):
@@ -130,7 +131,7 @@ def load_final_replay(root, directory=FINAL_REPLAY):
         indexed = {row['id']: row for row in rows}
         if len(indexed) != len(rows) or indexed.keys() != expected or len(rows) != metadata['count']:
             raise ValueError(f'{name}: candidate playlist membership mismatch')
-        if directory == REVIEW05_REPLAY:
+        if directory in (REVIEW05_REPLAY, REVIEW05_CURRENT_REPLAY):
             for row in rows:
                 if (set(row['platforms']) != {'windows', 'linux'} or
                         any(not isinstance(result.get('outcome'), str) for result in row['platforms'].values())):
@@ -157,7 +158,7 @@ def load_final_replay(root, directory=FINAL_REPLAY):
                     if outcomes != compatibility['outcome_counts'][platform]:
                         raise ValueError(f'{name}: Native comparison tally mismatch for {platform}')
         playlists[name] = ({key: _survey_observation(row) for key, row in indexed.items()}
-                           if directory == REVIEW05_REPLAY and name == 'main' else indexed)
+                           if directory in (REVIEW05_REPLAY, REVIEW05_CURRENT_REPLAY) and name == 'main' else indexed)
     gui = []
     if 'gui' in report:
         raw = (summary.parent/'gui.jsonl').read_bytes()
@@ -244,7 +245,8 @@ def load_final_replay(root, directory=FINAL_REPLAY):
             'formal_outcome_counts': formal_counts,
             'distribution_source_zip_sha256': report.get('distribution_source_zip_sha256'),
             'engine_sha256': report['engine_sha256'], 'source_zip_sha256': report['source_zip_sha256'],
-            'directory': directory, 'playlists': playlists, 'environments': report.get('environments')}
+            'directory': directory, 'playlists': playlists, 'environments': report.get('environments'),
+            'platform_results_basis': report.get('platform_results_basis', {})}
 
 
 SCOPED_ACCEPTANCE = 'evidence/version-comparison-3.2.0/scoped-acceptance'

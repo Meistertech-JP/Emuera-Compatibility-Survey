@@ -57,7 +57,8 @@ from contextlib import ExitStack
 from zipfile import BadZipFile, ZipFile
 
 from survey_suites import (
-    GUI_PERFORMANCE_REPLAY, REVIEW05_REPLAY, SUITES, load_final_replay, load_scoped_acceptance, load_suites,
+    GUI_PERFORMANCE_REPLAY, REVIEW05_CURRENT_REPLAY, REVIEW05_REPLAY, SUITES,
+    load_final_replay, load_scoped_acceptance, load_suites,
     repository_file,
 )
 
@@ -990,7 +991,8 @@ def derive(conn, root, catalog, iter_runs):
     _insert_scoped_acceptance(conn, scoped)
     optimized = load_final_replay(root, GUI_PERFORMANCE_REPLAY)
     review05 = load_final_replay(root, REVIEW05_REPLAY)
-    for replay in (r for r in (replay, optimized, review05) if r is not None):
+    review05_current = load_final_replay(root, REVIEW05_CURRENT_REPLAY)
+    for replay in (r for r in (replay, optimized, review05, review05_current) if r is not None):
         conn.executemany('INSERT INTO formal_regression_followups VALUES(?,?,?,?,?)', (
             (replay['engine_sha256'], replay['source_zip_sha256'], replay['distribution_source_zip_sha256'], key, canonical_json(row))
             for key, row in replay['formal_followups'].items()))
