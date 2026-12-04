@@ -10,9 +10,7 @@ Survey 1.2.0 is a pre-release candidate. The earlier two 3.2.0 product builds ha
 
 The previous frozen build (`2747acdd…`) ran 4,098 formal regression IDs (PASS / SKIP / FAIL / ERROR: 4085 / 8 / 2 / 3). [Candidate results and hashes](evidence/version-comparison-3.2.0/final-candidate/README.md)
 
-The earlier candidate `5206bbd7…` has 4,098 formal IDs and 22 characterization IDs. [Viewport assets and GUI status acceptance](evidence/version-comparison-3.2.0/scoped-acceptance/README.md)
-
-The candidate with GUI rendering improvements, `e5f26ade…`, has 4,101 formal IDs and 22 characterization IDs. The four new playlist runs and game measurements are available alongside the earlier observations. [Rendering performance and playlist results](evidence/version-comparison-3.2.0/gui-performance/README.md)
+Compatibility verdicts use saved Emuera 1.824+v24 observations. GUI comparisons cover input and rendering behavior observable in Emuera, including rendering performance measured against Emuera under the same conditions. PyEmuera maintains tests for its translation features, JSONL protocol, and reference-GUI-specific behavior. The product regression suite has its own playlist.
 
 [Native exit confirmation comparison](evidence/version-comparison-3.2.0/exit-confirmation/README.md)
 

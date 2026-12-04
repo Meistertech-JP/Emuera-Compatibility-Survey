@@ -10,7 +10,7 @@
 
 - The previous frozen build (`2747acdd…`) ran 4,098 formal regression IDs (PASS / SKIP / FAIL / ERROR: 4085 / 8 / 2 / 3). [Candidate results and hashes](evidence/version-comparison-3.2.0/final-candidate/README.md)
 
-The distributed candidate `5206bbd7…` has 4,098 formal IDs and 22 separate characterization IDs. [Viewport assets and GUI status acceptance](evidence/version-comparison-3.2.0/scoped-acceptance/README.md)
+- Added separate playlists for checks against saved Emuera observations and PyEmuera product regression tests.
 
 ## 1.1.0
 

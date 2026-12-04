@@ -1,12 +1,8 @@
-# PyEmuera 3.2.0 reference GUI rendering improvements
+# Playlist results for PyEmuera 3.2.0 review-04
 
 [日本語](README.ja.md)
 
 All four replay playlists ran on Windows 10 with CPython 3.12.10 against the candidate with improved GUI rendering. The [summary](summary.json) identifies the engine and source ZIP by SHA-256. The [3.1.0 and 3.2.0 comparison](../README.md) links to the earlier measurements and reruns.
-
-Each host ran the fixed TouhouSpellRPG v0.2.0-alpha2 route three times in alternating order. The bundled prototype and this candidate reached dialogue page 2 in medians of 0.996 and 0.318 seconds. The median times from default battle action confirmation to the second turn's command bar were 4.233 and 3.035 seconds. The previous prototype battle median was 2.7165 seconds. See the [measurements](paired-measurements.json) for inputs, screen observations and per-run capture intervals, and the [diagnostic profile](diagnostic-profile.json) for internal timings.
-
-Both hosts produced the same eleven mouse input results and the same game state at five input waits. The candidate's actual window also showed Master Spark and the ice attack and returned to battle after a left-click skip. [Game-state and screen observations](battle-acceptance.json) · [Offline browser](../../../docs/survey-browser.html)
 
 ## Replay playlists
 

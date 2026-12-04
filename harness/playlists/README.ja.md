@@ -71,6 +71,8 @@ python -B tools/case_database.py query GRAMMAR_ABS_BRACKET_20261116 --suite synt
 
 前回候補の記録です。当時の共通pyz SHA-256は `2747acdd6dc15bd4081c2a66c6bef67c40e62cd5be187631e14047d8ddbf00e2` です。4リストを実行した初回ソースZIPは `3fe1b9b9ceb0ff0ff2b7a144d5551583afd4706e8e41bef7b9a4210907e5b9b9`、参照GUIツリーは `6a7711ebb6081386faf9e6cf6f4d0cb88e86eeb032e69264da7a89346ab70e30` です。利用文書を更新した中間ソースZIPは `2cedefa1a9aacdcea7f3e2357e48b8d894fdc0e62f935b65e7713c7ff8d2dc12` です。ホバー是正後の配布ソースZIPは `54989d33c4d6e2abce7dfc6e10723113d0b4436a9fcfddb4cf9d08c32a41a734`、参照GUIツリーは `fcc2fa4bbcf233ec370ee937e25e4eb381f9d015b875e65dbddefb52c2204132` です。通常の `regression --engine` はこの配布ソースの4,057ファイルを復元します。旧クリック入力候補4,071件と固定候補4,098件は別のpyzです。 [PyEmuera 3.2.0 公開前最終候補の再生結果](../../evidence/version-comparison-3.2.0/final-candidate/README.ja.md)
 
+互換性の判定基準はEmuera 1.824+v24の保存観測です。本家にもある入力や描画はGUIでも検証し、本家と同じ条件で測った描画性能も記録できます。PyEmuera固有の翻訳、JSONLの通信仕様、参照GUI固有の受入は製品側で管理します。製品正式回帰は独立した再生リストです。
+
 ## 新しいpyzで局所追試を行う場合
 
 `list` が示す件数は、そのpyzで利用できる再生対象の数です。4リストの全件実行には上の `--engine` と `--output` の例を使います。局所追試の記録にある各判定は、記載のpyz・製品ソース・試験条件で実行したものです。過去の全件判定を参照する際は、各リストの実測時のSHAと継承根拠を確認してください。[初回全件の原票](../../evidence/version-comparison-3.2.0/final-candidate/summary.json)・[初回例外と追試の別添](../../evidence/version-comparison-3.2.0/final-candidate/initial-failures.json)

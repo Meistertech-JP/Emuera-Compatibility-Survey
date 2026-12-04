@@ -10,7 +10,7 @@
 
 - 前回候補（`2747acdd…`）の初回正式回帰は4,098件（PASS / SKIP / FAIL / ERRORの順に 4085 / 8 / 2 / 3）。[最終候補のビルド別結果](evidence/version-comparison-3.2.0/final-candidate/README.ja.md)
 
-配布候補 `5206bbd7…` は4,098正式ID・別枠22 IDです。[描画資源とGUIステータスの受入](evidence/version-comparison-3.2.0/scoped-acceptance/README.ja.md)
+- 本家の観測による互換性検証とPyEmueraの製品回帰を独立した再生リストに分けました。
 
 ## 1.1.0
 

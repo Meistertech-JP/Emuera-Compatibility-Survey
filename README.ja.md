@@ -10,9 +10,7 @@ Emueraは、ERBとCSVで書かれたバリアントを実行します。この�
 
 前回候補（`2747acdd…`）の初回正式回帰は4,098件（PASS / SKIP / FAIL / ERRORの順に 4085 / 8 / 2 / 3）。[最終候補のビルド別結果](evidence/version-comparison-3.2.0/final-candidate/README.ja.md)
 
-描画資源とGUIステータスを修正した候補 `5206bbd7…` は正式4,098件・別枠22件です。[当時の受入記録](evidence/version-comparison-3.2.0/scoped-acceptance/README.ja.md)
-
-参照GUIを高速化した候補 `e5f26ade…` は正式4,101件・別枠22件です。従来の観測に加え、4再生リストの実行結果と実ゲームの描画計測を収録しています。[描画性能と全件再生](evidence/version-comparison-3.2.0/gui-performance/README.ja.md)
+互換性の判定基準はEmuera 1.824+v24の保存観測です。本家にもある入力や描画はGUIでも検証し、本家と同じ条件で測った描画性能も記録できます。PyEmuera固有の翻訳、JSONLの通信仕様、参照GUI固有の受入は製品側で管理します。製品正式回帰は独立した再生リストです。
 
 [終了確認の本家比較](evidence/version-comparison-3.2.0/exit-confirmation/README.ja.md)
 
