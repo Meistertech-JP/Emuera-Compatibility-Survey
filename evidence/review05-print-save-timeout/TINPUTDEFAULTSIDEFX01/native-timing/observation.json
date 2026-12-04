@@ -1,0 +1,120 @@
+{
+  "case": "TINPUTDEFAULTSIDEFX01",
+  "condition_key": "42dfe37630633a395d4c4bb8dbc2d05688cec8e92224a97fa706b2c830688c69",
+  "started_utc": "2026-12-04T13:17:55.955721+00:00",
+  "survey_commit": "6769845cd2f240ce63b420d306a83542761de263",
+  "harness_sha256": {
+    "native.py": "d632b8bf5bf2c8265dc09f5a827bdd6f49bcea96435e71d09e30bc6831382d77",
+    "harness.py": "f3bdff99ea6c496f9ef95a8f239e03c9ec013ffdf1ebf859415d9d664b6046a3"
+  },
+  "environment": {
+    "os_version": "10.0.19045",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "condition": {
+    "native_arguments": [],
+    "empty_csv_directory": true,
+    "stdin_hex": "",
+    "timer_ms_from_erb": 10000,
+    "key_input_sent": false,
+    "desktop_switched": false,
+    "ended_at": "owned-process cleanup after OUTPUTLOG, at the following INPUT"
+  },
+  "native_engine": {
+    "executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "git_blob": "598524a92f6f7d83d7696a627b06e042433650c8",
+    "git_blob_sha256": "b0c2bd639868728e8b0b591c3da3d323a4537209300fb74d3829def4837cea85"
+  },
+  "input_files": {
+    "ERB/TINPUTDEFAULTSIDEFX01.ERB": {
+      "path": "evidence/csv-decl-tinput-historical/TINPUTDEFAULTSIDEFX01/TINPUTDEFAULTSIDEFX01.ERB",
+      "sha256": "45fd1baeb151add9be3b99274665731e0b30ba637f99392390f80c1cf058b031"
+    },
+    "emuera.config": {
+      "path": "evidence/csv-decl-tinput-historical/TINPUTDEFAULTSIDEFX01/native-run01/emuera.config",
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    }
+  },
+  "historical_receipt": {
+    "path": "evidence/review05-print-save-timeout/TINPUTDEFAULTSIDEFX01/native.json",
+    "sha256": "b4946d4f4307a5dde6882c37d194f8631ff69c2be68e0b399e719cd90d30ee7f"
+  },
+  "historical_native_logs": [
+    {
+      "path": "evidence/csv-decl-tinput-historical/TINPUTDEFAULTSIDEFX01/native-run01/emuera.log",
+      "sha256": "99c77f23803a06247ce8ac6745c80cdaf1975f6f999c23d2e5ee0deb0d8d1e30"
+    },
+    {
+      "path": "evidence/csv-decl-tinput-historical/TINPUTDEFAULTSIDEFX01/native-run02/emuera.log",
+      "sha256": "99c77f23803a06247ce8ac6745c80cdaf1975f6f999c23d2e5ee0deb0d8d1e30"
+    }
+  ],
+  "historical_timing_available": false,
+  "process_exclusion": "Win32 process snapshot under the existing lock (WMI unavailable)",
+  "measurement_origin": "observer callback after CreateProcessW; after-marker sampled by polling every 20 ms",
+  "timing": {
+    "harness_entry_to_post_timeout_log_ms": 11181.7069,
+    "process_created_callback_to_post_timeout_log_ms": 10490.0591,
+    "process_created_callback_to_last_incomplete_log_ms": 10468.9536,
+    "observation_bracket_width_ms": 21.1055
+  },
+  "desktop": {
+    "desktop_created": true,
+    "process_created": true,
+    "input_sent": false,
+    "observation": {
+      "input_sent": false,
+      "checkpoint": "post-timeout OUTPUTLOG before the final INPUT"
+    },
+    "outcome": "forced_termination",
+    "exit_code": null,
+    "desktop_closed": true
+  },
+  "observation": {
+    "RESULT": "41",
+    "RESULT:1": "42",
+    "timeout_sentinel": true,
+    "after_marker": "AFTER_TINPUT_DEFAULT_SIDEFX",
+    "full_trace": [
+      "Now Loading...",
+      "TIMEOUT_SENTINEL",
+      "41",
+      "RESULT=41; DEFAULT_EVALS=42; AFTER_TINPUT_DEFAULT_SIDEFX"
+    ],
+    "raw_log": {
+      "path": "native-outputlog.bin",
+      "sha256": "99c77f23803a06247ce8ac6745c80cdaf1975f6f999c23d2e5ee0deb0d8d1e30",
+      "size": 194
+    },
+    "byte_equal_to_both_historical_native_logs": true
+  },
+  "pyemuera_comparison": {
+    "windows": {
+      "source": {
+        "path": "evidence/review05-print-save-timeout/TINPUTDEFAULTSIDEFX01/windows.json",
+        "sha256": "9aac97625e6b2e89c178c6dd877792ba01dcb6a5e3699e27f5897ca424572f80"
+      },
+      "measurement": "archived active PyEmuera host timer",
+      "engine_sha256": "5e00e07a7a8fc9bc2c7501d1d93693e8b056eb66b0b5474cf8833ee5b0722e87",
+      "elapsed_until_timeout_event_ms": 10000,
+      "candidate_log_sha256": "99c77f23803a06247ce8ac6745c80cdaf1975f6f999c23d2e5ee0deb0d8d1e30",
+      "full_log_digest_equals_new_native": true,
+      "trace_equals_new_native": true,
+      "variables_equal_new_native": true
+    },
+    "linux": {
+      "source": {
+        "path": "evidence/review05-print-save-timeout/TINPUTDEFAULTSIDEFX01/linux.json",
+        "sha256": "3d41bdc0781d1127397554b1c36209b2b243d176c11327fa58d0b6cbe6c438dd"
+      },
+      "measurement": "archived active PyEmuera host timer",
+      "engine_sha256": "5e00e07a7a8fc9bc2c7501d1d93693e8b056eb66b0b5474cf8833ee5b0722e87",
+      "elapsed_until_timeout_event_ms": 10002,
+      "candidate_log_sha256": "99c77f23803a06247ce8ac6745c80cdaf1975f6f999c23d2e5ee0deb0d8d1e30",
+      "full_log_digest_equals_new_native": true,
+      "trace_equals_new_native": true,
+      "variables_equal_new_native": true
+    }
+  },
+  "timing_comparability": "Native launch-to-output differs in endpoints from candidate host timeout-event time."
+}
