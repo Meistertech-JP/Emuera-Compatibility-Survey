@@ -1,0 +1,217 @@
+{
+  "initial_official_sha256": "2068303484764b46cb94edf4fb046f5ee3ef8cb3ae015e5e03afb13b2053f307",
+  "initial_source_zip_sha256": "3fe1b9b9ceb0ff0ff2b7a144d5551583afd4706e8e41bef7b9a4210907e5b9b9",
+  "initial_gui_tree_sha256": "6a7711ebb6081386faf9e6cf6f4d0cb88e86eeb032e69264da7a89346ab70e30",
+  "engine_sha256": "2747acdd6dc15bd4081c2a66c6bef67c40e62cd5be187631e14047d8ddbf00e2",
+  "baseline_engine_sha256": "0774be7754c861ad67930548a8cbb3746b7a41dfa7b12a362f9928b770ac9d1c",
+  "old_click_engine_sha256": "2e06e83a32eb12425c58f04f552d41ec2a02de3eb7ada7079168f59616d32bca",
+  "corrected_source_zip_sha256": "54989d33c4d6e2abce7dfc6e10723113d0b4436a9fcfddb4cf9d08c32a41a734",
+  "corrected_gui_tree_sha256": "fcc2fa4bbcf233ec370ee937e25e4eb381f9d015b875e65dbddefb52c2204132",
+  "initial_outcome_counts": {
+    "PASS": 4085,
+    "FAIL": 2,
+    "ERROR": 3,
+    "SKIP": 8
+  },
+  "baseline_and_old_missing_means": "ID absent from that official inventory",
+  "initial_exceptions": {
+    "test_gui_tooltip.TooltipTest.test_erb_title_colors_delay_duration_and_leave": {
+      "initial": {
+        "outcome": "FAIL",
+        "detail": {
+          "frames": [
+            {
+              "file": "tests/test_gui_tooltip.py",
+              "line": 77,
+              "in": "test_erb_title_colors_delay_duration_and_leave"
+            }
+          ],
+          "exception": "AssertionError: 'Seven details' != 'Map details'",
+          "original_detail_sha256": "2f96fc0c90916d8f6df1f442d8997dafac018756252c4bec2baf0a8c7ae8eb33"
+        }
+      },
+      "test_source": "tests/test_gui_tooltip.py",
+      "initial_test_source_sha256": "657b7fa0218c35bc27adb763a602eeb4f6bc207b50276eb9ec04f9d398697546",
+      "baseline_3_1_0": null,
+      "earlier_3_2_0": "PASS",
+      "cause": "Incorrect hover precedence between an opaque CBG pixel and an overlapping HTML title in the original reference GUI.",
+      "corrected_gui_followup": {
+        "outcome": "PASS",
+        "evidence": "PyEmuera-3.2.0-tooltip-evidence.zip",
+        "archive_sha256": "5bbbd254d42b86efc52e9ce0e43bf33df680af8c147667c0d3edb5e05b1e4a80",
+        "group": "related"
+      }
+    },
+    "test_jsonl_api.JsonlApi.test_interrupt_during_wait_is_not_a_successful_result": {
+      "initial": {
+        "outcome": "ERROR",
+        "detail": {
+          "frames": [
+            {
+              "file": "tests/test_jsonl_api.py",
+              "line": 725,
+              "in": "test_interrupt_during_wait_is_not_a_successful_result"
+            },
+            {
+              "file": "subprocess.py",
+              "line": 1264,
+              "in": "wait"
+            },
+            {
+              "file": "subprocess.py",
+              "line": 1593,
+              "in": "_wait"
+            }
+          ],
+          "exception": "subprocess.TimeoutExpired: Command '['<local path>', '<local path>', '<local path>', '--entry', 'MAIN', '--jsonl-api']' timed out after 5 seconds",
+          "original_detail_sha256": "13af14f9e37e3d7371e026826c1d54d27f6d88126b9ffa7f2fc54c16af6ac7cf"
+        }
+      },
+      "test_source": "tests/test_jsonl_api.py",
+      "initial_test_source_sha256": "a4fd7cb4a3e25c61f4b723c37e43dc271799b13a07b7771146dc9deb86f04baf",
+      "baseline_3_1_0": "PASS",
+      "earlier_3_2_0": "PASS",
+      "initial_observation": "Interrupt event received. The initial five-second child exit wait expired.",
+      "serial_followups_on_initial_source": [
+        {
+          "outcome": "PASS",
+          "details": [],
+          "tests_run": 1,
+          "console": {
+            "processes_before_setup": 2,
+            "attached_processes": 2,
+            "controlled_console": false
+          },
+          "raw_receipt_sha256": "42fbeb9fb14e79ee3c5385777f524277707a290c46bb2ae29b53d3539f2dddac"
+        }
+      ]
+    },
+    "test_jsonl_v2_process.SessionProcess.test_attach_two_screens_inputs_and_eof": {
+      "initial": {
+        "outcome": "ERROR",
+        "detail": {
+          "frames": [
+            {
+              "file": "tests/test_jsonl_v2_process.py",
+              "line": 136,
+              "in": "test_attach_two_screens_inputs_and_eof"
+            },
+            {
+              "file": "subprocess.py",
+              "line": 1264,
+              "in": "wait"
+            },
+            {
+              "file": "subprocess.py",
+              "line": 1593,
+              "in": "_wait"
+            }
+          ],
+          "exception": "subprocess.TimeoutExpired: Command '['<local path>', '-B', '-S', '<local path>', '<local path>', '--entry', 'MAIN', '--jsonl-api', '--jsonl-version', '2']' timed out after 3 seconds",
+          "original_detail_sha256": "6ab5ef74fe1e748dc1094c8d73ebf9a5b36d8d0697c819bae3bb95c3cef82864"
+        }
+      },
+      "test_source": "tests/test_jsonl_v2_process.py",
+      "initial_test_source_sha256": "e83818d8fbc2fe2c3d904556e3277a57e4c78b1cbf26c8fca08cb9af4d8e6d69",
+      "baseline_3_1_0": null,
+      "earlier_3_2_0": "PASS",
+      "initial_observation": "The three-second child exit wait after closing stdin expired.",
+      "serial_followups_on_initial_source": [
+        {
+          "outcome": "PASS",
+          "details": [],
+          "tests_run": 1,
+          "console": {
+            "processes_before_setup": 2,
+            "attached_processes": 2,
+            "controlled_console": false
+          },
+          "raw_receipt_sha256": "42fbeb9fb14e79ee3c5385777f524277707a290c46bb2ae29b53d3539f2dddac"
+        }
+      ]
+    },
+    "test_jsonl_v2_process.SessionProcess.test_scoped_reload_preserves_caller_wait_and_reboot_replaces_vm": {
+      "initial": {
+        "outcome": "ERROR",
+        "detail": {
+          "frames": [
+            {
+              "file": "tests/test_jsonl_v2_process.py",
+              "line": 57,
+              "in": "close"
+            },
+            {
+              "file": "subprocess.py",
+              "line": 1264,
+              "in": "wait"
+            },
+            {
+              "file": "subprocess.py",
+              "line": 1593,
+              "in": "_wait"
+            }
+          ],
+          "exception": "subprocess.TimeoutExpired: Command '['<local path>', '-B', '-S', '<local path>', '<local path>', '--entry', 'MAIN', '--jsonl-api', '--jsonl-version', '2']' timed out after 5 seconds",
+          "original_detail_sha256": "31afe2f4191d55aab0dc5c3973dbf050b2213de768075e92be3b1c05fc0a9196"
+        }
+      },
+      "test_source": "tests/test_jsonl_v2_process.py",
+      "initial_test_source_sha256": "e83818d8fbc2fe2c3d904556e3277a57e4c78b1cbf26c8fca08cb9af4d8e6d69",
+      "baseline_3_1_0": null,
+      "earlier_3_2_0": "PASS",
+      "initial_observation": "The five-second child exit wait in Peer.close expired during cleanup.",
+      "serial_followups_on_initial_source": [
+        {
+          "outcome": "PASS",
+          "details": [],
+          "tests_run": 1,
+          "console": {
+            "processes_before_setup": 2,
+            "attached_processes": 2,
+            "controlled_console": false
+          },
+          "raw_receipt_sha256": "42fbeb9fb14e79ee3c5385777f524277707a290c46bb2ae29b53d3539f2dddac"
+        }
+      ]
+    },
+    "test_reference_gui_animation.AnimationPresentation.test_ordinary_hidden_and_shown_countdown_in_both_redraw_modes": {
+      "initial": {
+        "outcome": "FAIL",
+        "detail": {
+          "frames": [
+            {
+              "file": "tests/test_reference_gui_animation.py",
+              "line": 79,
+              "in": "test_ordinary_hidden_and_shown_countdown_in_both_redraw_modes"
+            },
+            {
+              "file": "tests/test_reference_gui_animation.py",
+              "line": 54,
+              "in": "wait"
+            }
+          ],
+          "exception": "AssertionError: Missing GUI checkpoint: exited",
+          "original_detail_sha256": "fc2d5e7120f6a144b7935d7085e1c0a01aa14a15325e8c2327455bc8579edd6f"
+        }
+      },
+      "test_source": "tests/test_reference_gui_animation.py",
+      "initial_test_source_sha256": "051224f17c742942689e422381dc4ea54a9c3d7c1df9f848467e61eed9880b31",
+      "baseline_3_1_0": null,
+      "earlier_3_2_0": "PASS",
+      "initial_observation": "The expected GUI checkpoint was missing. The reported application status was exited.",
+      "serial_followups_on_initial_source": [
+        {
+          "outcome": "PASS",
+          "details": [],
+          "tests_run": 1,
+          "console": {
+            "processes_before_setup": 2,
+            "attached_processes": 2,
+            "controlled_console": false
+          },
+          "raw_receipt_sha256": "42fbeb9fb14e79ee3c5385777f524277707a290c46bb2ae29b53d3539f2dddac"
+        }
+      ]
+    }
+  }
+}

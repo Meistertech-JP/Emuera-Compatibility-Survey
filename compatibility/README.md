@@ -2,6 +2,8 @@
 
 [日本語](README.ja.md) · [Open case history](case-history.html)
 
+[Read the replay results for PyEmuera 3.1.0 and the 3.2.0 candidate](../evidence/version-comparison-3.2.0/README.md)
+
 Search by case ID, verdict or target name. A case shows its saved conditions, scoped observations, stop positions and links to evidence for Native Emuera, the public PyEmuera release and identified development candidates. Evidence links lead to the full text of longer excerpts.
 
 `runs.jsonl` indexes records that identify an engine in the included comparison material. Rows carry a case ID, collection, engine identity and available SHA-256, scope, paths and JSON Pointers. The index distinguishes saved runs, archived observations, projections and VM replays. Several rows can derive from one execution. Other evidence remains available through the original case links.

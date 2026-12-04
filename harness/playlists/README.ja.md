@@ -1,0 +1,76 @@
+# 再生リスト
+
+[English](README.md) · [サーベイのトップ](../../README.ja.md)
+
+調査リポジトリのルートで、実行したいリスト名、PyEmueraの実行ファイル、新しい結果フォルダーを指定します。次の例ではエンジンをリポジトリの隣の `engines`、結果を `replay-results` に置きます。パスは実際の配置に合わせてください。
+
+| リスト | まとめて実行する範囲 |
+| --- | --- |
+| `main` | 主シナリオ2,898件。ERB・設定・入力が共通のケースは同じ実行を参照します。停止位置までの観測や共有fixtureを含みます。 |
+| `regression` | 3.1.0正式版は3,925件、3.2.0のクリック入力修正候補（`2e06e83a…`）は4,071件、前回候補（`2747acdd…`）と今回の配布候補（`5206bbd7…`）は各4,098件。版に対応するテストIDとfixtureを使います。 |
+| `syntax` | 主シナリオと別に登録された構文114件。構文エラーで停止するケースでは診断や停止位置が観測対象です。 |
+| `supplemental` | 補助16項目の全83実行モード。静的調査や対応表など、独立した実行モードを持たない4項目も台帳から確認できます。 |
+
+```console
+python -B tools/replay_survey.py list
+python -B tools/replay_survey.py main --engine ../engines/3.2.0.pyz --output ../replay-results/main
+python -B tools/replay_survey.py regression --engine ../engines/3.2.0.pyz --output ../replay-results/regression
+python -B tools/replay_survey.py syntax --engine ../engines/3.2.0.pyz --output ../replay-results/syntax
+python -B tools/replay_survey.py supplemental --engine ../engines/3.2.0.pyz --output ../replay-results/supplemental
+```
+
+主シナリオ・構文・補助試験は、既定で **Emuera 1.824+v24の保存済み観測** と比較します。保存された観測は、同じfixtureと入力条件に結び付く場合に使用します。オプションは `python -B tools/replay_survey.py syntax --help` などで確認できます。
+
+| 操作 | 比較・観測対象 |
+| --- | --- |
+| `--mode compatibility`（既定） | 同じ条件に結び付いた本家の保存観測 |
+| `--mode native` | Windowsの隔離デスクトップで本家exeを実行し、取得できたログを保存 |
+| `--mode versions` | 保存済みPyEmuera 3.1.0との版間比較。別版を実行する場合は `--baseline ../engines/3.1.0.pyz` のように指定 |
+| `regression` | PyEmuera製品固有の正式回帰 |
+
+```console
+python -B tools/replay_survey.py main --mode versions --engine ../engines/3.2.0.pyz --output ../replay-results/versions
+python -B tools/replay_survey.py main --mode native --native ../engines/Emuera1824+v24.exe --lock-dir ../locks --case COVCONVERT03 --output ../replay-results/native
+```
+
+本家の再観測は、共用ロック用の既存フォルダーを指定し、起動後に原票を書き出せるケースで使います。キー入力や解析モードを必要とする条件には、調査時の専用ハーネスを使います。
+
+## 本家との比較規則
+
+[主シナリオ](../../cases/native-expectations/main.jsonl)、[構文](../../cases/native-expectations/syntax.jsonl)、[補助](../../cases/native-expectations/supplemental.jsonl)の期待値は、原票の相対パス・SHA-256・復号方式・行番号を指定します。CRLFはLFに揃え、空白・観測値・行順序は保持します。診断停止位置ではファイル名と行番号を照合します。診断理由には、本家の「エラー内容：」の後にある本文と、アダプターが取得した単一診断の本文をそのまま照合する規則があります。比較できる診断が得られない場合は未確認です。停止前の副作用は、対応する別の観測点で照合します。
+
+`matched_scoped` は記載した観測範囲での一致です。原票の欠測、取得できない値、GUIの折り返し等で意味論差を確定できないテキスト差には `unverified` を使います。既定の比較に `--version-engine` を指定すると、その版も同じ本家の観測点と照合します。双方の本家比較が確定した場合に改善・退行を判定します。
+
+別の互換実装には `--adapter` でJSON定義を指定します。次の `argv` の例では `{engine}` が実行体、`{game}` がfixtureを展開したディレクトリ、`{arguments}` がfixtureの引数列です。カレントディレクトリは `{game}` で、標準入力に記録済みテープを渡します。固有の起動引数はランナーで対応付けます。
+
+```json
+{"argv":["/path/to/runner","{engine}","{game}","{arguments}"],"stdout_encoding":"utf-8"}
+```
+
+保存ログも公開するアダプターでは、ゲームルートからの相対パス `outputlog` と `outputlog_encoding` を指定できます。診断を比較する場合は `"diagnostics": "survey-json"` と、ゲームルートからの相対パス `"diagnostic_file"` を指定します。UTF-8のファイルに `{"stop":{"file":"MAIN.ERB","line":7,"message":"…"}}` の形式で、観測したERBまたはERHのファイル名、1始まりの行番号、診断文を記録します。診断文の空白はそのまま保持します。診断停止がなかったことを観測した場合は `{"stop":null}` を記録します。ファイルが出力されなければ診断は未確認です。実行結果に診断原票とそのSHA-256を記録します。同梱のPyEmuera用アダプターは標準エラーから診断を読み取ります。
+
+## 入力と保存済み結果
+
+構文ケース、補助項目、補助モードは、それぞれのJSONLが正本です。モードから関連する補助項目をたどれます。ケースIDや版ごとの出力を調べるには、ブラウザで[サーベイ閲覧画面](../../docs/survey-browser.html)を開いてください。[構文ケース](../../cases/syntax.jsonl)・[補助項目](../../cases/supplemental-items.jsonl)・[補助モード](../../cases/supplemental-modes.jsonl)
+
+SQLiteを作る場合は、リポジトリのルートで次を実行します。新しいJSON・JSONLから閲覧用HTMLとデータベースをまとめて再生成できます。[開発者向け手順](../../docs/ja/developers.md)
+
+```console
+python -B tools/update_survey.py --database ../survey.sqlite3
+```
+
+構文ケースの停止位置と版ごとの観測をSQLiteから取得する例です。
+
+```console
+python -B tools/case_database.py query GRAMMAR_ABS_BRACKET_20261116 --suite syntax --db ../survey.sqlite3 --json
+```
+
+正式回帰の再生にはPython 3.11以上と台帳に登録されたSHA-256のpyzを使用します。各版のIDと元のテストランナーを照合する手順は[正式回帰の説明](../fixtures/regression/README.ja.md)にあります。
+
+同じ版番号のビルドが複数ある場合、`list` は版番号に各pyzの完全なSHA-256を付けて表示します。`--engine` には調べたいビルドの実ファイルを指定してください。
+
+前回候補の記録です。当時の共通pyz SHA-256は `2747acdd6dc15bd4081c2a66c6bef67c40e62cd5be187631e14047d8ddbf00e2` です。4リストを実行した初回ソースZIPは `3fe1b9b9ceb0ff0ff2b7a144d5551583afd4706e8e41bef7b9a4210907e5b9b9`、参照GUIツリーは `6a7711ebb6081386faf9e6cf6f4d0cb88e86eeb032e69264da7a89346ab70e30` です。利用文書を更新した中間ソースZIPは `2cedefa1a9aacdcea7f3e2357e48b8d894fdc0e62f935b65e7713c7ff8d2dc12` です。ホバー是正後の配布ソースZIPは `54989d33c4d6e2abce7dfc6e10723113d0b4436a9fcfddb4cf9d08c32a41a734`、参照GUIツリーは `fcc2fa4bbcf233ec370ee937e25e4eb381f9d015b875e65dbddefb52c2204132` です。通常の `regression --engine` はこの配布ソースの4,057ファイルを復元します。旧クリック入力候補4,071件と固定候補4,098件は別のpyzです。 [PyEmuera 3.2.0 公開前最終候補の再生結果](../../evidence/version-comparison-3.2.0/final-candidate/README.ja.md)
+
+## 新しいpyzで局所追試を行う場合
+
+`list` が示す件数は、そのpyzで利用できる再生対象の数です。4リストの全件実行には上の `--engine` と `--output` の例を使います。局所追試の記録にある各判定は、記載のpyz・製品ソース・試験条件で実行したものです。過去の全件判定を参照する際は、各リストの実測時のSHAと継承根拠を確認してください。[初回全件の原票](../../evidence/version-comparison-3.2.0/final-candidate/summary.json)・[初回例外と追試の別添](../../evidence/version-comparison-3.2.0/final-candidate/initial-failures.json)

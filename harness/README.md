@@ -2,6 +2,8 @@
 
 [日本語](README.ja.md)
 
+[Replay all main scenarios, product regressions, grammar cases or supplemental modes](playlists/README.md)
+
 This provisional harness generates a bounded ERB fixture from a typed plan, runs pinned Native Emuera and PyEmuera binaries on Windows, and compares the observed values and `RESULT`/`RESULTS` snapshots. It also compares saved logs and checks an evidence seal without starting either engine. The expression validation, fixture generation, strict decoding, marker parsing and comparison logic are derived from the v3 survey runner; the execution controller has been adapted for explicit paths and a shared lock.
 
 For a normal string-return case, use [`fixtures/string-return-plan.json`](fixtures/string-return-plan.json) with the same `plan`, `run`, and `audit` commands. It compares one selected `TOSTR` condition.

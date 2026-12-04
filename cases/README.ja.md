@@ -6,6 +6,9 @@
 
 | ファイル | 1行の単位と用途 |
 | --- | --- |
+| [syntax.jsonl](syntax.jsonl) | 別枠の構文ケース1件。入力、版別の観測、根拠をたどる |
+| [supplemental-items.jsonl](supplemental-items.jsonl) | 補助調査1項目。実行を伴わない調査も含む |
+| [supplemental-modes.jsonl](supplemental-modes.jsonl) | 補助試験の実行モード1件。所属項目、入力、版別の観測をたどる |
 | cases.jsonl | 主シナリオ1件。case_id、当時の判定、型付き対象、入力・出力資料と比較票への参照を保持する |
 | requirements.jsonl | 要件IDと型付き対象の組。caseLinks は記録された別名からケースIDへの対応。要件の原文・訳文・役割は reference/requirements_ja.jsonl を使う |
 | targets.jsonl | 主対象1件。種別と名前で識別し、当時の対象判定、関連ケースと証拠を保持する。分類・仕様本文は reference/ 内の既存原稿を使う |

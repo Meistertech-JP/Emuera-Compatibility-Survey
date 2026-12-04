@@ -1,0 +1,339 @@
+"""Read the three additional canonical case ledgers without changing their rows."""
+from datetime import datetime
+import hashlib
+import json
+from pathlib import Path, PurePosixPath, PureWindowsPath
+
+SUITES = ('syntax', 'supplemental-items', 'supplemental-modes')
+
+
+def _unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f'duplicate JSON field {key!r}')
+        result[key] = value
+    return result
+
+
+def _strings(value, field):
+    if not isinstance(value, list) or any(not isinstance(s, str) or not s.strip() for s in value):
+        raise ValueError(f'{field} must be a list of nonempty strings')
+    if len(value) != len(set(value)):
+        raise ValueError(f'duplicate {field} entry')
+    return value
+
+
+def repository_file(root, rel):
+    """Resolve a canonical repository-relative file, rejecting escapes and broken links."""
+    if not isinstance(rel, str) or not rel or '\x00' in rel:
+        raise ValueError(f'invalid repository path {rel!r}')
+    p = PurePosixPath(rel)
+    if (p.as_posix() != rel or '..' in p.parts or '\\' in rel or ':' in rel
+            or PureWindowsPath(rel).drive or p.is_absolute()):
+        raise ValueError(f'invalid repository path {rel!r}')
+    target = (root / p).resolve()
+    if not target.is_relative_to(root) or not target.is_file():
+        raise ValueError(f'missing or external repository file {rel!r}')
+    return target
+
+
+def load_suites(root):
+    """Return {suite: [original row, ...]} in file order; reject dangling references."""
+    root = Path(root).resolve()
+    suites = {}
+    verified_paths = set()
+    for suite in SUITES:
+        path = root / 'cases' / (suite + '.jsonl')
+        rows = []
+        ids = set()
+        with path.open(encoding='utf-8') as source:
+            for line_number, line in enumerate(source, 1):
+                try:
+                    row = json.loads(line, object_pairs_hook=_unique_keys)
+                    if not isinstance(row, dict):
+                        raise ValueError('expected a JSON object')
+                    for key in ('id', 'title_ja', 'title_en'):
+                        if not isinstance(row.get(key), str) or not row[key].strip():
+                            raise ValueError(f'{key} must be a nonempty string')
+                    for key in ('fixture', 'observations'):
+                        if not isinstance(row.get(key), dict):
+                            raise ValueError(f'{key} must be an object')
+                    if row['id'] in ids:
+                        raise ValueError(f'duplicate id {row["id"]}')
+                    ids.add(row['id'])
+                    for rel in _strings(row.get('evidence'), 'evidence'):
+                        if rel in verified_paths:
+                            continue
+                        repository_file(root, rel)
+                        verified_paths.add(rel)
+                    if suite == 'supplemental-modes':
+                        refs = _strings(row.get('item_ids'), 'item_ids')
+                        if not refs or set(refs) - item_ids:
+                            raise ValueError(f'missing supplemental item for {row["id"]}: {refs}')
+                    rows.append(row)
+                except ValueError as exc:
+                    raise ValueError(f'{path.name}:{line_number}: {exc}') from exc
+        suites[suite] = rows
+        if suite == 'supplemental-items':
+            item_ids = ids
+    return suites
+
+FINAL_REPLAY = 'evidence/version-comparison-3.2.0/final-candidate'
+GUI_PERFORMANCE_REPLAY = 'evidence/version-comparison-3.2.0/gui-performance'
+REVIEW05_REPLAY = 'evidence/version-comparison-3.2.0/review-05'
+
+
+def load_final_replay(root, directory=FINAL_REPLAY):
+    """Read the candidate identified by the product inventory and verify every playlist ID."""
+    summary = root / directory / 'summary.json'
+    if not summary.exists():
+        return None
+    report = json.loads(summary.read_bytes(), object_pairs_hook=_unique_keys)
+    engines = json.loads((root/'cases/regression-inventories/index.json').read_bytes())['engines']
+    build = engines[report['engine_sha256']]
+    build = build.get('previous_sources', {}).get(report['source_zip_sha256'], build)
+    inventory = repository_file(root, 'cases/regression-inventories/' + build['inventory']).read_bytes()
+    if hashlib.sha256(inventory).hexdigest() != build['inventory_sha256']:
+        raise ValueError('Incorrect candidate inventory digest')
+    inv = json.loads(inventory)
+    if (inv['engine_sha256'], inv['source_zip_sha256']) != (report['engine_sha256'], report['source_zip_sha256']):
+        raise ValueError('Candidate source/runtime identity mismatch')
+    ids = {'regression': set(inv['test_ids'])}
+    for name, ledger, key in [('main', 'cases', 'case_id'), ('syntax', 'syntax', 'id'),
+                              ('supplemental', 'supplemental-modes', 'id')]:
+        ids[name] = {json.loads(line)[key] for line in (root/'cases'/f'{ledger}.jsonl').read_bytes().splitlines()}
+    playlists = {}
+    for name, expected in ids.items():
+        metadata = report['playlists'][name]
+        raw = (summary.parent / (name + '.jsonl')).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != metadata['ledger_sha256']:
+            raise ValueError(f'{name}: candidate ledger digest mismatch')
+        rows = [json.loads(line, object_pairs_hook=_unique_keys) for line in raw.splitlines()]
+        indexed = {row['id']: row for row in rows}
+        if len(indexed) != len(rows) or indexed.keys() != expected or len(rows) != metadata['count']:
+            raise ValueError(f'{name}: candidate playlist membership mismatch')
+        if directory == REVIEW05_REPLAY:
+            for row in rows:
+                if (set(row['platforms']) != {'windows', 'linux'} or
+                        any(not isinstance(result.get('outcome'), str) for result in row['platforms'].values())):
+                    raise ValueError(f'{name}: invalid Windows/Linux outcome for {row["id"]}')
+            if name == 'main' and sum('additional_observation' in row for row in rows) != 222:
+                raise ValueError('review-05 must retain all 222 additional observation IDs')
+            if name != 'regression':
+                from collections import Counter
+                compatibility = metadata['native_compatibility']
+                archived_expectations = summary.parent / 'native-expectations' / (name + '.jsonl')
+                current_expectations = root / 'cases/native-expectations' / (name + '.jsonl')
+                # Prior acceptance follows the observation definitions it actually used.
+                selected = archived_expectations if archived_expectations.is_file() else current_expectations
+                expectations = repository_file(root, selected.relative_to(root).as_posix()).read_bytes()
+                if hashlib.sha256(expectations).hexdigest() != compatibility['expectations_sha256']:
+                    raise ValueError(f'{name}: Native expectation digest mismatch')
+                for platform in ('windows', 'linux'):
+                    outcomes = Counter()
+                    for row in rows:
+                        comparison = row['native_compatibility'][platform]
+                        if comparison['id'] != row['id'] or not comparison['conditions']:
+                            raise ValueError(f'{name}: Native comparison case mismatch')
+                        outcomes[comparison['outcome']] += 1
+                    if outcomes != compatibility['outcome_counts'][platform]:
+                        raise ValueError(f'{name}: Native comparison tally mismatch for {platform}')
+        playlists[name] = indexed
+    gui = []
+    if 'gui' in report:
+        raw = (summary.parent/'gui.jsonl').read_bytes()
+        if hashlib.sha256(raw).hexdigest() != report['gui']['ledger_sha256']:
+            raise ValueError('GUI observation ledger digest mismatch')
+        gui = [json.loads(line, object_pairs_hook=_unique_keys) for line in raw.splitlines()]
+        if len({r['id'] for r in gui}) != len(gui) or len(gui) != report['gui']['count']:
+            raise ValueError('Incomplete GUI observation index')
+        if any(r['engine_sha256'] != report['engine_sha256'] for r in gui):
+            raise ValueError('GUI observation from another build')
+    followups = {}
+    if 'initial_failures' in report:
+        ref = report['initial_failures']
+        raw = repository_file(root, directory + '/' + ref['path']).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != ref['sha256']:
+            raise ValueError('Incorrect formal follow-up digest')
+        receipt = json.loads(raw, object_pairs_hook=_unique_keys)
+        followups = receipt['initial_exceptions']
+        expected = {k for k, row in playlists['regression'].items() if row['outcome'] in ('FAIL','ERROR')}
+        if set(followups) != expected or any(row['initial']['outcome'] != playlists['regression'][k]['outcome']
+                                             for k, row in followups.items()):
+            raise ValueError('Initial exceptions differ from the full formal ledger')
+        if (receipt['initial_source_zip_sha256'], receipt['corrected_source_zip_sha256']) != (
+                report['source_zip_sha256'], report['distribution_source_zip_sha256']):
+            raise ValueError('Different source revisions in the follow-up evidence')
+    environment_followups = {}
+    formal_counts = report['playlists']['regression'].get('outcome_counts', {})
+    if directory == GUI_PERFORMANCE_REPLAY:
+        expected_counts = {'PASS': 4091, 'SKIP': 8, 'ERROR': 2, 'FAIL': 0}
+        if {key: formal_counts.get(key, 0) for key in expected_counts} != expected_counts:
+            raise ValueError('Initial formal regression outcome counts changed')
+        ref = report.get('formal_environment_followup')
+        if ref:
+            raw = repository_file(root, directory + '/' + ref['path']).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != ref['sha256']:
+                raise ValueError('Incorrect environment follow-up digest')
+            receipt = json.loads(raw, object_pairs_hook=_unique_keys)
+            outcomes = receipt.get('outcomes', {})
+            errors = {key for key, row in playlists['regression'].items()
+                      if row['outcome'] == 'ERROR'}
+            if (receipt.get('engine_sha256') != report['engine_sha256']
+                    or set(outcomes) != errors or len(errors) != 2
+                    or any(value != 'PASS' for value in outcomes.values())
+                    or 'ComSpec' not in receipt.get('followup_condition', '')):
+                raise ValueError('Environment follow-ups do not reconcile with initial ERROR rows')
+            timestamp = receipt.get('recorded_at_utc')
+            log = receipt.get('log')
+            if timestamp is not None:
+                if (not isinstance(timestamp, str) or not timestamp.endswith('Z')
+                        or datetime.fromisoformat(timestamp.replace('Z', '+00:00')).utcoffset() is None
+                        or not receipt.get('timestamp_basis')):
+                    raise ValueError('Invalid rerun recording time or provenance')
+            if log:
+                path = directory + '/' + log['path']
+                if hashlib.sha256(repository_file(root, path).read_bytes()).hexdigest() != log['sha256']:
+                    raise ValueError('Incorrect environment follow-up log digest')
+            ledger_ref = report['playlists']['regression']
+            followups_path = directory + '/' + ref['path']
+            ledger_path = directory + '/regression.jsonl'
+            evidence = [
+                {'path': followups_path, 'sha256': ref['sha256']},
+                {'path': ledger_path, 'sha256': ledger_ref['ledger_sha256']},
+            ]
+            if log:
+                evidence.append({'path': path, 'sha256': log['sha256']})
+            line_by_id = {test_id: line for line, test_id in enumerate(playlists['regression'], 1)}
+            for test_id, outcome in outcomes.items():
+                environment_followups[test_id] = {
+                    'test_id': test_id,
+                    'initial_outcome': playlists['regression'][test_id]['outcome'],
+                    'followup_outcome': outcome,
+                    'engine_sha256': report['engine_sha256'],
+                    'initial_source_zip_sha256': report['source_zip_sha256'],
+                    'distribution_source_zip_sha256': report.get('distribution_source_zip_sha256'),
+                    'initial_condition': receipt['initial_condition'],
+                    'followup_condition': receipt['followup_condition'],
+                    'followup_date': timestamp,
+                    'timestamp_basis': receipt.get('timestamp_basis'),
+                    'initial_ledger_line': line_by_id[test_id],
+                    'evidence': evidence,
+                }
+    return {'gui': gui, 'formal_followups': followups,
+            'environment_followups': environment_followups,
+            'formal_outcome_counts': formal_counts,
+            'distribution_source_zip_sha256': report.get('distribution_source_zip_sha256'),
+            'engine_sha256': report['engine_sha256'], 'source_zip_sha256': report['source_zip_sha256'],
+            'directory': directory, 'playlists': playlists, 'environments': report.get('environments')}
+
+
+SCOPED_ACCEPTANCE = 'evidence/version-comparison-3.2.0/scoped-acceptance'
+
+
+def load_scoped_acceptance(root, historical):
+    """Load focused measurements without projecting historical outcomes onto this build."""
+    summary = root / SCOPED_ACCEPTANCE / 'summary.json'
+    if not summary.is_file():
+        return None
+    if historical is None:
+        raise ValueError('Missing historical full replay for scoped acceptance')
+    report = json.loads(summary.read_bytes(), object_pairs_hook=_unique_keys)
+    pin, source = report['engine_sha256'], report['source_zip_sha256']
+    index = json.loads((root / 'cases/regression-inventories/index.json').read_bytes())
+    entry = index['engines'][pin]
+    inventory = repository_file(root, 'cases/regression-inventories/' + entry['inventory']).read_bytes()
+    if hashlib.sha256(inventory).hexdigest() != entry['inventory_sha256']:
+        raise ValueError('Incorrect scoped acceptance inventory digest')
+    inv = json.loads(inventory)
+    if (inv['engine_sha256'], inv['source_zip_sha256']) != (pin, source):
+        raise ValueError('Scoped acceptance differs from the default replay source')
+    original = (root / FINAL_REPLAY / 'summary.json').read_bytes()
+    if hashlib.sha256(original).hexdigest() != report['historical_summary_sha256']:
+        raise ValueError('Different historical full-run summary')
+    reasons = report['inheritance']
+    if set(reasons) != set(historical['playlists']):
+        raise ValueError('Inheritance must specify the scope for each playlist')
+    for suite, rationale in reasons.items():
+        if not all(isinstance(rationale.get(k), str) and rationale[k].strip() for k in ('ja','en')):
+            raise ValueError(f'Missing inheritance rationale for {suite}')
+    affected = report['affected_formal_ids']
+    formal_ids = set(inv['test_ids'])
+    if len(affected) != len(set(affected)) or not set(affected) <= formal_ids:
+        raise ValueError('Unknown or duplicate affected formal ID')
+    data = (summary.parent / 'results.jsonl').read_bytes()
+    if hashlib.sha256(data).hexdigest() != report['results_sha256']:
+        raise ValueError('Incorrect scoped results digest')
+    rows = [json.loads(line, object_pairs_hook=_unique_keys) for line in data.splitlines()]
+    if not rows or len(rows) != len({r['id'] for r in rows}):
+        raise ValueError('Missing or duplicate focused result')
+    observed_ids = set()
+    verified = {}
+    for row in rows:
+        if (row['engine_sha256'], row['source_zip_sha256']) != (pin, source):
+            raise ValueError('Focused result belongs to another build')
+        if row['outcome'] not in ('PASS','FAIL','ERROR','SKIP') or not row.get('scope_ja') or not row.get('scope_en'):
+            raise ValueError('Missing focused result outcome or scope')
+        test_ids = row['formal_ids']
+        if len(set(test_ids)) != len(test_ids) or not set(test_ids) <= set(affected):
+            raise ValueError('Unlisted formal ID in focused result')
+        observed_ids.update(test_ids)
+        if not row['evidence']:
+            raise ValueError('Focused result has no measured evidence')
+        for ref in row['evidence']:
+            path = ref['path']
+            if path not in verified:
+                verified[path] = hashlib.sha256(repository_file(root, path).read_bytes()).hexdigest()
+            if verified[path] != ref['sha256']:
+                raise ValueError('Incorrect focused evidence digest')
+    formal = None
+    if 'formal_comparison' in report:
+        ref = report['formal_comparison']
+        raw = repository_file(root, ref['ledger']).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != ref['ledger_sha256']:
+            raise ValueError('Incorrect full formal comparison ledger')
+        if ref['engine_sha256'] == historical['engine_sha256']:
+            raise ValueError('Duplicate historical full formal replay')
+        outcomes = [json.loads(line, object_pairs_hook=_unique_keys) for line in raw.splitlines()]
+        if len(outcomes) != len(formal_ids) or {r['id'] for r in outcomes} != formal_ids:
+            raise ValueError('Measured formal comparison differs from the registered ID set')
+        counts = {}
+        for row in outcomes:
+            if row['engine_sha256'] != ref['engine_sha256'] or row['outcome'] not in ('PASS','FAIL','SKIP','ERROR'):
+                raise ValueError('Formal comparison has an incorrect engine or outcome')
+            counts[row['outcome']] = counts.get(row['outcome'], 0) + 1
+        if counts != {k:v for k,v in ref['outcome_counts'].items() if v}:
+            raise ValueError('Formal comparison outcome counts differ')
+        formal = {**ref, 'rows': outcomes}
+    serial = None
+    if 'serial_comparison' in report:
+        ref = report['serial_comparison']
+        raw = repository_file(root, ref['path']).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != ref['sha256']:
+            raise ValueError('Incorrect serial comparison digest')
+        record = json.loads(raw, object_pairs_hook=_unique_keys)
+        trials = record['serial_single_id_runs']
+        case_id = record['official_id']
+        if not formal or case_id not in observed_ids or [r['pyz_sha256'] for r in trials] != [formal['engine_sha256'], pin]:
+            raise ValueError('Incorrect serial comparison case or builds')
+        if any(r['id'] != case_id or r['attempts'] != 1 or r['outcome'] not in ('PASS','FAIL','ERROR','SKIP') for r in trials):
+            raise ValueError('Incorrect serial comparison trial')
+        serial = {'evidence':ref, 'id':case_id, 'trials':trials}
+    host = None
+    if 'status_host_receipt' in report:
+        ref = report['status_host_receipt']
+        data = repository_file(root, ref['path']).read_bytes()
+        if hashlib.sha256(data).hexdigest() != ref['sha256']:
+            raise ValueError('Incorrect status host measurement digest')
+        host = json.loads(data, object_pairs_hook=_unique_keys)
+        if host['matching_distribution_source_sha256'] != source:
+            raise ValueError('Incorrect source for the measured GUI files')
+        host = {'id':'gui-status-geometry', 'engine_sha256':host['engine_used_for_related_tests'],
+                'matching_host_source_zip_sha256':source, 'evidence':ref, 'measurement':host}
+    return {'directory': SCOPED_ACCEPTANCE, 'formal_comparison': formal, 'host_comparison': host, 'serial_comparison': serial, 'historical_directory': FINAL_REPLAY,
+            'engine_sha256': pin, 'source_zip_sha256': source, 'results': rows,
+            'historical_engine_sha256': historical['engine_sha256'],
+            'historical_source_zip_sha256': historical['source_zip_sha256'],
+            'inheritance': reasons, 'affected_formal_ids': affected,
+            'unmeasured_affected_formal_ids': sorted(set(affected) - observed_ids)}

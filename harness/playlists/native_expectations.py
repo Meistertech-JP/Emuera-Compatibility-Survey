@@ -1,0 +1,170 @@
+"""Read pinned Native observations and compare only their specified fields."""
+from hashlib import sha256
+import json
+from pathlib import PurePosixPath
+import re
+from zipfile import ZipFile
+
+NATIVE_SHA256 = "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964"
+ENCODINGS = {"utf-8", "utf-8-sig", "utf-16", "utf-16-le", "cp932", "ascii"}
+NATIVE_STOP = re.compile(r"^([^/\\]+?\.ER[HB])の(\d+)行目でエラーが発生しました:Emuera1824\+v24$", re.I)
+NATIVE_REASON = "エラー内容："
+PYEMUERA_STOP = re.compile(r"^([^\r\n]+?):(\d+): E_[A-Z_]+: (.+)$")
+DIAGNOSTIC_CHANNELS = {"stop_location": "diagnostic", "stop_reason": "diagnostic_message"}
+
+
+def identity(value):
+    raw = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return sha256(raw).hexdigest()
+
+
+def evidence_path(root, name):
+    path = PurePosixPath(name)
+    if (path.is_absolute() or not path.parts or path.parts[0] != "evidence" or
+            path.as_posix() != name or "\\" in name or ":" in name or ".." in path.parts):
+        raise ValueError(f"Invalid Native evidence path: {name!r}")
+    local = (root / path).resolve()
+    if not local.is_relative_to(root):
+        raise ValueError(f"Native evidence leaves the Survey: {name!r}")
+    return local
+
+
+def expected_line(root, source, cache):
+    path = evidence_path(root, source["path"])
+    member = source.get("member")
+    encoding = source["encoding"]
+    index = source["line"]
+    if encoding not in ENCODINGS or type(index) is not int or index < 1:
+        raise ValueError("Invalid Native line selector")
+    address = path, member, source["sha256"], encoding
+    if address not in cache:
+        if member is None:
+            raw = path.read_bytes()
+        else:
+            with ZipFile(path) as archive:
+                matches = [ref for ref in archive.infolist() if ref.filename == member]
+                if len(matches) != 1:
+                    raise ValueError(f"Missing or ambiguous Native archive member: {member!r}")
+                raw = archive.read(matches[0])
+        if sha256(raw).hexdigest() != source["sha256"]:
+            raise ValueError(f"Native evidence digest mismatch: {source['path']}")
+        cache[address] = lines(raw.decode(encoding))
+    content = cache[address]
+    if index > len(content):
+        raise ValueError(f"Native observation line is out of bounds: {source['path']}")
+    return content[index - 1]
+
+
+def lines(text):
+    # Strip only the carriage return in CRLF. U+0085, U+2028, lone CR,
+    # trailing spaces and blank lines can all be observable.
+    return text.replace("\r\n", "\n").split("\n")
+
+
+def load(root, suite, conditions):
+    """Read only case-bound contracts. A historical verdict never supplies a value."""
+    path = root / "cases/native-expectations" / (suite + ".jsonl")
+    contracts, cache = {}, {}
+    if not path.is_file():
+        return contracts
+    case_ids = {case for case, _ in conditions}
+    for line in path.read_bytes().splitlines():
+        row = json.loads(line)
+        key = row["id"], row["condition_key"]
+        eligible = key in conditions or (key[1] is None and key[0] in case_ids)
+        if (key in contracts or not eligible or (key[1] is None and row["checks"]) or
+                row["native_sha256"] != NATIVE_SHA256 or
+                not row["scope_ja"] or not row["scope_en"] or not isinstance(row["checks"], list) or
+                not isinstance(row["missing"], list) or any(not isinstance(s, str) or not s for s in row["missing"])):
+            raise ValueError(f"Invalid Native expectation for {row['id']}")
+        checks = []
+        for check in row["checks"]:
+            kind = check["kind"]
+            channel = check["channel"]
+            if not ((kind in DIAGNOSTIC_CHANNELS and channel == DIAGNOSTIC_CHANNELS[kind]) or
+                    (kind in ("line", "rendered_line") and channel in ("stdout", "outputlog"))):
+                raise ValueError(f"Unsupported Native comparison rule: {kind}")
+            line = expected_line(root, check["expected"], cache)
+            prefix = check.get("prefix")
+            if prefix is not None and (not prefix or not line.startswith(prefix)):
+                raise ValueError(f"Native line conflicts with its prefix for {row['id']}")
+            if kind == "stop_location":
+                location = NATIVE_STOP.fullmatch(line)
+                if not location:
+                    raise ValueError(f"Unrecognized Native stop location for {row['id']}")
+                checks.append(dict(check, value=[location[1].casefold(), int(location[2])]))
+            elif kind == "stop_reason":
+                reason = line.removeprefix(NATIVE_REASON)
+                if reason == line or not reason:
+                    raise ValueError(f"Unrecognized Native stop reason for {row['id']}")
+                checks.append(dict(check, value=reason))
+            else:
+                checks.append(dict(check, line=line))
+        contracts[key] = dict(row, checks=checks)
+    return contracts
+
+
+def compare(contract, observation):
+    if observation is None:
+        return {"outcome": "execution_unavailable", "checks": []}
+    if not contract:
+        return {"outcome": "unverified", "checks": [],
+                "missing": ["No Native observation is bound to this exact fixture and input condition."]}
+    results = []
+    cursors = {}
+    for check in contract["checks"]:
+        actual = observation.get(check["channel"])
+        channel = check["channel"]
+        if check["kind"] in DIAGNOSTIC_CHANNELS:
+            expected = check["value"]
+            matches = [] if actual is None else [actual]
+            outcome = ("unverified" if actual is None else "matched" if actual == expected else "different")
+        else:
+            expected = check["line"]
+            prefix = check.get("prefix")
+            candidates = [] if actual is None else [
+                (index, line) for index, line in enumerate(lines(actual))
+                if (line.startswith(prefix) if prefix is not None else line == expected)]
+            matches = [line for _, line in candidates]
+            if actual is None or (prefix is not None and len(candidates) > 1):
+                outcome = "unverified"
+            else:
+                next_index = next((index for index, line in candidates
+                                   if index > cursors.get(channel, -1) and line == expected), None)
+                outcome = "different" if next_index is None else "matched"
+                if next_index is not None:
+                    cursors[channel] = next_index
+                elif check["kind"] == "rendered_line":
+                    outcome = "text_difference_unclassified"
+        results.append({"outcome": outcome, "expected": expected, "actual": matches,
+                        "source": check["expected"], "channel": channel})
+    states = {row["outcome"] for row in results}
+    if "different" in states:
+        decision = "different"
+    elif states == {"matched"} and not contract["missing"]:
+        decision = "matched_scoped"
+    else:
+        decision = "unverified"
+    return {"outcome": decision, "checks": results, "missing": contract["missing"],
+            "scope_ja": contract["scope_ja"], "scope_en": contract["scope_en"]}
+
+
+def change_from_native(current, previous):
+    """Recognize a direction only when both builds have determinate Native results."""
+    if previous is None:
+        return "not_requested"
+    return {("matched_scoped", "different"): "regression",
+            ("different", "matched_scoped"): "compatibility_improvement",
+            ("matched_scoped", "matched_scoped"): "no_change_in_scope",
+            ("different", "different"): "both_differ_from_native"}.get((previous, current), "undetermined")
+
+
+def pyemuera_diagnostics(stderr, exit_code):
+    if stderr is None:
+        return {}
+    stops = [match for line in lines(stderr) if (match := PYEMUERA_STOP.fullmatch(line))]
+    if len(stops) != 1:
+        return {"diagnostic": [], "diagnostic_message": ""} if not stops and exit_code == 0 else {}
+    stop = stops[0]
+    name = PurePosixPath(stop[1].replace("\\", "/")).name
+    return {"diagnostic": [name.casefold(), int(stop[2])], "diagnostic_message": stop[3]}

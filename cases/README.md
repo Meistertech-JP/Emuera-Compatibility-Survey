@@ -6,6 +6,9 @@ Use the [version history](../compatibility/case-history.html) to look up a case 
 
 | File | Unit and purpose |
 | --- | --- |
+| [syntax.jsonl](syntax.jsonl) | One grammar case with inputs, observations by version and evidence |
+| [supplemental-items.jsonl](supplemental-items.jsonl) | One supplementary survey item, including items without an execution mode |
+| [supplemental-modes.jsonl](supplemental-modes.jsonl) | One execution mode with parent items, inputs and observations by version |
 | cases.jsonl | One main scenario with its original verdict, typed targets, input and output references and comparisons |
 | requirements.jsonl | One requirement ID and typed target. Recorded aliases resolve through caseLinks. Original wording, translations and roles come from reference/requirements_ja.jsonl |
 | targets.jsonl | One primary target keyed by kind and name, with its historical outcome, cases and evidence. The existing reference sources supply descriptions and genres |

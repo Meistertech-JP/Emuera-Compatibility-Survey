@@ -6,6 +6,16 @@ Emuera runs variants written in ERB and CSV. This repository records how selecte
 
 The initial ledger contains 694 typed targets, 2,898 main scenarios, 3,359 requirements, 114 separate grammar cases, and 16 supplemental items. Later records keep the original scenario verdicts and add versioned runs, saved observations, and comparisons. A shared run can supply records for several cases, so a row count is not a count of process launches.
 
+Survey 1.2.0 is a pre-release candidate. The earlier two 3.2.0 product builds have 4,071 formal IDs (earlier click-input candidate) and 4,098 (previous frozen candidate). For product regression tests, use the zipapp SHA-256 to look up the formal test IDs and the matching product source, including builds that share a version number. [Changelog](CHANGELOG.md) · [Regression inventory](cases/regression-inventories/index.json)
+
+The previous frozen build (`2747acdd…`) ran 4,098 formal regression IDs (PASS / SKIP / FAIL / ERROR: 4085 / 8 / 2 / 3). [Candidate results and hashes](evidence/version-comparison-3.2.0/final-candidate/README.md)
+
+The earlier candidate `5206bbd7…` has 4,098 formal IDs and 22 characterization IDs. [Viewport assets and GUI status acceptance](evidence/version-comparison-3.2.0/scoped-acceptance/README.md)
+
+The candidate with GUI rendering improvements, `e5f26ade…`, has 4,101 formal IDs and 22 characterization IDs. The four new playlist runs and game measurements are available alongside the earlier observations. [Rendering performance and playlist results](evidence/version-comparison-3.2.0/gui-performance/README.md)
+
+[Native exit confirmation comparison](evidence/version-comparison-3.2.0/exit-confirmation/README.md)
+
 ## Start here
 
 | If you want to | Open |
@@ -13,7 +23,10 @@ The initial ledger contains 694 typed targets, 2,898 main scenarios, 3,359 requi
 | Look up a command, function, or syntax rule | [Command reference](docs/survey-browser.html) |
 | Read a saved Emuera result and its evidence | [Saved observations](evidence/native-oracle-20261117/docs/native-oracle.html) and [evidence collections](docs/en/collections.md) |
 | Compare behavior across engine versions | [Case history](compatibility/case-history.html) |
+| Test an implementation against saved Emuera 1.824+v24 observations | [Compatibility replay](harness/playlists/README.md) |
+| Compare PyEmuera 3.1.0 with the 3.2.0 candidate | [All-case replay and observation coverage](evidence/version-comparison-3.2.0/README.md) |
 | Inspect one case’s conditions | [Case data](cases/README.md) and [case reader](tools/CASE_READER.md) |
+| Replay an entire test population | [Four playlists and their commands](harness/playlists/README.md) |
 | Run or replay a comparison yourself | [Harness](harness/README.md) |
 | Search the records or extract regression assets | [Developer guide](docs/en/developers.md) |
 | Register a new observation | [Registration](docs/en/developers.md#register-an-observation) |

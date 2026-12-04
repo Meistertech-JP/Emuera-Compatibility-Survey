@@ -1,0 +1,263 @@
+const playlists = data.playlists;
+const playlistLabels = {
+    fixture:['入力ファイルと起動条件','Input files and launch settings'],
+    results:['PyEmuera 3.1.0 / 3.2.0 の入力・実測結果','Inputs and observed results for PyEmuera 3.1.0 / 3.2.0'],
+    args:['ゲーム引数','Game arguments'], python:['Python引数','Python arguments'],
+    stdin:['標準入力（16進）','Standard input (hex)'], dirs:['作成するディレクトリ','Directories to create'],
+    stdout:['標準出力','Standard output'], stderr:['標準エラー出力','Standard error'],
+    analysis_log:['解析ログ','Analysis log'], emuera_log:['実行ログ','Execution log'],
+    exit:['終了コード','Exit code'], diagnostic:['記録された診断','Recorded diagnostic'],
+    last:['最後のケース出力','Last case output'], absent:['標準出力に現れなかったPRINTL','PRINTL lines absent from stdout'],
+    evidence:['原票と生データ','Receipts and source bytes'], removed:['削除されたファイル','Removed files'],
+    empty:['空（0バイト）','Empty (0 bytes)'], timeout:['時間切れ','Timed out'],
+    scope:['観測範囲','Observation scope'], comparison:['両版の比較','Version comparison'],
+};
+const plText = key => bilingual(...playlistLabels[key]);
+function plDisclosure(title, populate) {
+    const details=el('details');
+    details.append(el('summary',title));
+    details.addEventListener('toggle', () => {
+        if (details.open && details.children.length===1) details.append(populate());
+    });
+    return details;
+}
+function plBody(ref) {
+    const node=el('div');
+    const [pin,encoding]=ref.blob.split('/');
+    const raw=playlists.bodies[ref.blob];
+    if (raw.length) node.append(el('pre',raw));
+    else node.append(el('p',plText('empty')));
+    const source=el('small');
+    source.append(anchor(ref.path,ref.path),ref.member ? ' › '+ref.member : '',
+        el('br'),el('code',encoding+' · SHA-256 '+pin));
+    if (ref.raw_sha256) source.append(el('br'),bilingual('収録時のパス置換前','Before publication path substitution'),
+        ' · SHA-256 '+ref.raw_sha256);
+    node.append(source);
+    return node;
+}
+function plField(list,label,value) {
+    list.append(el('dt',label),el('dd',String(value)));
+}
+function plFixture(fixture) {
+    const panel=el('section'), fields=el('dl');
+    fields.className='playlist-fields';
+    plField(fields,plText('args'),JSON.stringify(fixture.args || fixture.arguments));
+    if (fixture.python_flags) plField(fields,plText('python'),JSON.stringify(fixture.python_flags));
+    plField(fields,plText('stdin'),fixture.stdin_hex || plText('empty'));
+    if (fixture.stdin_text) {
+        fields.append(el('dt',bilingual('標準入力の本文','Standard input text')+' · '+fixture.stdin_text.encoding),
+            el('dd',fixture.stdin_text.text));
+    }
+    const dirs=fixture.ensure_dirs || fixture.empty_directories || fixture.empty_dirs;
+    if (dirs?.length) plField(fields,plText('dirs'),dirs.join(', '));
+    if (fixture.clock_control) plField(fields,bilingual('時計','Clock'),bilingual('固定時刻','Fixed time'));
+    if (fixture.timeout_seconds) plField(fields,bilingual('制限時間（秒）','Time limit (seconds)'),fixture.timeout_seconds);
+    panel.append(fields);
+    for (const file of fixture.files) panel.append(plDisclosure(file.name,()=>plBody(file)));
+    return panel;
+}
+function plRun(run) {
+    const panel=el('div');
+    panel.append(plDisclosure(plText('fixture')+' ('+run.fixture.files.length+')',()=>plFixture(run.fixture)));
+    if (run.comparison) panel.append(el('p',plText('comparison')+' · '+run.comparison));
+    const grid=el('div'); grid.className='playlist-versions';
+    for (const [ver,result] of Object.entries(run.versions)) {
+        const col=el('section'); col.dataset.version=ver;
+        const suffix=ver==='3.2.0' ? bilingual('（クリック入力修正候補）',' (click-input candidate)') : '';
+        col.append(el('h3','PyEmuera '+ver+suffix));
+        const summary=el('dl'); summary.className='playlist-fields';
+        plField(summary,plText('exit'),result.exit ?? '—');
+        if (result.timeout || (result.termination && result.termination!=='exit'))
+            plField(summary,plText('scope'),result.termination || plText('timeout'));
+        if (result.last_case_output!=null) plField(summary,plText('last'),result.last_case_output);
+        if (result.reach) plField(summary,plText('scope'),result.reach);
+        const stop=result.diagnostic;
+        if (stop) {
+            const where=[stop.file,stop.line].filter(v=>v!=null).join(':');
+            plField(summary,plText('diagnostic'),[where,stop.code,stop.message].filter(Boolean).join(' · '));
+            if (stop.source_line) summary.lastElementChild.append(el('pre',stop.source_line));
+        } else if (result.exit!==0) {
+            plField(summary,plText('diagnostic'),bilingual('ファイルと行の記録なし。標準エラー出力を参照。',
+                'No file and line recorded. See standard error.'));
+        }
+        if (result.removed?.length) plField(summary,plText('removed'),result.removed.join(', '));
+        col.append(summary);
+        for (const ref of result.outputs) {
+            const title=playlistLabels[ref.name] ? plText(ref.name)+' · '+ref.name : ref.name;
+            if (ref.name==='stdout' || ref.name==='stderr') {
+                col.append(el('h4',title),plBody(ref));
+            } else col.append(plDisclosure(title,()=>plBody(ref)));
+        }
+        if (result.absent?.length)
+            col.append(plDisclosure(plText('absent'),()=>el('pre',result.absent.map(x=>x.line+' · '+x.text).join('\n'))));
+        grid.append(col);
+    }
+    panel.append(grid);
+    return panel;
+}
+function plSources(paths) {
+    return plDisclosure(plText('evidence'),()=>{
+        const list=el('ul');
+        for (const path of paths) { const li=el('li'); li.append(anchor(path,path)); list.append(li); }
+        return list;
+    });
+}
+function plCase(article,index,id) {
+    if (!playlists) return;
+    const group=[null,playlists.main,playlists.syntax,playlists.items,null,null,playlists.modes][index];
+    const record=group?.[id];
+    if (!record) return;
+    if (record.title_ja) article.append(el('p',lang==='ja'?record.title_ja:record.title_en));
+    if (index===3) {
+        const obs=record.observations;
+        if (obs.scope_ja) article.append(el('p',lang==='ja'?obs.scope_ja:obs.scope_en));
+        article.append(plSources(record.evidence));
+        return;
+    }
+    if (index===6) {
+        const nav=el('p');
+        for (const item of record.item_ids) nav.append(jump(3,item,
+            bilingual('補助項目','Supplemental item')+' · '+(lang==='ja'?playlists.items[item].title_ja:playlists.items[item].title_en)));
+        article.append(nav);
+    }
+    const details=plDisclosure(plText('results'),()=>{
+        const content=el('div');
+        if (index===1) {
+            content.append(el('p',plText('scope')+' · '+record.archived_evidence_level));
+            const byKey=new Map();
+            for (const condition of [...record.conditions,...record.controls]) {
+                if (!byKey.has(condition.run_key)) byKey.set(condition.run_key,new Set());
+                byKey.get(condition.run_key).add(condition.scope);
+            }
+            for (const [key,scopes] of byKey) {
+                const heading=[...scopes].join(', ')+' · '+key.slice(0,12);
+                const render=()=>plRun(playlists.runs[key]);
+                if (byKey.size===1) content.append(el('p',heading),render());
+                else content.append(plDisclosure(heading,render));
+            }
+        } else {
+            content.append(plRun(record));
+            if (Object.keys(record.historical_markers).length)
+                content.append(plDisclosure(bilingual('過去の観測マーカー','Historical markers'),()=>{
+                    const box=el('div');
+                    for (const [route,markers] of Object.entries(record.historical_markers))
+                        box.append(el('h4',route),el('pre',markers.join('\n')));
+                    return box;
+                }));
+            content.append(plSources(record.evidence));
+        }
+        return content;
+    });
+    details.className='playlist-readback';
+    article.append(details);
+    const suite=({1:'main',2:'syntax',6:'supplemental'})[index];
+    const review = playlists.review05;
+    const readback = review?.playlists[suite]?.[id];
+    if (readback) article.append(plDisclosure(
+        bilingual('3.2.0 review-05 · WindowsとLinuxの結果', '3.2.0 review-05 · Windows and Linux results'), () => {
+            const panel = el('section');
+            panel.append(el('code', 'pyz SHA-256 ' + review.engine_sha256));
+            if (readback.native_compatibility) {
+                panel.append(el('h4', bilingual('本家Emueraとの比較', 'Comparison with Native Emuera')));
+                for (const [os, result] of Object.entries(readback.native_compatibility)) {
+                    panel.append(plDisclosure((os === 'windows' ? 'Windows' : 'Linux') + ' · ' + result.outcome, () => {
+                        const box = el('div');
+                        for (const condition of result.conditions) {
+                            const pair = condition.native;
+                            const heading = lang === 'ja' ? pair.scope_ja : pair.scope_en;
+                            if (heading) box.append(el('p', heading));
+                            if (pair.missing?.length) box.append(el('pre', pair.missing.join('\n')));
+                            for (const check of pair.checks) {
+                                box.append(el('p', check.channel + ' · ' + check.outcome),
+                                    el('pre', JSON.stringify({expected:check.expected, actual:check.actual}, null, 2)),
+                                    anchor(check.source.path, plText('evidence')));
+                            }
+                        }
+                        return box;
+                    }));
+                }
+                if (readback.platform_comparison) {
+                    panel.append(plDisclosure(bilingual('同じビルドのOS間照合', 'Same-build comparison across operating systems'),
+                        () => el('pre', JSON.stringify(readback.platform_comparison, null, 2))));
+                }
+                panel.append(el('h4', bilingual('保存済みPyEmuera 3.1.0との版間比較', 'Comparison with saved PyEmuera 3.1.0 observations')));
+            }
+            for (const [os, result] of Object.entries(readback.platforms)) {
+                panel.append(el('h4', os === 'windows' ? 'Windows' : 'Linux'),
+                    el('p', result.outcome), el('pre', JSON.stringify(result.readback ?? {}, null, 2)));
+            }
+            if (readback.additional_observation) {
+                const entry = readback.additional_observation;
+                panel.append(el('h4', bilingual('追加観測', 'Additional observation')),
+                    el('p', lang === 'ja' ? entry.scope_ja : entry.scope_en),
+                    el('pre', JSON.stringify(entry.details ?? {}, null, 2)));
+            }
+            panel.append(anchor(review.directory+'/'+suite+'.jsonl', plText('evidence')));
+            return panel;
+        }));
+    for (const final of [playlists.final_replay,playlists.optimized_replay]) {
+    const row=final?.playlists[suite]?.[id];
+    if (row) article.append(plDisclosure(final===playlists.optimized_replay
+        ? bilingual('3.2.0 描画高速化後の全件実測','3.2.0 full run after GUI optimization')
+        : playlists.scoped_acceptance
+        ? bilingual('3.2.0 前回候補の全件実測','3.2.0 previous candidate full run')
+        : bilingual('3.2.0 公開前最終候補','3.2.0 final pre-release candidate'),()=>{
+        const panel=el('section');
+        panel.append(el('code','pyz SHA-256 '+final.engine_sha256),
+            el('p',bilingual('初回全件の製品ソースZIP','Product source ZIP for the initial full run')+' · '+final.source_zip_sha256));
+        if (suite==='main') {
+            for (const [condition,outcome] of Object.entries(row.run_comparisons))
+                panel.append(el('p',condition+' · '+outcome));
+            panel.append(anchor(final.directory+'/main-runs.jsonl',
+                bilingual('条件ごとの観測と出力のSHA-256','Observations and output hashes by condition')));
+        } else if (suite==='syntax') {
+            const fields=el('dl');
+            fields.className='playlist-fields';
+            plField(fields,plText('exit'),row.exit_code);
+            if (row.last_case_output!=null) plField(fields,plText('last'),row.last_case_output);
+            if (row.diagnostic) {
+                const d=row.diagnostic;
+                plField(fields,plText('diagnostic'),d.file+':'+d.line+' · '+d.code+' · '+d.message);
+            }
+            panel.append(fields,anchor(final.directory+'/syntax-captures.zip',
+                bilingual('標準出力・標準エラー・ログの原票ZIP','Captured streams and logs (ZIP)')));
+        } else {
+            panel.append(el('p',plText('exit')+' · '+row.observed.exit_code));
+            for (const channel of ['stdout','stderr','analysis_log','emuera_log']) {
+                if (row.observed[channel]) panel.append(plDisclosure(plText(channel),()=>el('pre',row.observed[channel])));
+            }
+        }
+        panel.append(el('p'),anchor(final.directory+'/'+suite+'.jsonl',plText('evidence')));
+        return panel;
+    }));
+    }
+}
+
+// Search shared runs and deduplicated byte content once per term rather than
+// copying whole transcripts into every case in a shared fixture.
+function playlistSearch(index,terms) {
+    if (!playlists || ![1,2,3,6].includes(index) || !terms.length) return () => false;
+    const termCaches=terms.map(()=>({blobs:new Map(),runs:new Map()}));
+    function runMatch(run,term,cache) {
+        if (!cache.runs.has(run)) {
+            const refs=[...run.fixture.files,...Object.values(run.versions).flatMap(v=>v.outputs)];
+            const matches=JSON.stringify(run).toLowerCase().includes(term) || refs.some(ref=>{
+                if (!cache.blobs.has(ref.blob)) cache.blobs.set(ref.blob,playlists.bodies[ref.blob].toLowerCase().includes(term));
+                return cache.blobs.get(ref.blob);
+            });
+            cache.runs.set(run,matches);
+        }
+        return cache.runs.get(run);
+    }
+    return row=>{
+        const id=row.i ?? row.case_id ?? row.id;
+        const record=[null,playlists.main,playlists.syntax,playlists.items,null,null,playlists.modes][index][id];
+        if (!record) return false;
+        let runs;
+        if (index===1) runs=[...record.conditions,...record.controls].map(r=>playlists.runs[r.run_key]);
+        else if (index===3) runs=record.fixture.mode_ids.map(k=>playlists.modes[k]);
+        else runs=[record];
+        const meta=JSON.stringify([row.i,row.case_id,row.id,row.v,row.t,record.id,record.title_ja,record.title_en,record.observations,record.evidence,record.fixture?.mode_ids]).toLowerCase();
+        return terms.every((term,i)=>meta.includes(term) || runs.some(run=>runMatch(run,term,termCaches[i])));
+    };
+}

@@ -14,8 +14,9 @@ function registeredObservations(group, language, link) {
     for (const run of group.runs) {
         const details = document.createElement('details');
         const summary = document.createElement('summary');
-        summary.textContent = run.engine + ' · ' + run.id;
+        summary.textContent = run.engine + ' @' + run.engine_sha256.slice(0,12) + ' · ' + run.id;
         details.append(summary);
+        paragraph(details, 'SHA-256 ' + run.engine_sha256);
         paragraph(details, run.execution.environment + ' · ' + run.execution.outcome);
         for (const obs of group.observations.filter(row => row.run_id === run.id)) {
             paragraph(details, obs.id + ' · ' + obs.channel + ' · ' + obs.scope[language]);

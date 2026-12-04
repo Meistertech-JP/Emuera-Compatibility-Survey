@@ -6,6 +6,16 @@ Emueraは、ERBとCSVで書かれたバリアントを実行します。この�
 
 初回の台帳には、型付き対象694件、主シナリオ2,898件、検証要件3,359件、別枠の構文114ケース、補助16項目があります。その後の記録は、当初のシナリオ判定を残したまま、版ごとの実行、保存観測、比較を追加しています。1回の実行が複数ケースの記録になることがあるため、行数はプロセスの起動回数ではありません。
 
+1.2.0は公開前候補です。3.2.0の製品正式回帰はクリック入力修正候補が4,071件、前回候補（`2747acdd…`）が4,098件です。製品回帰では、同じ版番号でも実行ファイルのSHA-256ごとに対象IDと使用したソースを確認できます。[変更履歴](CHANGELOG.ja.md)・[ビルド別の正式ID索引](cases/regression-inventories/index.json)
+
+前回候補（`2747acdd…`）の初回正式回帰は4,098件（PASS / SKIP / FAIL / ERRORの順に 4085 / 8 / 2 / 3）。[最終候補のビルド別結果](evidence/version-comparison-3.2.0/final-candidate/README.ja.md)
+
+描画資源とGUIステータスを修正した候補 `5206bbd7…` は正式4,098件・別枠22件です。[当時の受入記録](evidence/version-comparison-3.2.0/scoped-acceptance/README.ja.md)
+
+参照GUIを高速化した候補 `e5f26ade…` は正式4,101件・別枠22件です。従来の観測に加え、4再生リストの実行結果と実ゲームの描画計測を収録しています。[描画性能と全件再生](evidence/version-comparison-3.2.0/gui-performance/README.ja.md)
+
+[終了確認の本家比較](evidence/version-comparison-3.2.0/exit-confirmation/README.ja.md)
+
 ## 最初に開く場所
 
 | 調べたいこと | 開くページ |
@@ -13,7 +23,10 @@ Emueraは、ERBとCSVで書かれたバリアントを実行します。この�
 | 命令・関数・構文の仕様 | [命令リファレンス](docs/survey-browser.html) |
 | 本家Emueraの実行結果と根拠 | [保存した実行結果](evidence/native-oracle-20261117/docs/native-oracle.html)と[証拠資料の一覧](docs/ja/collections.md) |
 | バージョンごとの違い | [版別の観測履歴](compatibility/case-history.html) |
+| 互換実装を本家Emuera 1.824+v24の保存観測で検証する | [互換性の再生手順](harness/playlists/README.ja.md) |
+| PyEmuera 3.1.0と3.2.0候補の版間比較 | [全ケースの比較・観測範囲](evidence/version-comparison-3.2.0/README.ja.md) |
 | 特定ケースの検証条件 | [ケースデータ](cases/README.ja.md)と[ケース表示](tools/CASE_READER.ja.md) |
+| 4種類の試験をそれぞれ全件再生する | [再生リストと実行手順](harness/playlists/README.ja.md) |
 | 自分で比較・再実行する | [ハーネス](harness/README.ja.md) |
 | 記録を検索する、回帰資産を取り出す | [開発者向け手順](docs/ja/developers.md) |
 | 新しい観測を登録する | [登録手順](docs/ja/developers.md#観測を登録する) |

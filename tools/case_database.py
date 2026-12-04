@@ -53,11 +53,18 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
+from contextlib import ExitStack
+from zipfile import BadZipFile, ZipFile
+
+from survey_suites import (
+    GUI_PERFORMANCE_REPLAY, REVIEW05_REPLAY, SUITES, load_final_replay, load_scoped_acceptance, load_suites,
+    repository_file,
+)
 
 TOOLS_DIR = Path(__file__).resolve().parent
 DEFAULT_ROOT = TOOLS_DIR.parent
 DEFAULT_DB = Path(tempfile.gettempdir()) / 'emuera-survey-case-index.sqlite3'
-SCHEMA_VERSION = '2'
+SCHEMA_VERSION = '5'
 
 INPUT_SLOTS = ('byte_match_only', 'shared_inputs', 'case_linked_evidence')
 OUTPUT_CATEGORY = 'output'
@@ -313,6 +320,72 @@ CREATE TABLE registered_requirement_comparisons (
 CREATE TABLE accepted_stop_boundaries (
     case_id TEXT PRIMARY KEY REFERENCES cases(case_id), payload TEXT NOT NULL
 );
+
+CREATE TABLE suite_records (
+    suite TEXT NOT NULL CHECK(suite IN ('syntax','supplemental-items','supplemental-modes')),
+    id TEXT NOT NULL,
+    case_id TEXT UNIQUE REFERENCES cases(case_id),
+    title_ja TEXT NOT NULL, title_en TEXT NOT NULL,
+    fixture TEXT NOT NULL, observations TEXT NOT NULL,
+    PRIMARY KEY(suite, id),
+    CHECK((suite='supplemental-items' AND case_id IS NULL) OR
+          (suite!='supplemental-items' AND case_id IS NOT NULL AND id=case_id))
+);
+CREATE INDEX idx_suite_records_id ON suite_records(id);
+CREATE TABLE suite_mode_items (
+    mode_id TEXT NOT NULL, item_id TEXT NOT NULL,
+    mode_suite TEXT NOT NULL DEFAULT 'supplemental-modes' CHECK(mode_suite='supplemental-modes'),
+    item_suite TEXT NOT NULL DEFAULT 'supplemental-items' CHECK(item_suite='supplemental-items'),
+    PRIMARY KEY(mode_id,item_id),
+    FOREIGN KEY(mode_suite,mode_id) REFERENCES suite_records(suite,id),
+    FOREIGN KEY(item_suite,item_id) REFERENCES suite_records(suite,id)
+);
+CREATE INDEX idx_suite_mode_items_item ON suite_mode_items(item_id);
+CREATE TABLE suite_evidence (
+    suite TEXT NOT NULL, id TEXT NOT NULL, position INTEGER NOT NULL, path TEXT NOT NULL,
+    PRIMARY KEY(suite,id,position), UNIQUE(suite,id,path),
+    FOREIGN KEY(suite,id) REFERENCES suite_records(suite,id)
+);
+CREATE INDEX idx_suite_evidence_path ON suite_evidence(path);
+CREATE TABLE suite_fixture_files (
+    suite TEXT NOT NULL, id TEXT NOT NULL, destination TEXT NOT NULL,
+    path TEXT NOT NULL, sha256 TEXT NOT NULL,
+    PRIMARY KEY(suite,id,destination), FOREIGN KEY(suite,id) REFERENCES suite_records(suite,id)
+);
+CREATE INDEX idx_suite_fixture_sha ON suite_fixture_files(sha256);
+CREATE INDEX idx_suite_fixture_path ON suite_fixture_files(path);
+CREATE TABLE scoped_acceptance_results (
+    engine_sha256 TEXT NOT NULL, source_zip_sha256 TEXT NOT NULL, id TEXT NOT NULL, payload TEXT NOT NULL,
+    PRIMARY KEY(engine_sha256,source_zip_sha256,id)
+);
+CREATE TABLE scoped_serial_trials (
+    engine_sha256 TEXT NOT NULL, id TEXT NOT NULL, payload TEXT NOT NULL,
+    PRIMARY KEY(engine_sha256,id)
+);
+CREATE TABLE playlist_inheritance (
+    engine_sha256 TEXT NOT NULL, source_zip_sha256 TEXT NOT NULL, suite TEXT NOT NULL,
+    historical_engine_sha256 TEXT NOT NULL, historical_source_zip_sha256 TEXT, rationale TEXT NOT NULL,
+    PRIMARY KEY(engine_sha256,source_zip_sha256,suite)
+);
+CREATE TABLE formal_regression_followups (
+    engine_sha256 TEXT NOT NULL, initial_source_zip_sha256 TEXT NOT NULL,
+    distribution_source_zip_sha256 TEXT NOT NULL, id TEXT NOT NULL, payload TEXT NOT NULL,
+    PRIMARY KEY(engine_sha256,initial_source_zip_sha256,id)
+);
+CREATE TABLE gui_observations (
+    engine_sha256 TEXT NOT NULL, id TEXT NOT NULL, payload TEXT NOT NULL,
+    PRIMARY KEY(engine_sha256,id)
+);
+CREATE TABLE playlist_replay_results (
+    engine_sha256 TEXT NOT NULL, suite TEXT NOT NULL, id TEXT NOT NULL,
+    payload TEXT NOT NULL, PRIMARY KEY(engine_sha256,suite,id)
+);
+CREATE TABLE suite_version_observations (
+    suite TEXT NOT NULL, id TEXT NOT NULL, version TEXT NOT NULL,
+    exit_code INTEGER, payload TEXT NOT NULL,
+    PRIMARY KEY(suite,id,version), FOREIGN KEY(suite,id) REFERENCES suite_records(suite,id)
+);
+CREATE INDEX idx_suite_observations_version ON suite_version_observations(version,exit_code);
 '''
 
 
@@ -740,14 +813,46 @@ def _ingest_runs(conn, root, case_ids, iter_runs):
     return inserted
 
 
-def _insert_meta(conn, root, catalog, runs_source, runs_count, observation_counts):
+def _insert_scoped_acceptance(conn, scoped):
+    if not scoped:
+        return
+    address = (scoped['engine_sha256'], scoped['source_zip_sha256'])
+    conn.executemany('INSERT INTO scoped_acceptance_results VALUES(?,?,?,?)', (
+        (*address, row['id'], canonical_json(row)) for row in scoped['results']))
+    comparison = scoped.get('serial_comparison')
+    if comparison:
+        conn.executemany('INSERT INTO scoped_serial_trials VALUES(?,?,?)', (
+            (row['pyz_sha256'], row['id'], canonical_json(row)) for row in comparison['trials']))
+    host = scoped['host_comparison']
+    if host:
+        conn.execute('INSERT INTO gui_observations VALUES(?,?,?)',(host['engine_sha256'],host['id'],canonical_json(host)))
+    formal = scoped['formal_comparison']
+    if formal:
+        conn.executemany('INSERT INTO playlist_replay_results VALUES(?,?,?,?)', (
+            (formal['engine_sha256'], 'regression', row['id'], canonical_json(row)) for row in formal['rows']))
+    for suite, reason in scoped['inheritance'].items():
+        pin = scoped['historical_engine_sha256']
+        source = scoped['historical_source_zip_sha256']
+        if suite == 'regression':
+            reason = dict(reason, affected_formal_ids=scoped['affected_formal_ids'],
+                          unmeasured_affected_formal_ids=scoped['unmeasured_affected_formal_ids'])
+            if formal:
+                pin = formal['engine_sha256']
+                source = formal.get('measured_source_zip_sha256')
+                reason['measured_test_inputs_sha256'] = formal['test_inputs_sha256']
+        conn.execute('INSERT INTO playlist_inheritance VALUES(?,?,?,?,?,?)',
+                     (*address, suite, pin, source, canonical_json(reason)))
+
+
+
+def _insert_meta(conn, catalog, runs_source, runs_count, observation_counts):
     reference_sources = catalog.get('referenceSources') or {}
     saved = catalog.get('saved') or {}
     frozen = catalog.get('frozenResults') or {}
     values = {
         'schema_version': SCHEMA_VERSION,
         'built_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-        'root': str(Path(root).resolve()),
+        'root': '.',  # Evidence paths are relative to the extracted Survey tree.
         'catalog_generated_at': str(reference_sources.get('generated_at') or ''),
         'runs_source': runs_source,
         'runs_count': str(runs_count),
@@ -762,6 +867,116 @@ def _insert_meta(conn, root, catalog, runs_source, runs_count, observation_count
                      sorted(values.items()))
 
 
+def _suite_archive_members(value, default_archive):
+    if isinstance(value, dict):
+        if 'member' in value:
+            yield value.get('path', default_archive), value
+        else:
+            for child in value.values():
+                yield from _suite_archive_members(child, default_archive)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _suite_archive_members(child, default_archive)
+
+
+def _suite_versions(root, cid, obs, records_by_path):
+    if 'records' not in obs:
+        return obs.get('versions', {})
+    path = obs['records']
+    if path not in records_by_path:
+        records = {}
+        with repository_file(root, path).open(encoding='utf-8') as source:
+            for line in source:
+                record = json.loads(line)
+                key = record['case_id']
+                if key in records:
+                    raise ValueError(f'{path}: duplicate observation ID {key}')
+                records[key] = record
+        records_by_path[path] = records
+    if obs.get('case_id') != cid or cid not in records_by_path[path]:
+        raise ValueError(f'{cid}: missing or misassigned observation in {path}')
+    versions = records_by_path[path][cid]['observations']
+    if set(obs['recorded_versions']) != set(versions):
+        raise ValueError(f'{cid}: recorded versions disagree with {path}')
+    expected = versions.get(obs.get('expected_version'), {})
+    for field in ('exit_code', 'diagnostic', 'last_case_output'):
+        if field in obs and obs[field] != expected.get(field):
+            raise ValueError(f'{cid}: expected {field} disagrees with {path}')
+    return versions
+
+
+def _ingest_suites(conn, root, catalog):
+    root = Path(root).resolve()
+    suites = load_suites(root)
+    legacy = {'syntax': {r['case_id'] for r in catalog['grammar']},
+              'supplemental-items': {r['id'] for r in catalog['supplemental']},
+              'supplemental-modes': {r['case_id'] for r in catalog['supplementalModes']}}
+    mode_items = {r['case_id']: set(r['work_item_ids']) for r in catalog['supplementalModes']}
+    item_modes = {item: set() for item in legacy['supplemental-items']}
+    for mode, items in mode_items.items():
+        for item in items:
+            item_modes[item].add(mode)
+
+    hashes = {}
+    records_by_path = {}
+    archives = {}
+    archived_hashes = {}
+    with ExitStack() as stack:
+        for suite, rows in suites.items():
+            ids = {r['id'] for r in rows}
+            if ids != legacy[suite]:
+                raise ValueError(f'{suite}: ID mismatch with original ledger: {sorted(ids ^ legacy[suite])}')
+            for row in rows:
+                cid = row['id']
+                fixture = row['fixture']
+                obs = row['observations']
+                case_id = None if suite == 'supplemental-items' else cid
+                conn.execute('INSERT INTO suite_records VALUES(?,?,?,?,?,?,?)',
+                             (suite, cid, case_id, row['title_ja'], row['title_en'],
+                              canonical_json(fixture), canonical_json(obs)))
+                conn.executemany('INSERT INTO suite_evidence VALUES(?,?,?,?)',
+                                 ((suite,cid,i,p) for i,p in enumerate(row['evidence'])))
+                if suite == 'supplemental-items' and 'mode_ids' in fixture:
+                    refs = fixture['mode_ids']
+                    if not isinstance(refs,list) or len(refs)!=len(item_modes[cid]) or set(refs)!=item_modes[cid]:
+                        raise ValueError(f'{cid}: mode_ids disagree with the original membership')
+                if suite == 'supplemental-modes':
+                    if set(row['item_ids']) != mode_items[cid]:
+                        raise ValueError(f'{cid}: item_ids disagree with the original membership')
+                    conn.executemany('INSERT INTO suite_mode_items(mode_id,item_id) VALUES(?,?)',
+                                     ((cid,item) for item in row['item_ids']))
+                files = fixture.get('files', {})
+                entries = files.items() if isinstance(files,dict) else ((f['destination'],f) for f in files)
+                for dest, entry in entries:
+                    path = entry['path']
+                    if path not in hashes:
+                        hashes[path] = hashlib.sha256(repository_file(root,path).read_bytes()).hexdigest()
+                    if hashes[path] != entry['sha256']:
+                        raise ValueError(f'{cid}: fixture SHA-256 mismatch: {path}')
+                    conn.execute('INSERT INTO suite_fixture_files VALUES(?,?,?,?,?)',
+                                 (suite,cid,dest,path,hashes[path]))
+
+                versions = _suite_versions(root, cid, obs, records_by_path)
+                if 'expected_version' in obs and obs['expected_version'] not in versions:
+                    raise ValueError(f'{cid}: missing expected version')
+                for version, result in versions.items():
+                    for path, ref in _suite_archive_members(result, obs.get('archive')):
+                        if path not in archives:
+                            archives[path] = stack.enter_context(ZipFile(repository_file(root,path)))
+                        key = (path, ref['member'])
+                        if key not in archived_hashes:
+                            try:
+                                raw = archives[path].read(ref['member'])
+                            except KeyError as exc:
+                                raise ValueError(f'{cid}: missing member {key}') from exc
+                            archived_hashes[key] = hashlib.sha256(raw).hexdigest()
+                        if archived_hashes[key] != ref['sha256']:
+                            raise ValueError(f'{cid}: observation SHA-256 mismatch: {key}')
+                    conn.execute('INSERT INTO suite_version_observations VALUES(?,?,?,?,?)',
+                                 (suite,cid,version,result['exit_code'],canonical_json(result)))
+    return {suite:len(rows) for suite,rows in suites.items()}
+
+
 def derive(conn, root, catalog, iter_runs):
     """Fill a fresh database from the catalog and the run iterator."""
     case_ids = {case_id for case_id, _, _, _ in _case_rows(catalog)}
@@ -769,6 +984,25 @@ def derive(conn, root, catalog, iter_runs):
     ev_links, role_rows, case_links = _ingest_targets_and_requirements(
         conn, catalog)
     _ingest_cases(conn, catalog, case_ids)
+    suite_counts = _ingest_suites(conn, root, catalog)
+    replay = load_final_replay(root)
+    scoped = load_scoped_acceptance(root, replay)
+    _insert_scoped_acceptance(conn, scoped)
+    optimized = load_final_replay(root, GUI_PERFORMANCE_REPLAY)
+    review05 = load_final_replay(root, REVIEW05_REPLAY)
+    for replay in (r for r in (replay, optimized, review05) if r is not None):
+        conn.executemany('INSERT INTO formal_regression_followups VALUES(?,?,?,?,?)', (
+            (replay['engine_sha256'], replay['source_zip_sha256'], replay['distribution_source_zip_sha256'], key, canonical_json(row))
+            for key, row in replay['formal_followups'].items()))
+        conn.executemany('INSERT INTO formal_regression_followups VALUES(?,?,?,?,?)', (
+            (replay['engine_sha256'], replay['source_zip_sha256'],
+             replay['distribution_source_zip_sha256'], key, canonical_json(row))
+            for key, row in replay.get('environment_followups', {}).items()))
+        conn.executemany('INSERT INTO gui_observations VALUES(?,?,?)', (
+            (replay['engine_sha256'], row['id'], canonical_json(row)) for row in replay['gui']))
+        conn.executemany('INSERT INTO playlist_replay_results VALUES(?,?,?,?)', (
+            (replay['engine_sha256'], name, cid, canonical_json(row))
+            for name, records in replay['playlists'].items() for cid, row in records.items()))
     supplementary_count, edge_count = _ingest_case_targets(conn, catalog)
     registered = catalog.get('registeredCases', {})
     requirement_case_count, resolved_count = _ingest_requirement_cases(
@@ -794,7 +1028,7 @@ def derive(conn, root, catalog, iter_runs):
     conn.executemany('INSERT INTO accepted_stop_boundaries VALUES(?,?)', (
         (cid, canonical_json(row)) for cid, row in catalog.get('acceptedStopBoundaries', {}).items()))
     runs_source = 'version_observations' if iter_runs is not None else 'unavailable'
-    _insert_meta(conn, root, catalog, runs_source, runs_count,
+    _insert_meta(conn, catalog, runs_source, runs_count,
                  observation_counts)
     categories = {}
     for _, category, _, _ in _case_rows(catalog):
@@ -808,6 +1042,7 @@ def derive(conn, root, catalog, iter_runs):
         'requirements': sum(len(target['r']) for target in catalog['targets']),
         'cases': len(case_ids),
         'case_categories': categories,
+        'suite_counts': suite_counts,
         'case_target_edges': edge_count,
         'requirement_case_refs': requirement_case_count,
         'requirement_cases_resolved': resolved_count,
@@ -924,18 +1159,60 @@ def _collect_text_sha_values(value, found):
             _collect_text_sha_values(item, found)
 
 
-def query_case(db_path, case_id):
+def _replay_results(conn, suite, record_id):
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE name='playlist_replay_results'").fetchone():
+        return {}
+    return {pin: json.loads(payload) for pin, payload in conn.execute(
+        'SELECT engine_sha256,payload FROM playlist_replay_results WHERE suite=? AND id=?', (suite, record_id))}
+
+
+def _suite_detail(conn, record_id, suite=None, *, linked_case=False):
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE name='suite_records'").fetchone():
+        return None
+    key = 'case_id' if linked_case else 'id'
+    sql = f'SELECT * FROM suite_records WHERE {key}=?'
+    parameters = [record_id]
+    if suite is not None:
+        sql += ' AND suite=?'
+        parameters.append(suite)
+    rows = conn.execute(sql, parameters).fetchall()
+    if not rows:
+        return None
+    if len(rows) > 1:
+        raise ValueError(f'{record_id}: specify --suite to select a ledger')
+    detail = dict(rows[0])
+    suite = detail['suite']
+    for field in ('fixture', 'observations'):
+        detail[field] = json.loads(detail[field])
+    detail['evidence'] = [r[0] for r in conn.execute(
+        'SELECT path FROM suite_evidence WHERE suite=? AND id=? ORDER BY position', (suite,record_id))]
+    detail['version_observations'] = {v:json.loads(payload) for v,payload in conn.execute(
+        'SELECT version,payload FROM suite_version_observations WHERE suite=? AND id=? ORDER BY version',
+        (suite,record_id))}
+    playlist = {'syntax': 'syntax', 'supplemental-modes': 'supplemental'}.get(suite)
+    if playlist:
+        detail['playlist_replay_results'] = _replay_results(conn, playlist, record_id)
+    if suite == 'supplemental-modes':
+        detail['item_ids'] = [r[0] for r in conn.execute(
+            'SELECT item_id FROM suite_mode_items WHERE mode_id=? ORDER BY item_id', (record_id,))]
+    return detail
+
+
+def query_case(db_path, case_id, suite=None):
     """Return every indexed relation for one case, or None when unknown."""
     conn = _connect_readonly(db_path)
     conn.row_factory = sqlite3.Row
     try:
+        if suite:
+            return _suite_detail(conn, case_id, suite)
         row = conn.execute('SELECT * FROM cases WHERE case_id=?',
                            (case_id,)).fetchone()
         if row is None:
-            return None
+            return _suite_detail(conn, case_id)
         result = {
             'case_id': row['case_id'],
             'category': row['category'],
+            'playlist_replay_results': _replay_results(conn, 'main', case_id),
             'verdict': row['verdict'],
             'is_priority': bool(row['is_priority']),
             'offline_verified': bool(row['offline_verified']),
@@ -986,6 +1263,10 @@ def query_case(db_path, case_id):
                 ' WHERE case_id=? ORDER BY engine, version, run_id',
                 (case_id,))],
         }
+        if row['category'] in ('grammar', 'supplemental_mode'):
+            detail = _suite_detail(conn, case_id, linked_case=True)
+            if detail is not None:
+                result['suite_record'] = detail
         comparison = conn.execute("SELECT path, sha256, payload FROM case_comparisons WHERE case_id=?",
                                   (case_id,)).fetchone()
         result["condition_comparison"] = None if comparison is None else {
@@ -1075,6 +1356,14 @@ def database_stats(db_path):
                       'runs'):
             counts[table] = conn.execute(
                 f'SELECT COUNT(*) FROM {table}').fetchone()[0]
+        tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        for table in ('suite_records','suite_evidence','suite_mode_items',
+                      'suite_fixture_files','suite_version_observations'):
+            if table in tables:
+                counts[table] = conn.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]
+        if 'formal_regression_followups' in tables:
+            counts['formal_regression_followups'] = conn.execute(
+                'SELECT COUNT(*) FROM formal_regression_followups').fetchone()[0]
         counts['targets_primary'] = conn.execute(
             'SELECT COUNT(*) FROM targets WHERE is_primary=1').fetchone()[0]
         counts['targets_supplementary'] = conn.execute(
@@ -1085,7 +1374,36 @@ def database_stats(db_path):
         conn.close()
 
 
+def formal_regression_followups(db_path):
+    """Return initial and rerun evidence separately, keyed by formal test ID."""
+    conn = _connect_readonly(db_path)
+    try:
+        return [
+            {'engine_sha256': row[0], 'initial_source_zip_sha256': row[1],
+             'distribution_source_zip_sha256': row[2], 'test_id': row[3],
+             'record': json.loads(row[4])}
+            for row in conn.execute(
+                'SELECT engine_sha256, initial_source_zip_sha256, '
+                'distribution_source_zip_sha256, id, payload '
+                'FROM formal_regression_followups ORDER BY id')
+        ]
+    finally:
+        conn.close()
+
+
+def _print_suite(record, out):
+    print(f"{record['suite']}  {record['id']}", file=out)
+    print(record['title_ja'], file=out)
+    print(record['title_en'], file=out)
+    for key in ('fixture','item_ids','observations','version_observations','evidence'):
+        if key in record:
+            print(f'  {key}: {canonical_json(record[key])}', file=out)
+
+
 def _print_case(result, out=sys.stdout):
+    if 'suite' in result:
+        _print_suite(result, out)
+        return
     flags = [label for label, value in
              (('priority', result['is_priority']),
               ('offline-verified', result['offline_verified']),
@@ -1177,6 +1495,8 @@ def _print_case(result, out=sys.stdout):
                 print(f"  {canonical_json(row)}", file=out)
     if 'accepted_stop_boundary' in result:
         print(f"accepted stop boundary: {canonical_json(result['accepted_stop_boundary'])}", file=out)
+    if 'suite_record' in result:
+        _print_suite(result['suite_record'],out)
 
 
 def _print_summary(summary, db_path):
@@ -1187,6 +1507,7 @@ def _print_summary(summary, db_path):
     categories = ', '.join(f"{count} {name}" for name, count in
                            sorted(summary['case_categories'].items()))
     print(f"  cases: {summary['cases']} ({categories})")
+    print('  suite records: ' + ', '.join(f'{k}={v}' for k,v in summary['suite_counts'].items()))
     print(f"  case-target edges: {summary['case_target_edges']}")
     print(f"  requirement-case refs: {summary['requirement_case_refs']}"
           f" ({summary['requirement_cases_resolved']} resolved)")
@@ -1229,6 +1550,8 @@ def main(argv=None):
         'query', help='print every indexed relation for one case')
     add_common(query_parser)
     query_parser.add_argument('case_id')
+    query_parser.add_argument('--suite', choices=SUITES,
+                              help='return the record in this canonical suite')
     query_parser.add_argument('--json', action='store_true',
                               help='emit the full result as JSON')
 
@@ -1247,9 +1570,10 @@ def main(argv=None):
                 parser.error(f'database not found: {args.db}')
             print(f'database not found; building {args.db}', file=sys.stderr)
             summary = build_database(args.root, args.db)
-            _print_summary(summary, args.db)
+            if not (args.command == 'query' and args.json):
+                _print_summary(summary, args.db)
         if args.command == 'query':
-            result = query_case(args.db, args.case_id)
+            result = query_case(args.db, args.case_id, suite=args.suite)
             if result is None:
                 print(f'unknown case: {args.case_id}', file=sys.stderr)
                 return 1
@@ -1264,7 +1588,7 @@ def main(argv=None):
         for table, count in sorted(stats['counts'].items()):
             print(f'{table}: {count}')
         return 0
-    except (ValueError, OSError, sqlite3.DatabaseError) as error:
+    except (ValueError, OSError, BadZipFile, sqlite3.DatabaseError) as error:
         print(f'error: {error}', file=sys.stderr)
         return 2
 

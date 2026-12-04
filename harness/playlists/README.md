@@ -1,0 +1,76 @@
+# Replay playlists
+
+[日本語](README.ja.md) · [Survey home](../../README.md)
+
+Run these commands from the survey root. Supply a PyEmuera zipapp and a new directory for each result. The examples put the engines and results beside the survey checkout.
+
+| Playlist | Scope |
+| --- | --- |
+| `main` | All 2,898 main scenarios. Cases sharing the same ERB, configuration and inputs can refer to one execution. Some cases cover a stop boundary. |
+| `regression` | All 3,925 IDs for released 3.1.0, 4,071 for the earlier 3.2.0 click-input candidate (`2e06e83a…`), or 4,098 for each frozen 3.2.0 candidate (`2747acdd…` and `5206bbd7…`), with the matching test IDs and fixtures. |
+| `syntax` | All 114 separately registered grammar cases. Diagnostics and stop locations are observations for invalid input. |
+| `supplemental` | All 83 registered execution modes across 16 supplementary items. The ledger also describes the four items without an independent executable mode. |
+
+```console
+python -B tools/replay_survey.py list
+python -B tools/replay_survey.py main --engine ../engines/3.2.0.pyz --output ../replay-results/main
+python -B tools/replay_survey.py regression --engine ../engines/3.2.0.pyz --output ../replay-results/regression
+python -B tools/replay_survey.py syntax --engine ../engines/3.2.0.pyz --output ../replay-results/syntax
+python -B tools/replay_survey.py supplemental --engine ../engines/3.2.0.pyz --output ../replay-results/supplemental
+```
+
+The default for the main, grammar and supplemental playlists is a comparison against **saved observations from Emuera 1.824+v24** bound to the same fixture and input condition. To see the options, run `python -B tools/replay_survey.py syntax --help` or use the corresponding playlist name.
+
+| Operation | Comparison or observation |
+| --- | --- |
+| `--mode compatibility` (default) | Saved Native observations bound to the same condition |
+| `--mode native` | Run the pinned Native executable on an isolated Windows desktop and save the observed log |
+| `--mode versions` | Compare with the saved PyEmuera 3.1.0 baseline. Use `--baseline` to run another build |
+| `regression` | Run PyEmuera’s product-specific release suite |
+
+```console
+python -B tools/replay_survey.py main --mode versions --engine ../engines/3.2.0.pyz --output ../replay-results/versions
+python -B tools/replay_survey.py main --mode native --native ../engines/Emuera1824+v24.exe --lock-dir ../locks --case COVCONVERT03 --output ../replay-results/native
+```
+
+Native observation uses an existing lock directory shared with other Native or timing runners. This operation runs fixtures that write the log themselves. Use the survey’s dedicated harness for input sequences and analysis-mode conditions.
+
+## Native comparison rules
+
+The [main](../../cases/native-expectations/main.jsonl), [grammar](../../cases/native-expectations/syntax.jsonl) and [supplemental](../../cases/native-expectations/supplemental.jsonl) expectations identify the original evidence path, SHA-256, encoding and line number. Decoding uses the specified encoding and maps CRLF line endings to LF. Spaces, values and the order of checked lines are preserved. A stop-location comparison covers the filename and line number. A stop-reason comparison uses the exact message after the Native error label and the message from a single diagnostic reported by the adapter. The result remains unverified if the adapter cannot identify a comparable diagnostic. Side effects before the stop have their own observation points.
+
+`matched_scoped` describes agreement within the stated observations. Missing evidence, unavailable values and text differences that cannot be attributed to execution semantics, such as GUI wrapping, are `unverified`. Add `--version-engine` to the default comparison to evaluate a second implementation against the same Native observations. Improvements and regressions require determinate results for both engines.
+
+For another engine, use `--adapter` with a JSON definition. In the example, `{engine}` is the selected executable, `{game}` is the staged fixture directory and `{arguments}` expands to the fixture’s arguments. The game directory is the working directory, and the original tape goes to stdin. Map engine-specific switches in the runner.
+
+```json
+{"argv":["/path/to/runner","{engine}","{game}","{arguments}"],"stdout_encoding":"utf-8"}
+```
+
+To expose a saved log, specify a game-relative `outputlog` and `outputlog_encoding`. For a diagnostic, an adapter can set `"diagnostics": "survey-json"` and a game-relative `"diagnostic_file"`. The UTF-8 file contains `{"stop":{"file":"MAIN.ERB","line":7,"message":"…"}}` with the observed ERB or ERH basename, a one-based line number and the message. Preserve any meaningful message whitespace. Use `{"stop":null}` when absence of a stop has been observed. If no file is provided by the runner, the diagnostic remains unverified. The result directory preserves the diagnostic record and its SHA-256. The bundled PyEmuera adapter interprets its stderr format.
+
+## Inputs and recorded results
+
+The JSONL files hold the grammar cases, supplementary items and execution modes. Each mode links to its parent items. Open the [survey browser](../../docs/survey-browser.html) to read results by case and version. [Grammar cases](../../cases/syntax.jsonl) · [Supplementary items](../../cases/supplemental-items.jsonl) · [Supplementary modes](../../cases/supplemental-modes.jsonl)
+
+To regenerate both the HTML and a searchable SQLite database from JSON and JSONL, run the following command from the survey root. [Developer guide](../../docs/en/developers.md)
+
+```console
+python -B tools/update_survey.py --database ../survey.sqlite3
+```
+
+To look up the stop location and observations for each version of a grammar case, run:
+
+```console
+python -B tools/case_database.py query GRAMMAR_ABS_BRACKET_20261116 --suite syntax --db ../survey.sqlite3 --json
+```
+
+The formal regression playlist requires Python 3.11 or newer and a pyz with a SHA-256 registered in the release inventory. The [release inventory](../../cases/regression-inventories/index.json) identifies the release-specific tests and the matching engine.
+
+When two builds share a version number, `list` shows the full SHA-256 alongside that version. Pass the zipapp for the build you want to `--engine`.
+
+The following figures describe the previous build. Its three source archives contain the zipapp with SHA-256 `2747acdd6dc15bd4081c2a66c6bef67c40e62cd5be187631e14047d8ddbf00e2`. The source ZIP used for the four initial playlists was `3fe1b9b9ceb0ff0ff2b7a144d5551583afd4706e8e41bef7b9a4210907e5b9b9`, with reference GUI tree `6a7711ebb6081386faf9e6cf6f4d0cb88e86eeb032e69264da7a89346ab70e30`. The intermediate source ZIP with updated guides was `2cedefa1a9aacdcea7f3e2357e48b8d894fdc0e62f935b65e7713c7ff8d2dc12`. The distributed source ZIP after the hover correction is `54989d33c4d6e2abce7dfc6e10723113d0b4436a9fcfddb4cf9d08c32a41a734`, with reference GUI tree `fcc2fa4bbcf233ec370ee937e25e4eb381f9d015b875e65dbddefb52c2204132`. A normal `regression --engine` restores all 4,057 files from this distribution. The earlier 4,071-ID click-input build and the 4,098-ID frozen candidate use distinct zipapps. [Replay of the final PyEmuera 3.2.0 pre-release candidate](../../evidence/version-comparison-3.2.0/final-candidate/README.md)
+
+## Focused retesting with another zipapp
+
+The counts shown by `list` describe the cases available for replay. Use the `--engine` and `--output` examples above to run all four playlists. Each focused verdict identifies the zipapp, product source and condition used in that measurement. When referring to an earlier full run, check the measured build hash and the stated reason for retaining each playlist. [Initial full-run records](../../evidence/version-comparison-3.2.0/final-candidate/summary.json) · [Initial exceptions and their follow-ups](../../evidence/version-comparison-3.2.0/final-candidate/initial-failures.json)

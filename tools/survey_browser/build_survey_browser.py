@@ -1,6 +1,10 @@
 """Render the case catalog as a standalone offline browser."""
 import argparse
+from base64 import b64encode
+import gzip
+from io import BytesIO
 import json
+import sys
 from pathlib import Path
 from case_catalog import load
 
@@ -13,7 +17,18 @@ def read(path):
 def build(root, frozen_review=None):
     # Keep the existing Python entry point for historical callers.
     if frozen_review is None:
+        from playlist_browser import build as build_playlists
+        if str(HERE.parent) not in sys.path:
+            sys.path.insert(0, str(HERE.parent))
+        from survey_suites import load_suites
         data = load(root)
+        playlists = build_playlists(root, load_suites(root))
+        playlist_json = json.dumps(playlists, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        buffer = BytesIO()
+        # Fix the gzip timestamp and OS byte across Python's gzip backends.
+        with gzip.GzipFile(fileobj=buffer, mode='wb', mtime=0, compresslevel=6) as packed:
+            packed.write(playlist_json)
+        data['playlists'] = {'encoding': 'gzip-base64', 'data': b64encode(buffer.getvalue()).decode('ascii')}
         boundary = json.loads(read(root / 'evidence/boundary-observations/index.json'))
         for target in data['targets']:
             for requirement in target['r']:
@@ -55,8 +70,11 @@ def build(root, frozen_review=None):
     # Escape the HTML parser's script delimiters without changing the JSON values.
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     script = read(HERE / 'integrated-viewer.js').replace('/* NATIVE_RENDERER */', native_renderer)
+    script = script.replace('/* PLAYLIST_RENDERER */', read(HERE / 'playlist-viewer.js'))
     script = read(HERE / 'registered-observations.js') + '\n' + script
     template = read(HERE / 'integrated-template.html')
+    if 'playlists' in data:
+        template = template.replace('</style>', read(HERE / 'playlist.css') + '\n</style>', 1)
     return template.replace('__JS__', script, 1).replace('__DATA__', payload, 1).encode('utf-8')
 
 
