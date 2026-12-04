@@ -14,3 +14,4 @@ python -B tools/replay_survey.py main --mode versions --engine ../engines/candid
 - `summary.json` は元条件と制御を別々に集計する。時計・乱数の既知差は、元条件の差が保存された項目・行の形式に収まり、対応する制御も一致した場合に `controlled_variations` に入る。未説明差、実行中断、ランナーエラーは `requires_review` に残り、CLIは非零で終了する。
 
 実測ZIPからの取り込みは [import_record.py](import_record.py) が行う。`python -B harness/fixtures/main/import_record.py 新規ZIPパス` で再構成できる。通常の再生は `harness/playlists/main.py` と、このディレクトリの `playlist.zip` を読み込む。
+既定の本家比較では [recovered.jsonl](recovered.jsonl) も読み込みます。元ログで同一性を確認できたヘッダーを補い、元の版間比較で使用した `playlist.zip` と実行結果は保存します。入力を補った条件には別の識別子を付けます。以前の入力で取得した保存出力は、この条件の候補出力には使いません。

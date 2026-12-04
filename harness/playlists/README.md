@@ -74,3 +74,5 @@ The following figures describe the previous build. Its three source archives con
 ## Focused retesting with another zipapp
 
 The counts shown by `list` describe the cases available for replay. Use the `--engine` and `--output` examples above to run all four playlists. Each focused verdict identifies the zipapp, product source and condition used in that measurement. When referring to an earlier full run, check the measured build hash and the stated reason for retaining each playlist. [Initial full-run records](../../evidence/version-comparison-3.2.0/final-candidate/summary.json) · [Initial exceptions and their follow-ups](../../evidence/version-comparison-3.2.0/final-candidate/initial-failures.json)
+
+The default main playlist uses the restored input conditions in [recovered.jsonl](../fixtures/main/recovered.jsonl). Each omitted fixture is checked against its historical digest. Its restored condition has a separate identity. The saved version replay continues to use its own fixture.

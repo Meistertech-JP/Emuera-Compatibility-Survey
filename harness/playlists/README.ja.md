@@ -74,3 +74,5 @@ python -B tools/case_database.py query GRAMMAR_ABS_BRACKET_20261116 --suite synt
 ## 新しいpyzで局所追試を行う場合
 
 `list` が示す件数は、そのpyzで利用できる再生対象の数です。4リストの全件実行には上の `--engine` と `--output` の例を使います。局所追試の記録にある各判定は、記載のpyz・製品ソース・試験条件で実行したものです。過去の全件判定を参照する際は、各リストの実測時のSHAと継承根拠を確認してください。[初回全件の原票](../../evidence/version-comparison-3.2.0/final-candidate/summary.json)・[初回例外と追試の別添](../../evidence/version-comparison-3.2.0/final-candidate/initial-failures.json)
+
+主シナリオの既定比較では、[recovered.jsonl](../fixtures/main/recovered.jsonl) に登録した入力も使います。補ったファイルのSHA-256を照合し、元の入力とは別の条件IDで再生します。保存済みの版間比較は当時の入力を参照します。

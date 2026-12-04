@@ -12,7 +12,8 @@ from tempfile import TemporaryDirectory
 import time
 
 from main import MAX_STREAM, encode, load_package, path_parts, stage as stage_main
-from native_expectations import ENCODINGS, NATIVE_SHA256, change_from_native, compare, identity, load, pyemuera_diagnostics
+from native_expectations import (ENCODINGS, NATIVE_SHA256, change_from_native, compare,
+                                 evidence_path, identity, load, pyemuera_diagnostics)
 
 ROOT = Path(__file__).resolve().parents[2]
 SUITES = {"main": "cases", "syntax": "syntax", "supplemental": "supplemental-modes"}
@@ -38,6 +39,42 @@ def read_fixture(ref, subtree):
     return raw
 
 
+def merge_recovered_main(root, cases, recipes):
+    """Add original conditions recovered after the frozen version replay was built."""
+    path = root / "harness/fixtures/main/recovered.jsonl"
+    if not path.is_file():
+        return
+    for case, condition in read_rows(path, "id").items():
+        previous_key = condition.get("replaces_condition")
+        if case not in cases or cases[case] != ((previous_key,) if previous_key else ()):
+            raise ValueError(f"Unexpected prior main replay condition: {case}")
+        references = condition["files"]
+        directories = condition["empty_dirs"]
+        if (not isinstance(references, dict) or not references or not isinstance(directories, list)
+                or set(condition) - {"id", "files", "empty_dirs", "replaces_condition"}):
+            raise ValueError(f"Malformed recovered main condition: {case}")
+        files = {}
+        for name, reference in references.items():
+            path_parts(name)
+            data = evidence_path(root, reference["path"]).read_bytes()
+            if sha256(data).hexdigest() != reference["sha256"]:
+                raise ValueError(f"Recovered input digest mismatch: {case} {name}")
+            files[name] = data
+        for directory in directories:
+            path_parts(directory)
+        if previous_key:
+            previous = recipes[previous_key]
+            if (previous["arguments"] != ["."] or previous["stdin_hex"] or previous.get("clock_control")
+                    or not previous["files"].keys() < files.keys()
+                    or any(files[name] != raw for name, raw in previous["files"].items())
+                    or set(directories) != set(previous["empty_dirs"]) | {"CSV"}):
+                raise ValueError(f"Recovered main condition changes prior input: {case}")
+        key = identity({name: value for name, value in condition.items() if name != "id"})
+        recipes[key] = dict(files=files, arguments=["."], empty_dirs=directories, stdin_hex="")
+        cases[case] = (key,)
+
+
+
 def plan(suite):
     cases = {}
     recipes = {}
@@ -50,6 +87,7 @@ def plan(suite):
                     recipe = data["recipes"][key]
                     recipes[key] = dict(recipe, main_fixture=True,
                                         files={n: fixtures[p] for n, p in recipe["files"].items()})
+        merge_recovered_main(ROOT, cases, recipes)
         return cases, recipes
     for case, row in read_rows(ROOT / "cases" / (SUITES[suite] + ".jsonl"), "id").items():
         fixture = row["fixture"]

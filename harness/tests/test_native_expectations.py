@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'playlists'))
-from native_replay import execute, read_adapter
+from native_replay import execute, merge_recovered_main, read_adapter
 from native_expectations import NATIVE_SHA256, change_from_native, compare, load, pyemuera_diagnostics
 
 
@@ -132,6 +132,38 @@ class NativeComparisonTest(unittest.TestCase):
         config.write_bytes(json.dumps(adapter).encode())
         with self.assertRaises(ValueError):
             read_adapter(config, engine)
+
+
+    def test_restored_recipe_binds_old_bytes_and_changes_its_condition_key(self):
+        old_file = self.root / 'evidence/MAIN.ERB'
+        old_file.write_bytes(b'original')
+        header = self.root / 'evidence/MAIN.ERH'
+        header.write_bytes(b'header')
+        relative = self.root / 'harness/fixtures/main/recovered.jsonl'
+        relative.parent.mkdir(parents=True)
+        row = {'id': 'test-case', 'replaces_condition': 'recorded', 'empty_dirs': ['CSV'],
+               'files': {'ERB/MAIN.ERB': {'path': 'evidence/MAIN.ERB', 'sha256': sha256(b'original').hexdigest()},
+                         'ERB/MAIN.ERH': {'path': 'evidence/MAIN.ERH', 'sha256': sha256(b'header').hexdigest()}}}
+        relative.write_bytes(json.dumps(row).encode() + b'\n')
+        cases = {'test-case': ('recorded',)}
+        recorded = {'files': {'ERB/MAIN.ERB': b'original'}, 'arguments': ['.'],
+                    'stdin_hex': '', 'empty_dirs': []}
+        recipes = {'recorded': recorded}
+        merge_recovered_main(self.root, cases, recipes)
+        restored, = cases['test-case']
+        self.assertNotEqual(restored, 'recorded')
+        self.assertEqual(recipes[restored]['files']['ERB/MAIN.ERH'], b'header')
+        self.assertEqual(recipes['recorded'], recorded)
+        header.write_bytes(b'wrong')
+        cases['test-case'] = ('recorded',)
+        with self.assertRaisesRegex(ValueError, 'Recovered input digest mismatch'):
+            merge_recovered_main(self.root, cases, recipes)
+        header.write_bytes(b'header')
+        old_file.write_bytes(b'updated')
+        row['files']['ERB/MAIN.ERB']['sha256'] = sha256(b'updated').hexdigest()
+        relative.write_bytes(json.dumps(row).encode() + b'\n')
+        with self.assertRaisesRegex(ValueError, 'Recovered main condition changes prior input'):
+            merge_recovered_main(self.root, cases, recipes)
 
 
 if __name__ == '__main__':
