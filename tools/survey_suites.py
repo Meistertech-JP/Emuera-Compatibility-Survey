@@ -5,11 +5,13 @@ from functools import cache
 import hashlib
 import json
 from pathlib import Path, PurePosixPath, PureWindowsPath
+from zipfile import ZipFile
 
 from legacy_evidence import resolve_pointer
 
 SUITES = ('syntax', 'supplemental-items', 'supplemental-modes')
 SUPPLEMENTAL_REPLAY = 'evidence/native-v24/supplemental-diagnostics-review05'
+SYNTAX_REPLAY = 'evidence/native-v24/syntax-diagnostics-review05/latest-replay.json'
 
 
 def _unique_keys(pairs):
@@ -175,6 +177,77 @@ def _attach_supplemental_replay(root, rows):
         row['evidence'].append(relative)
 
 
+def _attach_syntax_replay(root, rows):
+    if not (root / SYNTAX_REPLAY).is_file():
+        return
+    report = json.loads(repository_file(root, SYNTAX_REPLAY).read_bytes(), object_pairs_hook=_unique_keys)
+    archive = report['archive']
+    path = repository_file(root, archive['path'])
+    engines = json.loads((root / 'compatibility/engines.json').read_bytes())['engines']
+    pins = {(engine['kind'], build['sha256']) for engine in engines for build in engine['builds']}
+    if (report['schema'] != 'syntax-native-replay-dual-os-1'
+            or hashlib.sha256(path.read_bytes()).hexdigest() != archive['sha256']
+            or not {('native', report['native_sha256']), ('pyemuera', report['engine_sha256']),
+                    ('pyemuera', report['baseline_engine_sha256'])} <= pins):
+        raise ValueError('Incorrect syntax replay archive or engine identity')
+    index = {row['id']: row for row in rows}
+    baseline = report['baseline_outcomes']
+    if baseline.keys() != index.keys() or set(baseline.values()) - {'matched_scoped', 'different', 'unverified'}:
+        raise ValueError('Incorrect syntax baseline comparison')
+    with ZipFile(path) as captures:
+        if (len(captures.namelist()) != 4 or set(captures.namelist()) != archive['members'].keys()):
+            raise ValueError('Incorrect syntax replay members')
+        for host, os_name in (('windows', 'win32'), ('linux', 'linux')):
+            def read(name):
+                member = f'{host}/{name}'
+                data = captures.read(member)
+                if hashlib.sha256(data).hexdigest() != archive['members'][member]:
+                    raise ValueError(f'Incorrect syntax replay digest: {member}')
+                return data
+            summary = json.loads(read('summary.json'), object_pairs_hook=_unique_keys)
+            inputs = summary['replay_inputs']
+            measured = [json.loads(line, object_pairs_hook=_unique_keys)
+                        for line in read('cases.jsonl').splitlines()]
+            if (summary['mode'] != 'compatibility' or inputs['suite'] != 'syntax'
+                    or inputs['comparison_host']['os'] != os_name
+                    or inputs['expectations_sha256'] != report['expectations_sha256']
+                    or summary['engine_sha256'] != report['engine_sha256']
+                    or summary['native_sha256'] != report['native_sha256']
+                    or len(measured) != len(index) or {record['id'] for record in measured} != index.keys()
+                    or Counter(record['outcome'] for record in measured) != report['outcomes']
+                    or summary['outcomes'] != report['outcomes']):
+                raise ValueError(f'Incorrect syntax replay context or results: {host}')
+            for record in measured:
+                row = index[record['id']]
+                (condition,) = record['conditions']
+                fixture = json.dumps(row['fixture'], ensure_ascii=False, sort_keys=True,
+                                     separators=(',', ':')).encode('utf-8')
+                native = condition['native']
+                if (condition['condition_key'] != hashlib.sha256(fixture).hexdigest()
+                        or native['outcome'] != record['outcome']):
+                    raise ValueError(f'Incorrect syntax replay condition: {record["id"]}')
+                result = row['observations'].setdefault('native_comparison', {
+                    'engine_sha256': report['engine_sha256'], 'native_sha256': report['native_sha256'],
+                    'receipt': SYNTAX_REPLAY, 'platforms': {},
+                })
+                comparison = baseline[row['id']], native['outcome']
+                change = {
+                    ('different', 'matched_scoped'): 'compatibility_improvement',
+                    ('matched_scoped', 'different'): 'regression',
+                    ('different', 'different'): 'both_differ_from_native',
+                    ('matched_scoped', 'matched_scoped'): 'no_change_in_scope',
+                }.get(comparison, 'undetermined')
+                result['platforms'][host] = {
+                    'outcome': native['outcome'], 'scope_ja': native['scope_ja'],
+                    'scope_en': native['scope_en'], 'missing': native['missing'],
+                    'change_from_native': change,
+                    'differences': [point for point in native['checks']
+                                    if point['outcome'] == 'different'],
+                }
+    for row in rows:
+        row['evidence'].extend((SYNTAX_REPLAY, archive['path']))
+
+
 def load_suites(root):
     """Return {suite: [original row, ...]} in file order; reject dangling references."""
     root = Path(root).resolve()
@@ -215,6 +288,7 @@ def load_suites(root):
         if suite == 'supplemental-items':
             item_ids = ids
     _attach_native_readbacks(root, 'syntax', suites['syntax'])
+    _attach_syntax_replay(root, suites['syntax'])
     _attach_native_readbacks(root, 'supplemental', suites['supplemental-modes'])
     _attach_supplemental_transcripts(root, suites['supplemental-modes'])
     _attach_supplemental_replay(root, suites['supplemental-modes'])

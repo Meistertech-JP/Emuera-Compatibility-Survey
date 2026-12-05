@@ -263,6 +263,16 @@ function plCase(article,index,id) {
                     panel.append(el('p', bilingual('比較した旧ビルドから本家互換性が改善',
                         'Native compatibility improved since the comparison build')));
                 }
+                if (entry.differences?.length) panel.append(plDisclosure(
+                    label + ' · ' + bilingual('不一致の観測値', 'Observations with differences'), () => {
+                        const details = el('div');
+                        for (const point of entry.differences) {
+                            details.append(el('p', el('code', point.channel)),
+                                el('pre', bilingual('本家', 'Native') + ' · ' + JSON.stringify(point.expected)
+                                    + '\n' + bilingual('実測', 'Observed') + ' · ' + JSON.stringify(point.actual)));
+                        }
+                        return details;
+                    }));
             }
             panel.append(anchor(result.receipt, bilingual('ケース別実行記録', 'Per-case replay receipts')));
             return panel;

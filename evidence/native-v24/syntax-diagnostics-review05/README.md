@@ -2,6 +2,8 @@
 
 [日本語](README.ja.md)
 
+Candidate 0cf51aa matched Native FORM triple symbols and signs after a radix prefix. Both Windows and Linux matched 85 cases and differed in 29. With the same Native expectations applied to the saved public 3.1.0 output, 43 improved to a match, 42 matched in both versions, and 29 differed in both versions. [Summary](latest-replay.json) · [Windows and Linux case receipts](syntax-replays-0cf51aa.zip)
+
 Candidate 4590b77 matched 76 cases and differed in 38 on both Windows and Linux. Nine cases improved from the prior candidate, covering debug comments, diagnostics for adjacent expression tokens, and excess array indices. [Results for all 114 cases and six focused probes on both systems](windows-linux-comments-arity-4590b77.json)
 
 The six probes cover normal and debug execution, comments inside FORM fields, the adjacent-value error, and semicolons in raw string assignments. Four probes reproduced the Native log bytes. For the two diagnostic stops, prior output, stop location, and diagnostic reason matched. [Native observations and input fixtures](comment-boundaries.zip) · [Replay script](replay_comment_boundaries.py)
