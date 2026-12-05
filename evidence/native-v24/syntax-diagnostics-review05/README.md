@@ -2,6 +2,10 @@
 
 [日本語](README.ja.md)
 
+Candidate 4590b77 matched 76 cases and differed in 38 on both Windows and Linux. Nine cases improved from the prior candidate, covering debug comments, diagnostics for adjacent expression tokens, and excess array indices. [Results for all 114 cases and six focused probes on both systems](windows-linux-comments-arity-4590b77.json)
+
+The six probes cover normal and debug execution, comments inside FORM fields, the adjacent-value error, and semicolons in raw string assignments. Four probes reproduced the Native log bytes. For the two diagnostic stops, prior output, stop location, and diagnostic reason matched. [Native observations and input fixtures](comment-boundaries.zip) · [Replay script](replay_comment_boundaries.py)
+
 The PyEmuera candidate ran on Windows with CPython 3.12.10. Its output was compared with saved observations from Emuera 1.824+v24. In the observed scope, 65 cases matched and 49 differed. The [summary](windows-syntax-summary.json) identifies the engine and expectation SHA-256 digests. These counts apply to candidate `ab9034a4` on Windows.
 
 The 114 inputs come from the frozen survey predating 3.2.0. The same Native expectations were applied to saved output from the published 3.1.0 build using identical inputs, configuration, and arguments. Both builds differed in 49 cases and matched in 42; 23 improved to a match with the 3.2.0 candidate, with zero regressions in the observed scope. [Native comparison by version](windows-version-comparison.json) · [Saved 3.1.0 observations](../../version-comparison-3.2.0/syntax/README.ja.md)
@@ -17,4 +21,5 @@ Native Emuera was rerun with the catalog fixtures for the lone equals sign and t
 
 ```console
 python tools/replay_survey.py syntax --engine /path/to/PyEmuera.pyz --output syntax-comparison
+python evidence/native-v24/syntax-diagnostics-review05/replay_comment_boundaries.py . /path/to/PyEmuera.pyz evidence/native-v24/syntax-diagnostics-review05/comment-boundaries.zip syntax-boundaries
 ```

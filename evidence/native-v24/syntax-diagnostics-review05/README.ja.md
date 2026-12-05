@@ -2,6 +2,10 @@
 
 [English](README.md)
 
+候補4590b77の再生では、Windows・Linuxとも本家と一致76件、差異38件でした。デバッグコメント、隣接する式トークンの診断、添字が多い場合の診断の計9件が前候補から改善しました。[両OSの114件と追加6条件の照合票](windows-linux-comments-arity-4590b77.json)
+
+追加6条件は通常・デバッグ、FORM内のコメント、隣接値の診断、文字列代入のセミコロンを含みます。4条件で本家の保存ログと同一バイト、診断停止2条件で停止前の出力・位置・診断本文が一致しました。[本家観測と入力](comment-boundaries.zip) · [再生スクリプト](replay_comment_boundaries.py)
+
 WindowsのCPython 3.12.10で実行したPyEmuera候補の出力を、Emuera 1.824+v24の保存観測と照合しました。比較範囲で一致65件、差異49件です。エンジンと期待値のSHA-256は[集計](windows-syntax-summary.json)にあります。この集計の対象はWindowsで実行した候補 `ab9034a4` です。
 
 114件の入力は3.2.0以前の凍結記録に由来します。同じ入力・設定・引数で保存した公開版3.1.0の出力に今回の本家期待値を適用しました。両版とも本家との差がある49件、両版とも一致42件、3.2.0候補で一致へ改善23件、退行0件です。判定はケースごとの観測範囲に限ります。[版間の本家比較](windows-version-comparison.json) · [3.1.0の原票](../../version-comparison-3.2.0/syntax/README.ja.md)
@@ -17,4 +21,5 @@ WindowsのCPython 3.12.10で実行したPyEmuera候補の出力を、Emuera 1.82
 
 ```console
 python tools/replay_survey.py syntax --engine /path/to/PyEmuera.pyz --output syntax-comparison
+python evidence/native-v24/syntax-diagnostics-review05/replay_comment_boundaries.py . /path/to/PyEmuera.pyz evidence/native-v24/syntax-diagnostics-review05/comment-boundaries.zip syntax-boundaries
 ```
