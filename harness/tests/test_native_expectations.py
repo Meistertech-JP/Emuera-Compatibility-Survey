@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'playlists'))
-from native_replay import execute, merge_recovered_main, plan, read_adapter
+from native_replay import execute, merge_recovered_main, native_command, normalize_analysis_path, plan, read_adapter
 from native_expectations import NATIVE_SHA256, change_from_native, compare, load, pyemuera_diagnostics
 
 
@@ -77,6 +77,28 @@ class NativeComparisonTest(unittest.TestCase):
         result = compare(self.contract(), {'stdout': 'RESULT=\n7 \n'})
         self.assertEqual(result['checks'][0]['outcome'], 'text_difference_unclassified')
         self.assertEqual(result['outcome'], 'unverified')
+
+    def test_analysis_transcript_rejects_extra_warning_and_preserves_source_text(self):
+        check = self.row['checks'][0]
+        check.update(kind='transcript', channel='analysis_log')
+        check.pop('prefix')
+        check['expected'].pop('line')
+        contract = self.contract()
+        self.assertEqual(compare(contract, {'analysis_log': 'RESULT=7 \n'})['outcome'], 'matched_scoped')
+        self.assertEqual(compare(contract, {'analysis_log': 'RESULT=7 \nWarning\n'})['outcome'], 'different')
+        self.assertEqual(compare(contract, {'stdout': 'RESULT=7 \n'})['outcome'], 'unverified')
+        source = str(self.root) + '/ERB/MAIN.ERB'
+        text = source + '読み込み中・・・\n' + f'警告Lv1:{source}:4行目:警告\n表示={source}\n'
+        self.assertEqual(normalize_analysis_path(text, self.root),
+                         'ERB/MAIN.ERB読み込み中・・・\n警告Lv1:ERB/MAIN.ERB:4行目:警告\n' + f'表示={source}\n')
+
+    def test_native_analysis_command_uses_only_the_bound_erb(self):
+        args = ['--analysis', '{game}/ERB/MAIN.ERB', '--analysis-root', '{game}',
+                '--analysis-log', '{game}/Analysis.log', '--debug']
+        recipe = {'arguments': args, 'files': {'ERB/MAIN.ERB': b''}}
+        self.assertEqual(native_command(recipe), (('-DEBUG', 'ERB/MAIN.ERB'), 'Analysis.log'))
+        self.assertIsNone(native_command(dict(recipe, files={})))
+        self.assertIsNone(native_command(dict(recipe, arguments=[*args, '--other'])))
 
     def test_native_stop_reason_is_compared_without_engine_prefix(self):
         evidence = self.root / 'evidence/native.log'

@@ -39,6 +39,8 @@ Native observation uses an existing lock directory shared with other Native or t
 
 ## Native comparison rules
 
+For the 24 supplemental modes with complete Native transcripts, the comparator checks every line. It makes the fixture root relative in analysis progress and warning lines, converts CRLF to LF, and preserves any additional CR, whitespace, and line order. An independent adapter can expose the analysis log with the game-relative `analysis_log` and its `analysis_log_encoding`. [Receipts and Native re-observation](../../evidence/native-v24/supplemental-analysis-review05/README.md)
+
 The [main](../../cases/native-expectations/main.jsonl), [grammar](../../cases/native-expectations/syntax.jsonl) and [supplemental](../../cases/native-expectations/supplemental.jsonl) expectations identify the original evidence path, SHA-256, encoding and line number. Decoding uses the specified encoding and maps CRLF line endings to LF. Spaces, values and the order of checked lines are preserved. A stop-location comparison covers the filename and line number. A stop-reason comparison uses the exact message after the Native error label and the message from a single diagnostic reported by the adapter. The result remains unverified if the adapter cannot identify a comparable diagnostic. Side effects before the stop have their own observation points.
 
 `matched_scoped` describes agreement within the stated observations. Missing evidence, unavailable values and text differences that cannot be attributed to execution semantics, such as GUI wrapping, are `unverified`. Add `--version-engine` to the default comparison to evaluate a second implementation against the same Native observations. Improvements and regressions require determinate results for both engines.

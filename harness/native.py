@@ -6,7 +6,7 @@ import time
 import uuid
 
 
-def run(exe, cwd, timeout=5, observe=None):
+def run(exe, cwd, timeout=5, observe=None, *, argv=()):
     if not hasattr(c, "WinDLL"):
         raise RuntimeError("Native execution requires Windows")
     user = c.WinDLL("user32", use_last_error=True)
@@ -47,7 +47,7 @@ def run(exe, cwd, timeout=5, observe=None):
         startup = Startup()
         startup.cb = c.sizeof(Startup)
         startup.desktop = "WinSta0\\" + name
-        command = c.create_unicode_buffer(subprocess.list2cmdline([str(exe)]))
+        command = c.create_unicode_buffer(subprocess.list2cmdline([str(exe), *argv]))
         if not kernel.CreateProcessW(str(exe), command, None, None, False, 0, None,
                                      str(cwd), c.byref(startup), c.byref(proc)):
             raise OSError(c.get_last_error(), "CreateProcessW failed")

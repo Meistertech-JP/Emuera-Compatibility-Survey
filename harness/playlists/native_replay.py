@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -140,16 +141,18 @@ def read_adapter(path, engine):
             raise ValueError("Supply --adapter for an engine other than a PyEmuera zipapp")
         return {"argv": [sys.executable, "-I", "-B", "-X", "utf8", "{engine}", "{arguments}"],
                 "stdout_encoding": "utf-8", "outputlog": ".pyemuera/logs/emuera.log",
-                "outputlog_encoding": "utf-16", "diagnostics": "pyemuera-stderr"}
+                "outputlog_encoding": "utf-16", "analysis_log": "Analysis.log",
+                "analysis_log_encoding": "utf-16", "diagnostics": "pyemuera-stderr"}
     adapter = json.loads(path.read_bytes())
     if (not isinstance(adapter["argv"], list) or not adapter["argv"] or
             any(not isinstance(arg, str) for arg in adapter["argv"]) or
             not any("{engine}" in arg for arg in adapter["argv"]) or adapter["stdout_encoding"] not in ENCODINGS):
         raise ValueError("Invalid adapter command or stdout encoding")
-    if "outputlog" in adapter:
-        path_parts(adapter["outputlog"])
-        if adapter.get("outputlog_encoding") not in ENCODINGS:
-            raise ValueError("Invalid adapter outputlog encoding")
+    for channel in ("outputlog", "analysis_log"):
+        if channel in adapter:
+            path_parts(adapter[channel])
+            if adapter.get(channel + "_encoding") not in ENCODINGS:
+                raise ValueError(f"Invalid adapter {channel} encoding")
     diagnostics = adapter.get("diagnostics")
     if diagnostics not in (None, "pyemuera-stderr", "survey-json"):
         raise ValueError("Unrecognized diagnostic format")
@@ -212,6 +215,12 @@ def read_game_output(game, relative):
     return None
 
 
+def normalize_analysis_path(text, game):
+    """Use the bound fixture-relative ERB path in loading and warning lines."""
+    prefix = re.escape(str(game.resolve())) + r"[\\/]ERB[\\/]"
+    return re.sub(r"(?im)^(警告Lv[0-9]+:)?" + prefix, r"\g<1>ERB/", text)
+
+
 def execute(engine, adapter, recipe, folder, timeout):
     if recipe.get("clock_control"):
         raise ValueError("The fixed-clock control is available through the explicit version replay")
@@ -252,13 +261,22 @@ def execute(engine, adapter, recipe, folder, timeout):
         if termination != "exit":
             return {"termination": termination, "exit_code": code}, None
         raw = {"stdout": stdout.read_bytes(), "stderr": stderr.read_bytes()}
-        if "outputlog" in adapter:
-            outputlog = read_game_output(game, adapter["outputlog"])
-            if outputlog is not None:
-                raw["outputlog"] = outputlog
-                (folder / "outputlog.bin").write_bytes(outputlog)
+        for channel in ("outputlog", "analysis_log"):
+            if channel not in adapter:
+                continue
+            relative = adapter[channel]
+            if channel == "analysis_log" and any(
+                relative.casefold() == path.casefold() for path in recipe["files"]
+            ):
+                continue
+            saved = read_game_output(game, relative)
+            if saved is not None:
+                raw[channel] = saved
+                (folder / (channel + ".bin")).write_bytes(saved)
         observation = {channel: decode(data, adapter.get(channel + "_encoding", adapter["stdout_encoding"]))
                        for channel, data in raw.items()}
+        if observation.get("analysis_log") is not None:
+            observation["analysis_log"] = normalize_analysis_path(observation["analysis_log"], game)
         if adapter.get("diagnostics") == "pyemuera-stderr":
             observation.update(pyemuera_diagnostics(observation["stderr"], code))
         elif adapter.get("diagnostics") == "survey-json":
@@ -273,13 +291,29 @@ def execute(engine, adapter, recipe, folder, timeout):
         return receipt, observation
 
 
+def native_command(recipe):
+    args = tuple(recipe["arguments"])
+    if all(arg in (".", "{game}") for arg in args):
+        return (), "emuera.log"
+    if args == ("{game}", "--debug"):
+        return ("-DEBUG",), "emuera.log"
+    if (len(args) in (6, 7) and args[0] == "--analysis" and args[1].startswith("{game}/")
+            and args[2:6] == ("--analysis-root", "{game}", "--analysis-log", "{game}/Analysis.log")
+            and args[6:] in ((), ("--debug",))):
+        source = args[1].removeprefix("{game}/")
+        path_parts(source)
+        if source in recipe["files"] and source.lower().endswith(".erb"):
+            # Program.cs selects AnalysisMode when given an ERB path. The
+            # optional first -DEBUG flag controls IF_DEBUG during analysis.
+            return (("-DEBUG", source) if args[6:] else (source,)), "Analysis.log"
+    return None
+
+
 def observe_native(exe, recipe, folder, timeout, lock):
-    # The stock isolated desktop does not supply stdin, inject keys or apply
-    # PyEmuera-specific switches. Explicit scripted holds use the survey's
-    # dedicated harness and must keep their original input conditions.
-    if (not sys.platform.startswith("win") or recipe["stdin_hex"] or
-            any(arg not in (".", "{game}") for arg in recipe["arguments"])):
+    invocation = native_command(recipe)
+    if not sys.platform.startswith("win") or recipe["stdin_hex"] or invocation is None:
         return {"termination": "not_run", "reason": "Requires a suitable Windows desktop or a case-specific input/analysis driver"}
+    argv, log_name = invocation
     sys.path.insert(0, str(ROOT / "harness"))
     from native import run
     from harness import check_lock, shared_lock, wait_for_native_absence
@@ -294,12 +328,13 @@ def observe_native(exe, recipe, folder, timeout, lock):
             if wait_for_native_absence():
                 raise RuntimeError("A separate Native process is active")
             check_lock(lock, nonce)
-            receipt = run(staged, game, timeout=timeout)
-        log = game / "emuera.log"
+            receipt = run(staged, game, timeout=timeout, argv=argv)
+        log = game / log_name
         if log.is_file() and log.stat().st_size <= MAX_STREAM:
             raw = log.read_bytes()
-            (folder / "outputlog.bin").write_bytes(raw)
-            receipt["outputlog_sha256"] = sha256(raw).hexdigest()
+            channel = "analysis_log" if log_name == "Analysis.log" else "outputlog"
+            (folder / (channel + ".bin")).write_bytes(raw)
+            receipt[channel + "_sha256"] = sha256(raw).hexdigest()
         receipt.pop("pid", None)
     receipt["work_directory_retained"] = Path(scratch).exists()
     return receipt
@@ -531,7 +566,8 @@ def main(argv=None):
         (output / "summary.json").write_bytes(encode(result) + b"\n")
         print(json.dumps(result, ensure_ascii=False))
         if args.mode == "native":
-            return int(any(not row.get("outputlog_sha256") for row in result["runs"].values()))
+            return int(any(not (row.get("outputlog_sha256") or row.get("analysis_log_sha256"))
+                           for row in result["runs"].values()))
         return int(bool(set(result["outcomes"]) - {"matched_scoped"}))
     except (OSError, ValueError, RuntimeError) as exc:
         cli.exit(2, f"{cli.prog}: {exc}\n")

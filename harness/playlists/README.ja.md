@@ -35,7 +35,7 @@ python -B tools/replay_survey.py main --mode versions --engine ../engines/3.2.0.
 python -B tools/replay_survey.py main --mode native --native ../engines/Emuera1824+v24.exe --lock-dir ../locks --case COVCONVERT03 --output ../replay-results/native
 ```
 
-本家の再観測は、共用ロック用の既存フォルダーを指定し、起動後に原票を書き出せるケースで使います。キー入力や解析モードを必要とする条件には、調査時の専用ハーネスを使います。
+本家の再観測は、共用ロック用の既存フォルダーを指定し、起動後に原票を書き出せるケースで使います。補助試験の解析モードでは、fixture内のERBを本家の起動引数に渡し、`Analysis.log`を採取します。キー入力を必要とする条件には、調査時の専用ハーネスを使います。
 
 ## 本家との比較規則
 
@@ -44,6 +44,8 @@ python -B tools/replay_survey.py main --mode native --native ../engines/Emuera18
 `matched_scoped` は記載した観測範囲での一致です。原票の欠測、取得できない値、GUIの折り返し等で意味論差を確定できないテキスト差には `unverified` を使います。既定の比較に `--version-engine` を指定すると、その版も同じ本家の観測点と照合します。双方の本家比較が確定した場合に改善・退行を判定します。
 
 CONVERTの `OUTPUTLOG` 停止とUnicodeの `STRLENU` 停止は、元の観測用ERBと修正版を別々の条件キーで照合します。元入力は停止前の出力と診断まで、修正版のCONVERTは基数1の拒否まで、修正版のUnicodeは4件の切り出しと完了マーカーまでを扱います。
+
+補助24モードは、本家の保存ログ全行を比較します。解析の読み込み行と警告行では、検証コピーの絶対パスをfixture相対パスに揃えます。行順序・空白を保持し、CRLFからLFへ変換する際も追加のCRを保持します。分析ログを提供する別実装のアダプターには、ゲームルートからの相対パス `analysis_log` と `analysis_log_encoding` を指定できます。[原票の対応と再観測](../../evidence/native-v24/supplemental-analysis-review05/README.ja.md)
 
 構文の `#FUNCTION`・`#FUNCTIONS` のERH条件では、Nativeの警告にヘッダー読み込み中止行が続く場合、警告のファイル名と行番号をPyEmueraのERH指令拒否と照合します。診断文の一致、停止後の未出力状態、本家プロセスの自然終了はこの比較の観測範囲外です。
 

@@ -34,13 +34,12 @@ def evidence_path(root, name):
     return local
 
 
-def expected_line(root, source, cache):
+def expected_lines(root, source, cache):
     path = evidence_path(root, source["path"])
     member = source.get("member")
     encoding = source["encoding"]
-    index = source["line"]
-    if encoding not in ENCODINGS or type(index) is not int or index < 1:
-        raise ValueError("Invalid Native line selector")
+    if encoding not in ENCODINGS:
+        raise ValueError("Invalid Native evidence encoding")
     address = path, member, source["sha256"], encoding
     if address not in cache:
         if member is None:
@@ -54,7 +53,14 @@ def expected_line(root, source, cache):
         if sha256(raw).hexdigest() != source["sha256"]:
             raise ValueError(f"Native evidence digest mismatch: {source['path']}")
         cache[address] = lines(raw.decode(encoding))
-    content = cache[address]
+    return cache[address]
+
+
+def expected_line(root, source, cache):
+    index = source["line"]
+    if type(index) is not int or index < 1:
+        raise ValueError("Invalid Native line selector")
+    content = expected_lines(root, source, cache)
     if index > len(content):
         raise ValueError(f"Native observation line is out of bounds: {source['path']}")
     return content[index - 1]
@@ -88,6 +94,11 @@ def load(root, suite, conditions, *, content=None):
         for check in row["checks"]:
             kind = check["kind"]
             channel = check["channel"]
+            if kind == "transcript" and channel in ("analysis_log", "outputlog"):
+                if "prefix" in check or "line" in check["expected"]:
+                    raise ValueError("A Native transcript must bind the entire evidence member")
+                checks.append(dict(check, value=expected_lines(root, check["expected"], cache)))
+                continue
             if not ((kind in DIAGNOSTIC_CHANNELS and channel == DIAGNOSTIC_CHANNELS[kind]) or
                     (kind in ("line", "rendered_line") and channel in ("stdout", "outputlog"))):
                 raise ValueError(f"Unsupported Native comparison rule: {kind}")
@@ -132,6 +143,10 @@ def compare(contract, observation):
             expected = check["value"]
             matches = [] if actual is None else [actual]
             outcome = ("unverified" if actual is None else "matched" if actual == expected else "different")
+        elif check["kind"] == "transcript":
+            expected = check["value"]
+            matches = [] if actual is None else lines(actual)
+            outcome = ("unverified" if actual is None else "matched" if matches == expected else "different")
         else:
             expected = check["line"]
             prefix = check.get("prefix")

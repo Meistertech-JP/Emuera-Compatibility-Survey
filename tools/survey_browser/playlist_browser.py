@@ -153,6 +153,12 @@ def build(root, suites):
                     "run_key":native["run_key"], "native_sha256":native["native_sha256"],
                     "receipt":native["receipt"],
                 }
+            if followup := obs.get("transcript_followup"):
+                native = followup["native"]
+                view["transcript_followup"] = {
+                    **followup, "output": asset(followup["channel"], native["path"], native["sha256"],
+                                               native["member"], native["encoding"]),
+                }
             return view
 
         main_plan=json.loads(archive(MAIN_FIXTURE).read("plan.json"))

@@ -84,6 +84,37 @@ def _attach_native_readbacks(root, suite, rows):
         row['evidence'].extend((record['path'], relative))
 
 
+def _attach_supplemental_transcripts(root, rows):
+    directory = 'evidence/native-v24/supplemental-analysis-review05'
+    relative = f'{directory}/replays.json'
+    if not (root / relative).is_file():
+        return
+    report = json.loads(repository_file(root, relative).read_bytes(), object_pairs_hook=_unique_keys)
+    engines = json.loads((root / 'compatibility/engines.json').read_bytes())['engines']
+    native_pins = {build['sha256'] for engine in engines if engine['kind'] == 'native'
+                   for build in engine['builds']}
+    product_pins = {build['sha256'] for engine in engines if engine['kind'] == 'pyemuera'
+                    for build in engine['builds']}
+    if (report['native_sha256'] not in native_pins
+            or not {report['engine_sha256'], report['previous_engine_sha256']} <= product_pins):
+        raise ValueError('Unknown engine in the supplemental transcript receipts')
+    index = {row['id']: row for row in rows}
+    for cid, comparison in report['cases'].items():
+        row = index[cid]
+        raw = json.dumps(row['fixture'], ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
+        native = comparison['native']
+        if (comparison['condition_key'] != hashlib.sha256(raw).hexdigest()
+                or set(comparison['platforms']) != {'windows', 'linux'}
+                or native['path'] != f'{directory}/observations.zip'):
+            raise ValueError(f'Invalid supplemental transcript condition: {cid}')
+        row['observations']['transcript_followup'] = {
+            **comparison, 'native_sha256': report['native_sha256'],
+            'engine_sha256': report['engine_sha256'], 'previous_engine_sha256': report['previous_engine_sha256'],
+            'receipt': relative,
+        }
+        row['evidence'].extend((native['path'], relative))
+
+
 def load_suites(root):
     """Return {suite: [original row, ...]} in file order; reject dangling references."""
     root = Path(root).resolve()
@@ -125,6 +156,7 @@ def load_suites(root):
             item_ids = ids
     _attach_native_readbacks(root, 'syntax', suites['syntax'])
     _attach_native_readbacks(root, 'supplemental', suites['supplemental-modes'])
+    _attach_supplemental_transcripts(root, suites['supplemental-modes'])
     return suites
 
 FINAL_REPLAY = 'evidence/version-comparison-3.2.0/final-candidate'

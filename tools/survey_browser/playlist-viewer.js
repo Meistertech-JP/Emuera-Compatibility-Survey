@@ -223,6 +223,27 @@ function plCase(article,index,id) {
                 anchor(native.receipt, bilingual('取得記録', 'Capture receipt')));
             return panel;
         }));
+    if (record.transcript_followup) article.append(plDisclosure(
+        bilingual('本家ログとの再照合', 'Native transcript follow-up'), () => {
+            const panel = el('section');
+            const result = record.transcript_followup;
+            panel.append(el('p', el('code', 'Emuera SHA-256 ' + result.native_sha256)),
+                el('p', el('code', 'PyEmuera SHA-256 ' + result.engine_sha256)),
+                plBody(result.output));
+            for (const [host, entry] of Object.entries(result.platforms)) {
+                const label = host === 'windows' ? 'Windows' : 'Linux';
+                const outcome = entry.outcome === 'matched_scoped'
+                    ? bilingual('保存ログの範囲で一致', 'Matched the saved transcript') : entry.outcome;
+                panel.append(el('p', label + ' · ' + outcome));
+                if (entry.change_from_native === 'compatibility_improvement') {
+                    panel.append(plDisclosure(
+                        label + ' · ' + bilingual('修正前のログ', 'Transcript before correction'),
+                        () => el('pre', entry.prior_log.join('\n'))));
+                }
+            }
+            panel.append(anchor(result.receipt, bilingual('実行記録', 'Replay receipts')));
+            return panel;
+        }));
     const details=plDisclosure(plText('results'),()=>{
         const content=el('div');
         if (index===1) {
