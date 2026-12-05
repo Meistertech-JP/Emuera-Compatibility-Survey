@@ -47,6 +47,8 @@ CONVERTの `OUTPUTLOG` 停止とUnicodeの `STRLENU` 停止は、元の観測用
 
 補助24モードは、本家の保存ログ全行を比較します。解析の読み込み行と警告行では、検証コピーの絶対パスをfixture相対パスに揃えます。行順序・空白を保持し、CRLFからLFへ変換する際も追加のCRを保持します。分析ログを提供する別実装のアダプターには、ゲームルートからの相対パス `analysis_log` と `analysis_log_encoding` を指定できます。[原票の対応と再観測](../../evidence/native-v24/supplemental-analysis-review05/README.ja.md)
 
+置換と行連結の補助27モードでは、ERBが出力した値・マーカーと、不正な行連結の拒否理由を比較します。両OSで再生した全83モードの判定はケース別原票にあります。[行連結・置換修正後の再生記録](../../evidence/native-v24/supplemental-logical-reader-review05/README.ja.md)
+
 構文の `#FUNCTION`・`#FUNCTIONS` のERH条件では、Nativeの警告にヘッダー読み込み中止行が続く場合、警告のファイル名と行番号をPyEmueraのERH指令拒否と照合します。診断文の一致、停止後の未出力状態、本家プロセスの自然終了はこの比較の観測範囲外です。
 
 別の互換実装には `--adapter` でJSON定義を指定します。次の `argv` の例では `{engine}` が実行体、`{game}` がfixtureを展開したディレクトリ、`{arguments}` がfixtureの引数列です。カレントディレクトリは `{game}` で、標準入力に記録済みテープを渡します。固有の起動引数はランナーで対応付けます。

@@ -244,6 +244,29 @@ function plCase(article,index,id) {
             panel.append(anchor(result.receipt, bilingual('実行記録', 'Replay receipts')));
             return panel;
         }));
+    if (record.native_comparison) article.append(plDisclosure(
+        bilingual('本家を基準にした両OSの再生結果', 'Native-based replay on both operating systems'), () => {
+            const panel = el('section');
+            const result = record.native_comparison;
+            panel.append(el('p', el('code', 'Emuera SHA-256 ' + result.native_sha256)),
+                el('p', el('code', 'PyEmuera SHA-256 ' + result.engine_sha256)));
+            const outcomes = {
+                matched_scoped: bilingual('観測範囲で一致', 'Match within the observed scope'),
+                different: bilingual('観測範囲で不一致', 'Difference within the observed scope'),
+                unverified: bilingual('未確認', 'Unverified'),
+            };
+            for (const [host, entry] of Object.entries(result.platforms)) {
+                const label = host === 'windows' ? 'Windows' : 'Linux';
+                panel.append(el('p', `${label} · ${outcomes[entry.outcome] || entry.outcome}`),
+                    el('p', lang === 'ja' ? entry.scope_ja : entry.scope_en));
+                if (entry.change_from_native === 'compatibility_improvement') {
+                    panel.append(el('p', bilingual('比較した旧ビルドから本家互換性が改善',
+                        'Native compatibility improved since the comparison build')));
+                }
+            }
+            panel.append(anchor(result.receipt, bilingual('ケース別実行記録', 'Per-case replay receipts')));
+            return panel;
+        }));
     const details=plDisclosure(plText('results'),()=>{
         const content=el('div');
         if (index===1) {

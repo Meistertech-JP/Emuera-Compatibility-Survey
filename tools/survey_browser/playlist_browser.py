@@ -159,6 +159,8 @@ def build(root, suites):
                     **followup, "output": asset(followup["channel"], native["path"], native["sha256"],
                                                native["member"], native["encoding"]),
                 }
+            if comparison := obs.get("native_comparison"):
+                view["native_comparison"] = comparison
             return view
 
         main_plan=json.loads(archive(MAIN_FIXTURE).read("plan.json"))

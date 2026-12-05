@@ -9,6 +9,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from legacy_evidence import resolve_pointer
 
 SUITES = ('syntax', 'supplemental-items', 'supplemental-modes')
+SUPPLEMENTAL_REPLAY = 'evidence/native-v24/supplemental-logical-reader-review05'
 
 
 def _unique_keys(pairs):
@@ -115,6 +116,65 @@ def _attach_supplemental_transcripts(root, rows):
         row['evidence'].extend((native['path'], relative))
 
 
+def _attach_supplemental_replay(root, rows):
+    relative = f'{SUPPLEMENTAL_REPLAY}/replays.json'
+    if not (root / relative).is_file():
+        return
+    report = json.loads(repository_file(root, relative).read_bytes(), object_pairs_hook=_unique_keys)
+    keys = ('engine_sha256', 'native_sha256', 'previous_engine_sha256')
+    pins = set(report[key] for key in keys)
+    engines = json.loads((root / 'compatibility/engines.json').read_bytes())['engines']
+    if not pins <= {build['sha256'] for engine in engines for build in engine['builds']}:
+        raise ValueError('Unknown engine in the supplemental replay')
+    index = {row['id']: row for row in rows}
+    for host, os_name in (('windows', 'win32'), ('linux', 'linux')):
+        def receipt(suffix):
+            name = f'{host}-{suffix}'
+            raw = repository_file(root, f'{SUPPLEMENTAL_REPLAY}/{name}').read_bytes()
+            if hashlib.sha256(raw).hexdigest() != report['receipt_sha256'][name]:
+                raise ValueError(f'Incorrect supplemental replay digest: {name}')
+            return raw
+
+        summary = json.loads(receipt('summary.json'), object_pairs_hook=_unique_keys)
+        inputs = summary['replay_inputs']
+        if (summary['mode'] != 'compatibility' or inputs['suite'] != 'supplemental'
+                or inputs['comparison_host']['os'] != os_name
+                or inputs['expectations_sha256'] != report['expectations_sha256']
+                or summary['engine_sha256'] != report['engine_sha256']
+                or summary['version_engine_sha256'] != report['previous_engine_sha256']
+                or summary['native_sha256'] != report['native_sha256']):
+            raise ValueError(f'Incorrect supplemental replay context: {host}')
+        measured = [json.loads(line, object_pairs_hook=_unique_keys)
+                    for line in receipt('cases.jsonl').splitlines()]
+        if (len(measured) != len(index) or {record['id'] for record in measured} != index.keys()
+                or Counter(record['outcome'] for record in measured) != report['outcomes']
+                or summary['outcomes'] != report['outcomes']):
+            raise ValueError(f'Incorrect supplemental replay cases or outcomes: {host}')
+        for record in measured:
+            row = index[record['id']]
+            (condition,) = record['conditions']
+            raw = json.dumps(row['fixture'], ensure_ascii=False, sort_keys=True,
+                             separators=(',', ':')).encode('utf-8')
+            native = condition['native']
+            if (condition['condition_key'] != hashlib.sha256(raw).hexdigest()
+                    or native['outcome'] != record['outcome']):
+                raise ValueError(f'Incorrect supplemental replay condition: {record["id"]}')
+            result = row['observations'].setdefault('native_comparison', {
+                'engine_sha256': report['engine_sha256'], 'native_sha256': report['native_sha256'],
+                'receipt': relative, 'platforms': {},
+            })
+            result['platforms'][host] = {
+                'outcome': native['outcome'], 'scope_ja': native['scope_ja'],
+                'scope_en': native['scope_en'], 'missing': native['missing'],
+                'change_from_native': condition['change_from_native'],
+            }
+        counts = Counter(record['conditions'][0]['change_from_native'] for record in measured)
+        if counts != report['changes_from_previous_against_native']:
+            raise ValueError(f'Incorrect supplemental replay change counts: {host}')
+    for row in rows:
+        row['evidence'].append(relative)
+
+
 def load_suites(root):
     """Return {suite: [original row, ...]} in file order; reject dangling references."""
     root = Path(root).resolve()
@@ -157,6 +217,7 @@ def load_suites(root):
     _attach_native_readbacks(root, 'syntax', suites['syntax'])
     _attach_native_readbacks(root, 'supplemental', suites['supplemental-modes'])
     _attach_supplemental_transcripts(root, suites['supplemental-modes'])
+    _attach_supplemental_replay(root, suites['supplemental-modes'])
     return suites
 
 FINAL_REPLAY = 'evidence/version-comparison-3.2.0/final-candidate'

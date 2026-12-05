@@ -9,6 +9,7 @@ NATIVE_SHA256 = "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d896
 ENCODINGS = {"utf-8", "utf-8-sig", "utf-16", "utf-16-le", "cp932", "ascii"}
 NATIVE_STOP = re.compile(r"^([^/\\]+?\.ER[HB])の(\d+)行目でエラーが発生しました:Emuera1824\+v24$", re.I)
 NATIVE_REASON = "エラー内容："
+NATIVE_READER_REASON = "MinorShift.Emuera.Sub.CodeEE:"
 NATIVE_ERH_WARNING = re.compile(r"^警告Lv2:([^/\\]+?\.ERH):([1-9]\d*)行目:この機能は現バージョンでは使えません$", re.I)
 NATIVE_ERH_ABORT = "ERHの読み込み中にエラーが発生したため処理を終了しました"
 PYEMUERA_STOP = re.compile(r"^([^\r\n]+?):(\d+): (E_[A-Z_]+): (.+)$")
@@ -112,7 +113,9 @@ def load(root, suite, conditions, *, content=None):
                     raise ValueError(f"Unrecognized Native stop location for {row['id']}")
                 checks.append(dict(check, value=[location[1].casefold(), int(location[2])]))
             elif kind == "stop_reason":
-                reason = line.removeprefix(NATIVE_REASON)
+                # Native's logical-line reader writes the CodeEE type before its message.
+                wrapper = NATIVE_REASON if line.startswith(NATIVE_REASON) else NATIVE_READER_REASON
+                reason = line.removeprefix(wrapper)
                 if reason == line or not reason:
                     raise ValueError(f"Unrecognized Native stop reason for {row['id']}")
                 checks.append(dict(check, value=reason))

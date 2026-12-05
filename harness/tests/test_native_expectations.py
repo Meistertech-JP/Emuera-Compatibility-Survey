@@ -117,6 +117,19 @@ class NativeComparisonTest(unittest.TestCase):
         self.assertEqual(compare(contract, pyemuera_diagnostics('', 0))['outcome'], 'different')
         self.assertEqual(compare(contract, pyemuera_diagnostics('', 1))['outcome'], 'unverified')
 
+    def test_logical_reader_reason_strips_only_the_native_wrapper(self):
+        wrapper = 'MinorShift.Emuera.Sub.CodeEE:'
+        reason = "予期しない行連結終端記号'}'が見つかりました"
+        evidence = self.root / 'evidence/native.log'
+        check = self.row['checks'][0]
+        check.update(kind='stop_reason', channel='diagnostic_message')
+        check.pop('prefix')
+        for prefix, expected in ((wrapper, reason), ('エラー内容：' + wrapper, wrapper + reason)):
+            raw = (prefix + reason + '\r\n').encode('utf-16')
+            evidence.write_bytes(raw)
+            check['expected']['sha256'] = sha256(raw).hexdigest()
+            self.assertEqual(compare(self.contract(), {'diagnostic_message': expected})['outcome'], 'matched_scoped')
+
     def test_erh_loader_rejection_requires_the_native_warning_and_loader_abort(self):
         warning = '警告Lv2:CONTEXT.ERH:1行目:この機能は現バージョンでは使えません\r\n'
         abort = 'ERHの読み込み中にエラーが発生したため処理を終了しました\r\n'
