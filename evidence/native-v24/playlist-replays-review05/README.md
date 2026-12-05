@@ -6,7 +6,7 @@ Windows and Linux ran the same PyEmuera 3.2.0 artifact against saved Emuera 1.82
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 890 | 0 | 2,008 |
+| Main scenarios | 2,898 | 897 | 0 | 2,001 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
@@ -20,7 +20,11 @@ A targeted follow-up also matched state markers for 16 UCUNIT cases on both syst
 
 A follow-up identified the exact adjacent display rows for 19 wrapped records. One GETSTYLE case compares state markers that the same ERB emits to debug and ordinary output. All 20 cases matched in the observed scope on Windows and Linux. Seven cases remain unverified for ordinary launch because their saved Native values come from the debug console. [Source bindings](main-output-observation-bindings-5422d81f.json) · [Follow-up receipts for both systems](main-output-replays-5422d81f.zip)
 
-The 2,008 unverified cases include missing Native observations, unmatched input or launch modes, and output differences awaiting classification. The main playlist returns exit status 1 on both operating systems because it contains unverified cases. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
+Five additional cases compare logical logs, including character conversion, spacing, U+000D, shape representation and returned HTML. Physical alignment and raster drawing need separate observations. [Selected observations](main-logical-output-bindings-5422d81f.json) · [Follow-up receipts for both systems](main-logical-output-replays-5422d81f.zip)
+
+The two SAVETEXT cases now stage the collision directories from the original execution conditions. On both systems the return value was 0, all four arguments were evaluated and RESULTS was preserved, matching Native observations. [Native inputs and observations](../../mixed-text-array-original-historical/index.json) · [Corrected replay receipts](main-savetext-collision-replays-5422d81f.zip)
+
+The 2,001 unverified cases include missing Native observations, unmatched input or launch modes, and output differences awaiting classification. The main playlist returns exit status 1 on both operating systems because it contains unverified cases. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-5422d81f.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-5422d81f.zip)

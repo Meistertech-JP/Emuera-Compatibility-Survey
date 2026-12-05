@@ -106,7 +106,7 @@ def load(root, suite, conditions, *, content=None):
                     raise ValueError("A Native transcript must bind the entire evidence member")
                 checks.append(dict(check, value=expected_lines(root, check["expected"], cache)))
                 continue
-            if kind == "wrapped_output_line" and channel == "stdout":
+            if kind == "wrapped_output_line" and channel in ("stdout", "outputlog"):
                 source = check["expected"]
                 first = expected_line(root, source, cache)
                 start = source["line"]

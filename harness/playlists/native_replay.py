@@ -53,9 +53,12 @@ def merge_recovered_main(root, cases, recipes):
         references = condition["files"]
         directories = condition["empty_dirs"]
         relocations = condition.get("relocations", {})
+        precreated = condition.get("precreated_directories", [])
         if (not isinstance(references, dict) or not references or not isinstance(directories, list)
                 or not isinstance(relocations, dict) or (relocations and not previous_key)
-                or set(condition) - {"id", "files", "empty_dirs", "replaces_condition", "relocations"}):
+                or not isinstance(precreated, list) or (precreated and (not previous_key or relocations))
+                or set(condition) - {"id", "files", "empty_dirs", "replaces_condition", "relocations",
+                                     "precreated_directories"}):
             raise ValueError(f"Malformed recovered main condition: {case}")
         files = {}
         for name, reference in references.items():
@@ -83,10 +86,12 @@ def merge_recovered_main(root, cases, recipes):
             expected_directories = set(previous["empty_dirs"])
             if not relocations:
                 expected_directories.add("CSV")
+            expected_directories.update(precreated)
             if (previous["arguments"] != ["."] or previous["stdin_hex"] or previous.get("clock_control")
                     or not moved.keys() <= files.keys()
                     or any(files[name] != raw for name, raw in moved.items())
-                    or (not relocations and not moved.keys() < files.keys())
+                    or (precreated and (moved.keys() != files.keys() or not set(precreated).isdisjoint(files)))
+                    or (not (relocations or precreated) and not moved.keys() < files.keys())
                     or set(directories) != expected_directories):
                 raise ValueError(f"Recovered main condition changes prior input: {case}")
         key = identity({name: value for name, value in condition.items() if name != "id"})

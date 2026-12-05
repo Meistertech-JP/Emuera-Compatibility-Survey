@@ -123,6 +123,22 @@ class NativeComparisonTest(unittest.TestCase):
         self.assertEqual(normalize_analysis_path(text, self.root),
                          'ERB/MAIN.ERB読み込み中・・・\n警告Lv1:ERB/MAIN.ERB:4行目:警告\n' + f'表示={source}\n')
 
+    def test_savetext_restores_original_collision_without_changing_erb(self):
+        root = Path(__file__).resolve().parents[2]
+        cases, recipes = plan('main')
+        index = json.loads((root / 'evidence/mixed-text-array-original-historical/index.json').read_bytes())
+        ids = ['TEXTFILECOLLISION_SAVETEXTCMD', 'TEXTFILECOLLISION_SAVETEXTEXPR']
+        for case in ids:
+            with self.subTest(case=case):
+                condition, = cases[case]
+                recipe = recipes[condition]
+                source = index['cases'][case]
+                self.assertEqual(recipe['arguments'], ['.'])
+                self.assertEqual(recipe['stdin_hex'], '')
+                self.assertEqual(set(recipe['empty_dirs']), {'CSV', *source['precreated_directories']})
+                self.assertEqual({name: sha256(raw).hexdigest() for name, raw in recipe['files'].items()},
+                                 {name: ref['sha256'] for name, ref in source['inputs'].items()})
+
     def test_native_analysis_command_uses_only_the_bound_erb(self):
         args = ['--analysis', '{game}/ERB/MAIN.ERB', '--analysis-root', '{game}',
                 '--analysis-log', '{game}/Analysis.log', '--debug']
@@ -237,7 +253,15 @@ class NativeComparisonTest(unittest.TestCase):
                 sealed = (review / 'native-expectations' / f'{suite}.jsonl').read_bytes()
                 checksum = summary['playlists'][suite]['native_compatibility']['expectations_sha256']
                 self.assertEqual(sha256(sealed).hexdigest(), checksum)
-                previous = load(root, suite, conditions, content=sealed)
+                archived_conditions = conditions
+                if suite == 'main':
+                    recovered = root / 'harness/fixtures/main/recovered.jsonl'
+                    archived_conditions = conditions | {
+                        (row['id'], row['replaces_condition'])
+                        for row in map(json.loads, recovered.read_bytes().splitlines())
+                        if row.get('precreated_directories')
+                    }
+                previous = load(root, suite, archived_conditions, content=sealed)
                 current = load(root, suite, conditions)
                 for case, counts in expected.items():
                     keys = cases[case]

@@ -49,9 +49,23 @@ def load_native_playlist_replay(root, suite):
     results = {cid: dict(engine_sha256=report['engine_sha256'], native_sha256=report['native_sha256'],
                          platforms={}) for cid in sorted(case_ids)}
     for capture in (report, *report.get('followups', ())):
+        restored = capture.get('restored_conditions', {})
+        if restored and (suite != 'main' or capture is report):
+            raise ValueError(f'Unexpected {suite} Native recipe correction')
+        if restored:
+            source = repository_file(root, 'harness/fixtures/main/recovered.jsonl')
+            recovered = {}
+            for line in source.read_bytes().splitlines():
+                row = json.loads(line, object_pairs_hook=_unique_keys)
+                cid = row.pop('id')
+                if cid in restored and row.get('precreated_directories'):
+                    canonical = json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+                    recovered[cid] = [row['replaces_condition'], hashlib.sha256(canonical).hexdigest()]
+            if recovered != restored:
+                raise ValueError('Native recipe correction does not follow the recovered case inputs')
         for host, records in _native_playlist_records(root, report, capture):
             ids = {row['id'] for row in records}
-            if (capture is report and ids != case_ids) or not ids <= case_ids:
+            if (capture is report and ids != case_ids) or not ids <= case_ids or not restored.keys() <= ids:
                 raise ValueError(f'Incorrect {suite} Native replay case roster: {host}')
             for record in records:
                 target = results[record['id']]
@@ -66,9 +80,13 @@ def load_native_playlist_replay(root, suite):
                         check_counts=dict(Counter(check['outcome'] for check in obs['checks'])),
                         evidence=sorted({check['source']['path'] for check in obs['checks']}),
                     ))
-                if previous and [row['condition_key'] for row in previous['conditions']] != [
-                        row['condition_key'] for row in conditions]:
-                    raise ValueError(f'Follow-up changed the Native replay conditions for {record["id"]}: {host}')
+                old_keys = [row['condition_key'] for row in previous['conditions']] if previous else []
+                new_keys = [row['condition_key'] for row in conditions]
+                if previous and old_keys != new_keys:
+                    choice = restored.get(record['id'])
+                    if (previous['outcome'] != 'unverified' or len(old_keys) != 1 or len(new_keys) != 1
+                            or choice != [*old_keys, *new_keys]):
+                        raise ValueError(f'Follow-up changed the Native replay conditions for {record["id"]}: {host}')
                 target['receipt'] = capture['archive']['path']
                 target['platforms'][host] = dict(outcome=record['outcome'], conditions=conditions)
     for host in ('windows', 'linux'):
