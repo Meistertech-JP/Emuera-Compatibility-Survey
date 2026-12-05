@@ -2,7 +2,9 @@
 
 [日本語](README.ja.md)
 
-Candidate `f40bb2d9` matched Native Emuera at every checked point in all 114 syntax cases on Windows and Linux. The 29 cases that still differed in the preceding candidate also differed from Native in public PyEmuera 3.1.0. Compared with 3.1.0, 42 cases matched in both versions and 72 improved to a match. On the preceding candidate `94ed24b`, four supplemental `RAND` boundary cases also matched the pre-stop output, stop location and diagnostic reason on both operating systems. [Summary](latest-replay.json) · [Windows and Linux case receipts](syntax-replays-f40bb2d9.zip) · [RAND inputs and Native observations](rand-boundaries.zip) · [Windows and Linux comparison](rand-boundaries-results.json)
+Candidate `5422d81f` matched the Native observations for all 114 syntax cases on both Windows and Linux. [Current results](latest-replay.json) · [Per-case receipts for both operating systems](syntax-replays-5422d81f.zip)
+
+Candidate `f40bb2d9` matched Native Emuera at every checked point in all 114 syntax cases on Windows and Linux. The 29 cases that still differed in the preceding candidate also differed from Native in public PyEmuera 3.1.0. Compared with 3.1.0, 42 cases matched in both versions and 72 improved to a match. On the preceding candidate `94ed24b`, four supplemental `RAND` boundary cases also matched the pre-stop output, stop location and diagnostic reason on both operating systems. [Summary](latest-replay-f40bb2d9.json) · [Windows and Linux case receipts](syntax-replays-f40bb2d9.zip) · [RAND inputs and Native observations](rand-boundaries.zip) · [Windows and Linux comparison](rand-boundaries-results.json)
 
 Candidate 0cf51aa matched Native FORM triple symbols and signs after a radix prefix. Both Windows and Linux matched 85 cases and differed in 29. With the same Native expectations applied to the saved public 3.1.0 output, 43 improved to a match, 42 matched in both versions, and 29 differed in both versions. [Windows and Linux case receipts for that candidate](syntax-replays-0cf51aa.zip)
 

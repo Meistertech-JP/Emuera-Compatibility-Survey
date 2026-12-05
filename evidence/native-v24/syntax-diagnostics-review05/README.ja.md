@@ -2,7 +2,9 @@
 
 [English](README.md)
 
-候補 `f40bb2d9` は、WindowsとLinuxの両方で、構文114件の照合対象すべてが本家と一致しました。直前候補に残っていた29件は公開版3.1.0でも本家との差がありました。公開版3.1.0との比較では42件が両版で一致し、72件が一致へ改善しました。直前候補 `94ed24b` では、別枠の `RAND` の境界4件も、停止前の出力・停止位置・診断理由が両OSで一致しました。[集計](latest-replay.json) · [ケース別の両OS原票](syntax-replays-f40bb2d9.zip) · [RANDの入力と本家観測](rand-boundaries.zip) · [両OSの照合票](rand-boundaries-results.json)
+候補 `5422d81f` でも、Windows・Linuxの両方で114件の照合対象がすべて本家と一致しました。[現行候補の集計](latest-replay.json) · [両OSのケース別原票](syntax-replays-5422d81f.zip)
+
+候補 `f40bb2d9` は、WindowsとLinuxの両方で、構文114件の照合対象すべてが本家と一致しました。直前候補に残っていた29件は公開版3.1.0でも本家との差がありました。公開版3.1.0との比較では42件が両版で一致し、72件が一致へ改善しました。直前候補 `94ed24b` では、別枠の `RAND` の境界4件も、停止前の出力・停止位置・診断理由が両OSで一致しました。[集計](latest-replay-f40bb2d9.json) · [ケース別の両OS原票](syntax-replays-f40bb2d9.zip) · [RANDの入力と本家観測](rand-boundaries.zip) · [両OSの照合票](rand-boundaries-results.json)
 
 候補0cf51aaでは、FORMの三連記号と基数接頭辞直後の符号を本家に合わせました。Windows・Linuxとも本家と一致85件、差異29件でした。公開版3.1.0の保存出力と同じ本家基準で比較すると、一致へ改善43件、両版で一致42件、両版で差異29件です。[当時のケース別の両OS原票](syntax-replays-0cf51aa.zip)
 

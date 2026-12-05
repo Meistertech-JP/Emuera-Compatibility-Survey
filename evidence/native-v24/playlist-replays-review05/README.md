@@ -6,7 +6,7 @@ Windows and Linux ran the same PyEmuera 3.2.0 artifact against saved Emuera 1.82
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 830 | 0 | 2,068 |
+| Main scenarios | 2,898 | 870 | 0 | 2,028 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
@@ -14,10 +14,14 @@ The initial full run matched 676 cases. The 89 PRINTKD cases compare the entire 
 
 Both operating systems replayed 154 cases with newly bound Native evidence using the same engine artifact and the condition keys from the full run. The follow-up includes 64 FIND, 36 MATCHARRAY, 24 MONEY and 30 CSVTEMPLATEINVOKE cases. [Follow-up receipts for both operating systems](main-followup-f40bb2d9-154.zip)
 
-The 2,068 unverified cases still require observations bound to their execution conditions. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
+Candidate `5422d81f` adds 24 compound-assignment cases. The replay compares the entire `OUTPUTLOG` for 20 normal cases and the output before the stop, stop location and diagnostic for four zero-divisor cases. [Compound-assignment evidence](../../compound-248-original-historical/index.json) · [Zero-divisor evidence](../../compound-248-zero-original-historical/index.json)
 
-- [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-f40bb2d9.zip)
-- [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-f40bb2d9.zip)
+A targeted follow-up also matched state markers for 16 UCUNIT cases on both systems. The cases use the same ERB and configuration as the saved Native runs. [Native evidence](../../ucunit-gate-charatu-original-historical/index.json) · [Follow-up receipts for both systems](main-ucunit-replays-5422d81f.zip)
+
+The 2,028 unverified cases still require Native observations bound to their execution conditions. The main playlist returns exit status 1 on both operating systems because it contains unverified cases. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
+
+- [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-5422d81f.zip)
+- [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-5422d81f.zip)
 - [Syntax evidence](../syntax-diagnostics-review05/README.md)
 
 ```console

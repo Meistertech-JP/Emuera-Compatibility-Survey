@@ -6,9 +6,9 @@ Emueraは、ERBとCSVで書かれたバリアントを実行します。この�
 
 初回の台帳には、型付き対象694件、主シナリオ2,898件、検証要件3,359件、別枠の構文114ケース、補助16項目があります。その後の記録は、当初のシナリオ判定を残したまま、版ごとの実行、保存観測、比較を追加しています。1回の実行が複数ケースの記録になることがあるため、行数はプロセスの起動回数ではありません。
 
-1.2.0は公開前候補です。候補 `170cd638…` には、製品正式回帰4,175件を登録しています。製品回帰では、同じ版番号でも実行ファイルのSHA-256ごとに対象IDと使用したソースを確認できます。[変更履歴](CHANGELOG.ja.md)・[ビルド別の正式ID索引](cases/regression-inventories/index.json)
+1.2.0は公開前候補です。製品正式回帰の対象IDと復元に使うソースは、実行ファイルのSHA-256ごとに登録しています。3.2.0 review-05の固定実行物では、4,215件の正式回帰をWindowsとLinuxで実行しました。[変更履歴](CHANGELOG.ja.md)・[ビルド別の正式ID索引](cases/regression-inventories/index.json)・[正式回帰の結果](evidence/version-comparison-3.2.0/review05-5422d81f-formal/summary.json)
 
-3.2.0 review-05の両OSでの本家比較、製品正式回帰、固定222件の追補を確認できます。[両OSの実行結果](evidence/version-comparison-3.2.0/review-05-03f8e194/README.ja.md)
+3.2.0 review-05の本家基準の再生結果には、Windows・Linuxで実行した主シナリオ、構文、補助試験を収録しています。固定222件の追補は、個別に採取した停止前の作用やGUIの観測も含みます。[本家基準の再生結果](evidence/native-v24/playlist-replays-review05/README.ja.md)・[固定222件のケース別記録](evidence/version-comparison-3.2.0/review-05-03f8e194/m3-case-review.jsonl)
 
 互換性の判定基準はEmuera 1.824+v24の保存観測です。GUIでは本家でも観測できる入力や描画を検証します。同じ操作で測った描画性能は、実行環境と測定条件を添えて記録できます。翻訳設定ファイルの読み込みやJSONLの通信仕様など、PyEmuera固有の機能は独立した製品正式回帰で扱います。
 
