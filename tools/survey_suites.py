@@ -9,7 +9,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from legacy_evidence import resolve_pointer
 
 SUITES = ('syntax', 'supplemental-items', 'supplemental-modes')
-SUPPLEMENTAL_REPLAY = 'evidence/native-v24/supplemental-logical-reader-review05'
+SUPPLEMENTAL_REPLAY = 'evidence/native-v24/supplemental-diagnostics-review05'
 
 
 def _unique_keys(pairs):

@@ -7,8 +7,10 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'playlists'))
-from native_replay import execute, merge_recovered_main, native_command, normalize_analysis_path, plan, read_adapter
-from native_expectations import NATIVE_SHA256, change_from_native, compare, load, pyemuera_diagnostics
+from native_replay import (adapter_diagnostics, execute, merge_recovered_main, native_command,
+                           normalize_analysis_path, plan, read_adapter)
+from native_expectations import (NATIVE_ERH_INVALID_HEADER, NATIVE_MACRO_READ_FAULT, NATIVE_SHA256,
+                                 change_from_native, compare, load, pyemuera_diagnostics)
 
 
 class NativeComparisonTest(unittest.TestCase):
@@ -159,6 +161,33 @@ class NativeComparisonTest(unittest.TestCase):
         self.assertEqual(result['checks'][0]['outcome'], 'matched')
         self.assertEqual(result['outcome'], 'unverified')
 
+    def test_stop_type_is_preserved_for_native_unexpected_and_header_failures(self):
+        evidence = self.root / 'evidence/native.log'
+        check = self.row['checks'][0]
+        check.pop('prefix')
+        cases = (
+            ('unexpected_stop', 'unexpected_runtime', 'MAIN.ERB', NATIVE_MACRO_READ_FAULT,
+             'MAIN.ERBの2行目で予期しないエラーが発生しました:Emuera1824+v24\n' + NATIVE_MACRO_READ_FAULT),
+            ('erh_header_line_rejection', 'header_load', 'HEADER.ERH', NATIVE_ERH_INVALID_HEADER,
+             f'警告Lv2:HEADER.ERH:2行目:{NATIVE_ERH_INVALID_HEADER}\nERHの読み込み中にエラーが発生したため処理を終了しました'),
+        )
+        for channel, kind, name, message, log in cases:
+            with self.subTest(kind=kind):
+                raw = (log + '\n').encode('utf-16')
+                evidence.write_bytes(raw)
+                check.update(kind=channel, channel=channel)
+                check['expected']['sha256'] = sha256(raw).hexdigest()
+                contract = self.contract()
+                self.assertEqual(compare(contract, pyemuera_diagnostics(log, 1))['outcome'], 'matched_scoped')
+                self.assertEqual(compare(contract, pyemuera_diagnostics(log, 0))['outcome'], 'unverified')
+                self.assertEqual(compare(contract, pyemuera_diagnostics(log.split('\n')[0], 1))['outcome'], 'unverified')
+                stop = {'file': name, 'line': 2, 'message': message, 'kind': kind}
+                actual = adapter_diagnostics(json.dumps({'stop': stop}).encode())
+                self.assertEqual(compare(contract, actual)['outcome'], 'matched_scoped')
+                stop['line'] = 3
+                actual = adapter_diagnostics(json.dumps({'stop': stop}).encode())
+                self.assertEqual(compare(contract, actual)['outcome'], 'different')
+
     def test_current_contracts_bind_the_six_conditions_without_changing_sealed_evidence(self):
         root = Path(__file__).resolve().parents[2]
         review = root / 'evidence/version-comparison-3.2.0/review-05-current'
@@ -210,7 +239,7 @@ class NativeComparisonTest(unittest.TestCase):
             "b'{\"stop\":{\"file\":\"File.ERB\",\"line\":7,\"message\":\"test\"}}')\n"
             "raise SystemExit(1)\n", encoding='utf-8')
         config = self.root / 'adapter.json'
-        adapter = {'argv': [sys.executable, '{engine}'], 'stdout_encoding': 'utf-8',
+        adapter = {'argv': [sys.executable, '-I', '-B', '{engine}'], 'stdout_encoding': 'utf-8',
                    'diagnostics': 'survey-json', 'diagnostic_file': 'diag.json'}
         config.write_bytes(json.dumps(adapter).encode())
         recipe = {'empty_dirs': [], 'files': {}, 'arguments': [], 'stdin_hex': ''}

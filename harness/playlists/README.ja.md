@@ -47,7 +47,7 @@ CONVERTの `OUTPUTLOG` 停止とUnicodeの `STRLENU` 停止は、元の観測用
 
 補助24モードは、本家の保存ログ全行を比較します。解析の読み込み行と警告行では、検証コピーの絶対パスをfixture相対パスに揃えます。行順序・空白を保持し、CRLFからLFへ変換する際も追加のCRを保持します。分析ログを提供する別実装のアダプターには、ゲームルートからの相対パス `analysis_log` と `analysis_log_encoding` を指定できます。[原票の対応と再観測](../../evidence/native-v24/supplemental-analysis-review05/README.ja.md)
 
-置換と行連結の補助27モードでは、ERBが出力した値・マーカーと、不正な行連結の拒否理由を比較します。両OSで再生した全83モードの判定はケース別原票にあります。[行連結・置換修正後の再生記録](../../evidence/native-v24/supplemental-logical-reader-review05/README.ja.md)
+置換・行連結の出力、前処理・ラベルの警告、読み込み拒否、マクロの実行結果は、ケースごとに本家の保存観測と比較します。[両OSで再生した補助83モードのケース別記録](../../evidence/native-v24/supplemental-diagnostics-review05/README.ja.md)
 
 構文の `#FUNCTION`・`#FUNCTIONS` のERH条件では、Nativeの警告にヘッダー読み込み中止行が続く場合、警告のファイル名と行番号をPyEmueraのERH指令拒否と照合します。診断文の一致、停止後の未出力状態、本家プロセスの自然終了はこの比較の観測範囲外です。
 
@@ -58,6 +58,8 @@ CONVERTの `OUTPUTLOG` 停止とUnicodeの `STRLENU` 停止は、元の観測用
 ```
 
 保存ログも公開するアダプターでは、ゲームルートからの相対パス `outputlog` と `outputlog_encoding` を指定できます。診断を比較する場合は `"diagnostics": "survey-json"` と、ゲームルートからの相対パス `"diagnostic_file"` を指定します。UTF-8のファイルに `{"stop":{"file":"MAIN.ERB","line":7,"message":"…"}}` の形式で、観測したERBまたはERHのファイル名、1始まりの行番号、診断文を記録します。診断文の空白はそのまま保持します。診断停止がなかったことを観測した場合は `{"stop":null}` を記録します。ファイルが出力されなければ診断は未確認です。実行結果に診断原票とそのSHA-256を記録します。同梱のPyEmuera用アダプターは標準エラーから診断を読み取ります。
+
+本家の警告に対応するヘッダー読み込みの拒否では `"kind":"header_load"`、VARSIZEで観測した予期しない停止では `"kind":"unexpected_runtime"` を指定できます。どちらも観測した位置と診断文を記録します。通常の実行時エラーでは `kind` を省略します。
 
 ## 入力と保存済み結果
 

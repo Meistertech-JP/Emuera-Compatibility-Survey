@@ -13,8 +13,9 @@ from tempfile import TemporaryDirectory
 import time
 
 from main import MAX_STREAM, encode, load_package, path_parts, stage as stage_main
-from native_expectations import (ENCODINGS, NATIVE_SHA256, change_from_native, compare,
-                                 evidence_path, identity, load, pyemuera_diagnostics)
+from native_expectations import (ENCODINGS, NATIVE_ERH_INVALID_HEADER, NATIVE_ERH_UNSUPPORTED,
+                                 NATIVE_MACRO_READ_FAULT, NATIVE_SHA256, change_from_native,
+                                 compare, evidence_path, identity, load, pyemuera_diagnostics)
 
 ROOT = Path(__file__).resolve().parents[2]
 SUITES = {"main": "cases", "syntax": "syntax", "supplemental": "supplemental-modes"}
@@ -197,7 +198,7 @@ def adapter_diagnostics(data):
     if not isinstance(record, dict) or set(record) != {"stop"} or not isinstance(record["stop"], dict):
         raise ValueError("Invalid survey-json diagnostic record")
     stop = record["stop"]
-    if set(stop) != {"file", "line", "message"}:
+    if set(stop) - {"kind"} != {"file", "line", "message"}:
         raise ValueError("Invalid survey-json stop fields")
     name, line, message = stop["file"], stop["line"], stop["message"]
     if (not isinstance(name, str) or Path(name).suffix.casefold() not in {".erb", ".erh"}
@@ -205,7 +206,18 @@ def adapter_diagnostics(data):
             or type(line) is not int or line < 1
             or not isinstance(message, str) or not message or any(char in message for char in "\r\n")):
         raise ValueError("Invalid survey-json stop value")
-    return {"diagnostic": [name.casefold(), line], "diagnostic_message": message}
+    location = [name.casefold(), line]
+    kind = stop.get("kind", "runtime")
+    if kind == "runtime":
+        return {"diagnostic": location, "diagnostic_message": message}
+    if kind == "unexpected_runtime" and name.lower().endswith(".erb") and message == NATIVE_MACRO_READ_FAULT:
+        return {"unexpected_stop": location}
+    if kind == "header_load" and name.lower().endswith(".erh"):
+        if message == NATIVE_ERH_INVALID_HEADER:
+            return {"erh_header_line_rejection": location}
+        if message == NATIVE_ERH_UNSUPPORTED:
+            return {"erh_load_rejection": location}
+    raise ValueError("Unrecognized survey-json stop kind or message")
 
 
 def read_game_output(game, relative):

@@ -8,14 +8,19 @@ from zipfile import ZipFile
 NATIVE_SHA256 = "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964"
 ENCODINGS = {"utf-8", "utf-8-sig", "utf-16", "utf-16-le", "cp932", "ascii"}
 NATIVE_STOP = re.compile(r"^([^/\\]+?\.ER[HB])の(\d+)行目でエラーが発生しました:Emuera1824\+v24$", re.I)
+NATIVE_UNEXPECTED_STOP = re.compile(r"^([^/\\]+?\.ERB)の([1-9]\d*)行目で予期しないエラーが発生しました:Emuera1824\+v24$", re.I)
+NATIVE_MACRO_READ_FAULT = "System.NullReferenceException:オブジェクト参照がオブジェクト インスタンスに設定されていません。"
 NATIVE_REASON = "エラー内容："
 NATIVE_READER_REASON = "MinorShift.Emuera.Sub.CodeEE:"
-NATIVE_ERH_WARNING = re.compile(r"^警告Lv2:([^/\\]+?\.ERH):([1-9]\d*)行目:この機能は現バージョンでは使えません$", re.I)
+NATIVE_ERH_UNSUPPORTED = "この機能は現バージョンでは使えません"
+NATIVE_ERH_INVALID_HEADER = "ヘッダーの中に#で始まらない行があります"
+NATIVE_ERH_WARNING = re.compile(r"^警告Lv2:([^/\\]+?\.ERH):([1-9]\d*)行目:(.+)$", re.I)
 NATIVE_ERH_ABORT = "ERHの読み込み中にエラーが発生したため処理を終了しました"
 PYEMUERA_STOP = re.compile(r"^([^\r\n]+?):(\d+): (E_[A-Z_]+): (.+)$")
 DIAGNOSTIC_CHANNELS = {
     "stop_location": "diagnostic", "stop_reason": "diagnostic_message",
     "erh_load_rejection": "erh_load_rejection",
+    "erh_header_line_rejection": "erh_header_line_rejection", "unexpected_stop": "unexpected_stop",
 }
 
 
@@ -119,12 +124,18 @@ def load(root, suite, conditions, *, content=None):
                 if reason == line or not reason:
                     raise ValueError(f"Unrecognized Native stop reason for {row['id']}")
                 checks.append(dict(check, value=reason))
-            elif kind == "erh_load_rejection":
-                warning = NATIVE_ERH_WARNING.fullmatch(line)
+            elif kind in ("erh_load_rejection", "erh_header_line_rejection", "unexpected_stop"):
+                pattern, message, confirmation = {
+                    "erh_load_rejection": (NATIVE_ERH_WARNING, NATIVE_ERH_UNSUPPORTED, NATIVE_ERH_ABORT),
+                    "erh_header_line_rejection": (NATIVE_ERH_WARNING, NATIVE_ERH_INVALID_HEADER, NATIVE_ERH_ABORT),
+                    "unexpected_stop": (NATIVE_UNEXPECTED_STOP, None, NATIVE_MACRO_READ_FAULT),
+                }[kind]
+                stop = pattern.fullmatch(line)
                 following = dict(check["expected"], line=check["expected"]["line"] + 1)
-                if not warning or expected_line(root, following, cache) != NATIVE_ERH_ABORT:
-                    raise ValueError(f"Unrecognized Native ERH loader rejection for {row['id']}")
-                checks.append(dict(check, value=[warning[1].casefold(), int(warning[2])]))
+                if not stop or (message is not None and stop[3] != message) or expected_line(root, following, cache) != confirmation:
+                    msg = "ERH loader rejection" if kind.startswith("erh_") else "unexpected stop"
+                    raise ValueError(f"Unrecognized Native {msg} for {row['id']}")
+                checks.append(dict(check, value=[stop[1].casefold(), int(stop[2])]))
             else:
                 checks.append(dict(check, line=line))
         contracts[key] = dict(row, checks=checks)
@@ -193,8 +204,15 @@ def change_from_native(current, previous):
 def pyemuera_diagnostics(stderr, exit_code):
     if stderr is None:
         return {}
-    stops = [match for line in lines(stderr) if (match := PYEMUERA_STOP.fullmatch(line))]
+    physical = lines(stderr)
+    stops = [match for line in physical if (match := PYEMUERA_STOP.fullmatch(line))]
     if len(stops) != 1:
+        if not stops and exit_code == 1 and len(physical) >= 2:
+            if physical[1] == NATIVE_MACRO_READ_FAULT and (stop := NATIVE_UNEXPECTED_STOP.fullmatch(physical[0])):
+                return {"unexpected_stop": [stop[1].casefold(), int(stop[2])]}
+            if (physical[1] == NATIVE_ERH_ABORT and (stop := NATIVE_ERH_WARNING.fullmatch(physical[0]))
+                    and stop[3] == NATIVE_ERH_INVALID_HEADER):
+                return {"erh_header_line_rejection": [stop[1].casefold(), int(stop[2])]}
         return {"diagnostic": [], "diagnostic_message": ""} if not stops and exit_code == 0 else {}
     stop = stops[0]
     name = PurePosixPath(stop[1].replace("\\", "/")).name.casefold()

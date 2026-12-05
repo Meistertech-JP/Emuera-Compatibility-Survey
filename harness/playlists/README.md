@@ -41,7 +41,7 @@ Native observation uses an existing lock directory shared with other Native or t
 
 For the 24 supplemental modes with complete Native transcripts, the comparator checks every line. It makes the fixture root relative in analysis progress and warning lines, converts CRLF to LF, and preserves any additional CR, whitespace, and line order. An independent adapter can expose the analysis log with the game-relative `analysis_log` and its `analysis_log_encoding`. [Receipts and Native re-observation](../../evidence/native-v24/supplemental-analysis-review05/README.md)
 
-The 27 supplemental substitution and continuation modes compare values and markers printed by ERB and the reason for rejecting invalid continuation. See the [case-level receipts for all 83 modes on Windows and Linux](../../evidence/native-v24/supplemental-logical-reader-review05/README.md).
+The supplemental modes compare substitution and continuation output, preprocessor and label warnings, load rejection, and macro behavior against the preserved Native observations. See the [case-level receipts for all 83 modes on Windows and Linux](../../evidence/native-v24/supplemental-diagnostics-review05/README.md).
 
 The [main](../../cases/native-expectations/main.jsonl), [grammar](../../cases/native-expectations/syntax.jsonl) and [supplemental](../../cases/native-expectations/supplemental.jsonl) expectations identify the original evidence path, SHA-256, encoding and line number. Decoding uses the specified encoding and maps CRLF line endings to LF. Spaces, values and the order of checked lines are preserved. A stop-location comparison covers the filename and line number. A stop-reason comparison uses the exact message after the Native error label and the message from a single diagnostic reported by the adapter. The result remains unverified if the adapter cannot identify a comparable diagnostic. Side effects before the stop have their own observation points.
 
@@ -54,6 +54,8 @@ For another engine, use `--adapter` with a JSON definition. In the example, `{en
 ```
 
 To expose a saved log, specify a game-relative `outputlog` and `outputlog_encoding`. For a diagnostic, an adapter can set `"diagnostics": "survey-json"` and a game-relative `"diagnostic_file"`. The UTF-8 file contains `{"stop":{"file":"MAIN.ERB","line":7,"message":"…"}}` with the observed ERB or ERH basename, a one-based line number and the message. Preserve any meaningful message whitespace. Use `{"stop":null}` when absence of a stop has been observed. If no file is provided by the runner, the diagnostic remains unverified. The result directory preserves the diagnostic record and its SHA-256. The bundled PyEmuera adapter interprets its stderr format.
+
+An adapter may include `"kind":"header_load"` for a header-load rejection matching the observed Native warning or `"kind":"unexpected_runtime"` for the observed VARSIZE exception. Supply the observed message and location in both cases. Leave `kind` absent for a regular runtime stop.
 
 The CONVERT `OUTPUTLOG` stop and Unicode `STRLENU` stop have separate condition keys for the original and corrected observers. The originals cover output and diagnosis up to the stop. The corrected observers cover the radix-1 rejection and the four Unicode slices through the completion marker, respectively.
 
