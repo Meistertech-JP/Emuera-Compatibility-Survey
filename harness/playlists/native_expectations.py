@@ -12,6 +12,7 @@ NATIVE_UNEXPECTED_STOP = re.compile(r"^([^/\\]+?\.ERB)の([1-9]\d*)行目で予�
 NATIVE_MACRO_READ_FAULT = "System.NullReferenceException:オブジェクト参照がオブジェクト インスタンスに設定されていません。"
 NATIVE_REASON = "エラー内容："
 NATIVE_READER_REASON = "MinorShift.Emuera.Sub.CodeEE:"
+NATIVE_ARGUMENT_EXCEPTION = "System.ArgumentException:"
 NATIVE_ERH_UNSUPPORTED = "この機能は現バージョンでは使えません"
 NATIVE_ERH_INVALID_HEADER = "ヘッダーの中に#で始まらない行があります"
 NATIVE_ERH_WARNING = re.compile(r"^警告Lv2:([^/\\]+?\.ERH):([1-9]\d*)行目:(.+)$", re.I)
@@ -125,15 +126,15 @@ def load(root, suite, conditions, *, content=None):
             if prefix is not None and (not prefix or not line.startswith(prefix)):
                 raise ValueError(f"Native line conflicts with its prefix for {row['id']}")
             if kind == "stop_location":
-                location = NATIVE_STOP.fullmatch(line)
+                location = NATIVE_STOP.fullmatch(line) or NATIVE_UNEXPECTED_STOP.fullmatch(line)
                 if not location:
                     raise ValueError(f"Unrecognized Native stop location for {row['id']}")
                 checks.append(dict(check, value=[location[1].casefold(), int(location[2])]))
             elif kind == "stop_reason":
-                # Native's logical-line reader writes the CodeEE type before its message.
-                wrapper = NATIVE_REASON if line.startswith(NATIVE_REASON) else NATIVE_READER_REASON
-                reason = line.removeprefix(wrapper)
-                if reason == line or not reason:
+                wrappers = (NATIVE_REASON, NATIVE_READER_REASON, NATIVE_ARGUMENT_EXCEPTION)
+                reason = next((line.removeprefix(wrapper) for wrapper in wrappers
+                               if line.startswith(wrapper)), "")
+                if not reason:
                     raise ValueError(f"Unrecognized Native stop reason for {row['id']}")
                 checks.append(dict(check, value=reason))
             elif kind in ("erh_load_rejection", "erh_header_line_rejection", "unexpected_stop"):

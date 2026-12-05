@@ -117,6 +117,11 @@ class NativeComparisonTest(unittest.TestCase):
         self.assertIsNone(native_command(dict(recipe, files={})))
         self.assertIsNone(native_command(dict(recipe, arguments=[*args, '--other'])))
 
+    def test_native_debug_runtime_accepts_both_game_root_spellings(self):
+        for root in ('.', '{game}'):
+            self.assertEqual(native_command({'arguments': [root, '--debug']}),
+                             (('-DEBUG',), 'emuera.log'))
+
     def test_native_stop_reason_is_compared_without_engine_prefix(self):
         evidence = self.root / 'evidence/native.log'
         raw = 'エラー内容：理由はこのまま  \r\n'.encode('utf-16')
@@ -225,12 +230,13 @@ class NativeComparisonTest(unittest.TestCase):
                     self.assertFalse(any(row['checks'] for (cid, _), row in previous.items() if cid == case))
                     bound = [current[case, key] for key in keys]
                     self.assertEqual([len(row['checks']) for row in bound], counts)
-                    self.assertTrue(all(row['missing'] for row in bound))
                     if suite == 'main':
+                        self.assertTrue(all(row['missing'] for row in bound))
                         original, followup = bound
                         self.assertTrue(all('/original-stops/' in check['expected']['path'] for check in original['checks']))
                         self.assertTrue(all('/verified-followups/' in check['expected']['path'] for check in followup['checks']))
                     else:
+                        self.assertFalse(bound[0]['missing'])
                         check = bound[0]['checks'][0]
                         self.assertEqual(check['kind'], 'erh_load_rejection')
                         self.assertEqual(check['value'], ['context.erh', 1])
