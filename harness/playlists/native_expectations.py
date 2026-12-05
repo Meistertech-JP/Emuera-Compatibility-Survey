@@ -105,6 +105,18 @@ def load(root, suite, conditions, *, content=None):
                     raise ValueError("A Native transcript must bind the entire evidence member")
                 checks.append(dict(check, value=expected_lines(root, check["expected"], cache)))
                 continue
+            if kind == "wrapped_output_line" and channel == "stdout":
+                source = check["expected"]
+                first = expected_line(root, source, cache)
+                continuation = dict(source, line=source.get("continuation_line"))
+                if ("prefix" in check or continuation["line"] != source["line"] + 1
+                        or not first):
+                    raise ValueError("A wrapped Native output line must bind two adjacent display rows")
+                second = expected_line(root, continuation, cache)
+                if not second:
+                    raise ValueError("A wrapped Native output line must bind two non-empty display rows")
+                checks.append(dict(check, line=first + second))
+                continue
             if not ((kind in DIAGNOSTIC_CHANNELS and channel == DIAGNOSTIC_CHANNELS[kind]) or
                     (kind in ("line", "rendered_line") and channel in ("stdout", "outputlog"))):
                 raise ValueError(f"Unsupported Native comparison rule: {kind}")

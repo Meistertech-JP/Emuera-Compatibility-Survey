@@ -80,6 +80,21 @@ class NativeComparisonTest(unittest.TestCase):
         self.assertEqual(result['checks'][0]['outcome'], 'text_difference_unclassified')
         self.assertEqual(result['outcome'], 'unverified')
 
+    def test_wrapped_output_requires_an_explicit_adjacent_row_and_preserves_spacing(self):
+        raw = 'BEFORE  \r\n 7 \r\nUNRELATED\r\n'.encode('utf-16')
+        (self.root / 'evidence/native.log').write_bytes(raw)
+        check = self.row['checks'][0]
+        check['kind'] = 'wrapped_output_line'
+        check.pop('prefix')
+        check['expected'].update(sha256=sha256(raw).hexdigest(), continuation_line=2)
+        contract = self.contract()
+        self.assertEqual(compare(contract, {'stdout': 'BEFORE   7 \n'})['outcome'], 'matched_scoped')
+        self.assertEqual(compare(contract, {'stdout': 'BEFORE 7 \n'})['outcome'], 'different')
+        self.assertEqual(compare(contract, {'stdout': 'BEFORE  \n 7 \n'})['outcome'], 'different')
+        check['expected']['continuation_line'] = 3
+        with self.assertRaisesRegex(ValueError, 'bind two adjacent display rows'):
+            self.contract()
+
     def test_analysis_transcript_rejects_extra_warning_and_preserves_source_text(self):
         check = self.row['checks'][0]
         check.update(kind='transcript', channel='analysis_log')

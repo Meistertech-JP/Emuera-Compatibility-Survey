@@ -4,7 +4,9 @@
 
 This replay checks the stop location and diagnostic text against the saved Emuera 1.824+v24 transcript for the same input in 199 main scenarios. The evidence references pin the file SHA-256 and line number. The comparison removes Native's log prefix, `エラー内容：`, and compares the remaining text verbatim, including spaces.
 
-On Windows, diagnostic text differed in 23 cases with the earlier zipapp `e994fe63…`. The revised zipapp `6c10574b…` matched the Native stop location and diagnostic text in all 199 cases on both Windows and Linux. In 177 cases, the selected output lines matched as well. For the other 22 cases, load warnings or output lines still require verification. Both systems returned the same comparison results.
+On Windows, diagnostic text differed in 23 cases with the earlier zipapp `e994fe63…`. The revised zipapp `6c10574b…` matched the Native stop location and diagnostic text in all 199 cases on both Windows and Linux. The first comparison also matched the selected output in 177 cases.
+
+For 13 of the remaining cases, the ERB fixture establishes that each selected `PRINTFORML` produces one logical line. The comparator joins only the two specified Native display rows and preserves every space. All 30 affected output lines match on both systems, bringing the count to 190. The other nine cases still require load-warning verification. [Wrap comparison results](confirmed-wraps.jsonl)
 
 [Windows case results](windows-cases.jsonl) · [Linux case results](linux-cases.jsonl) · [Environment, SHA-256 and counts](summary.json)
 
