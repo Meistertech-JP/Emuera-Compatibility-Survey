@@ -2,6 +2,8 @@
 
 [日本語](README.ja.md)
 
+Native `GGETCOLOR` and Windows GDI+ agreed at all 1,152 pixels across three background and font controls. Transparent Arial changed 223 pixels from the saved fixture, and opaque Arial matched all 384. GDI mapped the unavailable face to Times New Roman on this host. Explicitly requesting Times New Roman in Native matched all 384 pixels of the unavailable-face run. Portable text playback remains unimplemented. [Inputs and Native readbacks](wmf-text-background-native.zip) · [Windows font selection](wmf-text-font-mapper.json)
+
 In a Native follow-up, only the font face name changed. All four WMFs loaded. Of 384 pixels, 89 changed with Tahoma, 104 with Consolas, and 137 with an unavailable face name compared with Arial. Face selection and glyph rasterization remain part of portable playback acceptance. [Counts and hashes](wmf-text-font-selection.json) · [Inputs and Native pixel log](wmf-text-font-selection.zip)
 
 Emuera 1.824+v24 and the PyEmuera 3.2.0 candidate loaded nine WMFs containing lines, rectangles and polygons. The fixtures cover half scaling on either or both axes, a shifted origin, strokes at the canvas boundary, and a line starting at the default position.

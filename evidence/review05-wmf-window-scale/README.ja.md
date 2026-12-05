@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+背景モードの対照では、本家の `GGETCOLOR` とWindows GDI+が3条件の全1,152画素で一致しました。Arialの透明背景は元の結果から223画素変わり、不透明背景は全384画素が元と一致しました。このホストでは、存在しない書体名を指定するとGDIがTimes New Romanを選びました。本家でTimes New Romanを明示した場合も、存在しない書体名の結果と全384画素が一致しました。ポータブルでの文字描画は未実装です。[比較条件・本家原票](wmf-text-background-native.zip) · [Windowsの書体選択](wmf-text-font-mapper.json)
+
 Emuera 1.824+v24とPyEmuera 3.2.0候補で、線、矩形、多角形を描くWMF 9件を比較しました。横のみ、縦のみ、両方向の1/2縮尺、原点移動、描画範囲の端、最初の始点を指定しない線を含みます。
 
 本家、WindowsのCPythonとPyPy、Alpine LinuxのCPythonとPyPyで、読み込みの戻り値1、11×10の寸法、`GGETCOLOR` の全990画素が一致しました。5実行の保存ログは同一バイトです。WindowsはGDI+、Linuxは標準ライブラリのポータブル経路です。
