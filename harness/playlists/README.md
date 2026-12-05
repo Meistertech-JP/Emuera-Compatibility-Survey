@@ -4,6 +4,8 @@ In Native compatibility mode, `summary.json` identifies the Native expectations,
 
 [日本語](README.ja.md) · [Survey home](../../README.md)
 
+[Stop diagnostics in 199 main scenarios](../../evidence/native-v24/main-stop-diagnostics-review05/README.md) records the Windows and Linux checks of diagnostic location and text, and shows where the selected output also matched.
+
 Run these commands from the survey root. Supply a PyEmuera zipapp and a new directory for each result. The examples put the engines and results beside the survey checkout.
 
 | Playlist | Scope |
