@@ -8,7 +8,7 @@ The initial ledger contains 694 typed targets, 2,898 main scenarios, 3,359 requi
 
 Survey 1.2.0 is a pre-release candidate. The `170cd638…` candidate is registered with 4,175 formal product regression tests. For product regression tests, use the zipapp SHA-256 to look up the formal test IDs and the matching product source, including builds that share a version number. [Changelog](CHANGELOG.md) · [Regression inventory](cases/regression-inventories/index.json)
 
-The previous frozen build (`2747acdd…`) ran 4,098 formal regression IDs (PASS / SKIP / FAIL / ERROR: 4085 / 8 / 2 / 3). [Candidate results and hashes](evidence/version-comparison-3.2.0/final-candidate/README.md)
+The 3.2.0 review-05 records cover Native comparisons, formal product regression, and the 222 fixed follow-ups. [Windows and Linux results](evidence/version-comparison-3.2.0/review-05-03f8e194/README.md)
 
 Compatibility verdicts use saved Emuera 1.824+v24 observations. GUI comparisons cover input and rendering behavior observable in Emuera. Rendering performance measurements can use the same operations in both engines, with the environment and measurement conditions recorded. PyEmuera-specific features, such as loading translation settings and the JSONL protocol, belong to the separate product regression playlist.
 

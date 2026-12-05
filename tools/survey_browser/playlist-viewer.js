@@ -300,6 +300,25 @@ function plCase(article,index,id) {
                     el('p', lang === 'ja' ? entry.scope_ja : entry.scope_en),
                     el('pre', JSON.stringify(entry.details ?? {}, null, 2)));
             }
+            if (readback.m3_case_review) {
+                const {record, source} = readback.m3_case_review;
+                const labels = {
+                    '元の条件で対象後観測一致': 'Matched after the target under the original conditions',
+                    '本家仕様上後状態なし＋停止と直前作用一致': 'Matched the Native stop and preceding effects',
+                    '修正後一致': 'Matched after correction',
+                    '派生fixtureで形式・格納先一致': 'Matched format and destination in a derived fixture',
+                    '派生条件で対象診断停止一致': 'Matched the target diagnostic stop under derived conditions',
+                    '限定・未確認': 'Partial or unverified',
+                };
+                panel.append(plDisclosure(bilingual('固定222件の個別判定', 'Review of the 222 fixed follow-ups'), () => {
+                    const result = el('section');
+                    const verdict = record['m3判定'];
+                    result.append(el('p', lang === 'ja' ? verdict : labels[verdict] ?? verdict),
+                        el('p', record['判断根拠']), anchor(source.path, source.path + ':' + source.line),
+                        el('p', 'SHA-256 ' + source.sha256));
+                    return result;
+                }));
+            }
             panel.append(anchor(review.directory+'/'+suite+'.jsonl', plText('evidence')));
             return panel;
         }));

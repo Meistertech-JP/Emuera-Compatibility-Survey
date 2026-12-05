@@ -1527,6 +1527,13 @@ def _print_case(result, out=sys.stdout):
     if 'accepted_stop_boundary' in result:
         print(f"accepted stop boundary: {canonical_json(result['accepted_stop_boundary'])}", file=out)
     for replay in result['playlist_replay_results'].values():
+        review = replay.get('m3_case_review')
+        if review:
+            record = review['record']
+            source = review['source']
+            print(f"review-05 fixed follow-up: {record['m3判定']}", file=out)
+            print(f"  {record['判断根拠']}", file=out)
+            print(f"  {source['path']}:{source['line']} sha256={source['sha256']}", file=out)
         saved = replay.get('supplementary_evidence')
         if saved is None:
             continue

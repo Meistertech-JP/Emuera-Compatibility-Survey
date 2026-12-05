@@ -1,4 +1,5 @@
 """Read the three additional canonical case ledgers without changing their rows."""
+from collections import Counter
 from datetime import datetime
 from functools import cache
 import hashlib
@@ -285,6 +286,26 @@ def _survey_observation(row):
     }}}
 
 
+def _attach_m3_review(root, directory, report, indexed):
+    ref = report.get('m3_case_evidence')
+    if not ref:
+        return
+    path = f"{directory}/{ref['path']}"
+    raw = repository_file(root, path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ref['sha256']:
+        raise ValueError('Incorrect M3 case evidence digest')
+    records = [json.loads(line, object_pairs_hook=_unique_keys) for line in raw.splitlines()]
+    expected = {cid for cid, row in indexed.items() if 'additional_observation' in row}
+    if len(records) != len(expected) or {row['case_id'] for row in records} != expected:
+        raise ValueError('M3 case evidence membership mismatch')
+    if Counter(row['m3判定'] for row in records) != ref['outcomes']:
+        raise ValueError('M3 case evidence outcome counts mismatch')
+    for line, row in enumerate(records, 1):
+        indexed[row['case_id']]['m3_case_review'] = {
+            'record': row, 'source': {'path': path, 'line': line, 'sha256': ref['sha256']},
+        }
+
+
 def load_final_replay(root, directory=FINAL_REPLAY, *, previous=None):
     """Read the candidate identified by the product inventory and verify every playlist ID."""
     summary = root / directory / 'summary.json'
@@ -325,7 +346,6 @@ def load_final_replay(root, directory=FINAL_REPLAY, *, previous=None):
                     sum('additional_observation' in row for row in rows) != 222):
                 raise ValueError('review-05 must retain all 222 additional observation IDs')
             if name != 'regression':
-                from collections import Counter
                 compatibility = metadata['native_compatibility']
                 archived_expectations = summary.parent / 'native-expectations' / (name + '.jsonl')
                 current_expectations = root / 'cases/native-expectations' / (name + '.jsonl')
@@ -347,6 +367,7 @@ def load_final_replay(root, directory=FINAL_REPLAY, *, previous=None):
             if registered_review and previous is None:
                 previous = load_final_replay(root, REVIEW05_CURRENT_REPLAY)
             _attach_review05_evidence(root, report, rows, directory, previous)
+            _attach_m3_review(root, directory, report, indexed)
         playlists[name] = ({key: _survey_observation(row) for key, row in indexed.items()}
                            if review05 and name == 'main' else indexed)
     gui = []

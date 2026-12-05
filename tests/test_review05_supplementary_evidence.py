@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from replay_survey import main
 from survey_browser.playlist_browser import comparison_view
-from survey_suites import (REVIEW05_CURRENT_REPLAY, REVIEW05_REPLAY, _attach_review05_evidence,
+from survey_suites import (REVIEW05_CURRENT_REPLAY, REVIEW05_REPLAY, _attach_m3_review, _attach_review05_evidence,
                            load_final_replay, load_preferred_review05, registered_review05_directories)
 
 FOLLOWUP_REVIEW = REVIEW05_REPLAY + '-test-release'
@@ -94,6 +94,26 @@ class SupplementaryEvidenceTest(unittest.TestCase):
         self.assertEqual(saved['observation'], self.rows[case]['additional_observation'])
         self.assertEqual(saved['main_replay']['outcomes'], {'windows': 'matched_scoped', 'linux': 'unverified'})
         self.assertIs(row['native_compatibility'], outcomes)
+
+    def test_m3_review_projects_fixed_membership_and_rejects_changed_evidence(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / 'review' / 'case-review.jsonl'
+            path.parent.mkdir()
+            record = {'case_id': 'one', 'm3判定': '限定・未確認'}
+            raw = (json.dumps(record) + '\n').encode()
+            path.write_bytes(raw)
+            indexed = {'one': {'additional_observation': {}, 'platforms': {'windows': {'outcome': 'unverified'}}}}
+            ref = {'path': path.name, 'sha256': sha256(raw).hexdigest(), 'outcomes': {'限定・未確認': 1}}
+            report = {'m3_case_evidence': ref}
+            _attach_m3_review(root, 'review', report, indexed)
+            self.assertEqual(indexed['one']['m3_case_review']['record'], record)
+            self.assertEqual(indexed['one']['platforms']['windows']['outcome'], 'unverified')
+            with self.assertRaisesRegex(ValueError, 'membership mismatch'):
+                _attach_m3_review(root, 'review', report, {'two': {'additional_observation': {}}})
+            path.write_bytes(raw + raw)
+            with self.assertRaisesRegex(ValueError, 'evidence digest'):
+                _attach_m3_review(root, 'review', report, indexed)
 
     def test_review_selection_falls_back_then_prefers_final(self):
         with TemporaryDirectory() as temp, patch('survey_suites.load_final_replay') as loader:

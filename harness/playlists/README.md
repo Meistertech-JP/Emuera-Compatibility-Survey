@@ -9,7 +9,7 @@ Run these commands from the survey root. Supply a PyEmuera zipapp and a new dire
 | Playlist | Scope |
 | --- | --- |
 | `main` | All 2,898 main scenarios. Cases sharing the same ERB, configuration and inputs can refer to one execution. Some cases cover a stop boundary. |
-| `regression` | All 3,925 IDs for released 3.1.0, 4,071 for the earlier 3.2.0 click-input candidate (`2e06e83a…`), 4,098 for either earlier 3.2.0 candidate (`2747acdd…` and `5206bbd7…`), 4,151 for `4c612285…`, or 4,175 for either `98d99c32…` or `170cd638…`, with the matching test IDs and fixtures. |
+| `regression` | All 3,925 IDs for 3.1.0 and 4,187 for 3.2.0 review-05 build `0259df50…`. Use `list` for counts on earlier candidates. The zipapp's SHA-256 selects its test IDs and fixtures. |
 | `syntax` | All 114 separately registered grammar cases. Diagnostics and stop locations are observations for invalid input. |
 | `supplemental` | All 83 registered execution modes across 16 supplementary items. The ledger also describes the four items without an independent executable mode. |
 
@@ -66,7 +66,7 @@ python -B -X utf8 tools/case_database.py query CONVERT_EXPLORATORY_OUTPUTLOG_GAT
 python -B -X utf8 tools/replay_survey.py regression --mode evidence --case test_assignment_v24_r2.AssignmentV24.test_array_all_sources_precede_one_destination_resolution
 ```
 
-The saved-results CLI and browser select the latest registered review for all four playlists. Supplementary observations retain their original ledger reference. SQLite also keeps the earlier results under their own build hash. A default main replay includes a read-only query command in `saved_evidence.query_argv` in `cases.jsonl` for applicable cases.
+The saved-results CLI and browser select the latest registered review for all four playlists. Supplementary observations retain their original ledger reference. SQLite also keeps the earlier results under their own build hash. A default main replay includes a read-only query command in `saved_evidence.query_argv` in `cases.jsonl` for applicable cases. [Both-platform results and the 222 fixed follow-ups](../../evidence/version-comparison-3.2.0/review-05-03f8e194/README.md)
 
 In the case browser, expand **Saved supplementary evidence** under **3.2.0 review-05 · Windows and Linux results**. Use **Formal product regression · saved results** to look up a formal test ID. `recorded_path_only` identifies a location recorded at the time. Rebuild an existing SQLite index from the current files before querying it. [Earlier main replay summary](../../evidence/version-comparison-3.2.0/review-05-current/summary.json)
 

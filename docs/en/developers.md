@@ -8,7 +8,7 @@ Case lookup, SQLite database generation, and regression export were tested on Wi
 
 Grammar and supplementary records are maintained in JSONL. Register inputs, observations by product version and references to evidence there before generating the HTML and SQLite database. See the [replay playlists](../../harness/playlists/README.md) for full-suite commands.
 
-For review-05, look up results from the same engine build by case ID and operating system. The main scenario records keep additional observations alongside the original verdicts. See the [Windows and Linux observations](../../evidence/version-comparison-3.2.0/review-05/README.md) for the environment, interpretation, and remaining gaps.
+For review-05, look up results from the same engine build by case ID and operating system. The main scenario records keep additional observations alongside the original verdicts. See the [Windows and Linux observations](../../evidence/version-comparison-3.2.0/review-05-03f8e194/README.md) for the environment, interpretation, and remaining gaps.
 
 ## Look up a target or case
 
@@ -137,7 +137,7 @@ python -B tools/export_regression.py export --registered-only --output ../survey
 
 ## Replay compatibility against Native Emuera
 
-The main, grammar and supplemental replay defaults resolve observations from `cases/native-expectations/*.jsonl`. A case condition can reference a Native log line and its SHA-256 or identify missing evidence. The engine adapter supplies comparable observations. Use the case’s `native_compatibility` result to read the Native check. The review-05 `platforms` field retains the version comparison or formal product suite. [Replay commands and rules](../../harness/playlists/README.md)
+The main, grammar and supplemental replay defaults resolve observations from `cases/native-expectations/*.jsonl`. A case condition can reference a Native log line and its SHA-256 or identify missing evidence. The engine adapter supplies comparable observations. The case's `native_compatibility` field contains the Native comparison details. The summary's `platform_results_basis` identifies what the `platforms` field measures. [Replay commands and rules](../../harness/playlists/README.md)
 
 ## Regenerate the HTML
 

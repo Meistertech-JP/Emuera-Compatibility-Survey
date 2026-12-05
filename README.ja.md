@@ -8,7 +8,7 @@ Emueraは、ERBとCSVで書かれたバリアントを実行します。この�
 
 1.2.0は公開前候補です。候補 `170cd638…` には、製品正式回帰4,175件を登録しています。製品回帰では、同じ版番号でも実行ファイルのSHA-256ごとに対象IDと使用したソースを確認できます。[変更履歴](CHANGELOG.ja.md)・[ビルド別の正式ID索引](cases/regression-inventories/index.json)
 
-前回候補（`2747acdd…`）の初回正式回帰は4,098件（PASS / SKIP / FAIL / ERRORの順に 4085 / 8 / 2 / 3）。[最終候補のビルド別結果](evidence/version-comparison-3.2.0/final-candidate/README.ja.md)
+3.2.0 review-05の両OSでの本家比較、製品正式回帰、固定222件の追補を確認できます。[両OSの実行結果](evidence/version-comparison-3.2.0/review-05-03f8e194/README.ja.md)
 
 互換性の判定基準はEmuera 1.824+v24の保存観測です。GUIでは本家でも観測できる入力や描画を検証します。同じ操作で測った描画性能は、実行環境と測定条件を添えて記録できます。翻訳設定ファイルの読み込みやJSONLの通信仕様など、PyEmuera固有の機能は独立した製品正式回帰で扱います。
 

@@ -8,7 +8,7 @@
 
 構文・補助試験の正本もJSONLで管理します。入力、製品版ごとの結果、元証拠への参照を登録してからHTMLとSQLiteを生成します。全件を実行するコマンドは[再生リスト](../../harness/playlists/README.ja.md)にあります。
 
-review-05では同じ製品ハッシュの実行結果をケースIDとOSで照会できます。主シナリオの追加観測は当初の判定と並べて記録します。結果の読み方、実行環境、対応していない条件は[両OSの観測記録](../../evidence/version-comparison-3.2.0/review-05/README.ja.md)を参照してください。
+review-05では同じ製品ハッシュの実行結果をケースIDとOSで照会できます。主シナリオの追加観測は当初の判定と並べて記録します。結果の読み方、実行環境、対応していない条件は[両OSの観測記録](../../evidence/version-comparison-3.2.0/review-05-03f8e194/README.ja.md)を参照してください。
 
 ## 対象とケースを調べる
 
@@ -137,7 +137,7 @@ python -B tools/export_regression.py export --registered-only --output ../survey
 
 ## 本家Emueraを基準に再生する
 
-主シナリオ・構文・補助の再生は、既定で `cases/native-expectations/*.jsonl` の本家観測を参照します。ケースと条件ごとに、原票の行とSHA-256、または不足している観測を記録します。エンジンによる取得方法はアダプターで定義します。review-05の `native_compatibility` は本家比較、`platforms` は保存済みの版間比較または製品正式回帰です。[再生コマンドと比較規則](../../harness/playlists/README.ja.md)
+主シナリオ・構文・補助の再生は、既定で `cases/native-expectations/*.jsonl` の本家観測を参照します。ケースと条件ごとに、原票の行とSHA-256、または不足している観測を記録します。エンジンによる取得方法はアダプターで定義します。`native_compatibility` には本家比較の詳細を記録します。`platforms` の判定基準は集計の `platform_results_basis` を参照してください。[再生コマンドと比較規則](../../harness/playlists/README.ja.md)
 
 ## HTMLを再生成する
 

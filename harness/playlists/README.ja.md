@@ -9,7 +9,7 @@
 | リスト | まとめて実行する範囲 |
 | --- | --- |
 | `main` | 主シナリオ2,898件。ERB・設定・入力が共通のケースは同じ実行を参照します。停止位置までの観測や共有fixtureを含みます。 |
-| `regression` | 3.1.0正式版は3,925件、3.2.0のクリック入力修正候補（`2e06e83a…`）は4,071件、旧候補（`2747acdd…`・`5206bbd7…`）は各4,098件、`4c612285…`は4,151件、`98d99c32…`・`170cd638…`は各4,175件。版に対応するテストIDとfixtureを使います。 |
+| `regression` | 3.1.0正式版は3,925件、3.2.0 review-05の `0259df50…` は4,187件。先行候補の件数は `list` で確認できます。指定したpyzのSHA-256に対応するテストIDとfixtureを使います。 |
 | `syntax` | 主シナリオと別に登録された構文114件。構文エラーで停止するケースでは診断や停止位置が観測対象です。 |
 | `supplemental` | 補助16項目の全83実行モード。静的調査や対応表など、独立した実行モードを持たない4項目も台帳から確認できます。 |
 
@@ -66,7 +66,7 @@ python -B -X utf8 tools/case_database.py query CONVERT_EXPLORATORY_OUTPUTLOG_GAT
 python -B -X utf8 tools/replay_survey.py regression --mode evidence --case test_assignment_v24_r2.AssignmentV24.test_array_all_sources_precede_one_destination_resolution
 ```
 
-保存結果の照会と閲覧は、登録された最新世代の主・構文・補助・正式回帰を表示します。補完証拠の出典は元の台帳行を示し、SQLiteでは旧版もビルドのSHA-256で参照できます。通常の主再生では、該当する `cases.jsonl` の `saved_evidence.query_argv` に保存結果を開くコマンドが出ます。
+保存結果の照会と閲覧は、登録された最新世代の主・構文・補助・正式回帰を表示します。補完証拠の出典は元の台帳行を示し、SQLiteでは旧版もビルドのSHA-256で参照できます。通常の主再生では、該当する `cases.jsonl` の `saved_evidence.query_argv` に保存結果を開くコマンドが出ます。[両OSの実行結果と固定222件の判定](../../evidence/version-comparison-3.2.0/review-05-03f8e194/README.ja.md)
 
 閲覧画面ではケースの「3.2.0 review-05 · WindowsとLinuxの結果」から「保存済みの補完証拠」を開きます。「製品正式回帰 · 保存結果」では正式試験IDで照会できます。`recorded_path_only` は当時の記録にある所在です。SQLiteを作成済みの場合は現在の資料で再構築してください。[旧主再生の集計](../../evidence/version-comparison-3.2.0/review-05-current/summary.json)
 
