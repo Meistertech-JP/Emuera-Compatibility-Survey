@@ -6,7 +6,7 @@ Windows and Linux ran the same PyEmuera 3.2.0 artifact against saved Emuera 1.82
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 897 | 0 | 2,001 |
+| Main scenarios | 2,898 | 959 | 0 | 1,939 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
@@ -24,7 +24,9 @@ Five additional cases compare logical logs, including character conversion, spac
 
 The two SAVETEXT cases now stage the collision directories from the original execution conditions. On both systems the return value was 0, all four arguments were evaluated and RESULTS was preserved, matching Native observations. [Native inputs and observations](../../mixed-text-array-original-historical/index.json) · [Corrected replay receipts](main-savetext-collision-replays-5422d81f.zip)
 
-The 2,001 unverified cases include missing Native observations, unmatched input or launch modes, and output differences awaiting classification. The main playlist returns exit status 1 on both operating systems because it contains unverified cases. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
+The shared logs cover 20 VARSET and CVARSET cases, 20 HTML string cases, 18 training cases and four argument evaluation and lookup cases. For HTML strings and training, new Native runs in ordinary and debug modes reproduced the original log bytes. PyEmuera matched the case markers and their order in 62 cases and 100 conditions on both OSes. Native natural exit is outside the observed scope. [Source conditions and logs](main-shared-output-bindings-5422d81f.json) · [Follow-up receipts for both systems](main-shared-output-replays-5422d81f.zip)
+
+The 1,939 unverified cases include missing Native observations, unmatched input or launch modes, and output differences awaiting classification. The main playlist returns exit status 1 on both operating systems because it contains unverified cases. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-5422d81f.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-5422d81f.zip)

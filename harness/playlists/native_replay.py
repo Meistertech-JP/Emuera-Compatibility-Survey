@@ -312,7 +312,7 @@ def native_command(recipe):
     args = tuple(recipe["arguments"])
     if all(arg in (".", "{game}") for arg in args):
         return (), "emuera.log"
-    if args in ((".", "--debug"), ("{game}", "--debug")):
+    if len(args) == 2 and set(args) in ({".", "--debug"}, {"{game}", "--debug"}):
         return ("-DEBUG",), "emuera.log"
     if (len(args) in (6, 7) and args[0] == "--analysis" and args[1].startswith("{game}/")
             and args[2:6] == ("--analysis-root", "{game}", "--analysis-log", "{game}/Analysis.log")

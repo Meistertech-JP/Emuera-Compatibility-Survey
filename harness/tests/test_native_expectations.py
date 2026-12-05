@@ -149,8 +149,8 @@ class NativeComparisonTest(unittest.TestCase):
 
     def test_native_debug_runtime_accepts_both_game_root_spellings(self):
         for root in ('.', '{game}'):
-            self.assertEqual(native_command({'arguments': [root, '--debug']}),
-                             (('-DEBUG',), 'emuera.log'))
+            for args in ([root, '--debug'], ['--debug', root]):
+                self.assertEqual(native_command({'arguments': args}), (('-DEBUG',), 'emuera.log'))
 
     def test_native_stop_reason_is_compared_without_engine_prefix(self):
         evidence = self.root / 'evidence/native.log'
