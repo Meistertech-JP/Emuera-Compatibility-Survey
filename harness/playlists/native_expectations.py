@@ -109,14 +109,21 @@ def load(root, suite, conditions, *, content=None):
             if kind == "wrapped_output_line" and channel == "stdout":
                 source = check["expected"]
                 first = expected_line(root, source, cache)
-                continuation = dict(source, line=source.get("continuation_line"))
-                if ("prefix" in check or continuation["line"] != source["line"] + 1
-                        or not first):
-                    raise ValueError("A wrapped Native output line must bind two adjacent display rows")
-                second = expected_line(root, continuation, cache)
-                if not second:
-                    raise ValueError("A wrapped Native output line must bind two non-empty display rows")
-                checks.append(dict(check, line=first + second))
+                start = source["line"]
+                if "last_line" in source:
+                    end = source["last_line"]
+                    if "continuation_line" in source or type(end) is not int or not 1 <= end - start <= 7:
+                        raise ValueError("A wrapped Native output line must bind two to eight adjacent display rows")
+                else:
+                    end = source.get("continuation_line")
+                    if type(end) is not int or end != start + 1:
+                        raise ValueError("A wrapped Native output line must bind two adjacent display rows")
+                parts = [first]
+                parts.extend(expected_line(root, dict(source, line=index), cache)
+                             for index in range(start + 1, end + 1))
+                if "prefix" in check or not all(parts):
+                    raise ValueError("A wrapped Native output line requires non-empty rows without a prefix")
+                checks.append(dict(check, line="".join(parts)))
                 continue
             if not ((kind in DIAGNOSTIC_CHANNELS and channel == DIAGNOSTIC_CHANNELS[kind]) or
                     (kind in ("line", "rendered_line") and channel in ("stdout", "outputlog"))):

@@ -95,6 +95,20 @@ class NativeComparisonTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'bind two adjacent display rows'):
             self.contract()
 
+    def test_wrapped_range_preserves_every_character_and_requires_an_unambiguous_end(self):
+        raw = 'OBS=[a  \r\nb\r\n c]\r\nEND\r\n'.encode('utf-16')
+        (self.root / 'evidence/native.log').write_bytes(raw)
+        check = self.row['checks'][0]
+        check['kind'] = 'wrapped_output_line'
+        check.pop('prefix')
+        check['expected'].update(sha256=sha256(raw).hexdigest(), last_line=3)
+        contract = self.contract()
+        self.assertEqual(compare(contract, {'stdout': 'OBS=[a  b c]\n'})['outcome'], 'matched_scoped')
+        self.assertEqual(compare(contract, {'stdout': 'OBS=[a b c]\n'})['outcome'], 'different')
+        check['expected']['continuation_line'] = 2
+        with self.assertRaisesRegex(ValueError, 'two to eight adjacent display rows'):
+            self.contract()
+
     def test_analysis_transcript_rejects_extra_warning_and_preserves_source_text(self):
         check = self.row['checks'][0]
         check.update(kind='transcript', channel='analysis_log')

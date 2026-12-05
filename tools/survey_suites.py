@@ -83,6 +83,13 @@ def _native_playlist_records(root, report, capture):
     archive = capture['archive']
     path = repository_file(root, archive['path'])
     hosts = {'windows': 'win32', 'linux': 'linux'}
+    # A follow-up may have its own comparator. Each history entry remains bound
+    # to the specific implementation that produced its two host receipts.
+    comparator = capture.get('comparator_sha256', report['comparator_sha256'])
+    if (not isinstance(comparator, dict) or comparator.keys() != report['comparator_sha256'].keys()
+            or any(not isinstance(pin, str) or len(pin) != 64
+                   or any(digit not in '0123456789abcdef' for digit in pin) for pin in comparator.values())):
+        raise ValueError(f'Invalid {suite} comparator pin set')
     members = {f'{host}/{name}' for host in hosts for name in ('summary.json', 'cases.jsonl')}
     if members != archive['members'].keys() or hashlib.sha256(path.read_bytes()).hexdigest() != archive['sha256']:
         raise ValueError(f'Incorrect {suite} Native replay archive')
@@ -106,7 +113,7 @@ def _native_playlist_records(root, report, capture):
                     or summary['engine_sha256'] != report['engine_sha256']
                     or summary['native_sha256'] != report['native_sha256']
                     or inputs['expectations_sha256'] != capture['expectations_sha256']
-                    or inputs['comparator_sha256'] != report['comparator_sha256']
+                    or inputs['comparator_sha256'] != comparator
                     or hashlib.sha256(canonical).hexdigest() != inputs['conditions_sha256']
                     or inputs['conditions_sha256'] != capture['conditions_sha256']
                     or not keys or len(records) != len(keys)
