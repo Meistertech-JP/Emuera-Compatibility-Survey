@@ -106,6 +106,15 @@ def load(root, suite, conditions, *, content=None):
                     raise ValueError("A Native transcript must bind the entire evidence member")
                 checks.append(dict(check, value=expected_lines(root, check["expected"], cache)))
                 continue
+            if kind == "marker_sequence" and channel in ("stdout", "outputlog"):
+                prefix = check.get("prefix")
+                if not isinstance(prefix, str) or not prefix or "line" in check["expected"]:
+                    raise ValueError("A Native marker sequence needs a prefix and an entire source log")
+                markers = [line for line in expected_lines(root, check["expected"], cache) if line.startswith(prefix)]
+                if not markers:
+                    raise ValueError("The Native source log has no lines with the declared marker prefix")
+                checks.append(dict(check, value=markers))
+                continue
             if kind == "wrapped_output_line" and channel in ("stdout", "outputlog"):
                 source = check["expected"]
                 first = expected_line(root, source, cache)
@@ -177,9 +186,11 @@ def compare(contract, observation):
             expected = check["value"]
             matches = [] if actual is None else [actual]
             outcome = ("unverified" if actual is None else "matched" if actual == expected else "different")
-        elif check["kind"] == "transcript":
+        elif check["kind"] in ("transcript", "marker_sequence"):
             expected = check["value"]
             matches = [] if actual is None else lines(actual)
+            if check["kind"] == "marker_sequence":
+                matches = [line for line in matches if line.startswith(check["prefix"])]
             outcome = ("unverified" if actual is None else "matched" if matches == expected else "different")
         else:
             expected = check["line"]

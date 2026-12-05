@@ -6,7 +6,7 @@ Windows and Linux ran the same PyEmuera 3.2.0 artifact against saved Emuera 1.82
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 974 | 0 | 1,924 |
+| Main scenarios | 2,898 | 1,013 | 0 | 1,885 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
@@ -28,7 +28,9 @@ The shared logs cover 20 VARSET and CVARSET cases, 20 HTML string cases, 18 trai
 
 Fifteen character-list cases now use the shared execution with all eight original CSV files. The saved runs from both operating systems have byte-identical logs to Native. The follow-up reuses those runs to compare each case’s boundary markers and displayed lines. [CSV and saved-run references](main-printlist-original-csv-bindings-5422d81f.json) · [Per-case comparison receipts](main-printlist-original-csv-replays-5422d81f.zip)
 
-The 1,924 unverified cases include missing Native observations, unmatched input or launch modes, and output differences awaiting classification. The main playlist returns exit status 1 on both operating systems because it contains unverified cases. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
+The follow-up adds 33 variadic cases and six increment or decrement cases. Twelve normal variadic cases reuse the saved runs from both operating systems to compare argument order, return values and state. For 21 stopping cases, Native ordinary and debug runs anchor the full marker sequence before the stop, the source location and the diagnostic reason. The fixed engine matched on both operating systems. Six increment and decrement cases were replayed against the corresponding Native records. [Source bindings](main-variadic261-native-bindings-5422d81f.json) · [Normal cases](main-variadic261-values-replays-5422d81f.zip) · [Stops and increment or decrement cases](main-variadic261-stops-replays-5422d81f.zip)
+
+The 1,885 unverified cases include missing Native observations, unmatched input or launch modes, and output differences awaiting classification. The main playlist returns exit status 1 on both operating systems because it contains unverified cases. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-5422d81f.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-5422d81f.zip)

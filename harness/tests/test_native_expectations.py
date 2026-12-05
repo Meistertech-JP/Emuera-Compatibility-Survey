@@ -166,6 +166,23 @@ class NativeComparisonTest(unittest.TestCase):
                     self.assertEqual(receipt['candidate_run']['streams'], prior['candidate_run']['streams'])
                     self.assertEqual({n: sha256(v).hexdigest() for n, v in recipes[key]['files'].items()}, files)
 
+    def test_native_marker_sequences_reject_unexpected_side_effects_and_extra_occurrences(self):
+        raw = 'loading\r\nCASE_BEFORE\r\nCASE_HELPER=1 \r\nstop\r\n'.encode('utf-16')
+        (self.root / 'evidence/native.log').write_bytes(raw)
+        check = self.row['checks'][0]
+        check.update(kind='marker_sequence', prefix='CASE_')
+        check['expected'].pop('line')
+        check['expected']['sha256'] = sha256(raw).hexdigest()
+        contract = self.contract()
+        lines = 'CASE_BEFORE\nCASE_HELPER=1 \n'
+        self.assertEqual(compare(contract, {'stdout': lines})['outcome'], 'matched_scoped')
+        for extra in ('CASE_HELPER=1 \n', 'CASE_AFTER\n'):
+            self.assertEqual(compare(contract, {'stdout': lines + extra})['outcome'], 'different')
+        self.assertEqual(compare(contract, {'stdout': lines.replace('1 ', '1')})['outcome'], 'different')
+        check['prefix'] = 'NO_MATCH_'
+        with self.assertRaisesRegex(ValueError, 'no lines'):
+            self.contract()
+
     def test_native_analysis_command_uses_only_the_bound_erb(self):
         args = ['--analysis', '{game}/ERB/MAIN.ERB', '--analysis-root', '{game}',
                 '--analysis-log', '{game}/Analysis.log', '--debug']
