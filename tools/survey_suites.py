@@ -58,7 +58,7 @@ def load_native_playlist_replay(root, suite):
             for line in source.read_bytes().splitlines():
                 row = json.loads(line, object_pairs_hook=_unique_keys)
                 cid = row.pop('id')
-                if cid in restored and row.get('precreated_directories'):
+                if cid in restored and row.get('replaces_condition'):
                     canonical = json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
                     recovered[cid] = [row['replaces_condition'], hashlib.sha256(canonical).hexdigest()]
             if recovered != restored:

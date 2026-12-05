@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'playlists'))
 from native_replay import (adapter_diagnostics, execute, merge_recovered_main, native_command,
@@ -139,6 +140,32 @@ class NativeComparisonTest(unittest.TestCase):
                 self.assertEqual({name: sha256(raw).hexdigest() for name, raw in recipe['files'].items()},
                                  {name: ref['sha256'] for name, ref in source['inputs'].items()})
 
+    def test_printlist_uses_the_same_fixed_capture_and_original_csv_on_both_hosts(self):
+        root = Path(__file__).resolve().parents[2]
+        evidence = root / 'evidence/native-v24/playlist-replays-review05'
+        identity = json.loads((evidence / 'main-printlist-original-csv-bindings-5422d81f.json').read_bytes())
+        shared = identity['capture']
+        files = {name: ref['sha256'] for name, ref in identity['files'].items()}
+        self.assertEqual(sum(name.startswith('CSV/') for name in files), 8)
+        self.assertEqual(len(identity['cases']), 15)
+        cases, recipes = plan('main')
+        self.assertEqual(sha256((root / shared['outputlog']).read_bytes()).hexdigest(), shared['sha256'])
+        with ZipFile(root / shared['archive']) as original, ZipFile(
+                evidence / 'main-printlist-original-csv-replays-5422d81f.zip') as followup:
+            for host in ('windows', 'linux'):
+                member = f'{host}/cases.jsonl'
+                prior = next(r for r in map(json.loads, original.read(member).splitlines())
+                             if r['id'] == shared['source_case'])['conditions'][0]
+                for row in map(json.loads, followup.read(member).splitlines()):
+                    self.assertEqual(row['outcome'], 'matched_scoped')
+                    key, = cases[row['id']]
+                    receipt, = row['conditions']
+                    self.assertEqual(receipt['condition_key'], key)
+                    self.assertEqual(prior['condition_key'], key)
+                    self.assertTrue(receipt['candidate_run']['capture_reused'])
+                    self.assertEqual(receipt['candidate_run']['streams'], prior['candidate_run']['streams'])
+                    self.assertEqual({n: sha256(v).hexdigest() for n, v in recipes[key]['files'].items()}, files)
+
     def test_native_analysis_command_uses_only_the_bound_erb(self):
         args = ['--analysis', '{game}/ERB/MAIN.ERB', '--analysis-root', '{game}',
                 '--analysis-log', '{game}/Analysis.log', '--debug']
@@ -259,7 +286,7 @@ class NativeComparisonTest(unittest.TestCase):
                     archived_conditions = conditions | {
                         (row['id'], row['replaces_condition'])
                         for row in map(json.loads, recovered.read_bytes().splitlines())
-                        if row.get('precreated_directories')
+                        if row.get('replaces_condition')
                     }
                 previous = load(root, suite, archived_conditions, content=sealed)
                 current = load(root, suite, conditions)
