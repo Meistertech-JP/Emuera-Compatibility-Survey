@@ -40,21 +40,52 @@ def load_native_playlist_replay(root, suite):
     if not (root / receipt).is_file():
         return {}
     report = json.loads(repository_file(root, receipt).read_bytes(), object_pairs_hook=_unique_keys)
-    archive = report['archive']
-    path = repository_file(root, archive['path'])
     engines = json.loads((root / 'compatibility/engines.json').read_bytes())['engines']
     engine_pins = {(entry['kind'], build['sha256']) for entry in engines for build in entry['builds']}
     if (report['schema'] != 'native-playlist-replay-dual-os-1' or report['suite'] != suite
-            or not {('native', report['native_sha256']), ('pyemuera', report['engine_sha256'])} <= engine_pins
-            or hashlib.sha256(path.read_bytes()).hexdigest() != archive['sha256']):
-        raise ValueError(f'Incorrect {suite} Native replay archive or engine identity')
+            or not {('native', report['native_sha256']), ('pyemuera', report['engine_sha256'])} <= engine_pins):
+        raise ValueError(f'Incorrect {suite} Native replay engine identity')
     case_ids = {json.loads(line)[id_key] for line in (root / 'cases' / ledger_name).read_bytes().splitlines()}
     results = {cid: dict(engine_sha256=report['engine_sha256'], native_sha256=report['native_sha256'],
-                         receipt=archive['path'], platforms={}) for cid in sorted(case_ids)}
+                         platforms={}) for cid in sorted(case_ids)}
+    for capture in (report, *report.get('followups', ())):
+        for host, records in _native_playlist_records(root, report, capture):
+            ids = {row['id'] for row in records}
+            if (capture is report and ids != case_ids) or not ids <= case_ids:
+                raise ValueError(f'Incorrect {suite} Native replay case roster: {host}')
+            for record in records:
+                target = results[record['id']]
+                previous = target['platforms'].get(host)
+                conditions = []
+                for row in record['conditions']:
+                    obs = row['native']
+                    conditions.append(dict(
+                        condition_key=row['condition_key'], outcome=obs['outcome'],
+                        scope_ja=obs.get('scope_ja'), scope_en=obs.get('scope_en'),
+                        missing=obs.get('missing', []),
+                        check_counts=dict(Counter(check['outcome'] for check in obs['checks'])),
+                        evidence=sorted({check['source']['path'] for check in obs['checks']}),
+                    ))
+                if previous and [row['condition_key'] for row in previous['conditions']] != [
+                        row['condition_key'] for row in conditions]:
+                    raise ValueError(f'Follow-up changed the Native replay conditions for {record["id"]}: {host}')
+                target['receipt'] = capture['archive']['path']
+                target['platforms'][host] = dict(outcome=record['outcome'], conditions=conditions)
+    for host in ('windows', 'linux'):
+        if Counter(row['platforms'][host]['outcome'] for row in results.values()) != report.get(
+                'combined_outcomes', report['outcomes']):
+            raise ValueError(f'Incorrect {suite} Native replay total: {host}')
+    return results
+
+
+def _native_playlist_records(root, report, capture):
+    suite = report['suite']
+    archive = capture['archive']
+    path = repository_file(root, archive['path'])
     hosts = {'windows': 'win32', 'linux': 'linux'}
     members = {f'{host}/{name}' for host in hosts for name in ('summary.json', 'cases.jsonl')}
-    if members != archive['members'].keys():
-        raise ValueError(f'Incorrect {suite} Native replay members')
+    if members != archive['members'].keys() or hashlib.sha256(path.read_bytes()).hexdigest() != archive['sha256']:
+        raise ValueError(f'Incorrect {suite} Native replay archive')
     with ZipFile(path) as captures:
         if len(captures.infolist()) != len(members) or set(captures.namelist()) != members:
             raise ValueError(f'Incorrect {suite} Native replay archive members')
@@ -74,25 +105,15 @@ def load_native_playlist_replay(root, suite):
                     or inputs['comparison_host']['os'] != os_name
                     or summary['engine_sha256'] != report['engine_sha256']
                     or summary['native_sha256'] != report['native_sha256']
-                    or inputs['expectations_sha256'] != report['expectations_sha256']
+                    or inputs['expectations_sha256'] != capture['expectations_sha256']
+                    or inputs['comparator_sha256'] != report['comparator_sha256']
                     or hashlib.sha256(canonical).hexdigest() != inputs['conditions_sha256']
-                    or inputs['conditions_sha256'] != report['conditions_sha256']
-                    or len(records) != len(case_ids) or keys.keys() != case_ids
-                    or Counter(record['outcome'] for record in records) != summary['outcomes']):
+                    or inputs['conditions_sha256'] != capture['conditions_sha256']
+                    or not keys or len(records) != len(keys)
+                    or Counter(record['outcome'] for record in records) != summary['outcomes']
+                    or summary['outcomes'] != capture['outcomes']):
                 raise ValueError(f'Incorrect {suite} Native replay context or results: {host}')
-            for record in records:
-                conditions = []
-                for row in record['conditions']:
-                    obs = row['native']
-                    conditions.append(dict(
-                        condition_key=row['condition_key'], outcome=obs['outcome'],
-                        scope_ja=obs.get('scope_ja'), scope_en=obs.get('scope_en'),
-                        missing=obs.get('missing', []),
-                        check_counts=dict(Counter(check['outcome'] for check in obs['checks'])),
-                        evidence=sorted({check['source']['path'] for check in obs['checks']}),
-                    ))
-                results[record['id']]['platforms'][host] = dict(outcome=record['outcome'], conditions=conditions)
-    return results
+            yield host, records
 
 
 def repository_file(root, rel):
