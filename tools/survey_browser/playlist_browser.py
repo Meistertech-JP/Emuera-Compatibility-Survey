@@ -60,12 +60,13 @@ def comparison_view(replay, *, include_regression=False):
 
 def build(root, suites):
     from survey_suites import (
-        GUI_PERFORMANCE_REPLAY, load_final_replay, load_preferred_review05,
+        GUI_PERFORMANCE_REPLAY, load_final_replay, load_native_playlist_replay, load_preferred_review05,
     )
     root=root.resolve()
     replay = comparison_view(load_final_replay(root))
     optimized = comparison_view(load_final_replay(root, GUI_PERFORMANCE_REPLAY))
     review05 = comparison_view(load_preferred_review05(root), include_regression=True)
+    supplemental_native = load_native_playlist_replay(root, 'supplemental')
     blobs={}
     with ExitStack() as stack:
         @lru_cache(None)
@@ -159,7 +160,8 @@ def build(root, suites):
                     **followup, "output": asset(followup["channel"], native["path"], native["sha256"],
                                                native["member"], native["encoding"]),
                 }
-            if comparison := obs.get("native_comparison"):
+            comparison = obs.get("native_comparison") if syntax else supplemental_native.get(row['id'])
+            if comparison:
                 view["native_comparison"] = comparison
             return view
 
@@ -167,6 +169,8 @@ def build(root, suites):
         if main_plan["source_archive_sha256"]!=sha256(local(MAIN_CAPTURE).read_bytes()).hexdigest():
             raise ValueError("Main playlist and paired execution archive differ")
         receipts={r["run_key"]:r for r in read_rows(archive(MAIN_CAPTURE).read("pairs.jsonl"))}
+        for case_id, result in load_native_playlist_replay(root, 'main').items():
+            main_plan["cases"][case_id]["native_comparison"] = result
         main_runs={}
         for key,recipe in main_plan["recipes"].items():
             pair=receipts[key]

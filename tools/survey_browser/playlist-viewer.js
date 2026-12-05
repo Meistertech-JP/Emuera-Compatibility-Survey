@@ -257,8 +257,26 @@ function plCase(article,index,id) {
             };
             for (const [host, entry] of Object.entries(result.platforms)) {
                 const label = host === 'windows' ? 'Windows' : 'Linux';
-                panel.append(el('p', `${label} · ${outcomes[entry.outcome] || entry.outcome}`),
-                    el('p', lang === 'ja' ? entry.scope_ja : entry.scope_en));
+                panel.append(el('p', `${label} · ${outcomes[entry.outcome] || entry.outcome}`));
+                const scope = lang === 'ja' ? entry.scope_ja : entry.scope_en;
+                if (scope) panel.append(el('p', scope));
+                for (const condition of entry.conditions ?? []) {
+                    const summary = `${condition.condition_key.slice(0, 12)} · ${outcomes[condition.outcome] || condition.outcome}`;
+                    panel.append(plDisclosure(summary, () => {
+                        const details = el('div');
+                        const limit = lang === 'ja' ? condition.scope_ja : condition.scope_en;
+                        if (limit) details.append(el('p', limit));
+                        for (const [state, count] of Object.entries(condition.check_counts)) {
+                            const labels = {matched: bilingual('一致', 'Match'), different: bilingual('不一致', 'Difference'),
+                                unverified: bilingual('未確認', 'Unverified'),
+                                text_difference_unclassified: bilingual('未分類の表示差', 'Unclassified display difference')};
+                            details.append(el('p', `${labels[state] || state} · ${count}`));
+                        }
+                        for (const missing of condition.missing) details.append(el('p', missing));
+                        if (condition.evidence.length) details.append(plSources(condition.evidence));
+                        return details;
+                    }));
+                }
                 if (entry.change_from_native === 'compatibility_improvement') {
                     panel.append(el('p', bilingual('比較した旧ビルドから本家互換性が改善',
                         'Native compatibility improved since the comparison build')));

@@ -58,7 +58,7 @@ from zipfile import BadZipFile, ZipFile
 
 from survey_suites import (
     GUI_PERFORMANCE_REPLAY, REVIEW05_CURRENT_REPLAY, SUITES,
-    load_final_replay, load_scoped_acceptance, load_suites,
+    load_final_replay, load_native_playlist_replay, load_scoped_acceptance, load_suites,
     registered_review05_directories, repository_file,
 )
 
@@ -1015,6 +1015,10 @@ def derive(conn, root, catalog, iter_runs):
         conn.executemany('INSERT INTO playlist_replay_results VALUES(?,?,?,?)', (
             (replay['engine_sha256'], name, cid, canonical_json(row))
             for name, records in replay['playlists'].items() for cid, row in records.items()))
+    conn.executemany('INSERT INTO playlist_replay_results VALUES(?,?,?,?)', (
+        (record['engine_sha256'], suite + '-native', case_id, canonical_json(record))
+        for suite in ('main', 'supplemental')
+        for case_id, record in load_native_playlist_replay(root, suite).items()))
     supplementary_count, edge_count = _ingest_case_targets(conn, catalog)
     registered = catalog.get('registeredCases', {})
     requirement_case_count, resolved_count = _ingest_requirement_cases(
@@ -1207,6 +1211,7 @@ def _suite_detail(conn, record_id, suite=None, *, linked_case=False):
     if playlist:
         detail['playlist_replay_results'] = _replay_results(conn, playlist, record_id)
     if suite == 'supplemental-modes':
+        detail['native_playlist_replay_results'] = _replay_results(conn, 'supplemental-native', record_id)
         detail['item_ids'] = [r[0] for r in conn.execute(
             'SELECT item_id FROM suite_mode_items WHERE mode_id=? ORDER BY item_id', (record_id,))]
     return detail
@@ -1230,6 +1235,7 @@ def query_case(db_path, case_id, suite=None):
             'case_id': row['case_id'],
             'category': row['category'],
             'playlist_replay_results': _replay_results(conn, 'main', case_id),
+            'native_playlist_replay_results': _replay_results(conn, 'main-native', case_id),
             'verdict': row['verdict'],
             'is_priority': bool(row['is_priority']),
             'offline_verified': bool(row['offline_verified']),
