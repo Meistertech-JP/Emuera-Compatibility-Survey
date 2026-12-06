@@ -105,8 +105,15 @@ def load_native_playlist_replay(root, suite):
         if Counter(row['platforms'][host]['outcome'] for row in results.values()) != report.get(
                 'combined_outcomes', report['outcomes']):
             raise ValueError(f'Incorrect {suite} Native replay total: {host}')
-    if suite == 'main' and (followup := report.get('gui_followup')):
-        _attach_native_gui_followup(root, followup, report['native_sha256'], engine_pins, results)
+    if suite == 'main':
+        if 'gui_followups' in report:
+            gui_followups = report['gui_followups']
+            if not isinstance(gui_followups, list) or 'gui_followup' in report:
+                raise ValueError('Invalid saved GUI comparison list')
+        else:
+            gui_followups = [report['gui_followup']] if 'gui_followup' in report else []
+        for followup in gui_followups:
+            _attach_native_gui_followup(root, followup, report['native_sha256'], engine_pins, results)
     return results
 
 
@@ -126,6 +133,8 @@ def _attach_native_gui_followup(root, followup, native_sha, engine_pins, results
     for cid in ids:
         if cid not in results or cid not in observations:
             raise ValueError(f'Unknown saved GUI comparison: {cid}')
+        if 'gui_followup' in results[cid]:
+            raise ValueError(f'Duplicate saved GUI comparison: {cid}')
         row = observations[cid]
         platforms = {host: row[f'{host}_engine_sha256'] for host in ('windows', 'linux')}
         if (row['outcome'] != 'matched_scoped'

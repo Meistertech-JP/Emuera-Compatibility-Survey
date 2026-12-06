@@ -13,8 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from replay_survey import main
 from survey_browser.playlist_browser import comparison_view
-from survey_suites import (REVIEW05_CURRENT_REPLAY, REVIEW05_REPLAY, _attach_m3_review, _attach_review05_evidence,
-                           load_final_replay, load_preferred_review05, registered_review05_directories)
+from survey_suites import (NATIVE_PLAYLIST_DIRECTORY, REVIEW05_CURRENT_REPLAY, REVIEW05_REPLAY,
+                           _attach_m3_review, _attach_native_gui_followup, _attach_review05_evidence,
+                           load_final_replay, load_native_playlist_replay, load_preferred_review05,
+                           registered_review05_directories)
 
 FOLLOWUP_REVIEW = REVIEW05_REPLAY + '-test-release'
 
@@ -108,6 +110,22 @@ class SupplementaryEvidenceTest(unittest.TestCase):
         self.assertEqual(saved['observation'], self.rows[case]['additional_observation'])
         self.assertEqual(saved['main_replay']['outcomes'], {'windows': 'matched_scoped', 'linux': 'unverified'})
         self.assertIs(row['native_compatibility'], outcomes)
+
+    def test_native_gui_groups_preserve_terminal_verdicts_and_reject_duplicate_cases(self):
+        report = json.loads((ROOT / NATIVE_PLAYLIST_DIRECTORY / 'main.json').read_bytes())
+        groups = report['gui_followups']
+        merged = load_native_playlist_replay(ROOT, 'main')
+        gui_cases = {case for group in groups for case in group['case_ids']}
+        self.assertGreaterEqual(len(groups), 2)
+        self.assertEqual(len(gui_cases), sum(len(group['case_ids']) for group in groups))
+        self.assertEqual({case for case, row in merged.items() if 'gui_followup' in row}, gui_cases)
+        case = 'UIQUERY236_cbgclear-method-direct'
+        saved = merged[case]
+        self.assertEqual({view['outcome'] for view in saved['platforms'].values()}, {'unverified'})
+        self.assertEqual(saved['gui_followup']['registered_case_id'], 'REVIEW05_TK_' + case)
+        self.assertNotIn('gui_followup', merged['DISPLAYLINES202_C202_13'])
+        with self.assertRaisesRegex(ValueError, 'Duplicate saved GUI comparison'):
+            _attach_native_gui_followup(ROOT, groups[-1], report['native_sha256'], set(), merged)
 
     def test_m3_review_projects_fixed_membership_and_rejects_changed_evidence(self):
         with TemporaryDirectory() as temp:

@@ -96,6 +96,10 @@ JUMP・JUMPFORM・GOTOFORM・TRYCCALLの停止ケース6件は、本家の原票
 
 CSVの保存ログが折り返される1件は、同じ入力のWindows参照GUIで本家のログと原バイトが一致しました。Linuxの実Tkでは代替フォントが選ばれ、折り返し位置に差がありました。両環境の生ログ、文字幅、行の対応を収録しました。[CSVの実GUI比較](csv-outputlog-tk-657d600e/README.ja.md)
 
+背景操作8件を本家と同じ入力で両OSの実Tkから実行し、保存した `OUTPUTLOG` がすべて本家と原バイトで一致しました。描画5件の状態行も両OSで一致しました。Windowsでは全表示行が一致し、Linuxでは折り返し位置と、描画幅を埋める区切り線の文字数に差がありました。実Tkの計測応答と生ログを収録しています。[背景操作と描画の比較](../../review05-uiquery-display-original-tk/README.ja.md)
+
+通常の参照GUI起動で、非前面のキー・ウィンドウ状態3件とウィンドウ寸法2件を再生しました。本家と同じ760×461ピクセルの描画領域で、5件すべての保存ログが両OSとも原バイト一致しました。[キー状態と描画領域の比較](../../review05-passive-input-viewport-tk/README.ja.md)
+
 - [主シナリオの記録とSHA-256](main.json)・[ケース別の両OS原票](main-replays-d1ee5355.zip)
 - [補助試験の記録とSHA-256](supplemental.json)・[モード別の両OS原票](supplemental-replays-d1ee5355.zip)
 - [構文の記録](../syntax-diagnostics-review05/README.ja.md)

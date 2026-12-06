@@ -96,6 +96,10 @@ Six diagnostic-stop cases for JUMP, JUMPFORM, GOTOFORM and TRYCCALL replayed on 
 
 For the CSV case with wrapped saved output, the Windows reference GUI matched the original Native log byte for byte. Tk on Linux selected a fallback font, and the log wrapped at different positions. The record includes both raw logs, measured text widths and the line mapping. [Real GUI comparison](csv-outputlog-tk-657d600e/README.md)
 
+Both platforms ran eight background operations in real Tk using the original inputs. Every saved `OUTPUTLOG` matched Native byte for byte. State markers matched on both platforms for five display cases. All display rows matched on Windows. Linux differed in the wrap positions and in the number of characters used to fill the width of separator lines. The evidence includes the raw logs and actual Tk measurement responses. [Background and display comparisons](../../review05-uiquery-display-original-tk/README.md)
+
+The normal reference GUI startup replayed three unfocused input and window-state cases and two window-size cases. With the original 760 × 461 pixel drawing area, all five saved logs matched Native byte for byte on both platforms. [Input-state and viewport comparisons](../../review05-passive-input-viewport-tk/README.md)
+
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)
 - [Syntax evidence](../syntax-diagnostics-review05/README.md)
