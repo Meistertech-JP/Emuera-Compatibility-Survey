@@ -175,6 +175,30 @@ class NativeComparisonTest(unittest.TestCase):
         self.assertEqual(normalize_analysis_path(text, self.root),
                          'ERB/MAIN.ERB読み込み中・・・\n警告Lv1:ERB/MAIN.ERB:4行目:警告\n' + f'表示={source}\n')
 
+    def test_selected_state_requires_observed_values_and_preserves_types(self):
+        raw = b'{"RESULT:0":7,"RESULTS:0":""}'
+        source = self.root / 'evidence' / 'state.json'
+        source.write_bytes(raw)
+        self.row['checks'] = [
+            dict(kind='selected_state', channel='selected_state',
+                 expected=dict(path='evidence/state.json', sha256=sha256(raw).hexdigest())),
+        ]
+        contract = self.contract()
+        self.assertEqual(compare(contract, {})['outcome'], 'unverified')
+        self.assertEqual(compare(contract, {'selected_state': {'RESULT:0': 7, 'RESULTS:0': ''}})['outcome'],
+                         'matched_scoped')
+        self.assertEqual(compare(contract, {'selected_state': {'RESULT:0': '7', 'RESULTS:0': ''}})['outcome'],
+                         'different')
+        for changed in (b'{"RESULT:0":8}', b'{"RESULT:0":7,"RESULT:0":8}', b'{"RESULT:0":true}'):
+            source.write_bytes(changed)
+            with self.assertRaises(ValueError):
+                self.contract()
+        for invalid in (b'{"RESULT:0":7,"RESULT:0":8}', b'{"RESULT:0":true}'):
+            source.write_bytes(invalid)
+            self.row['checks'][0]['expected']['sha256'] = sha256(invalid).hexdigest()
+            with self.assertRaises(ValueError):
+                self.contract()
+
     def test_savetext_restores_original_collision_without_changing_erb(self):
         root = Path(__file__).resolve().parents[2]
         cases, recipes = plan('main')

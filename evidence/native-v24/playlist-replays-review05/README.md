@@ -6,7 +6,7 @@ Windows and Linux compared PyEmuera 3.2.0 with saved Emuera 1.824+v24 observatio
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 1,650 | 0 | 1,248 |
+| Main scenarios | 2,898 | 1,771 | 0 | 1,127 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
@@ -58,7 +58,9 @@ For the 18 `ADDSPCHARA` cases, Native ordinary and debug launches reproduced the
 
 The 52 `PRINTDATA` family cases reuse both operating systems’ retained output from `d1ee5355` to compare execution order, state, stop locations and diagnostics. The seven wait cases replay one archived Enter on `7c93d0a3` and compare the game log for the state and completion markers after the wait. Wait duration is outside the comparison scope. [52 preserved comparisons](main-printdata-d1ee5355.zip) · [Retained streams](main-printdata-d1ee5355-readbacks.zip) · [Seven wait comparisons](main-printdata-wait-7c93d0a3.zip) · [Post-wait logs](main-printdata-wait-7c93d0a3-readbacks.zip)
 
-The cumulative result for the 2,898 main cases is 1,740 scoped matches and 1,158 unverified cases. Each case receipt identifies its engine by SHA-256. Unverified cases include missing Native observations, unmatched input or launch modes, and output differences whose comparison conditions remain incomplete. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
+The 19 MATH254 cases compare numeric results, evaluation order, state or diagnostic stops using retained output from both platforms. Twelve GETCONFIG, GETCONFIGS and STRJOIN error cases compare the evaluation order and selected variables through the diagnostic stop on the current candidate. [MATH254 comparisons](main-math254-d1ee5355.zip) · [Retained streams](main-math254-d1ee5355-readbacks.zip) · [Stopped-state method](stopped-state/README.md) · [Dual-platform stop comparisons](main-stopped-slots-adapter-7c93d0a3.zip) · [Stopped-state captures](main-stopped-slots-adapter-7c93d0a3-readbacks.zip)
+
+Each case receipt identifies its engine by SHA-256. Unverified cases include missing Native observations, unmatched input or launch modes, and output differences whose comparison conditions remain incomplete. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)

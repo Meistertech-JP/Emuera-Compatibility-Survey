@@ -15,10 +15,11 @@ import time
 from main import MAX_STREAM, encode, load_package, path_parts, stage as stage_main
 from native_expectations import (ENCODINGS, NATIVE_ERH_INVALID_HEADER, NATIVE_ERH_UNSUPPORTED,
                                  NATIVE_MACRO_READ_FAULT, NATIVE_SCRIPT_END, NATIVE_SHA256, change_from_native,
-                                 compare, evidence_path, identity, load, pyemuera_diagnostics)
+                                 compare, evidence_path, identity, load, pyemuera_diagnostics, selected_state)
 
 ROOT = Path(__file__).resolve().parents[2]
 SUITES = {"main": "cases", "syntax": "syntax", "supplemental": "supplemental-modes"}
+STOPPED_STATE_OBSERVER = ROOT / "harness/adapters/pyemuera_stopped_slots.py"
 
 
 def read_rows(path, key):
@@ -173,6 +174,11 @@ def read_adapter(path, engine):
         path_parts(adapter["diagnostic_file"])
     elif "diagnostic_file" in adapter:
         raise ValueError("diagnostic_file requires the survey-json diagnostic format")
+    if "selected_state_file" in adapter:
+        path = adapter["selected_state_file"]
+        if not isinstance(path, str):
+            raise ValueError("Invalid selected_state_file")
+        path_parts(path)
     return adapter
 
 
@@ -187,6 +193,12 @@ def arguments(adapter, engine, game, recipe):
         else:
             result.append(arg.replace("{engine}", str(engine)).replace("{game}", str(game)))
     return result
+
+
+def with_stopped_state_observer(adapter):
+    argv = adapter["argv"].copy()
+    argv.insert(argv.index("{engine}"), str(STOPPED_STATE_OBSERVER))
+    return dict(adapter, argv=argv, selected_state_file=".survey-selected-state.json")
 
 
 def decode(raw, encoding):
@@ -312,6 +324,13 @@ def execute(engine, adapter, recipe, folder, timeout):
             if diagnostic is not None:
                 raw["adapter_diagnostic"] = diagnostic
                 (folder / "adapter_diagnostic.json").write_bytes(diagnostic)
+        relative = adapter.get("selected_state_file")
+        if relative and not any(relative.casefold() == path.casefold() for path in recipe["files"]):
+            state = read_game_output(game, relative)
+            if state is not None:
+                observation["selected_state"] = selected_state(state)
+                raw["selected_state"] = state
+                (folder / "selected_state.bin").write_bytes(state)
         receipt = {"termination": termination, "exit_code": code,
                    "streams": {channel: {"size": len(data), "sha256": sha256(data).hexdigest()}
                                for channel, data in raw.items()}}
@@ -470,6 +489,12 @@ def acceptance(args, cases, recipes, selected, output):
                   for name in replay_modules}
     saved_routes = saved_main_routes(selected) if args.suite == 'main' else {}
     keys = sorted({key for case in selected for key in cases[case]})
+    state_keys = {key for case in selected for key in cases[case]
+                  if any(check["kind"] == "selected_state"
+                         for check in contracts.get((case, key), {}).get("checks", ()))}
+    state_adapter = with_stopped_state_observer(adapter) if state_keys and args.adapter is None else adapter
+    version_state_adapter = (with_stopped_state_observer(other_adapter)
+                             if state_keys and version and args.version_adapter is None else other_adapter)
     reuse = None
     if args.captured_run:
         directory = args.captured_run.resolve(strict=True)
@@ -483,9 +508,11 @@ def acceptance(args, cases, recipes, selected, output):
             return {"termination": "execution_unavailable", "reason": str(exc)}, None
 
     def replay(key):
+        current_adapter = state_adapter if key in state_keys else adapter
+        prior_adapter = version_state_adapter if key in state_keys else other_adapter
         current = (reuse(key) if reuse else
-                   safe_execute(engine, adapter, recipes[key], output / "captures" / key / "candidate"))
-        legacy = safe_execute(version, other_adapter, recipes[key], output / "captures" / key / "version") if version else None
+                   safe_execute(engine, current_adapter, recipes[key], output / "captures" / key / "candidate"))
+        legacy = safe_execute(version, prior_adapter, recipes[key], output / "captures" / key / "version") if version else None
         return key, (current, legacy)
 
     with ThreadPoolExecutor(max_workers=args.jobs) as workers:
@@ -542,6 +569,8 @@ def acceptance(args, cases, recipes, selected, output):
         'comparison_host': {'os': sys.platform, 'python': sys.implementation.name,
                             'python_version': list(sys.version_info[:3])},
     }
+    if (state_adapter is not adapter and reuse is None) or version_state_adapter is not other_adapter:
+        summary['replay_inputs']['state_observer_sha256'] = sha256(STOPPED_STATE_OBSERVER.read_bytes()).hexdigest()
     if saved_routes:
         summary['saved_evidence'] = {'cases': len(saved_routes), 'results': 'cases.jsonl'}
     return summary

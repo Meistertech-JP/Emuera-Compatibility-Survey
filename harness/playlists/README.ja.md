@@ -71,6 +71,8 @@ CONVERTの `OUTPUTLOG` 停止とUnicodeの `STRLENU` 停止は、元の観測用
 
 TRYJUMPFORM02で観測したスクリプト終端の診断は `{"stop":{"kind":"script_end","message":"予期しないスクリプト終端です"}}` で記録します。本家の原票には関数終端の見出しと理由があり、ファイル名・行番号はありません。
 
+停止時の変数を確認するケースでは、アダプターの `selected_state_file` にゲームルートからの相対パスを指定します。このUTF-8のJSONファイルには `{"RESULT:0":777,"RESULTS:0":"SENTINEL"}` のように、ケースで指定した変数と整数または文字列の値を記録します。状態を観測できない場合はファイルを出力せず、未確認となります。同梱のPyEmuera用アダプターは、ERBのフレームが解放される前に値を読み取ります。[本家の原票と観測方法](../../evidence/native-v24/playlist-replays-review05/stopped-state/README.ja.md)
+
 ## 入力と保存済み結果
 
 `review-05-current` では、追加観測222件のうち147件の既定主再生が、Windows・Linuxともに本家比較で `unverified` でした。次のコマンドで対象ID、または指定ケースの観測範囲・原票のパスとSHA-256・JSONポインター・後続ケースを確認できます。エンジンの起動は不要です。

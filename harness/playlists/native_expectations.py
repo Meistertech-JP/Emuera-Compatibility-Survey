@@ -86,6 +86,21 @@ def expected_line(root, source, cache):
     return content[index - 1]
 
 
+def selected_state(raw):
+    def unique(pairs):
+        fields = dict(pairs)
+        if len(fields) != len(pairs):
+            raise ValueError("Duplicate selected-state key")
+        return fields
+
+    state = json.loads(raw, object_pairs_hook=unique)
+    if not isinstance(state, dict) or not state or any(
+        not name or type(value) not in (int, str) for name, value in state.items()
+    ):
+        raise ValueError("Selected state must map variable names to integers or strings")
+    return state
+
+
 def lines(text):
     # Strip only the carriage return in CRLF. U+0085, U+2028, lone CR,
     # trailing spaces and blank lines can all be observable.
@@ -121,6 +136,14 @@ def load(root, suite, conditions, *, content=None):
         for check in row["checks"]:
             kind = check["kind"]
             channel = check["channel"]
+            if kind == channel == "selected_state":
+                source = check["expected"]
+                path = evidence_path(root, source["path"])
+                raw = path.read_bytes()
+                if set(source) != {"path", "sha256"} or sha256(raw).hexdigest() != source["sha256"]:
+                    raise ValueError(f"Invalid Native selected state for {row['id']}")
+                checks.append(dict(check, value=selected_state(raw)))
+                continue
             if kind == "transcript" and channel in ("analysis_log", "outputlog"):
                 if "prefix" in check or "line" in check["expected"]:
                     raise ValueError("A Native transcript must bind the entire evidence member")
@@ -225,7 +248,7 @@ def compare(contract, observation):
     for check in contract["checks"]:
         actual = observation.get(check["channel"])
         channel = check["channel"]
-        if check["kind"] in DIAGNOSTIC_CHANNELS:
+        if check["kind"] in DIAGNOSTIC_CHANNELS or check["kind"] == "selected_state":
             expected = check["value"]
             matches = [] if actual is None else [actual]
             outcome = ("unverified" if actual is None else "matched" if actual == expected else "different")
