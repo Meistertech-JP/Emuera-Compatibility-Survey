@@ -8,10 +8,12 @@ In Native compatibility mode, `summary.json` identifies the Native expectations,
 
 Run these commands from the survey root. Supply a PyEmuera zipapp and a new directory for each result. The examples put the engines and results beside the survey checkout.
 
+Native compatibility and observation modes stage fixtures in the system temporary directory. Saved logs and comparison records go to `--output`.
+
 | Playlist | Scope |
 | --- | --- |
 | `main` | All 2,898 main scenarios. Cases sharing the same ERB, configuration and inputs can refer to one execution. Some cases cover a stop boundary. |
-| `regression` | All 3,925 IDs for 3.1.0 and 4,187 for 3.2.0 review-05 build `0259df50…`. Use `list` for counts on earlier candidates. The zipapp's SHA-256 selects its test IDs and fixtures. |
+| `regression` | All 3,925 IDs for 3.1.0 and 4,240 for 3.2.0 review-05 build `3e124ac6…`. The zipapp's SHA-256 selects its test IDs and fixtures. Use `list` for counts by build. |
 | `syntax` | All 114 separately registered grammar cases. Diagnostics and stop locations are observations for invalid input. |
 | `supplemental` | All 83 registered execution modes across 16 supplementary items. The ledger also describes the four items without an independent executable mode. |
 
@@ -46,6 +48,8 @@ For the 24 supplemental modes with complete Native transcripts, the comparator c
 The supplemental modes compare substitution and continuation output, preprocessor and label warnings, load rejection, and macro behavior against the preserved Native observations. See the [case-level receipts for all 83 modes on Windows and Linux](../../evidence/native-v24/supplemental-diagnostics-review05/README.md).
 
 The [main](../../cases/native-expectations/main.jsonl), [grammar](../../cases/native-expectations/syntax.jsonl) and [supplemental](../../cases/native-expectations/supplemental.jsonl) expectations identify the original evidence path, SHA-256, encoding and line number. Decoding uses the specified encoding and maps CRLF line endings to LF. Spaces, values and the order of checked lines are preserved. A stop-location comparison covers the filename and line number. A stop-reason comparison uses the exact message after the Native error label and the message from a single diagnostic reported by the adapter. The result remains unverified if the adapter cannot identify a comparable diagnostic. Side effects before the stop have their own observation points.
+
+For division and remainder of the minimum signed 64-bit integer by `-1`, the comparison uses the exact Native arithmetic-overflow message printed after the unexpected-error heading. The stack trace is outside the comparison scope.
 
 `matched_scoped` describes agreement within the stated observations. Missing evidence, unavailable values and text differences that cannot be attributed to execution semantics, such as GUI wrapping, are `unverified`. Add `--version-engine` to the default comparison to evaluate a second implementation against the same Native observations. Improvements and regressions require determinate results for both engines.
 

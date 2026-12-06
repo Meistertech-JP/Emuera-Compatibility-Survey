@@ -6,7 +6,7 @@ Windows and Linux compared PyEmuera 3.2.0 with saved Emuera 1.824+v24 observatio
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 1,631 | 0 | 1,267 |
+| Main scenarios | 2,898 | 1,635 | 0 | 1,263 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
@@ -50,7 +50,7 @@ A separate real-Tk run using the same five cases matched the archived Native dis
 
 Two GCLEAR cases and one GQUERY230 case match the retained Native diagnostics, values or evaluation order on both systems using the original ERB filenames and settings. A separate real-Tk comparison covers 27 GUI conditions, including graphics and sprite operations. [Terminal receipts](main-graphics-cli-19383182.zip) · [Real-Tk observations](../../review05-graphics-original-tk/README.md)
 
-The cumulative result for the 2,898 main cases is 1,631 scoped matches and 1,267 unverified cases. Each case receipt identifies its engine by SHA-256. Unverified cases include missing Native observations, unmatched input or launch modes, and output differences whose comparison conditions remain incomplete. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
+The cumulative result for the 2,898 main cases is 1,635 scoped matches and 1,263 unverified cases. Each case receipt identifies its engine by SHA-256. Unverified cases include missing Native observations, unmatched input or launch modes, and output differences whose comparison conditions remain incomplete. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)

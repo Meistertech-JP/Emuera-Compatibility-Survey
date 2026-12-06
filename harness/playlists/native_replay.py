@@ -249,7 +249,8 @@ def execute(engine, adapter, recipe, folder, timeout):
     if recipe.get("clock_control"):
         raise ValueError("The fixed-clock control is available through the explicit version replay")
     folder.mkdir(parents=True)
-    with TemporaryDirectory(dir=folder) as scratch:
+    # Windows process creation has a shorter limit for the working directory.
+    with TemporaryDirectory(prefix="emuera-replay-") as scratch:
         home = Path(scratch)
         game = home / "game"
         stage(game, recipe)
@@ -343,7 +344,7 @@ def observe_native(exe, recipe, folder, timeout, lock):
     from harness import check_lock, shared_lock, wait_for_native_absence
 
     folder.mkdir(parents=True)
-    with TemporaryDirectory(dir=folder, ignore_cleanup_errors=True) as scratch:
+    with TemporaryDirectory(prefix="emuera-native-", ignore_cleanup_errors=True) as scratch:
         game = Path(scratch) / "game"
         stage(game, recipe)
         staged = game / "Emuera1824+v24.exe"
