@@ -19,6 +19,11 @@ NATIVE_UTF16_SCALAR_REASON = re.compile(
     r"有効な Unicode \(UTF-16\) 文字が含まれていません。$"
 )
 NATIVE_UTF16_SCALAR_PARAMETER = "パラメーター名:s"
+NATIVE_UNICODEBYTE_FAULT = (
+    "System.ArgumentOutOfRangeException:インデックスが範囲を超えています。"
+    "負でない値で、コレクションのサイズよりも小さくなければなりません。",
+    "パラメーター名:startIndex",
+)
 NATIVE_REASON = "エラー内容："
 NATIVE_READER_REASON = "MinorShift.Emuera.Sub.CodeEE:"
 NATIVE_ARGUMENT_EXCEPTION = "System.ArgumentException:"
@@ -34,7 +39,7 @@ DIAGNOSTIC_CHANNELS = {
     "erh_load_rejection": "erh_load_rejection",
     "erh_header_line_rejection": "erh_header_line_rejection", "unexpected_stop": "unexpected_stop",
     "script_end": "script_end", "utf16_scalar_stop": "utf16_scalar_stop",
-    "erb_load_stop": "erb_load_stop",
+    "erb_load_stop": "erb_load_stop", "unicodebyte_stop": "unicodebyte_stop",
 }
 
 
@@ -211,13 +216,18 @@ def load(root, suite, conditions, *, content=None):
                 if (line, expected_line(root, following, cache)) != NATIVE_SCRIPT_END:
                     raise ValueError(f"Unrecognized Native script-end diagnostic for {row['id']}")
                 checks.append(dict(check, value=list(NATIVE_SCRIPT_END)))
-            elif kind == "utf16_scalar_stop":
+            elif kind in ("utf16_scalar_stop", "unicodebyte_stop"):
                 source = check["expected"]
                 reason = expected_line(root, dict(source, line=source["line"] + 1), cache)
                 parameter = expected_line(root, dict(source, line=source["line"] + 2), cache)
-                value = utf16_scalar_stop(line, reason, parameter)
+                if kind == "utf16_scalar_stop":
+                    value = utf16_scalar_stop(line, reason, parameter)
+                else:
+                    stop = NATIVE_UNEXPECTED_STOP.fullmatch(line)
+                    value = ([stop[1].casefold(), int(stop[2]), reason, parameter]
+                             if stop and (reason, parameter) == NATIVE_UNICODEBYTE_FAULT else None)
                 if value is None:
-                    raise ValueError(f"Unrecognized Native UTF-16 scalar conversion stop for {row['id']}")
+                    raise ValueError(f"Unrecognized Native diagnostic for {row['id']}: {kind}")
                 checks.append(dict(check, value=value))
             elif kind == "erb_load_stop":
                 source = check["expected"]
@@ -313,6 +323,14 @@ def pyemuera_diagnostics(stderr, exit_code, stdout=None):
     stops = [match for line in physical if (match := PYEMUERA_STOP.fullmatch(line))]
     if len(stops) != 1:
         if not stops and exit_code == 1 and len(physical) >= 2:
+            unicodebyte = [
+                [stop[1].casefold(), int(stop[2]), reason, parameter]
+                for line, reason, parameter in zip(physical, physical[1:], physical[2:])
+                if (reason, parameter) == NATIVE_UNICODEBYTE_FAULT
+                and (stop := NATIVE_UNEXPECTED_STOP.fullmatch(line))
+            ]
+            if len(unicodebyte) == 1:
+                return {"unicodebyte_stop": unicodebyte[0]}
             if len(physical) >= 3 and (fault := utf16_scalar_stop(*physical[:3])) is not None:
                 return {"utf16_scalar_stop": fault}
             if physical[1] == NATIVE_MACRO_READ_FAULT and (stop := NATIVE_UNEXPECTED_STOP.fullmatch(physical[0])):
@@ -329,6 +347,8 @@ def pyemuera_diagnostics(stderr, exit_code, stdout=None):
     location = [name, int(stop[2])]
     diagnostic = {"diagnostic": location, "diagnostic_message": stop[4]}
     if exit_code == 1 and name.endswith(".erb"):
+        if stop[3] == "E_ARGUMENT" and stop[4] == "UNICODEBYTE requires a nonempty string":
+            diagnostic["unicodebyte_stop"] = [*location, stop[4]]
         if stop[3] in ("E_DECLARATION", "E_TYPE") and stdout is not None and lines(stdout) == ["Now Loading...", ""]:
             diagnostic["erb_load_stop"] = [*location, stop[4]]
         elif stop[3] == "E_LOAD" and stop[4] == NATIVE_ERB_ABORT and stdout is not None:

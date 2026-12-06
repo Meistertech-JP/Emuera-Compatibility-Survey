@@ -6,11 +6,13 @@ Windows and Linux compared PyEmuera 3.2.0 with saved Emuera 1.824+v24 observatio
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 1,934 | 0 | 964 |
+| Main scenarios | 2,898 | 1,997 | 25 | 876 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
-The main scenario row counts terminal replays. Retained Tk runs also cover 24 scenarios that remained unverified in the terminal. The runs used the same ERB and configuration and compare returns, state, sampled pixels, or diagnostics at a stop. The Tk collection has 25 matches on the earlier build and two on a corrected build. Three scenarios also matched in the terminal and are counted there. Including those Tk runs, 1,958 distinct cases match Native within the observed scope and 940 remain unverified. [Case IDs and receipts](main.json) · [Tk observation scope](../../review05-graphics-original-tk/README.md)
+Both operating systems replayed all 114 syntax cases and 83 supplemental modes on build `0d22fcfc`. The condition keys, Native expectations and per-observation verdicts agree across the two platforms. [Syntax receipts](../syntax-diagnostics-review05/syntax-replays-0d22fcfc.zip) · [Supplemental receipts](supplemental-replays-0d22fcfc.zip)
+
+The main scenario row counts terminal replays. Retained Tk runs also cover 24 scenarios that remained unverified in the terminal. The runs used the same ERB and configuration and compare returns, state, sampled pixels, or diagnostics at a stop. The Tk collection has 25 matches on the earlier build and two on a corrected build. Three scenarios also matched in the terminal and are counted there. Including those Tk runs gives 2,021 distinct scoped Native matches, 25 differences and 852 unverified cases. [Case IDs and receipts](main.json) · [Tk observation scope](../../review05-graphics-original-tk/README.md)
 
 The initial full run matched 676 cases. The 89 PRINTKD cases compare the entire shared `OUTPUTLOG`, including state markers. The 41 CSV numeric cases use the original ERB, CSV and configuration and compare selected output, argument evaluation order, stop locations and diagnostics recorded in two Native runs. Four additional CSV numeric cases gained checks for their observed output and stop but remain unverified because the original setup did not reach all intended conditions. [PRINTKD evidence](../../printkd212-replay/shared-run.json) · [CSV numeric evidence](../../csvnum-original-results/index.json)
 
@@ -77,6 +79,12 @@ The corrected build `0d22fcfc` matched all 43 cases on both operating systems, i
 For 43 string cases, the recorded input files matched the replay inputs. The retained Native logs and both platform captures from build `d1ee5355` matched the evaluation order and before-and-after state in 37 cases. The other six matched state before the stop, the stop location and its diagnostic reason. [Per-case string comparison](main-string-retained43-d1ee5355.zip)
 
 The original inputs for 14 more assignment cases were replayed on both operating systems with build `0d22fcfc`. The ordered markers before the stop, the stop location and its diagnostic reason matched Native. [Per-case assignment comparison](operator263-0d22fcfc.zip)
+
+Both operating systems replayed all 2,898 main scenarios with build `0d22fcfc`. The condition keys and per-observation verdicts agreed. A follow-up compared saved streams from the same run for 22 more cases. It covered argument evaluation and the stop when a CSV lookup references an undefined character, Unicode text, branches selected by SELECTCASE, and display-buffer return values. [Full replay comparisons](main-replays-0d22fcfc.zip) · [Follow-up comparisons](main-retained-22-0d22fcfc.zip) · [Follow-up streams and sources](main-retained-22-streams-0d22fcfc.zip)
+
+The original inputs for eight more Unicode cases reproduced the archived Native logs byte for byte. Build `0d22fcfc` matched six within the observed scope and differed in the displayed diagnostics for the two empty-string `UNICODEBYTE` cases. Build `657d600e` matched the pre-stop state, stop line, exception type, text and parameter name on both platforms. [Eight Native reruns and comparisons before the fix](main-ucunit8-original-0d22fcfc.zip) · [Two cases after the fix](main-unicodebyte2-657d600e.zip)
+
+Both platforms replayed 58 CSV cases under their original ERB and CSV filenames. Thirty-three matched. Twenty-four differed in the spacing of the terminal's log-save notice, and one differed because the Native saved log wrapped 33 lines. All 58 matched the indexed script output, and the stopping location and reason matched in all 54 diagnostic stops. The complete-output verdict retains the differences. [Case results and output on both platforms](main-csv-restored58-0d22fcfc.zip) · [Original filenames and Native evidence](main-csv-restored58-sources.zip)
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)
