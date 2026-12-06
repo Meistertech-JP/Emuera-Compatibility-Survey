@@ -86,6 +86,11 @@ def load_native_playlist_replay(root, suite):
                         check_counts=dict(Counter(check['outcome'] for check in obs['checks'])),
                         evidence=sorted({check['source']['path'] for check in obs['checks']}),
                     ))
+                    if capture.get('raw_streams_included') is True:
+                        conditions[-1]['observations'] = [
+                            {key: check[key] for key in ('channel', 'outcome', 'expected', 'actual')}
+                            for check in obs['checks']
+                        ]
                 old_keys = [row['condition_key'] for row in previous['conditions']] if previous else []
                 new_keys = [row['condition_key'] for row in conditions]
                 if previous and old_keys != new_keys:
@@ -184,8 +189,10 @@ def _native_playlist_records(root, report, capture, engine):
                     if len(record['conditions']) != 1:
                         raise ValueError(f'{suite} Native replay stream requires a single condition: {record["id"]}')
                     streams = record['conditions'][0]['candidate_run']['streams']
-                    for channel in ('stdout', 'stderr'):
+                    for channel in ('stdout', 'stderr', 'outputlog'):
                         relative = f'{record["id"]}/{channel}.bin'
+                        if channel == 'outputlog' and f'{host}/{relative}' not in declared:
+                            continue
                         raw = read(relative)
                         info = streams[channel]
                         if (len(raw) != info['size'] or archive['members'][f'{host}/{relative}'] != info['sha256']):

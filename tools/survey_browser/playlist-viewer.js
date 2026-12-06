@@ -272,6 +272,18 @@ function plCase(article,index,id) {
                                 text_difference_unclassified: bilingual('未分類の表示差', 'Unclassified display difference')};
                             details.append(el('p', `${labels[state] || state} · ${count}`));
                         }
+                        for (const point of condition.observations ?? []) {
+                            const status = point.outcome === 'matched'
+                                ? bilingual('一致', 'Match') : bilingual('判定', 'Verdict') + ' ' + point.outcome;
+                            details.append(plDisclosure(point.channel + ' · ' + status, () => {
+                                const readback = el('section');
+                                readback.append(el('pre', bilingual('本家', 'Native') + '\n'
+                                    + JSON.stringify(point.expected, null, 2)),
+                                el('pre', bilingual('実測', 'Observed') + '\n'
+                                    + JSON.stringify(point.actual, null, 2)));
+                                return readback;
+                            }));
+                        }
                         for (const missing of condition.missing) details.append(el('p', missing));
                         if (condition.evidence.length) details.append(plSources(condition.evidence));
                         return details;
