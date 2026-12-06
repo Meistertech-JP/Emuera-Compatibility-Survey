@@ -45,7 +45,7 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def main(engine, fixture, native_log, harness, output):
+def main(engine, fixture, native_log, harness, output, *, compare=None):
     output.mkdir()
     source = output / "input"
     with ZipFile(fixture) as archive:
@@ -90,7 +90,7 @@ def main(engine, fixture, native_log, harness, output):
     outcomes = {}
     for name, expected in native.items():
         actual = observed.get(name)
-        same = actual == expected
+        same = actual == expected if compare is None else compare(name, native, observed)
         row = {"result": "match" if same else "difference",
                "image_sha256": digest((source / "RESOURCES" / name).read_bytes()),
                "expected_return": expected["return"], "expected_size": expected["size"]}
