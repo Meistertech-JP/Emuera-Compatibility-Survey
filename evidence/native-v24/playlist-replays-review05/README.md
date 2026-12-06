@@ -10,6 +10,8 @@ Windows and Linux compared PyEmuera 3.2.0 with saved Emuera 1.824+v24 observatio
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
+The main scenario row counts terminal replays. Retained Tk runs also cover 24 scenarios that remained unverified in the terminal. The runs used the same ERB and configuration and compare returns, state, sampled pixels, or diagnostics at a stop. The Tk collection has 25 matches on the earlier build and two on a corrected build. Three scenarios also matched in the terminal and are counted there. These evidence sets cover 1,858 distinct scenarios and leave 1,040 outside that count. [Case IDs and receipts](main.json) · [Tk observation scope](../../review05-graphics-original-tk/README.md)
+
 The initial full run matched 676 cases. The 89 PRINTKD cases compare the entire shared `OUTPUTLOG`, including state markers. The 41 CSV numeric cases use the original ERB, CSV and configuration and compare selected output, argument evaluation order, stop locations and diagnostics recorded in two Native runs. Four additional CSV numeric cases gained checks for their observed output and stop but remain unverified because the original setup did not reach all intended conditions. [PRINTKD evidence](../../printkd212-replay/shared-run.json) · [CSV numeric evidence](../../csvnum-original-results/index.json)
 
 Both operating systems replayed 154 cases with newly bound Native evidence using the same engine artifact and the condition keys from the full run. The follow-up includes 64 FIND, 36 MATCHARRAY, 24 MONEY and 30 CSVTEMPLATEINVOKE cases. [Follow-up receipts for both operating systems](main-followup-f40bb2d9-154.zip)

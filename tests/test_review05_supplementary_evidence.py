@@ -84,6 +84,10 @@ class SupplementaryEvidenceTest(unittest.TestCase):
         saved = result['cases'][graphics]
         self.assertEqual({entry['outcome'] for entry in saved['native_playlist_replay']['platforms'].values()},
                          {'unverified'})
+        followup = saved['native_playlist_replay']['gui_followup']
+        self.assertEqual(followup['outcome'], 'matched_scoped')
+        self.assertEqual(set(followup['engine_sha256_by_host']), {'windows', 'linux'})
+        self.assertEqual(followup['registered_case_id'], 'REVIEW05_GRAPHICS_TK_' + graphics)
         group = next(group for group in saved['registered_followups']
                      if group['case']['id'] == 'REVIEW05_GRAPHICS_TK_' + graphics)
         self.assertIn(graphics, group['related_case_ids'])

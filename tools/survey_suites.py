@@ -100,7 +100,38 @@ def load_native_playlist_replay(root, suite):
         if Counter(row['platforms'][host]['outcome'] for row in results.values()) != report.get(
                 'combined_outcomes', report['outcomes']):
             raise ValueError(f'Incorrect {suite} Native replay total: {host}')
+    if suite == 'main' and (followup := report.get('gui_followup')):
+        _attach_native_gui_followup(root, followup, report['native_sha256'], engine_pins, results)
     return results
+
+
+def _attach_native_gui_followup(root, followup, native_sha, engine_pins, results):
+    """Attach the already observed GUI scope without replacing the terminal verdict."""
+    path = followup['path']
+    raw = repository_file(root, path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != followup['sha256']:
+        raise ValueError('Saved Native GUI comparison digest differs')
+    report = json.loads(raw, object_pairs_hook=_unique_keys)
+    if report['native_engine_sha256'] != native_sha:
+        raise ValueError('Saved GUI comparison has a different Native engine')
+    ids = followup['case_ids']
+    observations = {row['case_id']: row for row in report['cases']}
+    if len(observations) != len(report['cases']) or ids != sorted(set(ids)):
+        raise ValueError('Saved GUI comparison contains duplicate case IDs')
+    for cid in ids:
+        if cid not in results or cid not in observations:
+            raise ValueError(f'Unknown saved GUI comparison: {cid}')
+        row = observations[cid]
+        platforms = {host: row[f'{host}_engine_sha256'] for host in ('windows', 'linux')}
+        if (row['outcome'] != 'matched_scoped'
+                or any(('pyemuera', pin) not in engine_pins for pin in platforms.values())
+                or any(platform['outcome'] != 'unverified' for platform in results[cid]['platforms'].values())):
+            raise ValueError(f'Invalid saved GUI comparison scope: {cid}')
+        results[cid]['gui_followup'] = {'receipt': path, 'receipt_sha256': followup['sha256'],
+                                        'outcome': row['outcome'], 'native': row['native'],
+                                        'engine_sha256_by_host': platforms,
+                                        'registered_case_id': row['related_record'],
+                                        'stop_observed': row['stop_observed']}
 
 
 def _native_playlist_records(root, report, capture, engine):
