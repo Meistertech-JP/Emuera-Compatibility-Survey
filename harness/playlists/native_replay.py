@@ -55,7 +55,7 @@ def merge_recovered_main(root, cases, recipes):
         relocations = condition.get("relocations", {})
         precreated = condition.get("precreated_directories", [])
         stdin = condition.get("stdin_hex", "")
-        if "stdin_hex" in condition and (not previous_key or stdin != "0a"):
+        if "stdin_hex" in condition and (not previous_key or stdin not in ("0a", "0d0a")):
             raise ValueError(f"Recovered input must be one recorded Enter: {case}")
         if (not isinstance(references, dict) or not references or not isinstance(directories, list)
                 or not isinstance(relocations, dict) or (relocations and not previous_key)

@@ -208,6 +208,25 @@ class NativeComparisonTest(unittest.TestCase):
                 line = ' ' if case == 'PRINTDWEMPTY01' else 'X  Y'
                 self.assertIn(line, check['value'])
 
+    def test_printdata_wait_replays_the_recorded_crlf_and_reads_the_game_log(self):
+        root = Path(__file__).resolve().parents[2]
+        cases, recipes = plan('main')
+        original = json.loads((root/'evidence/printdata-original-results/index.json').read_bytes())['cases']
+        controls = {case: row for case,row in original.items() if row['candidate']['stdin_hex']}
+        self.assertEqual(len(controls), 7)
+        contracts = load(root, 'main', {(case, key) for case, keys in cases.items() for key in keys})
+        for case, row in controls.items():
+            with self.subTest(case=case):
+                key, = cases[case]
+                recipe = recipes[key]
+                self.assertEqual(bytes.fromhex(recipe['stdin_hex']), b'\r\n')
+                self.assertEqual(recipe['stdin_hex'], row['candidate']['stdin_hex'])
+                self.assertEqual({name:sha256(data).hexdigest() for name,data in recipe['files'].items()},
+                                 row['inputs_sha256'])
+                checks = contracts[case,key]['checks']
+                self.assertEqual({check['channel'] for check in checks}, {'outputlog'})
+                self.assertTrue(any(check.get('line','').startswith('DERIVED_DONE ') for check in checks))
+
     def test_displaylines_restores_the_native_filename_and_keeps_the_empty_csv(self):
         cases, recipes = plan('main')
         key, = cases['DISPLAYLINES202_C202_20']
