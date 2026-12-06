@@ -2,11 +2,11 @@
 
 [日本語](README.ja.md)
 
-Windows and Linux ran the same PyEmuera 3.2.0 artifact against saved Emuera 1.824+v24 observations. Every case had the same condition keys and verdict on both operating systems.
+Windows and Linux compared PyEmuera 3.2.0 with saved Emuera 1.824+v24 observations. Each comparison used the same artifact on both operating systems. The condition keys and verdicts agreed for each case.
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 1,544 | 0 | 1,354 |
+| Main scenarios | 2,898 | 1,566 | 0 | 1,332 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
