@@ -11,7 +11,7 @@ from zipfile import ZipFile
 TOOLS = Path(__file__).resolve().parents[1] / 'tools'
 sys.path.insert(0, str(TOOLS))
 import case_database as db
-from survey_suites import load_suites
+from survey_suites import _native_playlist_records, load_suites
 
 
 class SuiteDatabaseTests(unittest.TestCase):
@@ -135,6 +135,28 @@ class SuiteDatabaseTests(unittest.TestCase):
         self.write_sources()
         with self.assertRaisesRegex(ValueError,'misassigned observation'):
             self.ingest()
+
+    def test_native_playlist_stream_must_match_both_archive_and_execution_receipt(self):
+        root = TOOLS.parent
+        path = root/'evidence/native-v24/playlist-replays-review05/main.json'
+        report = json.loads(path.read_bytes())
+        capture = next(row for row in report['followups']
+                       if row['archive']['path'].endswith('main-ref-load-stops-7c93d0a3.zip'))
+        engine = capture['engine_sha256']
+        self.assertEqual([len(rows) for _, rows in _native_playlist_records(root, report, capture, engine)], [3, 3])
+        metadata = capture['archive']
+        with ZipFile(root/metadata['path']) as original:
+            members = {name: original.read(name) for name in original.namelist()}
+        name = next(name for name in members if name.endswith('/stdout.bin'))
+        members[name] += b'Unexpected\n'
+        metadata['members'][name] = hashlib.sha256(members[name]).hexdigest()
+        bad = self.root/'modified.zip'
+        with ZipFile(bad, 'x') as archive:
+            for name, payload in members.items():
+                archive.writestr(name, payload)
+        metadata.update(path=bad.name, sha256=hashlib.sha256(bad.read_bytes()).hexdigest())
+        with self.assertRaisesRegex(ValueError, 'Native replay stream receipt'):
+            list(_native_playlist_records(self.root, report, capture, engine))
 
 
 if __name__ == '__main__':

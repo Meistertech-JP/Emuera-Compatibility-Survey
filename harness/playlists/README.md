@@ -63,6 +63,8 @@ To expose a saved log, specify a game-relative `outputlog` and `outputlog_encodi
 
 An adapter may include `"kind":"header_load"` for a header-load rejection matching the observed Native warning or `"kind":"unexpected_runtime"` for the observed VARSIZE exception. Supply the observed message and location in both cases. Leave `kind` absent for a regular runtime stop.
 
+Use `"kind":"erb_load"` for a declaration that stops ERB loading before the script starts. Record the declaration diagnostic, including its filename, line number and reason. The bundled adapter can read a declaration error from stderr or, when the loader reports a general stop there, pair it with the specific warning printed on stdout.
+
 For the script-end diagnostic recorded by TRYJUMPFORM02, supply `{"stop":{"kind":"script_end","message":"予期しないスクリプト終端です"}}`. The Native record includes the function-end heading and reason, with no file or line number.
 
 The CONVERT `OUTPUTLOG` stop and Unicode `STRLENU` stop have separate condition keys for the original and corrected observers. The originals cover output and diagnosis up to the stop. The corrected observers cover the radix-1 rejection and the four Unicode slices through the completion marker, respectively.

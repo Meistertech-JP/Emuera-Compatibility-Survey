@@ -26,12 +26,15 @@ NATIVE_ERH_UNSUPPORTED = "この機能は現バージョンでは使えません
 NATIVE_ERH_INVALID_HEADER = "ヘッダーの中に#で始まらない行があります"
 NATIVE_ERH_WARNING = re.compile(r"^警告Lv2:([^/\\]+?\.ERH):([1-9]\d*)行目:(.+)$", re.I)
 NATIVE_ERH_ABORT = "ERHの読み込み中にエラーが発生したため処理を終了しました"
+NATIVE_ERB_WARNING = re.compile(r"^警告Lv2:([^/\\]+?\.ERB):([1-9]\d*)行目:(.+)$", re.I)
+NATIVE_ERB_ABORT = "ERBコードに解釈不可能な行があるためEmueraを終了します"
 PYEMUERA_STOP = re.compile(r"^([^\r\n]+?):(\d+): (E_[A-Z_]+): (.+)$")
 DIAGNOSTIC_CHANNELS = {
     "stop_location": "diagnostic", "stop_reason": "diagnostic_message",
     "erh_load_rejection": "erh_load_rejection",
     "erh_header_line_rejection": "erh_header_line_rejection", "unexpected_stop": "unexpected_stop",
     "script_end": "script_end", "utf16_scalar_stop": "utf16_scalar_stop",
+    "erb_load_stop": "erb_load_stop",
 }
 
 
@@ -185,6 +188,14 @@ def load(root, suite, conditions, *, content=None):
                 if value is None:
                     raise ValueError(f"Unrecognized Native UTF-16 scalar conversion stop for {row['id']}")
                 checks.append(dict(check, value=value))
+            elif kind == "erb_load_stop":
+                source = check["expected"]
+                stop = NATIVE_ERB_WARNING.fullmatch(line)
+                declaration = expected_line(root, dict(source, line=source["line"] + 1), cache)
+                abort = expected_line(root, dict(source, line=source["line"] + 2), cache)
+                if not stop or not declaration.startswith(("#DIM ", "#DIMS ")) or abort != NATIVE_ERB_ABORT:
+                    raise ValueError(f"Unrecognized Native ERB declaration load stop for {row['id']}")
+                checks.append(dict(check, value=[stop[1].casefold(), int(stop[2]), stop[3]]))
             elif kind in ("erh_load_rejection", "erh_header_line_rejection", "unexpected_stop"):
                 pattern, message, confirmation = {
                     "erh_load_rejection": (NATIVE_ERH_WARNING, NATIVE_ERH_UNSUPPORTED, NATIVE_ERH_ABORT),
@@ -264,7 +275,7 @@ def change_from_native(current, previous):
             ("different", "different"): "both_differ_from_native"}.get((previous, current), "undetermined")
 
 
-def pyemuera_diagnostics(stderr, exit_code):
+def pyemuera_diagnostics(stderr, exit_code, stdout=None):
     if stderr is None:
         return {}
     physical = lines(stderr)
@@ -281,11 +292,21 @@ def pyemuera_diagnostics(stderr, exit_code):
             tail = physical[-3:-1] if physical[-1] == "" else physical[-2:]
             if tuple(tail) == NATIVE_SCRIPT_END:
                 return {"script_end": list(NATIVE_SCRIPT_END)}
-        return {"diagnostic": [], "diagnostic_message": "", "script_end": []} if not stops and exit_code == 0 else {}
+        return {"diagnostic": [], "diagnostic_message": "", "script_end": [], "erb_load_stop": []} if not stops and exit_code == 0 else {}
     stop = stops[0]
     name = PurePosixPath(stop[1].replace("\\", "/")).name.casefold()
     location = [name, int(stop[2])]
     diagnostic = {"diagnostic": location, "diagnostic_message": stop[4]}
+    if exit_code == 1 and name.endswith(".erb"):
+        if stop[3] in ("E_DECLARATION", "E_TYPE") and stdout is not None and lines(stdout) == ["Now Loading...", ""]:
+            diagnostic["erb_load_stop"] = [*location, stop[4]]
+        elif stop[3] == "E_LOAD" and stop[4] == NATIVE_ERB_ABORT and stdout is not None:
+            printed = lines(stdout)
+            if len(printed) == 5 and printed[0] == "Now Loading..." and printed[3:] == [NATIVE_ERB_ABORT, ""]:
+                warning = NATIVE_ERB_WARNING.fullmatch(printed[1])
+                if (warning and [warning[1].casefold(), int(warning[2])] == location
+                        and printed[2].startswith(("#DIM ", "#DIMS "))):
+                    diagnostic["erb_load_stop"] = [*location, warning[3]]
     if (exit_code == 1 and name.endswith(".erh") and stop[3] == "E_UNSUPPORTED" and
             stop[4] in ("ERH directive #FUNCTION", "ERH directive #FUNCTIONS")):
         diagnostic["erh_load_rejection"] = location

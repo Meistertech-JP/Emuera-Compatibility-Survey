@@ -10,7 +10,7 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'playlists'))
 from native_replay import (adapter_diagnostics, execute, merge_recovered_main, native_command,
                            normalize_analysis_path, plan, read_adapter)
-from native_expectations import (NATIVE_ERH_INVALID_HEADER, NATIVE_MACRO_READ_FAULT, NATIVE_SCRIPT_END, NATIVE_SHA256,
+from native_expectations import (NATIVE_ERB_ABORT, NATIVE_ERH_INVALID_HEADER, NATIVE_MACRO_READ_FAULT, NATIVE_SCRIPT_END, NATIVE_SHA256,
                                  change_from_native, compare, load, pyemuera_diagnostics)
 
 
@@ -97,6 +97,40 @@ class NativeComparisonTest(unittest.TestCase):
         result = compare(self.contract(), {'stdout': 'RESULT=\n7 \n'})
         self.assertEqual(result['checks'][0]['outcome'], 'text_difference_unclassified')
         self.assertEqual(result['outcome'], 'unverified')
+
+    def test_erb_load_stop_binds_reason_location_and_abort(self):
+        reason = '参照型変数には初期値を設定できません'
+        warning = f'警告Lv2:MAIN.ERB:4行目:{reason}'
+        raw = f'Now Loading...\r\n{warning}\r\n#DIM REF R = 7\r\n{NATIVE_ERB_ABORT}\r\n'.encode('utf-16')
+        (self.root / 'evidence/native.log').write_bytes(raw)
+        check = self.row['checks'][0]
+        check.update(kind='erb_load_stop', channel='erb_load_stop')
+        check.pop('prefix')
+        check['expected'].update(sha256=sha256(raw).hexdigest(), line=2)
+        contract = self.contract()
+        declaration_error = f'ERB/MAIN.ERB:4: E_DECLARATION: {reason}\n'
+        load_error = f'ERB/MAIN.ERB:4: E_LOAD: {NATIVE_ERB_ABORT}\n'
+        stdout = raw.decode('utf-16')
+        structured = {'stop': {'kind': 'erb_load', 'file': 'MAIN.ERB', 'line': 4, 'message': reason}}
+        self.assertEqual(compare(contract, adapter_diagnostics(json.dumps(structured).encode()))['outcome'],
+                         'matched_scoped')
+        for stderr, output in ((declaration_error, 'Now Loading...\n'), (load_error, stdout)):
+            with self.subTest(stderr=stderr):
+                self.assertEqual(compare(contract, pyemuera_diagnostics(stderr, 1, output))['outcome'],
+                                 'matched_scoped')
+                self.assertEqual(compare(contract, pyemuera_diagnostics(stderr, 0, output))['outcome'],
+                                 'unverified')
+        for mutated in (stdout.replace('Lv2', 'Lv1'), stdout.replace('4行目', '5行目'),
+                        stdout.replace(NATIVE_ERB_ABORT, 'CONTINUED')):
+            self.assertEqual(compare(contract, pyemuera_diagnostics(load_error, 1, mutated))['outcome'],
+                             'unverified')
+        changed = pyemuera_diagnostics(load_error, 1, stdout.replace(reason, reason + ' '))
+        self.assertEqual(compare(contract, changed)['outcome'], 'different')
+        bad_raw = raw.decode('utf-16').replace(NATIVE_ERB_ABORT, 'CONTINUED').encode('utf-16')
+        (self.root / 'evidence/native.log').write_bytes(bad_raw)
+        check['expected']['sha256'] = sha256(bad_raw).hexdigest()
+        with self.assertRaisesRegex(ValueError, 'Unrecognized Native ERB declaration load stop'):
+            self.contract()
 
     def test_wrapped_output_requires_an_explicit_adjacent_row_and_preserves_spacing(self):
         raw = 'BEFORE  \r\n 7 \r\nUNRELATED\r\n'.encode('utf-16')

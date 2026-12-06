@@ -204,7 +204,7 @@ def adapter_diagnostics(data):
         return {}
     record = json.loads(data.decode("utf-8"))
     if record == {"stop": None}:
-        return {"diagnostic": [], "diagnostic_message": "", "script_end": []}
+        return {"diagnostic": [], "diagnostic_message": "", "script_end": [], "erb_load_stop": []}
     if not isinstance(record, dict) or set(record) != {"stop"} or not isinstance(record["stop"], dict):
         raise ValueError("Invalid survey-json diagnostic record")
     stop = record["stop"]
@@ -222,6 +222,8 @@ def adapter_diagnostics(data):
     kind = stop.get("kind", "runtime")
     if kind == "runtime":
         return {"diagnostic": location, "diagnostic_message": message}
+    if kind == "erb_load" and name.lower().endswith(".erb"):
+        return {"erb_load_stop": [*location, message]}
     if kind == "unexpected_runtime" and name.lower().endswith(".erb") and message == NATIVE_MACRO_READ_FAULT:
         return {"unexpected_stop": location}
     if kind == "header_load" and name.lower().endswith(".erh"):
@@ -303,7 +305,7 @@ def execute(engine, adapter, recipe, folder, timeout):
         if observation.get("analysis_log") is not None:
             observation["analysis_log"] = normalize_analysis_path(observation["analysis_log"], game)
         if adapter.get("diagnostics") == "pyemuera-stderr":
-            observation.update(pyemuera_diagnostics(observation["stderr"], code))
+            observation.update(pyemuera_diagnostics(observation["stderr"], code, observation["stdout"]))
         elif adapter.get("diagnostics") == "survey-json":
             diagnostic = read_game_output(game, adapter["diagnostic_file"])
             observation.update(adapter_diagnostics(diagnostic))
@@ -400,7 +402,7 @@ def import_capture(directory, suite, engine_hash, cases, recipes, encoding, root
             codec = "utf-8" if recipes[key].get("python_flags") == ["-X", "utf8"] else encoding
             text = {"stdout": decode(verified(root / "blobs" / stdout["sha256"], stdout), codec)}
             text.update(pyemuera_diagnostics(
-                decode(verified(root / "blobs" / stderr["sha256"], stderr), codec), observed["exit"]))
+                decode(verified(root / "blobs" / stderr["sha256"], stderr), codec), observed["exit"], text["stdout"]))
             if outputlog:
                 text["outputlog"] = decode(verified(root / "blobs" / outputlog["sha256"], outputlog), "utf-16")
             return {"termination": "exit", "exit_code": observed["exit"], "capture_reused": True,
@@ -414,7 +416,7 @@ def import_capture(directory, suite, engine_hash, cases, recipes, encoding, root
             log = observed["outputlog_latest"]
             text = {"stdout": decode(verified(root / stdout["path"], stdout), encoding)}
             text.update(pyemuera_diagnostics(
-                decode(verified(root / stderr["path"], stderr), encoding), observed["exit_code"]))
+                decode(verified(root / stderr["path"], stderr), encoding), observed["exit_code"], text["stdout"]))
             if log:
                 text["outputlog"] = decode(verified(root / log["path"], log), "utf-16")
             return {"termination": "exit", "exit_code": observed["exit_code"], "capture_reused": True,
@@ -424,7 +426,7 @@ def import_capture(directory, suite, engine_hash, cases, recipes, encoding, root
         result = observed["observed"]
         return {"termination": "exit", "exit_code": result["exit_code"], "capture_reused": True,
                 "decoded_rows": True}, {"stdout": result["stdout"], "outputlog": result["emuera_log"],
-                                        **pyemuera_diagnostics(result["stderr"], result["exit_code"])}
+                                        **pyemuera_diagnostics(result["stderr"], result["exit_code"], result["stdout"])}
 
     return capture
 
