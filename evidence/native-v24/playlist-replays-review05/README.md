@@ -92,6 +92,10 @@ Replaying the 25 CSV presentation differences on Windows with the same build and
 
 Of the 4,248 product regression tests run against the same build, 4,237 passed and 11 were skipped on Windows, and 4,222 passed and 26 were skipped on Linux. Both platforms reported zero failures and errors. The test skipped in both standard runs passed when run separately on Windows with its Native-window check enabled. [Per-test results and execution conditions](../../version-comparison-3.2.0/review05-657d600e-formal/summary.json)
 
+Six diagnostic-stop cases for JUMP, JUMPFORM, GOTOFORM and TRYCCALL replayed on both platforms with their original `SEARCHBOUND01.ERB` filename, contents and configuration. All six matched Native evaluation order, pre-stop values, the file and line, and the diagnostic reason. The comparison covers the stop and its preceding script output. [Receipts for both platforms](main-boundary242-restored6-657d600e.zip) · [Earlier comparison conditions](main-boundary242-restored6-previous-contracts.jsonl)
+
+For the CSV case with wrapped saved output, the Windows reference GUI matched the original Native log byte for byte. Tk on Linux selected a fallback font, and the log wrapped at different positions. The record includes both raw logs, measured text widths and the line mapping. [Real GUI comparison](csv-outputlog-tk-657d600e/README.md)
+
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)
 - [Syntax evidence](../syntax-diagnostics-review05/README.md)

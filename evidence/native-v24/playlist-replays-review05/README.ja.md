@@ -92,6 +92,10 @@ CSVの表示差25件について、同じ候補のWindows版を `--ambiguous-wid
 
 同じ候補の製品正式回帰4,248件では、Windowsで4,237件合格・11件スキップ、Linuxで4,222件合格・26件スキップでした。失敗・エラーは両OSとも0件です。両OSの通常実行でスキップされた1件は、Windows上で本家ウィンドウを使う検査を有効にして単独実行し、合格しました。[回帰ID別の結果と実行条件](../../version-comparison-3.2.0/review05-657d600e-formal/summary.json)
 
+JUMP・JUMPFORM・GOTOFORM・TRYCCALLの停止ケース6件は、本家の原票にある `SEARCHBOUND01.ERB` を復元し、元と同じ内容・設定を両OSで実行しました。評価順、停止直前の値、停止ファイル名・行、診断理由が6件とも本家と一致しました。保存通知と本家の自然終了はこの比較の観測範囲外です。[両OSの原票](main-boundary242-restored6-657d600e.zip)・[復元前の比較条件](main-boundary242-restored6-previous-contracts.jsonl)
+
+CSVの保存ログが折り返される1件は、同じ入力のWindows参照GUIで本家のログと原バイトが一致しました。Linuxの実Tkでは代替フォントが選ばれ、折り返し位置に差がありました。両環境の生ログ、文字幅、行の対応を収録しました。[CSVの実GUI比較](csv-outputlog-tk-657d600e/README.ja.md)
+
 - [主シナリオの記録とSHA-256](main.json)・[ケース別の両OS原票](main-replays-d1ee5355.zip)
 - [補助試験の記録とSHA-256](supplemental.json)・[モード別の両OS原票](supplemental-replays-d1ee5355.zip)
 - [構文の記録](../syntax-diagnostics-review05/README.ja.md)
