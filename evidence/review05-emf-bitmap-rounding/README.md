@@ -6,7 +6,10 @@ Emuera 1.824+v24 was used to record the return value of `GCREATEFROMFILE`, the b
 
 Mapped Tk windows on both operating systems displayed all nine accepted images and passed the selection back to the engine. The Linux portable path still differs by one pixel on a separate sheared-polygon fixture.
 
+The tests used a `PyEmuera.pyz` rebuilt from the recorded product commit. The zipapp stored in that commit and the rebuilt test zipapp have distinct SHA-256 digests. The build record gives the commands, source files checked, and SHA-256 for each distribution archive.
+
 - [Fixture](new-native-fixture.zip)
 - [Native observations](new-native-native.json)
 - [Comparison summary and SHA-256](summary.json)
+- [Build record for the product commit](build-origin.json)
 - [Run logs, comparisons, and GUI receipts](readbacks.zip)

@@ -6,7 +6,10 @@ Emuera 1.824+v24で、`GCREATEFROMFILE` の戻り値、寸法、`GGETCOLOR` の�
 
 両OSのTkウィンドウで、読み込めた9画像と選択値の受け渡しを確認しました。剪断された多角形を使う別の入力は、Linuxのポータブル経路に1画素の差が残っています。
 
+試験には、記録した製品コミットのソースから再生成した `PyEmuera.pyz` を使いました。コミットに保管されている既存pyzと、今回の試験用pyzには別のSHA-256があります。ビルド手順、ソースの照合範囲、各配布ZIPのSHA-256をビルド記録で確認できます。
+
 - [入力一式](new-native-fixture.zip)
 - [本家の観測値](new-native-native.json)
 - [比較の集計・SHA-256](summary.json)
+- [製品コミットからのビルド記録](build-origin.json)
 - [実行ログ・照合票・GUI確認](readbacks.zip)
