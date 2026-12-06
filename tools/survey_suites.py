@@ -49,6 +49,9 @@ def load_native_playlist_replay(root, suite):
     results = {cid: dict(engine_sha256=report['engine_sha256'], native_sha256=report['native_sha256'],
                          platforms={}) for cid in sorted(case_ids)}
     for capture in (report, *report.get('followups', ())):
+        engine = capture.get('engine_sha256', report['engine_sha256'])
+        if ('pyemuera', engine) not in engine_pins:
+            raise ValueError(f'Unknown {suite} follow-up engine')
         restored = capture.get('restored_conditions', {})
         if restored and (suite != 'main' or capture is report):
             raise ValueError(f'Unexpected {suite} Native recipe correction')
@@ -63,10 +66,13 @@ def load_native_playlist_replay(root, suite):
                     recovered[cid] = [row['replaces_condition'], hashlib.sha256(canonical).hexdigest()]
             if recovered != restored:
                 raise ValueError('Native recipe correction does not follow the recovered case inputs')
-        for host, records in _native_playlist_records(root, report, capture):
+        first_host_ids = None
+        for host, records in _native_playlist_records(root, report, capture, engine):
             ids = {row['id'] for row in records}
-            if (capture is report and ids != case_ids) or not ids <= case_ids or not restored.keys() <= ids:
+            if ((capture is report and ids != case_ids) or not ids <= case_ids or not restored.keys() <= ids
+                    or (first_host_ids is not None and ids != first_host_ids)):
                 raise ValueError(f'Incorrect {suite} Native replay case roster: {host}')
+            first_host_ids = ids
             for record in records:
                 target = results[record['id']]
                 previous = target['platforms'].get(host)
@@ -88,6 +94,7 @@ def load_native_playlist_replay(root, suite):
                             or choice != [*old_keys, *new_keys]):
                         raise ValueError(f'Follow-up changed the Native replay conditions for {record["id"]}: {host}')
                 target['receipt'] = capture['archive']['path']
+                target['engine_sha256'] = engine
                 target['platforms'][host] = dict(outcome=record['outcome'], conditions=conditions)
     for host in ('windows', 'linux'):
         if Counter(row['platforms'][host]['outcome'] for row in results.values()) != report.get(
@@ -96,7 +103,7 @@ def load_native_playlist_replay(root, suite):
     return results
 
 
-def _native_playlist_records(root, report, capture):
+def _native_playlist_records(root, report, capture, engine):
     suite = report['suite']
     archive = capture['archive']
     path = repository_file(root, archive['path'])
@@ -128,7 +135,7 @@ def _native_playlist_records(root, report, capture):
             canonical = json.dumps(keys, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
             if (summary['mode'] != 'compatibility' or inputs['suite'] != suite
                     or inputs['comparison_host']['os'] != os_name
-                    or summary['engine_sha256'] != report['engine_sha256']
+                    or summary['engine_sha256'] != engine
                     or summary['native_sha256'] != report['native_sha256']
                     or inputs['expectations_sha256'] != capture['expectations_sha256']
                     or inputs['comparator_sha256'] != comparator

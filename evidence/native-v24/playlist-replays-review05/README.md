@@ -40,7 +40,9 @@ The next follow-up binds 121 cases to saved Native outputs. The case-specific ob
 
 The next 101 cases compare Native output with the saved runs on both platforms. The observations cover arithmetic, bit operations, argument order, saved-character operations, and text and image queries. The graphics cases compare the script's logged return values, state and sampled pixels. GUI presentation and timer progression are outside that scope. [Evidence for 101 cases](main-original-observation-recomparison-101-d1ee5355-bindings.json)
 
-The 1,354 unverified cases include missing Native observations, unmatched input or launch modes, and output differences whose comparison conditions remain incomplete. The main playlist returns exit status 1 on both operating systems because it contains unverified cases. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
+Candidate `19383182` adds eight argument-boundary cases and 14 TRYLIST cases. The archived Native logs, inputs and configuration anchor 44 ordinary and debug conditions on Windows and Linux. All 22 cases matched in the observed scope, covering the state after the target, reached points and the recorded evaluation order. [Comparison receipts for both operating systems](main-argbound246-trylist-19383182.zip)
+
+The cumulative result for the 2,898 main cases is 1,566 scoped matches and 1,332 unverified cases. Each case receipt identifies its engine by SHA-256. Unverified cases include missing Native observations, unmatched input or launch modes, and output differences whose comparison conditions remain incomplete. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)
