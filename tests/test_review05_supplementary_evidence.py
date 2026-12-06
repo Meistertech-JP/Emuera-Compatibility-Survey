@@ -148,6 +148,17 @@ class SupplementaryEvidenceTest(unittest.TestCase):
         self.assertEqual({entry['verdict'] for entry in group['comparisons']}, {'matched'})
         self.assertTrue(all(entry['value'] for entry in group['observations']))
 
+    def test_spriteabsent_keeps_original_normal_and_both_debug_conditions(self):
+        case = 'SPRITEABSENT_SPRITEHEIGHTEXPR'
+        rows = load_native_playlist_replay(ROOT, 'main')[case]['platforms']
+        self.assertEqual(rows['windows'], rows['linux'])
+        self.assertEqual(rows['windows']['outcome'], 'matched_scoped')
+        conditions = rows['windows']['conditions']
+        self.assertEqual(len({row['condition_key'] for row in conditions}), 3)
+        self.assertEqual([row['observations'][0]['outcome'] for row in conditions], ['matched'] * 3)
+        self.assertEqual(sum('native-spriteabsent-debug9.zip' in row['evidence'][0]
+                             for row in conditions), 2)
+
     def test_final_projection_keeps_historical_provenance_and_new_outcomes(self):
         case = 'CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116'
         outcomes = {'windows': {'outcome': 'matched_scoped'}, 'linux': {'outcome': 'unverified'}}

@@ -195,18 +195,24 @@ def _native_playlist_records(root, report, capture, engine):
                 raise ValueError(f'Incorrect {suite} Native replay context or results: {host}')
             if include_streams:
                 for record in records:
-                    if len(record['conditions']) != 1:
-                        raise ValueError(f'{suite} Native replay stream requires a single condition: {record["id"]}')
-                    streams = record['conditions'][0]['candidate_run']['streams']
-                    for channel in ('stdout', 'stderr', 'outputlog'):
-                        relative = f'{record["id"]}/{channel}.bin'
-                        if channel == 'outputlog' and f'{host}/{relative}' not in declared:
-                            continue
-                        raw = read(relative)
-                        info = streams[channel]
-                        if (len(raw) != info['size'] or archive['members'][f'{host}/{relative}'] != info['sha256']):
-                            raise ValueError(f'Incorrect {suite} Native replay stream receipt: {host}/{relative}')
-                        members.add(f'{host}/{relative}')
+                    multi_condition = len(record['conditions']) > 1
+                    for condition in record['conditions']:
+                        stem = record['id']
+                        if multi_condition:
+                            key = condition['condition_key']
+                            if not isinstance(key, str) or len(key) != 64 or any(c not in '0123456789abcdef' for c in key):
+                                raise ValueError(f'Invalid {suite} Native replay condition key: {stem}')
+                            stem = f'{stem}/{key}'
+                        streams = condition['candidate_run']['streams']
+                        for channel in ('stdout', 'stderr', 'outputlog'):
+                            relative = f'{stem}/{channel}.bin'
+                            if channel == 'outputlog' and f'{host}/{relative}' not in declared:
+                                continue
+                            raw = read(relative)
+                            info = streams[channel]
+                            if (len(raw) != info['size'] or archive['members'][f'{host}/{relative}'] != info['sha256']):
+                                raise ValueError(f'Incorrect {suite} Native replay stream receipt: {host}/{relative}')
+                            members.add(f'{host}/{relative}')
             yield host, records
         if members != declared:
             raise ValueError(f'Unexpected {suite} Native replay stream members')
