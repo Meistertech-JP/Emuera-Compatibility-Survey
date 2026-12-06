@@ -9,6 +9,7 @@ NATIVE_SHA256 = "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d896
 ENCODINGS = {"utf-8", "utf-8-sig", "utf-16", "utf-16-le", "cp932", "ascii"}
 NATIVE_STOP = re.compile(r"^([^/\\]+?\.ER[HB])の(\d+)行目でエラーが発生しました:Emuera1824\+v24$", re.I)
 NATIVE_UNEXPECTED_STOP = re.compile(r"^([^/\\]+?\.ERB)の([1-9]\d*)行目で予期しないエラーが発生しました:Emuera1824\+v24$", re.I)
+NATIVE_SCRIPT_END = ("関数の終端でエラーが発生しました:Emuera1824+v24", "予期しないスクリプト終端です")
 NATIVE_MACRO_READ_FAULT = "System.NullReferenceException:オブジェクト参照がオブジェクト インスタンスに設定されていません。"
 NATIVE_REASON = "エラー内容："
 NATIVE_READER_REASON = "MinorShift.Emuera.Sub.CodeEE:"
@@ -22,6 +23,7 @@ DIAGNOSTIC_CHANNELS = {
     "stop_location": "diagnostic", "stop_reason": "diagnostic_message",
     "erh_load_rejection": "erh_load_rejection",
     "erh_header_line_rejection": "erh_header_line_rejection", "unexpected_stop": "unexpected_stop",
+    "script_end": "script_end",
 }
 
 
@@ -153,6 +155,11 @@ def load(root, suite, conditions, *, content=None):
                 if not reason:
                     raise ValueError(f"Unrecognized Native stop reason for {row['id']}")
                 checks.append(dict(check, value=reason))
+            elif kind == "script_end":
+                following = dict(check["expected"], line=check["expected"]["line"] + 1)
+                if (line, expected_line(root, following, cache)) != NATIVE_SCRIPT_END:
+                    raise ValueError(f"Unrecognized Native script-end diagnostic for {row['id']}")
+                checks.append(dict(check, value=list(NATIVE_SCRIPT_END)))
             elif kind in ("erh_load_rejection", "erh_header_line_rejection", "unexpected_stop"):
                 pattern, message, confirmation = {
                     "erh_load_rejection": (NATIVE_ERH_WARNING, NATIVE_ERH_UNSUPPORTED, NATIVE_ERH_ABORT),
@@ -244,7 +251,10 @@ def pyemuera_diagnostics(stderr, exit_code):
             if (physical[1] == NATIVE_ERH_ABORT and (stop := NATIVE_ERH_WARNING.fullmatch(physical[0]))
                     and stop[3] == NATIVE_ERH_INVALID_HEADER):
                 return {"erh_header_line_rejection": [stop[1].casefold(), int(stop[2])]}
-        return {"diagnostic": [], "diagnostic_message": ""} if not stops and exit_code == 0 else {}
+            tail = physical[-3:-1] if physical[-1] == "" else physical[-2:]
+            if tuple(tail) == NATIVE_SCRIPT_END:
+                return {"script_end": list(NATIVE_SCRIPT_END)}
+        return {"diagnostic": [], "diagnostic_message": "", "script_end": []} if not stops and exit_code == 0 else {}
     stop = stops[0]
     name = PurePosixPath(stop[1].replace("\\", "/")).name.casefold()
     location = [name, int(stop[2])]

@@ -6,7 +6,7 @@ Windows and Linux compared PyEmuera 3.2.0 with saved Emuera 1.824+v24 observatio
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 1,566 | 0 | 1,332 |
+| Main scenarios | 2,898 | 1,628 | 0 | 1,270 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
@@ -42,7 +42,11 @@ The next 101 cases compare Native output with the saved runs on both platforms. 
 
 Candidate `19383182` adds eight argument-boundary cases and 14 TRYLIST cases. The archived Native logs, inputs and configuration anchor 44 ordinary and debug conditions on Windows and Linux. All 22 cases matched in the observed scope, covering the state after the target, reached points and the recorded evaluation order. [Comparison receipts for both operating systems](main-argbound246-trylist-19383182.zip)
 
-The cumulative result for the 2,898 main cases is 1,566 scoped matches and 1,332 unverified cases. Each case receipt identifies its engine by SHA-256. Unverified cases include missing Native observations, unmatched input or launch modes, and output differences whose comparison conditions remain incomplete. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
+The same candidate matches 47 additional cases in 73 distinct case and condition pairs on each OS. Identical launch conditions reuse a process capture. The archived records cover BAR and HTML guards, SAVENOS, call and loop boundaries, and graphics and font-style return values. The 17 cases with a diagnostic include 16 numbered stops and one script-end diagnostic without a line number. [Archived Native inputs and logs](../../paired-launch-replays-20261127/index.json) · [BAR, HTML and SAVENOS launch receipts](../../barhtml-savenos-original-conditions/index.json) · [Comparison receipts](main-archived-conditions-19383182.zip)
+
+The 20 DISPLAYLINES cases use one shared input under its original ERB filename. Both OSes matched the retained `OUTPUTLOG` lines and state for 14 completed cases and the pre-stop output and diagnostic for the terminal DRAWLINEFORM case. In cases 13, 14, 15, 17 and 18, `LINECOUNT` and the recorded variables match. Differences in the display rows remain unclassified, so those five cases remain unverified. [Archived Native input and display history](../../shared-original-launches/index.json) · [Comparison receipts](main-displaylines202-19383182.zip)
+
+The cumulative result for the 2,898 main cases is 1,628 scoped matches and 1,270 unverified cases. Each case receipt identifies its engine by SHA-256. Unverified cases include missing Native observations, unmatched input or launch modes, and output differences whose comparison conditions remain incomplete. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)

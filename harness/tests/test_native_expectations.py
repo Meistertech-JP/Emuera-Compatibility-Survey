@@ -10,7 +10,7 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'playlists'))
 from native_replay import (adapter_diagnostics, execute, merge_recovered_main, native_command,
                            normalize_analysis_path, plan, read_adapter)
-from native_expectations import (NATIVE_ERH_INVALID_HEADER, NATIVE_MACRO_READ_FAULT, NATIVE_SHA256,
+from native_expectations import (NATIVE_ERH_INVALID_HEADER, NATIVE_MACRO_READ_FAULT, NATIVE_SCRIPT_END, NATIVE_SHA256,
                                  change_from_native, compare, load, pyemuera_diagnostics)
 
 
@@ -74,6 +74,23 @@ class NativeComparisonTest(unittest.TestCase):
         contract = self.contract()
         self.assertEqual(compare(contract, {'stdout': 'RESULT=7 \n'})['outcome'], 'different')
         self.assertEqual(compare(contract, {'stdout': 'RESULT=7 \nRESULT=7 \n'})['outcome'], 'matched_scoped')
+
+    def test_script_end_uses_both_native_lines_without_inventing_a_location(self):
+        raw = ('\r\n'.join(NATIVE_SCRIPT_END) + '\r\n').encode('utf-16')
+        (self.root / 'evidence/native.log').write_bytes(raw)
+        source = self.row['checks'][0]['expected']
+        source['sha256'] = sha256(raw).hexdigest()
+        self.row['checks'] = [dict(kind='script_end', channel='script_end', expected=source)]
+        contract = self.contract()
+        diagnostic = raw.decode('utf-16')
+        structured = {'stop': {'kind': 'script_end', 'message': NATIVE_SCRIPT_END[1]}}
+        self.assertEqual(compare(contract, adapter_diagnostics(json.dumps(structured).encode()))['outcome'], 'matched_scoped')
+        self.assertEqual(compare(contract, pyemuera_diagnostics(diagnostic, 1))['outcome'], 'matched_scoped')
+        self.assertEqual(compare(contract, pyemuera_diagnostics('', 0))['outcome'], 'different')
+        self.assertEqual(compare(contract, pyemuera_diagnostics(diagnostic.replace('です', 'です '), 1))['outcome'], 'unverified')
+        source['line'] = 2
+        with self.assertRaisesRegex(ValueError, 'Unrecognized Native script-end diagnostic'):
+            self.contract()
 
     def test_rendered_difference_has_no_semantic_verdict(self):
         self.row['checks'][0]['kind'] = 'rendered_line'
@@ -156,6 +173,14 @@ class NativeComparisonTest(unittest.TestCase):
                 self.assertEqual((check['channel'], check['kind']), ('outputlog', 'transcript'))
                 line = ' ' if case == 'PRINTDWEMPTY01' else 'X  Y'
                 self.assertIn(line, check['value'])
+
+    def test_displaylines_restores_the_native_filename_and_keeps_the_empty_csv(self):
+        cases, recipes = plan('main')
+        key, = cases['DISPLAYLINES202_C202_20']
+        recipe = recipes[key]
+        self.assertEqual(recipe['empty_dirs'], ['CSV'])
+        self.assertEqual(set(recipe['files']), {'ERB/SEARCHBOUND01.ERB', 'emuera.config'})
+        self.assertEqual({cases[f'DISPLAYLINES202_C202_{number:02d}'] for number in range(1, 21)}, {(key,)})
 
     def test_printlist_uses_the_same_fixed_capture_and_original_csv_on_both_hosts(self):
         root = Path(__file__).resolve().parents[2]

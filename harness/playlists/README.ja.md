@@ -63,6 +63,8 @@ CONVERTの `OUTPUTLOG` 停止とUnicodeの `STRLENU` 停止は、元の観測用
 
 本家の警告に対応するヘッダー読み込みの拒否では `"kind":"header_load"`、VARSIZEで観測した予期しない停止では `"kind":"unexpected_runtime"` を指定できます。どちらも観測した位置と診断文を記録します。通常の実行時エラーでは `kind` を省略します。
 
+TRYJUMPFORM02で観測したスクリプト終端の診断は `{"stop":{"kind":"script_end","message":"予期しないスクリプト終端です"}}` で記録します。本家の原票には関数終端の見出しと理由があり、ファイル名・行番号はありません。
+
 ## 入力と保存済み結果
 
 `review-05-current` では、追加観測222件のうち147件の既定主再生が、Windows・Linuxともに本家比較で `unverified` でした。次のコマンドで対象ID、または指定ケースの観測範囲・原票のパスとSHA-256・JSONポインター・後続ケースを確認できます。エンジンの起動は不要です。

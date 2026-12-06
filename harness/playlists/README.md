@@ -59,6 +59,8 @@ To expose a saved log, specify a game-relative `outputlog` and `outputlog_encodi
 
 An adapter may include `"kind":"header_load"` for a header-load rejection matching the observed Native warning or `"kind":"unexpected_runtime"` for the observed VARSIZE exception. Supply the observed message and location in both cases. Leave `kind` absent for a regular runtime stop.
 
+For the script-end diagnostic recorded by TRYJUMPFORM02, supply `{"stop":{"kind":"script_end","message":"予期しないスクリプト終端です"}}`. The Native record includes the function-end heading and reason, with no file or line number.
+
 The CONVERT `OUTPUTLOG` stop and Unicode `STRLENU` stop have separate condition keys for the original and corrected observers. The originals cover output and diagnosis up to the stop. The corrected observers cover the radix-1 rejection and the four Unicode slices through the completion marker, respectively.
 
 For the `#FUNCTION` and `#FUNCTIONS` header cases, the comparator requires a Native loader warning immediately followed by an ERH load abort. The built-in PyEmuera adapter compares the header rejection location. Diagnostic wording, unprinted state after the stop, and natural Native process exit are outside this check's scope.

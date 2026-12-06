@@ -14,7 +14,7 @@ import time
 
 from main import MAX_STREAM, encode, load_package, path_parts, stage as stage_main
 from native_expectations import (ENCODINGS, NATIVE_ERH_INVALID_HEADER, NATIVE_ERH_UNSUPPORTED,
-                                 NATIVE_MACRO_READ_FAULT, NATIVE_SHA256, change_from_native,
+                                 NATIVE_MACRO_READ_FAULT, NATIVE_SCRIPT_END, NATIVE_SHA256, change_from_native,
                                  compare, evidence_path, identity, load, pyemuera_diagnostics)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -87,7 +87,8 @@ def merge_recovered_main(root, cases, recipes):
             else:
                 moved = old_files
             expected_directories = set(previous["empty_dirs"])
-            if not relocations:
+            has_csv_files = any(name.partition("/")[0].casefold() == "csv" for name in files)
+            if not relocations or (previous.get("main_fixture") and not has_csv_files):
                 expected_directories.add("CSV")
             expected_directories.update(precreated)
             if (previous["arguments"] != ["."] or previous["stdin_hex"] or previous.get("clock_control")
@@ -203,10 +204,12 @@ def adapter_diagnostics(data):
         return {}
     record = json.loads(data.decode("utf-8"))
     if record == {"stop": None}:
-        return {"diagnostic": [], "diagnostic_message": ""}
+        return {"diagnostic": [], "diagnostic_message": "", "script_end": []}
     if not isinstance(record, dict) or set(record) != {"stop"} or not isinstance(record["stop"], dict):
         raise ValueError("Invalid survey-json diagnostic record")
     stop = record["stop"]
+    if stop == {"kind": "script_end", "message": NATIVE_SCRIPT_END[1]}:
+        return {"script_end": list(NATIVE_SCRIPT_END)}
     if set(stop) - {"kind"} != {"file", "line", "message"}:
         raise ValueError("Invalid survey-json stop fields")
     name, line, message = stop["file"], stop["line"], stop["message"]
