@@ -54,11 +54,14 @@ def merge_recovered_main(root, cases, recipes):
         directories = condition["empty_dirs"]
         relocations = condition.get("relocations", {})
         precreated = condition.get("precreated_directories", [])
+        stdin = condition.get("stdin_hex", "")
+        if "stdin_hex" in condition and (not previous_key or stdin != "0a"):
+            raise ValueError(f"Recovered input must be one recorded Enter: {case}")
         if (not isinstance(references, dict) or not references or not isinstance(directories, list)
                 or not isinstance(relocations, dict) or (relocations and not previous_key)
                 or not isinstance(precreated, list) or (precreated and (not previous_key or relocations))
                 or set(condition) - {"id", "files", "empty_dirs", "replaces_condition", "relocations",
-                                     "precreated_directories"}):
+                                     "precreated_directories", "stdin_hex"}):
             raise ValueError(f"Malformed recovered main condition: {case}")
         files = {}
         for name, reference in references.items():
@@ -91,11 +94,12 @@ def merge_recovered_main(root, cases, recipes):
                     or not moved.keys() <= files.keys()
                     or any(files[name] != raw for name, raw in moved.items())
                     or (precreated and (moved.keys() != files.keys() or not set(precreated).isdisjoint(files)))
-                    or (not (relocations or precreated) and not moved.keys() < files.keys())
+                    or (stdin and (relocations or precreated or moved.keys() != files.keys()))
+                    or (not (relocations or precreated or stdin) and not moved.keys() < files.keys())
                     or set(directories) != expected_directories):
                 raise ValueError(f"Recovered main condition changes prior input: {case}")
         key = identity({name: value for name, value in condition.items() if name != "id"})
-        recipes[key] = dict(files=files, arguments=["."], empty_dirs=directories, stdin_hex="")
+        recipes[key] = dict(files=files, arguments=["."], empty_dirs=directories, stdin_hex=stdin)
         cases[case] = (key,)
 
 

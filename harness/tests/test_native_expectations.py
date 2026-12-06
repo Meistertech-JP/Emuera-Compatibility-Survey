@@ -140,6 +140,23 @@ class NativeComparisonTest(unittest.TestCase):
                 self.assertEqual({name: sha256(raw).hexdigest() for name, raw in recipe['files'].items()},
                                  {name: ref['sha256'] for name, ref in source['inputs'].items()})
 
+    def test_printdw_replays_the_original_enter_and_binds_the_entire_outputlog(self):
+        root = Path(__file__).resolve().parents[2]
+        cases, recipes = plan('main')
+        ids = ('PRINTDWEMPTY01', 'PRINTDWSPACE01')
+        selected = {(case, cases[case][0]) for case in ids}
+        contracts = load(root, 'main', {(case, key) for case, keys in cases.items() for key in keys})
+        for case, key in sorted(selected):
+            with self.subTest(case=case):
+                recipe = recipes[key]
+                self.assertEqual(recipe['stdin_hex'], '0a')
+                self.assertEqual(recipe['empty_dirs'], ['CSV'])
+                self.assertEqual(set(recipe['files']), {f'ERB/{case}.ERB', 'emuera.config'})
+                check, = contracts[case, key]['checks']
+                self.assertEqual((check['channel'], check['kind']), ('outputlog', 'transcript'))
+                line = ' ' if case == 'PRINTDWEMPTY01' else 'X  Y'
+                self.assertIn(line, check['value'])
+
     def test_printlist_uses_the_same_fixed_capture_and_original_csv_on_both_hosts(self):
         root = Path(__file__).resolve().parents[2]
         evidence = root / 'evidence/native-v24/playlist-replays-review05'

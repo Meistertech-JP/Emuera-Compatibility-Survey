@@ -6,7 +6,7 @@ Windows and Linux ran the same PyEmuera 3.2.0 artifact against saved Emuera 1.82
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 1,013 | 0 | 1,885 |
+| Main scenarios | 2,898 | 1,015 | 0 | 1,883 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
@@ -30,10 +30,12 @@ Fifteen character-list cases now use the shared execution with all eight origina
 
 The follow-up adds 33 variadic cases and six increment or decrement cases. Twelve normal variadic cases reuse the saved runs from both operating systems to compare argument order, return values and state. For 21 stopping cases, Native ordinary and debug runs anchor the full marker sequence before the stop, the source location and the diagnostic reason. The fixed engine matched on both operating systems. Six increment and decrement cases were replayed against the corresponding Native records. [Source bindings](main-variadic261-native-bindings-5422d81f.json) · [Normal cases](main-variadic261-values-replays-5422d81f.zip) · [Stops and increment or decrement cases](main-variadic261-stops-replays-5422d81f.zip)
 
-The 1,885 unverified cases include missing Native observations, unmatched input or launch modes, and output differences awaiting classification. The main playlist returns exit status 1 on both operating systems because it contains unverified cases. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
+The full replay of `d1ee5355` matched 1,013 cases. The follow-up for `PRINTDWEMPTY01` and `PRINTDWSPACE01` used the original ERB and configuration with one Enter. The entire `OUTPUTLOG`, including the post-wait marker, was byte-identical to the saved Native output on both operating systems. [Replay receipts](main-printdw-replays-d1ee5355.zip) · [Output logs from both operating systems](main-printdw-outputlogs-d1ee5355.zip)
 
-- [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-5422d81f.zip)
-- [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-5422d81f.zip)
+The 1,883 unverified cases include missing Native observations, unmatched input or launch modes, and output differences whose comparison conditions remain incomplete. The main playlist returns exit status 1 on both operating systems because it contains unverified cases. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
+
+- [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
+- [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)
 - [Syntax evidence](../syntax-diagnostics-review05/README.md)
 
 ```console

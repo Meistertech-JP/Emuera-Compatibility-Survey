@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md)
 
-Candidate `5422d81f` matched the Native observations for all 114 syntax cases on both Windows and Linux. [Current results](latest-replay.json) · [Per-case receipts for both operating systems](syntax-replays-5422d81f.zip)
+Candidate `d1ee5355` matched the Native observations for all 114 syntax cases on both Windows and Linux. [Current results](latest-replay.json) · [Per-case receipts for both operating systems](syntax-replays-d1ee5355.zip) · [Earlier results for `5422d81f`](latest-replay-5422d81f.json)
 
 Candidate `f40bb2d9` matched Native Emuera at every checked point in all 114 syntax cases on Windows and Linux. The 29 cases that still differed in the preceding candidate also differed from Native in public PyEmuera 3.1.0. Compared with 3.1.0, 42 cases matched in both versions and 72 improved to a match. On the preceding candidate `94ed24b`, four supplemental `RAND` boundary cases also matched the pre-stop output, stop location and diagnostic reason on both operating systems. [Summary](latest-replay-f40bb2d9.json) · [Windows and Linux case receipts](syntax-replays-f40bb2d9.zip) · [RAND inputs and Native observations](rand-boundaries.zip) · [Windows and Linux comparison](rand-boundaries-results.json)
 
