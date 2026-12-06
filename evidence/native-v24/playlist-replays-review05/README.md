@@ -6,11 +6,11 @@ Windows and Linux compared PyEmuera 3.2.0 with saved Emuera 1.824+v24 observatio
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 1,867 | 10 | 1,021 |
+| Main scenarios | 2,898 | 1,877 | 0 | 1,021 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
-The main scenario row counts terminal replays. Retained Tk runs also cover 24 scenarios that remained unverified in the terminal. The runs used the same ERB and configuration and compare returns, state, sampled pixels, or diagnostics at a stop. The Tk collection has 25 matches on the earlier build and two on a corrected build. Three scenarios also matched in the terminal and are counted there. Including those Tk runs, 1,891 distinct cases match Native within the observed scope, 10 differ, and 997 remain unverified. [Case IDs and receipts](main.json) · [Tk observation scope](../../review05-graphics-original-tk/README.md)
+The main scenario row counts terminal replays. Retained Tk runs also cover 24 scenarios that remained unverified in the terminal. The runs used the same ERB and configuration and compare returns, state, sampled pixels, or diagnostics at a stop. The Tk collection has 25 matches on the earlier build and two on a corrected build. Three scenarios also matched in the terminal and are counted there. Including those Tk runs, 1,901 distinct cases match Native within the observed scope and 997 remain unverified. [Case IDs and receipts](main.json) · [Tk observation scope](../../review05-graphics-original-tk/README.md)
 
 The initial full run matched 676 cases. The 89 PRINTKD cases compare the entire shared `OUTPUTLOG`, including state markers. The 41 CSV numeric cases use the original ERB, CSV and configuration and compare selected output, argument evaluation order, stop locations and diagnostics recorded in two Native runs. Four additional CSV numeric cases gained checks for their observed output and stop but remain unverified because the original setup did not reach all intended conditions. [PRINTKD evidence](../../printkd212-replay/shared-run.json) · [CSV numeric evidence](../../csvnum-original-results/index.json)
 
@@ -71,6 +71,8 @@ Saved Native and PyEmuera runs support 39 further cases. Eleven compare all outp
 All three compatibility playlists were replayed on both operating systems with candidate `33617cad`. Thirty Windows cases with a temporary file sharing error or timeout were retried serially. Condition keys, Native source references, and individual observation verdicts agree across the two systems. The 1,064 unverified main scenarios include conditions lacking sufficient Native evidence. [Comparison inputs and totals](review05-33617cad-playlist-summary.json) · [Case receipts](review05-33617cad-playlist-receipts.zip)
 
 Both operating systems compared build `d2b51eeb` against saved Native Emuera logs for 43 assignment operator cases. Twenty-two used the existing replay conditions and 21 used the original ERB and ERH file names. Thirty-three cases matched within the observed scope. The other 10 stopped at the same source location and differed in the diagnostic reason or loader warning. For the nine cases that completed normally, the comparison used the complete saved output logs. [Native logs and inputs](../../operator264-265-historical/index.json) · [Comparison and saved output on both systems](operators264-265-d2b51eeb.zip)
+
+The corrected build `0d22fcfc` matched all 43 cases on both operating systems, including stop locations and diagnostics. The 10 earlier diagnostic differences were also observed when replaying the same inputs on the Windows 3.1.0 release. [Corrected build receipts](operators264-265-0d22fcfc.zip) · [3.1.0 comparison](operators264-265-release310-version-check.json)
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)
