@@ -6,13 +6,13 @@ Windows and Linux compared PyEmuera 3.2.0 with saved Emuera 1.824+v24 observatio
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 1,997 | 25 | 876 |
+| Main scenarios | 2,898 | 2,023 | 25 | 850 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
 Both operating systems replayed all 114 syntax cases and 83 supplemental modes on build `0d22fcfc`. The condition keys, Native expectations and per-observation verdicts agree across the two platforms. [Syntax receipts](../syntax-diagnostics-review05/syntax-replays-0d22fcfc.zip) · [Supplemental receipts](supplemental-replays-0d22fcfc.zip)
 
-The main scenario row counts terminal replays. Retained Tk runs also cover 24 scenarios that remained unverified in the terminal. The runs used the same ERB and configuration and compare returns, state, sampled pixels, or diagnostics at a stop. The Tk collection has 25 matches on the earlier build and two on a corrected build. Three scenarios also matched in the terminal and are counted there. Including those Tk runs gives 2,021 distinct scoped Native matches, 25 differences and 852 unverified cases. [Case IDs and receipts](main.json) · [Tk observation scope](../../review05-graphics-original-tk/README.md)
+The main scenario row counts terminal replays. The 37 additional Tk matches cover 24 graphics and sprite cases, eight background operations, and five cases for unfocused input and window state or window size. Including those runs gives 2,060 distinct scoped Native matches, 25 differences and 813 unverified cases. [Case IDs and receipts](main.json) · [Graphics and sprite observations in Tk](../../review05-graphics-original-tk/README.md)
 
 The initial full run matched 676 cases. The 89 PRINTKD cases compare the entire shared `OUTPUTLOG`, including state markers. The 41 CSV numeric cases use the original ERB, CSV and configuration and compare selected output, argument evaluation order, stop locations and diagnostics recorded in two Native runs. Four additional CSV numeric cases gained checks for their observed output and stop but remain unverified because the original setup did not reach all intended conditions. [PRINTKD evidence](../../printkd212-replay/shared-run.json) · [CSV numeric evidence](../../csvnum-original-results/index.json)
 
@@ -99,6 +99,8 @@ For the CSV case with wrapped saved output, the Windows reference GUI matched th
 Both platforms ran eight background operations in real Tk using the original inputs. Every saved `OUTPUTLOG` matched Native byte for byte. State markers matched on both platforms for five display cases. All display rows matched on Windows. Linux differed in the wrap positions and in the number of characters used to fill the width of separator lines. The evidence includes the raw logs and actual Tk measurement responses. [Background and display comparisons](../../review05-uiquery-display-original-tk/README.md)
 
 The normal reference GUI startup replayed three unfocused input and window-state cases and two window-size cases. With the original 760 × 461 pixel drawing area, all five saved logs matched Native byte for byte on both platforms. [Input-state and viewport comparisons](../../review05-passive-input-viewport-tk/README.md)
+
+Both operating systems replayed six image file operations, eight cases with a missing drawing destination, and six argument or target stops on build `657d600e`. The original ERB, configuration and required BMP were checked against the inputs associated with the Native logs. Fourteen cases needed their original ERB filenames restored. All 20 matched the recorded returns, evaluation order, dimensions and sampled pixels, or stop location and diagnostic. For `SPRITEANIMEADDFRAME`, the comparison checks the Native location and exception after the PyEmuera log warning. GUI appearance and the complete bytes of saved images are outside the scope. [Raw outputs and case receipts for both operating systems](main-graphics232-234-original20-657d600e.zip)
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)

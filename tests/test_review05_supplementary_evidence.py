@@ -11,6 +11,8 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(0, str(ROOT / 'harness/playlists'))
+from native_expectations import NATIVE_MACRO_READ_FAULT, PYEMUERA_OUTPUTLOG_WARNING, pyemuera_diagnostics
 from replay_survey import main
 from survey_browser.playlist_browser import comparison_view
 from survey_suites import (NATIVE_PLAYLIST_DIRECTORY, REVIEW05_CURRENT_REPLAY, REVIEW05_REPLAY,
@@ -19,6 +21,17 @@ from survey_suites import (NATIVE_PLAYLIST_DIRECTORY, REVIEW05_CURRENT_REPLAY, R
                            registered_review05_directories)
 
 FOLLOWUP_REVIEW = REVIEW05_REPLAY + '-test-release'
+
+
+class NativeRuntimeDiagnosticTest(unittest.TestCase):
+    def test_outputlog_warning_before_an_unexpected_stop(self):
+        diagnostic = ('SEARCHBOUND01.ERBの9行目で予期しないエラーが発生しました:Emuera1824+v24\n'
+                      f'{NATIVE_MACRO_READ_FAULT}\n  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:9\n')
+        expected = {'unexpected_stop': ['searchbound01.erb', 9]}
+        self.assertEqual(pyemuera_diagnostics(diagnostic, 1), expected)
+        self.assertEqual(pyemuera_diagnostics(PYEMUERA_OUTPUTLOG_WARNING + '\r\n' + diagnostic, 1), expected)
+        self.assertNotIn('unexpected_stop', pyemuera_diagnostics('unrecognized text\n' + diagnostic, 1))
+        self.assertNotIn('unexpected_stop', pyemuera_diagnostics(diagnostic.replace(NATIVE_MACRO_READ_FAULT, 'other'), 1))
 
 
 class SupplementaryEvidenceTest(unittest.TestCase):

@@ -11,6 +11,9 @@ NATIVE_STOP = re.compile(r"^([^/\\]+?\.ER[HB])の(\d+)行目でエラーが発�
 NATIVE_UNEXPECTED_STOP = re.compile(r"^([^/\\]+?\.ERB)の([1-9]\d*)行目で予期しないエラーが発生しました:Emuera1824\+v24$", re.I)
 NATIVE_SCRIPT_END = ("関数の終端でエラーが発生しました:Emuera1824+v24", "予期しないスクリプト終端です")
 NATIVE_MACRO_READ_FAULT = "System.NullReferenceException:オブジェクト参照がオブジェクト インスタンスに設定されていません。"
+PYEMUERA_OUTPUTLOG_WARNING = (
+    "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+)
 NATIVE_ARITHMETIC_OVERFLOW = "System.OverflowException:算術演算の結果オーバーフローが発生しました。"
 NATIVE_UTF16_SCALAR_REASON = re.compile(
     r"^System\.ArgumentException:インデックス: [0-9]+ で、(?:"
@@ -333,7 +336,9 @@ def pyemuera_diagnostics(stderr, exit_code, stdout=None):
                 return {"unicodebyte_stop": unicodebyte[0]}
             if len(physical) >= 3 and (fault := utf16_scalar_stop(*physical[:3])) is not None:
                 return {"utf16_scalar_stop": fault}
-            if physical[1] == NATIVE_MACRO_READ_FAULT and (stop := NATIVE_UNEXPECTED_STOP.fullmatch(physical[0])):
+            runtime_lines = physical[1:] if physical[0] == PYEMUERA_OUTPUTLOG_WARNING else physical
+            if (len(runtime_lines) >= 2 and runtime_lines[1] == NATIVE_MACRO_READ_FAULT
+                    and (stop := NATIVE_UNEXPECTED_STOP.fullmatch(runtime_lines[0]))):
                 return {"unexpected_stop": [stop[1].casefold(), int(stop[2])]}
             if (physical[1] == NATIVE_ERH_ABORT and (stop := NATIVE_ERH_WARNING.fullmatch(physical[0]))
                     and stop[3] == NATIVE_ERH_INVALID_HEADER):
