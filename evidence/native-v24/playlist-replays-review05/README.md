@@ -6,7 +6,7 @@ Windows and Linux ran the same PyEmuera 3.2.0 artifact against saved Emuera 1.82
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 1,443 | 0 | 1,455 |
+| Main scenarios | 2,898 | 1,544 | 0 | 1,354 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
@@ -38,7 +38,9 @@ The same procedure covers 92 more cases. The `>=` and `<=` string comparisons we
 
 The next follow-up binds 121 cases to saved Native outputs. The case-specific observations include assignments, integer and bitwise operations, save and load operations, transitions, skip behavior, the CP932 length functions, and string slicing. The AWAIT cases compare continuation output. They do not measure wait duration. [Evidence for 121 cases](main-original-observation-recomparison-121-d1ee5355-bindings.json)
 
-The 1,455 unverified cases include missing Native observations, unmatched input or launch modes, and output differences whose comparison conditions remain incomplete. The main playlist returns exit status 1 on both operating systems because it contains unverified cases. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
+The next 101 cases compare Native output with the saved runs on both platforms. The observations cover arithmetic, bit operations, argument order, saved-character operations, and text and image queries. The graphics cases compare the script's logged return values, state and sampled pixels. GUI presentation and timer progression are outside that scope. [Evidence for 101 cases](main-original-observation-recomparison-101-d1ee5355-bindings.json)
+
+The 1,354 unverified cases include missing Native observations, unmatched input or launch modes, and output differences whose comparison conditions remain incomplete. The main playlist returns exit status 1 on both operating systems because it contains unverified cases. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)
