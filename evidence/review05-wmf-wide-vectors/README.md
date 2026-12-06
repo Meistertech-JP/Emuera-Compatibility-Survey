@@ -8,7 +8,7 @@ We drew seven lines and six polygons with equal horizontal and vertical pen widt
 - [Polygon fixtures](wide-polygons.zip) cover corner directions, repeated vertices, crossings, and clipping.
 - [Readbacks](readbacks.zip) contain the Native log through its completion marker, the PyEmuera logs, and execution receipts.
 
-We reran the [seven earlier pen conditions](../review05-wmf-scaled-pens/README.md). The formerly unsupported wide line and polygon now match on the portable path, bringing the total to six matches. The rectangle with fractional anisotropic pen scaling remains unsupported.
+This build matched six of the [seven earlier pen conditions](../review05-wmf-scaled-pens/README.md) on the portable path, including the wide line and polygon. A later build also matched the rectangle with fractional anisotropic pen scaling. [Replay of all seven conditions](../review05-wmf-fractional-rectangles/README.md)
 
 To reobserve Emuera, extract each fixture into its own work directory and read `OUTPUTLOG` from the included `ERB/TITLE.ERB`. To compare PyEmuera, use its source archive's `tests` directory, the [replay script](../review05-wmf-placeable-rectangles/replay_rectangles.py), and the Native logs from the readback ZIP.
 

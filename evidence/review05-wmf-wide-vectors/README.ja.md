@@ -8,7 +8,7 @@
 - [多角形の入力](wide-polygons.zip) は角の方向、重複頂点、自己交差、クリッピングを扱います。
 - [原票](readbacks.zip) には、本家の完了マーカーまでのログ、PyEmueraのログ、実行条件を収録しています。
 
-[前回のペン7条件](../review05-wmf-scaled-pens/README.ja.md) も再確認しました。未対応だった拡大時の線・多角形が一致し、ポータブル経路は6条件一致になりました。小数幅に拡大する異方性矩形は引き続き未対応です。
+[前回のペン7条件](../review05-wmf-scaled-pens/README.ja.md) も再確認しました。このビルドでは、拡大時の線・多角形を含む6条件がポータブル経路で一致しました。小数幅に拡大する異方性矩形は後続ビルドで一致しました。[7条件の再照合](../review05-wmf-fractional-rectangles/README.ja.md)
 
 本家は各fixtureを専用フォルダーへ展開し、`ERB/TITLE.ERB` が書いた `OUTPUTLOG` を確認します。PyEmueraでは、ソース配布の `tests` ディレクトリと [再生スクリプト](../review05-wmf-placeable-rectangles/replay_rectangles.py) を使い、原票ZIPから取り出した本家ログを照合します。
 
