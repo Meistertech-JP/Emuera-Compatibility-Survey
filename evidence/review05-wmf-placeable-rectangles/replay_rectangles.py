@@ -56,7 +56,8 @@ def main(engine, fixture, native_log, harness, output, *, compare=None):
                 raise ValueError(f"Unsafe fixture member: {name}")
         archive.extractall(source)
     native = read_observations(native_log.read_bytes())
-    if set(native) != {path.name for path in (source / "RESOURCES").glob("*.wmf")}:
+    resources = (source / "RESOURCES").iterdir()
+    if set(native) != {path.name for path in resources if path.suffix.lower() in {".emf", ".wmf"}}:
         raise ValueError("Fixture images and Native observations disagree")
     os.environ["PYEMUERA_TEST_PYZ"] = str(engine)
     sys.path.insert(0, str(harness))
