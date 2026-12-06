@@ -63,7 +63,7 @@ To expose a saved log, specify a game-relative `outputlog` and `outputlog_encodi
 
 Some error cases also specify selected variables at the stop. An adapter can supply a game-relative `selected_state_file` containing a UTF‑8 JSON object such as `{"RESULT:0":777,"RESULTS:0":"SENTINEL"}`. Supply exactly the variables listed in the case expectation and preserve their integer or string types. If the state cannot be observed, omit the file and the case remains unverified. For these cases the built-in PyEmuera adapter reads the values before releasing the ERB frame. The input and normal diagnostic are unchanged. [Native sources and capture method](../../evidence/native-v24/playlist-replays-review05/stopped-state/README.md)
 
-An adapter may include `"kind":"header_load"` for a header-load rejection matching the observed Native warning or `"kind":"unexpected_runtime"` for the observed VARSIZE exception. Supply the observed message and location in both cases. Leave `kind` absent for a regular runtime stop.
+An adapter may include `"kind":"header_load"` for a header-loading rejection matching the Native warning. Use `"kind":"unexpected_runtime"` for an observed unexpected stop such as a null-reference exception or the array-bounds exception produced by a negative `VARSIZE` dimension. Supply the observed message and location. Leave `kind` absent for a regular runtime stop.
 
 Use `"kind":"erb_load"` for a declaration that stops ERB loading before the script starts. Record the declaration diagnostic, including its filename, line number and reason. The bundled adapter can read a declaration error from stderr or, when the loader reports a general stop there, pair it with the specific warning printed on stdout.
 

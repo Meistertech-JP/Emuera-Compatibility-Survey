@@ -14,8 +14,9 @@ import time
 
 from main import MAX_STREAM, encode, load_package, path_parts, stage as stage_main
 from native_expectations import (ENCODINGS, NATIVE_ERH_INVALID_HEADER, NATIVE_ERH_UNSUPPORTED,
-                                 NATIVE_MACRO_READ_FAULT, NATIVE_SCRIPT_END, NATIVE_SHA256, change_from_native,
-                                 compare, evidence_path, identity, load, pyemuera_diagnostics, selected_state)
+                                 NATIVE_INDEX_READ_FAULT, NATIVE_MACRO_READ_FAULT, NATIVE_SCRIPT_END,
+                                 NATIVE_SHA256, change_from_native, compare, evidence_path, identity,
+                                 load, pyemuera_diagnostics, selected_state)
 
 ROOT = Path(__file__).resolve().parents[2]
 SUITES = {"main": "cases", "syntax": "syntax", "supplemental": "supplemental-modes"}
@@ -82,9 +83,14 @@ def merge_recovered_main(root, cases, recipes):
                     path_parts(after)
                     if before not in old_files or after in old_files or before in files:
                         raise ValueError(f"Invalid restored input location: {case} {before}")
-                moved = {relocations.get(name, name): raw for name, raw in old_files.items()}
-                if len(moved) != len(old_files):
-                    raise ValueError(f"Restored input locations collide: {case}")
+                moved = {}
+                for name, raw in old_files.items():
+                    destination = relocations.get(name, name)
+                    # A frozen playlist can contain byte-identical exports of one original ERB.
+                    if destination in moved and (moved[destination] != raw
+                                                 or not destination.upper().endswith('.ERB')):
+                        raise ValueError(f"Restored input locations collide: {case}")
+                    moved[destination] = raw
             else:
                 moved = old_files
             expected_directories = set(previous["empty_dirs"])
@@ -236,8 +242,11 @@ def adapter_diagnostics(data):
         return {"diagnostic": location, "diagnostic_message": message}
     if kind == "erb_load" and name.lower().endswith(".erb"):
         return {"erb_load_stop": [*location, message]}
-    if kind == "unexpected_runtime" and name.lower().endswith(".erb") and message == NATIVE_MACRO_READ_FAULT:
-        return {"unexpected_stop": location}
+    if kind == "unexpected_runtime" and name.lower().endswith(".erb"):
+        if message == NATIVE_MACRO_READ_FAULT:
+            return {"unexpected_stop": location}
+        if message == NATIVE_INDEX_READ_FAULT:
+            return {"unexpected_index_stop": location}
     if kind == "header_load" and name.lower().endswith(".erh"):
         if message == NATIVE_ERH_INVALID_HEADER:
             return {"erh_header_line_rejection": location}

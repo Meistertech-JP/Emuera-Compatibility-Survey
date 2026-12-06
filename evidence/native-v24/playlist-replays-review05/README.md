@@ -6,13 +6,13 @@ Windows and Linux compared PyEmuera 3.2.0 with saved Emuera 1.824+v24 observatio
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 2,023 | 25 | 850 |
+| Main scenarios | 2,898 | 2,050 | 25 | 823 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
 Both operating systems replayed all 114 syntax cases and 83 supplemental modes on build `0d22fcfc`. The condition keys, Native expectations and per-observation verdicts agree across the two platforms. [Syntax receipts](../syntax-diagnostics-review05/syntax-replays-0d22fcfc.zip) · [Supplemental receipts](supplemental-replays-0d22fcfc.zip)
 
-The main scenario row counts terminal replays. The 37 additional Tk matches cover 24 graphics and sprite cases, eight background operations, and five cases for unfocused input and window state or window size. Including those runs gives 2,060 distinct scoped Native matches, 25 differences and 813 unverified cases. [Case IDs and receipts](main.json) · [Graphics and sprite observations in Tk](../../review05-graphics-original-tk/README.md)
+The main scenario row counts terminal replays. The 37 additional Tk matches cover 24 graphics and sprite cases, eight background operations, and five cases for unfocused input and window state or window size. Including those runs gives 2,087 distinct scoped Native matches, 25 differences and 786 unverified cases. [Case IDs and receipts](main.json) · [Graphics and sprite observations in Tk](../../review05-graphics-original-tk/README.md)
 
 The initial full run matched 676 cases. The 89 PRINTKD cases compare the entire shared `OUTPUTLOG`, including state markers. The 41 CSV numeric cases use the original ERB, CSV and configuration and compare selected output, argument evaluation order, stop locations and diagnostics recorded in two Native runs. Four additional CSV numeric cases gained checks for their observed output and stop but remain unverified because the original setup did not reach all intended conditions. [PRINTKD evidence](../../printkd212-replay/shared-run.json) · [CSV numeric evidence](../../csvnum-original-results/index.json)
 
@@ -101,6 +101,10 @@ Both platforms ran eight background operations in real Tk using the original inp
 The normal reference GUI startup replayed three unfocused input and window-state cases and two window-size cases. With the original 760 × 461 pixel drawing area, all five saved logs matched Native byte for byte on both platforms. [Input-state and viewport comparisons](../../review05-passive-input-viewport-tk/README.md)
 
 Both operating systems replayed six image file operations, eight cases with a missing drawing destination, and six argument or target stops on build `657d600e`. The original ERB, configuration and required BMP were checked against the inputs associated with the Native logs. Fourteen cases needed their original ERB filenames restored. All 20 matched the recorded returns, evaluation order, dimensions and sampled pixels, or stop location and diagnostic. For `SPRITEANIMEADDFRAME`, the comparison checks the Native location and exception after the PyEmuera log warning. GUI appearance and the complete bytes of saved images are outside the scope. [Raw outputs and case receipts for both operating systems](main-graphics232-234-original20-657d600e.zip)
+
+Both operating systems compared eight variable-dimension queries and seven decrement stops on build `657d600e` using the original ERB, ERH and configuration. For lines that wrapped in the saved Native log, the comparator joins the recorded adjacent lines before checking their values. [Receipts and raw output for 15 cases](main-original-varsize-opdec15-657d600e.zip)
+
+Two negative-dimension `VARSIZE` cases on build `657d600e` matched the evaluation order, stop line and exception message, with a difference in the displayed error category. Build `47369ca5` also matches the Native unexpected-error header on both operating systems. The same build reproduced ten event declarations with their original single ERB files. The saved `OUTPUTLOG` matched Native byte for byte on both operating systems. [Receipts and raw output for 12 cases](main-original-varsize-event12-47369ca5.zip)
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)

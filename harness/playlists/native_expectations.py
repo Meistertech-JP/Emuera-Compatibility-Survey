@@ -11,6 +11,7 @@ NATIVE_STOP = re.compile(r"^([^/\\]+?\.ER[HB])の(\d+)行目でエラーが発�
 NATIVE_UNEXPECTED_STOP = re.compile(r"^([^/\\]+?\.ERB)の([1-9]\d*)行目で予期しないエラーが発生しました:Emuera1824\+v24$", re.I)
 NATIVE_SCRIPT_END = ("関数の終端でエラーが発生しました:Emuera1824+v24", "予期しないスクリプト終端です")
 NATIVE_MACRO_READ_FAULT = "System.NullReferenceException:オブジェクト参照がオブジェクト インスタンスに設定されていません。"
+NATIVE_INDEX_READ_FAULT = "System.IndexOutOfRangeException:インデックスが配列の境界外です。"
 PYEMUERA_OUTPUTLOG_WARNING = (
     "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
 )
@@ -42,6 +43,7 @@ DIAGNOSTIC_CHANNELS = {
     "erh_load_rejection": "erh_load_rejection",
     "erh_header_line_rejection": "erh_header_line_rejection", "unexpected_stop": "unexpected_stop",
     "script_end": "script_end", "utf16_scalar_stop": "utf16_scalar_stop",
+    "unexpected_index_stop": "unexpected_index_stop",
     "erb_load_stop": "erb_load_stop", "unicodebyte_stop": "unicodebyte_stop",
 }
 
@@ -240,11 +242,12 @@ def load(root, suite, conditions, *, content=None):
                 if not stop or not declaration.startswith(("#DIM ", "#DIMS ")) or abort != NATIVE_ERB_ABORT:
                     raise ValueError(f"Unrecognized Native ERB declaration load stop for {row['id']}")
                 checks.append(dict(check, value=[stop[1].casefold(), int(stop[2]), stop[3]]))
-            elif kind in ("erh_load_rejection", "erh_header_line_rejection", "unexpected_stop"):
+            elif kind in ("erh_load_rejection", "erh_header_line_rejection", "unexpected_stop", "unexpected_index_stop"):
                 pattern, message, confirmation = {
                     "erh_load_rejection": (NATIVE_ERH_WARNING, NATIVE_ERH_UNSUPPORTED, NATIVE_ERH_ABORT),
                     "erh_header_line_rejection": (NATIVE_ERH_WARNING, NATIVE_ERH_INVALID_HEADER, NATIVE_ERH_ABORT),
                     "unexpected_stop": (NATIVE_UNEXPECTED_STOP, None, NATIVE_MACRO_READ_FAULT),
+                    "unexpected_index_stop": (NATIVE_UNEXPECTED_STOP, None, NATIVE_INDEX_READ_FAULT),
                 }[kind]
                 stop = pattern.fullmatch(line)
                 following = dict(check["expected"], line=check["expected"]["line"] + 1)
@@ -337,9 +340,12 @@ def pyemuera_diagnostics(stderr, exit_code, stdout=None):
             if len(physical) >= 3 and (fault := utf16_scalar_stop(*physical[:3])) is not None:
                 return {"utf16_scalar_stop": fault}
             runtime_lines = physical[1:] if physical[0] == PYEMUERA_OUTPUTLOG_WARNING else physical
-            if (len(runtime_lines) >= 2 and runtime_lines[1] == NATIVE_MACRO_READ_FAULT
-                    and (stop := NATIVE_UNEXPECTED_STOP.fullmatch(runtime_lines[0]))):
-                return {"unexpected_stop": [stop[1].casefold(), int(stop[2])]}
+            if len(runtime_lines) >= 2 and (stop := NATIVE_UNEXPECTED_STOP.fullmatch(runtime_lines[0])):
+                location = [stop[1].casefold(), int(stop[2])]
+                if runtime_lines[1] == NATIVE_MACRO_READ_FAULT:
+                    return {"unexpected_stop": location}
+                if runtime_lines[1] == NATIVE_INDEX_READ_FAULT:
+                    return {"unexpected_index_stop": location}
             if (physical[1] == NATIVE_ERH_ABORT and (stop := NATIVE_ERH_WARNING.fullmatch(physical[0]))
                     and stop[3] == NATIVE_ERH_INVALID_HEADER):
                 return {"erh_header_line_rejection": [stop[1].casefold(), int(stop[2])]}

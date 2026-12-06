@@ -12,7 +12,9 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'harness/playlists'))
-from native_expectations import NATIVE_MACRO_READ_FAULT, PYEMUERA_OUTPUTLOG_WARNING, pyemuera_diagnostics
+from native_expectations import (NATIVE_INDEX_READ_FAULT, NATIVE_MACRO_READ_FAULT,
+                                 PYEMUERA_OUTPUTLOG_WARNING, pyemuera_diagnostics)
+from native_replay import adapter_diagnostics, merge_recovered_main
 from replay_survey import main
 from survey_browser.playlist_browser import comparison_view
 from survey_suites import (NATIVE_PLAYLIST_DIRECTORY, REVIEW05_CURRENT_REPLAY, REVIEW05_REPLAY,
@@ -32,6 +34,42 @@ class NativeRuntimeDiagnosticTest(unittest.TestCase):
         self.assertEqual(pyemuera_diagnostics(PYEMUERA_OUTPUTLOG_WARNING + '\r\n' + diagnostic, 1), expected)
         self.assertNotIn('unexpected_stop', pyemuera_diagnostics('unrecognized text\n' + diagnostic, 1))
         self.assertNotIn('unexpected_stop', pyemuera_diagnostics(diagnostic.replace(NATIVE_MACRO_READ_FAULT, 'other'), 1))
+
+    def test_native_index_stop_keeps_the_unexpected_runtime_category(self):
+        location = 'MAIN.ERBの15行目で予期しないエラーが発生しました:Emuera1824+v24'
+        stderr = f'{PYEMUERA_OUTPUTLOG_WARNING}\n{location}\n{NATIVE_INDEX_READ_FAULT}\n'
+        expected = {'unexpected_index_stop': ['main.erb', 15]}
+        self.assertEqual(pyemuera_diagnostics(stderr, 1), expected)
+        ordinary = f'ERB/MAIN.ERB:15: E_INDEX: {NATIVE_INDEX_READ_FAULT}\n'
+        self.assertNotIn('unexpected_index_stop', pyemuera_diagnostics(ordinary, 1))
+        self.assertNotIn('unexpected_stop', pyemuera_diagnostics(stderr, 1))
+        document = {'stop': {'kind': 'unexpected_runtime', 'file': 'MAIN.ERB', 'line': 15,
+                             'message': NATIVE_INDEX_READ_FAULT}}
+        self.assertEqual(adapter_diagnostics(json.dumps(document).encode()), expected)
+
+    def test_exact_duplicate_erb_aliases_can_restore_one_original(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / 'evidence/native.ERB'
+            source.parent.mkdir()
+            original = b'@SYSTEM_TITLE\nQUIT\n'
+            source.write_bytes(original)
+            restored_name = 'ERB/ORIGINAL.ERB'
+            condition = {'id': 'original', 'replaces_condition': 'prior', 'empty_dirs': ['CSV'],
+                         'files': {restored_name: {'path': 'evidence/native.ERB',
+                                                  'sha256': sha256(original).hexdigest()}},
+                         'relocations': {'ERB/A.ERB': restored_name, 'ERB/B.ERB': restored_name}}
+            ledger = root / 'harness/fixtures/main/recovered.jsonl'
+            ledger.parent.mkdir(parents=True)
+            ledger.write_text(json.dumps(condition) + '\n', encoding='utf-8')
+            recipe = {'files': {'ERB/A.ERB': original, 'ERB/B.ERB': original},
+                      'arguments': ['.'], 'empty_dirs': [], 'stdin_hex': '', 'main_fixture': True}
+            cases, recipes = {'original': ('prior',)}, {'prior': recipe}
+            merge_recovered_main(root, cases, recipes)
+            self.assertEqual(recipes[cases['original'][0]]['files'], {restored_name: original})
+            recipe['files']['ERB/B.ERB'] += b'\n'
+            with self.assertRaisesRegex(ValueError, 'locations collide'):
+                merge_recovered_main(root, {'original': ('prior',)}, {'prior': recipe})
 
 
 class SupplementaryEvidenceTest(unittest.TestCase):
