@@ -6,7 +6,7 @@ Emueraは、ERBとCSVで書かれたバリアントを実行します。この�
 
 初回の台帳には、型付き対象694件、主シナリオ2,898件、検証要件3,359件、別枠の構文114ケース、補助16項目があります。その後の記録は、当初のシナリオ判定を残したまま、版ごとの実行、保存観測、比較を追加しています。1回の実行が複数ケースの記録になることがあるため、行数はプロセスの起動回数ではありません。
 
-1.2.0は公開前候補です。製品正式回帰の対象IDと復元に使うソースは、実行ファイルのSHA-256ごとに登録しています。3.2.0 review-05の固定実行物では、4,240件の正式回帰をWindowsとLinuxで実行しました。[変更履歴](CHANGELOG.ja.md)・[ビルド別の正式ID索引](cases/regression-inventories/index.json)・[正式回帰の結果](evidence/version-comparison-3.2.0/review05-c4f3a94a-formal/summary.json)
+1.2.0は公開前候補です。製品正式回帰の対象IDと復元に使うソースは、実行ファイルのSHA-256ごとに登録しています。3.2.0 review-05の固定実行物では、4,240件の正式回帰をWindowsとLinuxで実行しました。[変更履歴](CHANGELOG.ja.md)・[ビルド別の正式ID索引](cases/regression-inventories/index.json)・[正式回帰の結果](evidence/version-comparison-3.2.0/review05-7c93d0a3-formal/summary.json)
 
 3.2.0 review-05の本家基準の再生結果には、Windows・Linuxで実行した主シナリオ、構文、補助試験を収録しています。固定222件の追補では、停止前の作用や実GUIも確認しました。先行判定で限定・未確認だった2件は、実GUIで押下中と解放後のキー状態を照合しました。[本家基準の再生結果](evidence/native-v24/playlist-replays-review05/README.ja.md)・[固定222件の先行判定](evidence/version-comparison-3.2.0/review-05-03f8e194/m3-case-review.jsonl)・[2件の実GUI追試](evidence/review05-warm-key-real-gui/README.ja.md)
 

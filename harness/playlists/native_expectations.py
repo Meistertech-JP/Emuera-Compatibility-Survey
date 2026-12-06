@@ -12,6 +12,13 @@ NATIVE_UNEXPECTED_STOP = re.compile(r"^([^/\\]+?\.ERB)の([1-9]\d*)行目で予�
 NATIVE_SCRIPT_END = ("関数の終端でエラーが発生しました:Emuera1824+v24", "予期しないスクリプト終端です")
 NATIVE_MACRO_READ_FAULT = "System.NullReferenceException:オブジェクト参照がオブジェクト インスタンスに設定されていません。"
 NATIVE_ARITHMETIC_OVERFLOW = "System.OverflowException:算術演算の結果オーバーフローが発生しました。"
+NATIVE_UTF16_SCALAR_REASON = re.compile(
+    r"^System\.ArgumentException:インデックス: [0-9]+ で、(?:"
+    r"上位サロゲートに先導されない下位サロゲート文字が見つかりました。入力がこのエンコードにないか、|"
+    r"下位サロゲートを後ろに伴わない上位サロゲート文字が見つかりました。入力がこのエンコードにないか、または)"
+    r"有効な Unicode \(UTF-16\) 文字が含まれていません。$"
+)
+NATIVE_UTF16_SCALAR_PARAMETER = "パラメーター名:s"
 NATIVE_REASON = "エラー内容："
 NATIVE_READER_REASON = "MinorShift.Emuera.Sub.CodeEE:"
 NATIVE_ARGUMENT_EXCEPTION = "System.ArgumentException:"
@@ -24,7 +31,7 @@ DIAGNOSTIC_CHANNELS = {
     "stop_location": "diagnostic", "stop_reason": "diagnostic_message",
     "erh_load_rejection": "erh_load_rejection",
     "erh_header_line_rejection": "erh_header_line_rejection", "unexpected_stop": "unexpected_stop",
-    "script_end": "script_end",
+    "script_end": "script_end", "utf16_scalar_stop": "utf16_scalar_stop",
 }
 
 
@@ -80,6 +87,13 @@ def lines(text):
     # Strip only the carriage return in CRLF. U+0085, U+2028, lone CR,
     # trailing spaces and blank lines can all be observable.
     return text.replace("\r\n", "\n").split("\n")
+
+
+def utf16_scalar_stop(location, message, parameter):
+    stop = NATIVE_UNEXPECTED_STOP.fullmatch(location)
+    if stop and NATIVE_UTF16_SCALAR_REASON.fullmatch(message) and parameter == NATIVE_UTF16_SCALAR_PARAMETER:
+        return [stop[1].casefold(), int(stop[2]), message, parameter]
+    return None
 
 
 def load(root, suite, conditions, *, content=None):
@@ -163,6 +177,14 @@ def load(root, suite, conditions, *, content=None):
                 if (line, expected_line(root, following, cache)) != NATIVE_SCRIPT_END:
                     raise ValueError(f"Unrecognized Native script-end diagnostic for {row['id']}")
                 checks.append(dict(check, value=list(NATIVE_SCRIPT_END)))
+            elif kind == "utf16_scalar_stop":
+                source = check["expected"]
+                reason = expected_line(root, dict(source, line=source["line"] + 1), cache)
+                parameter = expected_line(root, dict(source, line=source["line"] + 2), cache)
+                value = utf16_scalar_stop(line, reason, parameter)
+                if value is None:
+                    raise ValueError(f"Unrecognized Native UTF-16 scalar conversion stop for {row['id']}")
+                checks.append(dict(check, value=value))
             elif kind in ("erh_load_rejection", "erh_header_line_rejection", "unexpected_stop"):
                 pattern, message, confirmation = {
                     "erh_load_rejection": (NATIVE_ERH_WARNING, NATIVE_ERH_UNSUPPORTED, NATIVE_ERH_ABORT),
@@ -249,6 +271,8 @@ def pyemuera_diagnostics(stderr, exit_code):
     stops = [match for line in physical if (match := PYEMUERA_STOP.fullmatch(line))]
     if len(stops) != 1:
         if not stops and exit_code == 1 and len(physical) >= 2:
+            if len(physical) >= 3 and (fault := utf16_scalar_stop(*physical[:3])) is not None:
+                return {"utf16_scalar_stop": fault}
             if physical[1] == NATIVE_MACRO_READ_FAULT and (stop := NATIVE_UNEXPECTED_STOP.fullmatch(physical[0])):
                 return {"unexpected_stop": [stop[1].casefold(), int(stop[2])]}
             if (physical[1] == NATIVE_ERH_ABORT and (stop := NATIVE_ERH_WARNING.fullmatch(physical[0]))
