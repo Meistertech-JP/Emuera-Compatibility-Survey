@@ -86,6 +86,12 @@ The original inputs for eight more Unicode cases reproduced the archived Native 
 
 Both platforms replayed 58 CSV cases under their original ERB and CSV filenames. Thirty-three matched. Twenty-four differed in the spacing of the terminal's log-save notice, and one differed because the Native saved log wrapped 33 lines. All 58 matched the indexed script output, and the stopping location and reason matched in all 54 diagnostic stops. The complete-output verdict retains the differences. [Case results and output on both platforms](main-csv-restored58-0d22fcfc.zip) · [Original filenames and Native evidence](main-csv-restored58-sources.zip)
 
+Both operating systems replayed the 29 affected conditions across 23 cases with build `657d600e`. The comparison agreed for every observation on both platforms. Twenty cases matched within the observed scope. Three cases remain unverified because some conditions lack the necessary Native observations. [Per-case comparisons on both platforms](main-unicodebyte-affected23-657d600e.zip)
+
+Replaying the 25 CSV presentation differences on Windows with the same build and `--ambiguous-width 2` matched the Native output for all 24 cases with spacing differences in the log-save notice. The case with line wrapping in the Native saved log still differed. All 25 presentation differences remain under the default replay settings.
+
+Of the 4,248 product regression tests run against the same build, 4,237 passed and 11 were skipped on Windows, and 4,222 passed and 26 were skipped on Linux. Both platforms reported zero failures and errors. The test skipped in both standard runs passed when run separately on Windows with its Native-window check enabled. [Per-test results and execution conditions](../../version-comparison-3.2.0/review05-657d600e-formal/summary.json)
+
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)
 - [Syntax evidence](../syntax-diagnostics-review05/README.md)

@@ -60,12 +60,14 @@ def comparison_view(replay, *, include_regression=False):
 
 def build(root, suites):
     from survey_suites import (
-        GUI_PERFORMANCE_REPLAY, load_final_replay, load_native_playlist_replay, load_preferred_review05,
+        GUI_PERFORMANCE_REPLAY, load_final_replay, load_latest_review05_formal,
+        load_native_playlist_replay, load_preferred_review05,
     )
     root=root.resolve()
     replay = comparison_view(load_final_replay(root))
     optimized = comparison_view(load_final_replay(root, GUI_PERFORMANCE_REPLAY))
     review05 = comparison_view(load_preferred_review05(root), include_regression=True)
+    formal = load_latest_review05_formal(root)
     supplemental_native = load_native_playlist_replay(root, 'supplemental')
     blobs={}
     with ExitStack() as stack:
@@ -192,7 +194,7 @@ def build(root, suites):
                                "outputs":outputs,"removed":run["removed"]}
             main_runs[key]={"fixture":fixture_view(recipe,inputs),
                             "versions":versions,"comparison":pair["comparison"]}
-        return {"final_replay":replay,"optimized_replay":optimized,"review05":review05,
+        return {"final_replay":replay,"optimized_replay":optimized,"review05":review05,"formal":formal,
                 "bodies":blobs,"main":main_plan["cases"],"runs":main_runs,
                 "syntax":{r["id"]:augment(r,True) for r in suites["syntax"]},
                 "items":{r["id"]:r for r in suites["supplemental-items"]},

@@ -159,7 +159,8 @@ function plSupplementaryEvidence(saved) {
 }
 function plFormalReview() {
     const review = playlists?.review05;
-    const rows = review?.playlists.regression;
+    const formal = playlists?.formal;
+    const rows = formal?.rows ?? review?.playlists.regression;
     if (!rows) return;
     let container = get('formalReview');
     if (!container) {
@@ -186,11 +187,14 @@ function plFormalReview() {
                     if (Object.keys(status.readback ?? {}).length)
                         result.append(el('pre', JSON.stringify(status.readback, null, 2)));
                 }
+                if (row.separate_native_check)
+                    result.append(el('p', bilingual('Windowsの本家単独実行 · PASS', 'Separate Native run on Windows · PASS')));
             } else if (key) result.textContent = bilingual('該当する試験IDがありません。', 'No exact test ID match.');
         });
         const identity = el('p'), ledger = el('p');
-        identity.append(el('code', 'pyz SHA-256 ' + review.engine_sha256));
-        ledger.append(anchor(review.directory+'/regression.jsonl', bilingual('正式回帰の全結果', 'Full formal regression ledger')));
+        identity.append(el('code', 'pyz SHA-256 ' + (formal?.engine_sha256 ?? review.engine_sha256)));
+        ledger.append(anchor(formal?.archive ?? review.directory+'/regression.jsonl',
+            bilingual('正式回帰の全結果', 'Full formal regression results')));
         panel.append(identity, ledger, label, result);
         return panel;
     }));

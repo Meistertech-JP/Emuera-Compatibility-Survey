@@ -58,7 +58,7 @@ from zipfile import BadZipFile, ZipFile
 
 from survey_suites import (
     GUI_PERFORMANCE_REPLAY, REVIEW05_CURRENT_REPLAY, SUITES,
-    load_final_replay, load_native_playlist_replay, load_scoped_acceptance, load_suites,
+    load_final_replay, load_latest_review05_formal, load_native_playlist_replay, load_scoped_acceptance, load_suites,
     registered_review05_directories, repository_file,
 )
 
@@ -1019,6 +1019,11 @@ def derive(conn, root, catalog, iter_runs):
         (record['engine_sha256'], suite + '-native', case_id, canonical_json(record))
         for suite in ('main', 'supplemental')
         for case_id, record in load_native_playlist_replay(root, suite).items()))
+    formal = load_latest_review05_formal(root)
+    if formal:
+        conn.executemany('INSERT INTO playlist_replay_results VALUES(?,?,?,?)', (
+            (formal['engine_sha256'], 'regression', cid, canonical_json(row))
+            for cid, row in formal['rows'].items()))
     supplementary_count, edge_count = _ingest_case_targets(conn, catalog)
     registered = catalog.get('registeredCases', {})
     requirement_case_count, resolved_count = _ingest_requirement_cases(

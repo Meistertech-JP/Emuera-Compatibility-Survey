@@ -805,6 +805,61 @@ def load_preferred_review05(root):
     return load_final_replay(root, directories[-1]) if directories else None
 
 
+def load_latest_review05_formal(root):
+    """Project the pinned full-suite receipts independently of Native replay history."""
+    pointer = root / 'evidence/version-comparison-3.2.0/review05-latest-formal.json'
+    if not pointer.is_file():
+        return None
+    ref = json.loads(pointer.read_bytes(), object_pairs_hook=_unique_keys)
+    summary = repository_file(root, ref['path']).read_bytes()
+    if hashlib.sha256(summary).hexdigest() != ref['sha256']:
+        raise ValueError('Incorrect review-05 formal summary digest')
+    report = json.loads(summary, object_pairs_hook=_unique_keys)
+    engine = report['engine_sha256']
+    index = json.loads((root / 'cases/regression-inventories/index.json').read_bytes())
+    entry = index['engines'][engine]
+    inventory = repository_file(root, 'cases/regression-inventories/' + entry['inventory']).read_bytes()
+    if hashlib.sha256(inventory).hexdigest() != entry['inventory_sha256'] or entry['inventory_sha256'] != report['inventory_sha256']:
+        raise ValueError('Incorrect review-05 formal inventory digest')
+    definition = json.loads(inventory, object_pairs_hook=_unique_keys)
+    ids = definition['test_ids']
+    if (ids != sorted(set(ids)) or len(ids) != entry['count'] or definition['engine_sha256'] != engine
+            or definition['source_zip_sha256'] != report['source_zip_sha256']):
+        raise ValueError('Incorrect review-05 formal build identity')
+    rows = {cid: {'id': cid, 'platforms': {}} for cid in ids}
+    artifact = report['official_archive']
+    path = repository_file(root, artifact['path'])
+    if hashlib.sha256(path.read_bytes()).hexdigest() != artifact['sha256']:
+        raise ValueError('Incorrect review-05 formal archive digest')
+    with ZipFile(path) as bundle:
+        for host in ('windows', 'linux'):
+            run = json.loads(bundle.read(host + '.json'), object_pairs_hook=_unique_keys)
+            outcomes = Counter(item['outcome'] for item in run['results'].values())
+            if (run['pyz_sha256'] != engine or run['suite'] != definition['suite']
+                    or run['scope_manifest_sha256'] != definition['scope_manifest_sha256']
+                    or run['release_additions_sha256'] != definition['release_additions_sha256']
+                    or run['results'].keys() != rows.keys() or run['testsRun'] != len(rows)
+                    or outcomes != Counter(report['formal_results'][host]) or outcomes != Counter(run['outcome_counts'])
+                    or outcomes.keys() - {'PASS', 'FAIL', 'ERROR', 'SKIP'}):
+                raise ValueError(f'Incorrect review-05 formal result on {host}')
+            for cid, outcome in run['results'].items():
+                rows[cid]['platforms'][host] = {
+                    'outcome': outcome['outcome'],
+                    'readback': {'reason': outcome['reason']} if 'reason' in outcome else {},
+                }
+        native = report.get('separate_native_check')
+        if native:
+            observed = json.loads(bundle.read('windows-native-opt-in.json'), object_pairs_hook=_unique_keys)
+            if (native['platform'] != 'windows' or native['outcome'] != 'PASS'
+                    or rows[native['id']]['platforms']['windows']['outcome'] != 'SKIP'
+                    or observed['source_pyz_sha256'] != engine or observed['exit_code'] != 0
+                    or not observed['desktop_closed'] or observed['input_sent']):
+                raise ValueError('Incorrect review-05 separate Native run')
+            rows[native['id']]['separate_native_check'] = native
+    return {'engine_sha256': engine, 'source_zip_sha256': definition['source_zip_sha256'],
+            'archive': artifact['path'], 'rows': rows}
+
+
 SCOPED_ACCEPTANCE = 'evidence/version-comparison-3.2.0/scoped-acceptance'
 
 
