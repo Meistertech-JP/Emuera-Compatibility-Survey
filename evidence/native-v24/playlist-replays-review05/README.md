@@ -6,7 +6,7 @@ Windows and Linux compared PyEmuera 3.2.0 with saved Emuera 1.824+v24 observatio
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 1,771 | 0 | 1,127 |
+| Main scenarios | 2,898 | 1,834 | 0 | 1,064 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
@@ -61,6 +61,12 @@ The 52 `PRINTDATA` family cases reuse both operating systems’ retained output 
 The 19 MATH254 cases compare numeric results, evaluation order, state or diagnostic stops using retained output from both platforms. Twelve GETCONFIG, GETCONFIGS and STRJOIN error cases compare the evaluation order and selected variables through the diagnostic stop on the current candidate. [MATH254 comparisons](main-math254-d1ee5355.zip) · [Retained streams](main-math254-d1ee5355-readbacks.zip) · [Stopped-state method](stopped-state/README.md) · [Dual-platform stop comparisons](main-stopped-slots-adapter-7c93d0a3.zip) · [Stopped-state captures](main-stopped-slots-adapter-7c93d0a3-readbacks.zip)
 
 Each case receipt identifies its engine by SHA-256. Unverified cases include missing Native observations, unmatched input or launch modes, and output differences whose comparison conditions remain incomplete. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
+
+The ten `REFCOMMAND210` cases compare two completed controls and eight diagnostic stops. Fourteen more cases compare complete saved `OUTPUTLOG` records for loops, Unicode, self-copy, character-array search, substring boundaries and text-file loading. These logs were captured before the Native test process was closed. [REF command comparisons](main-refcommand210-d1ee5355.zip) · [Boundary comparisons](main-boundary-logs-d1ee5355.zip) · [Native boundary logs](main-boundary-logs-native-v24.zip)
+
+Saved Native and PyEmuera runs support 39 further cases. Eleven compare all output through a pre-input diagnostic stop, including location and reason. Twenty-eight compare the entire log saved before the input prompt. Later input and process exit are outside that log’s scope. The reference was re-observed under the restored filenames for twenty launch conditions and reproduced the archived log bytes. [Diagnostic comparisons](main-paired42-stops-d1ee5355.zip) · [Pre-input log comparisons](main-paired42-before-input-d1ee5355.zip) · [Native logs under restored filenames](main-paired42-native-aliases.zip)
+
+All three compatibility playlists were replayed on both operating systems with candidate `33617cad`. Thirty Windows cases with a temporary file sharing error or timeout were retried serially. Condition keys, Native source references, and individual observation verdicts agree across the two systems. The 1,064 unverified main scenarios include conditions lacking sufficient Native evidence. [Comparison inputs and totals](review05-33617cad-playlist-summary.json) · [Case receipts](review05-33617cad-playlist-receipts.zip)
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)

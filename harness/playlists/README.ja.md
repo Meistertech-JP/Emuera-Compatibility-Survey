@@ -13,7 +13,7 @@
 | リスト | まとめて実行する範囲 |
 | --- | --- |
 | `main` | 主シナリオ2,898件。ERB・設定・入力が共通のケースは同じ実行を参照します。停止位置までの観測や共有fixtureを含みます。 |
-| `regression` | 3.1.0正式版は3,925件、3.2.0 review-05の `ec7741d7…` は4,240件。指定したpyzのSHA-256に対応するテストIDとfixtureを使います。ビルドごとの件数は `list` で確認できます。 |
+| `regression` | 3.1.0正式版は3,925件、3.2.0 review-05の `3363e55d…` は4,242件。指定したpyzのSHA-256に対応するテストIDとfixtureを使います。ビルドごとの件数は `list` で確認できます。 |
 | `syntax` | 主シナリオと別に登録された構文114件。構文エラーで停止するケースでは診断や停止位置が観測対象です。 |
 | `supplemental` | 補助16項目の全83実行モード。静的調査や対応表など、独立した実行モードを持たない4項目も台帳から確認できます。 |
 
@@ -89,6 +89,8 @@ python -B -X utf8 tools/replay_survey.py regression --mode evidence --case test_
 閲覧画面ではケースの「3.2.0 review-05 · WindowsとLinuxの結果」から「保存済みの補完証拠」を開きます。「製品正式回帰 · 保存結果」では正式試験IDで照会できます。`recorded_path_only` は当時の記録にある所在です。SQLiteを作成済みの場合は現在の資料で再構築してください。[旧主再生の集計](../../evidence/version-comparison-3.2.0/review-05-current/summary.json)
 
 後続のレビューを登録する場合は、`evidence/version-comparison-3.2.0/review-05-<識別子>/` に `main.jsonl`・`syntax.jsonl`・`supplemental.jsonl`・`regression.jsonl` と対応する `native-expectations/` を置きます。`summary.json` に各台帳の件数とSHA-256、両OSの本家比較集計、登録済み製品のSHA-256、既存世代より大きい整数の `review_generation` を記録します。後続の最初は `2` です。原票とソースを Git のインデックスに登録した後、統合時に `python -B tools/update_survey.py --tracked --database ../survey.sqlite3` を実行します。
+
+主シナリオをIDで指定すると、`native_playlist_replay` から再生リストの条件での比較票、`registered_followups` から実GUIなど別条件の観測記録を参照できます。`before_native_stop` は、保存済みの本家診断より前の出力を全行照合します。停止位置と理由は個別に照合します。
 
 構文ケース、補助項目、補助モードは、それぞれのJSONLが正本です。モードから関連する補助項目をたどれます。ケースIDや版ごとの出力を調べるには、ブラウザで[サーベイ閲覧画面](../../docs/survey-browser.html)を開いてください。[構文ケース](../../cases/syntax.jsonl)・[補助項目](../../cases/supplemental-items.jsonl)・[補助モード](../../cases/supplemental-modes.jsonl)
 

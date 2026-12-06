@@ -13,7 +13,7 @@ Native compatibility and observation modes stage fixtures in the system temporar
 | Playlist | Scope |
 | --- | --- |
 | `main` | All 2,898 main scenarios. Cases sharing the same ERB, configuration and inputs can refer to one execution. Some cases cover a stop boundary. |
-| `regression` | All 3,925 IDs for 3.1.0 and 4,240 for 3.2.0 review-05 build `ec7741d7…`. The zipapp's SHA-256 selects its test IDs and fixtures. Use `list` for counts by build. |
+| `regression` | All 3,925 IDs for 3.1.0 and 4,242 for 3.2.0 review-05 build `3363e55d…`. The zipapp's SHA-256 selects its test IDs and fixtures. Use `list` for counts by build. |
 | `syntax` | All 114 separately registered grammar cases. Diagnostics and stop locations are observations for invalid input. |
 | `supplemental` | All 83 registered execution modes across 16 supplementary items. The ledger also describes the four items without an independent executable mode. |
 
@@ -85,6 +85,8 @@ python -B -X utf8 tools/replay_survey.py regression --mode evidence --case test_
 ```
 
 The saved-results CLI and browser select the latest registered review for all four playlists. Supplementary observations retain their original ledger reference. SQLite also keeps the earlier results under their own build hash. A default main replay includes a read-only query command in `saved_evidence.query_argv` in `cases.jsonl` for applicable cases. [Both-platform results and the 222 fixed follow-ups](../../evidence/version-comparison-3.2.0/review-05-03f8e194/README.md)
+
+For a selected main case, `native_playlist_replay` links the saved comparison under the playlist conditions. `registered_followups` links recorded observations under their own conditions, including real GUI runs. An output check using `before_native_stop` compares every displayed row before the recorded Native diagnostic. The stop location and reason have separate checks.
 
 In the case browser, expand **Saved supplementary evidence** under **3.2.0 review-05 · Windows and Linux results**. Use **Formal product regression · saved results** to look up a formal test ID. `recorded_path_only` identifies a location recorded at the time. Rebuild an existing SQLite index from the current files before querying it. [Earlier main replay summary](../../evidence/version-comparison-3.2.0/review-05-current/summary.json)
 

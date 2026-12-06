@@ -70,16 +70,26 @@ class SupplementaryEvidenceTest(unittest.TestCase):
 
     def test_standard_cli_queries_saved_evidence_without_launching_an_engine(self):
         case = 'CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116'
+        graphics = 'GRAPHICS233_gfillrectangle-expr-positive'
         stream = StringIO()
         with (patch('survey_suites.load_preferred_review05', return_value=self.replay),
               patch('replay_survey.subprocess.call', side_effect=AssertionError('unexpected engine launch')),
               redirect_stdout(stream)):
-            self.assertEqual(main(['main', '--mode', 'evidence', '--case', case]), 0)
+            self.assertEqual(main(['main', '--mode', 'evidence', '--case', case, '--case', graphics]), 0)
         result = json.loads(stream.getvalue())
         self.assertEqual(result['engines_executed'], 0)
         self.assertEqual(result['case_count'], 147)
-        self.assertEqual(set(result['cases']), {case})
+        self.assertEqual(set(result['cases']), {case, graphics})
         self.assertEqual(result['cases'][case]['supplementary_evidence'], self.rows[case]['supplementary_evidence'])
+        saved = result['cases'][graphics]
+        self.assertEqual({entry['outcome'] for entry in saved['native_playlist_replay']['platforms'].values()},
+                         {'unverified'})
+        group = next(group for group in saved['registered_followups']
+                     if group['case']['id'] == 'REVIEW05_GRAPHICS_TK_' + graphics)
+        self.assertIn(graphics, group['related_case_ids'])
+        self.assertEqual(len(group['comparisons']), 2)
+        self.assertEqual({entry['verdict'] for entry in group['comparisons']}, {'matched'})
+        self.assertTrue(all(entry['value'] for entry in group['observations']))
 
     def test_final_projection_keeps_historical_provenance_and_new_outcomes(self):
         case = 'CONVERT_EXPLORATORY_OUTPUTLOG_GATE_20261116'

@@ -149,6 +149,14 @@ def load(root, suite, conditions, *, content=None):
                     raise ValueError("A Native transcript must bind the entire evidence member")
                 checks.append(dict(check, value=expected_lines(root, check["expected"], cache)))
                 continue
+            if kind == "before_native_stop" and channel == "stdout":
+                source = check["expected"]
+                stop = expected_line(root, source, cache)
+                if "prefix" in check or source["line"] <= 1 or not NATIVE_STOP.fullmatch(stop):
+                    raise ValueError(f"Missing boundary for the Native stop transcript for {row['id']}")
+                before = expected_lines(root, source, cache)[:source["line"] - 1]
+                checks.append(dict(check, value=before + [""]))
+                continue
             if kind == "marker_sequence" and channel in ("stdout", "outputlog"):
                 prefix = check.get("prefix")
                 if not isinstance(prefix, str) or not prefix or "line" in check["expected"]:
@@ -252,7 +260,7 @@ def compare(contract, observation):
             expected = check["value"]
             matches = [] if actual is None else [actual]
             outcome = ("unverified" if actual is None else "matched" if actual == expected else "different")
-        elif check["kind"] in ("transcript", "marker_sequence"):
+        elif check["kind"] in ("transcript", "marker_sequence", "before_native_stop"):
             expected = check["value"]
             matches = [] if actual is None else lines(actual)
             if check["kind"] == "marker_sequence":

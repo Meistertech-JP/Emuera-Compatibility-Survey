@@ -175,6 +175,25 @@ class NativeComparisonTest(unittest.TestCase):
         self.assertEqual(normalize_analysis_path(text, self.root),
                          'ERB/MAIN.ERB読み込み中・・・\n警告Lv1:ERB/MAIN.ERB:4行目:警告\n' + f'表示={source}\n')
 
+    def test_stop_transcript_detects_an_unexpected_helper(self):
+        text = ('Now Loading...\r\nBEFORE\r\nKEY_EVAL\r\n'
+                'MAIN.ERBの3行目でエラーが発生しました:Emuera1824+v24\r\n')
+        raw = text.encode('utf-16')
+        (self.root / 'evidence/native.log').write_bytes(raw)
+        self.row['checks'] = [
+            dict(kind='before_native_stop', channel='stdout',
+                 expected=dict(path='evidence/native.log', sha256=sha256(raw).hexdigest(),
+                               encoding='utf-16', line=4)),
+        ]
+        contract = self.contract()
+        self.assertEqual(compare(contract, {'stdout': 'Now Loading...\nBEFORE\nKEY_EVAL\n'})['outcome'],
+                         'matched_scoped')
+        observed = {'stdout': 'Now Loading...\nBEFORE\nVALUE_EVAL\nKEY_EVAL\n'}
+        self.assertEqual(compare(contract, observed)['outcome'], 'different')
+        self.row['checks'][0]['expected']['line'] = 3
+        with self.assertRaisesRegex(ValueError, 'Missing boundary'):
+            self.contract()
+
     def test_selected_state_requires_observed_values_and_preserves_types(self):
         raw = b'{"RESULT:0":7,"RESULTS:0":""}'
         source = self.root / 'evidence' / 'state.json'

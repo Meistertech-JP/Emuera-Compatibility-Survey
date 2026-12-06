@@ -33,7 +33,7 @@ def list_playlists():
 
 
 def show_saved_evidence(playlist, options):
-    from survey_suites import load_preferred_review05
+    from survey_suites import load_native_playlist_replay, load_preferred_review05
 
     parser = argparse.ArgumentParser(prog=f'replay_survey.py {playlist} --mode evidence',
                                      description='Inspect a saved review without running an engine.')
@@ -47,6 +47,23 @@ def show_saved_evidence(playlist, options):
         unknown = dict.fromkeys(case for case in args.case if case not in rows)
         if unknown:
             raise ValueError('No saved result for: ' + ', '.join(unknown))
+        selected = dict.fromkeys(args.case)
+        if playlist == 'main' and selected:
+            from survey_browser.compatibility_records import load
+
+            native = load_native_playlist_replay(ROOT, 'main')
+            registered = load(ROOT).presentation()
+            followups = {case: [] for case in selected}
+            for entry in registered.values():
+                for case in entry['related_case_ids']:
+                    if case in followups:
+                        followups[case].append(entry)
+            for case in selected:
+                rows[case] = {
+                    **rows[case],
+                    'native_playlist_replay': native[case],
+                    'registered_followups': followups[case],
+                }
     except (OSError, ValueError) as exc:
         parser.exit(2, f'{parser.prog}: {exc}\n')
     listed = rows.keys()
@@ -60,7 +77,7 @@ def show_saved_evidence(playlist, options):
         'case_count': len(listed),
     }
     if args.case:
-        result['cases'] = {case: rows[case] for case in dict.fromkeys(args.case)}
+        result['cases'] = {case: rows[case] for case in selected}
     else:
         result['case_ids'] = list(listed)
     print(json.dumps(result, ensure_ascii=False, indent=2))
