@@ -46,6 +46,8 @@ The same candidate matches 47 additional cases in 73 distinct case and condition
 
 The 20 DISPLAYLINES cases use one shared input under its original ERB filename. Both OSes matched the retained `OUTPUTLOG` lines and state for 14 completed cases and the pre-stop output and diagnostic for the terminal DRAWLINEFORM case. In cases 13, 14, 15, 17 and 18, `LINECOUNT` and the recorded variables match. Differences in the display rows remain unclassified, so those five cases remain unverified. [Archived Native input and display history](../../shared-original-launches/index.json) · [Comparison receipts](main-displaylines202-19383182.zip)
 
+A separate real-Tk run using the same five cases matched the archived Native display rows on Windows. On Linux, measured advances of the selected fallback font account for the observed rule lengths and wrap positions. The five terminal replay conditions remain unverified. [Real-Tk observations and measurements](../../review05-displaylines-tk/README.md)
+
 The cumulative result for the 2,898 main cases is 1,628 scoped matches and 1,270 unverified cases. Each case receipt identifies its engine by SHA-256. Unverified cases include missing Native observations, unmatched input or launch modes, and output differences whose comparison conditions remain incomplete. The targeted review of 222 cases also uses individual procedures and saved evidence for GUI, clocks and side effects before a stop.
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
