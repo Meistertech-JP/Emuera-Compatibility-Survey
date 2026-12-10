@@ -1,0 +1,53 @@
+{
+  "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "cases": [
+    {
+      "case_id": "DEBUGOUTPUT218_DEBUGCLEAR",
+      "condition_key": "4b083c0f87ebad5592269105ae7e2d311398bc9ea0480bb6abfc7684d3725d00",
+      "related_record": "REVIEW05_DEBUG218_REAL_GUI",
+      "native": {
+        "path": "evidence/gui-buffer-originals-20261113-14/debugoutput218-debugclear/native-debug.log",
+        "sha256": "db7ab813b46a9efde52786f03fdb44289ed54a9cfeb08b4599396e755fb9d8dd",
+        "encoding": "ascii"
+      },
+      "outcome": "matched_scoped",
+      "stop_observed": false,
+      "windows_engine_sha256": "8604852a235e4848b43f561925d9982a5e2c2342917f46415c01ce2a9986faa6",
+      "linux_engine_sha256": "8604852a235e4848b43f561925d9982a5e2c2342917f46415c01ce2a9986faa6"
+    }
+  ],
+  "readbacks": {
+    "native.json": {
+      "path": "evidence/review05-debug218-real-gui/native.json",
+      "sha256": "8e45b2d41d160cfecdc2c48d85dd41abea995fa135f8545e8b082f3badf3cf75"
+    },
+    "windows.json": {
+      "path": "evidence/review05-debug218-real-gui/windows.json",
+      "sha256": "30d8d2884a2ea9358eb6f478351b25e382b8201c5320352fcc9066bb1df7f321"
+    },
+    "linux-cpython.json": {
+      "path": "evidence/review05-debug218-real-gui/linux-cpython.json",
+      "sha256": "ca879c5b915659ed910210b2fbbcefa8eb25f8d000b491d11c8d88228330d092"
+    },
+    "linux-pypy.json": {
+      "path": "evidence/review05-debug218-real-gui/linux-pypy.json",
+      "sha256": "ca879c5b915659ed910210b2fbbcefa8eb25f8d000b491d11c8d88228330d092"
+    }
+  },
+  "observed": {
+    "console_lines": [
+      "POST_RAW={BUMP()}|POST_LINE={BUMP()}",
+      "POST_FORM=2|END"
+    ],
+    "game_states": [
+      "STATE0=0",
+      "STATE1=0",
+      "STATE2=1",
+      "STATE3=1",
+      "STATE4=2",
+      "CASE218_DONE"
+    ]
+  },
+  "scope_ja": "消去後に実際の開発者ウィンドウに残った2行と、元のERBが出力したSTATE0〜4・完了印を照合した。",
+  "scope_en": "The two lines remaining in the mapped debugger after DEBUGCLEAR, the original ERB state markers STATE0 to STATE4, and its completion marker."
+}
