@@ -13,7 +13,7 @@ Native compatibility and observation modes stage fixtures in the system temporar
 | Playlist | Scope |
 | --- | --- |
 | `main` | All 2,898 main scenarios. Cases sharing the same ERB, configuration and inputs can refer to one execution. Some cases cover a stop boundary. |
-| `regression` | All 3,925 IDs for 3.1.0 and 4,242 for 3.2.0 review-05 build `3363e55d…`. The zipapp's SHA-256 selects its test IDs and fixtures. Use `list` for counts by build. |
+| `regression` | The zipapp's SHA-256 selects its formal test IDs and fixtures. Release 3.1.0 has 3,925 IDs. The IDs vary between 3.2.0 builds. Use `list` to see the count for the build you are running. |
 | `syntax` | All 114 separately registered grammar cases. Diagnostics and stop locations are observations for invalid input. |
 | `supplemental` | All 83 registered execution modes across 16 supplementary items. The ledger also describes the four items without an independent executable mode. |
 

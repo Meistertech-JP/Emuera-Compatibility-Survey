@@ -1,28 +1,53 @@
 """Keep the recorded evidence of a separate condition out of main replay verdicts."""
 from contextlib import redirect_stdout
 from hashlib import sha256
-from io import StringIO
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'harness/playlists'))
-from native_expectations import (NATIVE_INDEX_READ_FAULT, NATIVE_MACRO_READ_FAULT,
+from native_expectations import (NATIVE_ERH_ABORT, NATIVE_INDEX_READ_FAULT, NATIVE_MACRO_READ_FAULT,
                                  PYEMUERA_OUTPUTLOG_WARNING, pyemuera_diagnostics)
 from native_replay import adapter_diagnostics, merge_recovered_main
 from replay_survey import main
 from survey_browser.playlist_browser import comparison_view
 from survey_suites import (NATIVE_PLAYLIST_DIRECTORY, REVIEW05_CURRENT_REPLAY, REVIEW05_REPLAY,
-                           _attach_m3_review, _attach_native_gui_followup, _attach_review05_evidence,
+                           _attach_m3_review, _attach_native_gui_followup, _attach_review05_evidence, _verify_shared_streams,
                            load_final_replay, load_native_playlist_replay, load_preferred_review05,
                            registered_review05_directories)
 
 FOLLOWUP_REVIEW = REVIEW05_REPLAY + '-test-release'
+
+
+class SharedStreamEvidenceTest(unittest.TestCase):
+    def test_shared_capture_rejects_an_equal_length_replacement_or_false_size(self):
+        original = b'VALUE=3\n'
+        pin = sha256(original).hexdigest()
+        member = 'objects/' + pin
+        stream = {'sha256': pin, 'size': len(original)}
+        run = {'termination': 'exit', 'streams': {'stdout': stream, 'stderr': stream}}
+        for stored in (original, b'VALUE=4\n'):
+            contents = BytesIO()
+            with ZipFile(contents, 'w') as archive:
+                archive.writestr(member, stored)
+            with ZipFile(contents) as archive:
+                if stored != original:
+                    with self.assertRaisesRegex(ValueError, 'content'):
+                        _verify_shared_streams(archive, {member: pin}, set(), run)
+                    continue
+                verified = set()
+                _verify_shared_streams(archive, {member: pin}, verified, run)
+                self.assertEqual(verified, {member})
+                with self.assertRaisesRegex(ValueError, 'size'):
+                    _verify_shared_streams(archive, {member: pin}, verified,
+                                           {'streams': {'stdout': dict(stream, size=0)}})
 
 
 class NativeRuntimeDiagnosticTest(unittest.TestCase):
@@ -46,6 +71,17 @@ class NativeRuntimeDiagnosticTest(unittest.TestCase):
         document = {'stop': {'kind': 'unexpected_runtime', 'file': 'MAIN.ERB', 'line': 15,
                              'message': NATIVE_INDEX_READ_FAULT}}
         self.assertEqual(adapter_diagnostics(json.dumps(document).encode()), expected)
+
+    def test_erh_warning_requires_its_loader_abort(self):
+        reason = 'SAVEDATAキーワードが二重に指定されています'
+        warning = f'警告Lv2:PROBE.ERH:1行目:{reason}\n'
+        expected = {'erh_load_stop': ['probe.erh', 1, reason]}
+        self.assertEqual(pyemuera_diagnostics(warning + NATIVE_ERH_ABORT + '\n', 1), expected)
+        self.assertNotIn('erh_load_stop', pyemuera_diagnostics(warning, 1))
+        self.assertEqual(pyemuera_diagnostics(f'ERB/PROBE.ERH:1: E_DECLARATION: {reason}\n', 1)
+                         ['erh_load_stop'], [])
+        doc = {'stop': {'file': 'PROBE.ERH', 'line': 1, 'kind': 'header_load', 'message': reason}}
+        self.assertEqual(adapter_diagnostics(json.dumps(doc).encode()), expected)
 
     def test_exact_duplicate_erb_aliases_can_restore_one_original(self):
         with TemporaryDirectory() as temp:

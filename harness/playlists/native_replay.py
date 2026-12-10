@@ -222,7 +222,8 @@ def adapter_diagnostics(data):
         return {}
     record = json.loads(data.decode("utf-8"))
     if record == {"stop": None}:
-        return {"diagnostic": [], "diagnostic_message": "", "script_end": [], "erb_load_stop": []}
+        return {"diagnostic": [], "diagnostic_message": "", "script_end": [],
+                "erb_load_stop": [], "erh_load_stop": []}
     if not isinstance(record, dict) or set(record) != {"stop"} or not isinstance(record["stop"], dict):
         raise ValueError("Invalid survey-json diagnostic record")
     stop = record["stop"]
@@ -239,7 +240,10 @@ def adapter_diagnostics(data):
     location = [name.casefold(), line]
     kind = stop.get("kind", "runtime")
     if kind == "runtime":
-        return {"diagnostic": location, "diagnostic_message": message}
+        result = {"diagnostic": location, "diagnostic_message": message}
+        if name.lower().endswith(".erh"):
+            result["erh_load_stop"] = []
+        return result
     if kind == "erb_load" and name.lower().endswith(".erb"):
         return {"erb_load_stop": [*location, message]}
     if kind == "unexpected_runtime" and name.lower().endswith(".erb"):
@@ -248,10 +252,12 @@ def adapter_diagnostics(data):
         if message == NATIVE_INDEX_READ_FAULT:
             return {"unexpected_index_stop": location}
     if kind == "header_load" and name.lower().endswith(".erh"):
+        diagnostic = {"erh_load_stop": [*location, message]}
         if message == NATIVE_ERH_INVALID_HEADER:
-            return {"erh_header_line_rejection": location}
+            diagnostic["erh_header_line_rejection"] = location
         if message == NATIVE_ERH_UNSUPPORTED:
-            return {"erh_load_rejection": location}
+            diagnostic["erh_load_rejection"] = location
+        return diagnostic
     raise ValueError("Unrecognized survey-json stop kind or message")
 
 

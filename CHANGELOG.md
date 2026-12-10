@@ -6,11 +6,10 @@
 
 - Replay all 2,898 main scenarios, the product release suite, 114 grammar cases, or 83 modes across 16 supplemental items. The release suite selects its IDs and test assets by zipapp SHA-256. [Replay instructions](harness/playlists/README.md)
 - Look up the original inputs and saved observations for grammar and supplemental tests by case ID. Build the Japanese/English browser and SQLite database from the canonical JSON and JSONL files. [Search and rebuild](docs/en/developers.md)
-- Compare the released 3.1.0 build with the 3.2.0 click-input candidate. For 222 main scenarios the observations do not establish the value after the target operation. Nine reference GUI fixtures also have saved native graphics and mouse-input evidence. [Scope and receipts](evidence/version-comparison-3.2.0/README.md)
+- The initial 3.1.0 and 3.2.0 version comparison left the state after the target operation unobserved in 222 cases. Review-05 preserves those records and adds observations of the state reached or the diagnostic and side effects before a Native stop. Two real GUI cases cover both held and released keys. [Original version comparison](evidence/version-comparison-3.2.0/README.md) · [Follow-up for the 222 cases](evidence/version-comparison-3.2.0/review-05-03f8e194/m3-case-review.jsonl) · [Held-key observations](evidence/review05-warm-key-real-gui/README.md)
 
-- The previous frozen build (`2747acdd…`) ran 4,098 formal regression IDs (PASS / SKIP / FAIL / ERROR: 4085 / 8 / 2 / 3). [Candidate results and hashes](evidence/version-comparison-3.2.0/final-candidate/README.md)
-
-- Added separate playlists for checks against saved Emuera observations and PyEmuera product regression tests.
+- Nine reference GUI conditions were checked against stored Native images and mouse input. [Initial GUI comparison](evidence/version-comparison-3.2.0/README.md)
+- Added separate playlists for checks against saved Emuera observations and PyEmuera product regression tests. Earlier build results remain available. [Regression results by build](evidence/version-comparison-3.2.0/final-candidate/README.md)
 
 ## 1.1.0
 

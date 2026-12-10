@@ -86,7 +86,7 @@ def load_native_playlist_replay(root, suite):
                         check_counts=dict(Counter(check['outcome'] for check in obs['checks'])),
                         evidence=sorted({check['source']['path'] for check in obs['checks']}),
                     ))
-                    if capture.get('raw_streams_included') is True:
+                    if capture.get('raw_streams_included') is True or capture.get('show_recorded_checks') is True:
                         conditions[-1]['observations'] = [
                             {key: check[key] for key in ('channel', 'outcome', 'expected', 'actual')}
                             for check in obs['checks']
@@ -148,6 +148,23 @@ def _attach_native_gui_followup(root, followup, native_sha, engine_pins, results
                                         'stop_observed': row['stop_observed']}
 
 
+def _verify_shared_streams(captures, declared, verified, run):
+    streams = run.get('streams', {})
+    if run.get('termination') == 'exit' and not {'stdout', 'stderr'} <= streams.keys():
+        raise ValueError('Missing standard streams from an executed condition')
+    for info in streams.values():
+        pin, size = info['sha256'], info['size']
+        if not isinstance(pin, str) or len(pin) != 64 or any(c not in '0123456789abcdef' for c in pin):
+            raise ValueError('Invalid replay stream SHA-256')
+        member = 'objects/' + pin
+        if type(size) is not int or size < 0 or declared.get(member) != pin or captures.getinfo(member).file_size != size:
+            raise ValueError('Replay stream size or digest disagrees with its receipt')
+        if member not in verified:
+            if hashlib.sha256(captures.read(member)).hexdigest() != pin:
+                raise ValueError('Replay stream content disagrees with its SHA-256')
+            verified.add(member)
+
+
 def _native_playlist_records(root, report, capture, engine):
     suite = report['suite']
     archive = capture['archive']
@@ -163,6 +180,9 @@ def _native_playlist_records(root, report, capture, engine):
     members = {f'{host}/{name}' for host in hosts for name in ('summary.json', 'cases.jsonl')}
     declared = archive['members'].keys()
     include_streams = capture.get('raw_streams_included') is True
+    storage = capture.get('raw_stream_storage', 'per_case')
+    if storage not in ('per_case', 'by_sha256') or (storage == 'by_sha256' and not include_streams):
+        raise ValueError('Invalid replay stream storage')
     if ((not include_streams and members != declared) or not members <= declared
             or hashlib.sha256(path.read_bytes()).hexdigest() != archive['sha256']):
         raise ValueError(f'Incorrect {suite} Native replay archive')
@@ -197,6 +217,9 @@ def _native_playlist_records(root, report, capture, engine):
                 for record in records:
                     multi_condition = len(record['conditions']) > 1
                     for condition in record['conditions']:
+                        if storage == 'by_sha256':
+                            _verify_shared_streams(captures, archive['members'], members, condition['candidate_run'])
+                            continue
                         stem = record['id']
                         if multi_condition:
                             key = condition['condition_key']

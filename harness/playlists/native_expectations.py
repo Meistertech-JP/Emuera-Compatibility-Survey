@@ -44,7 +44,8 @@ DIAGNOSTIC_CHANNELS = {
     "erh_header_line_rejection": "erh_header_line_rejection", "unexpected_stop": "unexpected_stop",
     "script_end": "script_end", "utf16_scalar_stop": "utf16_scalar_stop",
     "unexpected_index_stop": "unexpected_index_stop",
-    "erb_load_stop": "erb_load_stop", "unicodebyte_stop": "unicodebyte_stop",
+    "erb_load_stop": "erb_load_stop", "erh_load_stop": "erh_load_stop",
+    "unicodebyte_stop": "unicodebyte_stop",
 }
 
 
@@ -242,6 +243,13 @@ def load(root, suite, conditions, *, content=None):
                 if not stop or not declaration.startswith(("#DIM ", "#DIMS ")) or abort != NATIVE_ERB_ABORT:
                     raise ValueError(f"Unrecognized Native ERB declaration load stop for {row['id']}")
                 checks.append(dict(check, value=[stop[1].casefold(), int(stop[2]), stop[3]]))
+            elif kind == "erh_load_stop":
+                source = check["expected"]
+                stop = NATIVE_ERH_WARNING.fullmatch(line)
+                abort = expected_line(root, dict(source, line=source["line"] + 1), cache)
+                if not stop or abort != NATIVE_ERH_ABORT:
+                    raise ValueError(f"Unrecognized Native ERH load stop for {row['id']}")
+                checks.append(dict(check, value=[stop[1].casefold(), int(stop[2]), stop[3]]))
             elif kind in ("erh_load_rejection", "erh_header_line_rejection", "unexpected_stop", "unexpected_index_stop"):
                 pattern, message, confirmation = {
                     "erh_load_rejection": (NATIVE_ERH_WARNING, NATIVE_ERH_UNSUPPORTED, NATIVE_ERH_ABORT),
@@ -346,13 +354,17 @@ def pyemuera_diagnostics(stderr, exit_code, stdout=None):
                     return {"unexpected_stop": location}
                 if runtime_lines[1] == NATIVE_INDEX_READ_FAULT:
                     return {"unexpected_index_stop": location}
-            if (physical[1] == NATIVE_ERH_ABORT and (stop := NATIVE_ERH_WARNING.fullmatch(physical[0]))
-                    and stop[3] == NATIVE_ERH_INVALID_HEADER):
-                return {"erh_header_line_rejection": [stop[1].casefold(), int(stop[2])]}
+            if physical[1] == NATIVE_ERH_ABORT and (stop := NATIVE_ERH_WARNING.fullmatch(physical[0])):
+                location = [stop[1].casefold(), int(stop[2])]
+                result = {"erh_load_stop": [*location, stop[3]]}
+                if stop[3] == NATIVE_ERH_INVALID_HEADER:
+                    result["erh_header_line_rejection"] = location
+                return result
             tail = physical[-3:-1] if physical[-1] == "" else physical[-2:]
             if tuple(tail) == NATIVE_SCRIPT_END:
                 return {"script_end": list(NATIVE_SCRIPT_END)}
-        return {"diagnostic": [], "diagnostic_message": "", "script_end": [], "erb_load_stop": []} if not stops and exit_code == 0 else {}
+        return {"diagnostic": [], "diagnostic_message": "", "script_end": [],
+                "erb_load_stop": [], "erh_load_stop": []} if not stops and exit_code == 0 else {}
     stop = stops[0]
     name = PurePosixPath(stop[1].replace("\\", "/")).name.casefold()
     location = [name, int(stop[2])]
@@ -372,4 +384,6 @@ def pyemuera_diagnostics(stderr, exit_code, stdout=None):
     if (exit_code == 1 and name.endswith(".erh") and stop[3] == "E_UNSUPPORTED" and
             stop[4] in ("ERH directive #FUNCTION", "ERH directive #FUNCTIONS")):
         diagnostic["erh_load_rejection"] = location
+    if name.endswith(".erh"):
+        diagnostic["erh_load_stop"] = []
     return diagnostic

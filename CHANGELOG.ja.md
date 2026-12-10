@@ -6,11 +6,10 @@
 
 - 主シナリオ2,898件、製品正式回帰、構文114件、補助16項目・83モードを再生できます。製品正式回帰は指定した実行ファイルのSHA-256から対象IDとテスト資産を選びます。[再生手順](harness/playlists/README.ja.md)
 - 構文・補助試験のERB、設定、入力と保存済みの観測をケースIDで参照できます。JSON・JSONLの正本から日英の閲覧画面とSQLiteを生成できます。[検索と再生成](docs/ja/developers.md)
-- 3.1.0正式版と3.2.0のクリック入力修正候補を比較しました。主シナリオのうち222件は対象処理後の値まで未確認です。参照GUIの9条件では保存済みの本家画像・マウス入力とも照合しました。[比較範囲と原票](evidence/version-comparison-3.2.0/README.ja.md)
+- 3.1.0と3.2.0の最初の版間比較では、222件で対象処理後の値を確認できませんでした。review-05で元の観測を残し、到達した状態や、本家が止まる場合の診断と停止前の作用を追記しました。長押し2件には実GUIで押下中と解放後を確認した記録があります。[元の版間比較](evidence/version-comparison-3.2.0/README.ja.md)・[222件の追補](evidence/version-comparison-3.2.0/review-05-03f8e194/m3-case-review.jsonl)・[長押しの観測](evidence/review05-warm-key-real-gui/README.ja.md)
 
-- 前回候補（`2747acdd…`）の初回正式回帰は4,098件（PASS / SKIP / FAIL / ERRORの順に 4085 / 8 / 2 / 3）。[最終候補のビルド別結果](evidence/version-comparison-3.2.0/final-candidate/README.ja.md)
-
-- 本家の観測による互換性検証とPyEmueraの製品回帰を独立した再生リストに分けました。
+- 参照GUIの9条件で、本家に保存された画像とマウス入力を照合しました。[GUIを含む初回比較](evidence/version-comparison-3.2.0/README.ja.md)
+- 本家の観測による互換性検証とPyEmueraの製品回帰を独立した再生リストに分けました。過去のビルドの結果も参照できます。[ビルド別の回帰記録](evidence/version-comparison-3.2.0/final-candidate/README.ja.md)
 
 ## 1.1.0
 

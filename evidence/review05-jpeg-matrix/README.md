@@ -7,6 +7,8 @@ interpreters matched all 17 conditions. Both Alpine Linux interpreters
 matched 16. CMYK load and dimensions matched, but all 256 pixels of the
 CMYK fixture differed on Linux. The broken JPEG was rejected in all runs.
 
+Later runs of the portable decoder on Windows and Linux matched all 256 pixels of the same CMYK image. The source image hash and the pixel hash derived from this Native log identify the observation. [CMYK follow-up](cmyk-followup.json) · [Three independent CMYK and YCCK images](../review05-cmyk-jpeg/README.md)
+
 The set includes baseline and progressive formation, gray and YCbCr
 components, chroma subsampling, a metadata-bearing image, and small
 inputs around the IDCT and color rounding thresholds.
@@ -21,6 +23,8 @@ zipapp, fixture and capture digests. The PyEmuera source commit was
 WindowsではCPython・PyPyとも17件、Alpine Linuxでは両処理系とも16件で一致しました。
 CMYKは読み込みと寸法が一致しましたが、Linuxでは256画素すべてが異なりました。
 破損JPEGは全環境で読み込みに失敗しました。
+
+後続のWindows・Linuxでのポータブル復号では、同じCMYK画像の256画素がすべて本家と一致しました。画像のSHA-256と、上記の本家ログから復元した画素のSHA-256を照合できます。[元画像の再照合](cmyk-followup.json)・[独立したCMYK・YCCK画像3枚の観測](../review05-cmyk-jpeg/README.md)
 
 基準・プログレッシブJPEG、グレースケールとYCbCr、色差サブサンプリング、
 メタデータ付き画像、IDCTと色変換の丸め境界を調べています。

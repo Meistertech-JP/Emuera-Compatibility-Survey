@@ -2,17 +2,19 @@
 
 [日本語](README.ja.md)
 
+Windows and Linux ran all three Native-based playlists using candidate `b786d4dd`. The table reflects those runs. Forty-six distinct supplemental streams contain host-specific paths. Their SHA-256 digests and the reason for withholding the bytes are recorded in the [supplemental stream index](supplemental-streams-b786d4dd.zip). [Candidate and replay receipts](final-b786d4dd.json)
+
 Windows and Linux compared PyEmuera 3.2.0 with saved Emuera 1.824+v24 observations. Each comparison used the same artifact on both operating systems. The condition keys and verdicts agreed for each case.
 
 | Playlist | Cases or modes | Match in observed scope | Difference | Unverified |
 |---|---:|---:|---:|---:|
-| Main scenarios | 2,898 | 2,069 | 25 | 804 |
+| Main scenarios | 2,898 | 2,080 | 25 | 793 |
 | Syntax | 114 | 114 | 0 | 0 |
 | Supplemental modes | 83 | 83 | 0 | 0 |
 
 Both operating systems replayed all 114 syntax cases and 83 supplemental modes on build `0d22fcfc`. The condition keys, Native expectations and per-observation verdicts agree across the two platforms. [Syntax receipts](../syntax-diagnostics-review05/syntax-replays-0d22fcfc.zip) · [Supplemental receipts](supplemental-replays-0d22fcfc.zip)
 
-The main scenario row counts terminal replays. The 37 additional Tk matches cover 24 graphics and sprite cases, eight background operations, and five cases for unfocused input and window state or window size. Including those runs gives 2,106 distinct scoped Native matches, 25 differences and 767 unverified cases. [Case IDs and receipts](main.json) · [Graphics and sprite observations in Tk](../../review05-graphics-original-tk/README.md)
+The main scenario row counts terminal replays. The 37 additional Tk matches cover 24 graphics and sprite cases, eight background operations, and five cases for unfocused input and window state or window size. Including those runs gives 2,117 distinct scoped Native matches, 25 differences and 756 unverified cases. [Case IDs and receipts](main.json) · [Graphics and sprite observations in Tk](../../review05-graphics-original-tk/README.md)
 
 The initial full run matched 676 cases. The 89 PRINTKD cases compare the entire shared `OUTPUTLOG`, including state markers. The 41 CSV numeric cases use the original ERB, CSV and configuration and compare selected output, argument evaluation order, stop locations and diagnostics recorded in two Native runs. Four additional CSV numeric cases gained checks for their observed output and stop but remain unverified because the original setup did not reach all intended conditions. [PRINTKD evidence](../../printkd212-replay/shared-run.json) · [CSV numeric evidence](../../csvnum-original-results/index.json)
 
@@ -90,6 +92,8 @@ Both operating systems replayed the 29 affected conditions across 23 cases with 
 
 Replaying the 25 CSV presentation differences on Windows with the same build and `--ambiguous-width 2` matched the Native output for all 24 cases with spacing differences in the log-save notice. The case with line wrapping in the Native saved log still differed. All 25 presentation differences remain under the default replay settings.
 
+A derived fixture read the log-save notice from ERB. Emuera and PyEmuera on Windows and Linux agreed on the string, whitespace searches, and the branch taken. [ERB readback](csv-notice-readback-b786d4dd/README.md)
+
 Of the 4,248 product regression tests run against the same build, 4,237 passed and 11 were skipped on Windows, and 4,222 passed and 26 were skipped on Linux. Both platforms reported zero failures and errors. The test skipped in both standard runs passed when run separately on Windows with its Native-window check enabled. [Per-test results and execution conditions](../../version-comparison-3.2.0/review05-657d600e-formal/summary.json)
 
 Six diagnostic-stop cases for JUMP, JUMPFORM, GOTOFORM and TRYCCALL replayed on both platforms with their original `SEARCHBOUND01.ERB` filename, contents and configuration. All six matched Native evaluation order, pre-stop values, the file and line, and the diagnostic reason. The comparison covers the stop and its preceding script output. [Receipts for both platforms](main-boundary242-restored6-657d600e.zip) · [Earlier comparison conditions](main-boundary242-restored6-previous-contracts.jsonl)
@@ -107,6 +111,8 @@ Both operating systems compared eight variable-dimension queries and seven decre
 Two negative-dimension `VARSIZE` cases on build `657d600e` matched the evaluation order, stop line and exception message, with a difference in the displayed error category. Build `47369ca5` also matches the Native unexpected-error header on both operating systems. The same build reproduced ten event declarations with their original single ERB files. The saved `OUTPUTLOG` matched Native byte for byte on both operating systems. [Receipts and raw output for 12 cases](main-original-varsize-event12-47369ca5.zip)
 
 On build `47369ca5`, both operating systems matched Native `OUTPUTLOG` byte for byte for nine undefined sprites in normal and debug startup. Each frozen case has two debug conditions that create the same empty `CSV` directory, one implicitly and one explicitly. They share a capture because staging produces the same files and directories. Native debug captures reached `DONE`, with natural process exit unobserved. Seven of the ten `TRYFORM` cases matched the complete saved log. The other three matched evaluation order, stop lines and zero-division diagnostics. Log-save notices are outside the scope of those three comparisons. [Native debug captures](native-spriteabsent-debug9.zip) · [Receipts and raw outputs for 19 cases](main-spriteabsent-tryform19-47369ca5.zip)
+
+Both operating systems replayed eleven persistent-variable declarations on build `05db879c` after restoring the `CSV/_fixed.config` path. Seven header cases matched the Native warning location, reason and load abort. Four local declarations matched the warning, declaration line and abort before the script body ran. In two separate conditions, the compatibility option allowing invalid lines was enabled. All three engines continued past the rejected declaration and wrote byte-identical `OUTPUTLOG` files. Automatic log destinations and user guidance are outside the scope of these comparisons. [Receipts for eleven declarations](main-persistence-guards11-05db879c.zip) · [Compatibility option receipts](persistence-allow-invalid2-05db879c.zip)
 
 - [Main scenario record and SHA-256](main.json) · [Per-case receipts for both operating systems](main-replays-d1ee5355.zip)
 - [Supplemental record and SHA-256](supplemental.json) · [Per-mode receipts for both operating systems](supplemental-replays-d1ee5355.zip)
