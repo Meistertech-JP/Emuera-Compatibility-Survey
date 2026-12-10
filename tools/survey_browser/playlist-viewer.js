@@ -273,8 +273,8 @@ function plCase(article,index,id) {
         bilingual('本家を基準にした両OSの再生結果', 'Native-based replay on both operating systems'), () => {
             const panel = el('section');
             const result = record.native_comparison;
-            panel.append(el('p', el('code', 'Emuera SHA-256 ' + result.native_sha256)),
-                el('p', el('code', 'PyEmuera SHA-256 ' + result.engine_sha256)));
+            panel.append(el('p', 'Emuera SHA-256 ' + result.native_sha256),
+                el('p', 'PyEmuera SHA-256 ' + result.engine_sha256));
             const outcomes = {
                 matched_scoped: bilingual('観測範囲で一致', 'Match within the observed scope'),
                 different: bilingual('観測範囲で不一致', 'Difference within the observed scope'),
@@ -322,12 +322,25 @@ function plCase(article,index,id) {
                     label + ' · ' + bilingual('不一致の観測値', 'Observations with differences'), () => {
                         const details = el('div');
                         for (const point of entry.differences) {
-                            details.append(el('p', el('code', point.channel)),
+                            details.append(el('p', point.channel),
                                 el('pre', bilingual('本家', 'Native') + ' · ' + JSON.stringify(point.expected)
                                     + '\n' + bilingual('実測', 'Observed') + ' · ' + JSON.stringify(point.actual)));
                         }
                         return details;
                     }));
+            }
+            const gui = result.gui_followup;
+            if (gui) {
+                const observed = el('section');
+                observed.append(el('h4', bilingual('実GUIでの追加観測', 'Follow-up observation in the actual GUI')),
+                    el('p', outcomes[gui.outcome] || gui.outcome),
+                    el('p', gui.registered_case_id));
+                for (const [host, sha] of Object.entries(gui.engine_sha256_by_host)) {
+                    const label = host === 'windows' ? 'Windows' : 'Linux';
+                    observed.append(el('p', label + ' SHA-256 ' + sha));
+                }
+                observed.append(anchor(gui.receipt, bilingual('GUIの照合記録', 'GUI comparison receipt')));
+                panel.append(observed);
             }
             panel.append(anchor(result.receipt, bilingual('ケース別実行記録', 'Per-case replay receipts')));
             return panel;
