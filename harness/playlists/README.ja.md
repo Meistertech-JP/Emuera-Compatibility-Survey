@@ -121,3 +121,5 @@ JSONLを使ってERBから観測できる値を取得する場合は、取得方
 `list` が示す件数は、そのpyzで利用できる再生対象の数です。4リストの全件実行には上の `--engine` と `--output` の例を使います。局所追試の記録にある各判定は、記載のpyz・製品ソース・試験条件で実行したものです。過去の全件判定を参照する際は、各リストの実測時のSHAと継承根拠を確認してください。[初回全件の原票](../../evidence/version-comparison-3.2.0/final-candidate/summary.json)・[初回例外と追試の別添](../../evidence/version-comparison-3.2.0/final-candidate/initial-failures.json)
 
 主シナリオの既定比較では、[recovered.jsonl](../fixtures/main/recovered.jsonl) に登録した入力も使います。補ったファイルのSHA-256を照合し、元の入力とは別の条件IDで再生します。保存済みの版間比較は当時の入力を参照します。
+
+外部のスカラー演算試験19件をWindowsで再生しました。17件は `6c2a940d` で各1条件の観測値が本家と一致し、このうち14件は第2条件が未確認です。GETNUMの2件は `42d69048` でCSVを元のファイル名に戻して再生し、`INPUT` に達するまでの4行が一致しました。この先の入力は記録されていません。[ケース別の結果と実行物のSHA-256](../../evidence/review05-external-scalar-subset/index.json)
