@@ -681,6 +681,91 @@ def _attach_m3_review(root, directory, report, indexed):
         indexed[row['case_id']]['m3_case_review'] = {
             'record': row, 'source': {'path': path, 'line': line, 'sha256': ref['sha256']},
         }
+    _attach_m3_evidence_supplement(root, directory, indexed)
+
+
+def _m3_evidence_reference(root, reference):
+    if not isinstance(reference, dict) or not isinstance(reference.get('path'), str):
+        raise ValueError('Invalid M3 supplementary evidence reference')
+    raw = repository_file(root, reference['path']).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != reference.get('sha256'):
+        raise ValueError(f"Incorrect M3 supplementary evidence digest: {reference['path']}")
+    if 'pointer' not in reference:
+        return None
+    pointer = reference['pointer']
+    if not isinstance(pointer, str) or not pointer.startswith('#'):
+        raise ValueError(f"Invalid M3 supplementary evidence pointer: {reference['path']}")
+    document = json.loads(raw, object_pairs_hook=_unique_keys)
+    try:
+        return resolve_pointer(document, pointer[1:])
+    except (ValueError, KeyError, IndexError, TypeError) as exc:
+        raise ValueError(f"Invalid M3 supplementary evidence pointer: {reference['path']} {pointer}") from exc
+
+
+def _attach_m3_evidence_supplement(root, directory, indexed):
+    relative = f'{directory}/m3-case-review-evidence.json'
+    path = root / relative
+    if not path.is_file():
+        return
+    raw = repository_file(root, relative).read_bytes()
+    supplement = json.loads(raw, object_pairs_hook=_unique_keys)
+    if supplement.get('schema') != 'm3-case-evidence-supplement/1':
+        raise ValueError('Unsupported M3 case evidence supplement schema')
+    cases = supplement.get('cases')
+    if not isinstance(cases, list) or not cases:
+        raise ValueError('M3 case evidence supplement cases must be a nonempty list')
+    seen = set()
+    for item in cases:
+        case_id = item.get('case_id') if isinstance(item, dict) else None
+        if not isinstance(case_id, str) or case_id in seen:
+            raise ValueError('Invalid or duplicate M3 supplementary case ID')
+        seen.add(case_id)
+        if case_id not in indexed or 'm3_case_review' not in indexed[case_id]:
+            raise ValueError(f'M3 supplementary case is not in the fixed review: {case_id}')
+        if not isinstance(item.get('condition_delta'), str) or not item['condition_delta'].strip():
+            raise ValueError(f'M3 supplementary condition delta is missing: {case_id}')
+        for reference_group in ('inputs', 'original_attempt'):
+            references = item.get(reference_group, [])
+            if not isinstance(references, list):
+                raise ValueError(f'M3 supplementary {reference_group} must be a list: {case_id}')
+            for reference in references:
+                _m3_evidence_reference(root, reference)
+        runs = item.get('runs')
+        if not isinstance(runs, list) or not runs:
+            raise ValueError(f'M3 supplementary runs are missing: {case_id}')
+        for run in runs:
+            if (not isinstance(run, dict) or not isinstance(run.get('engine_sha256'), str)
+                    or len(run['engine_sha256']) != 64):
+                raise ValueError(f'M3 supplementary run identity is invalid: {case_id}')
+            identity = run.get('engine_identity')
+            if _m3_evidence_reference(root, identity) != run['engine_sha256']:
+                raise ValueError(f'M3 supplementary engine identity mismatch: {case_id}')
+            evidence = run.get('evidence')
+            if not isinstance(evidence, list) or not evidence:
+                raise ValueError(f'M3 supplementary run evidence is missing: {case_id}')
+            observed = []
+            for reference in evidence:
+                value = _m3_evidence_reference(root, reference)
+                if 'display_value' in reference and type(reference['display_value']) is not bool:
+                    raise ValueError(f'M3 supplementary display_value must be boolean: {case_id}')
+                if reference.get('display_value') is True:
+                    if 'pointer' not in reference or value is None:
+                        raise ValueError(f'M3 supplementary display_value requires a JSON Pointer: {case_id}')
+                    observed.append({
+                        'path': reference['path'],
+                        'pointer': reference['pointer'],
+                        'value': value,
+                    })
+            run['observed'] = observed
+        if not isinstance(item.get('condition_delta_ja'), str) or not item['condition_delta_ja'].strip():
+            raise ValueError(f'M3 supplementary Japanese condition delta is missing: {case_id}')
+        indexed[case_id]['m3_case_review']['supplementary_evidence'] = item
+    supplement_source = {
+        'path': relative,
+        'sha256': hashlib.sha256(raw).hexdigest(),
+    }
+    for case_id in seen:
+        indexed[case_id]['m3_case_review']['supplementary_source'] = supplement_source
 
 
 def load_final_replay(root, directory=FINAL_REPLAY, *, previous=None):

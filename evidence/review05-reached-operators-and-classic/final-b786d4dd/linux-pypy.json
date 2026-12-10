@@ -1,0 +1,192 @@
+{
+  "engine_sha256": "ddd26405d09404313fde42609b26e1d9477763cd5b41e73a6a7be99aa7cd93ea",
+  "native_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "platform": "linux",
+  "python": "pypy",
+  "python_version": [
+    3,
+    12,
+    15
+  ],
+  "cases": {
+    "ternary-missing-uncalled": {
+      "input_sha256": {
+        "ERB/REVIEW.ERB": "c025a4d74b01fb600eafa33b25ebcb55027e967b91cf0cb4ad762e3598ca7ec4",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log": "evidence/review05-reached-operators-and-classic/ternary-missing-uncalled/native.log",
+      "native_log_sha256": "4c7e0e181528f641b08d488188066e7ccb003a5c2c4506fe3e76b1a889f4b65b",
+      "exit_code": 1,
+      "streams": {
+        "stdout.bin": "e08b866bbcec2bf7429150a189e66434083112850b9063025894d355dde1bfd7",
+        "stderr.bin": "1f0620173621ea7793018000c173f4c0795bffb50eb8348ac4d8279994dc98e4"
+      },
+      "selected": {
+        "marker_lines": [
+          "REVIEW BEFORE ternary-missing-uncalled",
+          "REVIEW AFTER C=701 A=0 B=0 D0=6 D1=99 SLEN=2",
+          "REVIEW DONE ternary-missing-uncalled",
+          "PROBE BEFORE CALL"
+        ],
+        "stop_file": "ERB/REVIEW.ERB",
+        "stop_line": 23,
+        "reason": "'?'と'#'の数が正しく対応していません",
+        "continued_after_call": false
+      }
+    },
+    "ternary-mixed-uncalled": {
+      "input_sha256": {
+        "ERB/REVIEW.ERB": "cee1dcb01e7ebd70771be96adf6ca92a59eeb8b959b71909dbba23c695d13cf3",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log": "evidence/review05-reached-operators-and-classic/ternary-mixed-uncalled/native.log",
+      "native_log_sha256": "b0c719d697f566243ec1f95a6d67f6425c11a812750fb86d36ae416da230cc9b",
+      "exit_code": 1,
+      "streams": {
+        "stdout.bin": "3c01eba5556b489f43dd1fc40b6aa8b4d8a4cd0650a5d500367260577db33fbe",
+        "stderr.bin": "5c633e9d4e12de35845769e077a5e087ddddb0dcead69615cfa809b460a28c2d"
+      },
+      "selected": {
+        "marker_lines": [
+          "REVIEW BEFORE ternary-mixed-uncalled",
+          "REVIEW AFTER C=701 A=0 B=0 D0=6 D1=99 SLEN=2",
+          "REVIEW DONE ternary-mixed-uncalled",
+          "PROBE BEFORE CALL"
+        ],
+        "stop_file": "ERB/REVIEW.ERB",
+        "stop_line": 23,
+        "reason": "三項演算子の使用法が不正です",
+        "continued_after_call": false
+      }
+    },
+    "type-mixed-uncalled": {
+      "input_sha256": {
+        "ERB/REVIEW.ERB": "af2c2d1f7a4da9e2174cdc3a63b19466285b2d3ff952693fc6c8f43e20b2123f",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log": "evidence/review05-reached-operators-and-classic/type-mixed-uncalled/native.log",
+      "native_log_sha256": "7fffef4c35df80fe5145322c7e9273f68cdfdee2ed7581a42953872bfc90329d",
+      "exit_code": 1,
+      "streams": {
+        "stdout.bin": "75b79d91f691e3e23c595cfd9feaf8a1d05164e8525f7152656839dad38c95cd",
+        "stderr.bin": "fa692333441f6255588184f81e811348f99dd2b7dcccd1bcee940523a460929b"
+      },
+      "selected": {
+        "marker_lines": [
+          "REVIEW BEFORE type-mixed-uncalled",
+          "REVIEW AFTER C=701 A=0 B=0 D0=6 D1=99 SLEN=2",
+          "REVIEW DONE type-mixed-uncalled",
+          "PROBE BEFORE CALL"
+        ],
+        "stop_file": "ERB/REVIEW.ERB",
+        "stop_line": 23,
+        "reason": "数値型と文字列型の演算に二項演算子'+'は適用できません",
+        "continued_after_call": false
+      }
+    },
+    "type-strstr-uncalled": {
+      "input_sha256": {
+        "ERB/REVIEW.ERB": "bc55b797ff95c23d50ca48f92b66389a51632ab6a386618ab4802be95d9cfff0",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log": "evidence/review05-reached-operators-and-classic/type-strstr-uncalled/native.log",
+      "native_log_sha256": "02472665358194444de98fb78628b325db8907ff74d4f7902e8ec99576f9e840",
+      "exit_code": 1,
+      "streams": {
+        "stdout.bin": "6ee232d679d5e9b85a817464a6c973a129bb5e5e1c4dddace43adc185c6fd3c3",
+        "stderr.bin": "1590849eac798b1dbece957f5cbe273361f4746c05f7250c37652421e0908051"
+      },
+      "selected": {
+        "marker_lines": [
+          "REVIEW BEFORE type-strstr-uncalled",
+          "REVIEW AFTER C=701 A=0 B=0 D0=6 D1=99 SLEN=2",
+          "REVIEW DONE type-strstr-uncalled",
+          "PROBE BEFORE CALL"
+        ],
+        "stop_file": "ERB/REVIEW.ERB",
+        "stop_line": 23,
+        "reason": "文字列型と文字列型の演算に二項演算子'*'は適用できません",
+        "continued_after_call": false
+      }
+    },
+    "type-unary-uncalled": {
+      "input_sha256": {
+        "ERB/REVIEW.ERB": "07f98e0c0e46ec1e009b6dbb467cb075c2c4211aa5b9fe4ef192d2a1fcf0bf8a",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log": "evidence/review05-reached-operators-and-classic/type-unary-uncalled/native.log",
+      "native_log_sha256": "2c32a04ccb4616dbcd6609c5a6e2de2b31efe9b5140535dca20dcc1cf8b89c8c",
+      "exit_code": 1,
+      "streams": {
+        "stdout.bin": "fa93ff6cfdf32f8bb1670534843148afe6cf7919447bd00c8bff9dcab456a10d",
+        "stderr.bin": "1ccf9831b3d5a4b92dffc04eae7636f5697049e91b7535aec0321fa1a5780567"
+      },
+      "selected": {
+        "marker_lines": [
+          "REVIEW BEFORE type-unary-uncalled",
+          "REVIEW AFTER C=701 A=0 B=0 D0=6 D1=99 SLEN=2",
+          "REVIEW DONE type-unary-uncalled",
+          "PROBE BEFORE CALL"
+        ],
+        "stop_file": "ERB/REVIEW.ERB",
+        "stop_line": 23,
+        "reason": "文字列型に単項演算子'!'は適用できません",
+        "continued_after_call": false
+      }
+    },
+    "P37": {
+      "input_sha256": {
+        "ERB/P37.ERB": "e3f32a3fe67e29a4bd8c4aa943844761867265f17ae6c7e56230b32137fbaa5b",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log": "evidence/p37-clock-replay-evidence-197/observations/Native.bin",
+      "native_log_sha256": "4f9f21d3ba94427e61a530a7594279a2e6b1cece80ff133112c26759520d2530",
+      "exit_code": 0,
+      "streams": {
+        "stdout.bin": "20c54da35134c816229613fa5d7c93c5c1afb708510682416c16756d19dcbbfe",
+        "stderr.bin": "7f8a1d11b38857368fa3a3056b401dab37c58f6498de154144df2d01db6444e7",
+        "outputlog.bin": "f94d4132c58639d38024d927ed2c2c920703ff7065997241eaf084ba16b7623e"
+      },
+      "selected": {
+        "local_interval": [
+          "2026-12-10T08:31:20.026517",
+          "2026-12-10T08:31:21.330492"
+        ],
+        "clock_fields": {
+          "RESULT:0": "local-civil-time: TIME",
+          "RESULTS:0": "local-civil-time: TIMES",
+          "RESULT:1..6": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "RESULTS:1": ""
+        },
+        "values": {
+          "RESULT:0": {
+            "value": "20261210083121312",
+            "units_per_second": 1000,
+            "lower": 63932488280026,
+            "upper": 63932488281330,
+            "measured": 63932488281312
+          },
+          "RESULTS:0": {
+            "value": "2026/12/10 08:31:21",
+            "units_per_second": 1,
+            "lower": 63932488280,
+            "upper": 63932488281,
+            "measured": 63932488281
+          }
+        }
+      }
+    }
+  }
+}

@@ -1545,6 +1545,15 @@ def _print_case(result, out=sys.stdout):
             print(f"review-05 fixed follow-up: {record['m3判定']}", file=out)
             print(f"  {record['判断根拠']}", file=out)
             print(f"  {source['path']}:{source['line']} sha256={source['sha256']}", file=out)
+            supplement = review.get('supplementary_evidence')
+            if supplement:
+                print(f"  Follow-up conditions: {supplement['condition_delta']}", file=out)
+                for run in supplement['runs']:
+                    print(f"    {run['run_id']} sha256={run['engine_sha256']}", file=out)
+                    if 'observed' in run:
+                        print(f"      {canonical_json(run['observed'])}", file=out)
+                    for ref in run['evidence']:
+                        print(f"      {ref['path']}{ref.get('pointer', '')}", file=out)
         saved = replay.get('supplementary_evidence')
         if saved is None:
             continue

@@ -24,6 +24,7 @@ from survey_suites import (NATIVE_PLAYLIST_DIRECTORY, REVIEW05_CURRENT_REPLAY, R
                            registered_review05_directories)
 
 FOLLOWUP_REVIEW = REVIEW05_REPLAY + '-test-release'
+M3_REVIEW_DIRECTORY = 'evidence/version-comparison-3.2.0/review-05-03f8e194'
 
 
 class SharedStreamEvidenceTest(unittest.TestCase):
@@ -244,6 +245,155 @@ class SupplementaryEvidenceTest(unittest.TestCase):
             path.write_bytes(raw + raw)
             with self.assertRaisesRegex(ValueError, 'evidence digest'):
                 _attach_m3_review(root, 'review', report, indexed)
+
+    def test_m3_evidence_supplement_validates_digest_and_json_pointer(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            review = root / 'review'
+            review.mkdir()
+            record = {'case_id': 'one', 'm3判定': '限定・未確認'}
+            ledger = (json.dumps(record, ensure_ascii=False) + '\n').encode()
+            (review / 'm3-case-review.jsonl').write_bytes(ledger)
+            target = review / 'observation.json'
+            observation = {'engine_sha256': 'a' * 64, 'selected': {'line': 23}}
+            target.write_text(json.dumps(observation), encoding='utf-8')
+            digest = sha256(target.read_bytes()).hexdigest()
+            reference = {'path': 'review/observation.json', 'sha256': digest}
+            supplement = {
+                'schema': 'm3-case-evidence-supplement/1',
+                'cases': [{
+                    'case_id': 'one',
+                    'condition_delta': 'Derived condition recorded separately.',
+                    'condition_delta_ja': '派生条件として別に記録。',
+                    'inputs': [],
+                    'runs': [{
+                        'run_id': 'saved-run',
+                        'engine_sha256': 'a' * 64,
+                        'engine_identity': {**reference, 'pointer': '#/engine_sha256'},
+                        'evidence': [{**reference, 'pointer': '#/selected',
+                                      'role': 'wording may change', 'display_value': True}],
+                    }],
+                }],
+            }
+            (review / 'm3-case-review-evidence.json').write_text(
+                json.dumps(supplement), encoding='utf-8')
+            report = {'m3_case_evidence': {
+                'path': 'm3-case-review.jsonl',
+                'sha256': sha256(ledger).hexdigest(),
+                'outcomes': {'限定・未確認': 1},
+            }}
+            indexed = {'one': {'additional_observation': {},
+                               'platforms': {'windows': {'outcome': 'unverified'}}}}
+            _attach_m3_review(root, 'review', report, indexed)
+            attached = indexed['one']['m3_case_review']['supplementary_evidence']
+            self.assertEqual(attached['runs'][0]['engine_sha256'], 'a' * 64)
+            self.assertEqual(attached['runs'][0]['observed'], [{
+                'path': 'review/observation.json', 'pointer': '#/selected',
+                'value': {'line': 23},
+            }])
+            self.assertEqual(indexed['one']['m3_case_review']['record'], record)
+            self.assertEqual(indexed['one']['platforms']['windows']['outcome'], 'unverified')
+
+            supplement['cases'][0]['runs'][0]['evidence'][0]['sha256'] = 'b' * 64
+            (review / 'm3-case-review-evidence.json').write_text(
+                json.dumps(supplement), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'supplementary evidence digest'):
+                _attach_m3_review(root, 'review', report, indexed)
+
+            supplement['cases'][0]['runs'][0]['evidence'][0]['sha256'] = digest
+            supplement['cases'][0]['runs'][0]['evidence'][0]['pointer'] = '#/missing'
+            (review / 'm3-case-review-evidence.json').write_text(
+                json.dumps(supplement), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'supplementary evidence pointer'):
+                _attach_m3_review(root, 'review', report, indexed)
+
+            supplement['cases'][0]['runs'][0]['evidence'][0].pop('pointer')
+            (review / 'm3-case-review-evidence.json').write_text(
+                json.dumps(supplement), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'display_value requires a JSON Pointer'):
+                _attach_m3_review(root, 'review', report, indexed)
+
+    def test_fixed_222_m3_supplement_links_original_and_final_b786_runs(self):
+        replay = load_final_replay(ROOT, M3_REVIEW_DIRECTORY)
+        rows = replay['playlists']['main']
+        expected_operators = {
+            'OPISOLATED263_type-mixed-uncalled': 'type-mixed-uncalled',
+            'OPISOLATED263_type-strstr-uncalled': 'type-strstr-uncalled',
+            'OPISOLATED263_type-unary-uncalled': 'type-unary-uncalled',
+            'OPISOLATED263_ternary-mixed-uncalled': 'ternary-mixed-uncalled',
+            'OPISOLATED263_ternary-missing-uncalled': 'ternary-missing-uncalled',
+        }
+        final_sha = 'ddd26405d09404313fde42609b26e1d9477763cd5b41e73a6a7be99aa7cd93ea'
+        for case, slug in expected_operators.items():
+            with self.subTest(case=case):
+                row = rows[case]
+                attached = row['m3_case_review']['supplementary_evidence']
+                self.assertTrue(attached['condition_delta_ja'])
+                self.assertEqual(row['m3_case_review']['record']['過去判定'], 'blocked')
+                self.assertEqual(row['native_compatibility']['windows']['outcome'], 'unverified')
+                self.assertEqual(row['native_compatibility']['linux']['outcome'], 'unverified')
+                original = row['m3_case_review']['record']['原票パス・ポインタ']
+                self.assertIn('review05-uncalled-operator-observer', original)
+                self.assertIn('review05-uncalled-operator-observer',
+                              attached['original_attempt'][0]['path'])
+                old = [run for run in attached['runs'] if run['engine_sha256'] == '8604852a235e4848b43f561925d9982a5e2c2342917f46415c01ce2a9986faa6']
+                current = [run for run in attached['runs'] if run['engine_sha256'] == final_sha]
+                self.assertEqual(len(old), 3)
+                self.assertEqual(len(current), 4)
+                ref = next(ref for run in current for ref in run['evidence']
+                           if ref['path'].endswith(run['run_id'].removeprefix('b786d4dd-') + '.json'))
+                self.assertEqual(ref['pointer'], f'#/cases/{slug}/selected')
+                final_run = current[0]
+                self.assertTrue(final_run['observed'])
+                self.assertEqual(final_run['observed'][0]['pointer'], f'#/cases/{slug}/selected')
+                self.assertNotIn('C:', json.dumps(final_run['observed']))
+                self.assertFalse(any(entry['path'].endswith('.zip') for entry in final_run['observed']))
+
+        for case in ('P37_LIVE_CLOCK_FORMAT_20261112',
+                     'KEY_RUNTIME10_WARM_GETKEY_EXPRESSION',
+                     'KEY_RUNTIME10_WARM_GETKEYTRIGGERED_EXPRESSION'):
+            with self.subTest(case=case):
+                row = rows[case]
+                self.assertIn('supplementary_evidence', row['m3_case_review'])
+                self.assertEqual(row['native_compatibility']['windows']['outcome'], 'unverified')
+                self.assertEqual(row['native_compatibility']['linux']['outcome'], 'unverified')
+        p37 = rows['P37_LIVE_CLOCK_FORMAT_20261112']['m3_case_review']['supplementary_evidence']
+        self.assertTrue(p37['condition_delta_ja'])
+        self.assertEqual(sum(run['engine_sha256'] == final_sha for run in p37['runs']), 4)
+        for run in p37['runs']:
+            self.assertTrue(run['observed'])
+        final_clock = next(run for run in p37['runs'] if run['engine_sha256'] == final_sha)
+        clock_value = next(item['value'] for item in final_clock['observed']
+                           if item['pointer'] == '#/cases/P37/selected')
+        self.assertTrue(clock_value['values']['RESULT:0']['value'])
+        for case in ('KEY_RUNTIME10_WARM_GETKEY_EXPRESSION',
+                     'KEY_RUNTIME10_WARM_GETKEYTRIGGERED_EXPRESSION'):
+            attached = rows[case]['m3_case_review']['supplementary_evidence']
+            self.assertTrue(attached['condition_delta_ja'])
+            final_runs = [run for run in attached['runs'] if run['engine_sha256'] == final_sha]
+            self.assertEqual(len(final_runs), 4)
+            self.assertEqual({host for host in ('windows-held240', 'windows-held285',
+                                                'linux-cpython', 'linux-pypy')
+                              if any(run['run_id'].endswith('-' + host) for run in final_runs)},
+                             {'windows-held240', 'windows-held285', 'linux-cpython', 'linux-pypy'})
+            displayed = [observation for run in attached['runs'] for observation in run['observed']]
+            self.assertTrue(displayed)
+            self.assertTrue(any(item['pointer'] in ('#/values', '#/observation') for item in displayed))
+            self.assertTrue(all(any(item['pointer'] == '#/observation/values'
+                                    and item['value']['input_result_slots'] == [701, 861116]
+                                    for item in run['observed']) for run in final_runs))
+            self.assertTrue(all(any(item['path'].endswith('.log') for item in run['evidence'])
+                                for run in final_runs))
+            self.assertTrue(all(any(item['path'].endswith('comparison.json')
+                                    and item['pointer'].endswith('/timing') for item in run['evidence'])
+                                for run in final_runs))
+            native = next(run for run in attached['runs'] if run['run_id'] == 'native-archived')
+            native_values = next(item['value'] for item in native['observed']
+                                 if item['pointer'] == '#/values')
+            self.assertEqual(native_values['input_result_slots'], [701, 861116])
+            self.assertTrue(any(run['engine_sha256'] ==
+                                '1947869783688a7f9e90be6ec59f3461470ced6f0b9c0290aa952d44d8e258ad'
+                                for run in attached['runs']))
 
     def test_review_selection_falls_back_then_prefers_final(self):
         with TemporaryDirectory() as temp, patch('survey_suites.load_final_replay') as loader:

@@ -157,6 +157,27 @@ function plSupplementaryEvidence(saved) {
         return panel;
     });
 }
+
+function plM3Observations(supplement) {
+    const panel = el('section');
+    panel.append(el('h4', bilingual('条件別の追加観測', 'Follow-up observations by condition')),
+        el('p', lang === 'ja' ? supplement.condition_delta_ja ?? supplement.condition_delta : supplement.condition_delta));
+    for (const run of supplement.runs) {
+        panel.append(plDisclosure(run.run_id + ' · ' + run.engine_sha256.slice(0, 8), () => {
+            const details = el('section');
+            details.append(el('p', 'SHA-256 ' + run.engine_sha256));
+            if (run.observed !== undefined) details.append(el('pre', JSON.stringify(run.observed, null, 2)));
+            for (const ref of run.evidence) {
+                const link = el('p');
+                link.append(anchor(ref.path, ref.path));
+                if (ref.pointer) link.append(el('code', ' ' + ref.pointer));
+                details.append(link);
+            }
+            return details;
+        }));
+    }
+    return panel;
+}
 function plFormalReview() {
     const review = playlists?.review05;
     const formal = playlists?.formal;
@@ -389,7 +410,7 @@ function plCase(article,index,id) {
                     el('pre', JSON.stringify(entry.details ?? {}, null, 2)));
             }
             if (readback.m3_case_review) {
-                const {record, source} = readback.m3_case_review;
+                const {record, source, supplementary_evidence: supplement} = readback.m3_case_review;
                 const labels = {
                     '元の条件で対象後観測一致': 'Matched after the target under the original conditions',
                     '本家仕様上後状態なし＋停止と直前作用一致': 'Matched the Native stop and preceding effects',
@@ -404,6 +425,7 @@ function plCase(article,index,id) {
                     result.append(el('p', lang === 'ja' ? verdict : labels[verdict] ?? verdict),
                         el('p', record['判断根拠']), anchor(source.path, source.path + ':' + source.line),
                         el('p', 'SHA-256 ' + source.sha256));
+                    if (supplement) result.append(plM3Observations(supplement));
                     return result;
                 }));
             }
