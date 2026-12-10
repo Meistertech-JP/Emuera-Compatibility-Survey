@@ -2,7 +2,7 @@
 
 [English](README.md) · [サーベイのトップ](../../README.ja.md)
 
-review-05の固定候補 `37c6fc5` では、WindowsとAlpine Linuxの正式回帰を同じpyzで実行しました。両OSで4,265 IDを照合し、失敗とエラーは0件でした。主シナリオは観測範囲で一致2,162件、差異39件、未確認697件で両OS同数です。構文114件と補助83モードはすべて観測範囲で一致しました。[本家基準の再生原票](../../evidence/native-v24/playlist-replays-review05/final-37c6fc5.json) · [正式回帰原票とSKIP理由](../../evidence/version-comparison-3.2.0/review05-37c6fc5-formal/summary.json)
+review-05候補 `884709a2` では、WindowsとAlpine Linuxの正式回帰を同じpyzで実行しました。両OSで4,268 IDを照合し、失敗とエラーは0件でした。主シナリオは観測範囲で一致2,214件、差異0件、未確認684件で両OS同数です。構文114件と補助83モードはすべて観測範囲で一致しました。[本家基準の再生原票](../../evidence/native-v24/playlist-replays-review05/final-884709a2.json) · [正式回帰原票とSKIP理由](../../evidence/version-comparison-3.2.0/review05-884709a2-formal/summary.json)
 
 本家互換モードの `summary.json` には、比較に使った本家期待値、比較器、選択したケースと入力条件のSHA-256が `replay_inputs` に入ります。候補を実行したか、保存済み出力を読んだかも確認できます。`comparison_host` は比較器を動かしたOSとPythonです。
 
