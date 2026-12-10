@@ -177,7 +177,7 @@ def load(root, suite, conditions, *, content=None):
                     raise ValueError("The Native source log has no lines with the declared marker prefix")
                 checks.append(dict(check, value=markers))
                 continue
-            if kind == "wrapped_output_line" and channel in ("stdout", "outputlog"):
+            if kind in ("wrapped_output_line", "logical_output_line") and channel in ("stdout", "outputlog"):
                 source = check["expected"]
                 first = expected_line(root, source, cache)
                 start = source["line"]
@@ -192,9 +192,19 @@ def load(root, suite, conditions, *, content=None):
                 parts = [first]
                 parts.extend(expected_line(root, dict(source, line=index), cache)
                              for index in range(start + 1, end + 1))
-                if "prefix" in check or not all(parts):
-                    raise ValueError("A wrapped Native output line requires non-empty rows without a prefix")
-                checks.append(dict(check, line="".join(parts)))
+                if not all(parts):
+                    raise ValueError("A wrapped Native output line requires non-empty rows")
+                if kind == "logical_output_line":
+                    prefix = check.get("prefix")
+                    if not isinstance(prefix, str) or not prefix or not first.startswith(prefix):
+                        raise ValueError("A logical Native output line requires its starting marker")
+                    if sum(row.startswith(prefix) for row in expected_lines(root, source, cache)) != 1:
+                        raise ValueError("A logical Native output marker must identify one row")
+                    checks.append(dict(check, line="".join(parts), physical_rows=parts))
+                else:
+                    if "prefix" in check:
+                        raise ValueError("A wrapped Native output line cannot specify a prefix")
+                    checks.append(dict(check, line="".join(parts)))
                 continue
             if not ((kind in DIAGNOSTIC_CHANNELS and channel == DIAGNOSTIC_CHANNELS[kind]) or
                     (kind in ("line", "rendered_line") and channel in ("stdout", "outputlog"))):
@@ -284,6 +294,19 @@ def compare(contract, observation):
             expected = check["value"]
             matches = [] if actual is None else [actual]
             outcome = ("unverified" if actual is None else "matched" if actual == expected else "different")
+        elif check["kind"] == "logical_output_line":
+            expected = check["line"]
+            physical = check["physical_rows"]
+            rows = [] if actual is None else lines(actual)
+            starts = [i for i, row in enumerate(rows) if row.startswith(check["prefix"])]
+            matches = [rows[i] for i in starts]
+            outcome = "unverified" if actual is None or len(starts) > 1 else "different"
+            if len(starts) == 1:
+                start = starts[0]
+                matches = rows[start:start + 1] if rows[start] == expected else rows[start:start + len(physical)]
+                if start > cursors.get(channel, -1) and (matches == [expected] or matches == physical):
+                    outcome = "matched"
+                    cursors[channel] = start + len(matches) - 1
         elif check["kind"] in ("transcript", "marker_sequence", "before_native_stop"):
             expected = check["value"]
             matches = [] if actual is None else lines(actual)

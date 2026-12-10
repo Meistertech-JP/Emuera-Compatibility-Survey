@@ -53,6 +53,8 @@ For division and remainder of the minimum signed 64-bit integer by `-1`, the com
 
 `matched_scoped` describes agreement within the stated observations. Missing evidence, unavailable values and text differences that cannot be attributed to execution semantics, such as GUI wrapping, are `unverified`. Add `--version-engine` to the default comparison to evaluate a second implementation against the same Native observations. Improvements and regressions require determinate results for both engines.
 
+In the sprite position cases, Native wraps the values from a single `PRINTFORML` across two log lines. The `logical_output_line` check requires a unique starting marker. It accepts the adjacent lines recorded by Native or their exact concatenation on one line, including all leading and trailing spaces. The `actual` field retains the lines observed in the candidate.
+
 For another engine, use `--adapter` with a JSON definition. In the example, `{engine}` is the selected executable, `{game}` is the staged fixture directory and `{arguments}` expands to the fixture’s arguments. The game directory is the working directory, and the original tape goes to stdin. Map engine-specific switches in the runner.
 
 ```json

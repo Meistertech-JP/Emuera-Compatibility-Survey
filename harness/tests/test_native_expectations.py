@@ -161,6 +161,25 @@ class NativeComparisonTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'two to eight adjacent display rows'):
             self.contract()
 
+    def test_logical_output_accepts_the_native_rows_and_the_same_print_on_one_line(self):
+        raw = 'STATE=ABC \r\n DEF\r\nDONE\r\n'.encode('utf-16')
+        (self.root / 'evidence/native.log').write_bytes(raw)
+        check = self.row['checks'][0]
+        check.update(kind='logical_output_line', prefix='STATE=')
+        check['expected'].update(sha256=sha256(raw).hexdigest(), last_line=2)
+        contract = self.contract()
+        for text in ('STATE=ABC \r\n DEF', 'STATE=ABC  DEF'):
+            result = compare(contract, {'stdout': text})
+            self.assertEqual(result['outcome'], 'matched_scoped')
+            self.assertEqual(result['checks'][0]['actual'], text.splitlines())
+        for text in ('STATE=ABC DEF', 'STATE=ABC \nOTHER\n DEF', 'STATE=AB\nC  DEF'):
+            self.assertEqual(compare(contract, {'stdout': text})['outcome'], 'different')
+        self.assertEqual(compare(contract, {'stdout': 'STATE=?\nSTATE=ABC  DEF'})['outcome'], 'unverified')
+        self.assertEqual(compare(contract, {})['outcome'], 'unverified')
+        self.row['checks'].append(dict(kind='line', channel='stdout',
+                                      expected=dict(check['expected'], line=2)))
+        self.assertEqual(compare(self.contract(), {'stdout': 'STATE=ABC \n DEF'})['outcome'], 'different')
+
     def test_analysis_transcript_rejects_extra_warning_and_preserves_source_text(self):
         check = self.row['checks'][0]
         check.update(kind='transcript', channel='analysis_log')
