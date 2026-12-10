@@ -222,7 +222,7 @@ def load(root, suite, conditions, *, content=None):
                 wrappers = (NATIVE_REASON, NATIVE_READER_REASON, NATIVE_ARGUMENT_EXCEPTION)
                 reason = next((line.removeprefix(wrapper) for wrapper in wrappers
                                if line.startswith(wrapper)), "")
-                if line == NATIVE_ARITHMETIC_OVERFLOW:
+                if line in (NATIVE_ARITHMETIC_OVERFLOW, NATIVE_MACRO_READ_FAULT):
                     reason = line
                 if not reason:
                     raise ValueError(f"Unrecognized Native stop reason for {row['id']}")

@@ -92,6 +92,22 @@ class NativeComparisonTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Unrecognized Native script-end diagnostic'):
             self.contract()
 
+    def test_native_null_reference_reason_without_erb_location(self):
+        raw = ("予期しないエラーが発生しました:Emuera1824+v24\r\n" +
+               NATIVE_MACRO_READ_FAULT + "\r\n").encode("utf-16")
+        (self.root / "evidence/native.log").write_bytes(raw)
+        source = dict(self.row['checks'][0]['expected'], sha256=sha256(raw).hexdigest(), line=2)
+        self.row['checks'] = [dict(kind='stop_reason', channel='diagnostic_message', expected=source)]
+        contract = self.contract()
+        for reason, outcome in ((NATIVE_MACRO_READ_FAULT, 'matched_scoped'), ('null', 'different')):
+            with self.subTest(reason=reason):
+                observation = pyemuera_diagnostics(f'ERB/CASE.ERB:120: E_FLOW: {reason}\n', 1)
+                self.assertEqual(compare(contract, observation)['outcome'], outcome)
+        self.assertEqual(compare(contract, pyemuera_diagnostics('', 0))['outcome'], 'different')
+        source['line'] = 1
+        with self.assertRaisesRegex(ValueError, 'Unrecognized Native stop reason'):
+            self.contract()
+
     def test_rendered_difference_has_no_semantic_verdict(self):
         self.row['checks'][0]['kind'] = 'rendered_line'
         result = compare(self.contract(), {'stdout': 'RESULT=\n7 \n'})
