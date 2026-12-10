@@ -12,6 +12,6 @@ The GUI follow-up covers the two remaining held-key cases, `KEY_RUNTIME10_WARM_G
 | Argument evaluations | Four per block | Four per block |
 | `ONEINPUTS`, `RESULT:0`, and `RESULT:1` | `A`, `701`, `861116` | `A`, `701`, `861116` |
 
-The number of stable held samples was 19 on Native, 16 and 20 on Windows, and 5 and 4 on Linux. One Linux PyPy block returned `1,0,0,0` when the key was released during the four reads. The input events and host-state replies in the wire trace confirmed that order. The Native logs show the release between blocks. Timing-dependent observations remain in the run records. The comparison scope is the states, return values, and evaluation counts in the table.
+Native recorded 19 stable held samples. PyEmuera `1855d82e` recorded 16 and 20 on Windows and 5 and 4 on Linux. PyEmuera `b786d4dd` recorded 17 and 19 on Windows and 5 and 4 on Linux. These counts depend on hold duration and are outside the comparison in the table. [Earlier runs](summary.json) · [Later runs](final-b786d4dd/comparison.json)
 
-This follow-up completes the frozen group of 222 observations through the target operation or its diagnostic stop. The original cases still link to the historical findings. [Run results and engine SHA-256](summary.json)
+One Linux PyPy block in the earlier runs returned `1,0,0,0` when the key was released during the four reads. Native's saved logs show release between blocks, so the transition within a block remains unverified. The fixed set of 222 records both cases as limited, with matches for the observations in the table. [Dispositions for the fixed set](../version-comparison-3.2.0/review-05-03f8e194/m3-case-review.jsonl)
