@@ -185,6 +185,25 @@ class SupplementaryEvidenceTest(unittest.TestCase):
         self.assertEqual({entry['verdict'] for entry in group['comparisons']}, {'matched'})
         self.assertTrue(all(entry['value'] for entry in group['observations']))
 
+    def test_regression_evidence_queries_the_latest_formal_receipt(self):
+        case = 'test_new_release_case'
+        formal = {
+            'engine_sha256': 'a' * 64,
+            'source_zip_sha256': 'b' * 64,
+            'archive': 'evidence/official-cases.zip',
+            'rows': {case: {'id': case, 'platforms': {'windows': {'outcome': 'PASS'}}}},
+        }
+        stream = StringIO()
+        with (patch('survey_suites.load_latest_review05_formal', return_value=formal),
+              patch('survey_suites.load_preferred_review05', side_effect=AssertionError('historical replay queried')),
+              patch('replay_survey.subprocess.call', side_effect=AssertionError('unexpected engine launch')),
+              redirect_stdout(stream)):
+            self.assertEqual(main(['regression', '--mode', 'evidence', '--case', case]), 0)
+        result = json.loads(stream.getvalue())
+        self.assertEqual(result['ledger'], formal['archive'])
+        self.assertEqual(result['engine_sha256'], formal['engine_sha256'])
+        self.assertEqual(result['cases'], formal['rows'])
+
     def test_spriteabsent_keeps_original_normal_and_both_debug_conditions(self):
         case = 'SPRITEABSENT_SPRITEHEIGHTEXPR'
         rows = load_native_playlist_replay(ROOT, 'main')[case]['platforms']

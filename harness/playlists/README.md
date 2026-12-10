@@ -4,6 +4,8 @@ In Native compatibility mode, `summary.json` identifies the Native expectations,
 
 [日本語](README.ja.md) · [Survey home](../../README.md)
 
+The fixed review-05 candidate `37c6fc5` ran the formal suite on Windows and Alpine Linux with the same zipapp. Both systems covered 4,265 test IDs with zero failures and errors. In the main playlist, each system recorded 2,162 matches within the observed scope, 39 differences and 697 unverified cases. All 114 grammar cases and 83 supplemental modes matched within the observed scope. [Native-based replay receipts](../../evidence/native-v24/playlist-replays-review05/final-37c6fc5.json) · [Formal regression receipts and skip reasons](../../evidence/version-comparison-3.2.0/review05-37c6fc5-formal/summary.json)
+
 [Stop diagnostics in 199 main scenarios](../../evidence/native-v24/main-stop-diagnostics-review05/README.md) records the Windows and Linux checks of diagnostic location and text, and shows where the selected output also matched.
 
 Run these commands from the survey root. Supply a PyEmuera zipapp and a new directory for each result. The examples put the engines and results beside the survey checkout.

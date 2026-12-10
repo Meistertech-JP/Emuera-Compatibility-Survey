@@ -33,17 +33,22 @@ def list_playlists():
 
 
 def show_saved_evidence(playlist, options):
-    from survey_suites import load_native_playlist_replay, load_preferred_review05
+    from survey_suites import load_latest_review05_formal, load_native_playlist_replay, load_preferred_review05
 
     parser = argparse.ArgumentParser(prog=f'replay_survey.py {playlist} --mode evidence',
                                      description='Inspect a saved review without running an engine.')
     parser.add_argument('--case', action='append', default=[], help='Select a case ID; repeatable')
     args = parser.parse_args(options)
     try:
-        replay = load_preferred_review05(ROOT)
-        if replay is None:
-            raise ValueError('Saved review-05 replay is unavailable')
-        rows = replay['playlists'][playlist]
+        formal = load_latest_review05_formal(ROOT) if playlist == 'regression' else None
+        if formal is not None:
+            replay, rows, ledger = formal, formal['rows'], formal['archive']
+        else:
+            replay = load_preferred_review05(ROOT)
+            if replay is None:
+                raise ValueError('Saved review-05 replay is unavailable')
+            rows = replay['playlists'][playlist]
+            ledger = f"{replay['directory']}/{playlist}.jsonl"
         unknown = dict.fromkeys(case for case in args.case if case not in rows)
         if unknown:
             raise ValueError('No saved result for: ' + ', '.join(unknown))
@@ -73,7 +78,7 @@ def show_saved_evidence(playlist, options):
         'mode': 'saved_evidence', 'engines_executed': 0,
         'engine_sha256': replay['engine_sha256'],
         'source_zip_sha256': replay['source_zip_sha256'],
-        'ledger': f"{replay['directory']}/{playlist}.jsonl",
+        'ledger': ledger,
         'case_count': len(listed),
     }
     if args.case:
