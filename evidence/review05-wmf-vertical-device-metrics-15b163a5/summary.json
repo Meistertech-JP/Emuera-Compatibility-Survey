@@ -1,0 +1,197 @@
+{
+  "source_commit": "15b163a5433b7f258f0e93274a327bf1be77df6f",
+  "engine_sha256": "a8a40fe5cd9fbaa04749b4d7fedb65c20efeed5c0f1d2940a6e693eecbe2ce76",
+  "source_zip_sha256": "e9798e344ee067e1cc0ea2ea9fb462bba2a24f7f74447c0fff2867000565188f",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "fixture_sha256": "db5dc154c607bc78e69640f3ddc070bfcbf6d83a59f31df35ba3f781c7618e06",
+  "description": {
+    "ja": "標準WMFの水平・上下反転した空白文字3条件を実行し、GCREATEFROMFILEの戻り値、寸法、GGETCOLOR全画素を比較した。Arialのフォント内メトリクス、反転時の小数倍率、Tahomaの等倍を対象とする。",
+    "en": "Three standard WMF blank-text runs compare the GCREATEFROMFILE return, dimensions and all GGETCOLOR pixels. The cases exercise Arial device metrics, fractional realized size with 180-degree escapement, and Tahoma at unit scale."
+  },
+  "limits": {
+    "ja": "Windowsでは両処理系のGDI+経路とポータブル経路が3条件で本家と一致した。LinuxではNoto Sans CJK JPを用い、同じ幅の3画像で高さと画素が異なる。別のGDI+対照96件、追加72件、従来の48件では寸法と全画素が一致した。",
+    "en": "Both Windows interpreters match all three cases in both decoders. Linux uses Noto Sans CJK JP and differs in height and pixels with the same width. Separate GDI+ controls match in all 96 original, 72 additional and 48 retained conditions."
+  },
+  "native": {
+    "pixels": {
+      "wmf-vertical-device-metrics-0": {
+        "return": 1,
+        "size": [
+          15,
+          15
+        ],
+        "rgba_sha256": "93ae0bea4ec37e75462b19207842ef280222d292899f985189acfc1420f5711f"
+      },
+      "wmf-vertical-device-metrics-1": {
+        "return": 1,
+        "size": [
+          16,
+          24
+        ],
+        "rgba_sha256": "10655a09d9d1b34a029938e0f4894b366bb7121a6567230a27266168e16cfc02"
+      },
+      "wmf-vertical-device-metrics-2": {
+        "return": 1,
+        "size": [
+          15,
+          19
+        ],
+        "rgba_sha256": "35a50f4b5204b87f713d3d2e5131c7e5e9f41ccd4b32b0725344d46271b52c14"
+      }
+    },
+    "font_family": [
+      "Arial",
+      "Tahoma"
+    ],
+    "log_sha256": "f85166731d975e12b671592c5e68258ede3c88306fb8926bce0c1aa94c2cd168"
+  },
+  "runs": {
+    "windows-cpython": {
+      "pixels": {
+        "wmf-vertical-device-metrics-0": {
+          "return": 1,
+          "size": [
+            15,
+            15
+          ],
+          "rgba_sha256": "93ae0bea4ec37e75462b19207842ef280222d292899f985189acfc1420f5711f"
+        },
+        "wmf-vertical-device-metrics-1": {
+          "return": 1,
+          "size": [
+            16,
+            24
+          ],
+          "rgba_sha256": "10655a09d9d1b34a029938e0f4894b366bb7121a6567230a27266168e16cfc02"
+        },
+        "wmf-vertical-device-metrics-2": {
+          "return": 1,
+          "size": [
+            15,
+            19
+          ],
+          "rgba_sha256": "35a50f4b5204b87f713d3d2e5131c7e5e9f41ccd4b32b0725344d46271b52c14"
+        }
+      },
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "portable_font_family": [
+        "Arial",
+        "Tahoma"
+      ],
+      "runtime_log_sha256": "f85166731d975e12b671592c5e68258ede3c88306fb8926bce0c1aa94c2cd168",
+      "match_count": 3,
+      "readback_erb_sha256": null
+    },
+    "linux-cpython": {
+      "pixels": {
+        "wmf-vertical-device-metrics-0": {
+          "return": 1,
+          "size": [
+            15,
+            17
+          ],
+          "rgba_sha256": "d358292b089a4c5da9fc603c6f0b35e601da57a75d9478311ff54decca065ccb"
+        },
+        "wmf-vertical-device-metrics-1": {
+          "return": 1,
+          "size": [
+            16,
+            30
+          ],
+          "rgba_sha256": "5f360e389ab10c358b5dac6ca9d54355ac3ed5c851dfa6a49cf157b0c91fcfc8"
+        },
+        "wmf-vertical-device-metrics-2": {
+          "return": 1,
+          "size": [
+            15,
+            25
+          ],
+          "rgba_sha256": "632e2a7e1b5431c4ffddb0d5091bff9bae6776f3a37329ae608386c13c730481"
+        }
+      },
+      "python": "3.14.10 (main, Nov 23 2026, 22:22:16) [GCC 15.2.0]",
+      "portable_font_family": [
+        "Noto Sans CJK JP"
+      ],
+      "runtime_log_sha256": "0cbd02e1af886af6bd7c69549e6492de7619bdc989a9f6d2d973cad4de291d0e",
+      "match_count": 0,
+      "readback_erb_sha256": "f78784ed051755bbc521d297a77493bd30bb80a129f5cadd94e3baf838623c2d"
+    },
+    "windows-pypy": {
+      "pixels": {
+        "wmf-vertical-device-metrics-0": {
+          "return": 1,
+          "size": [
+            15,
+            15
+          ],
+          "rgba_sha256": "93ae0bea4ec37e75462b19207842ef280222d292899f985189acfc1420f5711f"
+        },
+        "wmf-vertical-device-metrics-1": {
+          "return": 1,
+          "size": [
+            16,
+            24
+          ],
+          "rgba_sha256": "10655a09d9d1b34a029938e0f4894b366bb7121a6567230a27266168e16cfc02"
+        },
+        "wmf-vertical-device-metrics-2": {
+          "return": 1,
+          "size": [
+            15,
+            19
+          ],
+          "rgba_sha256": "35a50f4b5204b87f713d3d2e5131c7e5e9f41ccd4b32b0725344d46271b52c14"
+        }
+      },
+      "python": "3.12.15 (d90944c94ad6, Oct 13 2026, 20:08:10)\n[PyPy 8.0.1 with MSC v.1941 64 bit (AMD64)]",
+      "portable_font_family": [
+        "Arial",
+        "Tahoma"
+      ],
+      "runtime_log_sha256": "f85166731d975e12b671592c5e68258ede3c88306fb8926bce0c1aa94c2cd168",
+      "match_count": 3,
+      "readback_erb_sha256": null
+    },
+    "linux-pypy": {
+      "pixels": {
+        "wmf-vertical-device-metrics-0": {
+          "return": 1,
+          "size": [
+            15,
+            17
+          ],
+          "rgba_sha256": "d358292b089a4c5da9fc603c6f0b35e601da57a75d9478311ff54decca065ccb"
+        },
+        "wmf-vertical-device-metrics-1": {
+          "return": 1,
+          "size": [
+            16,
+            30
+          ],
+          "rgba_sha256": "5f360e389ab10c358b5dac6ca9d54355ac3ed5c851dfa6a49cf157b0c91fcfc8"
+        },
+        "wmf-vertical-device-metrics-2": {
+          "return": 1,
+          "size": [
+            15,
+            25
+          ],
+          "rgba_sha256": "632e2a7e1b5431c4ffddb0d5091bff9bae6776f3a37329ae608386c13c730481"
+        }
+      },
+      "python": "3.12.15 (332f95ac5277, Dec 03 2026, 09:59:46)\n[PyPy 8.1.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
+      "portable_font_family": [
+        "Noto Sans CJK JP"
+      ],
+      "runtime_log_sha256": "0cbd02e1af886af6bd7c69549e6492de7619bdc989a9f6d2d973cad4de291d0e",
+      "match_count": 0,
+      "readback_erb_sha256": "f78784ed051755bbc521d297a77493bd30bb80a129f5cadd94e3baf838623c2d"
+    }
+  },
+  "direct_gdi_controls": {
+    "prior_96": 96,
+    "separate_72": 72,
+    "opaque": 48
+  }
+}
