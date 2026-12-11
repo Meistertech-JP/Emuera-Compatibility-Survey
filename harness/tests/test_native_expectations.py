@@ -109,6 +109,23 @@ class NativeComparisonTest(unittest.TestCase):
         self.assertEqual(compare(contract, {'stdout': 'RESULT=7 \n'})['outcome'], 'different')
         self.assertEqual(compare(contract, {'stdout': 'RESULT=7 \nRESULT=7 \n'})['outcome'], 'matched_scoped')
 
+    def test_header_declaration_stop_preserves_location_and_reason(self):
+        reason = 'GLOBALとCONSTキーワードは同時に指定できません'
+        body = f'Now Loading...\r\n警告Lv2:VALUE.ERH:1行目:{reason}\r\nERHの読み込み中にエラーが発生したため処理を終了しました\r\n'
+        raw = body.encode('utf-16')
+        (self.root / 'evidence/native.log').write_bytes(raw)
+        self.row['checks'] = [dict(kind='erh_load_stop', channel='erh_load_stop',
+                                   expected=dict(path='evidence/native.log', encoding='utf-16', line=2,
+                                                 sha256=sha256(raw).hexdigest()))]
+        contract = self.contract()
+        stderr = f'ERB/VALUE.ERH:1: E_DECLARATION: {reason}\n'
+        parsed = pyemuera_diagnostics(stderr, 1, 'Now Loading...\n')
+        self.assertEqual(compare(contract, parsed)['outcome'], 'matched_scoped')
+        wrong_line = pyemuera_diagnostics(stderr.replace(':1:', ':2:'), 1, 'Now Loading...\n')
+        self.assertEqual(compare(contract, wrong_line)['outcome'], 'different')
+        after_entry = pyemuera_diagnostics(stderr, 1, 'Now Loading...\nENTERED\n')
+        self.assertEqual(compare(contract, after_entry)['outcome'], 'different')
+
     def test_script_end_uses_both_native_lines_without_inventing_a_location(self):
         raw = ('\r\n'.join(NATIVE_SCRIPT_END) + '\r\n').encode('utf-16')
         (self.root / 'evidence/native.log').write_bytes(raw)

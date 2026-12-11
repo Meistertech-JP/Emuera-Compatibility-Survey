@@ -408,5 +408,7 @@ def pyemuera_diagnostics(stderr, exit_code, stdout=None):
             stop[4] in ("ERH directive #FUNCTION", "ERH directive #FUNCTIONS")):
         diagnostic["erh_load_rejection"] = location
     if name.endswith(".erh"):
-        diagnostic["erh_load_stop"] = []
+        at_loader = (exit_code == 1 and stop[3] in ("E_DECLARATION", "E_TYPE") and
+                     stdout is not None and lines(stdout) == ["Now Loading...", ""])
+        diagnostic["erh_load_stop"] = [*location, stop[4]] if at_loader else []
     return diagnostic
