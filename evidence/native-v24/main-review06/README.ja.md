@@ -43,3 +43,5 @@ python -B -X utf8 tools/replay_survey.py main --mode evidence --case UIQUERY237_
 `UPCHECK` の元の5条件で、更新対象、配列境界、`SKIPDISP` の効果を確認しました。名称置換は末尾入力の前まで、文字幅の変換4件は実行前の診断を照合しました。`TWAIT 0,1` は次のERB文へ進まない待機とAPIの終了要求を両OSで確認しました。[UPCHECKと名称置換](upcheck-and-rename-followup.zip)・[文字幅変換の診断](methodstyle-width-check-06-observations.zip)・[強制待機](twait-zero-suspension-followup.zip)
 
 通常モードとデバッグモードの `ASSERT`、通常モードでのデバッグ出力、入力前の `OUTPUTLOG` に保存される履歴を照合しました。CSVの4件は命令形式と式形式の両方で、未定義キャラクターを参照して停止するまでの戻り値と引数評価の副作用を確認しました。[デバッグとログの観測](disabled-debug-and-log-followup.zip)・[CSVの省略可能引数](csv-optional-original-stops.zip)
+
+実GUIでは整数入力のやり直し、文字列の動的既定値、クライアント領域の取得を照合しました。待機付き表示は条件ごとの記録を保持し、未確認条件が残るケースを明記しています。ヘッダー宣言は非バイナリ設定の警告2行と、バイナリ設定の値の復元を確認しました。[Tkの入力観測](line-input-tk-06-observations.zip)・[クライアント領域](classic243-dimension-scoped.zip)・[待機付き表示](printwait-siblings-06-observations.zip)・[ヘッダーの診断](decl28-header-diagnostics-06-observations.zip)
