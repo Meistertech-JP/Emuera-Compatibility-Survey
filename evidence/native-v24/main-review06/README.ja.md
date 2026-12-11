@@ -39,3 +39,5 @@ python -B -X utf8 tools/replay_survey.py main --mode evidence --case UIQUERY237_
 代入・交換・増減の停止条件は、診断に加えて、停止後の選択変数と評価順を照合しました。キャラクター保存と別プロセスからの復元では、保存バイトに差がある条件でも、本家で読み込んだ際の選択フィールドを比較しています。[停止後の状態](stopped-state-04-observations.zip)・[キャラクター保存と復元](persist-savechara-05-observations.zip)
 
 待機中の非空入力を履歴に記録する修正後、待機と表示の8条件を再照合しました。本家の入力値と実行原票に基づき、対象マーカーまでの表示履歴が両OSで一致しました。範囲検索、ループの条件評価、`THROW`、空文字の `UNICODEBYTE`、単一選択の `DATALIST` も条件別に照合しました。[待機入力の再照合](wait-original-after-repair.zip)・[ループと範囲検索](loop-and-range-followup.zip)・[停止診断とDATALIST](stop-and-datalist-followup.zip)
+
+`UPCHECK` の元の5条件で、更新対象、配列境界、`SKIPDISP` の効果を確認しました。名称置換は末尾入力の前まで、文字幅の変換4件は実行前の診断を照合しました。`TWAIT 0,1` は次のERB文へ進まない待機とAPIの終了要求を両OSで確認しました。[UPCHECKと名称置換](upcheck-and-rename-followup.zip)・[文字幅変換の診断](methodstyle-width-check-06-observations.zip)・[強制待機](twait-zero-suspension-followup.zip)
