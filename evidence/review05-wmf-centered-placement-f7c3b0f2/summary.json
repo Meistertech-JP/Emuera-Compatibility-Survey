@@ -1,0 +1,74 @@
+{
+  "source_commit": "f7c3b0f226400939b5f2e43251b18a076ddc0928",
+  "engine_sha256": "a78c91bb71092c03e6675360d61007425a69ccab19e7d4d371db2c590fca4a1c",
+  "source_zip_sha256": "8070b83f6a0c3d2238db6d0c48113993a5b3855e3e7fce762712b796b409d532",
+  "native_case": "REVIEW05_STANDARD_WMF_SIGNED_AXIS_PLACEMENT",
+  "scope": {
+    "ja": "WindowsではGDI+とポータブル経路の両方で5条件の戻り値・寸法・全画素が本家と一致した。LinuxのNoto Sans CJK JPでは全5条件の幅が一致し、高さと画素が異なった。両OSの実Tkで5画像の表示と入力23を確認した。",
+    "en": "On Windows both the GDI+ and portable decoders match all five Native return values, dimensions and pixels. On Linux, Noto Sans CJK JP gives matching widths and different heights and pixels in all five. Real Tk on both platforms displayed five images and accepted input 23."
+  },
+  "direct_gdiplus_exact": 756,
+  "fixed_frame_matches": 135,
+  "runs": {
+    "windows-cpython": {
+      "exact": true,
+      "returned_widths": [
+        18,
+        18,
+        7,
+        18,
+        8
+      ]
+    },
+    "windows-pypy": {
+      "exact": true,
+      "returned_widths": [
+        18,
+        18,
+        7,
+        18,
+        8
+      ]
+    },
+    "linux-cpython": {
+      "exact": false,
+      "returned_widths": [
+        18,
+        18,
+        7,
+        18,
+        8
+      ]
+    },
+    "linux-pypy": {
+      "exact": false,
+      "returned_widths": [
+        18,
+        18,
+        7,
+        18,
+        8
+      ]
+    },
+    "windows-cpython-portable": {
+      "exact": true,
+      "returned_widths": [
+        18,
+        18,
+        7,
+        18,
+        8
+      ]
+    },
+    "windows-pypy-portable": {
+      "exact": true,
+      "returned_widths": [
+        18,
+        18,
+        7,
+        18,
+        8
+      ]
+    }
+  }
+}
