@@ -8,6 +8,8 @@ This follow-up uses Emuera 1.824+v24 to review the 684 main cases left unverifie
 
 The terminal recomparison uses saved execution streams from Windows and Linux. Native observations identify the input and condition under which they were measured. Actual GUI, live clock, text save format and added observer routes carry their own conditions. Linux font differences are identified where the available fonts and measured viewport explain them.
 
+The additional observation archive contains Native output, condition keys, the SHA-256 of each original file and references to both OS capture receipts. Runs with the original scripts compare the full saved transcript or the stop location, reason and all output before the stop. Where `OUTPUTLOG` was inserted before `QUIT`, the receipt records each insertion point and the file hashes before and after the change. Line inputs were posted only to the test process’s input field on its isolated desktop. The receipt records the submitted values and the output after the observed operation. [Additional Native observations and comparison receipts](native-unattended-followup.zip)
+
 Run the following from the Survey root to inspect a case. The command reference also shows these records under “Native-based replay on both operating systems” for each main scenario.
 
 ```sh
@@ -15,3 +17,5 @@ python -B -X utf8 tools/replay_survey.py main --mode evidence --case UIQUERY237_
 ```
 
 [Alternate-route evidence](alternate-captures.zip) · [Recomparison receipts](recomparison.zip) · [Offline command reference](../../../docs/survey-browser.html)
+
+The corrupt text `global.sav` runs used the same bytes as Native on both platforms. The transcripts show which variables changed before the error and what happened afterward. The earlier JSON corruption runs are preserved as separate format conditions. [Text save comparison receipts](native-text-global-followup.zip)
