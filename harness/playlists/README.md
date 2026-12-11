@@ -4,7 +4,7 @@ In Native compatibility mode, `summary.json` identifies the Native expectations,
 
 [日本語](README.ja.md) · [Survey home](../../README.md)
 
-The review-05 candidate `884709a2` ran the formal suite on Windows and Alpine Linux with the same zipapp. Each system covered 4,268 test IDs with zero failures and errors. In the main playlist, each system recorded 2,214 matches within the observed scope, zero differences and 684 unverified cases. All 114 grammar cases and 83 supplemental modes matched within the observed scope. [Native-based replay receipts](../../evidence/native-v24/playlist-replays-review05/final-884709a2.json) · [Formal regression receipts and skip reasons](../../evidence/version-comparison-3.2.0/review05-884709a2-formal/summary.json)
+The review-05 candidate `59492793` ran the formal suite on Windows and Alpine Linux with the same zipapp. Each system covered 4,268 test IDs with zero failures and errors. In the main playlist, each system recorded 2,214 matches within the observed scope, zero differences and 684 unverified cases. All 114 grammar cases and 83 supplemental modes matched within the observed scope. [Native-based replay receipts](../../evidence/native-v24/playlist-replays-review05/final-59492793.json) · [Formal regression receipts and skip reasons](../../evidence/version-comparison-3.2.0/review05-59492793-formal/summary.json)
 
 [Stop diagnostics in 199 main scenarios](../../evidence/native-v24/main-stop-diagnostics-review05/README.md) records the Windows and Linux checks of diagnostic location and text, and shows where the selected output also matched.
 

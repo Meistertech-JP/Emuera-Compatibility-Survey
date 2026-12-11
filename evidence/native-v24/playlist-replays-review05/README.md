@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md)
 
-Build `884709a2` matched the saved Native output within the observed scope for 2,214 main cases, 114 grammar cases and 83 supplemental modes on both operating systems. The remaining 684 main cases lack observations needed for a verdict. [Latest replay receipts](final-884709a2.json)
+Build `59492793` matched the saved Native output within the observed scope for 2,214 main cases, 114 grammar cases and 83 supplemental modes on both operating systems. The remaining 684 main cases lack observations needed for a verdict. [Latest replay receipts](final-59492793.json)
 
 Windows and Linux ran all three Native-based playlists using candidate `b786d4dd`. The table reflects those runs. Forty-six distinct supplemental streams contain host-specific paths. Their SHA-256 digests and the reason for withholding the bytes are recorded in the [supplemental stream index](supplemental-streams-b786d4dd.zip). [Candidate and replay receipts](final-b786d4dd.json)
 
