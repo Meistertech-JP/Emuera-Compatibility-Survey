@@ -1,5 +1,6 @@
 """Read the three additional canonical case ledgers without changing their rows."""
 from collections import Counter
+from contextlib import ExitStack
 from datetime import datetime
 from functools import cache
 import hashlib
@@ -13,6 +14,7 @@ SUITES = ('syntax', 'supplemental-items', 'supplemental-modes')
 SUPPLEMENTAL_REPLAY = 'evidence/native-v24/supplemental-diagnostics-review05'
 SYNTAX_REPLAY = 'evidence/native-v24/syntax-diagnostics-review05/latest-replay.json'
 NATIVE_PLAYLIST_DIRECTORY = 'evidence/native-v24/playlist-replays-review05'
+MAIN_OBSERVATION_FOLLOWUP = 'evidence/native-v24/main-review06/summary.json'
 
 
 def _unique_keys(pairs):
@@ -114,7 +116,65 @@ def load_native_playlist_replay(root, suite):
             gui_followups = [report['gui_followup']] if 'gui_followup' in report else []
         for followup in gui_followups:
             _attach_native_gui_followup(root, followup, report['native_sha256'], engine_pins, results)
+        if (root / MAIN_OBSERVATION_FOLLOWUP).is_file():
+            _attach_main_observation_followup(root, report, results)
     return results
+
+
+def _attach_main_observation_followup(root, original, results):
+    """Attach a Native recomparison and scoped observations to the preserved review records."""
+    report = json.loads(repository_file(root, MAIN_OBSERVATION_FOLLOWUP).read_bytes(), object_pairs_hook=_unique_keys)
+    historical = {case: result for case, result in results.items()
+                  if any(host['outcome'] == 'unverified' for host in result['platforms'].values())}
+    if (report['schema'] != 'main-observation-followup-1'
+            or report['native_sha256'] != original['native_sha256'] or report['case_count'] != len(historical)
+            or any(row['engine_sha256'] != report['engine_sha256'] for row in results.values())):
+        raise ValueError('Case observation follow-up does not match the published main replay')
+    capture = report['recomparison']
+    for host, recorded in _native_playlist_records(root, original, capture, report['engine_sha256']):
+        if {row['id'] for row in recorded} != results.keys():
+            raise ValueError(f'Case observation follow-up omits main replay results: {host}')
+        for row in recorded:
+            target = results[row['id']]
+            prior = target['platforms'][host]
+            updated = row['conditions']
+            if ([condition['condition_key'] for condition in updated] !=
+                    [condition['condition_key'] for condition in prior['conditions']]):
+                raise ValueError(f'Case observation follow-up changes condition keys: {row["id"]}')
+            if row['id'] not in historical:
+                if row['outcome'] != prior['outcome']:
+                    raise ValueError(f'Case observation follow-up changes a verdict outside the review scope: {row["id"]}')
+                continue
+            observations = target.setdefault('current_recomparison', {'platforms': {}, 'receipt': capture['archive']['path']})
+            observations['platforms'][host] = {'outcome': row['outcome'], 'conditions': [
+                {'condition_key': condition['condition_key'], **condition['native']} for condition in updated]}
+    address = report['cases']
+    raw = repository_file(root, address['path']).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != address['sha256']:
+        raise ValueError('Incorrect case observation follow-up digest')
+    rows = [json.loads(line, object_pairs_hook=_unique_keys) for line in raw.splitlines()]
+    indexes = {row['id']: n for n, row in enumerate(rows, 1)}
+    if indexes.keys() != historical.keys() or len(indexes) != len(rows):
+        raise ValueError('Case observation follow-up has missing, duplicate or foreign case IDs')
+    checked = {}
+    for number, row in enumerate(rows, 1):
+        target = results[row['id']]
+        selected = target['current_recomparison']['platforms']
+        if (row['original_replay'] != {host: item['outcome'] for host, item in target['platforms'].items()}
+                or row['current_replay'] != {host: item['outcome'] for host, item in selected.items()}):
+            raise ValueError(f'Case follow-up disagrees with the verified replay: {row["id"]}')
+        if (not row['scope_ja'] or not row['scope_en']
+                or (row['result'] not in ('unverified', 'partial', 'different') and not row['evidence'])):
+            raise ValueError(f'Case follow-up scope or evidence is absent: {row["id"]}')
+        for evidence in row['evidence']:
+            path = evidence['path']
+            if path not in checked:
+                checked[path] = hashlib.sha256(repository_file(root, path).read_bytes()).hexdigest()
+            if checked[path] != evidence['sha256']:
+                raise ValueError(f'Incorrect case follow-up evidence digest: {path}')
+        target['observation_followup'] = {**row, 'record': {**address, 'line': number}}
+    if Counter(row['result'] for row in rows) != report['outcomes']:
+        raise ValueError('Incorrect observation follow-up outcome counts')
 
 
 def _attach_native_gui_followup(root, followup, native_sha, engine_pins, results):
@@ -186,7 +246,18 @@ def _native_playlist_records(root, report, capture, engine):
     if ((not include_streams and members != declared) or not members <= declared
             or hashlib.sha256(path.read_bytes()).hexdigest() != archive['sha256']):
         raise ValueError(f'Incorrect {suite} Native replay archive')
-    with ZipFile(path) as captures:
+    with ExitStack() as stack:
+        captures = stack.enter_context(ZipFile(path))
+        origin = capture.get('candidate_capture_source')
+        if origin is not None:
+            if include_streams:
+                raise ValueError('Recomparison must refer to the original streams')
+            original = repository_file(root, origin['path'])
+            if hashlib.sha256(original.read_bytes()).hexdigest() != origin['sha256']:
+                raise ValueError('Incorrect original candidate capture digest')
+            observed = stack.enter_context(ZipFile(original))
+            if len(observed.namelist()) != len(set(observed.namelist())):
+                raise ValueError('Duplicate member in original candidate capture')
         if len(captures.infolist()) != len(declared) or set(captures.namelist()) != declared:
             raise ValueError(f'Incorrect {suite} Native replay archive members')
         for host, os_name in hosts.items():
@@ -201,8 +272,28 @@ def _native_playlist_records(root, report, capture, engine):
             records = [json.loads(line, object_pairs_hook=_unique_keys) for line in read('cases.jsonl').splitlines()]
             keys = {record['id']: [row['condition_key'] for row in record['conditions']] for record in records}
             canonical = json.dumps(keys, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
+            observer_inputs = inputs
+            if origin is not None:
+                prior = json.loads(observed.read(f'{host}/summary.json'), object_pairs_hook=_unique_keys)
+                observer_inputs = prior['replay_inputs']
+                if (inputs['candidate_capture'] != 'reused' or observer_inputs['candidate_capture'] != 'executed'
+                        or prior['mode'] != 'compatibility' or prior['engine_sha256'] != engine
+                        or prior['native_sha256'] != report['native_sha256'] or observer_inputs['suite'] != suite
+                        or summary['candidate_capture_source'] != {'sha256': origin['sha256'],
+                            'platform': host, 'run': observer_inputs}):
+                    raise ValueError(f'Incorrect {suite} original candidate capture context: {host}')
+                prior_rows = [json.loads(line, object_pairs_hook=_unique_keys)
+                              for line in observed.read(f'{host}/cases.jsonl').splitlines()]
+                prior_receipts = {row['id']: {x['condition_key']: x['candidate_run'] for x in row['conditions']}
+                                  for row in prior_rows}
+                if len(prior_receipts) != len(prior_rows):
+                    raise ValueError('Duplicate case in original candidate capture')
+                for record in records:
+                    receipts = {x['condition_key']: x['candidate_run'] for x in record['conditions']}
+                    if receipts != prior_receipts.get(record['id']):
+                        raise ValueError(f'Candidate capture differs from original for {record["id"]}: {host}')
             if (summary['mode'] != 'compatibility' or inputs['suite'] != suite
-                    or inputs['comparison_host']['os'] != os_name
+                    or observer_inputs['comparison_host']['os'] != os_name
                     or summary['engine_sha256'] != engine
                     or summary['native_sha256'] != report['native_sha256']
                     or inputs['expectations_sha256'] != capture['expectations_sha256']
@@ -211,7 +302,8 @@ def _native_playlist_records(root, report, capture, engine):
                     or inputs['conditions_sha256'] != capture['conditions_sha256']
                     or not keys or len(records) != len(keys)
                     or Counter(record['outcome'] for record in records) != summary['outcomes']
-                    or summary['outcomes'] != capture['outcomes']):
+                    or summary['outcomes'] != (capture['outcomes_by_platform'][host]
+                                              if 'outcomes_by_platform' in capture else capture['outcomes'])):
                 raise ValueError(f'Incorrect {suite} Native replay context or results: {host}')
             if include_streams:
                 for record in records:
@@ -928,32 +1020,35 @@ def load_preferred_review05(root):
     return load_final_replay(root, directories[-1]) if directories else None
 
 
-def load_latest_review05_formal(root):
+def load_latest_formal(root):
     """Project the pinned full-suite receipts independently of Native replay history."""
-    pointer = root / 'evidence/version-comparison-3.2.0/review05-latest-formal.json'
+    pointer = root / 'evidence/version-comparison-3.2.0/review06-latest-formal.json'
+    if not pointer.is_file():
+        pointer = root / 'evidence/version-comparison-3.2.0/review05-latest-formal.json'
     if not pointer.is_file():
         return None
     ref = json.loads(pointer.read_bytes(), object_pairs_hook=_unique_keys)
     summary = repository_file(root, ref['path']).read_bytes()
     if hashlib.sha256(summary).hexdigest() != ref['sha256']:
-        raise ValueError('Incorrect review-05 formal summary digest')
+        raise ValueError('Incorrect formal summary digest')
     report = json.loads(summary, object_pairs_hook=_unique_keys)
     engine = report['engine_sha256']
     index = json.loads((root / 'cases/regression-inventories/index.json').read_bytes())
     entry = index['engines'][engine]
+    entry = entry.get('previous_sources', {}).get(report['source_zip_sha256'], entry)
     inventory = repository_file(root, 'cases/regression-inventories/' + entry['inventory']).read_bytes()
     if hashlib.sha256(inventory).hexdigest() != entry['inventory_sha256'] or entry['inventory_sha256'] != report['inventory_sha256']:
-        raise ValueError('Incorrect review-05 formal inventory digest')
+        raise ValueError('Incorrect formal inventory digest')
     definition = json.loads(inventory, object_pairs_hook=_unique_keys)
     ids = definition['test_ids']
     if (ids != sorted(set(ids)) or len(ids) != entry['count'] or definition['engine_sha256'] != engine
             or definition['source_zip_sha256'] != report['source_zip_sha256']):
-        raise ValueError('Incorrect review-05 formal build identity')
+        raise ValueError('Incorrect formal build identity')
     rows = {cid: {'id': cid, 'platforms': {}} for cid in ids}
     artifact = report['official_archive']
     path = repository_file(root, artifact['path'])
     if hashlib.sha256(path.read_bytes()).hexdigest() != artifact['sha256']:
-        raise ValueError('Incorrect review-05 formal archive digest')
+        raise ValueError('Incorrect formal archive digest')
     with ZipFile(path) as bundle:
         for host in ('windows', 'linux'):
             run = json.loads(bundle.read(host + '.json'), object_pairs_hook=_unique_keys)
@@ -964,7 +1059,7 @@ def load_latest_review05_formal(root):
                     or run['results'].keys() != rows.keys() or run['testsRun'] != len(rows)
                     or outcomes != Counter(report['formal_results'][host]) or outcomes != Counter(run['outcome_counts'])
                     or outcomes.keys() - {'PASS', 'FAIL', 'ERROR', 'SKIP'}):
-                raise ValueError(f'Incorrect review-05 formal result on {host}')
+                raise ValueError(f'Incorrect formal result on {host}')
             for cid, outcome in run['results'].items():
                 rows[cid]['platforms'][host] = {
                     'outcome': outcome['outcome'],
@@ -977,7 +1072,7 @@ def load_latest_review05_formal(root):
                     or rows[native['id']]['platforms']['windows']['outcome'] != 'SKIP'
                     or observed['source_pyz_sha256'] != engine or observed['exit_code'] != 0
                     or not observed['desktop_closed'] or observed['input_sent']):
-                raise ValueError('Incorrect review-05 separate Native run')
+                raise ValueError('Incorrect separate Native run')
             rows[native['id']]['separate_native_check'] = native
     return {'engine_sha256': engine, 'source_zip_sha256': definition['source_zip_sha256'],
             'archive': artifact['path'], 'rows': rows}
@@ -997,12 +1092,13 @@ def load_scoped_acceptance(root, historical):
     pin, source = report['engine_sha256'], report['source_zip_sha256']
     index = json.loads((root / 'cases/regression-inventories/index.json').read_bytes())
     entry = index['engines'][pin]
+    entry = entry.get('previous_sources', {}).get(source, entry)
     inventory = repository_file(root, 'cases/regression-inventories/' + entry['inventory']).read_bytes()
     if hashlib.sha256(inventory).hexdigest() != entry['inventory_sha256']:
         raise ValueError('Incorrect scoped acceptance inventory digest')
     inv = json.loads(inventory)
     if (inv['engine_sha256'], inv['source_zip_sha256']) != (pin, source):
-        raise ValueError('Scoped acceptance differs from the default replay source')
+        raise ValueError('Scoped acceptance differs from its registered replay source')
     original = (root / FINAL_REPLAY / 'summary.json').read_bytes()
     if hashlib.sha256(original).hexdigest() != report['historical_summary_sha256']:
         raise ValueError('Different historical full-run summary')

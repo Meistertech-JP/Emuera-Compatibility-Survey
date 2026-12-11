@@ -60,14 +60,14 @@ def comparison_view(replay, *, include_regression=False):
 
 def build(root, suites):
     from survey_suites import (
-        GUI_PERFORMANCE_REPLAY, load_final_replay, load_latest_review05_formal,
+        GUI_PERFORMANCE_REPLAY, load_final_replay, load_latest_formal,
         load_native_playlist_replay, load_preferred_review05,
     )
     root=root.resolve()
     replay = comparison_view(load_final_replay(root))
     optimized = comparison_view(load_final_replay(root, GUI_PERFORMANCE_REPLAY))
     review05 = comparison_view(load_preferred_review05(root), include_regression=True)
-    formal = load_latest_review05_formal(root)
+    formal = load_latest_formal(root)
     supplemental_native = load_native_playlist_replay(root, 'supplemental')
     blobs={}
     with ExitStack() as stack:

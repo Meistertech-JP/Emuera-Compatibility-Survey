@@ -155,7 +155,7 @@ def load(root, suite, conditions, *, content=None):
                     raise ValueError(f"Invalid Native selected state for {row['id']}")
                 checks.append(dict(check, value=selected_state(raw)))
                 continue
-            if kind == "transcript" and channel in ("analysis_log", "outputlog"):
+            if kind == "transcript" and channel in ("analysis_log", "outputlog", "stdout"):
                 if "prefix" in check or "line" in check["expected"]:
                     raise ValueError("A Native transcript must bind the entire evidence member")
                 checks.append(dict(check, value=expected_lines(root, check["expected"], cache)))
@@ -163,7 +163,8 @@ def load(root, suite, conditions, *, content=None):
             if kind == "before_native_stop" and channel == "stdout":
                 source = check["expected"]
                 stop = expected_line(root, source, cache)
-                if "prefix" in check or source["line"] <= 1 or not NATIVE_STOP.fullmatch(stop):
+                if ("prefix" in check or source["line"] <= 1
+                        or not (NATIVE_STOP.fullmatch(stop) or NATIVE_UNEXPECTED_STOP.fullmatch(stop))):
                     raise ValueError(f"Missing boundary for the Native stop transcript for {row['id']}")
                 before = expected_lines(root, source, cache)[:source["line"] - 1]
                 checks.append(dict(check, value=before + [""]))
@@ -393,6 +394,8 @@ def pyemuera_diagnostics(stderr, exit_code, stdout=None):
     location = [name, int(stop[2])]
     diagnostic = {"diagnostic": location, "diagnostic_message": stop[4]}
     if exit_code == 1 and name.endswith(".erb"):
+        if stop[3] == "E_INDEX" and stop[4] == NATIVE_INDEX_READ_FAULT:
+            diagnostic["unexpected_index_stop"] = location
         if stop[3] == "E_ARGUMENT" and stop[4] == "UNICODEBYTE requires a nonempty string":
             diagnostic["unicodebyte_stop"] = [*location, stop[4]]
         if stop[3] in ("E_DECLARATION", "E_TYPE") and stdout is not None and lines(stdout) == ["Now Loading...", ""]:

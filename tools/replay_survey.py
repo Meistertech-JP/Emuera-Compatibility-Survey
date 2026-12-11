@@ -33,14 +33,14 @@ def list_playlists():
 
 
 def show_saved_evidence(playlist, options):
-    from survey_suites import load_latest_review05_formal, load_native_playlist_replay, load_preferred_review05
+    from survey_suites import load_latest_formal, load_native_playlist_replay, load_preferred_review05
 
     parser = argparse.ArgumentParser(prog=f'replay_survey.py {playlist} --mode evidence',
                                      description='Inspect a saved review without running an engine.')
     parser.add_argument('--case', action='append', default=[], help='Select a case ID; repeatable')
     args = parser.parse_args(options)
     try:
-        formal = load_latest_review05_formal(ROOT) if playlist == 'regression' else None
+        formal = load_latest_formal(ROOT) if playlist == 'regression' else None
         if formal is not None:
             replay, rows, ledger = formal, formal['rows'], formal['archive']
         else:

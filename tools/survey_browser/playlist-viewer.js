@@ -342,6 +342,66 @@ function plCase(article,index,id) {
                 observed.append(anchor(gui.receipt, bilingual('GUIの照合記録', 'GUI comparison receipt')));
                 panel.append(observed);
             }
+            const followup = result.observation_followup;
+            if (followup) {
+                const updated = result.current_recomparison;
+                const states = {
+                    reused_native: bilingual('保存済みの本家観測と一致', 'Match with saved Native observations'),
+                    renewed_native: bilingual('追加の本家実測と一致', 'Match with new Native observations'),
+                    native_stop: bilingual('本家の停止条件まで一致', 'Match through the Native stop'),
+                    alternate_route: bilingual('別の実行経路で確認', 'Verified via another execution route'),
+                    implementation_fixed: bilingual('実装修正後に確認', 'Verified after an implementation fix'),
+                    environment_difference: bilingual('実行環境に由来する差', 'Environment-dependent difference'),
+                    partial: bilingual('一部の観測点を確認', 'Some observations verified'),
+                    different: outcomes.different,
+                    unverified: outcomes.unverified,
+                };
+                const section = el('section');
+                section.append(el('h4', bilingual('追加照合と観測範囲', 'Follow-up comparison and scope')),
+                    el('p', states[followup.result] || followup.result),
+                    el('p', lang === 'ja' ? followup.scope_ja : followup.scope_en));
+                for (const difference of followup.observed_differences || []) {
+                    section.append(plDisclosure(difference.condition_key + ' · '
+                        + bilingual('条件別の差と未確認項目', 'Condition-specific differences and missing observations'), () => {
+                        const details = el('section');
+                        for (const host of ['windows', 'linux']) {
+                            for (const point of difference.platforms[host] || []) {
+                                details.append(el('p', host + ' · ' + point.channel),
+                                    el('pre', bilingual('本家', 'Native') + '\n' + JSON.stringify(point.expected, null, 2)),
+                                    el('pre', bilingual('実測', 'Observed') + '\n' + JSON.stringify(point.actual, null, 2)));
+                            }
+                        }
+                        return details;
+                    }));
+                }
+                for (const [host, value] of Object.entries(updated.platforms)) {
+                    const hostLabel = host === 'windows' ? 'Windows' : 'Linux';
+                    section.append(plDisclosure(`${hostLabel} · ${outcomes[value.outcome] || value.outcome}`, () => {
+                        const details = el('section');
+                        for (const condition of value.conditions) {
+                            details.append(el('p', condition.condition_key + ' · '
+                                + (outcomes[condition.outcome] || condition.outcome)));
+                            for (const field of condition.missing || []) details.append(el('p', field));
+                            for (const point of condition.checks || []) {
+                                details.append(plDisclosure(`${point.channel} · ${point.outcome}`, () => {
+                                    const observed = el('div');
+                                    observed.append(el('pre', bilingual('本家', 'Native') + '\n'
+                                        + JSON.stringify(point.expected, null, 2)),
+                                    el('pre', bilingual('実測', 'Observed') + '\n'
+                                        + JSON.stringify(point.actual, null, 2)),
+                                    anchor(point.source.path, bilingual('本家の記録', 'Native record')));
+                                    return observed;
+                                }));
+                            }
+                        }
+                        return details;
+                    }));
+                }
+                const sources = [...new Set([followup.record.path, updated.receipt,
+                    ...followup.evidence.map(item => item.path)])];
+                section.append(plSources(sources));
+                panel.append(section);
+            }
             panel.append(anchor(result.receipt, bilingual('ケース別実行記録', 'Per-case replay receipts')));
             return panel;
         }));

@@ -10,7 +10,7 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'playlists'))
 from native_replay import (adapter_diagnostics, execute, merge_recovered_main, native_command,
                            normalize_analysis_path, plan, read_adapter, read_compatibility_capture)
-from native_expectations import (NATIVE_ERB_ABORT, NATIVE_ERH_INVALID_HEADER, NATIVE_MACRO_READ_FAULT, NATIVE_SCRIPT_END, NATIVE_SHA256,
+from native_expectations import (NATIVE_ERB_ABORT, NATIVE_ERH_INVALID_HEADER, NATIVE_INDEX_READ_FAULT, NATIVE_MACRO_READ_FAULT, NATIVE_SCRIPT_END, NATIVE_SHA256,
                                  change_from_native, compare, identity, load, pyemuera_diagnostics)
 
 
@@ -38,6 +38,22 @@ class NativeComparisonTest(unittest.TestCase):
     def contract(self):
         (self.ledger / 'main.jsonl').write_bytes(json.dumps(self.row).encode() + b'\n')
         return load(self.root, 'main', {self.key})[self.key]
+
+    def test_stdout_transcript_preserves_trailing_spaces_and_additional_lines(self):
+        check = self.row['checks'][0]
+        check['kind'] = 'transcript'
+        del check['prefix'], check['expected']['line']
+        contract = self.contract()
+        self.assertEqual(compare(contract, {'stdout': 'RESULT=7 \n'})['outcome'], 'matched_scoped')
+        for text in ('RESULT=7\n', 'RESULT=7 \nEXTRA\n'):
+            self.assertEqual(compare(contract, {'stdout': text})['outcome'], 'different')
+
+    def test_only_matching_structured_index_fault_has_native_index_projection(self):
+        diagnostic = f'ERB/CASE.ERB:10: E_INDEX: {NATIVE_INDEX_READ_FAULT}\n'
+        self.assertEqual(pyemuera_diagnostics(diagnostic, 1)['unexpected_index_stop'], ['case.erb', 10])
+        self.assertNotIn('unexpected_index_stop', pyemuera_diagnostics(diagnostic, 0))
+        self.assertNotIn('unexpected_index_stop', pyemuera_diagnostics(diagnostic.replace('E_INDEX', 'E_TYPE'), 1))
+        self.assertNotIn('unexpected_index_stop', pyemuera_diagnostics(diagnostic.replace('.ERB', '.ERH'), 1))
 
     def test_matching_old_value_does_not_establish_native_compatibility(self):
         contract = self.contract()
