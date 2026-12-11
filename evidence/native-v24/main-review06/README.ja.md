@@ -33,3 +33,7 @@ python -B -X utf8 tools/replay_survey.py main --mode evidence --case UIQUERY237_
 非アクティブ時のキー照会は元の条件に一致する原票を両OS分照合しました。`COLOR_FROMRGB` は範囲外の第2引数で止まり、第3引数の評価前に停止することを確認しました。`AWAIT` は実時計と継続マーカーを確認し、0 msの対照との差も記録しました。[非アクティブ時のキー照会](classic243-inactive-exact-receipts-review06.zip)・[色引数の評価順序](color-argument-order-followup.zip)・[AWAITの計測](await-clock-followup.zip)
 
 キャラクター照会、無効な基数での `CONVERT`、64ビット整数の最小値に対する `ABS` は、条件ごとに本家の診断位置、理由、停止までの出力を照合しました。[キャラクター操作と式の停止](character-expression-stops-followup.zip)
+
+`LOADCHARA` は保存先の違いを分けて記録し、二つのファイル型異常で停止位置と診断を本家・両OSで照合しました。`PICKUPCHARA` とUnicode観測器は、後続処理に達した条件と診断停止を個別に記録しています。HTMLのタグ除去とラベルの分岐は末尾の待機前までを照合しました。[状態の読み戻し](native-state-readback-followup.zip)・[HTML変換とラベル](native-html-and-label-followup.zip)
+
+代入・交換・増減の停止条件は、診断に加えて、停止後の選択変数と評価順を照合しました。キャラクター保存と別プロセスからの復元では、保存バイトに差がある条件でも、本家で読み込んだ際の選択フィールドを比較しています。[停止後の状態](stopped-state-04-observations.zip)・[キャラクター保存と復元](persist-savechara-05-observations.zip)

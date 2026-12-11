@@ -177,7 +177,8 @@ def _attach_main_observation_followup(root, original, results):
         if extra is not None:
             archive = extra['archive']
             path = archive['path']
-            if archive not in row['evidence']:
+            if not any(entry['path'] == path and entry['sha256'] == archive['sha256']
+                       for entry in row['evidence']):
                 raise ValueError(f'Missing supplemental execution evidence: {row["id"]}')
             if path not in supplemental_archives:
                 with ZipFile(repository_file(root, path)) as bundle:
