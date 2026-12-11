@@ -41,3 +41,5 @@ python -B -X utf8 tools/replay_survey.py main --mode evidence --case UIQUERY237_
 待機中の非空入力を履歴に記録する修正後、待機と表示の8条件を再照合しました。本家の入力値と実行原票に基づき、対象マーカーまでの表示履歴が両OSで一致しました。範囲検索、ループの条件評価、`THROW`、空文字の `UNICODEBYTE`、単一選択の `DATALIST` も条件別に照合しました。[待機入力の再照合](wait-original-after-repair.zip)・[ループと範囲検索](loop-and-range-followup.zip)・[停止診断とDATALIST](stop-and-datalist-followup.zip)
 
 `UPCHECK` の元の5条件で、更新対象、配列境界、`SKIPDISP` の効果を確認しました。名称置換は末尾入力の前まで、文字幅の変換4件は実行前の診断を照合しました。`TWAIT 0,1` は次のERB文へ進まない待機とAPIの終了要求を両OSで確認しました。[UPCHECKと名称置換](upcheck-and-rename-followup.zip)・[文字幅変換の診断](methodstyle-width-check-06-observations.zip)・[強制待機](twait-zero-suspension-followup.zip)
+
+通常モードとデバッグモードの `ASSERT`、通常モードでのデバッグ出力、入力前の `OUTPUTLOG` に保存される履歴を照合しました。CSVの4件は命令形式と式形式の両方で、未定義キャラクターを参照して停止するまでの戻り値と引数評価の副作用を確認しました。[デバッグとログの観測](disabled-debug-and-log-followup.zip)・[CSVの省略可能引数](csv-optional-original-stops.zip)
