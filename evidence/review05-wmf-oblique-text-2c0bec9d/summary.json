@@ -1,0 +1,247 @@
+{
+  "source_commit": "2c0bec9d65f2fbe9ffa3b7360c4406d656860861",
+  "engine_sha256": "c6a7dfdeaebc11298120b3d55dcdd629527f72a1df148729b1da23099a955b55",
+  "source_zip_sha256": "505cb56ef915b2ad7ff29d9167e344e20e8d3609e22350843fc38d572443d503",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "fixture_sha256": "1dd11a35d5551a1490286d8bf747b520ec1030ebefab4062390acfe8367e8fa2",
+  "description": {
+    "ja": "標準WMFの空白文字2字と明示的な文字送りを使い、30度、45度、60度、315度で背景色の不透明セルを描く4条件。GCREATEFROMFILEの戻り値、画像寸法、GGETCOLORの全画素を本家と比較した。",
+    "en": "Four standard WMF conditions draw an opaque background for two spaces at 30, 45, 60 and 315 degrees with explicit advances. Compare the GCREATEFROMFILE return value, image dimensions and all GGETCOLOR pixels with Native Emuera."
+  },
+  "limits": {
+    "ja": "WindowsはCPython・PyPyともに4件が本家と原画素まで一致。LinuxはArialの代替としてNoto Sans CJK JPを使用し、4件の寸法・画素に差がある。別のGDI+直接比較では、等倍の斜め文字の記録枠が480/480件、空白文字セルが画素まで46/48件一致した。画素差が残る2件は縦倍率2の直交テキストで、斜め文字とは別の条件である。",
+    "en": "Both Windows interpreters match all four Native Emuera cases pixel for pixel. Linux selects Noto Sans CJK JP in place of Arial and differs in dimensions and pixels on all four. In separate direct GDI+ checks, the recorded oblique bounds match in 480 of 480 unit-mapping cases, and blank-cell pixels match on 46 of 48 cases. The two remaining pixel differences are in orthogonal text at double vertical scale."
+  },
+  "native": {
+    "pixels": {
+      "wmf-standard-text-opaque-300": {
+        "return": 1,
+        "size": [
+          26,
+          28
+        ],
+        "rgba_sha256": "46e3e0cb3d89dca464872c8ce2cfbf236bbf9d9f60a3f4045bdd0da20d595a62"
+      },
+      "wmf-standard-text-opaque-450": {
+        "return": 1,
+        "size": [
+          28,
+          28
+        ],
+        "rgba_sha256": "ab4fd2e8c063b4e1b0dca3d692a513ff34a1e2b9f1043d92ac2908778c4f1a13"
+      },
+      "wmf-standard-text-opaque-600": {
+        "return": 1,
+        "size": [
+          28,
+          26
+        ],
+        "rgba_sha256": "9f7093b05115856b7b5c9887baafb83217df59c25d3115139e7bf28e82503a37"
+      },
+      "wmf-standard-text-opaque-3150": {
+        "return": 1,
+        "size": [
+          28,
+          28
+        ],
+        "rgba_sha256": "bb39913c59c3189181a2478b64b190610cbfba15da5ab209192e686b55bc6ac7"
+      }
+    },
+    "font_family": "Arial",
+    "log_sha256": "b8a08ab05f7ea978f678b43d01cb4c56eac9ef644a2ba8182629f135782c599d"
+  },
+  "runs": {
+    "windows-cpython": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "pixels": {
+        "wmf-standard-text-opaque-300": {
+          "return": 1,
+          "size": [
+            26,
+            28
+          ],
+          "rgba_sha256": "46e3e0cb3d89dca464872c8ce2cfbf236bbf9d9f60a3f4045bdd0da20d595a62"
+        },
+        "wmf-standard-text-opaque-450": {
+          "return": 1,
+          "size": [
+            28,
+            28
+          ],
+          "rgba_sha256": "ab4fd2e8c063b4e1b0dca3d692a513ff34a1e2b9f1043d92ac2908778c4f1a13"
+        },
+        "wmf-standard-text-opaque-600": {
+          "return": 1,
+          "size": [
+            28,
+            26
+          ],
+          "rgba_sha256": "9f7093b05115856b7b5c9887baafb83217df59c25d3115139e7bf28e82503a37"
+        },
+        "wmf-standard-text-opaque-3150": {
+          "return": 1,
+          "size": [
+            28,
+            28
+          ],
+          "rgba_sha256": "bb39913c59c3189181a2478b64b190610cbfba15da5ab209192e686b55bc6ac7"
+        }
+      },
+      "portable_font_family": [
+        "Arial"
+      ],
+      "runtime_log_sha256": "b8a08ab05f7ea978f678b43d01cb4c56eac9ef644a2ba8182629f135782c599d",
+      "readback_erb_sha256": null,
+      "match_count": 4
+    },
+    "linux-cpython": {
+      "python": "3.14.10 (main, Nov 23 2026, 22:22:16) [GCC 15.2.0]",
+      "pixels": {
+        "wmf-standard-text-opaque-300": {
+          "return": 1,
+          "size": [
+            35,
+            43
+          ],
+          "rgba_sha256": "6d79d9a4acb35685948771ca65699cecead72a26363e1cd9b05d932ff8112219"
+        },
+        "wmf-standard-text-opaque-450": {
+          "return": 1,
+          "size": [
+            40,
+            40
+          ],
+          "rgba_sha256": "8088638967a52a0de1d62ab52be040a8b957ab430a6340790f559f8c3c8e5db8"
+        },
+        "wmf-standard-text-opaque-600": {
+          "return": 1,
+          "size": [
+            42,
+            35
+          ],
+          "rgba_sha256": "91cd3408f86fa81285b641c361ea36b231956fe9aa56fcb848aba0057d577752"
+        },
+        "wmf-standard-text-opaque-3150": {
+          "return": 1,
+          "size": [
+            40,
+            40
+          ],
+          "rgba_sha256": "4f3972c0c688a064d37530bc5fcc05d216e6b79e23ad15342c448cb58867282d"
+        }
+      },
+      "portable_font_family": [
+        "Noto Sans CJK JP"
+      ],
+      "runtime_log_sha256": "f9de17f276aee21400f00aeb13fb6204ee25ea1faff3ae455806564f118c5a46",
+      "readback_erb_sha256": "110a86c0712281f8733f402e06cced30f43f1350ef70b7546a8e338cef0880e7",
+      "match_count": 0
+    },
+    "windows-pypy": {
+      "python": "3.12.15 (d90944c94ad6, Oct 13 2026, 20:08:10)\n[PyPy 8.0.1 with MSC v.1941 64 bit (AMD64)]",
+      "pixels": {
+        "wmf-standard-text-opaque-300": {
+          "return": 1,
+          "size": [
+            26,
+            28
+          ],
+          "rgba_sha256": "46e3e0cb3d89dca464872c8ce2cfbf236bbf9d9f60a3f4045bdd0da20d595a62"
+        },
+        "wmf-standard-text-opaque-450": {
+          "return": 1,
+          "size": [
+            28,
+            28
+          ],
+          "rgba_sha256": "ab4fd2e8c063b4e1b0dca3d692a513ff34a1e2b9f1043d92ac2908778c4f1a13"
+        },
+        "wmf-standard-text-opaque-600": {
+          "return": 1,
+          "size": [
+            28,
+            26
+          ],
+          "rgba_sha256": "9f7093b05115856b7b5c9887baafb83217df59c25d3115139e7bf28e82503a37"
+        },
+        "wmf-standard-text-opaque-3150": {
+          "return": 1,
+          "size": [
+            28,
+            28
+          ],
+          "rgba_sha256": "bb39913c59c3189181a2478b64b190610cbfba15da5ab209192e686b55bc6ac7"
+        }
+      },
+      "portable_font_family": [
+        "Arial"
+      ],
+      "runtime_log_sha256": "b8a08ab05f7ea978f678b43d01cb4c56eac9ef644a2ba8182629f135782c599d",
+      "readback_erb_sha256": null,
+      "match_count": 4
+    },
+    "linux-pypy": {
+      "python": "3.12.15 (332f95ac5277, Dec 03 2026, 09:59:46)\n[PyPy 8.1.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
+      "pixels": {
+        "wmf-standard-text-opaque-300": {
+          "return": 1,
+          "size": [
+            35,
+            43
+          ],
+          "rgba_sha256": "6d79d9a4acb35685948771ca65699cecead72a26363e1cd9b05d932ff8112219"
+        },
+        "wmf-standard-text-opaque-450": {
+          "return": 1,
+          "size": [
+            40,
+            40
+          ],
+          "rgba_sha256": "8088638967a52a0de1d62ab52be040a8b957ab430a6340790f559f8c3c8e5db8"
+        },
+        "wmf-standard-text-opaque-600": {
+          "return": 1,
+          "size": [
+            42,
+            35
+          ],
+          "rgba_sha256": "91cd3408f86fa81285b641c361ea36b231956fe9aa56fcb848aba0057d577752"
+        },
+        "wmf-standard-text-opaque-3150": {
+          "return": 1,
+          "size": [
+            40,
+            40
+          ],
+          "rgba_sha256": "4f3972c0c688a064d37530bc5fcc05d216e6b79e23ad15342c448cb58867282d"
+        }
+      },
+      "portable_font_family": [
+        "Noto Sans CJK JP"
+      ],
+      "runtime_log_sha256": "f9de17f276aee21400f00aeb13fb6204ee25ea1faff3ae455806564f118c5a46",
+      "readback_erb_sha256": "110a86c0712281f8733f402e06cced30f43f1350ef70b7546a8e338cef0880e7",
+      "match_count": 0
+    }
+  },
+  "direct_gdi_controls": {
+    "oblique_metrics": [
+      189,
+      189
+    ],
+    "recording_bounds": [
+      480,
+      480
+    ],
+    "empty_glyph_cell_pixels": [
+      46,
+      48
+    ]
+  },
+  "readback": {
+    "original_width": "Native fixture",
+    "derived_width": "Read exactly GWIDTH x GHEIGHT in blocks of up to seven color values.",
+    "derived_matches_original_on_windows": true,
+    "derived_erb_sha256": "110a86c0712281f8733f402e06cced30f43f1350ef70b7546a8e338cef0880e7"
+  }
+}
