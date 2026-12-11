@@ -11,6 +11,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import time
+from zipfile import ZipFile
 
 from main import MAX_STREAM, encode, load_package, path_parts, stage as stage_main
 from native_expectations import (ENCODINGS, NATIVE_ERH_INVALID_HEADER, NATIVE_ERH_UNSUPPORTED,
@@ -488,6 +489,67 @@ def saved_main_routes(selected):
     return routes
 
 
+def read_compatibility_capture(archive_path, suite, platform, engine_hash, cases):
+    """Recover candidate observations from a published compatibility replay archive."""
+    archive_sha = sha256(archive_path.read_bytes()).hexdigest()
+    host_os = {"windows": "win32", "linux": "linux"}[platform]
+    with ZipFile(archive_path) as archive:
+        if len(archive.namelist()) != len(set(archive.namelist())):
+            raise ValueError("Duplicate member in compatibility capture archive")
+        summary = json.loads(archive.read(f"{platform}/summary.json"))
+        source = summary["replay_inputs"]
+        if (summary["mode"] != "compatibility" or summary["engine_sha256"] != engine_hash or
+                summary["native_sha256"] != NATIVE_SHA256 or source["suite"] != suite or
+                source["candidate_adapter"] != "builtin-pyemuera" or
+                source["candidate_capture"] != "executed" or source["comparison_host"]["os"] != host_os):
+            raise ValueError("Compatibility capture does not identify the requested engine, suite and host")
+        rows = {}
+        for line in archive.read(f"{platform}/cases.jsonl").splitlines():
+            row = json.loads(line)
+            if row["id"] in rows or row["id"] not in cases:
+                raise ValueError(f"Unexpected captured case: {row['id']}")
+            rows[row["id"]] = row["conditions"]
+        keys = {case: [row["condition_key"] for row in conditions] for case, conditions in rows.items()}
+        if identity(keys) != source["conditions_sha256"] or any(tuple(value) != cases[case] for case, value in keys.items()):
+            raise ValueError("Compatibility capture case conditions do not match the replay plan")
+        receipts = {}
+        for conditions in rows.values():
+            for row in conditions:
+                key = row["condition_key"]
+                receipt = row["candidate_run"]
+                if receipts.setdefault(key, receipt) != receipt:
+                    raise ValueError(f"Conflicting captures for condition: {key}")
+
+        captures = {}
+        for key, receipt in receipts.items():
+            if receipt["termination"] != "exit":
+                captures[key] = receipt, None
+                continue
+            streams = receipt["streams"]
+            text = {}
+            for channel, ref in streams.items():
+                if channel not in {"stdout", "stderr", "outputlog", "selected_state"}:
+                    raise ValueError(f"Unsupported archived stream: {channel}")
+                digest = ref["sha256"]
+                entry = archive.getinfo(f"objects/{digest}")
+                if entry.file_size != ref["size"] or entry.file_size > MAX_STREAM:
+                    raise ValueError("Unexpected compatibility capture stream size")
+                raw = archive.read(entry)
+                if sha256(raw).hexdigest() != digest:
+                    raise ValueError("Compatibility capture stream digest mismatch")
+                if channel == "selected_state":
+                    text[channel] = selected_state(raw)
+                else:
+                    text[channel] = decode(raw, "utf-16" if channel == "outputlog" else "utf-8")
+            text.update(pyemuera_diagnostics(text["stderr"], receipt["exit_code"], text["stdout"]))
+            captures[key] = receipt, text
+
+    if sha256(archive_path.read_bytes()).hexdigest() != archive_sha:
+        raise ValueError("Compatibility capture archive changed during verification")
+    provenance = {"sha256": archive_sha, "platform": platform, "run": source}
+    return captures, provenance
+
+
 def acceptance(args, cases, recipes, selected, output):
     engine = args.engine.resolve(strict=True)
     engine_hash = sha256(engine.read_bytes()).hexdigest()
@@ -511,6 +573,13 @@ def acceptance(args, cases, recipes, selected, output):
     version_state_adapter = (with_stopped_state_observer(other_adapter)
                              if state_keys and version and args.version_adapter is None else other_adapter)
     reuse = None
+    capture_source = None
+    if args.compatibility_capture_zip:
+        captured, capture_source = read_compatibility_capture(args.compatibility_capture_zip, args.suite,
+                                                               args.capture_platform, engine_hash, cases)
+        if set(keys) - captured.keys():
+            raise ValueError("Compatibility capture is missing selected replay conditions")
+        reuse = captured.__getitem__
     if args.captured_run:
         directory = args.captured_run.resolve(strict=True)
         root = args.capture_root.resolve(strict=True) if args.capture_root else directory
@@ -586,6 +655,8 @@ def acceptance(args, cases, recipes, selected, output):
     }
     if (state_adapter is not adapter and reuse is None) or version_state_adapter is not other_adapter:
         summary['replay_inputs']['state_observer_sha256'] = sha256(STOPPED_STATE_OBSERVER.read_bytes()).hexdigest()
+    if capture_source is not None:
+        summary['candidate_capture_source'] = capture_source
     if saved_routes:
         summary['saved_evidence'] = {'cases': len(saved_routes), 'results': 'cases.jsonl'}
     return summary
@@ -602,6 +673,10 @@ def main(argv=None):
     cli.add_argument("--captured-run", type=Path, help="Reuse the pinned candidate capture from a version replay")
     cli.add_argument("--capture-root", type=Path, help="Separate root containing the captured streams")
     cli.add_argument("--capture-encoding", choices=sorted(ENCODINGS), default="utf-8")
+    cli.add_argument("--compatibility-capture-zip", type=Path,
+                     help="Compare against new Native contracts using a published compatibility replay capture")
+    cli.add_argument("--capture-platform", choices=("windows", "linux"),
+                     help="Platform of the observations inside --compatibility-capture-zip")
     cli.add_argument("--native", type=Path, help="Pinned Emuera1824+v24 executable used in Native observation mode")
     cli.add_argument("--lock-dir", type=Path, help="Existing shared Native/measurement lock directory")
     cli.add_argument("--output", required=True, type=Path, help="New result directory")
@@ -613,6 +688,9 @@ def main(argv=None):
         cli.error("Expected 1..16 jobs and a timeout no longer than 120 seconds")
     if args.mode == "compatibility" and (not args.engine or args.native):
         cli.error("Compatibility mode requires --engine; --native is for Native observation mode")
+    if bool(args.compatibility_capture_zip) != bool(args.capture_platform) or (
+            args.compatibility_capture_zip and (args.mode != "compatibility" or args.captured_run or args.adapter)):
+        cli.error("Archived compatibility captures need a platform and the built-in compatibility adapter")
     if args.mode == "native" and (not args.native or not args.case or args.engine or args.version_engine
                                   or not args.lock_dir):
         cli.error("Native observation requires --native, --lock-dir and at least one --case")

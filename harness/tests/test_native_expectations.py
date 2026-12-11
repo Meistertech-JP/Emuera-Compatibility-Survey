@@ -9,9 +9,9 @@ from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'playlists'))
 from native_replay import (adapter_diagnostics, execute, merge_recovered_main, native_command,
-                           normalize_analysis_path, plan, read_adapter)
+                           normalize_analysis_path, plan, read_adapter, read_compatibility_capture)
 from native_expectations import (NATIVE_ERB_ABORT, NATIVE_ERH_INVALID_HEADER, NATIVE_MACRO_READ_FAULT, NATIVE_SCRIPT_END, NATIVE_SHA256,
-                                 change_from_native, compare, load, pyemuera_diagnostics)
+                                 change_from_native, compare, identity, load, pyemuera_diagnostics)
 
 
 class NativeComparisonTest(unittest.TestCase):
@@ -52,6 +52,40 @@ class NativeComparisonTest(unittest.TestCase):
         self.assertEqual(current, 'matched_scoped')
         self.assertEqual(change_from_native(current, previous), 'compatibility_improvement')
         self.assertEqual(change_from_native(previous, current), 'regression')
+
+    def test_saved_compatibility_capture_checks_engine_conditions_and_raw_streams(self):
+        case, key = self.key
+        engine_pin = '1' * 64
+        cases = {case: (key,)}
+        summary = {'mode': 'compatibility', 'engine_sha256': engine_pin, 'native_sha256': NATIVE_SHA256,
+                   'replay_inputs': {'suite': 'main', 'candidate_adapter': 'builtin-pyemuera',
+                                     'candidate_capture': 'executed', 'comparison_host': {'os': 'linux'},
+                                     'conditions_sha256': identity(cases)}}
+        raw = {'stdout': b'RESULT=7 \n', 'stderr': b''}
+        streams = {name: {'sha256': sha256(value).hexdigest(), 'size': len(value)}
+                   for name, value in raw.items()}
+        receipt = {'termination': 'exit', 'exit_code': 0, 'streams': streams}
+        row = {'id': case, 'conditions': [{'condition_key': key, 'candidate_run': receipt}]}
+        archive_path = self.root / 'saved.zip'
+
+        def write_archive(std_out):
+            with ZipFile(archive_path, 'w') as archive:
+                archive.writestr('linux/summary.json', json.dumps(summary))
+                archive.writestr('linux/cases.jsonl', json.dumps(row) + '\n')
+                archive.writestr('objects/' + streams['stdout']['sha256'], std_out)
+                archive.writestr('objects/' + streams['stderr']['sha256'], raw['stderr'])
+
+        write_archive(raw['stdout'])
+        captures, source = read_compatibility_capture(archive_path, 'main', 'linux', engine_pin, cases)
+        self.assertEqual(source['platform'], 'linux')
+        self.assertEqual(compare(self.contract(), captures[key][1])['outcome'], 'matched_scoped')
+        with self.assertRaisesRegex(ValueError, 'requested engine'):
+            read_compatibility_capture(archive_path, 'main', 'linux', '2' * 64, cases)
+        with self.assertRaisesRegex(ValueError, 'do not match'):
+            read_compatibility_capture(archive_path, 'main', 'linux', engine_pin, {case: ('9' * 64,)})
+        write_archive(raw['stdout'].replace(b'7', b'8'))
+        with self.assertRaisesRegex(ValueError, 'stream digest mismatch'):
+            read_compatibility_capture(archive_path, 'main', 'linux', engine_pin, cases)
 
     def test_missing_ambiguous_and_partial_observations_do_not_pass(self):
         observation = {'stdout': 'RESULT=7 \n'}

@@ -49,6 +49,12 @@ python -B tools/replay_survey.py main --mode native --native ../engines/Emuera18
 
 `matched_scoped` は記載した観測範囲での一致です。原票の欠測、取得できない値、GUIの折り返し等で意味論差を確定できないテキスト差には `unverified` を使います。既定の比較に `--version-engine` を指定すると、その版も同じ本家の観測点と照合します。双方の本家比較が確定した場合に改善・退行を判定します。
 
+公開済みのPyEmuera実行原票を現在の本家期待値と再比較するには、`--compatibility-capture-zip` と `--capture-platform windows` または `linux` を指定します。候補のSHA-256、条件キー、各ストリームのハッシュを照合します。結果には観測を採取した環境と再比較を行った環境を記録します。
+
+```console
+python -B tools/replay_survey.py main --engine ../PyEmuera.pyz --compatibility-capture-zip evidence/native-v24/playlist-replays-review05/main-replays-f742fd56.zip --capture-platform linux --output ../replay-results/linux-recomparison
+```
+
 スプライト座標や値・評価順序のトレースでは、1回の出力が本家のログで複数行に折り返されることがあります。`logical_output_line` は、指定した開始マーカーが1回だけ現れ、本家に記録された隣接行、またはその全文字を順番どおり連結した1行と一致するかを調べます。末尾や行頭の空白も比較します。結果の `actual` からは、候補が実際に出力した行を確認できます。
 
 符号付き64ビット整数の最小値を `-1` で除算・剰余演算するケースでは、本家が「予期しないエラー」の見出しに続けて出す算術オーバーフローの診断本文を照合します。スタックトレースは比較範囲外です。
