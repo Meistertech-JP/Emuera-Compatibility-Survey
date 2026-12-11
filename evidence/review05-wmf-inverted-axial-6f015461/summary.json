@@ -1,0 +1,277 @@
+{
+  "source_commit": "6f015461942fabe7cde9c94938119ff774d131f6",
+  "engine_sha256": "839646bb094e61d78f8e8c2a071d5e72df3c4ef3d2f5575b1678086d33a3409a",
+  "source_zip_sha256": "3ab888f9c837731dfa09d841d60014cfbee0008b8b0c5fb365965d3707654685",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "fixture_sha256": "67c6308da4532265260971d9553ad3904b7c9d0457f1527141a5c00629ad617b",
+  "description": {
+    "ja": "標準WMFの水平・上下反転の空白文字を描く5条件。拡大4条件にTahoma・縦倍率0.5・180度の半画素境界を加え、GCREATEFROMFILEの戻り値とGGETCOLORの全画素を比較した。",
+    "en": "Five horizontal or inverted standard WMF blank text conditions. Four magnification cases and a half-pixel boundary with Tahoma at half vertical scale and 180 degrees compare the GCREATEFROMFILE return and all GGETCOLOR pixels."
+  },
+  "limits": {
+    "ja": "Windowsの両処理系は5件で本家と完全一致。Linuxは代替フォントNoto Sans CJK JPを使用し、5件で寸法と画素に差がある。別のGDI+対照96条件では78件完全一致、18件で高さが異なる。",
+    "en": "Both Windows interpreters match Emuera in all five cases. Linux uses Noto Sans CJK JP as a substitute and differs in dimensions and pixels in all five. A separate GDI+ control set matches exactly on 78 of 96 conditions, with cell-height differences on 18."
+  },
+  "native": {
+    "pixels": {
+      "wmf-standard-text-vertical-double-explicit-0": {
+        "return": 1,
+        "size": [
+          15,
+          27
+        ],
+        "rgba_sha256": "97fb64970243e5ff5d2d5bdbaee6c8a2138b610069315c0616f2c460372fa688"
+      },
+      "wmf-standard-text-vertical-double-explicit-1800": {
+        "return": 1,
+        "size": [
+          16,
+          27
+        ],
+        "rgba_sha256": "7b67306f67d27f25e7341961b9d8ef265bb01424161d332ce6a69b666a3fd2d2"
+      },
+      "wmf-standard-text-horizontal-double-default-advances": {
+        "return": 1,
+        "size": [
+          6,
+          15
+        ],
+        "rgba_sha256": "d0be8d7d367834a9058bc698f34768ac929ca4e7cc1fa07f482c05d871f1ef01"
+      },
+      "wmf-standard-text-vertical-double-default-advances": {
+        "return": 1,
+        "size": [
+          14,
+          27
+        ],
+        "rgba_sha256": "28711694468e382a98fc3739f2f8d8a331b702aa678a092c18e005a453c2931e"
+      },
+      "wmf-standard-inverted-half-pixel-tahoma": {
+        "return": 1,
+        "size": [
+          16,
+          10
+        ],
+        "rgba_sha256": "43d70276e7c0db002a31dd8c0d88612f7d2066272f31e79664d03e7e4476f4a3"
+      }
+    },
+    "font_family": [
+      "Arial",
+      "Tahoma"
+    ],
+    "log_sha256": "ca0582b2e80a0469ac64b57e0f8b129888423d4d09c0262bc21bc16af36bf113"
+  },
+  "runs": {
+    "windows-cpython": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "pixels": {
+        "wmf-standard-text-vertical-double-explicit-0": {
+          "return": 1,
+          "size": [
+            15,
+            27
+          ],
+          "rgba_sha256": "97fb64970243e5ff5d2d5bdbaee6c8a2138b610069315c0616f2c460372fa688"
+        },
+        "wmf-standard-text-vertical-double-explicit-1800": {
+          "return": 1,
+          "size": [
+            16,
+            27
+          ],
+          "rgba_sha256": "7b67306f67d27f25e7341961b9d8ef265bb01424161d332ce6a69b666a3fd2d2"
+        },
+        "wmf-standard-text-horizontal-double-default-advances": {
+          "return": 1,
+          "size": [
+            6,
+            15
+          ],
+          "rgba_sha256": "d0be8d7d367834a9058bc698f34768ac929ca4e7cc1fa07f482c05d871f1ef01"
+        },
+        "wmf-standard-text-vertical-double-default-advances": {
+          "return": 1,
+          "size": [
+            14,
+            27
+          ],
+          "rgba_sha256": "28711694468e382a98fc3739f2f8d8a331b702aa678a092c18e005a453c2931e"
+        },
+        "wmf-standard-inverted-half-pixel-tahoma": {
+          "return": 1,
+          "size": [
+            16,
+            10
+          ],
+          "rgba_sha256": "43d70276e7c0db002a31dd8c0d88612f7d2066272f31e79664d03e7e4476f4a3"
+        }
+      },
+      "portable_font_family": [
+        "Arial",
+        "Tahoma"
+      ],
+      "runtime_log_sha256": "ca0582b2e80a0469ac64b57e0f8b129888423d4d09c0262bc21bc16af36bf113",
+      "readback_erb_sha256": null,
+      "match_count": 5
+    },
+    "linux-cpython": {
+      "python": "3.14.10 (main, Nov 23 2026, 22:22:16) [GCC 15.2.0]",
+      "pixels": {
+        "wmf-standard-text-vertical-double-explicit-0": {
+          "return": 1,
+          "size": [
+            15,
+            35
+          ],
+          "rgba_sha256": "fae899e9e6eb04deadfbcab82d50a43134fc17fbdc783f05f61ec193c0ebc04c"
+        },
+        "wmf-standard-text-vertical-double-explicit-1800": {
+          "return": 1,
+          "size": [
+            16,
+            35
+          ],
+          "rgba_sha256": "72e92bf967efb68783316721382e5dc7dc18b551781d0fefd803bd3c8a888b0d"
+        },
+        "wmf-standard-text-horizontal-double-default-advances": {
+          "return": 1,
+          "size": [
+            6,
+            18
+          ],
+          "rgba_sha256": "d54a6755875a3b7371b1f46a022f1bcc418ffb6128f59d29ca13f853e4bad1de"
+        },
+        "wmf-standard-text-vertical-double-default-advances": {
+          "return": 1,
+          "size": [
+            10,
+            35
+          ],
+          "rgba_sha256": "68715a55c594f9ee22e6f23aae1ef530ca2979cda7cedfdb0fc9fd4f32b8390b"
+        },
+        "wmf-standard-inverted-half-pixel-tahoma": {
+          "return": 1,
+          "size": [
+            16,
+            11
+          ],
+          "rgba_sha256": "b5b898ecfbaf66d09a189c06fdf782adbb597f705e78e42807a849fe635363e1"
+        }
+      },
+      "portable_font_family": [
+        "Noto Sans CJK JP"
+      ],
+      "runtime_log_sha256": "cc5257ca695a1e24b1bf97efef53caa9cb94426aff2aac8a4251f00ba6f552dd",
+      "readback_erb_sha256": "41f1d3c7070f12aa6475631524eaefbc5f9aca52ee44feb3de34b4c22a10efcf",
+      "match_count": 0
+    },
+    "windows-pypy": {
+      "python": "3.12.15 (d90944c94ad6, Oct 13 2026, 20:08:10)\n[PyPy 8.0.1 with MSC v.1941 64 bit (AMD64)]",
+      "pixels": {
+        "wmf-standard-text-vertical-double-explicit-0": {
+          "return": 1,
+          "size": [
+            15,
+            27
+          ],
+          "rgba_sha256": "97fb64970243e5ff5d2d5bdbaee6c8a2138b610069315c0616f2c460372fa688"
+        },
+        "wmf-standard-text-vertical-double-explicit-1800": {
+          "return": 1,
+          "size": [
+            16,
+            27
+          ],
+          "rgba_sha256": "7b67306f67d27f25e7341961b9d8ef265bb01424161d332ce6a69b666a3fd2d2"
+        },
+        "wmf-standard-text-horizontal-double-default-advances": {
+          "return": 1,
+          "size": [
+            6,
+            15
+          ],
+          "rgba_sha256": "d0be8d7d367834a9058bc698f34768ac929ca4e7cc1fa07f482c05d871f1ef01"
+        },
+        "wmf-standard-text-vertical-double-default-advances": {
+          "return": 1,
+          "size": [
+            14,
+            27
+          ],
+          "rgba_sha256": "28711694468e382a98fc3739f2f8d8a331b702aa678a092c18e005a453c2931e"
+        },
+        "wmf-standard-inverted-half-pixel-tahoma": {
+          "return": 1,
+          "size": [
+            16,
+            10
+          ],
+          "rgba_sha256": "43d70276e7c0db002a31dd8c0d88612f7d2066272f31e79664d03e7e4476f4a3"
+        }
+      },
+      "portable_font_family": [
+        "Arial",
+        "Tahoma"
+      ],
+      "runtime_log_sha256": "ca0582b2e80a0469ac64b57e0f8b129888423d4d09c0262bc21bc16af36bf113",
+      "readback_erb_sha256": null,
+      "match_count": 5
+    },
+    "linux-pypy": {
+      "python": "3.12.15 (332f95ac5277, Dec 03 2026, 09:59:46)\n[PyPy 8.1.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
+      "pixels": {
+        "wmf-standard-text-vertical-double-explicit-0": {
+          "return": 1,
+          "size": [
+            15,
+            35
+          ],
+          "rgba_sha256": "fae899e9e6eb04deadfbcab82d50a43134fc17fbdc783f05f61ec193c0ebc04c"
+        },
+        "wmf-standard-text-vertical-double-explicit-1800": {
+          "return": 1,
+          "size": [
+            16,
+            35
+          ],
+          "rgba_sha256": "72e92bf967efb68783316721382e5dc7dc18b551781d0fefd803bd3c8a888b0d"
+        },
+        "wmf-standard-text-horizontal-double-default-advances": {
+          "return": 1,
+          "size": [
+            6,
+            18
+          ],
+          "rgba_sha256": "d54a6755875a3b7371b1f46a022f1bcc418ffb6128f59d29ca13f853e4bad1de"
+        },
+        "wmf-standard-text-vertical-double-default-advances": {
+          "return": 1,
+          "size": [
+            10,
+            35
+          ],
+          "rgba_sha256": "68715a55c594f9ee22e6f23aae1ef530ca2979cda7cedfdb0fc9fd4f32b8390b"
+        },
+        "wmf-standard-inverted-half-pixel-tahoma": {
+          "return": 1,
+          "size": [
+            16,
+            11
+          ],
+          "rgba_sha256": "b5b898ecfbaf66d09a189c06fdf782adbb597f705e78e42807a849fe635363e1"
+        }
+      },
+      "portable_font_family": [
+        "Noto Sans CJK JP"
+      ],
+      "runtime_log_sha256": "cc5257ca695a1e24b1bf97efef53caa9cb94426aff2aac8a4251f00ba6f552dd",
+      "readback_erb_sha256": "41f1d3c7070f12aa6475631524eaefbc5f9aca52ee44feb3de34b4c22a10efcf",
+      "match_count": 0
+    }
+  },
+  "direct_gdi_controls": {
+    "matched": 78,
+    "height_difference": 18,
+    "total": 96
+  }
+}
