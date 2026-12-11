@@ -10,7 +10,7 @@ Emueraは、ERBとCSVで書かれたバリアントを実行します。この�
 
 3.2.0 review-05の本家基準の再生結果には、Windows・Linuxで実行した主シナリオ、構文、補助試験を収録しています。固定222件の追補では、停止前の作用や実GUIも確認しました。先行判定で限定・未確認だった2件は、実GUIで押下中と解放後のキー状態を照合しました。[本家基準の再生結果](evidence/native-v24/playlist-replays-review05/README.ja.md)・[固定222件の先行判定](evidence/version-comparison-3.2.0/review-05-03f8e194/m3-case-review.jsonl)・[2件の実GUI追試](evidence/review05-warm-key-real-gui/README.ja.md)
 
-review-06では、主シナリオのうち端末再生で未確認だった684件について、保存済みの本家原票、追加観測、実GUIの結果を照合しています。ケースごとに、初回の判定、再比較、別経路の根拠と残る未確認項目を参照できます。[追加照合の読み方](evidence/native-v24/main-review06/README.ja.md)
+review-06では、主シナリオの端末再生で未確認だった684件について、有限の観測範囲で照合を完了しました。各ケースから初回の判定と、保存済みの本家原票・追加観測・実GUIの比較結果を参照できます。[追加照合の読み方](evidence/native-v24/main-review06/README.ja.md)
 
 互換性の判定基準はEmuera 1.824+v24の保存観測です。GUIでは本家でも観測できる入力や描画を検証します。同じ操作で測った描画性能は、実行環境と測定条件を添えて記録できます。翻訳設定ファイルの読み込みやJSONLの通信仕様など、PyEmuera固有の機能は独立した製品正式回帰で扱います。
 

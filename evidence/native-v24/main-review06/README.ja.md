@@ -47,3 +47,9 @@ python -B -X utf8 tools/replay_survey.py main --mode evidence --case UIQUERY237_
 実GUIでは整数入力のやり直し、文字列の動的既定値、クライアント領域の取得を照合しました。待機付き表示は条件ごとの記録を保持し、未確認条件が残るケースを明記しています。ヘッダー宣言は非バイナリ設定の警告2行と、バイナリ設定の値の復元を確認しました。[Tkの入力観測](line-input-tk-06-observations.zip)・[クライアント領域](classic243-dimension-scoped.zip)・[待機付き表示](printwait-siblings-06-observations.zip)・[ヘッダーの診断](decl28-header-diagnostics-06-observations.zip)
 
 EnterなしでのWAITANYKEY解除、500msの強制待機、待機後にゼロ除算で停止する表示2件を照合しました。保存、停止時の変数、デバッグウィンドウ、ログ出力失敗時に既存ファイルが保たれることも記録しています。RANDの不正引数4件では停止前の乱数状態625要素を照合しました。[キーと時間待機](key-and-timed-wait-followup.zip)・[待機付き表示と停止診断](printwait-c15-and-printw01-06-observations.zip)・[表示・保存・停止](compact-native-observations-06.zip)・[デバッグウィンドウ](debugclear-tk-followup.zip)・[ログ出力失敗](skip-and-collision-followup.zip)・[RANDの状態](rand-live-state-platform-complete.zip)
+
+クライアント領域の5件では、760×461の実キャンバスを使ったWindows・LinuxのTkのログを照合しました。キー照会6件では、フォーカスがないときの戻り値・引数の評価・RESULTを確認しました。RANDの上限値2件では、元のデバッグ起動条件で結果の格納先と、実行前後の乱数状態625要素を照合しました。[クライアント領域](fontclient-clientdim-06-observations.zip)・[非アクティブ時のキー照会](uiquery237-inactive-tk-25de20c-observations.zip)・[RANDの上限値](rand-maxvalue-platform-result.md)
+
+アクティブ時のキー照会では、フォーカスの遷移、引数の評価、状態の保持を照合しました。長押しでは両OSでShift+Aの押下と解放を確認しました。[フォーカスと長押し](active-warm-06-observations.zip)・[WindowsのRAND診断と保存状態](rand-live-windows-stop-readback.zip)
+
+時間制限付きの数値入力では、元のERBと入力テープを分けて復元しました。本家と両OSの実TkでABCが拒否され、次の7が受理されました。残り時間の表示は実測値を保持しています。[時間制限付き入力の復元](tinput-recovered-06-observations.zip)

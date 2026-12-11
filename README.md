@@ -10,7 +10,7 @@ Survey 1.2.0 is a pre-release candidate. The zipapp and source ZIP SHA-256 value
 
 The 3.2.0 review-05 Native replay records cover main scenarios, syntax and supplemental modes on Windows and Linux. The 222 follow-up cases also cover GUI behavior and side effects before a stop. The two cases marked partial or unverified in the earlier ledger were followed up in the real GUI by comparing held and released key states. [Native-based playlist replays](evidence/native-v24/playlist-replays-review05/README.md) · [Earlier verdicts for the 222 cases](evidence/version-comparison-3.2.0/review-05-03f8e194/m3-case-review.jsonl) · [Real GUI follow-up for the two cases](evidence/review05-warm-key-real-gui/README.md)
 
-Review-06 revisits the 684 main cases left unverified by terminal replay. It uses saved Native records, new observations and actual GUI runs. Each case shows its earlier verdict, recomparison, evidence from applicable routes and remaining gaps. [Reading the follow-up](evidence/native-v24/main-review06/README.md)
+Review-06 completes the finite observation criteria for the 684 main cases left unverified by terminal replay. Each case keeps its earlier verdict and shows the saved Native records, new observations, or actual GUI comparisons that support the result. [Reading the follow-up](evidence/native-v24/main-review06/README.md)
 
 Compatibility verdicts use saved Emuera 1.824+v24 observations. GUI comparisons cover input and rendering behavior observable in Emuera. Rendering performance measurements can use the same operations in both engines, with the environment and measurement conditions recorded. PyEmuera-specific features, such as loading translation settings and the JSONL protocol, belong to the separate product regression playlist.
 
