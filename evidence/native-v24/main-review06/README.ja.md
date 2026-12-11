@@ -45,3 +45,5 @@ python -B -X utf8 tools/replay_survey.py main --mode evidence --case UIQUERY237_
 通常モードとデバッグモードの `ASSERT`、通常モードでのデバッグ出力、入力前の `OUTPUTLOG` に保存される履歴を照合しました。CSVの4件は命令形式と式形式の両方で、未定義キャラクターを参照して停止するまでの戻り値と引数評価の副作用を確認しました。[デバッグとログの観測](disabled-debug-and-log-followup.zip)・[CSVの省略可能引数](csv-optional-original-stops.zip)
 
 実GUIでは整数入力のやり直し、文字列の動的既定値、クライアント領域の取得を照合しました。待機付き表示は条件ごとの記録を保持し、未確認条件が残るケースを明記しています。ヘッダー宣言は非バイナリ設定の警告2行と、バイナリ設定の値の復元を確認しました。[Tkの入力観測](line-input-tk-06-observations.zip)・[クライアント領域](classic243-dimension-scoped.zip)・[待機付き表示](printwait-siblings-06-observations.zip)・[ヘッダーの診断](decl28-header-diagnostics-06-observations.zip)
+
+EnterなしでのWAITANYKEY解除、500msの強制待機、待機後にゼロ除算で停止する表示2件を照合しました。保存、停止時の変数、デバッグウィンドウ、ログ出力失敗時に既存ファイルが保たれることも記録しています。RANDの不正引数4件では停止前の乱数状態625要素を照合しました。[キーと時間待機](key-and-timed-wait-followup.zip)・[待機付き表示と停止診断](printwait-c15-and-printw01-06-observations.zip)・[表示・保存・停止](compact-native-observations-06.zip)・[デバッグウィンドウ](debugclear-tk-followup.zip)・[ログ出力失敗](skip-and-collision-followup.zip)・[RANDの状態](rand-live-state-platform-complete.zip)
