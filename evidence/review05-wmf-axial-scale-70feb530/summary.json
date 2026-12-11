@@ -1,0 +1,238 @@
+{
+  "source_commit": "70feb5302214507ab2b1d05ca83db80b843e614d",
+  "engine_sha256": "121810f4d678dc81331292a94992559b6f918cc5f44bc485b52cfc68af394869",
+  "source_zip_sha256": "ef71b45685cb36fe484611d5e600eee047bdcdccce0542633343208befb7cf22",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "fixture_sha256": "0da9b2861f26f8ca14fc4cd236d9fc75b33dfbf9857d35ffcffe92df47416d50",
+  "description": {
+    "ja": "標準WMFで水平または上下反転した2つの空白文字の背景を描く4条件。縦倍率2の明示的な文字送りと、横倍率2・縦倍率2の既定の文字送りを比較した。",
+    "en": "Four standard WMF conditions fill the background of two horizontal or inverted spaces. They compare explicit advances at double vertical scale with default advances at double horizontal or vertical scale."
+  },
+  "limits": {
+    "ja": "Windowsでは両処理系で4件とも本家Emueraと寸法・全画素が一致した。LinuxはArialの代替としてNoto Sans CJK JPを使用し、4件の寸法・画素が異なった。GDI+の空白セル対照48件は全画素一致。別の水平文字96条件では77件で寸法と画素が一致し、18件はセル高、1件は最終行の画素が異なった。",
+    "en": "Both Windows interpreters match the Native Emuera dimensions and pixels in all four conditions. Linux uses Noto Sans CJK JP in place of Arial and differs on all four. All 48 initial GDI+ blank-cell controls match. Of 96 additional controls, 77 match in dimensions and pixels, 18 differ in height and one differs in the final row."
+  },
+  "native": {
+    "pixels": {
+      "wmf-standard-text-vertical-double-explicit-0": {
+        "return": 1,
+        "size": [
+          15,
+          27
+        ],
+        "rgba_sha256": "97fb64970243e5ff5d2d5bdbaee6c8a2138b610069315c0616f2c460372fa688"
+      },
+      "wmf-standard-text-vertical-double-explicit-1800": {
+        "return": 1,
+        "size": [
+          16,
+          27
+        ],
+        "rgba_sha256": "7b67306f67d27f25e7341961b9d8ef265bb01424161d332ce6a69b666a3fd2d2"
+      },
+      "wmf-standard-text-horizontal-double-default-advances": {
+        "return": 1,
+        "size": [
+          6,
+          15
+        ],
+        "rgba_sha256": "d0be8d7d367834a9058bc698f34768ac929ca4e7cc1fa07f482c05d871f1ef01"
+      },
+      "wmf-standard-text-vertical-double-default-advances": {
+        "return": 1,
+        "size": [
+          14,
+          27
+        ],
+        "rgba_sha256": "28711694468e382a98fc3739f2f8d8a331b702aa678a092c18e005a453c2931e"
+      }
+    },
+    "font_family": "Arial",
+    "log_sha256": "f70f72df0ca418d0864002a4d8d7173e89ba41a8b22fa54e174d0c2e330ca947"
+  },
+  "runs": {
+    "windows-cpython": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "pixels": {
+        "wmf-standard-text-vertical-double-explicit-0": {
+          "return": 1,
+          "size": [
+            15,
+            27
+          ],
+          "rgba_sha256": "97fb64970243e5ff5d2d5bdbaee6c8a2138b610069315c0616f2c460372fa688"
+        },
+        "wmf-standard-text-vertical-double-explicit-1800": {
+          "return": 1,
+          "size": [
+            16,
+            27
+          ],
+          "rgba_sha256": "7b67306f67d27f25e7341961b9d8ef265bb01424161d332ce6a69b666a3fd2d2"
+        },
+        "wmf-standard-text-horizontal-double-default-advances": {
+          "return": 1,
+          "size": [
+            6,
+            15
+          ],
+          "rgba_sha256": "d0be8d7d367834a9058bc698f34768ac929ca4e7cc1fa07f482c05d871f1ef01"
+        },
+        "wmf-standard-text-vertical-double-default-advances": {
+          "return": 1,
+          "size": [
+            14,
+            27
+          ],
+          "rgba_sha256": "28711694468e382a98fc3739f2f8d8a331b702aa678a092c18e005a453c2931e"
+        }
+      },
+      "portable_font_family": [
+        "Arial"
+      ],
+      "runtime_log_sha256": "f70f72df0ca418d0864002a4d8d7173e89ba41a8b22fa54e174d0c2e330ca947",
+      "readback_erb_sha256": null,
+      "match_count": 4
+    },
+    "windows-pypy": {
+      "python": "3.12.15 (d90944c94ad6, Oct 13 2026, 20:08:10)\n[PyPy 8.0.1 with MSC v.1941 64 bit (AMD64)]",
+      "pixels": {
+        "wmf-standard-text-vertical-double-explicit-0": {
+          "return": 1,
+          "size": [
+            15,
+            27
+          ],
+          "rgba_sha256": "97fb64970243e5ff5d2d5bdbaee6c8a2138b610069315c0616f2c460372fa688"
+        },
+        "wmf-standard-text-vertical-double-explicit-1800": {
+          "return": 1,
+          "size": [
+            16,
+            27
+          ],
+          "rgba_sha256": "7b67306f67d27f25e7341961b9d8ef265bb01424161d332ce6a69b666a3fd2d2"
+        },
+        "wmf-standard-text-horizontal-double-default-advances": {
+          "return": 1,
+          "size": [
+            6,
+            15
+          ],
+          "rgba_sha256": "d0be8d7d367834a9058bc698f34768ac929ca4e7cc1fa07f482c05d871f1ef01"
+        },
+        "wmf-standard-text-vertical-double-default-advances": {
+          "return": 1,
+          "size": [
+            14,
+            27
+          ],
+          "rgba_sha256": "28711694468e382a98fc3739f2f8d8a331b702aa678a092c18e005a453c2931e"
+        }
+      },
+      "portable_font_family": [
+        "Arial"
+      ],
+      "runtime_log_sha256": "f70f72df0ca418d0864002a4d8d7173e89ba41a8b22fa54e174d0c2e330ca947",
+      "readback_erb_sha256": null,
+      "match_count": 4
+    },
+    "linux-cpython": {
+      "python": "3.14.10 (main, Nov 23 2026, 22:22:16) [GCC 15.2.0]",
+      "pixels": {
+        "wmf-standard-text-vertical-double-explicit-0": {
+          "return": 1,
+          "size": [
+            15,
+            35
+          ],
+          "rgba_sha256": "fae899e9e6eb04deadfbcab82d50a43134fc17fbdc783f05f61ec193c0ebc04c"
+        },
+        "wmf-standard-text-vertical-double-explicit-1800": {
+          "return": 1,
+          "size": [
+            16,
+            35
+          ],
+          "rgba_sha256": "72e92bf967efb68783316721382e5dc7dc18b551781d0fefd803bd3c8a888b0d"
+        },
+        "wmf-standard-text-horizontal-double-default-advances": {
+          "return": 1,
+          "size": [
+            6,
+            18
+          ],
+          "rgba_sha256": "d54a6755875a3b7371b1f46a022f1bcc418ffb6128f59d29ca13f853e4bad1de"
+        },
+        "wmf-standard-text-vertical-double-default-advances": {
+          "return": 1,
+          "size": [
+            10,
+            35
+          ],
+          "rgba_sha256": "68715a55c594f9ee22e6f23aae1ef530ca2979cda7cedfdb0fc9fd4f32b8390b"
+        }
+      },
+      "portable_font_family": [
+        "Noto Sans CJK JP"
+      ],
+      "runtime_log_sha256": "7d6d7c3840388c503bef4d9b9342858aa13057ba9ba08111f423e7ef616d0315",
+      "readback_erb_sha256": "110a86c0712281f8733f402e06cced30f43f1350ef70b7546a8e338cef0880e7",
+      "match_count": 0
+    },
+    "linux-pypy": {
+      "python": "3.12.15 (332f95ac5277, Dec 03 2026, 09:59:46)\n[PyPy 8.1.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
+      "pixels": {
+        "wmf-standard-text-vertical-double-explicit-0": {
+          "return": 1,
+          "size": [
+            15,
+            35
+          ],
+          "rgba_sha256": "fae899e9e6eb04deadfbcab82d50a43134fc17fbdc783f05f61ec193c0ebc04c"
+        },
+        "wmf-standard-text-vertical-double-explicit-1800": {
+          "return": 1,
+          "size": [
+            16,
+            35
+          ],
+          "rgba_sha256": "72e92bf967efb68783316721382e5dc7dc18b551781d0fefd803bd3c8a888b0d"
+        },
+        "wmf-standard-text-horizontal-double-default-advances": {
+          "return": 1,
+          "size": [
+            6,
+            18
+          ],
+          "rgba_sha256": "d54a6755875a3b7371b1f46a022f1bcc418ffb6128f59d29ca13f853e4bad1de"
+        },
+        "wmf-standard-text-vertical-double-default-advances": {
+          "return": 1,
+          "size": [
+            10,
+            35
+          ],
+          "rgba_sha256": "68715a55c594f9ee22e6f23aae1ef530ca2979cda7cedfdb0fc9fd4f32b8390b"
+        }
+      },
+      "portable_font_family": [
+        "Noto Sans CJK JP"
+      ],
+      "runtime_log_sha256": "7d6d7c3840388c503bef4d9b9342858aa13057ba9ba08111f423e7ef616d0315",
+      "readback_erb_sha256": "110a86c0712281f8733f402e06cced30f43f1350ef70b7546a8e338cef0880e7",
+      "match_count": 0
+    }
+  },
+  "direct_gdi_controls": {
+    "initial_cells": {
+      "matched": 48,
+      "total": 48
+    },
+    "axial_cells": {
+      "matched": 77,
+      "size_matched": 78,
+      "total": 96
+    }
+  }
+}
