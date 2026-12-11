@@ -19,3 +19,11 @@ python -B -X utf8 tools/replay_survey.py main --mode evidence --case UIQUERY237_
 [収録した実測の原票](alternate-captures.zip)・[再比較の実行記録](recomparison.zip)・[独立して生成できる命令リファレンス](../../../docs/survey-browser.html)
 
 破損したテキスト形式の `global.sav` では、本家と同じ原バイトを両OSに投入し、エラーまでに反映された変数と後続処理を照合しました。JSON形式での破損条件は別の記録として保全しています。[テキストセーブの比較原票](native-text-global-followup.zip)
+
+`SWAP` の型・添字の評価順序と、修正したコマンドの停止診断は、修正後の実行物を使った両OSの原票で確認できます。`IFCHAIN269` は欠落したヘッダーを復元し、保存済みの本家ログを再現しました。旧条件の結果と追加計測のエンジンSHA-256は、ケースの詳細にそれぞれ表示します。[コマンドの追加照合](corrected-command-observations.zip)
+
+末尾に待機用 `INPUT` があるケースでは、対象処理が済んだ地点の出力を本家から取得し、その境界まで照合しました。時間制限付き入力は、両OSの実GUIで結果と既定値評価の副作用を比較しました。[末尾入力前の照合](native-before-terminal-input.zip)・[ループと配列の照合](native-loop-array-followup.zip)・[時間制限付き入力の照合](native-timed-tk-followup.zip)
+
+数値の時間制限付き入力に空欄を送ると、本家・両OSの参照GUIとも期限まで待ち、既定値で再開しました。[空欄入力の照合](native-timed-empty-integer-followup.zip)
+
+読み取り専用のセーブを `DELDATA` で削除できなかった後、別プロセスで `CHKDATA` を実行しました。テキスト形式では、本家・両OSともスロットが残り、破損判定と理由が一致しました。JSON形式でも、削除失敗後に破損スロットが見えることを確認しました。[削除失敗と再起動後の照合](read-only-delete-followup.zip)

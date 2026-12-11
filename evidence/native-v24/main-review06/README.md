@@ -19,3 +19,11 @@ python -B -X utf8 tools/replay_survey.py main --mode evidence --case UIQUERY237_
 [Alternate-route evidence](alternate-captures.zip) · [Recomparison receipts](recomparison.zip) · [Offline command reference](../../../docs/survey-browser.html)
 
 The corrupt text `global.sav` runs used the same bytes as Native on both platforms. The transcripts show which variables changed before the error and what happened afterward. The earlier JSON corruption runs are preserved as separate format conditions. [Text save comparison receipts](native-text-global-followup.zip)
+
+The corrected engine's captures on both platforms cover `SWAP` operand types and index evaluation, as well as the corrected stop diagnostics. Restoring the missing `IFCHAIN269` header reproduced the saved Native log. The case view shows the earlier condition results and the engine SHA-256 used for supplemental executions. [Command follow-up comparisons](corrected-command-observations.zip)
+
+For fixtures with a trailing `INPUT` pause, the transcript comparison ends after the target operation and before that input. Timed input receipts compare results and the side effects of default arguments in the actual GUI on both platforms. [Before trailing input](native-before-terminal-input.zip) · [Loop and array observations](native-loop-array-followup.zip) · [Timed input observations](native-timed-tk-followup.zip)
+
+An empty timed integer submission waited until the deadline and resumed with the default value in Native and both reference GUIs. [Empty timed submissions](native-timed-empty-integer-followup.zip)
+
+After `DELDATA` refused to delete a read-only save, a fresh process ran `CHKDATA`. Native and both hosts kept the text slot visible with the same corrupt-file code and reason. The JSON-format check also kept the corrupt slot visible after rejection. [Delete failure and restart observations](read-only-delete-followup.zip)

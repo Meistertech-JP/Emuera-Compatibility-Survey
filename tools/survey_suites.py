@@ -157,6 +157,7 @@ def _attach_main_observation_followup(root, original, results):
     if indexes.keys() != historical.keys() or len(indexes) != len(rows):
         raise ValueError('Case observation follow-up has missing, duplicate or foreign case IDs')
     checked = {}
+    supplemental_archives = {}
     for number, row in enumerate(rows, 1):
         target = results[row['id']]
         selected = target['current_recomparison']['platforms']
@@ -172,6 +173,24 @@ def _attach_main_observation_followup(root, original, results):
                 checked[path] = hashlib.sha256(repository_file(root, path).read_bytes()).hexdigest()
             if checked[path] != evidence['sha256']:
                 raise ValueError(f'Incorrect case follow-up evidence digest: {path}')
+        extra = row.get('supplemental_execution')
+        if extra is not None:
+            archive = extra['archive']
+            path = archive['path']
+            if archive not in row['evidence']:
+                raise ValueError(f'Missing supplemental execution evidence: {row["id"]}')
+            if path not in supplemental_archives:
+                with ZipFile(repository_file(root, path)) as bundle:
+                    metadata = json.loads(bundle.read('observations.json'), object_pairs_hook=_unique_keys)
+                    supplemental_archives[path] = (metadata, set(bundle.namelist()))
+            metadata, members = supplemental_archives[path]
+            conditions = _strings(extra['conditions'], 'supplemental conditions')
+            documented = {case['id'] for case in metadata['plan']['cases']}
+            if (extra['engine_sha256'] != metadata['pyz_sha256'] or extra['product_commit'] != metadata['product_commit']
+                    or metadata['native_sha256'] != report['native_sha256'] or not conditions
+                    or any(condition not in documented or f'{condition}/native-outputlog.bin' not in members
+                           for condition in conditions)):
+                raise ValueError(f'Invalid supplemental execution identity: {row["id"]}')
         target['observation_followup'] = {**row, 'record': {**address, 'line': number}}
     if Counter(row['result'] for row in rows) != report['outcomes']:
         raise ValueError('Incorrect observation follow-up outcome counts')

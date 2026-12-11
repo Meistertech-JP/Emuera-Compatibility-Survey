@@ -360,6 +360,13 @@ function plCase(article,index,id) {
                 section.append(el('h4', bilingual('追加照合と観測範囲', 'Follow-up comparison and scope')),
                     el('p', states[followup.result] || followup.result),
                     el('p', lang === 'ja' ? followup.scope_ja : followup.scope_en));
+                const supplemental = followup.supplemental_execution;
+                if (supplemental) {
+                    const receipt = el('p', bilingual('追加計測のエンジンSHA-256 ', 'Supplemental execution engine SHA-256 ')
+                        + supplemental.engine_sha256 + ' · ');
+                    receipt.append(anchor(supplemental.archive.path, bilingual('実行原票', 'Execution receipts')));
+                    section.append(receipt);
+                }
                 for (const difference of followup.observed_differences || []) {
                     section.append(plDisclosure(difference.condition_key + ' · '
                         + bilingual('条件別の差と未確認項目', 'Condition-specific differences and missing observations'), () => {
