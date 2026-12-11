@@ -1,0 +1,73 @@
+{
+  "product_commit": "383978d09034cc8e9b013070971759997c12712c",
+  "engine_sha256": "4b74e18eef76b541f089e33c20fa7c0171abb85330770b6e9b0e8b7a90c59f3a",
+  "native_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "earlier_observations": "../review05-key-release-51688659/summary.json",
+  "related_historical_cases": [
+    "KEY_RUNTIME10_WARM_GETKEY_EXPRESSION",
+    "KEY_RUNTIME10_WARM_GETKEYTRIGGERED_EXPRESSION"
+  ],
+  "runs": {
+    "REVIEW05_KEY_RELEASE_BLOCK-windows-cpython-383978d0": {
+      "verdict": "matched",
+      "execution_window_ms": 650,
+      "release_after_armed_ms": 110.0,
+      "entered_input_wait_with_entry_focus": true,
+      "desktop_restored": true,
+      "key_events": 4,
+      "input": "A",
+      "exit_code": 0
+    },
+    "REVIEW05_KEY_RELEASE_BLOCK-windows-pypy-383978d0": {
+      "verdict": "matched",
+      "execution_window_ms": 650,
+      "release_after_armed_ms": 109.0,
+      "entered_input_wait_with_entry_focus": true,
+      "desktop_restored": true,
+      "key_events": 4,
+      "input": "A",
+      "exit_code": 0
+    },
+    "REVIEW05_KEY_RELEASE_AWAIT-windows-cpython-383978d0": {
+      "verdict": "matched",
+      "execution_window_ms": 672,
+      "release_after_armed_ms": 109.0,
+      "entered_input_wait_with_entry_focus": true,
+      "desktop_restored": true,
+      "key_events": 4,
+      "input": "A",
+      "exit_code": 0
+    },
+    "REVIEW05_KEY_RELEASE_AWAIT-windows-pypy-383978d0": {
+      "verdict": "matched",
+      "execution_window_ms": 687,
+      "release_after_armed_ms": 109.0,
+      "entered_input_wait_with_entry_focus": true,
+      "desktop_restored": true,
+      "key_events": 4,
+      "input": "A",
+      "exit_code": 0
+    }
+  },
+  "scope": {
+    "ja": "処理中とAWAIT中の解放を制御した条件。ポーリングの総回数は実行タイミングに依存します。",
+    "en": "Directed release during ERB execution and AWAIT. Total poll counts depend on timing."
+  },
+  "m3_fixed_scope": {
+    "historical_ledger_path": "evidence/version-comparison-3.2.0/review-05-03f8e194/m3-case-review.jsonl",
+    "historical_ledger_sha256": "d61d719ac3668fb58607af2bd0afef90035893ae6669bcd253d7a51ecdc9cf54",
+    "historical_counts": {
+      "元の条件で対象後観測一致": 135,
+      "本家仕様上後状態なし＋停止と直前作用一致": 32,
+      "修正後一致": 47,
+      "限定・未確認": 2,
+      "派生条件で対象診断停止一致": 5,
+      "派生fixtureで形式・格納先一致": 1
+    },
+    "existing_scoped_acceptance": 220,
+    "additional_scoped_acceptance": 2,
+    "total_scoped_acceptance": 222,
+    "remaining_in_fixed_scope": 0,
+    "case_status_update": "Evidence added to the related directed cases; historical statuses are retained."
+  }
+}
