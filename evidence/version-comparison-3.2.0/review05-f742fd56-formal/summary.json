@@ -1,0 +1,104 @@
+{
+  "product_commit": "f742fd56587272465d808ca4b07c1c804769e19e",
+  "engine_sha256": "15eca211905795ea83ad9b5cbb8303e1ded576e5d428d9fb68b5cb41b92fd3e3",
+  "source_zip_sha256": "354abfa2c3fedc182265da534001458b68e807143973295879836150ba8de26b",
+  "inventory_sha256": "15c5ec53559a14ae5daeda12c34e895702d431096e35a4e6b3d74667284d7e85",
+  "formal_results": {
+    "windows": {
+      "PASS": 4267,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 11
+    },
+    "linux": {
+      "PASS": 4252,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 26
+    }
+  },
+  "official_archive": {
+    "path": "evidence/version-comparison-3.2.0/review05-f742fd56-formal/official-cases.zip",
+    "sha256": "9a3bc1e5ef284690004fe7efe1b186f5adfc4045924ddb548fa6d5c81f642013"
+  },
+  "prior_latest_formal_pointer": {
+    "sha256": "6f5f5c0bd7c100568cbce5412f83ab69d5efc973e3bae2c03d0c5b00661285f5",
+    "target": "evidence/version-comparison-3.2.0/review05-86d7886a-formal/summary.json",
+    "summary_sha256": "df93ec98705569e4a93899287c3fd234ca801b245e0a085f1ca5dc7c06b6ec7f",
+    "summary_sha256_verified": true
+  },
+  "platforms": {
+    "windows": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "tests": 4278,
+      "skip_reasons": {
+        "test_boundary_a8.PseudoTerminalInputA8.test_one_key_needs_no_enter_and_restores_terminal": "POSIX pseudo-terminal required",
+        "test_boundary_a8.PseudoTerminalInputA8.test_single_key_interrupt_restores_terminal": "POSIX pseudo-terminal required",
+        "test_boundary_a8.PseudoTerminalInputA8.test_single_key_timeout_restores_terminal": "POSIX pseudo-terminal required",
+        "test_distribution.EdgeCases.test_save_symlink_escape": "symlinks unavailable",
+        "test_gui_translation_credentials.PosixKeyStoreTest.test_rejects_readable_file_and_symlink": "POSIX user credential storage",
+        "test_gui_translation_credentials.PosixKeyStoreTest.test_store_permissions_and_stale_confirmation": "POSIX user credential storage",
+        "test_native_save.NativeIntegration.test_symlink_native_destination_is_denied": "symlinks unavailable",
+        "test_native_save.NativeIntegration.test_symlink_overlay_is_denied": "symlinks unavailable",
+        "test_reference_gui.TkTest.test_x11_keys_and_wheel_use_emuera_input_codes": "X11 Tk input requires an X11 display",
+        "test_source_functions_a7.SourceFunctionsA7.test_text_output_symlink_rejected": "symlinks unavailable",
+        "test_v2_display_boundaries.DisplayBoundaries.test_pinned_native_erb_observations": "opt-in Windows original executable"
+      }
+    },
+    "linux": {
+      "python": "3.14.10 (main, Nov 23 2026, 22:22:16) [GCC 15.2.0]",
+      "tests": 4278,
+      "skip_reasons": {
+        "test_b1_diagnose.DiagnoseBatchB1.test_corrupt_optional_error_report_prevents_complete_claim_on_exit_0": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_empty_reports_are_incomplete_not_complete_or_absent": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_existing_run_directory_is_never_reused_even_when_random_collides": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_missing_variant_has_no_saved_claim_and_preserves_engine_exit": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_no_report_exit_130_survives_display": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_non_object_json_reports_are_not_complete": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_normal_run_has_check_session_and_no_required_error_report": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_old_reports_are_preserved_and_not_counted_after_early_failure": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_partial_report_write_is_explicit_and_exit_37_survives_display": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_real_cli_session_write_collision_reports_partial_and_exit_1": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_reports_path_blocked_by_file_fails_without_saved_claim": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_runtime_failure_with_all_applicable_reports_preserves_exit": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_trailing_garbage_and_invalid_utf8_are_not_complete": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_truncated_session_with_other_valid_reports_is_not_complete": "Windows cmd.exe batch acceptance",
+        "test_b1_diagnose.DiagnoseBatchB1.test_write_denied_report_directory_fails_without_saved_claim": "Windows cmd.exe batch acceptance",
+        "test_b2_batch_launchers.BatchLauncherB2.test_failing_py_cmd_falls_back_and_preserves_arguments_and_exit": "Windows cmd.exe batch acceptance",
+        "test_b2_batch_launchers.BatchLauncherB2.test_successful_py_cmd_uses_interpreter_without_losing_control": "Windows cmd.exe batch acceptance",
+        "test_graphics_v2.GraphicsV2.test_gdi_decoder_shares_gif_pixels_with_file_and_sprite_readers": "Windows system GIF codec",
+        "test_graphics_v2_window.GraphicsWindow.test_hover_click_and_untimed_animation": "Win32 client-surface capture",
+        "test_image_metafile.MetafileTests.test_held_out_against_gdiplus": "Windows GDI+ required",
+        "test_image_metafile.MetafileTests.test_windows_metafile_text_import_uses_drawing_canvas": "Windows GDI+ required",
+        "test_reference_gui.TkTest.test_extra_mouse_buttons_arrive_from_canvas_hwnd": "WM_XBUTTONDOWN requires Windows",
+        "test_reference_gui.TkTest.test_return_in_entry_preserves_key_history_and_empty_input": "Virtual keys are measured on Windows",
+        "test_reference_gui_animation.AnimationPresentation.test_ordinary_hidden_and_shown_countdown_in_both_redraw_modes": "Reads the Windows Tk client surface",
+        "test_survey_display_guards.SurveyDisplayGuards.test_chkfont_expression_and_command_match_native_arial_fixture": "requires the Windows installed font collection",
+        "test_v2_display_boundaries.DisplayBoundaries.test_pinned_native_erb_observations": "opt-in Windows original executable"
+      }
+    }
+  },
+  "separate_native_check": {
+    "id": "test_v2_display_boundaries.DisplayBoundaries.test_pinned_native_erb_observations",
+    "platform": "windows",
+    "outcome": "PASS"
+  },
+  "distribution_rebuild": {
+    "PyEmuera-3.2.0-runtime.zip": {
+      "windows_sha256": "e3073a75910561e12f98645ac706a200d170f7e942ccf17217bdfb4f4f529cc4",
+      "linux_sha256": "e3073a75910561e12f98645ac706a200d170f7e942ccf17217bdfb4f4f529cc4",
+      "members": 193,
+      "byte_equal": true
+    },
+    "PyEmuera-3.2.0-source.zip": {
+      "windows_sha256": "354abfa2c3fedc182265da534001458b68e807143973295879836150ba8de26b",
+      "linux_sha256": "354abfa2c3fedc182265da534001458b68e807143973295879836150ba8de26b",
+      "members": 4115,
+      "byte_equal": true
+    },
+    "PyEmuera.pyz": {
+      "byte_equal": true,
+      "sha256": "15eca211905795ea83ad9b5cbb8303e1ded576e5d428d9fb68b5cb41b92fd3e3"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# BigTIFFの戻り値照合
+
+Classic TIFFではないBigTIFFのlittle-endian・big-endian各1入力を本家と固定製品で照合する。GCREATEFROMFILEの戻り値、完了マーカー、エラー出力を観測する。
+
+本家は両入力で戻り値0を返し、完了マーカーまで到達。製品はWindows・LinuxのCPython・PyPy全4環境で同じ2行・同じoutput SHAを記録し、正常終了した。Native harnessは出力保存後に強制終端したため自然終了は主張しない。
+
+本家は完了行を含むログを保存しました。プロセスの終了はハーネスが行いました。

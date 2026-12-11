@@ -1,0 +1,57 @@
+{
+  "product_commit": "f742fd56587272465d808ca4b07c1c804769e19e",
+  "engine_sha256": "15eca211905795ea83ad9b5cbb8303e1ded576e5d428d9fb68b5cb41b92fd3e3",
+  "source_zip_sha256": "354abfa2c3fedc182265da534001458b68e807143973295879836150ba8de26b",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "fixture_sha256": "d68f6f2890fb2d11038f490f025c9685d7797c56c481b0d9e7d4bafd2e673565",
+  "native_output_sha256": "1115a92a2ef580ebb239997b4bb5ab73a2fc3eaaae3489d3aa5c7e6b9f44c854",
+  "conditions": 2,
+  "observations": {
+    "probe-le.tiff": {
+      "return": 0,
+      "completion_marker": true,
+      "error_markers": []
+    },
+    "probe-be.tiff": {
+      "return": 0,
+      "completion_marker": true,
+      "error_markers": []
+    }
+  },
+  "native_process": {
+    "outcome": "forced_termination",
+    "exit_code": null,
+    "input_sent": false,
+    "desktop_closed": true
+  },
+  "product_runs": {
+    "windows-cpython": {
+      "termination": "normal",
+      "engine_sha256": "15eca211905795ea83ad9b5cbb8303e1ded576e5d428d9fb68b5cb41b92fd3e3",
+      "fixture_sha256": "d68f6f2890fb2d11038f490f025c9685d7797c56c481b0d9e7d4bafd2e673565",
+      "output_sha256": "1115a92a2ef580ebb239997b4bb5ab73a2fc3eaaae3489d3aa5c7e6b9f44c854"
+    },
+    "windows-pypy": {
+      "termination": "normal",
+      "engine_sha256": "15eca211905795ea83ad9b5cbb8303e1ded576e5d428d9fb68b5cb41b92fd3e3",
+      "fixture_sha256": "d68f6f2890fb2d11038f490f025c9685d7797c56c481b0d9e7d4bafd2e673565",
+      "output_sha256": "1115a92a2ef580ebb239997b4bb5ab73a2fc3eaaae3489d3aa5c7e6b9f44c854"
+    },
+    "linux-cpython": {
+      "termination": "normal",
+      "engine_sha256": "15eca211905795ea83ad9b5cbb8303e1ded576e5d428d9fb68b5cb41b92fd3e3",
+      "fixture_sha256": "d68f6f2890fb2d11038f490f025c9685d7797c56c481b0d9e7d4bafd2e673565",
+      "output_sha256": "1115a92a2ef580ebb239997b4bb5ab73a2fc3eaaae3489d3aa5c7e6b9f44c854"
+    },
+    "linux-pypy": {
+      "termination": "normal",
+      "engine_sha256": "15eca211905795ea83ad9b5cbb8303e1ded576e5d428d9fb68b5cb41b92fd3e3",
+      "fixture_sha256": "d68f6f2890fb2d11038f490f025c9685d7797c56c481b0d9e7d4bafd2e673565",
+      "output_sha256": "1115a92a2ef580ebb239997b4bb5ab73a2fc3eaaae3489d3aa5c7e6b9f44c854"
+    }
+  },
+  "scope": {
+    "ja": "本家は両入力で戻り値0を返し、完了マーカーまで到達。製品はWindows・LinuxのCPython・PyPy全4環境で同じ2行・同じoutput SHAを記録し、正常終了した。Native harnessは出力保存後に強制終端したため自然終了は主張しない。",
+    "en": "Native returned zero for both inputs and reached the completion marker. All four product environments recorded the same two return rows and output SHA, then exited normally. The Native harness forced termination after saving output, so no natural-exit claim is made."
+  }
+}
