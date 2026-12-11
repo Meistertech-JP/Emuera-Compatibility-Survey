@@ -362,8 +362,12 @@ function plCase(article,index,id) {
                     el('p', lang === 'ja' ? followup.scope_ja : followup.scope_en));
                 const supplemental = followup.supplemental_execution;
                 if (supplemental) {
+                    const engines = supplemental.condition_platforms
+                        ? ['windows', 'linux'].map(host => `${host}: ${[...new Set(Object.values(supplemental.condition_platforms)
+                            .map(platforms => platforms[host].engine_sha256))].join(', ')}`).join(' · ')
+                        : supplemental.engine_sha256;
                     const receipt = el('p', bilingual('追加計測のエンジンSHA-256 ', 'Supplemental execution engine SHA-256 ')
-                        + supplemental.engine_sha256 + ' · ');
+                        + engines + ' · ');
                     receipt.append(anchor(supplemental.archive.path, bilingual('実行原票', 'Execution receipts')));
                     section.append(receipt);
                 }

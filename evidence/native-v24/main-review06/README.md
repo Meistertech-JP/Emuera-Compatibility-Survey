@@ -27,3 +27,9 @@ For fixtures with a trailing `INPUT` pause, the transcript comparison ends after
 An empty timed integer submission waited until the deadline and resumed with the default value in Native and both reference GUIs. [Empty timed submissions](native-timed-empty-integer-followup.zip)
 
 After `DELDATA` refused to delete a read-only save, a fresh process ran `CHKDATA`. Native and both hosts kept the text slot visible with the same corrupt-file code and reason. The JSON-format check also kept the corrupt slot visible after rejection. [Delete failure and restart observations](read-only-delete-followup.zip)
+
+The save observations cover the global round trip, missing files, negative slot numbers and a directory collision. Each condition identifies the Windows and Linux builds used. [Save state and diagnostic observations](save-state-04-observations.zip)
+
+The inactive key observations bind the original conditions to saved receipts for both hosts. An out-of-range second argument to `COLOR_FROMRGB` stops evaluation before the third argument. The `AWAIT` experiments record the continuation marker, measured wall-clock spans and their difference from the zero-duration control. [Inactive key queries](classic243-inactive-exact-receipts-review06.zip) · [Color argument evaluation](color-argument-order-followup.zip) · [AWAIT timing](await-clock-followup.zip)
+
+The character queries, invalid `CONVERT` radix and `ABS` of the minimum signed 64-bit integer compare the Native stop location, reason and output reached under each condition. [Character operations and expression stops](character-expression-stops-followup.zip)

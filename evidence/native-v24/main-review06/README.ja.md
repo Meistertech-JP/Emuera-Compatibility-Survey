@@ -27,3 +27,9 @@ python -B -X utf8 tools/replay_survey.py main --mode evidence --case UIQUERY237_
 数値の時間制限付き入力に空欄を送ると、本家・両OSの参照GUIとも期限まで待ち、既定値で再開しました。[空欄入力の照合](native-timed-empty-integer-followup.zip)
 
 読み取り専用のセーブを `DELDATA` で削除できなかった後、別プロセスで `CHKDATA` を実行しました。テキスト形式では、本家・両OSともスロットが残り、破損判定と理由が一致しました。JSON形式でも、削除失敗後に破損スロットが見えることを確認しました。[削除失敗と再起動後の照合](read-only-delete-followup.zip)
+
+グローバルセーブの書き戻しと、欠損・負のスロット番号・ディレクトリとの衝突を照合しました。各条件の原票にはWindowsとLinuxそれぞれのエンジンを記録しています。[保存と停止の照合](save-state-04-observations.zip)
+
+非アクティブ時のキー照会は元の条件に一致する原票を両OS分照合しました。`COLOR_FROMRGB` は範囲外の第2引数で止まり、第3引数の評価前に停止することを確認しました。`AWAIT` は実時計と継続マーカーを確認し、0 msの対照との差も記録しました。[非アクティブ時のキー照会](classic243-inactive-exact-receipts-review06.zip)・[色引数の評価順序](color-argument-order-followup.zip)・[AWAITの計測](await-clock-followup.zip)
+
+キャラクター照会、無効な基数での `CONVERT`、64ビット整数の最小値に対する `ABS` は、条件ごとに本家の診断位置、理由、停止までの出力を照合しました。[キャラクター操作と式の停止](character-expression-stops-followup.zip)

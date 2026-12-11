@@ -185,9 +185,17 @@ def _attach_main_observation_followup(root, original, results):
                     supplemental_archives[path] = (metadata, set(bundle.namelist()))
             metadata, members = supplemental_archives[path]
             conditions = _strings(extra['conditions'], 'supplemental conditions')
-            documented = {case['id'] for case in metadata['plan']['cases']}
-            if (extra['engine_sha256'] != metadata['pyz_sha256'] or extra['product_commit'] != metadata['product_commit']
-                    or metadata['native_sha256'] != report['native_sha256'] or not conditions
+            documented = {case['id']: case for case in metadata['plan']['cases']}
+            if 'condition_platforms' in extra:
+                by_condition = extra['condition_platforms']
+                valid_engine = (set(by_condition) == set(conditions)
+                                and all(set(platforms) == {'windows', 'linux'}
+                                        and platforms == documented.get(condition, {}).get('platforms')
+                                        for condition, platforms in by_condition.items()))
+            else:
+                valid_engine = (extra['engine_sha256'] == metadata.get('pyz_sha256')
+                                and extra['product_commit'] == metadata.get('product_commit'))
+            if (not valid_engine or metadata['native_sha256'] != report['native_sha256'] or not conditions
                     or any(condition not in documented or f'{condition}/native-outputlog.bin' not in members
                            for condition in conditions)):
                 raise ValueError(f'Invalid supplemental execution identity: {row["id"]}')
