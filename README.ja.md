@@ -16,6 +16,16 @@
 | 記録検索、SQLite生成、観測登録を行う | [開発者向け手順](docs/ja/developers.md) |
 | 本家の実測値とケースの条件 | [保存観測](evidence/native-oracle-20261117/docs/native-oracle.html)・[入力と条件](cases/README.ja.md)・[照会例](tools/CASE_READER.ja.md) |
 
+## PyEmuera 3.5.0 の登録済み結果
+
+本家 Emuera 1.824+v24 の保存観測との比較では、CPython と PyPy のそれぞれで、主シナリオ2,898件のうち Windows は全件が所定の範囲で一致し、Linux は2,888件が一致、10件が環境固有差でした。配布版では主シナリオのうち表示・入力に関わる114件を再確認し、その他は実行経路が変わっていない既存の観測を引き継ぎました。Windows の長押し4件は、隔離した Tk 画面でキー状態を再現した結果です。
+
+製品固有の正式回帰は別集計です。4,423件のうち、Windows は4,413件が合格、10件が対象外、Linux は4,393件が合格、30件が対象外で、失敗・エラーは両環境とも0件でした。
+
+[版別登録記録](compatibility/release-history.html)・[正式回帰の証拠ZIP](evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
+
+構文114件と補助83モードは別母集団です。TWAITZERO01の条件と本家対照は[専用記録](evidence/twaitzero01-350/README.ja.md)を参照してください。
+
 ## Survey 1.2.0の結果
 
 型付き調査対象 694 件、主シナリオ 2,898 件、検証要件 3,359 件を収録しています。別枠に構文試験 114 件と補助調査 16 項目（83 実行モード）があります。

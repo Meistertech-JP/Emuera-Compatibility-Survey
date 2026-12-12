@@ -4,6 +4,8 @@
 
 Use Python 3.10 or later and run the commands from the root of the extracted ZIP. The checks in this guide read selected files and records offline. They require neither engine.
 
+[registered release history](../../compatibility/release-history.html) and [formal regression receipts](../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip) identify the registered regression result and measured build; keep it distinct from Native compatibility observations and asset restoration.
+
 Use any independently trusted SHA-256 values or signatures you have to identify the manifests and verifier scripts before running these commands. Success establishes the checks described for the selected bundle. The original execution, provenance and distribution rights require separate evidence.
 
 ## Package inventory and survey ledger

@@ -22,15 +22,7 @@ def install(path, raw):
             f.write(raw)
 
 
-def register(source, source_sha, engine_sha, supersedes=None):
-    if not all(re.fullmatch(r"[0-9a-f]{64}", h) for h in (source_sha, engine_sha)):
-        raise ValueError("Expected complete lower-case SHA-256 values")
-    index_path = assets.INVENTORIES / "index.json"
-    original = index_path.read_bytes()
-    index = json.loads(original)
-    raw = source.read_bytes()
-    if assets.sha(raw) != source_sha:
-        raise ValueError("Wrong product source ZIP SHA-256")
+def source_delta(raw, index, engine_sha, *, member_names=None):
     layout_raw = (assets.HERE / "layout.json").read_bytes()
     if assets.sha(layout_raw) != index["layout_sha256"]:
         raise ValueError("Historical layout differs")
@@ -48,7 +40,7 @@ def register(source, source_sha, engine_sha, supersedes=None):
             raise ValueError("Product source and runtime differ")
         with ZipFile(io.BytesIO(pyz)) as engine:
             embedded = {assets.sha(engine.read(name)): name for name in engine.namelist()}
-        for name in archive.namelist():
+        for name in archive.namelist() if member_names is None else member_names:
             if name in members:
                 raise ValueError(f"Duplicate member: {name}")
             data = archive.read(name)
@@ -63,16 +55,30 @@ def register(source, source_sha, engine_sha, supersedes=None):
             elif pin not in available:
                 new_objects[pin] = data
                 sources[pin] = ["candidate", pin]
-        scope = json.loads(archive.read(assets.SCOPE))
-        ids = sorted(scope["release_ids"] + json.loads(archive.read(assets.ADDED)))
-        if len(set(ids)) != len(ids) or set(ids) & set(scope["characterization_ids"]):
-            raise ValueError("Overlapping formal ID sets")
     with ZipFile(delta, "w") as zipped:
         entries = {"layout.json": encoded({"members": members, "sources": sources}), **new_objects}
         for name in sorted(entries):
             info = ZipInfo(name)
             info.compress_type = ZIP_DEFLATED
             zipped.writestr(info, entries[name])
+    return members, delta.getvalue()
+
+
+def register(source, source_sha, engine_sha, supersedes=None):
+    if not all(re.fullmatch(r"[0-9a-f]{64}", h) for h in (source_sha, engine_sha)):
+        raise ValueError("Expected complete lower-case SHA-256 values")
+    index_path = assets.INVENTORIES / "index.json"
+    original = index_path.read_bytes()
+    index = json.loads(original)
+    raw = source.read_bytes()
+    if assets.sha(raw) != source_sha:
+        raise ValueError("Wrong product source ZIP SHA-256")
+    members, delta = source_delta(raw, index, engine_sha)
+    with ZipFile(io.BytesIO(raw)) as archive:
+        scope = json.loads(archive.read(assets.SCOPE))
+        ids = sorted(scope["release_ids"] + json.loads(archive.read(assets.ADDED)))
+        if len(set(ids)) != len(ids) or set(ids) & set(scope["characterization_ids"]):
+            raise ValueError("Overlapping formal ID sets")
     stem = "3.2.0-" + engine_sha
     previous = index["engines"].get(engine_sha)
     history = {}
@@ -104,12 +110,12 @@ def register(source, source_sha, engine_sha, supersedes=None):
     })
     entry = {"version": "3.2.0", "count": len(ids), "inventory": inventory,
              "inventory_sha256": assets.sha(contents), "fixture": fixture,
-             "fixture_sha256": assets.sha(delta.getvalue())}
+             "fixture_sha256": assets.sha(delta)}
     if history:
         entry["previous_sources"] = history
     if previous and source_sha == active_sha and previous != entry:
         raise ValueError("Engine already has a different registration")
-    install(assets.HERE / fixture, delta.getvalue())
+    install(assets.HERE / fixture, delta)
     install(assets.INVENTORIES / inventory, contents)
     if index["engines"].get(engine_sha) != entry:
         index["engines"][engine_sha] = entry

@@ -2,6 +2,18 @@
 
 [日本語](../ja/results.md) | [Overview](../../README.md)
 
+## Registered PyEmuera 3.5.0 results
+
+Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. The distribution build was checked again on 114 display and input scenarios. Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
+
+The separate PyEmuera regression suite has 4,423 tests. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors.
+
+The regression run used pyz SHA-256 `e0a5f2a3e62880334901c2ff3f51b90ad8a015161993a309bf3dda7513868bf6`. The 114 display and input checks used the distribution pyz `353945e49de8f8739bc2f00b8bfa9438250f4e2d55498f78353520b104b566d2`. The only members that changed were `README_ja.md` and `COMPATIBILITY_ja.md`.
+
+[registered release history](../../compatibility/release-history.html) and [formal regression receipts](../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
+
+The 114 syntax cases and 83 supplemental modes are separate populations. See the [TWAITZERO01 record](../../evidence/twaitzero01-350/README.md) for its conditions and Native control.
+
 ## What the PyEmuera 3.2.0 checks cover
 
 The first terminal comparison matched 2,214 of 2,898 main scenarios. Follow-up work covered the remaining 684. Rechecking the saved streams yielded 2,544 matches and left 354 cases unverified by that route. GUI, input and stop-state checks provide the other observations needed to assess all 2,898 scenarios within scope. See the [case records](../../evidence/native-v24/main-review06/README.md) and [totals](../../evidence/native-v24/main-review06/summary.json).

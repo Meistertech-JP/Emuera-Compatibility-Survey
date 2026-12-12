@@ -1,6 +1,21 @@
 # PyEmuera正式回帰
 
+## PyEmuera 3.5.0 の登録済み正式回帰
+
+製品固有の正式回帰は別集計です。4,423件のうち、Windows は4,413件が合格、10件が対象外、Linux は4,393件が合格、30件が対象外で、失敗・エラーは両環境とも0件でした。 3.2.0 の正式回帰 ID 全4,290件を維持し、133件を追加しました。 登録済み資産の復元照合は、測定側 4,210件、配布側 4,210件で全件一致しました。 [版別登録記録](../../../compatibility/release-history.html)・[正式回帰の証拠ZIP](../../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
+
 [English](README.md) · [再生リスト](../../playlists/README.ja.md)
+
+### 3.5.0 配布版の復元と照合
+
+配布用の `PyEmuera.pyz`（SHA-256 `353945e49de8f8739bc2f00b8bfa9438250f4e2d55498f78353520b104b566d2`）と source ZIP を Survey フォルダーの隣に置き、Survey のルートで実行します。復元だけを行う場合は `--source-zip` とその引数を省略できます。出力先は新しいフォルダーを指定します。
+
+```console
+python -B tools/release_history.py verify --require-release --check-html
+python -B tools/replay_survey.py regression --engine ../PyEmuera.pyz --source-sha256 2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572 --source-zip ../PyEmuera-3.5.0-source.zip --restore-only --output ../restore-350
+```
+
+## 3.2.0 の記録と従来の手順
 
 正式回帰はPyEmuera固有の製品動作を検証します。対象IDはPyEmueraのzipappの完全なSHA-256で選びます。同じ版番号のビルドが複数あるため、版番号だけでは実行体を特定できません。実測した3.2.0のpyzは `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6` で、4,290 IDです。[ID索引](../../../cases/regression-inventories/index.json)を参照してください。
 

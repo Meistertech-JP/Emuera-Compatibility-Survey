@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PyEmuera 版別履歴</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;margin:2rem auto;padding:0 1rem;max-width:76rem;color:#172a37;background:#f6f8fa}
+select,input{font:inherit;padding:.35rem;margin:.25rem} a{color:#054d91}
+section,details{padding:1rem;margin:1rem 0;background:white;border:1px solid #ccd6df;border-radius:6px}
+section details{margin:.35rem 0;padding:.45rem} summary{cursor:pointer;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere} label{display:inline-block}
+</style>
+<h1>PyEmuera 版別履歴 / Version history</h1>
+<p id="totals"></p>
+<p>W は Windows、L は Linux、cp は CPython、pp は PyPy。合計は本家との比較です。再確認した表示・入力と継承した判定を含みます。長押し4件は Windows ではキー状態の再現です。</p>
+<p lang="en">The totals combine retained Native comparisons and rechecked display and input cases. Four Windows tests replayed held-key states. W / L denote Windows / Linux and cp / pp denote CPython / PyPy.</p>
+<label>配布ソース / Source <select id="build"></select></label>
+<details><summary>実行物・環境・証拠 / Builds and evidence</summary><div id="evidence"></div><pre id="metadata"></pre></details>
+<label>表示 <select id="suite"><option value="main">主シナリオ / Main scenarios</option><option value="formal">製品の正式回帰 / Product regression</option></select></label>
+<label>ID検索 / Find ID <input id="filter" type="search" autocomplete="off"></label>
+<p id="count" role="status"></p>
+<section id="results" aria-label="検索結果"></section>
+<button id="more" type="button">次の50件 / Next 50</button>
+<script id="release-data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const base = '__BASE__';
+const surveyBase = '__SURVEY_BASE__';
+const data = JSON.parse(document.getElementById('release-data').textContent);
+const el = id => document.getElementById(id);
+const {build, suite, filter, count, results, more, metadata, evidence} =
+  Object.fromEntries(['build','suite','filter','count','results','more','metadata','evidence'].map(id => [id, el(id)]));
+const show = value => JSON.stringify(value, null, 2);
+function link(parent, ref) {
+  const a = document.createElement('a');
+  a.href = (ref.scope === 'survey' ? surveyBase : base) + ref.path.split('/').map(encodeURIComponent).join('/');
+  a.textContent = ref.path;
+  parent.append(a, document.createElement('br'));
+}
+for (const row of data) {
+  const option = document.createElement('option');
+  option.value = row.source;
+  const label = row.summary.status === 'preview' ? '（試作）' : '（配布用 / distribution）';
+  option.textContent = row.summary.version + label + ' ' + row.source.slice(0, 12);
+  build.append(option);
+}
+let limit = 50;
+function render() {
+  const current = data.find(x => x.source === build.value);
+  if (!current) return;
+  const {summary, formal, main} = current;
+  el('totals').textContent = Object.entries(summary.main.effective || {}).map(([tag, r]) =>
+    tag + ' · ' + r.matched_scoped + ' 一致 / matched, ' + (r.environment_difference || 0) +
+    ' 環境差 / environment differences').join('  |  ');
+  metadata.textContent = show(summary);
+  evidence.replaceChildren();
+  for (const ref of [summary.archive, ...Object.values(summary.main.references)]) link(evidence, ref);
+  const isMain = suite.value === 'main';
+  const ids = Object.keys(isMain ? main : formal.windows)
+    .filter(id => id.toLowerCase().includes(filter.value.trim().toLowerCase()));
+  const scope = isMain ? '本家照合・別経路・版間条件' : '測定原票に基づくOS別結果';
+  count.textContent = scope + ' · ' + Math.min(ids.length, limit) + ' / ' + ids.length;
+  results.replaceChildren();
+  for (const id of ids.slice(0, limit)) {
+    const item = document.createElement('details');
+    const title = document.createElement('summary');
+    const verdicts = Object.entries(main[id]?.effective || {}).map(([tag, v]) =>
+      tag + ' ' + v.outcome + ' (' + v.basis + ')');
+    title.textContent = isMain ? [id, ...verdicts].join(' · ') : id + ' · Windows ' + formal.windows[id].outcome +
+      ' / Linux ' + formal.linux[id].outcome;
+    const payload = document.createElement('pre');
+    item.addEventListener('toggle', () => {
+      if (item.open && !payload.textContent) {
+        payload.textContent = show(isMain ? main[id] : {windows: formal.windows[id], linux: formal.linux[id]});
+      }
+    });
+    item.append(title, payload);
+    results.append(item);
+  }
+  more.hidden = ids.length <= limit;
+}
+for (const control of [build, suite, filter]) control.addEventListener('input', () => { limit = 50; render(); });
+more.addEventListener('click', () => { limit += 50; render(); });
+render();
+</script>
+</html>

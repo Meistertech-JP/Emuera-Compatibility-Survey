@@ -273,7 +273,13 @@ def build_payload(root, limit, verify_hashes):
 
 
 def build(root, limit, verify_hashes):
+    from release_history import INVENTORY_INDEX
+
     template = read(root / TEMPLATE_PATH)
+    index = json.loads((root / INVENTORY_INDEX).read_bytes()) if (root / INVENTORY_INDEX).is_file() else {}
+    release_entry = ('<p><a href="release-history.html">製品の版別履歴 / Product release history</a></p>'
+                     if index.get('release_histories') else '')
+    template = template.replace('<!-- PRODUCT RELEASE HISTORY -->\n', release_entry + '\n' if release_entry else '', 1)
     payload = build_payload(root, limit, verify_hashes)
     encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     renderer = (HERE / 'survey_browser/registered-observations.js').read_text(encoding='utf-8')

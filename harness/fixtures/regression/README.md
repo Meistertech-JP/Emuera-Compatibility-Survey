@@ -1,6 +1,21 @@
 # Formal PyEmuera regression
 
+## Registered PyEmuera 3.5.0 regression
+
+The separate PyEmuera regression suite has 4,423 tests. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors. The new suite keeps all 4,290 regression IDs from 3.2.0 and adds 133. Registered asset restoration matched all 4,210 measurement-side files and 4,210 distribution-side files. [registered release history](../../../compatibility/release-history.html) and [formal regression receipts](../../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
+
 [日本語](README.ja.md) · [Replay playlists](../../playlists/README.md)
+
+### Restore and verify 3.5.0
+
+Place the distributed `PyEmuera.pyz` (SHA-256 `353945e49de8f8739bc2f00b8bfa9438250f4e2d55498f78353520b104b566d2`) and source ZIP beside the Survey directory. Run these commands from the Survey root using a fresh output directory. Omit `--source-zip` and its argument to restore without comparing the source archive.
+
+```console
+python -B tools/release_history.py verify --require-release --check-html
+python -B tools/replay_survey.py regression --engine ../PyEmuera.pyz --source-sha256 2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572 --source-zip ../PyEmuera-3.5.0-source.zip --restore-only --output ../restore-350
+```
+
+## 3.2.0 records and earlier procedure
 
 The formal regression suite tests PyEmuera-specific product behavior. Its inventory is selected by the full SHA-256 of the PyEmuera zipapp; matching only the version string is not sufficient because several builds can share a version number. The measured 3.2.0 zipapp is `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6` and has 4,290 IDs. See the [inventory index](../../../cases/regression-inventories/index.json).
 

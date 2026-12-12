@@ -2,6 +2,20 @@
 
 [日本語](CHANGELOG.ja.md)
 
+## PyEmuera 3.5.0 registered comparison and regression
+
+New PyEmuera 3.5.0 records link the Native comparisons, per-OS regression outcomes and both builds in the offline history and SQLite. Each pyz and its matching delta ZIP can reconstruct the corresponding source and tests.
+
+Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. The distribution build was checked again on 114 display and input scenarios. Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
+
+The separate PyEmuera regression suite has 4,423 tests. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors.
+
+The new suite keeps all 4,290 regression IDs from 3.2.0 and adds 133. Registered asset restoration matched all 4,210 measurement-side files and 4,210 distribution-side files.
+
+[registered release history](compatibility/release-history.html) and [formal regression receipts](evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
+
+The 114 syntax cases and 83 supplemental modes are separate populations. See the [TWAITZERO01 record](evidence/twaitzero01-350/README.md) for its conditions and Native control.
+
 ## 1.2.0
 
 - Completed the finite observation scope for all 2,898 main scenarios. Recomparison of saved terminal output matched 2,544 cases; 354 remained unverified by that route and have separate observations, including GUI and stop-state checks. The original scenario verdicts remain unchanged. [Results and scope](docs/en/results.md) · [Additional observation record](evidence/native-v24/main-review06/README.md)

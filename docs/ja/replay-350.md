@@ -1,8 +1,14 @@
-# P6 で PyEmuera 3.5.0 を再生する
+# PyEmuera 3.5.0 の再生手順
 
 [English](../en/replay-350.md) ・ [引継ぎ検査](compatibility-baseline.md) ・ [既存の再生リスト](../../harness/playlists/README.ja.md)
 
-[TWAITZERO01 の実測と本家の対照記録](../../evidence/twaitzero01-350/README.ja.md)。時間0・フラグ1では通常のEnterで復帰しない。3.2.0正式版と3.5.0候補は4環境で一致した。
+[TWAITZERO01 の実測と本家の対照記録](../../evidence/twaitzero01-350/README.ja.md)。時間0・フラグ1では通常のEnterで復帰しない。3.5.0の登録済み観測記録は以下から参照できます。
+
+本家 Emuera 1.824+v24 の保存観測との比較では、CPython と PyPy のそれぞれで、主シナリオ2,898件のうち Windows は全件が所定の範囲で一致し、Linux は2,888件が一致、10件が環境固有差でした。配布版では主シナリオのうち表示・入力に関わる114件を再確認し、その他は実行経路が変わっていない既存の観測を引き継ぎました。Windows の長押し4件は、隔離した Tk 画面でキー状態を再現した結果です。
+
+製品固有の正式回帰は別集計です。4,423件のうち、Windows は4,413件が合格、10件が対象外、Linux は4,393件が合格、30件が対象外で、失敗・エラーは両環境とも0件でした。
+
+[版別登録記録](../../compatibility/release-history.html)・[正式回帰の証拠ZIP](../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
 
 [実行スクリプト](../../tools/replay_350.py) は現在の OS と Python で動く。同一の `PyEmuera.pyz` を各 OS に用意し、Survey ルートから実行する。下記は pyz が Survey ディレクトリの隣にある場合の例。出力先は毎回新規の作業ディレクトリとする。各 OS の CPython と PyPy では別の出力先を使う。Linux は隔離ゲストのローカルファイルシステムで実行し、完了後に結果を回収する。
 

@@ -2,6 +2,18 @@
 
 [English](../en/results.md) | [概要](../../README.ja.md)
 
+## PyEmuera 3.5.0 の登録済み結果
+
+本家 Emuera 1.824+v24 の保存観測との比較では、CPython と PyPy のそれぞれで、主シナリオ2,898件のうち Windows は全件が所定の範囲で一致し、Linux は2,888件が一致、10件が環境固有差でした。配布版では主シナリオのうち表示・入力に関わる114件を再確認し、その他は実行経路が変わっていない既存の観測を引き継ぎました。Windows の長押し4件は、隔離した Tk 画面でキー状態を再現した結果です。
+
+製品固有の正式回帰は別集計です。4,423件のうち、Windows は4,413件が合格、10件が対象外、Linux は4,393件が合格、30件が対象外で、失敗・エラーは両環境とも0件でした。
+
+正式回帰を行った pyz の SHA-256 は `e0a5f2a3e62880334901c2ff3f51b90ad8a015161993a309bf3dda7513868bf6`、表示・入力114件を再確認した配布用 pyz は `353945e49de8f8739bc2f00b8bfa9438250f4e2d55498f78353520b104b566d2` です。全メンバーを照合し、変更が `README_ja.md` と `COMPATIBILITY_ja.md` に限られることを確認しました。
+
+[版別登録記録](../../compatibility/release-history.html)・[正式回帰の証拠ZIP](../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
+
+構文114件と補助83モードは別母集団です。TWAITZERO01の条件と本家対照は[専用記録](../../evidence/twaitzero01-350/README.ja.md)を参照してください。
+
 ## PyEmuera 3.2.0 で確認した範囲
 
 主シナリオ 2,898 件のうち、最初の端末比較で 2,214 件が一致しました。残り 684 件の観測を補い、同じ保存ストリームを再比較した結果は 2,544 件一致、354 件未確認です。実 GUI、入力、診断時の副作用など別経路の観測を合わせると、全 2,898 件で所定の観測が揃います。[各ケースの記録](../../evidence/native-v24/main-review06/README.ja.md)・[集計](../../evidence/native-v24/main-review06/summary.json)

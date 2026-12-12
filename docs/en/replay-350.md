@@ -1,8 +1,14 @@
-# P6 replay for PyEmuera 3.5.0
+# Replaying PyEmuera 3.5.0
 
 [日本語](../ja/replay-350.md) · [Inheritance check](compatibility-baseline.md) · [Existing playlists](../../harness/playlists/README.md)
 
-[TWAITZERO01 measurements and native controls](../../evidence/twaitzero01-350/README.md). Ordinary Enter does not release a zero-duration wait with flag 1. The 3.2.0 release and 3.5.0 candidate matched in four environments.
+[TWAITZERO01 measurements and native controls](../../evidence/twaitzero01-350/README.md). Ordinary Enter does not release a zero-duration wait with flag 1. The registered 3.5.0 observation records are linked below.
+
+Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. The distribution build was checked again on 114 display and input scenarios. Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
+
+The separate PyEmuera regression suite has 4,423 tests. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors.
+
+[registered release history](../../compatibility/release-history.html) and [formal regression receipts](../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
 
 Run the [driver](../../tools/replay_350.py) from the Survey root on each target OS with the same frozen zipapp. The examples place the engine next to the Survey directory. Use a new output directory for each interpreter. On Linux, use the isolated guest's local filesystem and collect the results afterwards.
 

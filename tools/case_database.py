@@ -56,6 +56,7 @@ from urllib.parse import quote
 from contextlib import ExitStack
 from zipfile import BadZipFile, ZipFile
 
+from release_history import insert_history, load_history, query_history
 from survey_suites import (
     GUI_PERFORMANCE_REPLAY, REVIEW05_CURRENT_REPLAY, SUITES,
     load_final_replay, load_latest_formal, load_native_playlist_replay, load_scoped_acceptance, load_suites,
@@ -1024,6 +1025,7 @@ def derive(conn, root, catalog, iter_runs):
         conn.executemany('INSERT INTO playlist_replay_results VALUES(?,?,?,?)', (
             (formal['engine_sha256'], 'regression', cid, canonical_json(row))
             for cid, row in formal['rows'].items()))
+    insert_history(conn, load_history(root))
     supplementary_count, edge_count = _ingest_case_targets(conn, catalog)
     registered = catalog.get('registeredCases', {})
     requirement_case_count, resolved_count = _ingest_requirement_cases(
@@ -1229,7 +1231,13 @@ def query_case(db_path, case_id, suite=None):
     try:
         if suite == 'regression':
             records = _replay_results(conn, suite, case_id)
-            return {'suite': suite, 'id': case_id, 'playlist_replay_results': records} if records else None
+            release = query_history(conn, case_id, regression=True)
+            if not (records or release):
+                return None
+            detail = {'suite': suite, 'id': case_id, 'playlist_replay_results': records}
+            if release:
+                detail['release_history'] = release
+            return detail
         if suite:
             return _suite_detail(conn, case_id, suite)
         row = conn.execute('SELECT * FROM cases WHERE case_id=?',
@@ -1295,6 +1303,9 @@ def query_case(db_path, case_id, suite=None):
             detail = _suite_detail(conn, case_id, linked_case=True)
             if detail is not None:
                 result['suite_record'] = detail
+        release = query_history(conn, case_id)
+        if release:
+            result['release_history'] = release
         comparison = conn.execute("SELECT path, sha256, payload FROM case_comparisons WHERE case_id=?",
                                   (case_id,)).fetchone()
         result["condition_comparison"] = None if comparison is None else {
@@ -1435,7 +1446,7 @@ def _print_suite(record, out):
     if record['suite'] != 'regression':
         print(record['title_ja'], file=out)
         print(record['title_en'], file=out)
-    for key in ('fixture','item_ids','observations','version_observations','evidence'):
+    for key in ('fixture','item_ids','observations','version_observations','evidence','release_history'):
         if key in record:
             print(f'  {key}: {canonical_json(record[key])}', file=out)
     for pin, row in record.get('playlist_replay_results', {}).items():
@@ -1453,6 +1464,8 @@ def _print_case(result, out=sys.stdout):
     print(f"case: {result['case_id']}", file=out)
     print(f"  category: {result['category']}", file=out)
     print(f"  verdict: {result['verdict']}", file=out)
+    if 'release_history' in result:
+        print(f"  release history: {canonical_json(result['release_history'])}", file=out)
     print('  flags: ' + (', '.join(flags) if flags else 'none'), file=out)
     print('targets:', file=out)
     for target in result['targets']:

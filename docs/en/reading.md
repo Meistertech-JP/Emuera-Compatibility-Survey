@@ -2,17 +2,13 @@
 
 [日本語](../ja/reading.md) · [Overview](../../README.md) · [Data guide](results.md)
 
-The survey uses several records for one command. They answer different questions.
+## Registered 3.5.0 results and historical records
 
-| Record | What it identifies |
-| --- | --- |
-| Target | One typed behavior, such as `command_or_syntax:PRINTW` or `expression_function:STRLENSU`. A command and an expression function keep separate targets when they share a name. |
-| Requirement | One check attached to a target. There are 3,359 requirements across the 694 primary targets. A listed requirement points at selected evidence. It does not by itself make the original observation independently reproducible. |
-| Case | One scenario or condition, such as `PRINTW01`. The 2,898 main scenarios retain the verdict recorded when the scenario ledger was closed. Grammar cases and supplemental modes are separate populations. |
-| Run | One indexed execution, archived observation, projection, or VM replay for an identified build. `compatibility/runs.jsonl` has 4,082 rows. Several rows can come from one execution. |
-| Observation | A value read from one channel of a run: standard output, a display log, a saved screen, a diagnostic, or another recorded channel. The channel and its scope stay with the value. |
-| Comparison | A paired reading of two observations under a stated rule and scope. A new comparison is registered in `compatibility/records.jsonl`. |
-| Evidence | A file, archive member, or retained original identified by path and SHA-256. The [provenance note](provenance.md) separates files in this distribution from originals retained elsewhere. |
+Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. The distribution build was checked again on 114 display and input scenarios. Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
+
+The separate PyEmuera regression suite has 4,423 tests. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors.
+
+[registered release history](../../compatibility/release-history.html) and [formal regression receipts](../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip) The historical 3.2.0 verdicts and follow-up observations below remain historical records.
 
 ## Original verdicts and later observations
 

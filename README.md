@@ -16,6 +16,16 @@ This reference documents how Emuera 1.824+v24 runs ERB commands, functions and s
 | Search records, build SQLite, or register an observation | [Developer guide](docs/en/developers.md) |
 | Find Native values and input conditions | [Saved observations](evidence/native-oracle-20261117/docs/native-oracle.html), [case data](cases/README.md) and [lookup examples](tools/CASE_READER.md) |
 
+## PyEmuera 3.5.0 registered results
+
+Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. The distribution build was checked again on 114 display and input scenarios. Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
+
+The separate PyEmuera regression suite has 4,423 tests. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors.
+
+[registered release history](compatibility/release-history.html) and [formal regression receipts](evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
+
+The 114 syntax cases and 83 supplemental modes are separate populations. See the [TWAITZERO01 record](evidence/twaitzero01-350/README.md) for its conditions and Native control.
+
 ## Survey 1.2.0 results
 
 The survey covers 694 typed targets, 2,898 main scenarios and 3,359 requirements. It also includes 114 grammar cases and 16 supplemental items with 83 execution modes.
