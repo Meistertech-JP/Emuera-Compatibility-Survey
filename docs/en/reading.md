@@ -16,6 +16,8 @@ The survey uses several records for one command. They answer different questions
 
 ## Original verdicts and later observations
 
+For PyEmuera 3.2.0, recomparison of saved terminal output matched 2,544 of the 2,898 main scenarios; 354 were unverified by that route. Separate observations completed the required finite scope for all 2,898. Keep these results distinct from the original verdict table below. They do not rewrite it. See the [results guide](results.md) and [additional observation records](../../evidence/native-v24/main-review06/README.md).
+
 The scenario ledger records one historical verdict per main scenario:
 
 | Historical verdict | Scenarios |

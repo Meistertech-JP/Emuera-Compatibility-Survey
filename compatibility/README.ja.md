@@ -2,7 +2,7 @@
 
 [English](README.md) · [ケース履歴を開く](case-history.html)
 
-[PyEmuera 3.1.0と3.2.0候補の実行結果を読む](../evidence/version-comparison-3.2.0/README.ja.md)
+[本家との比較結果と観測範囲](../docs/ja/results.md) · [開発時の版間比較（PyEmuera 3.1.0と3.2.0）](../evidence/version-comparison-3.2.0/README.ja.md)
 
 ケースID・判定・命令名で検索できます。ケース内では本家Emuera、公開版PyEmuera、開発候補の記録を識別し、実行条件、観測値、停止位置、比較範囲、根拠ファイルへ進めます。長い本文は原資料へのリンクで読めます。
 

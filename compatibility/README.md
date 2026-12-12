@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md) · [Open case history](case-history.html)
 
-[Read the replay results for PyEmuera 3.1.0 and the 3.2.0 candidate](../evidence/version-comparison-3.2.0/README.md)
+[Results against Native Emuera and their scope](../docs/en/results.md) · [Archived comparison between PyEmuera 3.1.0 and a 3.2.0 development build](../evidence/version-comparison-3.2.0/README.md)
 
 Search by case ID, verdict or target name. A case shows its saved conditions, scoped observations, stop positions and links to evidence for Native Emuera, the public PyEmuera release and identified development candidates. Evidence links lead to the full text of longer excerpts.
 

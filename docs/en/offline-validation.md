@@ -2,7 +2,7 @@
 
 [日本語](../ja/offline-validation.md) | [Reading the survey data](results.md)
 
-Use Python 3.10 or later and run the commands from the root of the extracted candidate. The checks in this guide read selected files and records offline. They require neither engine.
+Use Python 3.10 or later and run the commands from the root of the extracted ZIP. The checks in this guide read selected files and records offline. They require neither engine.
 
 Use any independently trusted SHA-256 values or signatures you have to identify the manifests and verifier scripts before running these commands. Success establishes the checks described for the selected bundle. The original execution, provenance and distribution rights require separate evidence.
 
@@ -59,13 +59,13 @@ To inspect saved evidence for a main scenario, run `python -I -B tools/query.py 
 
 ## Legacy references and saved observations
 
-Run the saved-evidence verifier from the candidate root.
+Run the saved-evidence verifier from the Survey root.
 
 ```text
 python -B tools/verify_saved_evidence.py
 ```
 
-The verifier checks the locator and saved-observation records. It checks the sizes and hashes of included bytes, the case IDs, pointers and source hashes for derived references, and the absence of paths for private originals. Its output summarizes the records present in the extracted candidate. See the [legacy reference guide](results.md#legacy-references).
+The verifier checks the locator and saved-observation records. It checks the sizes and hashes of included bytes, the case IDs, pointers and source hashes for derived references, and the absence of paths for private originals. Its output summarizes the records present in the extracted ZIP. See the [legacy reference guide](results.md#legacy-references).
 
 ## Operator follow-ups with corrected observation expressions
 

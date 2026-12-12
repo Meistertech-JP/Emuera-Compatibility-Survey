@@ -173,6 +173,7 @@ const kindLabel = kind => {
     return position < 0 ? kind : kindLabels[state.lang][position];
 };
 const verdictLabel = verdict => verdictLabels[state.lang][verdict] || verdict || '';
+const caseLabel = verdict => verdictLabel(verdict) || (state.lang === 'ja' ? '追加登録（初回判定の対象外）' : 'Added after the initial survey');
 
 function evidenceLink(path) {
     const parts = String(path).split('/');
@@ -284,7 +285,7 @@ function renderHeader() {
     get('intro').textContent = lang.intro + ' ' + lang.truncation;
     const counts = data.meta.counts;
     const verdictParts = Object.entries(counts.verdicts).map(([verdict, count]) =>
-        verdictLabel(verdict) + ' ' + count);
+        caseLabel(verdict) + ' ' + count);
     get('counts').textContent = lang.counts.replace('{n}', counts.cases.toLocaleString())
         + ' \u00b7 ' + verdictParts.join(' \u00b7 ');
     get('sources').textContent = lang.sourcesLine
@@ -321,7 +322,7 @@ function renderChips() {
     };
     add('', cases.length);
     for (const [verdict, count] of Object.entries(data.meta.counts.verdicts)) {
-        add(verdict, count);
+        if (verdict) add(verdict, count);
     }
 }
 
@@ -349,7 +350,7 @@ function caseRow(position, active) {
     identity.textContent = one.id;
     const verdict = document.createElement('span');
     verdict.className = 'badge';
-    verdict.textContent = verdictLabel(one.verdict);
+    verdict.textContent = caseLabel(one.verdict);
     const targets = document.createElement('div');
     targets.className = 'targets';
     targets.textContent = one.targets.map(target => kindLabel(target.kind) + ':' + target.name).join(' \u00b7 ');
@@ -711,7 +712,7 @@ function renderDetail(one) {
     const header = document.createElement('article');
     const title = document.createElement('h2');
     title.textContent = one.id;
-    header.append(title, badge(verdictLabel(one.verdict), L().run.verdict));
+    header.append(title, badge(caseLabel(one.verdict), L().run.verdict));
     const targets = document.createElement('p');
     targets.textContent = one.targets.map(target => kindLabel(target.kind) + ':' + target.name).join(' \u00b7 ');
     header.append(targets);

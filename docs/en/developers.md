@@ -2,13 +2,13 @@
 
 [日本語](../ja/developers.md) · [Overview](../../README.md) · [Case records](../../cases/README.md)
 
-Run the commands from the extracted distribution or from a checkout of the survey. The tools require Python 3.10 or later and use the standard library. Save generated databases and exports outside the survey directory.
+Run the commands from the extracted distribution or from a checkout of the survey. Search and replay use Python 3.10 or later and the standard library. The PyEmuera regression suite requires Python 3.11 or later. Save generated databases and exports outside the survey directory.
 
 Case lookup, SQLite database generation, and regression export were tested on Windows 10 with Python 3.12.10 and on Alpine Linux 3.24 with Python 3.14.10.
 
 Grammar and supplementary records are maintained in JSONL. Register inputs, observations by product version and references to evidence there before generating the HTML and SQLite database. See the [replay playlists](../../harness/playlists/README.md) for full-suite commands.
 
-For review-05, look up results from the same engine build by case ID and operating system. The main scenario records keep additional observations alongside the original verdicts. See the [Windows and Linux observations](../../evidence/version-comparison-3.2.0/review-05-03f8e194/README.md) for the environment, interpretation, and remaining gaps.
+The formal PyEmuera 3.2.0 record covers 4,290 IDs keyed by the full zipapp SHA-256. The measured build `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6` recorded 4,279 PASS / 11 SKIP on Windows and 4,263 PASS / 27 SKIP on Linux, with no FAIL or ERROR on either host. The [formal record for the measured build](../../evidence/version-comparison-3.2.0/review06-c28255cc-formal/summary.json) includes skip reasons. Recomparison of saved terminal output and the separate finite observations are summarized in the [results guide](results.md) and [additional observation records](../../evidence/native-v24/main-review06/README.md).
 
 ## Look up a target or case
 
@@ -109,7 +109,7 @@ Checked output on this tree:
 | `build_case_history.py --check` | 0 | `case-history.html: matches (33,510,393 bytes)` |
 | `build_survey_browser.py --check` | 0 | `survey-browser.html: 63,736,715 bytes` |
 
-`verify_public_c2.py` checks the published historical catalog, the 1,158 case-comparison records, and the three retained v24 boundaries. Its report separates saved observations from the scope decision. On this tree it reported 2,898 historical cases, 1,158 comparison records, 9,031 distinct comparison files, and `"owner_approved_finite_c2_remaining_actions": 0`. The approval line states that the original authorization and the full C2 acceptance audit are retained separately. The command does not launch an engine. Its `replay_check_scope` on this run was case identity and published expectations, with zero engine executions.
+This command checks the original 2,898 scenarios, 1,158 comparison records and three documented execution boundaries in Native v24. It verifies public IDs, observations, scopes and expectations without launching an engine. Internal approval records are outside the distribution.
 
 `python -B tools/update_survey.py --check` verifies the generated HTML and the public file manifest together. Run it when regenerating a distribution. In a Git checkout that contains files outside the release set, add `--tracked` so the manifest uses the Git index. Do not point `--database` inside the survey tree.
 

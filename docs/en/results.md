@@ -2,6 +2,16 @@
 
 [日本語](../ja/results.md) | [Overview](../../README.md)
 
+## What the PyEmuera 3.2.0 checks cover
+
+The first terminal comparison matched 2,214 of 2,898 main scenarios. Follow-up work covered the remaining 684. Rechecking the saved streams yielded 2,544 matches and left 354 cases unverified by that route. GUI, input and stop-state checks provide the other observations needed to assess all 2,898 scenarios within scope. See the [case records](../../evidence/native-v24/main-review06/README.md) and [totals](../../evidence/native-v24/main-review06/summary.json).
+
+The 10 environment-dependent differences include five `DISPLAYLINES202` cases involving rule widths, two `FONTCLIENT223` cases involving Arial availability and three `HTMLBUFFER219` cases involving font metrics. Search for a case ID and open “Native-based replay on both operating systems”, then “Follow-up comparison and scope”.
+
+The separate formal PyEmuera 3.2.0 regression record covers 4,290 IDs selected by the full zipapp SHA-256. For the measured build `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6`, Windows recorded 4,279 PASS, 11 SKIP, 0 FAIL, and 0 ERROR; Linux recorded 4,263 PASS, 27 SKIP, 0 FAIL, and 0 ERROR. SKIP means that a test did not run under that host's available facilities, not that it passed. See the [formal result for the measured build](../../evidence/version-comparison-3.2.0/review06-c28255cc-formal/summary.json) and [inventory index](../../cases/regression-inventories/index.json).
+
+The historical scenario ledger below retains its original classifications. Those counts describe the initial survey and are distinct from the current finite observations and product regression results.
+
 The [offline validation guide](offline-validation.md) provides commands and scope for checking selected bundles.
 
 [Examples of observed results](observations.md) show the conditions and saved output from both engines.
@@ -78,14 +88,14 @@ The historical evidence-chain audit recorded 468 of 694 typed targets as traceab
 
 The revised [legacy reference index](../../evidence/legacy226-source-locator-20261118/locator.json) retains **226 typed targets and 2,476 reference entries**. A file or shared execution can appear in multiple entries. Read each entry by its `classification`:
 
-| Classification | What the candidate provides |
+| Classification | What the distribution provides |
 | --- | --- |
-| `PUBLIC_INCLUDED` | A candidate-relative path to included bytes that match the recorded source. Archive entries also identify the members to open. |
-| `PUBLIC_DERIVED` | A candidate-relative path and a case ID with a JSON pointer to a selected observation. The cited data are an excerpt or projection of a source record. |
+| `PUBLIC_INCLUDED` | A path within the distribution to included bytes that match the recorded source. Archive entries also identify the members to open. |
+| `PUBLIC_DERIVED` | A path within the distribution and a case ID with a JSON pointer to a selected observation. The cited data are an excerpt or projection of a source record. |
 | `PRIVATE_RETAINED` | An index entry for an original held privately. The reference does not expose its private location or provide the original bytes. |
 | `MISSING_OR_UNVERIFIED` | An entry whose original was unavailable or whose bytes could not be verified against the frozen inventory and applicable prior hashes. |
 
-The classification labels describe what can be inspected in the candidate. Reproduction of a historical run or confirmation of a target decision requires its inputs, execution evidence and acceptance records. The candidate has yet to establish independent reproduction of the entire historical survey. Distribution follows the [component license index](../../LICENSES/README.md) and the [reference distribution guide](../../vendor/emuera/README.md).
+The classification labels describe what can be inspected in this distribution. Reproduction of a historical run or confirmation of a target decision requires its inputs, execution evidence and acceptance records. This distribution does not independently reproduce the entire historical survey. Distribution follows the [component license index](../../LICENSES/README.md) and the [reference distribution guide](../../vendor/emuera/README.md).
 
 The [adapter coverage record](../../evidence/legacy226-adapter-index-20261118/README.md) reports 35 partial reads, 169 unsupported inputs, and 18 invalid inputs for the limited legacy reader. Those reported results account for 222 of the 226 targets. The record supplies no per-status result for the remaining four. The [reader guide](../../tools/LEGACY_EVIDENCE.md) describes the supported formats and checks.
 

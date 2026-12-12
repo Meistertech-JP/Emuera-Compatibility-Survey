@@ -1,62 +1,43 @@
-# Emuera compatibility survey
+# Emuera Compatibility Survey
 
 [日本語](README.ja.md)
 
-Emuera runs variants written in ERB and CSV. This repository records how selected commands, functions, and syntax behaved on Emuera 1.824 +v24, and compares those observations with PyEmuera where a comparison was made. It is a reference for ERB authors and for people implementing a compatible engine. It does not distribute game variants.
-
-The initial ledger contains 694 typed targets, 2,898 main scenarios, 3,359 requirements, 114 separate grammar cases, and 16 supplemental items. Later records keep the original scenario verdicts and add versioned runs, saved observations, and comparisons. A shared run can supply records for several cases, so a row count is not a count of process launches.
-
-Survey 1.2.0 is a pre-release candidate. The zipapp and source ZIP SHA-256 values identify the formal product regression IDs. The latest formal regression record gives the results and the reasons for each skip on Windows and Linux. [Changelog](CHANGELOG.md) · [Regression inventory](cases/regression-inventories/index.json) · [Latest formal regression record and its SHA-256](evidence/version-comparison-3.2.0/review06-latest-formal.json)
-
-The 3.2.0 review-05 Native replay records cover main scenarios, syntax and supplemental modes on Windows and Linux. The 222 follow-up cases also cover GUI behavior and side effects before a stop. The two cases marked partial or unverified in the earlier ledger were followed up in the real GUI by comparing held and released key states. [Native-based playlist replays](evidence/native-v24/playlist-replays-review05/README.md) · [Earlier verdicts for the 222 cases](evidence/version-comparison-3.2.0/review-05-03f8e194/m3-case-review.jsonl) · [Real GUI follow-up for the two cases](evidence/review05-warm-key-real-gui/README.md)
-
-Review-06 completes the finite observation criteria for the 684 main cases left unverified by terminal replay. Each case keeps its earlier verdict and shows the saved Native records, new observations, or actual GUI comparisons that support the result. [Reading the follow-up](evidence/native-v24/main-review06/README.md)
-
-Compatibility verdicts use saved Emuera 1.824+v24 observations. GUI comparisons cover input and rendering behavior observable in Emuera. Rendering performance measurements can use the same operations in both engines, with the environment and measurement conditions recorded. PyEmuera-specific features, such as loading translation settings and the JSONL protocol, belong to the separate product regression playlist.
-
-[Native exit confirmation comparison](evidence/version-comparison-3.2.0/exit-confirmation/README.md)
+This reference documents how Emuera 1.824+v24 runs ERB commands, functions and syntax. Look up an example or compare your own implementation with observations from the original engine. Extract the ZIP and open [`index.html`](index.html) in a browser. The reference works offline without a server.
 
 ## Start here
 
-| If you want to | Open |
+| To… | Open… |
 | --- | --- |
-| Look up a command, function, or syntax rule | [Command reference](docs/survey-browser.html) |
-| Read a saved Emuera result and its evidence | [Saved observations](evidence/native-oracle-20261117/docs/native-oracle.html) and [evidence collections](docs/en/collections.md) |
-| Compare behavior across engine versions | [Case history](compatibility/case-history.html) |
-| Test an implementation against saved Emuera 1.824+v24 observations | [Compatibility replay](harness/playlists/README.md) |
-| Compare PyEmuera 3.1.0 with the 3.2.0 candidate | [All-case replay and observation coverage](evidence/version-comparison-3.2.0/README.md) |
-| Inspect one case’s conditions | [Case data](cases/README.md) and [case reader](tools/CASE_READER.md) |
-| Replay an entire test population | [Four playlists and their commands](harness/playlists/README.md) |
-| Run or replay a comparison yourself | [Harness](harness/README.md) |
-| Search the records or extract regression assets | [Developer guide](docs/en/developers.md) |
-| Register a new observation | [Registration](docs/en/developers.md#register-an-observation) |
-| Follow an older survey record | [Evidence collections](docs/en/collections.md) and [historical distributions](preservation/README.md) |
+| Look up a command, function, or syntax rule | [Bilingual command reference](docs/survey-browser.html) |
+| Follow a guided search and open a case | [Quick start](docs/en/quickstart.md) |
+| Understand verdicts, observations, and limits | [Results](docs/en/results.md) and [reading guide](docs/en/reading.md) |
+| Test an implementation against saved Emuera observations | [Replay playlists](harness/playlists/README.md) |
+| Run the PyEmuera product regression suite | [Regression fixture guide](harness/fixtures/regression/README.md) |
+| Search records, build SQLite, or register an observation | [Developer guide](docs/en/developers.md) |
+| Find Native values and input conditions | [Saved observations](evidence/native-oracle-20261117/docs/native-oracle.html), [case data](cases/README.md) and [lookup examples](tools/CASE_READER.md) |
 
-Extract the distribution and open [`index.html`](index.html). The page links to the reference, case history, glossary, and selected evidence without a local server. [Quick start](docs/en/quickstart.md) walks through a search for `PRINTW`, the language button, a case, a version comparison, and an evidence file.
+## Survey 1.2.0 results
 
-The [reading guide](docs/en/reading.md) explains targets, requirements, cases, runs, observations, comparisons, and evidence, including original verdicts and later observations. [Provenance](docs/en/provenance.md) states which records are in this distribution and which originals are retained elsewhere.
+The survey covers 694 typed targets, 2,898 main scenarios and 3,359 requirements. It also includes 114 grammar cases and 16 supplemental items with 83 execution modes.
 
-## What is included
+Comparing saved PyEmuera 3.2.0 terminal output with Native Emuera gave 2,544 matches. Terminal output alone left 354 cases unverified. GUI, input and stop-state observations completed the required checks for all 2,898 scenarios. These include [10 differences due to fonts and display metrics](docs/en/results.md).
 
-The [command reference](docs/survey-browser.html) has bilingual descriptions, syntax, examples, and expected effects for the 694 targets. Saved captures can be pinned while you read a comparison. The [case history](compatibility/case-history.html) shows conditions and observations for Native Emuera, the public PyEmuera 3.0.0 release, and identified development builds.
+The formal PyEmuera 3.2.0 regression record cited here covers 4,290 IDs for the measured zipapp `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6`. It recorded 4,279 PASS, 11 SKIP, 0 FAIL, and 0 ERROR on Windows, and 4,263 PASS, 27 SKIP, 0 FAIL, and 0 ERROR on Linux. SKIP counts reflect platform and available facilities and are not passes. See the [formal regression record for the measured build](evidence/version-comparison-3.2.0/review06-c28255cc-formal/summary.json), [inventory index](cases/regression-inventories/index.json), and [replay instructions](harness/playlists/README.md).
 
-The historical scenario ledger records 1,711 scoped matches, 1,071 scoped differences, 99 unverified scenarios, and 17 scenarios blocked or short of evidence. Target-level decisions are a separate count. [How to read the results](docs/en/results.md) gives both breakdowns and the limits of each one.
+The original PyEmuera 3.0.0 comparison remains available with its recorded conditions and verdicts (1,711 scoped matches, 1,071 differences, 99 unverified and 17 blocked or missing evidence).
 
-`python -B tools/query.py SET` looks up one exact target name or case ID and prints UTF-8 JSON. The command checks the records it returns. Exit 0 means the lookup finished. It does not mean the case passed. The [developer guide](docs/en/developers.md) has the command output and the SQLite, regression, and registration commands.
+## How to use the records
 
-## Scope
+The command reference describes the finite scope of each target and links to cases and evidence. The [case history](compatibility/case-history.html) separates conditions, observations, comparisons, and their evidence by identified build. The [reading guide](docs/en/reading.md) explains why later observations supplement rather than replace an original verdict. For preserved observations, browse [evidence collections](docs/en/collections.md) and [provenance](docs/en/provenance.md).
 
-The survey is separate from PyEmuera. Compared builds are identified in the [environment record](manifests/environment.json). The [method note](docs/en/method.md) describes the finite comparison and the Windows GUI conditions. The [harness](harness/README.md) covers selected expression plans and saved replays. It does not reproduce every historical run.
+Use `compatibility` to compare against saved Native observations, `native` to run Emuera again, `versions` to compare builds and `evidence` to read saved results. The separate `regression` playlist runs PyEmuera product tests. For other engines, see the `--adapter` example in the [replay guide](harness/playlists/README.md).
 
-The [MIT License](LICENSE) applies to original verification material and editorial contributions in this repository. Third-party sources and their terms are listed in the [component notices](LICENSES/README.md). The pinned Emuera 1.824 +v24 archive is accompanied by its [distribution notice](vendor/emuera/README.md).
+`python -B tools/query.py SET` looks up an exact target name or case ID and prints UTF-8 JSON. Exit code 0 means the lookup completed; it does not mean the case passed. SQLite generation, evidence lookup, and registration are covered in the [developer guide](docs/en/developers.md).
 
-## Release 1.1.0
+The [environment record](manifests/environment.json) identifies compared builds. The [method note](docs/en/method.md) describes the finite comparison and GUI conditions. The harness covers selected expression plans and saved replays; it does not reproduce every historical run.
 
-Changes since [1.0.0](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey/releases/tag/v1.0.0):
+## License and history
 
-- The [case history](compatibility/case-history.html) shows observations, comparisons, and evidence by engine version. The ledger retains the original scenario verdicts.
-- Added SQLite database generation, regression export, and a common format for registering new runs, observations, comparisons, and corrections.
-- The [quick start](docs/en/quickstart.md), [reading guide](docs/en/reading.md), and [developer guide](docs/en/developers.md) explain how to use the survey.
-- The [preservation catalog](preservation/README.md) lists 208 historical Emuera distribution archives. The survey baseline, Emuera1824+v24, is upload 493.
+The [MIT License](LICENSE) applies to original verification material and editorial contributions in this repository. Third-party sources and their terms are listed in [component notices](LICENSES/README.md). The pinned Emuera 1.824 +v24 archive has a separate [distribution notice](vendor/emuera/README.md).
 
-See the [changelog](CHANGELOG.md) for the release history.
+See the [changelog](CHANGELOG.md) for release history.

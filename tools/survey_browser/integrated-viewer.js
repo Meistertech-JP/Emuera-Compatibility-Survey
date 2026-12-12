@@ -1194,8 +1194,8 @@ function localize(limit=30) {
     }
     get('language').textContent = lang === 'ja' ? 'English' : '日本語';
     if (playlists) get('coverage').append(' '+bilingual(
-        'シナリオ・構文・補助モードでは、PyEmuera 3.1.0 と 3.2.0 の入力、出力本文、診断を比較できます。',
-        'Open a scenario, grammar case or supplemental mode to compare the inputs, output text and diagnostics for PyEmuera 3.1.0 and 3.2.0.'));
+        '初回判定は PyEmuera 3.0.0 の記録です。3.2.0 の主シナリオでは、端末出力の再比較で2,544件が一致し、354件は未確認でした。実GUIなどの追加観測を含めると、環境固有差10件を含む全2,898件の結果を確認できます。各ケースで「本家を基準にした両OSの再生結果」を開いてください。',
+        'Initial verdicts refer to PyEmuera 3.0.0. For 3.2.0, saved terminal output matched in 2,544 main scenarios and left 354 unverified. With GUI and other observations, all 2,898 have scoped results, including 10 environment-dependent differences. Open “Native-based replay on both operating systems” in a case.'));
     get('searchLabel').textContent = d.search;
     get('verdictLabel').textContent = d.verdict;
     get('kindText').textContent = d.kind;

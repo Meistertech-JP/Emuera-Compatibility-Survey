@@ -10,6 +10,6 @@
 
 ハーネスは少数の純粋式と、引数エラー、停止位置、副作用、GUI入力の固定ケースを扱います。本家GUIの実行にはWindowsが必要です。環境記録には、別途入手するPyEmuera 3.0.0と保全した本家実行ファイルのSHA-256が載っています。基準アーカイブは改変せず、[基準配布物の案内](../../vendor/emuera/README.ja.md)と一体で配布します。構成物ごとの適用条件は[権利表示](../../LICENSES/README.ja.md)を参照してください。[ハーネスの説明](../../harness/README.ja.md)・[環境記録](../../manifests/environment.json)・[基準アーカイブの同伴NOTICE](../../vendor/emuera/README.ja.md)を参照してください。
 
-候補のルートから、`python -B results/verify.py` で中立データ、`python -B results/test_verify.py` で検証器の選定済み対照ケース、`python -B tools/query.py SET` で対象名を確認できます。代表4ケースには選定した証拠があり、確認できる範囲はケースごとに異なります。候補だけで過去の調査全体を独立に再現できることは確認されていません。[代表的な差異](../../differences/representative-20261116/README.ja.md)・[オフライン検証](offline-validation.md)・[旧形式の証拠参照](results.md#旧形式の証拠参照)を参照してください。
+Survey のルートから、`python -B results/verify.py` で中立データ、`python -B results/test_verify.py` で検証器の選定済み対照ケース、`python -B tools/query.py SET` で対象名を確認できます。代表4ケースには選定した証拠があり、確認できる範囲はケースごとに異なります。候補だけで過去の調査全体を独立に再現できることは確認されていません。[代表的な差異](../../differences/representative-20261116/README.ja.md)・[オフライン検証](offline-validation.md)・[旧形式の証拠参照](results.md#旧形式の証拠参照)を参照してください。
 
 `python -B tools/verify_environment.py` で同伴NOTICE付きbundle、内側ZIP、設定の同一性を確認できます。展開したエンジンも確認する場合は `--native <パス>`、`--pyz <パス>` を指定します。この検査はエンジンを実行しません。

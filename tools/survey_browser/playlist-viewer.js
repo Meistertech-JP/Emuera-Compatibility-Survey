@@ -63,7 +63,7 @@ function plRun(run) {
     const grid=el('div'); grid.className='playlist-versions';
     for (const [ver,result] of Object.entries(run.versions)) {
         const col=el('section'); col.dataset.version=ver;
-        const suffix=ver==='3.2.0' ? bilingual('（クリック入力修正候補）',' (click-input candidate)') : '';
+        const suffix=ver==='3.2.0' ? bilingual('（版間比較の保存記録）',' (archived version comparison)') : '';
         col.append(el('h3','PyEmuera '+ver+suffix));
         const summary=el('dl'); summary.className='playlist-fields';
         plField(summary,plText('exit'),result.exit ?? '—');
@@ -255,6 +255,12 @@ function plCase(article,index,id) {
             panel.append(el('p', el('code', 'Emuera SHA-256 ' + result.native_sha256)),
                 el('p', el('code', 'PyEmuera SHA-256 ' + result.engine_sha256)),
                 plBody(result.output));
+            if (result.observation_followup) {
+                panel.append(el('p', bilingual(
+                    'このケースには追加の記録があります。端末だけで確認できなかった項目は、下の「追加照合と観測範囲」を参照してください。',
+                    'This case has more evidence. See “Follow-up comparison and scope” below for observations beyond terminal replay.')));
+            }
+            panel.append(el('h4', bilingual('端末出力の初回比較（追加観測前）', 'Initial terminal comparison before follow-up')));
             for (const [host, entry] of Object.entries(result.platforms)) {
                 const label = host === 'windows' ? 'Windows' : 'Linux';
                 const outcome = entry.outcome === 'matched_scoped'
@@ -279,7 +285,14 @@ function plCase(article,index,id) {
                 matched_scoped: bilingual('観測範囲で一致', 'Match within the observed scope'),
                 different: bilingual('観測範囲で不一致', 'Difference within the observed scope'),
                 unverified: bilingual('未確認', 'Unverified'),
+                verified_finite_scope: bilingual('所定の観測範囲で確認', 'Verified within the specified scope'),
             };
+            if (result.observation_followup) {
+                panel.append(el('p', bilingual(
+                    'このケースには追加の記録があります。端末だけで確認できなかった項目は、下の「追加照合と観測範囲」を参照してください。',
+                    'This case has more evidence. See “Follow-up comparison and scope” below for observations beyond terminal replay.')));
+            }
+            panel.append(el('h4', bilingual('保存した端末出力の再比較', 'Recomparison of saved terminal output')));
             for (const [host, entry] of Object.entries(result.platforms)) {
                 const label = host === 'windows' ? 'Windows' : 'Linux';
                 panel.append(el('p', `${label} · ${outcomes[entry.outcome] || entry.outcome}`));
@@ -294,6 +307,7 @@ function plCase(article,index,id) {
                         for (const [state, count] of Object.entries(condition.check_counts)) {
                             const labels = {matched: bilingual('一致', 'Match'), different: bilingual('不一致', 'Difference'),
                                 unverified: bilingual('未確認', 'Unverified'),
+                verified_finite_scope: bilingual('所定の観測範囲で確認', 'Verified within the specified scope'),
                                 text_difference_unclassified: bilingual('未分類の表示差', 'Unclassified display difference')};
                             details.append(el('p', `${labels[state] || state} · ${count}`));
                         }
@@ -385,6 +399,7 @@ function plCase(article,index,id) {
                         return details;
                     }));
                 }
+                section.append(el('h4', bilingual('保存した端末出力の再比較', 'Recomparison of saved terminal output')));
                 for (const [host, value] of Object.entries(updated.platforms)) {
                     const hostLabel = host === 'windows' ? 'Windows' : 'Linux';
                     section.append(plDisclosure(`${hostLabel} · ${outcomes[value.outcome] || value.outcome}`, () => {
@@ -450,7 +465,7 @@ function plCase(article,index,id) {
     const review = playlists.review05;
     const readback = review?.playlists[suite]?.[id];
     if (readback) article.append(plDisclosure(
-        bilingual('3.2.0 review-05 · WindowsとLinuxの結果', '3.2.0 review-05 · Windows and Linux results'), () => {
+        bilingual('過去の記録 · WindowsとLinux', 'Archived results · Windows and Linux') + ' · 3.2.0 / ' + review.engine_sha256.slice(0, 12), () => {
             const panel = el('section');
             panel.append(el('code', 'pyz SHA-256 ' + review.engine_sha256));
             if (readback.native_compatibility) {
@@ -503,7 +518,7 @@ function plCase(article,index,id) {
                     '派生条件で対象診断停止一致': 'Matched the target diagnostic stop under derived conditions',
                     '限定・未確認': 'Partial or unverified',
                 };
-                panel.append(plDisclosure(bilingual('固定222件の個別判定', 'Review of the 222 fixed follow-ups'), () => {
+                panel.append(plDisclosure(bilingual('初期の追加観測（222件）の個別判定', 'Earlier follow-up observations (222 cases)'), () => {
                     const result = el('section');
                     const verdict = record['m3判定'];
                     result.append(el('p', lang === 'ja' ? verdict : labels[verdict] ?? verdict),
@@ -518,9 +533,9 @@ function plCase(article,index,id) {
         }));
     for (const final of [playlists.final_replay,playlists.optimized_replay]) {
     const row=final?.playlists[suite]?.[id];
-    if (row) article.append(plDisclosure(final===playlists.optimized_replay
+    if (row) article.append(plDisclosure((final===playlists.optimized_replay
         ? bilingual('3.2.0 描画高速化後の版間比較','3.2.0 version comparison after GUI optimization')
-        : bilingual('3.2.0 以前の候補の版間比較','3.2.0 version comparison for an earlier candidate'),()=>{
+        : bilingual('3.2.0 開発時の版間比較','Version comparison during 3.2.0 development')) + ' · ' + final.engine_sha256.slice(0, 12),()=>{
         const panel=el('section');
         panel.append(el('code','pyz SHA-256 '+final.engine_sha256),
             el('p',bilingual('初回全件の製品ソースZIP','Product source ZIP for the initial full run')+' · '+final.source_zip_sha256));

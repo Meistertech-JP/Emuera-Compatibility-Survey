@@ -2,13 +2,13 @@
 
 [English](../en/offline-validation.md) | [調査データの読み方](results.md)
 
-Python 3.10以上を使用し、展開した候補のルートからコマンドを実行してください。このページの手順は、選択したファイルや記録のオフライン照合に使います。エンジンの起動は不要です。
+Python 3.10以上を使用し、展開先のルートからコマンドを実行してください。このページの手順は、選択したファイルや記録のオフライン照合に使います。エンジンの起動は不要です。
 
 信頼できる別経路からmanifestや検証スクリプトのSHA-256・署名を入手済みであれば、実行前に照合してください。成功時に確認できる範囲は、資料ごとに下記に示します。当時の実行、来歴、配布条件の確認には別の根拠が必要です。
 
 ## 配布物全体と調査台帳
 
-候補のルートから全ファイルの集合、SHA-256、サイズを照合します。manifest自身のSHA-256は配布物の外で確認してください。
+Survey のルートから全ファイルの集合、SHA-256、サイズを照合します。manifest自身のSHA-256は配布物の外で確認してください。
 
 ```powershell
 python -B tools/file_set_manifest.py verify --root repo=. --manifest manifests/public-file-set.json
@@ -59,7 +59,7 @@ python -I -B tools/query.py SEARCH02_STRFINDU_A_NEG1
 
 ## 旧形式の参照と保存観測
 
-候補のルートから保存証拠の検証を実行します。
+Survey のルートから保存証拠の検証を実行します。
 
 ```text
 python -B tools/verify_saved_evidence.py

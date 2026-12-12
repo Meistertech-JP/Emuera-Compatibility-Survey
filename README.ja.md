@@ -2,61 +2,42 @@
 
 [English](README.md)
 
-Emueraは、ERBとCSVで書かれたバリアントを実行します。このリポジトリは、本家Emuera 1.824 +v24で選んだ命令・関数・構文がどう動いたかを記録し、比較を行った箇所ではPyEmueraの結果も残しています。ERBを書く人、互換エンジンを実装する人が参照する技術資料です。バリアントそのものは配布しません。
+この資料は、本家 Emuera 1.824+v24 で命令・関数・構文がどのように動くかを調べた記録です。ERB の書き方を調べたり、同じ入力で別のエンジンの動作を本家と比べたりできます。ZIP を展開して [`index.html`](index.html) をブラウザーで開いてください。閲覧にサーバーやインターネット接続は必要ありません。
 
-初回の台帳には、型付き対象694件、主シナリオ2,898件、検証要件3,359件、別枠の構文114ケース、補助16項目があります。その後の記録は、当初のシナリオ判定を残したまま、版ごとの実行、保存観測、比較を追加しています。1回の実行が複数ケースの記録になることがあるため、行数はプロセスの起動回数ではありません。
+## まず読むページ
 
-1.2.0は公開前候補です。製品正式回帰の対象IDは、pyzと対応するソースZIPのSHA-256で特定できます。直近の正式回帰の記録には、Windows・Linuxそれぞれの結果とスキップ理由があります。[変更履歴](CHANGELOG.ja.md)・[ビルド別の正式ID索引](cases/regression-inventories/index.json)・[直近の正式回帰記録の所在とSHA-256](evidence/version-comparison-3.2.0/review06-latest-formal.json)
-
-3.2.0 review-05の本家基準の再生結果には、Windows・Linuxで実行した主シナリオ、構文、補助試験を収録しています。固定222件の追補では、停止前の作用や実GUIも確認しました。先行判定で限定・未確認だった2件は、実GUIで押下中と解放後のキー状態を照合しました。[本家基準の再生結果](evidence/native-v24/playlist-replays-review05/README.ja.md)・[固定222件の先行判定](evidence/version-comparison-3.2.0/review-05-03f8e194/m3-case-review.jsonl)・[2件の実GUI追試](evidence/review05-warm-key-real-gui/README.ja.md)
-
-review-06では、主シナリオの端末再生で未確認だった684件について、有限の観測範囲で照合を完了しました。各ケースから初回の判定と、保存済みの本家原票・追加観測・実GUIの比較結果を参照できます。[追加照合の読み方](evidence/native-v24/main-review06/README.ja.md)
-
-互換性の判定基準はEmuera 1.824+v24の保存観測です。GUIでは本家でも観測できる入力や描画を検証します。同じ操作で測った描画性能は、実行環境と測定条件を添えて記録できます。翻訳設定ファイルの読み込みやJSONLの通信仕様など、PyEmuera固有の機能は独立した製品正式回帰で扱います。
-
-[終了確認の本家比較](evidence/version-comparison-3.2.0/exit-confirmation/README.ja.md)
-
-## 最初に開く場所
-
-| 調べたいこと | 開くページ |
+| 調べたいこと | ページ |
 | --- | --- |
-| 命令・関数・構文の仕様 | [命令リファレンス](docs/survey-browser.html) |
-| 本家Emueraの実行結果と根拠 | [保存した実行結果](evidence/native-oracle-20261117/docs/native-oracle.html)と[証拠資料の一覧](docs/ja/collections.md) |
-| バージョンごとの違い | [版別の観測履歴](compatibility/case-history.html) |
-| 互換実装を本家Emuera 1.824+v24の保存観測で検証する | [互換性の再生手順](harness/playlists/README.ja.md) |
-| PyEmuera 3.1.0と3.2.0候補の版間比較 | [全ケースの比較・観測範囲](evidence/version-comparison-3.2.0/README.ja.md) |
-| 特定ケースの検証条件 | [ケースデータ](cases/README.ja.md)と[ケース表示](tools/CASE_READER.ja.md) |
-| 4種類の試験をそれぞれ全件再生する | [再生リストと実行手順](harness/playlists/README.ja.md) |
-| 自分で比較・再実行する | [ハーネス](harness/README.ja.md) |
-| 記録を検索する、回帰資産を取り出す | [開発者向け手順](docs/ja/developers.md) |
-| 新しい観測を登録する | [登録手順](docs/ja/developers.md#観測を登録する) |
-| 過去の調査資料をたどる | [証拠資料の一覧](docs/ja/collections.md)と[歴代配布物の保全](preservation/README.ja.md) |
+| 命令・関数・構文を調べる | [日英対応の命令リファレンス](docs/survey-browser.html) |
+| 検索からケースの表示まで試す | [クイックスタート](docs/ja/quickstart.md) |
+| 判定・観測・確認範囲を理解する | [調査結果](docs/ja/results.md)・[調査記録の読み方](docs/ja/reading.md) |
+| 保存された本家観測で互換実装を検証する | [再生リスト](harness/playlists/README.ja.md) |
+| PyEmuera製品の正式回帰を実行する | [正式回帰fixtureの説明](harness/fixtures/regression/README.ja.md) |
+| 記録検索、SQLite生成、観測登録を行う | [開発者向け手順](docs/ja/developers.md) |
+| 本家の実測値とケースの条件 | [保存観測](evidence/native-oracle-20261117/docs/native-oracle.html)・[入力と条件](cases/README.ja.md)・[照会例](tools/CASE_READER.ja.md) |
 
-配布物を展開し、[`index.html`](index.html) をブラウザで開きます。ローカルサーバーなしで、リファレンス、版別履歴、用語集、選定した証拠へ進めます。[クイックスタート](docs/ja/quickstart.md)では、`PRINTW` の検索、日英の切り替え、ケースの選択、版ごとの比較、証拠ファイルの開き方を順に説明します。
+## Survey 1.2.0の結果
 
-[調査結果の読み方](docs/ja/reading.md)では、対象、要件、ケース、実行、観測、比較、証拠の区別と、当初の判定と後続観測の読み分けを説明します。公開資料で確認できる範囲と、別に保全している原票の扱いは[来歴](docs/ja/provenance.md)にまとめています。
+型付き調査対象 694 件、主シナリオ 2,898 件、検証要件 3,359 件を収録しています。別枠に構文試験 114 件と補助調査 16 項目（83 実行モード）があります。
 
-## 収録しているもの
+PyEmuera 3.2.0 で保存した**端末出力を本家と再比較**すると、2,544 件が一致し、354 件は端末出力だけでは判定できませんでした。実 GUI、入力、停止時の状態も調べた結果、全 2,898 件でそれぞれの確認範囲に必要な観測が揃いました。このうち 10 件は[フォントや表示幅に由来する差](docs/ja/results.md)です。
 
-[命令リファレンス](docs/survey-browser.html)では、694対象の機能、構文、使用例、期待される効果を日英で読めます。保存した画面は、比較を読みながら画面内に固定できます。[版別の観測履歴](compatibility/case-history.html)では、本家Emuera、公開版PyEmuera 3.0.0、識別できた開発ビルドの条件と観測をケースごとに表示します。
+ここに記載するPyEmuera 3.2.0の正式回帰記録は、実測したpyz `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6` の4,290 IDを対象とします。Windowsは4,279 PASS・11 SKIP・FAIL 0・ERROR 0、Linuxは4,263 PASS・27 SKIP・FAIL 0・ERROR 0でした。SKIPはOSや利用可能な機能によるもので、合格数には含みません。[実測ビルドの正式回帰記録](evidence/version-comparison-3.2.0/review06-c28255cc-formal/summary.json)・[ID索引](cases/regression-inventories/index.json)・[再生手順](harness/playlists/README.ja.md)を参照してください。
 
-当初のシナリオ台帳は、局所一致1,711件、局所差異1,071件、未検証99件、中断・証拠不備等17件です。対象単位の判定は別の集計です。両方の内訳と、それぞれの確認範囲は[調査データの読み方](docs/ja/results.md)にあります。
+初回の PyEmuera 3.0.0 との比較結果（一致 1,711 件、差異 1,071 件、未確認 99 件、実行阻害など 17 件）も当時の条件とともに残しています。
 
-`python -B tools/query.py SET` は、対象名またはケースIDを完全一致で検索し、UTF-8のJSONを出力します。コマンドは返した記録を検査します。終了コード0は検索が完了したという意味で、そのケースが合格したという意味ではありません。出力例と、SQLite・回帰抽出・登録のコマンドは[開発者向け手順](docs/ja/developers.md)にあります。
+## 記録の使い方
 
-## 範囲
+命令リファレンスには各対象の有限な確認範囲があり、ケースと証拠へ移動できます。[版別の観測履歴](compatibility/case-history.html)では、ビルドごとに条件・観測・比較・根拠を分けて表示します。後続観測が当初の判定を置き換えない理由は[調査記録の読み方](docs/ja/reading.md)を参照してください。保存観測は[証拠資料の一覧](docs/ja/collections.md)、収録範囲は[来歴](docs/ja/provenance.md)にまとめています。
 
-この調査はPyEmuera本体とは別の資料です。比較した実行体は[環境記録](manifests/environment.json)で識別します。有限の比較範囲と、Windows上のGUIを使う条件は[調査方法](docs/ja/method.md)にあります。[ハーネス](harness/README.ja.md)が扱うのは、選定した式の比較と保存済みの再実行です。過去の実行をすべて再現する仕組みではありません。
+本家との比較は `compatibility`、本家の再観測は `native`、版間比較は `versions`、保存記録の照会は `evidence` です。PyEmuera の正式回帰には専用の `regression` リストを使います。他の実装と比較するときは、[再生手順](harness/playlists/README.ja.md)の `--adapter` で起動方法と出力の読み方を指定します。
 
-このリポジトリで作成した検証資料と編集部分には[MITライセンス](LICENSE)を適用します。第三者の素材と再利用条件は[構成物の権利表示](LICENSES/README.ja.md)を参照してください。同梱しているEmuera 1.824 +v24のアーカイブには、[配布案内](vendor/emuera/README.ja.md)を付けています。
+`python -B tools/query.py SET` は対象名またはケースIDを完全一致で検索し、UTF-8のJSONを出力します。終了コード0は検索の完了を示し、ケースの合格を意味しません。SQLite生成、証拠照会、登録方法は[開発者向け手順](docs/ja/developers.md)を参照してください。
 
-## リリース1.1.0
+比較した実行体は[環境記録](manifests/environment.json)、有限な比較とGUI条件は[調査方法](docs/ja/method.md)に記載しています。ハーネスは選定した式と保存済み実行を扱うもので、過去の実行すべてを再現するものではありません。
 
-公開済みの[1.0.0](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey/releases/tag/v1.0.0)から、次の点が変わりました。
+## ライセンスと履歴
 
-- [版別の観測履歴](compatibility/case-history.html)で、エンジンの版ごとに観測結果、比較、証拠を確認できます。主シナリオの当初の判定は台帳に残しています。
-- SQLiteデータベースの生成、回帰資産の抽出、実行・観測・比較・訂正を登録する共通形式を追加しました。
-- [クイックスタート](docs/ja/quickstart.md)、[結果の読み方](docs/ja/reading.md)、[開発者向け手順](docs/ja/developers.md)を追加しました。
-- 歴代208件の[Emuera配布物の目録](preservation/README.ja.md)を案内しています。調査に使用したEmuera1824+v24は配布番号493です。
+本リポジトリで作成した検証資料と編集部分には[MITライセンス](LICENSE)を適用します。第三者素材と条件は[構成物の権利表示](LICENSES/README.ja.md)、同梱するEmuera 1.824 +v24のアーカイブは[配布案内](vendor/emuera/README.ja.md)を参照してください。
 
-過去のリリースについては[変更履歴](CHANGELOG.ja.md)を参照してください。
+リリース履歴は[変更履歴](CHANGELOG.ja.md)にあります。

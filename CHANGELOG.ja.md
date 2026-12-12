@@ -2,14 +2,12 @@
 
 [English](CHANGELOG.md)
 
-## 1.2.0 公開前候補
+## 1.2.0
 
-- 主シナリオ2,898件、製品正式回帰、構文114件、補助16項目・83モードを再生できます。製品正式回帰は指定した実行ファイルのSHA-256から対象IDとテスト資産を選びます。[再生手順](harness/playlists/README.ja.md)
-- 構文・補助試験のERB、設定、入力と保存済みの観測をケースIDで参照できます。JSON・JSONLの正本から日英の閲覧画面とSQLiteを生成できます。[検索と再生成](docs/ja/developers.md)
-- 3.1.0と3.2.0の最初の版間比較では、222件で対象処理後の値を確認できませんでした。review-05で元の観測を残し、到達した状態や、本家が止まる場合の診断と停止前の作用を追記しました。長押し2件には実GUIで押下中と解放後を確認した記録があります。[元の版間比較](evidence/version-comparison-3.2.0/README.ja.md)・[222件の追補](evidence/version-comparison-3.2.0/review-05-03f8e194/m3-case-review.jsonl)・[長押しの観測](evidence/review05-warm-key-real-gui/README.ja.md)
-
-- 参照GUIの9条件で、本家に保存された画像とマウス入力を照合しました。[GUIを含む初回比較](evidence/version-comparison-3.2.0/README.ja.md)
-- 本家の観測による互換性検証とPyEmueraの製品回帰を独立した再生リストに分けました。過去のビルドの結果も参照できます。[ビルド別の回帰記録](evidence/version-comparison-3.2.0/final-candidate/README.ja.md)
+- 主シナリオ2,898件すべてで、所定の有限範囲の観測を完了しました。保存した端末出力の再比較では2,544件が一致し、354件はその経路では未確認です。GUIや停止時状態など別に登録した観測があります。当初のシナリオ判定は維持しています。[結果と確認範囲](docs/ja/results.md)・[追加観測の記録](evidence/native-v24/main-review06/README.ja.md)
+- 初回の再生で観測点が不足していた 684 件を、保存原票、本家の再観測、診断による停止、実 GUI などから照合しました。うち 10 件は環境固有差です。[終了確認の比較](evidence/version-comparison-3.2.0/exit-confirmation/README.ja.md)と、マウス座標 4 件の[派生 ERB と再現条件](evidence/native-v24/main-review06/pointer-replay/README.ja.md)も収録しています。
+- 実測したPyEmuera 3.2.0の正式回帰記録は4,290 IDです。完全なpyz SHA-256で対象を選びます。Windowsは4,279 PASS・11 SKIP、Linuxは4,263 PASS・27 SKIPで、FAILとERRORは両OSとも0件でした。[実測ビルドの正式記録](evidence/version-comparison-3.2.0/review06-c28255cc-formal/summary.json)・[再生手順](harness/playlists/README.ja.md)
+- 本家保存観測との互換性比較、本家の再観測、版間比較、保存証拠の照会、PyEmuera製品回帰の用途を整理しました。[開発者向け手順](docs/ja/developers.md)
 
 ## 1.1.0
 

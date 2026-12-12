@@ -2,14 +2,12 @@
 
 [日本語](CHANGELOG.ja.md)
 
-## 1.2.0 pre-release candidate
+## 1.2.0
 
-- Replay all 2,898 main scenarios, the product release suite, 114 grammar cases, or 83 modes across 16 supplemental items. The release suite selects its IDs and test assets by zipapp SHA-256. [Replay instructions](harness/playlists/README.md)
-- Look up the original inputs and saved observations for grammar and supplemental tests by case ID. Build the Japanese/English browser and SQLite database from the canonical JSON and JSONL files. [Search and rebuild](docs/en/developers.md)
-- The initial 3.1.0 and 3.2.0 version comparison left the state after the target operation unobserved in 222 cases. Review-05 preserves those records and adds observations of the state reached or the diagnostic and side effects before a Native stop. Two real GUI cases cover both held and released keys. [Original version comparison](evidence/version-comparison-3.2.0/README.md) · [Follow-up for the 222 cases](evidence/version-comparison-3.2.0/review-05-03f8e194/m3-case-review.jsonl) · [Held-key observations](evidence/review05-warm-key-real-gui/README.md)
-
-- Nine reference GUI conditions were checked against stored Native images and mouse input. [Initial GUI comparison](evidence/version-comparison-3.2.0/README.md)
-- Added separate playlists for checks against saved Emuera observations and PyEmuera product regression tests. Earlier build results remain available. [Regression results by build](evidence/version-comparison-3.2.0/final-candidate/README.md)
+- Completed the finite observation scope for all 2,898 main scenarios. Recomparison of saved terminal output matched 2,544 cases; 354 remained unverified by that route and have separate observations, including GUI and stop-state checks. The original scenario verdicts remain unchanged. [Results and scope](docs/en/results.md) · [Additional observation record](evidence/native-v24/main-review06/README.md)
+- Follow-up checks cover 684 scenarios with gaps in the initial replay. They draw on original receipts, new Native observations, diagnostic stops and GUI runs. Ten cases have environment-dependent differences. See the [exit dialog comparison](evidence/version-comparison-3.2.0/exit-confirmation/README.md) and [derived ERB files for four pointer cases](evidence/native-v24/main-review06/pointer-replay/README.md).
+- Recorded formal regression results for the measured PyEmuera 3.2.0 zipapp: 4,290 IDs selected by full SHA-256. Windows recorded 4,279 PASS and 11 SKIP; Linux recorded 4,263 PASS and 27 SKIP; both recorded zero FAIL and ERROR. [Formal record for the measured build](evidence/version-comparison-3.2.0/review06-c28255cc-formal/summary.json) · [Replay instructions](harness/playlists/README.md)
+- Clarified the distinct purposes of compatibility replay, Native re-observation, version comparison, saved-evidence lookup, and PyEmuera product regression. [Developer guide](docs/en/developers.md)
 
 ## 1.1.0
 

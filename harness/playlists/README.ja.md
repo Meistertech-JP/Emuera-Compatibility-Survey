@@ -2,9 +2,23 @@
 
 [English](README.md) · [サーベイのトップ](../../README.ja.md)
 
-review-05候補 `59492793` では、WindowsとAlpine Linuxの正式回帰を同じpyzで実行しました。両OSで4,268 IDを照合し、失敗とエラーは0件でした。主シナリオは観測範囲で一致2,214件、差異0件、未確認684件で両OS同数です。構文114件と補助83モードはすべて観測範囲で一致しました。[本家基準の再生原票](../../evidence/native-v24/playlist-replays-review05/final-59492793.json) · [正式回帰原票とSKIP理由](../../evidence/version-comparison-3.2.0/review05-59492793-formal/summary.json)
+## 端末で未確認のケースを調べる
 
-本家互換モードの `summary.json` には、比較に使った本家期待値、比較器、選択したケースと入力条件のSHA-256が `replay_inputs` に入ります。候補を実行したか、保存済み出力を読んだかも確認できます。`comparison_host` は比較器を動かしたOSとPythonです。
+次のコマンドはゲームを起動しません。`native_playlist_replay` の `platforms` は端末出力の初回比較です。追加照合した 684 件では、同じ出力の再比較を `current_recomparison.platforms` に、実 GUI なども含む判定と確認範囲を `observation_followup` の `result` と `scope_ja` に記録しています。ケースによっては `registered_followups` も参照してください。画面からは主シナリオで同じ ID を検索し、「本家を基準にした両OSの再生結果」を開きます。
+
+```console
+python -B -X utf8 tools/replay_survey.py main --mode evidence --case UIQUERY237_mousex_expr_normal
+```
+
+## 再生の範囲
+
+配布版の pyz（`091f916d…`）と実測した pyz（`72db8900…`）は、[製品回帰用の索引と復元手順](../fixtures/regression/README.ja.md)で区別できます。両 OS の一括実行でスキップした本家表示比較 1 件は、Windows の隔離環境で個別に合格しました。
+
+PyEmuera 3.2.0の正式回帰IDは4,290件で、完全なpyz SHA-256により対象を選びます。実測ビルド `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6` はWindowsで4,279 PASS・11 SKIP、Linuxで4,263 PASS・27 SKIP、両OSともFAIL・ERROR 0件でした。[実測ビルドの正式結果とSKIP理由](../../evidence/version-comparison-3.2.0/review06-c28255cc-formal/summary.json)・[ID索引](../../cases/regression-inventories/index.json)
+
+主シナリオ2,898件の**保存した端末出力の再比較**では、2,544件が一致し、この経路では354件が未確認でした。GUIや停止時状態など別経路の観測も合わせ、2,898件すべてで必要な有限範囲の確認を完了しています。保存出力の再比較で全件一致したという意味ではありません。ケースと根拠は[追加観測の記録](../../evidence/native-v24/main-review06/README.ja.md)を参照してください。以前の再生原票も歴史資料として残しています。
+
+本家互換モードの `summary.json` には、比較に使った本家期待値、比較器、選択したケースと入力条件のSHA-256が `replay_inputs` に入ります。指定した実行体を起動したか、保存済み出力を読んだかも確認できます。`comparison_host` は比較器を動かしたOSとPythonです。
 
 [主シナリオ199件の停止診断](../../evidence/native-v24/main-stop-diagnostics-review05/README.ja.md)では、WindowsとLinuxで照合した停止位置・診断本文と、出力まで確認できた範囲を参照できます。
 
@@ -15,7 +29,7 @@ review-05候補 `59492793` では、WindowsとAlpine Linuxの正式回帰を同�
 | リスト | まとめて実行する範囲 |
 | --- | --- |
 | `main` | 主シナリオ2,898件。ERB・設定・入力が共通のケースは同じ実行を参照します。停止位置までの観測や共有fixtureを含みます。 |
-| `regression` | 指定したpyzのSHA-256に対応する正式テストIDとfixtureを使います。3.1.0正式版は3,925件です。3.2.0はビルドによって対象IDが異なるので、`list` で実行するビルドの件数を確認してください。 |
+| `regression` | pyzの完全なSHA-256に対応する正式IDとfixtureを使います。実測した3.2.0ビルドは4,290 IDです。以前のビルドには別の索引があります。`list` で実行ファイルと件数を確認してください。 |
 | `syntax` | 主シナリオと別に登録された構文114件。構文エラーで停止するケースでは診断や停止位置が観測対象です。 |
 | `supplemental` | 補助16項目の全83実行モード。静的調査や対応表など、独立した実行モードを持たない4項目も台帳から確認できます。 |
 
@@ -34,6 +48,7 @@ python -B tools/replay_survey.py supplemental --engine ../engines/3.2.0.pyz --ou
 | `--mode compatibility`（既定） | 同じ条件に結び付いた本家の保存観測 |
 | `--mode native` | Windowsの隔離デスクトップで本家exeを実行し、取得できたログを保存 |
 | `--mode versions` | 保存済みPyEmuera 3.1.0との版間比較。別版を実行する場合は `--baseline ../engines/3.1.0.pyz` のように指定 |
+| `--mode evidence` | エンジンを起動せず、保存済み観測と追補証拠を照会 |
 | `regression` | PyEmuera製品固有の正式回帰 |
 
 ```console
@@ -49,13 +64,15 @@ python -B tools/replay_survey.py main --mode native --native ../engines/Emuera18
 
 `matched_scoped` は記載した観測範囲での一致です。原票の欠測、取得できない値、GUIの折り返し等で意味論差を確定できないテキスト差には `unverified` を使います。既定の比較に `--version-engine` を指定すると、その版も同じ本家の観測点と照合します。双方の本家比較が確定した場合に改善・退行を判定します。
 
-公開済みのPyEmuera実行原票を現在の本家期待値と再比較するには、`--compatibility-capture-zip` と `--capture-platform windows` または `linux` を指定します。候補のSHA-256、条件キー、各ストリームのハッシュを照合します。結果には観測を採取した環境と再比較を行った環境を記録します。
+公開済みのPyEmuera実行原票を現在の本家期待値と再比較するには、`--compatibility-capture-zip` と `--capture-platform windows` または `linux` を指定します。対象実行体のSHA-256、条件キー、各ストリームのハッシュを照合します。結果には観測を採取した環境と再比較を行った環境を記録します。
+
+この保存例には採取時と同じ pyz（SHA-256 `15eca211905795ea83ad9b5cbb8303e1ded576e5d428d9fb68b5cb41b92fd3e3`）が必要です。配布版での新しい実行には、先頭の例を使ってください。
 
 ```console
 python -B tools/replay_survey.py main --engine ../PyEmuera.pyz --compatibility-capture-zip evidence/native-v24/playlist-replays-review05/main-replays-f742fd56.zip --capture-platform linux --output ../replay-results/linux-recomparison
 ```
 
-スプライト座標や値・評価順序のトレースでは、1回の出力が本家のログで複数行に折り返されることがあります。`logical_output_line` は、指定した開始マーカーが1回だけ現れ、本家に記録された隣接行、またはその全文字を順番どおり連結した1行と一致するかを調べます。末尾や行頭の空白も比較します。結果の `actual` からは、候補が実際に出力した行を確認できます。
+スプライト座標や値・評価順序のトレースでは、1回の出力が本家のログで複数行に折り返されることがあります。`logical_output_line` は、指定した開始マーカーが1回だけ現れ、本家に記録された隣接行、またはその全文字を順番どおり連結した1行と一致するかを調べます。末尾や行頭の空白も比較します。結果の `actual` からは、対象実行体が実際に出力した行を確認できます。
 
 符号付き64ビット整数の最小値を `-1` で除算・剰余演算するケースでは、本家が「予期しないエラー」の見出しに続けて出す算術オーバーフローの診断本文を照合します。スタックトレースは比較範囲外です。
 
@@ -85,7 +102,7 @@ TRYJUMPFORM02で観測したスクリプト終端の診断は `{"stop":{"kind":"
 
 ## 入力と保存済み結果
 
-`review-05-current` では、追加観測222件のうち147件の既定主再生が、Windows・Linuxともに本家比較で `unverified` でした。次のコマンドで対象ID、または指定ケースの観測範囲・原票のパスとSHA-256・JSONポインター・後続ケースを確認できます。エンジンの起動は不要です。
+最新の保存記録はエンジンを起動せずに照会できます。対象IDを一覧するか、ケースを指定して観測範囲・原票のパスとSHA-256・JSONポインター・追補ケースを確認します。主シナリオでは本家比較に加えて別登録の追補観測も参照できます。そのため、既定再生で未確認でも追加の根拠が存在する場合があります。
 
 ```console
 python -B -X utf8 tools/replay_survey.py main --mode evidence
@@ -94,11 +111,11 @@ python -B -X utf8 tools/case_database.py query CONVERT_EXPLORATORY_OUTPUTLOG_GAT
 python -B -X utf8 tools/replay_survey.py regression --mode evidence --case test_assignment_v24_r2.AssignmentV24.test_array_all_sources_precede_one_destination_resolution
 ```
 
-保存結果の照会と閲覧は、登録された最新世代の主・構文・補助・正式回帰を表示します。補完証拠の出典は元の台帳行を示し、SQLiteでは旧版もビルドのSHA-256で参照できます。通常の主再生では、該当する `cases.jsonl` の `saved_evidence.query_argv` に保存結果を開くコマンドが出ます。[両OSの実行結果と固定222件の判定](../../evidence/version-comparison-3.2.0/review-05-03f8e194/README.ja.md)
+保存結果の照会は各再生リストの登録済み記録を表示します。製品正式回帰は選択した実測ビルドの記録を読み込みます。主シナリオでは追補証拠の出典として元の台帳行を示します。SQLiteでは旧結果もビルドSHA-256ごとに参照できます。通常の主再生では、該当する `cases.jsonl` の `saved_evidence.query_argv` に照会コマンドがあります。[主シナリオの追加観測記録](../../evidence/native-v24/main-review06/README.ja.md)で保存出力の再比較と追加観測を確認してください。
 
-閲覧画面ではケースの「3.2.0 review-05 · WindowsとLinuxの結果」から「保存済みの補完証拠」を開きます。「製品正式回帰 · 保存結果」では正式試験IDで照会できます。`recorded_path_only` は当時の記録にある所在です。SQLiteを作成済みの場合は現在の資料で再構築してください。[旧主再生の集計](../../evidence/version-comparison-3.2.0/review-05-current/summary.json)
+閲覧画面ではケースごとの保存済み本家比較と、別登録の追補証拠を確認します。「製品正式回帰 · 保存結果」では実測した4,290 IDから照会できます。`recorded_path_only` は当時の記録にある所在です。SQLiteを作成済みの場合は現在の資料から再構築してください。以前の集計はそれぞれのビルド識別子を持つ歴史資料です。
 
-後続のレビューを登録する場合は、`evidence/version-comparison-3.2.0/review-05-<識別子>/` に `main.jsonl`・`syntax.jsonl`・`supplemental.jsonl`・`regression.jsonl` と対応する `native-expectations/` を置きます。`summary.json` に各台帳の件数とSHA-256、両OSの本家比較集計、登録済み製品のSHA-256、既存世代より大きい整数の `review_generation` を記録します。後続の最初は `2` です。原票とソースを Git のインデックスに登録した後、統合時に `python -B tools/update_survey.py --tracked --database ../survey.sqlite3` を実行します。
+今後、新しい観測を登録する場合は[開発者向け手順](../../docs/ja/developers.md#観測を登録する)にある現在の記録形式と照合手順を使ってください。歴史的な証拠資料のフォルダー名や世代番号は、当時の記録を識別するもので、現在のケース履歴形式の説明ではありません。
 
 主シナリオをIDで指定すると、`native_playlist_replay` から再生リストの条件での比較票、`registered_followups` から実GUIなど別条件の観測記録を参照できます。`before_native_stop` は、保存済みの本家診断より前の出力を全行照合します。停止位置と理由は個別に照合します。
 
@@ -120,7 +137,7 @@ python -B tools/case_database.py query GRAMMAR_ABS_BRACKET_20261116 --suite synt
 
 同じ版番号のビルドが複数ある場合、`list` は版番号に各pyzの完全なSHA-256を付けて表示します。`--engine` には調べたいビルドの実ファイルを指定してください。
 
-前回候補の記録です。当時の共通pyz SHA-256は `2747acdd6dc15bd4081c2a66c6bef67c40e62cd5be187631e14047d8ddbf00e2` です。4リストを実行した初回ソースZIPは `3fe1b9b9ceb0ff0ff2b7a144d5551583afd4706e8e41bef7b9a4210907e5b9b9`、参照GUIツリーは `6a7711ebb6081386faf9e6cf6f4d0cb88e86eeb032e69264da7a89346ab70e30` です。利用文書を更新した中間ソースZIPは `2cedefa1a9aacdcea7f3e2357e48b8d894fdc0e62f935b65e7713c7ff8d2dc12` です。ホバー是正後の配布ソースZIPは `54989d33c4d6e2abce7dfc6e10723113d0b4436a9fcfddb4cf9d08c32a41a734`、参照GUIツリーは `fcc2fa4bbcf233ec370ee937e25e4eb381f9d015b875e65dbddefb52c2204132` です。通常の `regression --engine` はこの配布ソースの4,057ファイルを復元します。旧クリック入力候補4,071件と固定候補4,098件は別のpyzです。 [PyEmuera 3.2.0 公開前最終候補の再生結果](../../evidence/version-comparison-3.2.0/final-candidate/README.ja.md)
+以下は以前のPyEmuera 3.2.0ビルドの記録です。3つのソースアーカイブに共通するpyz SHA-256は `2747acdd6dc15bd4081c2a66c6bef67c40e62cd5be187631e14047d8ddbf00e2` です。4リストを最初に実行したソースZIPは `3fe1b9b9ceb0ff0ff2b7a144d5551583afd4706e8e41bef7b9a4210907e5b9b9`、参照GUIツリーは `6a7711ebb6081386faf9e6cf6f4d0cb88e86eeb032e69264da7a89346ab70e30` でした。案内文書更新後のソースZIPは `2cedefa1a9aacdcea7f3e2357e48b8d894fdc0e62f935b65e7713c7ff8d2dc12` です。ホバー修正後の配布ソースZIPは `54989d33c4d6e2abce7dfc6e10723113d0b4436a9fcfddb4cf9d08c32a41a734`、参照GUIツリーは `fcc2fa4bbcf233ec370ee937e25e4eb381f9d015b875e65dbddefb52c2204132` です。通常の `regression --engine` は同配布物の4,057ファイルを復元します。過去の4,071 IDと4,098 IDのビルドは、それぞれ別のpyzを使います。[以前の3.2.0配布物の再生結果](../../evidence/version-comparison-3.2.0/final-candidate/README.ja.md)
 
 JSONLを使ってERBから観測できる値を取得する場合は、取得方法を記録します。互換性の判定には同じ条件で観測した本家の値を使用します。JSONLの通信仕様や翻訳設定ファイルの読み込みは製品正式回帰で確認します。本家と同じ操作で測った描画性能は、互換性の判定と区別して記録できます。
 
@@ -131,3 +148,30 @@ JSONLを使ってERBから観測できる値を取得する場合は、取得方
 主シナリオの既定比較では、[recovered.jsonl](../fixtures/main/recovered.jsonl) に登録した入力も使います。補ったファイルのSHA-256を照合し、元の入力とは別の条件IDで再生します。保存済みの版間比較は当時の入力を参照します。
 
 外部のスカラー演算試験19件をWindowsで再生しました。17件は `6c2a940d` で各1条件の観測値が本家と一致し、このうち14件は第2条件が未確認です。GETNUMの2件は `42d69048` でCSVを元のファイル名に戻して再生し、`INPUT` に達するまでの4行が一致しました。この先の入力は記録されていません。[ケース別の結果と実行物のSHA-256](../../evidence/review05-external-scalar-subset/index.json)
+
+## 配布版でマウス座標 4 件を再生する
+
+[観測時の手順と派生 ERB](../../evidence/native-v24/main-review06/pointer-replay/README.ja.md)は実測版の SHA-256 に固定されています。配布版では、Survey の新しい展開先の隣に runtime ZIP を `PyEmuera-3.2.0-runtime` として展開します。以下を `../prepare_pointer.py` に保存し、Survey の展開先から実行します。配布版と元の指紋を照合し、作業用コピーの実行物指定だけを更新します。元の入力・本家の期待値は保持します。作業用コピーのある展開先はファイル集合の監査には使わないでください。
+
+```python
+from pathlib import Path
+import hashlib, json, shutil
+
+source = Path('evidence/native-v24/main-review06/pointer-replay')
+dest = Path('harness/fixtures/main/pointer-local')
+pyz = Path('../PyEmuera-3.2.0-runtime/PyEmuera.pyz')
+pin = hashlib.sha256(pyz.read_bytes()).hexdigest()
+if pin != '091f916d89ed7ba1d401739bf7c0fee962a1a17103fcac8c8f9c2f42a24018f0':
+    raise ValueError('Unexpected release zipapp')
+data = json.loads((source / 'index.json').read_bytes())
+if data['product_sha256'] != '72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6':
+    raise ValueError('Unexpected historical index')
+shutil.copytree(source, dest)
+data['product_sha256'] = pin
+(dest / 'index.json').write_text(json.dumps(data, indent=2), encoding='utf-8')
+```
+
+```console
+python -B ../prepare_pointer.py
+python -B -X utf8 harness/fixtures/main/pointer-local/replay.py --runtime ../PyEmuera-3.2.0-runtime --out ../pointer-results
+```

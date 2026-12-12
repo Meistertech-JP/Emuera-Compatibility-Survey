@@ -61,3 +61,9 @@ python -B tools/query.py --case-evidence PRINTW01
 ```
 
 The first command returns the typed target, the historical verdict, and the evidence collections that mention the case. The second checks the public evidence paths and prints the input and output references with their SHA-256 values. Both print UTF-8 JSON. In Windows PowerShell 5.1, set `[Console]::OutputEncoding` to UTF-8 before sending the output through a pipeline. The [developer guide](developers.md) records the checked output and the options that change the exit code.
+
+## Read current results correctly
+
+The main-scenario page preserves the original verdict. For PyEmuera 3.2.0, recomparison of saved terminal output matched 2,544 of 2,898 cases; 354 were unverified by that route. Separate observations completed the required finite scope for all 2,898. Open the [results guide](results.md) for the distinction and the separate formal regression totals.
+
+The Scenarios tab contains 3,253 entries. It combines 2,898 main scenarios with 355 later registrations outside the original verdicts. For example, search for the main scenario `UIQUERY237_mousex_expr_normal`. Open “Native-based replay on both operating systems”, then “Follow-up comparison and scope” to read how pointer coordinates were checked. [Look up the record from a terminal](../../harness/playlists/README.md)

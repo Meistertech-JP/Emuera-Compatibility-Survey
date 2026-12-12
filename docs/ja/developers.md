@@ -2,13 +2,13 @@
 
 [English](../en/developers.md) · [概要](../../README.ja.md) · [ケース記録](../../cases/README.ja.md)
 
-コマンドは、配布ZIPを展開したフォルダーか、チェックアウトしたリポジトリのルートで実行します。Python 3.10以降と標準ライブラリで動作します。生成するデータベースと回帰資産の保存先は、調査ディレクトリの外に指定してください。
+コマンドは、配布ZIPを展開したフォルダーか、チェックアウトしたリポジトリのルートで実行します。Survey の検索と再生には Python 3.10 以上と標準ライブラリを使います。PyEmuera の正式回帰には Python 3.11 以上が必要です。生成するデータベースと回帰資産の保存先は、調査ディレクトリの外に指定してください。
 
 ケース照会、SQLiteデータベースの生成、回帰資産の抽出は、Windows 10（Python 3.12.10）とAlpine Linux 3.24（Python 3.14.10）で確認しました。
 
 構文・補助試験の正本もJSONLで管理します。入力、製品版ごとの結果、元証拠への参照を登録してからHTMLとSQLiteを生成します。全件を実行するコマンドは[再生リスト](../../harness/playlists/README.ja.md)にあります。
 
-review-05では同じ製品ハッシュの実行結果をケースIDとOSで照会できます。主シナリオの追加観測は当初の判定と並べて記録します。結果の読み方、実行環境、対応していない条件は[両OSの観測記録](../../evidence/version-comparison-3.2.0/review-05-03f8e194/README.ja.md)を参照してください。
+PyEmuera 3.2.0の正式回帰記録は、完全なpyz SHA-256をキーにした4,290 IDを対象とします。実測ビルド `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6` の結果はWindowsで4,279 PASS・11 SKIP、Linuxで4,263 PASS・27 SKIPで、両OSともFAIL・ERRORはありません。[実測ビルドの正式記録](../../evidence/version-comparison-3.2.0/review06-c28255cc-formal/summary.json)にSKIP理由があります。保存した端末出力の再比較と別経路の有限観測は[結果説明](results.md)と[追加観測の記録](../../evidence/native-v24/main-review06/README.ja.md)を参照してください。
 
 ## 対象とケースを調べる
 
@@ -109,7 +109,7 @@ python -B tools/verify_public_c2.py
 | `build_case_history.py --check` | 0 | `case-history.html: matches (33,510,393 bytes)` |
 | `build_survey_browser.py --check` | 0 | `survey-browser.html: 63,736,715 bytes` |
 
-`verify_public_c2.py` は、公開されている歴史的カタログ、1,158件のケース比較、残しているv24境界3件を検査します。報告では、保存観測と適用範囲の決定を分けています。このツリーでは、歴史的ケース2,898件、比較記録1,158件、比較に使った個別ファイル9,031件、`"owner_approved_finite_c2_remaining_actions": 0` でした。承認に関する行は、元の承認とC2受入監査の全体が別に保全されていると述べています。このコマンドはエンジンを起動しません。今回の `replay_check_scope` は、ケースIDと公開済みの期待値の確認で、エンジン実行は0件でした。
+このコマンドは初回調査の 2,898 ケース、比較票 1,158 件と本家 v24 の到達限界 3 件を照合します。エンジンの実行はありません。公開されているケース ID、観測記録、適用範囲と期待値を検査します。内部の承認記録は含まれません。
 
 `python -B tools/update_survey.py --check` は、生成HTMLと公開ファイル一覧をまとめて検査します。配布物を再生成するときに実行します。リリース対象外のファイルがあるGitチェックアウトでは、`--tracked` を付けるとGitの索引を一覧に使います。`--database` の保存先を調査ツリーの中にしてはいけません。
 

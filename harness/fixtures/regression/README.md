@@ -1,27 +1,31 @@
-# Formal PyEmuera regression tests
+# Formal PyEmuera regression
 
-[日本語](README.ja.md) · [All playlists](../../playlists/README.md)
+[日本語](README.ja.md) · [Replay playlists](../../playlists/README.md)
 
-From the Survey root, use Python 3.11 or later, a registered PyEmuera zipapp and a new output directory.
+The formal regression suite tests PyEmuera-specific product behavior. Its inventory is selected by the full SHA-256 of the PyEmuera zipapp; matching only the version string is not sufficient because several builds can share a version number. The measured 3.2.0 zipapp is `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6` and has 4,290 IDs. See the [inventory index](../../../cases/regression-inventories/index.json).
+
+The distributed zipapp has SHA-256 `091f916d89ed7ba1d401739bf7c0fee962a1a17103fcac8c8f9c2f42a24018f0` and its source ZIP has SHA-256 `f2a688f6759d31860503341410b20798c2e2a62df2cfa52d3e7a6f31ec13a276`. Documentation changes account for the new digests. The 4,290 test IDs, executable code, specifications and test inputs match the measured build. Append `--restore-only` to the command below to restore the files without running tests.
+
+From the Survey root, use Python 3.11 or later, the registered zipapp, and a new output directory:
 
 ```console
 python -B tools/replay_survey.py regression --engine ../engines/PyEmuera.pyz --output ../formal-run
 ```
 
-The [inventory](../../../cases/regression-inventories/index.json) is keyed by the full SHA-256 of the zipapp. Each entry gives the ID count and the path and digest of its ID list. That list records the original product source ZIP digest, runner digest and test-scope digests. Several builds can have the same PyEmuera version. Match the full zipapp digest before comparing two reports.
+To inspect the saved formal result without running the engine, use `python -B tools/replay_survey.py regression --mode evidence`. Add `--case TEST_ID` to select one ID. The [formal record for the measured build](../../../evidence/version-comparison-3.2.0/review06-c28255cc-formal/summary.json) reports Windows 4,279 PASS / 11 SKIP and Linux 4,263 PASS / 27 SKIP, with zero FAIL and ERROR on both. SKIP means the test was not run under the host's available facilities; it is not a pass. Individual skip reasons are in the record.
 
-The 3.1.0 release has 3,925 IDs. The earlier 3.2.0 click-input candidate (`2e06e83a…`) has 4,071 and the previous candidate (`2747acdd…`) and the current distribution (`5206bbd7…`) each have 4,098. Each build excludes the 22 characterization-only IDs from its release suite.
+The runner restores the registered source and fixture files into the output directory, verifies their bytes, then invokes the matching product test runner with the release suite. `cases.jsonl` contains one outcome per test ID; `summary.json` identifies the build, counts, and skip reasons; `official.json` and `official.log` preserve the product runner's output. Some tests need Tk or a local HTTP fixture. A fresh comparison can use `--baseline` with another registered zipapp. Never reuse an existing output directory.
 
-The runner restores the registered source files under the output directory and checks their bytes. It then invokes the matching product runner with `--suite release`. See `cases.jsonl` for observed outcomes by test ID, `summary.json` for the build and counts, and `official.json` for the original runner report. Some tests use Tk or a local HTTP fixture. The runner records the reason for each skip. Use `--baseline` to run a second registered zipapp when a fresh comparison is needed.
+Older releases and development builds remain in the inventory with their own IDs and fixtures. Compare reports only after matching the full zipapp SHA-256 and, where applicable, the registered source ZIP digest. The [replay guide](../../playlists/README.md) explains the other playlists and modes.
 
-The 3.1.0 release and earlier 3.2.0 click-input candidate share the original [layout](layout.json) and [objects](objects.zip). An additional candidate can reuse the same Survey objects and use its own zipapp and supplemental fixture ZIP for the other source files. The scripts and bundled source assets retain their [product notices](notices/3.1.0/THIRD_PARTY_NOTICES.md) and [license](notices/3.1.0/LICENSE).
+The original product notices and licenses are preserved with the fixtures.
 
-For a new fixed 3.2.0 product build, run the following maintenance command with the exact source ZIP and both SHA-256 values. The IDs come from the release scope and additions contained in that ZIP.
+## Restoring and registering builds
+
+The runner combines the [layout](layout.json), [shared objects](objects.zip), [regression inputs](../../../cases/regression-baseline.zip), supplied zipapp and build-specific delta. [Earlier notices](notices/3.1.0/) remain available. See LICENSE and THIRD_PARTY_NOTICES.md in the restored source for that build.
+
+Register a build using both digests. If only the source changes for an existing zipapp, pass the previous source SHA-256 to `--supersedes`. Earlier entries remain in `previous_sources` and can be selected at replay time with `--source-sha256`.
 
 ```console
 python -B harness/fixtures/regression/add_candidate.py ../engines/PyEmuera-3.2.0-source.zip --source-sha256 SOURCE_SHA256 --pyz-sha256 PYZ_SHA256
 ```
-
-To register a GUI correction with the same zipapp, pass the current source ZIP SHA-256 to `--supersedes`. A normal `regression --engine` restores the corrected source. The index retains the original inventory and fixtures in `previous_sources`, keyed by the source SHA used for the full run. Add `--restore-only` to inspect the assembled files before running tests.
-
-With the previous zipapp `2747acdd…`, to select the source used for its initial full run, add `--source-sha256 3fe1b9b9ceb0ff0ff2b7a144d5551583afd4706e8e41bef7b9a4210907e5b9b9`.
