@@ -37,6 +37,23 @@ pypy3 -B -X utf8 tools/replay_350.py --engine ../PyEmuera.pyz --output ../linux-
 
 変更された GUI・入力・VM に関わる経路は候補で確認する。まず同じ条件の今回の出力を照合し、不足分だけ元の補完条件で再実行する。継承時は対象コード・資産の同一性、設定、処理系、観測範囲と参照先を記す。実 Tk は隔離環境で実施する。[座標用実行器](../../evidence/native-v24/main-review06/pointer-replay/README.ja.md) は旧 pyz 固定で、Windows では本家も起動するため自動実行しない。環境差10件は記録した字体・幅等を再確認し、色・座標・合成や操作の差へ適用しない。補完しても本家観測が足りない場合だけ再観測を検討する。
 
+## 保存済みの観測範囲を追試する
+
+上記の実行先を `../run` とした例です。主試験と同じ Python、OS、pyz を使い、出力先はすべて別にします。
+
+```sh
+python -B -X utf8 tools/observe_350_readback.py --engine ../PyEmuera.pyz --main ../run/main --output ../readback
+python -B -X utf8 tools/observe_350_input.py --engine ../PyEmuera.pyz --followups ../run/followups.jsonl --main ../run/main --output ../input
+python -B -X utf8 tools/observe_350_state.py --engine ../PyEmuera.pyz --followups ../run/followups.jsonl --output ../state
+python -B -X utf8 tools/observe_350_tk.py --engine ../PyEmuera.pyz --followups ../run/followups.jsonl --output ../tk
+```
+
+最初のコマンドは主試験の記録から102件を再照合します。続く3つは入力・待機80件、保存・停止時の状態など51件、Tk 114件を扱います。これらは既存ケースの観測点を補うための試験です。判定の単位はケースIDと入力条件です。
+
+Tk の試験は専用環境で実施してください。Linux では隔離した Xvfb の画面を `DISPLAY` に設定します。長押しには Xvfb の `-displayfd` と `libXtst.so.6` も必要です。Windows では通常の再生器からキーボードに入力を送りません。長押し4件は実際に専用画面で押下・解放を確認した場合に限って、別の観測として扱います。
+
+`TWAITZERO01` は自然終了を期待しません。保存観測器の1.5秒には処理系の起動時間が含まれます。待機直前の出力に届かなければ未確認のまま残し、別の試行で同じ入力と照合条件を使ってください。Linux の PyPy では観測器の作業コピーで、入力を渡す `communicate` の上限だけを8秒に延長し、両入力で本家の待機直前の出力とホストによる打ち切りを確認しました。
+
 ## 親の製品正式回帰との接続
 
 保存 ID は `python -B -X utf8 tools/replay_survey.py regression --mode evidence` で照会できる。親が両 OS の CPython で得た release 結果の `pyz_sha256` を同じ OS のルート集計の `engine_sha256` と突き合わせる。`results` のキーを保存 4,290 ID と照合し、追加 ID、欠落、FAIL、ERROR、SKIP 理由を別集計する。[旧版の登録済み索引](../../harness/fixtures/regression/README.ja.md) を新候補に流用しない。製品固有の回帰・翻訳・GUI 設定は本家正本に追加しない。

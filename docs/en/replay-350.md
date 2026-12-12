@@ -37,6 +37,23 @@ pypy3 -B -X utf8 tools/replay_350.py --engine ../PyEmuera.pyz --output ../linux-
 
 Check affected GUI, input and VM behavior on the candidate. Use fresh same-condition captures first and rerun missing observations under their recorded conditions. Document unchanged code and assets, configuration, interpreter, scope and source for any carry-forward. Use an isolated environment for real Tk. The [pointer runner](../../evidence/native-v24/main-review06/pointer-replay/README.md) pins the previous engine and launches Native on Windows, so it remains outside automatic replay. Recheck the ten documented font and width differences. Their scope excludes color, position, compositing and interaction differences. Consider new Native observations only when the preserved ones are insufficient.
 
+## Recheck the recorded observations
+
+This example uses `../run` as the playlist output. Use the same interpreter, OS and pyz as the main run and separate destinations for each command.
+
+```sh
+python -B -X utf8 tools/observe_350_readback.py --engine ../PyEmuera.pyz --main ../run/main --output ../readback
+python -B -X utf8 tools/observe_350_input.py --engine ../PyEmuera.pyz --followups ../run/followups.jsonl --main ../run/main --output ../input
+python -B -X utf8 tools/observe_350_state.py --engine ../PyEmuera.pyz --followups ../run/followups.jsonl --output ../state
+python -B -X utf8 tools/observe_350_tk.py --engine ../PyEmuera.pyz --followups ../run/followups.jsonl --output ../tk
+```
+
+The first command rechecks 102 cases using saved main captures. The next three cover input and waits (80), persistence and state including stops (51), and Tk (114). These observations supplement existing cases. Match by case ID and input condition.
+
+Use a dedicated environment for Tk. On Linux, set `DISPLAY` to an isolated Xvfb display. Held keys also require Xvfb with `-displayfd` and `libXtst.so.6`. The Windows replay tool does not inject keystrokes. Record the four held-key cases separately only after checking actual key presses and releases on a dedicated desktop.
+
+Do not expect `TWAITZERO01` to exit on its own. The saved probe's 1.5-second window includes interpreter startup. Keep an incomplete attempt unverified if it missed the marker before the wait. Use the same input and comparison in a separate trial. On Linux PyPy we changed only the timeout of the `communicate` call that supplies input to eight seconds in a working copy of the observer. Both inputs yielded the native output up to the wait and required host termination.
+
 ## Connecting the product release suite
 
 Use `python -B -X utf8 tools/replay_survey.py regression --mode evidence` to list the saved IDs. The integration owner runs the CPython release suite separately on both platforms. Match its `pyz_sha256` with the corresponding root `engine_sha256`. Compare the keys of `results` with all 4,290 saved IDs and report additions, omissions, failures, errors and skip reasons separately. Keep [earlier build inventories](../../harness/fixtures/regression/README.md) tied to their own builds. Keep product tests, translation and application settings outside the Native contracts.
