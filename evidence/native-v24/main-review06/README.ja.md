@@ -18,6 +18,8 @@ python -B -X utf8 tools/replay_survey.py main --mode evidence --case UIQUERY237_
 
 [収録した実測の原票](alternate-captures.zip)・[再比較の実行記録](recomparison.zip)・[独立して生成できる命令リファレンス](../../../docs/survey-browser.html)
 
+マウス座標4件は、本家の座標採取に使った派生ERB 2点と、両エンジンで座標と RESULT を再照合する手順を収録しています。[マウス座標の再現手順](pointer-replay/README.ja.md)
+
 破損したテキスト形式の `global.sav` では、本家と同じ原バイトを両OSに投入し、エラーまでに反映された変数と後続処理を照合しました。JSON形式での破損条件は別の記録として保全しています。[テキストセーブの比較原票](native-text-global-followup.zip)
 
 `SWAP` の型・添字の評価順序と、修正したコマンドの停止診断は、修正後の実行物を使った両OSの原票で確認できます。`IFCHAIN269` は欠落したヘッダーを復元し、保存済みの本家ログを再現しました。旧条件の結果と追加計測のエンジンSHA-256は、ケースの詳細にそれぞれ表示します。[コマンドの追加照合](corrected-command-observations.zip)

@@ -18,6 +18,8 @@ python -B -X utf8 tools/replay_survey.py main --mode evidence --case UIQUERY237_
 
 [Alternate-route evidence](alternate-captures.zip) · [Recomparison receipts](recomparison.zip) · [Offline command reference](../../../docs/survey-browser.html)
 
+Two recovered Native ERBs and replay instructions cover the four pointer coordinate cases. [Pointer replay](pointer-replay/README.md)
+
 The corrupt text `global.sav` runs used the same bytes as Native on both platforms. The transcripts show which variables changed before the error and what happened afterward. The earlier JSON corruption runs are preserved as separate format conditions. [Text save comparison receipts](native-text-global-followup.zip)
 
 The corrected engine's captures on both platforms cover `SWAP` operand types and index evaluation, as well as the corrected stop diagnostics. Restoring the missing `IFCHAIN269` header reproduced the saved Native log. The case view shows the earlier condition results and the engine SHA-256 used for supplemental executions. [Command follow-up comparisons](corrected-command-observations.zip)
