@@ -2,6 +2,8 @@
 
 [English](../en/replay-350.md) ・ [引継ぎ検査](compatibility-baseline.md) ・ [既存の再生リスト](../../harness/playlists/README.ja.md)
 
+[TWAITZERO01 の実測と本家の対照記録](../../evidence/twaitzero01-350/README.ja.md)。時間0・フラグ1では通常のEnterで復帰しない。3.2.0正式版と3.5.0候補は4環境で一致した。
+
 [実行スクリプト](../../tools/replay_350.py) は現在の OS と Python で動く。同一の `PyEmuera.pyz` を各 OS に用意し、Survey ルートから実行する。下記は pyz が Survey ディレクトリの隣にある場合の例。出力先は毎回新規の作業ディレクトリとする。各 OS の CPython と PyPy では別の出力先を使う。Linux は隔離ゲストのローカルファイルシステムで実行し、完了後に結果を回収する。
 
 ```sh

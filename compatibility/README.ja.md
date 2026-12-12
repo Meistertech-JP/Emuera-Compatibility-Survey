@@ -2,6 +2,8 @@
 
 [English](README.md) · [ケース履歴を開く](case-history.html)
 
+[TWAITZERO01 の実測と本家の対照記録](../evidence/twaitzero01-350/README.ja.md)。時間0・フラグ1では通常のEnterで復帰しない。3.2.0正式版と3.5.0候補は4環境で一致した。
+
 [本家との比較結果と観測範囲](../docs/ja/results.md) · [開発時の版間比較（PyEmuera 3.1.0と3.2.0）](../evidence/version-comparison-3.2.0/README.ja.md)
 
 ケースID・判定・命令名で検索できます。ケース内では本家Emuera、公開版PyEmuera、開発候補の記録を識別し、実行条件、観測値、停止位置、比較範囲、根拠ファイルへ進めます。長い本文は原資料へのリンクで読めます。

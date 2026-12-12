@@ -2,6 +2,8 @@
 
 [日本語](../ja/replay-350.md) · [Inheritance check](compatibility-baseline.md) · [Existing playlists](../../harness/playlists/README.md)
 
+[TWAITZERO01 measurements and native controls](../../evidence/twaitzero01-350/README.md). Ordinary Enter does not release a zero-duration wait with flag 1. The 3.2.0 release and 3.5.0 candidate matched in four environments.
+
 Run the [driver](../../tools/replay_350.py) from the Survey root on each target OS with the same frozen zipapp. The examples place the engine next to the Survey directory. Use a new output directory for each interpreter. On Linux, use the isolated guest's local filesystem and collect the results afterwards.
 
 ```sh

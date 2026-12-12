@@ -2,6 +2,8 @@
 
 [日本語](README.ja.md) · [Open case history](case-history.html)
 
+[TWAITZERO01 measurements and native controls](../evidence/twaitzero01-350/README.md). Ordinary Enter does not release a zero-duration wait with flag 1. The 3.2.0 release and 3.5.0 candidate matched in four environments.
+
 [Results against Native Emuera and their scope](../docs/en/results.md) · [Archived comparison between PyEmuera 3.1.0 and a 3.2.0 development build](../evidence/version-comparison-3.2.0/README.md)
 
 Search by case ID, verdict or target name. A case shows its saved conditions, scoped observations, stop positions and links to evidence for Native Emuera, the public PyEmuera release and identified development candidates. Evidence links lead to the full text of longer excerpts.
