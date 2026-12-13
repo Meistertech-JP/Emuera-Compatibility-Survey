@@ -4,7 +4,7 @@
 
 Survey 1.2.0（`a2323fe389974e2b40233cc47d874c3ae518ceab`）の記録は履歴資料として維持し、登録済みPyEmuera 3.5.0の記録と区別します。
 
-製品固有の正式回帰は別集計です。4,423件のうち、Windows は4,413件が合格、10件が対象外、Linux は4,393件が合格、30件が対象外で、失敗・エラーは両環境とも0件でした。 [版別登録記録](../../compatibility/release-history.html)・[正式回帰の証拠ZIP](../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
+製品固有の正式回帰は CPython で実施し、別に集計しました。4,423件のうち、Windows は4,413件が合格、10件が対象外、Linux は4,393件が合格、30件が対象外で、失敗・エラーは両環境とも0件でした。 [版別登録記録](../../compatibility/release-history.html)・[正式回帰の証拠ZIP](../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
 
 ```sh
 python -B tools/check_350_inheritance.py

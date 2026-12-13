@@ -8,13 +8,21 @@ Case lookup, SQLite database generation, and regression export were tested on Wi
 
 Grammar and supplementary records are maintained in JSONL. Register inputs, observations by product version and references to evidence there before generating the HTML and SQLite database. See the [replay playlists](../../harness/playlists/README.md) for full-suite commands.
 
-Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. The distribution build was checked again on 114 display and input scenarios. Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
+Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. We rechecked 114 display and input scenarios with a pre-release build (pyz `353945e4…`). Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
 
-The separate PyEmuera regression suite has 4,423 tests. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors.
+The separate PyEmuera regression suite covers 4,423 test IDs. We ran it on CPython with platform-specific skips. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors.
 
 [registered release history](../../compatibility/release-history.html) and [formal regression receipts](../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
 
 The formal PyEmuera 3.2.0 record covers 4,290 IDs keyed by the full zipapp SHA-256. The measured build `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6` recorded 4,279 PASS / 11 SKIP on Windows and 4,263 PASS / 27 SKIP on Linux, with no FAIL or ERROR on either host. The [formal record for the measured build](../../evidence/version-comparison-3.2.0/review06-c28255cc-formal/summary.json) includes skip reasons. Recomparison of saved terminal output and the separate finite observations are summarized in the [results guide](results.md) and [additional observation records](../../evidence/native-v24/main-review06/README.md).
+
+In Survey 1.3.0, query the `release_publications` view for the public and tested builds. Join to the original observations on `evidence_source_sha256`.
+
+```sql
+SELECT survey_version, version, product_commit, pyz_sha256, source_sha256,
+       measured_pyz_sha256, display_input_pyz_sha256, evidence_source_sha256
+FROM release_publications WHERE version = '3.5.0';
+```
 
 ## Look up a target or case
 

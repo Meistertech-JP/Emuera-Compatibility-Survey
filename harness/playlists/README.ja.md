@@ -2,6 +2,8 @@
 
 [English](README.md) · [サーベイのトップ](../../README.ja.md)
 
+Survey 1.3.0 に登録した PyEmuera 3.5.0 の [正式回帰の復元手順](../fixtures/regression/README.ja.md) と [本家との比較記録](../../docs/ja/results.md) を参照してください。
+
 ## 端末で未確認のケースを調べる
 
 次のコマンドはゲームを起動しません。`native_playlist_replay` の `platforms` は端末出力の初回比較です。追加照合した 684 件では、同じ出力の再比較を `current_recomparison.platforms` に、実 GUI なども含む判定と確認範囲を `observation_followup` の `result` と `scope_ja` に記録しています。ケースによっては `registered_followups` も参照してください。画面からは主シナリオで同じ ID を検索し、「本家を基準にした両OSの再生結果」を開きます。

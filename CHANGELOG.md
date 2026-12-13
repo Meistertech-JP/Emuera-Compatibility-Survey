@@ -2,15 +2,15 @@
 
 [日本語](CHANGELOG.ja.md)
 
-## PyEmuera 3.5.0 registered comparison and regression
+## 1.3.0
 
-New PyEmuera 3.5.0 records link the Native comparisons, per-OS regression outcomes and both builds in the offline history and SQLite. Each pyz and its matching delta ZIP can reconstruct the corresponding source and tests.
+The offline history and SQLite database now include PyEmuera 3.5.0 comparisons with Emuera and per-test regression results for each OS. The history distinguishes the formal regression build, the build used to check display and input, and the public release. The public release updates the bundled documentation. It inherits the regression and display/input results because the code, specification data and test assets are identical.
 
-Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. The distribution build was checked again on 114 display and input scenarios. Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
+Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. We rechecked 114 display and input scenarios with a pre-release build (pyz `353945e4…`). Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
 
-The separate PyEmuera regression suite has 4,423 tests. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors.
+The separate PyEmuera regression suite covers 4,423 test IDs. We ran it on CPython with platform-specific skips. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors.
 
-The new suite keeps all 4,290 regression IDs from 3.2.0 and adds 133. Registered asset restoration matched all 4,210 measurement-side files and 4,210 distribution-side files.
+The new suite keeps all 4,290 regression IDs from 3.2.0 and adds 133. For each of the three builds, all 4,210 restored files matched the corresponding source ZIP.
 
 [registered release history](compatibility/release-history.html) and [formal regression receipts](evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
 

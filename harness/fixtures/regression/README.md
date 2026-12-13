@@ -2,18 +2,28 @@
 
 ## Registered PyEmuera 3.5.0 regression
 
-The separate PyEmuera regression suite has 4,423 tests. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors. The new suite keeps all 4,290 regression IDs from 3.2.0 and adds 133. Registered asset restoration matched all 4,210 measurement-side files and 4,210 distribution-side files. [registered release history](../../../compatibility/release-history.html) and [formal regression receipts](../../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
+The separate PyEmuera regression suite covers 4,423 test IDs. We ran it on CPython with platform-specific skips. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors. The new suite keeps all 4,290 regression IDs from 3.2.0 and adds 133. For each of the three builds, all 4,210 restored files matched the corresponding source ZIP. [registered release history](../../../compatibility/release-history.html) and [formal regression receipts](../../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
 
 [日本語](README.ja.md) · [Replay playlists](../../playlists/README.md)
 
 ### Restore and verify 3.5.0
 
-Place the distributed `PyEmuera.pyz` (SHA-256 `353945e49de8f8739bc2f00b8bfa9438250f4e2d55498f78353520b104b566d2`) and source ZIP beside the Survey directory. Run these commands from the Survey root using a fresh output directory. Omit `--source-zip` and its argument to restore without comparing the source archive.
+Place the distributed `PyEmuera.pyz` (SHA-256 `2dbae3bc07c568dc31d287807c3500aaffe39515c5df5e92e5aea44a518af11c`) and the release asset `PyEmuera-3.5.0-source.zip` beside the Survey directory. Run these commands from the Survey root using a fresh output directory. Omit `--source-zip` and its argument to restore without comparing the source archive.
 
 ```console
 python -B tools/release_history.py verify --require-release --check-html
-python -B tools/replay_survey.py regression --engine ../PyEmuera.pyz --source-sha256 2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572 --source-zip ../PyEmuera-3.5.0-source.zip --restore-only --output ../restore-350
+python -B tools/replay_survey.py regression --engine ../PyEmuera.pyz --source-sha256 53ea4cafeaaddbb6aade4d2fe7af6af8c2bd284b2217e054bb78b2b15b70090a --source-zip ../PyEmuera-3.5.0-source.zip --restore-only --output ../restore-350
 ```
+
+| Build | pyz SHA-256 |
+| --- | --- |
+| Formal regression | `e0a5f2a3e62880334901c2ff3f51b90ad8a015161993a309bf3dda7513868bf6` |
+| 114 display and input checks | `353945e49de8f8739bc2f00b8bfa9438250f4e2d55498f78353520b104b566d2` |
+| Public release after documentation updates | `2dbae3bc07c568dc31d287807c3500aaffe39515c5df5e92e5aea44a518af11c` |
+
+The public release updates the bundled documentation. It inherits the regression and display/input results because the code, specification data and test assets are identical.
+
+To restore either earlier build, supply that pyz, omit both `--source-sha256` and `--source-zip` with their values, and choose a new output directory.
 
 ## 3.2.0 records and earlier procedure
 

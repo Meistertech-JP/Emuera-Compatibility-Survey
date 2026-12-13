@@ -2,18 +2,28 @@
 
 ## PyEmuera 3.5.0 の登録済み正式回帰
 
-製品固有の正式回帰は別集計です。4,423件のうち、Windows は4,413件が合格、10件が対象外、Linux は4,393件が合格、30件が対象外で、失敗・エラーは両環境とも0件でした。 3.2.0 の正式回帰 ID 全4,290件を維持し、133件を追加しました。 登録済み資産の復元照合は、測定側 4,210件、配布側 4,210件で全件一致しました。 [版別登録記録](../../../compatibility/release-history.html)・[正式回帰の証拠ZIP](../../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
+製品固有の正式回帰は CPython で実施し、別に集計しました。4,423件のうち、Windows は4,413件が合格、10件が対象外、Linux は4,393件が合格、30件が対象外で、失敗・エラーは両環境とも0件でした。 3.2.0 の正式回帰 ID 全4,290件を維持し、133件を追加しました。3つのビルドそれぞれでソースと試験資産を復元し、対応する source ZIP の全4,210ファイルと一致することを確認しました。 [版別登録記録](../../../compatibility/release-history.html)・[正式回帰の証拠ZIP](../../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
 
 [English](README.md) · [再生リスト](../../playlists/README.ja.md)
 
-### 3.5.0 配布版の復元と照合
+### 3.5.0 公開版の復元と照合
 
-配布用の `PyEmuera.pyz`（SHA-256 `353945e49de8f8739bc2f00b8bfa9438250f4e2d55498f78353520b104b566d2`）と source ZIP を Survey フォルダーの隣に置き、Survey のルートで実行します。復元だけを行う場合は `--source-zip` とその引数を省略できます。出力先は新しいフォルダーを指定します。
+配布用の `PyEmuera.pyz`（SHA-256 `2dbae3bc07c568dc31d287807c3500aaffe39515c5df5e92e5aea44a518af11c`）と Release 添付の `PyEmuera-3.5.0-source.zip` を Survey フォルダーの隣に置き、Survey のルートで実行します。復元だけを行う場合は `--source-zip` とその引数を省略できます。出力先は新しいフォルダーを指定します。
 
 ```console
 python -B tools/release_history.py verify --require-release --check-html
-python -B tools/replay_survey.py regression --engine ../PyEmuera.pyz --source-sha256 2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572 --source-zip ../PyEmuera-3.5.0-source.zip --restore-only --output ../restore-350
+python -B tools/replay_survey.py regression --engine ../PyEmuera.pyz --source-sha256 53ea4cafeaaddbb6aade4d2fe7af6af8c2bd284b2217e054bb78b2b15b70090a --source-zip ../PyEmuera-3.5.0-source.zip --restore-only --output ../restore-350
 ```
+
+| 用途 | pyz SHA-256 |
+| --- | --- |
+| 正式回帰の実測 | `e0a5f2a3e62880334901c2ff3f51b90ad8a015161993a309bf3dda7513868bf6` |
+| 表示・入力114件の再確認 | `353945e49de8f8739bc2f00b8bfa9438250f4e2d55498f78353520b104b566d2` |
+| 文書更新後の公開版 | `2dbae3bc07c568dc31d287807c3500aaffe39515c5df5e92e5aea44a518af11c` |
+
+公開版では同梱文書を更新しました。実行コード・仕様データ・試験資産が同一であることを確認し、正式回帰と表示・入力の結果を引き継ぎました。
+
+他の2版も、該当する pyz があれば復元できます。上の例でエンジンを差し替え、`--source-sha256` と `--source-zip` の両方を値ごと省き、別の出力先を選んでください。
 
 ## 3.2.0 の記録と従来の手順
 

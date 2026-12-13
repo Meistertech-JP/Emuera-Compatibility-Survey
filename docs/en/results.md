@@ -4,11 +4,17 @@
 
 ## Registered PyEmuera 3.5.0 results
 
-Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. The distribution build was checked again on 114 display and input scenarios. Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
+Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. We rechecked 114 display and input scenarios with a pre-release build (pyz `353945e4…`). Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
 
-The separate PyEmuera regression suite has 4,423 tests. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors.
+The separate PyEmuera regression suite covers 4,423 test IDs. We ran it on CPython with platform-specific skips. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors.
 
-The regression run used pyz SHA-256 `e0a5f2a3e62880334901c2ff3f51b90ad8a015161993a309bf3dda7513868bf6`. The 114 display and input checks used the distribution pyz `353945e49de8f8739bc2f00b8bfa9438250f4e2d55498f78353520b104b566d2`. The only members that changed were `README_ja.md` and `COMPATIBILITY_ja.md`.
+| Build | pyz SHA-256 |
+| --- | --- |
+| Formal regression | `e0a5f2a3e62880334901c2ff3f51b90ad8a015161993a309bf3dda7513868bf6` |
+| 114 display and input checks | `353945e49de8f8739bc2f00b8bfa9438250f4e2d55498f78353520b104b566d2` |
+| Public release after documentation updates | `2dbae3bc07c568dc31d287807c3500aaffe39515c5df5e92e5aea44a518af11c` |
+
+The public release updates the bundled documentation. It inherits the regression and display/input results because the code, specification data and test assets are identical.
 
 [registered release history](../../compatibility/release-history.html) and [formal regression receipts](../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
 

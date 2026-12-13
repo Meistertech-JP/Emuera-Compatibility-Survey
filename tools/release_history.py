@@ -38,6 +38,14 @@ CREATE TABLE IF NOT EXISTS release_main (
     PRIMARY KEY(source_sha256, case_id)
 );
 CREATE INDEX IF NOT EXISTS release_main_id ON release_main(case_id);
+CREATE VIEW IF NOT EXISTS release_publications AS
+    SELECT version, source_sha256 AS evidence_source_sha256, measured_pyz_sha256,
+           distribution_pyz_sha256 AS display_input_pyz_sha256,
+           json_extract(payload, '$.publication.source_zip_sha256') AS source_sha256,
+           json_extract(payload, '$.publication.pyz_sha256') AS pyz_sha256,
+           json_extract(payload, '$.publication.commit') AS product_commit,
+           json_extract(payload, '$.publication.survey_version') AS survey_version
+    FROM release_builds WHERE json_extract(payload, '$.publication') IS NOT NULL;
 """
 
 
@@ -82,10 +90,29 @@ def _zipapp_evidence(summary, member):
     return validate_evidence(document(raw), summary, require_difference=summary.get("review") == "review-06")
 
 
+def _publication(read, index, source, summary, measured):
+    # The observation rows keep their original key. A publication only
+    # references those rows after a document-only rebuild.
+    ref = index["publications"][source]
+    pub = document(checked(read(ref["path"]), ref["sha256"], ref["path"]))
+    require(pub["schema"] == "pyemuera.publication.v1" and pub["survey_version"] == "1.3.0"
+            and pub["version"] == summary["version"] and pub["inherited_from"] == source
+            and pub["history_sha256"] == index["release_histories"][source]["sha256"]
+            and pub["formal_engine"] == summary["measurement"]["pyz_sha256"]
+            and pub["display_input_engine"] == summary["distribution"]["pyz_sha256"],
+            "Publication evidence refers to a different execution")
+    final = _bound_inventory(read, index, pub, pub["version"])
+    require(final["product_commit"] == pub["commit"] and final["test_ids"] == measured["test_ids"],
+            "Public build has a different commit or regression roster")
+    return pub
+
+
 def load_history(root, overlay=None):
     """Read the same index/receipts for the registered view and an isolated preview."""
     read, registered = _readers(root, overlay)
     index = document(registered(INVENTORY_INDEX))
+    publications = index.get("publications", {})
+    require(publications.keys() <= index.get("release_histories", {}).keys(), "Unknown observation source")
     for source, ref in sorted(index.get("release_histories", {}).items()):
         summary = document(checked(registered(ref["path"]), ref["sha256"], ref["path"]))
         version = summary["version"]
@@ -144,6 +171,11 @@ def load_history(root, overlay=None):
                 require(totals == summary["main"]["effective"] and
                         all(decisions[k] == row["effective"] for k, row in main.items()),
                         "Effective main results differ from their evidence")
+        if source in publications:
+            pub = _publication(registered, index, source, summary, measured)
+            summary["publication"] = {k: pub[k] for k in ("commit", "survey_version", "source_zip_sha256",
+                                                          "runtime_zip_sha256", "pyz_sha256", "restoration")}
+            summary["publication"]["receipt"] = publications[source]
         yield source, summary, formal, main
 
 
@@ -267,7 +299,10 @@ def verify_assets(read, index, summary):
         base = {"object": objects, "survey": baseline}
         checked_objects = set()
         layouts = {}
-        for role in ("measurement", "distribution"):
+        roles = ["measurement", "distribution"]
+        if "publication" in summary:
+            roles.append("publication")
+        for role in roles:
             identity = summary[role]
             inventory = _bound_inventory(read, index, identity, summary["version"])
             engine, source = identity["pyz_sha256"], identity["source_zip_sha256"]
@@ -289,8 +324,9 @@ def verify_assets(read, index, summary):
                     if field in inventory:
                         require(files["tests/fixtures/public_suite/" + scope] == inventory[field],
                                 "Fixture test scope differs: " + scope)
-                require(len(files) == summary["restoration"][role]["restored"]
-                        == summary["restoration"][role]["byte_matched"], "Fixture restoration count differs")
+                counts = identity["restoration"] if role == "publication" else summary["restoration"][role]
+                require(len(files) == counts["restored"] == counts["byte_matched"],
+                        "Fixture restoration count differs")
                 local = {"layout.json"}
                 for path, sha in files.items():
                     safe_relative(path)
@@ -385,6 +421,14 @@ def _verify_scoped(member, read, summary, main):
                 "Tk history roster or outcomes differ")
 
 
+def _publication_document(name):
+    return name in {"PyEmuera.pyz", "SHA256SUMS.txt", "README.md", "README_ja.md", "README_en.md",
+                    "CHANGELOG.md", "CHANGELOG_ja.md", "README_DEVELOPERS_ja.md",
+                    "docs/features.md", "docs/features_ja.md", "packaging/public/CHANGELOG_ja.txt",
+                    "packaging/public/README_en.txt", "packaging/public/README_ja.txt",
+                    "packaging/public/HOW_TO_USE_ja.txt", "packaging/public/KNOWN_ISSUES_ja.txt"}
+
+
 def verify(root, overlay=None, *, require_release=False, html=None, zipapps=None):
     read, registered = _readers(root, overlay)
     index = document(registered(INVENTORY_INDEX))
@@ -395,6 +439,20 @@ def verify(root, overlay=None, *, require_release=False, html=None, zipapps=None
     for source, summary, _, main in histories:
         require(not require_release or summary["status"] == "release", "A preview is present")
         layouts = verify_assets(registered, index, summary)
+        if "publication" in summary:
+            target = summary["publication"]
+            ref = target["receipt"]
+            pub = document(checked(registered(ref["path"]), ref["sha256"], ref["path"]))
+            a, b = layouts["distribution"], layouts["publication"]
+            changes = {n: [a[n], b[n]] for n in a.keys() & b.keys() if a[n] != b[n]}
+            require(a.keys() == b.keys() and changes == pub["source_changes"]
+                    and all(_publication_document(n) for n in changes), "Unexpected publication source change")
+            proof = validate_evidence(pub["zipapp_comparison"],
+                                      {"measurement": summary["measurement"], "distribution": target},
+                                      require_difference=True)
+            bind_source_members(proof, {"measurement": layouts["measurement"], "distribution": b})
+            if binary_receipt == proof:
+                binary_matched = True
         for ref in summary["main"]["references"].values():
             checked(read(ref["path"]), ref["sha256"], ref["path"])
         ref = summary["archive"]

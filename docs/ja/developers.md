@@ -8,13 +8,21 @@
 
 構文・補助試験の正本もJSONLで管理します。入力、製品版ごとの結果、元証拠への参照を登録してからHTMLとSQLiteを生成します。全件を実行するコマンドは[再生リスト](../../harness/playlists/README.ja.md)にあります。
 
-本家 Emuera 1.824+v24 の保存観測との比較では、CPython と PyPy のそれぞれで、主シナリオ2,898件のうち Windows は全件が所定の範囲で一致し、Linux は2,888件が一致、10件が環境固有差でした。配布版では主シナリオのうち表示・入力に関わる114件を再確認し、その他は実行経路が変わっていない既存の観測を引き継ぎました。Windows の長押し4件は、隔離した Tk 画面でキー状態を再現した結果です。
+本家 Emuera 1.824+v24 の保存観測との比較では、CPython と PyPy のそれぞれで、主シナリオ2,898件のうち Windows は全件が所定の範囲で一致し、Linux は2,888件が一致、10件が環境固有差でした。公開前のビルド（pyz `353945e4…`）で主シナリオのうち表示・入力に関わる114件を再確認し、その他は実行経路が変わっていない既存の観測を引き継ぎました。Windows の長押し4件は、隔離した Tk 画面でキー状態を再現した結果です。
 
-製品固有の正式回帰は別集計です。4,423件のうち、Windows は4,413件が合格、10件が対象外、Linux は4,393件が合格、30件が対象外で、失敗・エラーは両環境とも0件でした。
+製品固有の正式回帰は CPython で実施し、別に集計しました。4,423件のうち、Windows は4,413件が合格、10件が対象外、Linux は4,393件が合格、30件が対象外で、失敗・エラーは両環境とも0件でした。
 
 [版別登録記録](../../compatibility/release-history.html)・[正式回帰の証拠ZIP](../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
 
 PyEmuera 3.2.0の正式回帰記録は、完全なpyz SHA-256をキーにした4,290 IDを対象とします。実測ビルド `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6` の結果はWindowsで4,279 PASS・11 SKIP、Linuxで4,263 PASS・27 SKIPで、両OSともFAIL・ERRORはありません。[実測ビルドの正式記録](../../evidence/version-comparison-3.2.0/review06-c28255cc-formal/summary.json)にSKIP理由があります。保存した端末出力の再比較と別経路の有限観測は[結果説明](results.md)と[追加観測の記録](../../evidence/native-v24/main-review06/README.ja.md)を参照してください。
+
+Survey 1.3.0 のビュー `release_publications` で公開版と各実測対象を照合できます。原票との結合には `evidence_source_sha256` を使います。
+
+```sql
+SELECT survey_version, version, product_commit, pyz_sha256, source_sha256,
+       measured_pyz_sha256, display_input_pyz_sha256, evidence_source_sha256
+FROM release_publications WHERE version = '3.5.0';
+```
 
 ## 対象とケースを調べる
 

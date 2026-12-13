@@ -8,6 +8,8 @@ Use Python 3.10 or later and run the commands from the root of the extracted ZIP
 
 Use any independently trusted SHA-256 values or signatures you have to identify the manifests and verifier scripts before running these commands. Success establishes the checks described for the selected bundle. The original execution, provenance and distribution rights require separate evidence.
 
+The history distinguishes the formal regression build, the build used to check display and input, and the public release. The public release updates the bundled documentation. It inherits the regression and display/input results because the code, specification data and test assets are identical.
+
 ## Package inventory and survey ledger
 
 From the package root, verify the complete file set, SHA-256 hashes, and sizes. Verify the manifest's own SHA-256 using a separate trusted record.

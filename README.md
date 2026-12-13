@@ -1,8 +1,8 @@
-# Emuera Compatibility Survey
+# Emuera Compatibility Survey 1.3.0
 
 [日本語](README.ja.md)
 
-This reference documents how Emuera 1.824+v24 runs ERB commands, functions and syntax. Look up an example or compare your own implementation with observations from the original engine. Extract the ZIP and open [`index.html`](index.html) in a browser. The reference works offline without a server.
+This reference documents how Emuera 1.824+v24 runs ERB commands, functions and syntax. Look up an example or compare your own implementation with observations from the original engine. Download the [Survey 1.3.0 ZIP](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey/releases/tag/v1.3.0), extract it and open [`index.html`](index.html) to browse the reference and [version history](compatibility/release-history.html) offline.
 
 ## Start here
 
@@ -18,9 +18,11 @@ This reference documents how Emuera 1.824+v24 runs ERB commands, functions and s
 
 ## PyEmuera 3.5.0 registered results
 
-Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. The distribution build was checked again on 114 display and input scenarios. Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
+For [PyEmuera 3.5.0](https://github.com/Meistertech-JP/PyEmuera/releases/tag/v3.5.0), the history distinguishes three builds. The public release updates the bundled documentation. It inherits the regression and display/input results because the code, specification data and test assets are identical.
 
-The separate PyEmuera regression suite has 4,423 tests. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors.
+Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. We rechecked 114 display and input scenarios with a pre-release build (pyz `353945e4…`). Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
+
+The separate PyEmuera regression suite covers 4,423 test IDs. We ran it on CPython with platform-specific skips. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors.
 
 [registered release history](compatibility/release-history.html) and [formal regression receipts](evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
 

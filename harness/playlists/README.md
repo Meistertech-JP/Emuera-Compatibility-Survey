@@ -4,6 +4,8 @@
 
 In Native compatibility mode, `summary.json` identifies the Native expectations, comparator modules and selected case conditions by SHA-256 under `replay_inputs`. It also records whether the specified engine ran or its saved output was reused. The OS and Python under `comparison_host` describe the host running the comparator.
 
+For PyEmuera 3.5.0 in Survey 1.3.0, see [regression asset restoration](../fixtures/regression/README.md) and [comparisons with Emuera](../../docs/en/results.md).
+
 ## Finding evidence beyond terminal replay
 
 The following lookup runs no game. In `native_playlist_replay`, `platforms` describes the initial terminal comparison. For the 684 follow-ups, `current_recomparison.platforms` gives the new comparison of those streams. See `result` and `scope_en` under `observation_followup` for the assessment including other routes such as GUI checks. Some cases also have `registered_followups`. In the browser, search the main scenarios for the ID and open “Native-based replay on both operating systems”.

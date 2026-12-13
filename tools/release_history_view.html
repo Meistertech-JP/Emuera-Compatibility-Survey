@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PyEmuera 版別履歴</title>
+<title>Emuera Compatibility Survey 1.3.0 · PyEmuera 版別履歴 / Version history</title>
 <style>
 body{font:1rem/1.55 system-ui,sans-serif;margin:2rem auto;padding:0 1rem;max-width:76rem;color:#172a37;background:#f6f8fa}
 select,input{font:inherit;padding:.35rem;margin:.25rem} a{color:#054d91}
@@ -10,11 +10,13 @@ section,details{padding:1rem;margin:1rem 0;background:white;border:1px solid #cc
 section details{margin:.35rem 0;padding:.45rem} summary{cursor:pointer;overflow-wrap:anywhere}
 pre{white-space:pre-wrap;overflow-wrap:anywhere} label{display:inline-block}
 </style>
+<p><a href="../index.html">Emuera Compatibility Survey 1.3.0</a></p>
 <h1>PyEmuera 版別履歴 / Version history</h1>
+<p id="roles"></p>
 <p id="totals"></p>
 <p>W は Windows、L は Linux、cp は CPython、pp は PyPy。合計は本家との比較です。再確認した表示・入力と継承した判定を含みます。長押し4件は Windows ではキー状態の再現です。</p>
 <p lang="en">The totals combine retained Native comparisons and rechecked display and input cases. Four Windows tests replayed held-key states. W / L denote Windows / Linux and cp / pp denote CPython / PyPy.</p>
-<label>配布ソース / Source <select id="build"></select></label>
+<label>製品版 / Product version <select id="build"></select></label>
 <details><summary>実行物・環境・証拠 / Builds and evidence</summary><div id="evidence"></div><pre id="metadata"></pre></details>
 <label>表示 <select id="suite"><option value="main">主シナリオ / Main scenarios</option><option value="formal">製品の正式回帰 / Product regression</option></select></label>
 <label>ID検索 / Find ID <input id="filter" type="search" autocomplete="off"></label>
@@ -41,7 +43,8 @@ for (const row of data) {
   const option = document.createElement('option');
   option.value = row.source;
   const label = row.summary.status === 'preview' ? '（試作）' : '（配布用 / distribution）';
-  option.textContent = row.summary.version + label + ' ' + row.source.slice(0, 12);
+  const pub = row.summary.publication;
+  option.textContent = row.summary.version + label + ' ' + (pub ? pub.source_zip_sha256 : row.source).slice(0, 12);
   build.append(option);
 }
 let limit = 50;
@@ -54,6 +57,25 @@ function render() {
     ' 環境差 / environment differences').join('  |  ');
   metadata.textContent = show(summary);
   evidence.replaceChildren();
+  const pub = summary.publication;
+  const roles = el('roles');
+  roles.replaceChildren();
+  if (pub) {
+    for (const [title, item] of [['正式回帰 / Formal regression', summary.measurement],
+                                ['表示・入力の再確認 / Display and input', summary.distribution],
+                                ['公開版 / Public distribution', pub]]) {
+      const line = document.createElement('div');
+      line.textContent = title + ' · pyz SHA-256 · ' + item.pyz_sha256;
+      line.style.overflowWrap = 'anywhere';
+      roles.append(line);
+    }
+    roles.append('公開版は文書更新後の配布物です。実行コード・仕様・試験資産の一致を確認し、上の2版の結果を継承しました。');
+    const note = document.createElement('p');
+    note.lang = 'en';
+    note.textContent = 'The public release inherits both sets of results. Only documentation and derived package hashes changed. Code, specifications and tests are identical.';
+    roles.append(note);
+    link(evidence, pub.receipt);
+  }
   for (const ref of [summary.archive, ...Object.values(summary.main.references)]) link(evidence, ref);
   const isMain = suite.value === 'main';
   const ids = Object.keys(isMain ? main : formal.windows)
