@@ -1,0 +1,83 @@
+[
+  {
+    "suite": "main",
+    "id": "TONEINPUTINVALIDRETRY01",
+    "condition_key": "894ca19439c32b944ecda70cf76a866edc21253507b58288ef228632e9b62f63",
+    "outcome": "different",
+    "native_sha256": "0a2badaad952438d5e0d98591c50fd50bdc98adf6af7d1ecc3cb8f213f648611",
+    "native_events_sha256": "351b3df85e720f0f8849f7e8437d449ef4e79738f2c1e4333ac4c9dcd9a92753",
+    "candidate_stdout_sha256": "37438e64c33b4fabb7a15d6802d489f2a71833811b52279f4834f5095460a9ef",
+    "candidate_cli": [
+      "run",
+      ".",
+      "--json",
+      "--max-steps",
+      "300000",
+      "--input",
+      "x",
+      "--input",
+      "7"
+    ],
+    "native": [
+      "Now Loading...",
+      "READY_TONEINPUT_INVALID_RETRY",
+      "7",
+      "RESULT=7",
+      "AFTER_TONEINPUT_INVALID_RETRY"
+    ],
+    "candidate": [
+      "Now Loading...",
+      "READY_TONEINPUT_INVALID_RETRY"
+    ],
+    "error": "Expected an integer for IntValue, got \"x\"",
+    "files": {
+      "ERB/TONEINPUTINVALIDRETRY01.ERB": "686b0c3d84bd8b147e51ee4dfcd795c965cf9f55cb914bdd5ccb90f96f7aba09",
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    },
+    "original_tape_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native_input_actions": [
+      "x",
+      "7"
+    ]
+  },
+  {
+    "suite": "main",
+    "id": "UNICODE_UNIT_REGEX_OBSERVER_20261116",
+    "condition_key": "b153e5b0fb17b80862299a16cad5048ed43445f3c3502153a83f98a7a7cf4717",
+    "outcome": "different",
+    "native_sha256": "9daa8b891cd1b7fead1e68ede02ecb46aca354a87a797b7c7aec4732cc29b8d9",
+    "native_events_sha256": "9163b44e59d7013d5733ffca4c3a4125f5fbeeef7a4bd4bbbe4504e5e2dc59f2",
+    "candidate_stdout_sha256": "b54be3a3a2a80588b4e5439ff6941048a2e9ff7849cd37ee947446f31f9896df",
+    "candidate_cli": [
+      "run",
+      ".",
+      "--json",
+      "--max-steps",
+      "300000"
+    ],
+    "native": [
+      "Now Loading...",
+      "PATTERN=[\\u0041] HIGH=[\\uD83D] LOW=[\\uDE00]",
+      "CTRL_A=1",
+      "CTRL_B=0",
+      "SUBSTRING_1 LEN=1 HIGH=1 LOW=0 REPLACEMENT=0",
+      "SUBSTRING_2 LEN=1 HIGH=0 LOW=1 REPLACEMENT=0",
+      "SUBSTRINGU_1 LEN=1 HIGH=1 LOW=0 REPLACEMENT=0",
+      "SUBSTRINGU_2 LEN=1 HIGH=0 LOW=1 REPLACEMENT=0",
+      "DONE_UNICODE_OBSERVER"
+    ],
+    "candidate": [
+      "Now Loading...",
+      "PATTERN=[\\u0041] HIGH=[\\uD83D] LOW=[\\uDE00]",
+      "CTRL_A=1",
+      "CTRL_B=0"
+    ],
+    "error": "第2引数が正規表現として不正です：Parsing error at position 2: Invalid codepoint for hex or unicode escape (MAIN.ERB:12)",
+    "files": {
+      "ERB/MAIN.ERB": "d5fb1c91ac80ca2fe55cc58e9f06d581655e34a5c848babcf3a597517bd07c61",
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    },
+    "original_tape_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native_input_actions": []
+  }
+]

@@ -38,6 +38,21 @@ The formal PyEmuera 3.2.0 regression record cited here covers 4,290 IDs for the 
 
 The original PyEmuera 3.0.0 comparison remains available with its recorded conditions and verdicts (1,711 scoped matches, 1,071 differences, 99 unverified and 17 blocked or missing evidence).
 
+## Survey Results for Other Independent Implementations
+
+| Implementation | Matches | Differences | Unverified | Execution or observation unavailable |
+| --- | ---: | ---: | ---: | ---: |
+| emuera-rs v0.2.2 (Linux CLI) | 2,515 | 416 | 81 | 83 |
+
+- In the UTF-16 surrogate test, Native Emuera reaches the completion marker. emuera-rs stops at the regular-expression check.
+- After an invalid `x` in the timed one-character numeric input test, the Linux CLI stops. Native Emuera and the emuera-rs Windows GUI both accept the next input, `7`.
+
+[Case results and reproduction](comparisons/emuera-rs/v0.2.2/README.md) · Measured against the frozen Survey revision `70520264`.
+
+[shihou1115/emuera-rs](https://github.com/shihou1115/emuera-rs)
+
+Thank you for using the Emuera Compatibility Survey.
+
 ## How to use the records
 
 The command reference describes the finite scope of each target and links to cases and evidence. The [case history](compatibility/case-history.html) separates conditions, observations, comparisons, and their evidence by identified build. The [reading guide](docs/en/reading.md) explains why later observations supplement rather than replace an original verdict. For preserved observations, browse [evidence collections](docs/en/collections.md) and [provenance](docs/en/provenance.md).
