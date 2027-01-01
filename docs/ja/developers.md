@@ -2,11 +2,35 @@
 
 [English](../en/developers.md) · [概要](../../README.ja.md) · [ケース記録](../../cases/README.ja.md)
 
+## Survey 1.4.0 · PyEmuera 3.6.0
+
+本家 Emuera 1.824+v24 の保存観測と照合した主シナリオは 2,898 件です。CPython・PyPy ともに Windows では全件、Alpine Linux では 2,896 件が所定範囲で一致しました。前版で Linux の環境差となった 10 件を実際の Tk で再確認し、Arial に関する 2 件が残りました。所定範囲の未確認は 0 件です。以前の観測を含む集計で、実測版で別途再確認した 31 条件は加算していません。
+
+PyEmuera 固有の正式回帰は別集計です。4,461 件のうち Windows では 4,451 件合格・10 件対象外、Linux では 4,431 件合格・30 件対象外で、失敗とエラーはありません。公開版は実行コード、仕様、試験資産が実測版と同一のため、実測結果を引き継いでいます。
+
+[版別履歴](../../compatibility/release-history.html) で本家との照合結果と製品試験を切り替えられます。[製品回帰の復元手順](../../harness/fixtures/regression/README.ja.md) · [PyEmuera 3.6.0](https://github.com/Meistertech-JP/PyEmuera/releases/tag/v3.6.0)
+
+```console
+python -B tools/case_database.py build --db ../survey.sqlite3
+```
+
+```sql
+SELECT b.version, json_extract(b.payload, '$.review'), r.platform, r.outcome, count(*)
+FROM release_regression r JOIN release_builds b USING (source_sha256)
+GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4;
+
+SELECT b.version, json_extract(b.payload, '$.review'), m.case_id, json_extract(m.payload, '$.effective.Lcp')
+FROM release_main m JOIN release_builds b USING (source_sha256)
+WHERE m.case_id = 'DISPLAYLINES202_C202_13' ORDER BY 1, 2;
+```
+
 コマンドは、配布ZIPを展開したフォルダーか、チェックアウトしたリポジトリのルートで実行します。Survey の検索と再生には Python 3.10 以上と標準ライブラリを使います。PyEmuera の正式回帰には Python 3.11 以上が必要です。生成するデータベースと回帰資産の保存先は、調査ディレクトリの外に指定してください。
 
 ケース照会、SQLiteデータベースの生成、回帰資産の抽出は、Windows 10（Python 3.12.10）とAlpine Linux 3.24（Python 3.14.10）で確認しました。
 
 構文・補助試験の正本もJSONLで管理します。入力、製品版ごとの結果、元証拠への参照を登録してからHTMLとSQLiteを生成します。全件を実行するコマンドは[再生リスト](../../harness/playlists/README.ja.md)にあります。
+
+## 旧版（3.5.0・3.2.0）の記録
 
 本家 Emuera 1.824+v24 の保存観測との比較では、CPython と PyPy のそれぞれで、主シナリオ2,898件のうち Windows は全件が所定の範囲で一致し、Linux は2,888件が一致、10件が環境固有差でした。公開前のビルド（pyz `353945e4…`）で主シナリオのうち表示・入力に関わる114件を再確認し、その他は実行経路が変わっていない既存の観測を引き継ぎました。Windows の長押し4件は、隔離した Tk 画面でキー状態を再現した結果です。
 
@@ -16,12 +40,14 @@
 
 PyEmuera 3.2.0の正式回帰記録は、完全なpyz SHA-256をキーにした4,290 IDを対象とします。実測ビルド `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6` の結果はWindowsで4,279 PASS・11 SKIP、Linuxで4,263 PASS・27 SKIPで、両OSともFAIL・ERRORはありません。[実測ビルドの正式記録](../../evidence/version-comparison-3.2.0/review06-c28255cc-formal/summary.json)にSKIP理由があります。保存した端末出力の再比較と別経路の有限観測は[結果説明](results.md)と[追加観測の記録](../../evidence/native-v24/main-review06/README.ja.md)を参照してください。
 
-Survey 1.3.0 のビュー `release_publications` で公開版と各実測対象を照合できます。原票との結合には `evidence_source_sha256` を使います。
+## 公開版と測定原票の照会
+
+Survey 1.4.0 のビュー `release_publications` で公開版と各実測対象を照合できます。原票との結合には `evidence_source_sha256` を使います。
 
 ```sql
 SELECT survey_version, version, product_commit, pyz_sha256, source_sha256,
        measured_pyz_sha256, display_input_pyz_sha256, evidence_source_sha256
-FROM release_publications WHERE version = '3.5.0';
+FROM release_publications WHERE version IN ('3.5.0', '3.6.0') ORDER BY version;
 ```
 
 ## 対象とケースを調べる
@@ -127,6 +153,14 @@ python -B tools/verify_public_c2.py
 
 `python -B tools/update_survey.py --check` は、生成HTMLと公開ファイル一覧をまとめて検査します。配布物を再生成するときに実行します。リリース対象外のファイルがあるGitチェックアウトでは、`--tracked` を付けるとGitの索引を一覧に使います。`--database` の保存先を調査ツリーの中にしてはいけません。
 
+## PyEmuera 3.6.0 の第2候補（review-02）
+
+製品のソースZIPのSHA-256で候補を識別します。正式回帰は既存4,449件に `test_tk_image_scheduling` の8件を加えた4,457件です。この候補では、両OSで正式回帰に使ったpyz、ソースZIP、製品コミットが配布用と一致します。公開記録には、読み込んだモジュールのパスのうち `PyEmuera.pyz` 以降とモジュールのSHA-256を残します。個人の環境を示す絶対パスは除きます。
+
+主シナリオ2,898件の結果は第1候補の実測です。`main.jsonl` を当時のエンジン識別情報とともに保持し、`inheritance.json` で元の記録に結び付けています。第2候補ではLinux上のPyPyで、通信や描画に関係する31条件（実際のTk画面で29件、CLIで2件）を本家の記録と再照合しました。詳細は [追加観測の記録](../../evidence/version-comparison-3.6.0/a836aec2b087254f3fe266081b395310a11b2e3c87c52ee0d570393e27412ca6/receipts.zip) の `recheck.json` にあります。処理速度は互換性の判定に使いません。
+
+`release_builds.source_sha256` と `release_regression(source_sha256, platform, test_id)` で既存の履歴と区別します。`python -B tools/release_history.py verify --check-html` で観測元、正式回帰、版別履歴のHTMLを照合できます。
+
 ## 観測を登録する
 
 新しい実行、観測、比較は [`compatibility/records.jsonl`](../../compatibility/records.jsonl) に、1行1JSONで追加します。証拠ファイルは `evidence/` の下に置きます。項目の定義は [`compatibility/README.ja.md`](../../compatibility/README.ja.md) にあります。レコード種別は `artifact`、`case`、`run`、`observation`、`comparison`、`scope_correction` です。
@@ -162,3 +196,9 @@ python -B tools/update_survey.py --check
 ```
 
 生成器は、リポジトリ内の記録から `compatibility/case-history.html` と `docs/survey-browser.html` を作り直します。`--check` は、生成結果と保存済みHTMLを比較します。`build_case_history.py --verify-hashes` は、版別の実行索引から参照している証拠のSHA-256とバイト数を照合します。
+
+## PyEmuera 3.6.0 の第3候補（review-03）
+
+[版別履歴](../../compatibility/release-history.html)で 3.6.0 公開版を選ぶと、第3候補で実測した正式回帰4,461件のOS別結果を確認できます。第2候補の4,457件は判定と対象外の理由を維持し、表示差分の送信を検査する4件を加えました。第3候補の pyz は両 OS で共通です。公開版は同梱文書と圧縮結果が異なります。
+
+主シナリオ2,898件の判定は第1候補の記録を継承しています。第3候補で改めて本家の保存記録と照合した31条件（Linux PyPyのTk画面29件、CLI 2件）は、[証拠ZIP](../../evidence/version-comparison-3.6.0/c8dbcfa69133336b09c0f40d69a4c39a384fc8d90a46615e310d79df39fe1bcc/receipts.zip) 内の `recheck.json` で確認できます。回帰試験の追加分を主シナリオの件数には含めません。

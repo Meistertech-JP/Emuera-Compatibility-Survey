@@ -2,6 +2,16 @@
 
 [日本語](CHANGELOG.ja.md)
 
+## 1.4.0
+
+We registered the public and measured builds of PyEmuera 3.6.0, linked their history to the original observations and added restoration data.
+
+Of 2,898 main scenarios compared with saved observations from Emuera 1.824+v24, all matched within scope on Windows and 2,896 on Alpine Linux, on both CPython and PyPy. We revisited ten previous Linux differences in real Tk windows. Two still depend on Arial. No case remains unresolved within scope. The totals include earlier observations and count none of the 31 targeted rechecks as additional scenarios.
+
+The separate PyEmuera regression suite has 4,461 tests. Windows passed 4,451 and skipped 10. Linux passed 4,431 and skipped 30. Neither run had failures or errors. The public build inherits the measured results because code, specifications and test assets match.
+
+Switch between native comparisons and product tests in the [version history](compatibility/release-history.html). [Restore the regression suite](harness/fixtures/regression/README.md) · [PyEmuera 3.6.0](https://github.com/Meistertech-JP/PyEmuera/releases/tag/v3.6.0)
+
 ## 1.3.0
 
 The offline history and SQLite database now include PyEmuera 3.5.0 comparisons with Emuera and per-test regression results for each OS. The history distinguishes the formal regression build, the build used to check display and input, and the public release. The public release updates the bundled documentation. It inherits the regression and display/input results because the code, specification data and test assets are identical.

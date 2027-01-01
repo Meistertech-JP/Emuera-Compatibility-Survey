@@ -1,5 +1,22 @@
 # PyEmuera正式回帰
 
+## Survey 1.4.0 · PyEmuera 3.6.0
+
+正式回帰 4,461 件を実測した review-03 と、文書更新後の公開版のハッシュを分けて記録しています。[登録記録](../../../cases/regression-inventories/3.6.0-publication.json) に、配布コミットとソースの変更一覧もあります。review-01（4,449 件）、review-02（4,457 件）、review-03 の観測原票はそのまま参照できます。
+
+- 実測版 pyz SHA-256 `8b5a60f764d2f1477ca81da5d490c1c20c517621a8964beace4276b5ffff7eb5`
+- 公開版 pyz SHA-256 `deb658bf15ba45a7dbfa3cabfda975f8448c986207cee959fc4c0c31c355aee9`
+- 公開版 runtime ZIP SHA-256 `b9ee7c7460a22e41a88e20d5dd2fb72ea56e2ec3075b2112d98b9c8c430a5939`
+
+公開版の PyEmuera.pyz と source ZIP を、展開した Survey フォルダーと同じ親フォルダーに置きます。Survey のルートから実行してください。検査用に新しい出力先を指定します。
+
+```console
+python -B tools/release_history.py verify --require-release --check-html
+python -B tools/replay_survey.py regression --engine ../PyEmuera.pyz --source-sha256 e6b918dbb89e08858dd7465b626a06f2e526aa059b7532bd8aba3b3db8c9d91c --source-zip ../PyEmuera-3.6.0-source.zip --restore-only --output ../restore-360
+```
+
+復元に必要なのは Survey と対応する pyz です。source ZIP がない場合は `--source-zip` とその引数を省略できます。指定した場合は全 4,224 ファイルの内容を照合します。
+
 ## PyEmuera 3.5.0 の登録済み正式回帰
 
 製品固有の正式回帰は CPython で実施し、別に集計しました。4,423件のうち、Windows は4,413件が合格、10件が対象外、Linux は4,393件が合格、30件が対象外で、失敗・エラーは両環境とも0件でした。 3.2.0 の正式回帰 ID 全4,290件を維持し、133件を追加しました。3つのビルドそれぞれでソースと試験資産を復元し、対応する source ZIP の全4,210ファイルと一致することを確認しました。 [版別登録記録](../../../compatibility/release-history.html)・[正式回帰の証拠ZIP](../../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
@@ -11,7 +28,7 @@
 配布用の `PyEmuera.pyz`（SHA-256 `2dbae3bc07c568dc31d287807c3500aaffe39515c5df5e92e5aea44a518af11c`）と Release 添付の `PyEmuera-3.5.0-source.zip` を Survey フォルダーの隣に置き、Survey のルートで実行します。復元だけを行う場合は `--source-zip` とその引数を省略できます。出力先は新しいフォルダーを指定します。
 
 ```console
-python -B tools/release_history.py verify --require-release --check-html
+python -B tools/release_history.py verify --check-html
 python -B tools/replay_survey.py regression --engine ../PyEmuera.pyz --source-sha256 53ea4cafeaaddbb6aade4d2fe7af6af8c2bd284b2217e054bb78b2b15b70090a --source-zip ../PyEmuera-3.5.0-source.zip --restore-only --output ../restore-350
 ```
 

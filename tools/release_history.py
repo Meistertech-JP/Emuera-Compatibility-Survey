@@ -15,6 +15,7 @@ from zipfile import BadZipFile, ZipFile
 
 from export_regression import checked, checkout_reader, digest, document, encode, require, rows, zip_files
 from file_set_manifest import safe_relative
+from release_followup import INHERITED_ROSTERS
 from release_scope import HELD, LINUX, input_witness, native_bytes, select_batches, tk_roster, validate_batch
 from release_zipapp import (MEMBER as ZIPAPP_MEMBER, R06_COMMIT, R06_FORMAL_COUNT, bind_source_members,
                             compare_zipapps, validate_evidence)
@@ -84,10 +85,46 @@ def _zipapp_evidence(summary, member):
                 (not summary.get("distribution_documents_only") or demand_same),
                 "Missing zipapp comparison for the registered distribution")
         return None
-    require(summary.get("distribution_documents_only") and ref["member"] == ZIPAPP_MEMBER,
-            "Unexpected zipapp comparison binding")
+    candidate_same = (summary.get("review") in INHERITED_ROSTERS
+                     and summary.get("same_pyz_bytes") is True
+                     and summary["measurement"]["pyz_sha256"] == summary["distribution"]["pyz_sha256"]
+                     and not summary.get("distribution_documents_only"))
+    require((summary.get("distribution_documents_only") or candidate_same)
+            and ref["member"] == ZIPAPP_MEMBER, "Unexpected zipapp comparison binding")
     raw = checked(member(ZIPAPP_MEMBER), ref["sha256"], ZIPAPP_MEMBER)
-    return validate_evidence(document(raw), summary, require_difference=summary.get("review") == "review-06")
+    return validate_evidence(document(raw), summary,
+                             require_difference=summary.get("review") == "review-06")
+
+
+def _validate_candidate_shape(summary, measured, distributed, formal_count):
+    require(summary.get("review") in INHERITED_ROSTERS
+            and summary.get("same_pyz_bytes") is True
+            and not summary.get("distribution_documents_only")
+            and measured["pyz_sha256"] == distributed["pyz_sha256"]
+            and measured["source_zip_sha256"] == distributed["source_zip_sha256"]
+            and measured.get("commit") == distributed.get("commit") == summary["product_commit"]
+            and formal_count == INHERITED_ROSTERS[summary["review"]],
+            "Candidate measured/distributed identity or formal roster differs")
+    proof = summary.get("observation_inheritance")
+    require(isinstance(proof, dict) and proof.get("review") == summary["review"]
+            and proof.get("inherits_review") == "review-01"
+            and proof.get("performance_oracle") is False,
+            "Candidate lacks explicit inherited-observation provenance")
+
+
+def _validate_candidate_formal_report(report, inventory, summary):
+    require(report.get("test_ids") == inventory["test_ids"]
+            and report.get("successful") is True
+            and report.get("scope_manifest_sha256") == inventory["scope_manifest_sha256"]
+            and report.get("release_320_additions_sha256") == inventory["release_320_additions_sha256"]
+            and report.get("release_350_additions_sha256") == inventory["release_350_additions_sha256"]
+            and report.get("release_additions_sha256") == inventory["release_additions_sha256"]
+            and report.get("origin_binding") == {
+                "redacted": True,
+                "suffix": "PyEmuera.pyz/pyemuera/__init__.py",
+                "import_member_sha256": summary["import_member_sha256"]}
+            and "origin" not in report,
+            "Candidate formal identity, scope, or redacted origin differs")
 
 
 def _publication(read, index, source, summary, measured):
@@ -95,7 +132,9 @@ def _publication(read, index, source, summary, measured):
     # references those rows after a document-only rebuild.
     ref = index["publications"][source]
     pub = document(checked(read(ref["path"]), ref["sha256"], ref["path"]))
-    require(pub["schema"] == "pyemuera.publication.v1" and pub["survey_version"] == "1.3.0"
+    target = {"3.5.0": ("review-06", "1.3.0"), "3.6.0": ("review-03", "1.4.0")}
+    require(pub["schema"] == "pyemuera.publication.v1"
+            and target.get(summary["version"]) == (summary["review"], pub["survey_version"])
             and pub["version"] == summary["version"] and pub["inherited_from"] == source
             and pub["history_sha256"] == index["release_histories"][source]["sha256"]
             and pub["formal_engine"] == summary["measurement"]["pyz_sha256"]
@@ -117,8 +156,10 @@ def load_history(root, overlay=None):
         summary = document(checked(registered(ref["path"]), ref["sha256"], ref["path"]))
         version = summary["version"]
         require(summary["schema"] == "pyemuera.release-history.v1"
-                and summary["status"] in ("preview", "release")
+                and summary["status"] in ("preview", "candidate", "release")
                 and source == summary["distribution"]["source_zip_sha256"], "Unbound release history")
+        if summary["status"] == "candidate":
+            require(version == "3.6.0", "Unexpected candidate version")
         if summary["status"] == "preview" and overlay is None:
             raise ValueError("Preview registration requires an overlay")
         measured = _bound_inventory(registered, index, summary["measurement"], version)
@@ -161,11 +202,34 @@ def load_history(root, overlay=None):
                         and outcomes.keys() <= {"PASS", "SKIP", "FAIL", "ERROR"}
                         and all(item.get("reason") for item in payload.values() if item["outcome"] == "SKIP"),
                         "Unbound formal receipt: " + platform)
+                if summary.get("review") in INHERITED_ROSTERS:
+                    try:
+                        _validate_candidate_formal_report(report, measured, summary)
+                    except ValueError as exc:
+                        raise ValueError(f"{exc}: {platform}") from exc
                 formal[platform] = payload
             main = rows(member("main.jsonl"), "id", "release main")
             roster = rows(read("cases/cases.jsonl"), "case_id", "canonical main")
             require(main.keys() == roster.keys() and len(main) == summary["main"]["cases"],
                     "Release history covers a different main roster")
+            if version == "3.6.0":
+                from release_followup import replay_scope, totals as followup_totals
+                if summary.get("review") in INHERITED_ROSTERS:
+                    from release_followup import supplementary_replay
+                    supplementary_replay(read, summary, member)
+                    _validate_candidate_shape(summary, summary["measurement"], summary["distribution"], len(ids))
+                    require(distributed["product_commit"] == measured["product_commit"] == summary["product_commit"],
+                            "Candidate inventory commit mismatch")
+                    require(measured["test_ids"] == distributed["test_ids"]
+                            and summary.get("zipapp_comparison"),
+                            "Candidate release inventories or zipapp receipt differ")
+                else:
+                    require(summary["distribution_documents_only"] and summary["zipapp_comparison"]
+                            and measured["test_ids"] == distributed["test_ids"]
+                            and len(ids) == 4449, "Follow-up test inventory changed")
+                replayed = replay_scope(registered, index, summary, member, root)
+                require(main == replayed and summary["main"]["effective"] == followup_totals(replayed),
+                        "Follow-up decisions do not match the Native evidence")
             if summary.get("review") == "review-06":
                 totals, decisions = effective_350(main, member)
                 require(totals == summary["main"]["effective"] and
@@ -320,6 +384,11 @@ def verify_assets(read, index, summary):
                     "release-3.2.0-additions.json": "release_320_additions_sha256",
                     "release-3.5.0-additions.json": "release_additions_sha256",
                 }
+                if summary["version"] == "3.6.0":
+                    scopes.update({"release-3.5.0-additions.json": "release_350_additions_sha256",
+                                   "release-3.6.0-additions.json": "release_additions_sha256"})
+                    require(scopes.values() and set(scopes.values()) <= inventory.keys(),
+                            "Incomplete versioned test scope")
                 for scope, field in scopes.items():
                     if field in inventory:
                         require(files["tests/fixtures/public_suite/" + scope] == inventory[field],
@@ -421,7 +490,10 @@ def _verify_scoped(member, read, summary, main):
                 "Tk history roster or outcomes differ")
 
 
-def _publication_document(name):
+def _publication_document(name, version):
+    if version == "3.6.0" and name in {"COMPATIBILITY_ja.md", "docs/platforms_ja.md",
+                                       "docs/platforms_en.md", "docs/validation.md"}:
+        return True
     return name in {"PyEmuera.pyz", "SHA256SUMS.txt", "README.md", "README_ja.md", "README_en.md",
                     "CHANGELOG.md", "CHANGELOG_ja.md", "README_DEVELOPERS_ja.md",
                     "docs/features.md", "docs/features_ja.md", "packaging/public/CHANGELOG_ja.txt",
@@ -436,8 +508,13 @@ def verify(root, overlay=None, *, require_release=False, html=None, zipapps=None
     require(histories, "No release history in this inventory index")
     binary_receipt = compare_zipapps(*zipapps) if zipapps is not None else None
     binary_matched = False
+    if require_release:
+        # A publication supplements the original receipts. Keep older candidates
+        # of the same version available for replay without counting them again.
+        published = {row["version"] for _, row, _, _ in histories if "publication" in row}
+        require(all(row["status"] != "preview" and row["version"] in published
+                    for _, row, _, _ in histories), "Missing publication or preview present")
     for source, summary, _, main in histories:
-        require(not require_release or summary["status"] == "release", "A preview is present")
         layouts = verify_assets(registered, index, summary)
         if "publication" in summary:
             target = summary["publication"]
@@ -446,7 +523,7 @@ def verify(root, overlay=None, *, require_release=False, html=None, zipapps=None
             a, b = layouts["distribution"], layouts["publication"]
             changes = {n: [a[n], b[n]] for n in a.keys() & b.keys() if a[n] != b[n]}
             require(a.keys() == b.keys() and changes == pub["source_changes"]
-                    and all(_publication_document(n) for n in changes), "Unexpected publication source change")
+                    and all(_publication_document(n, summary["version"]) for n in changes), "Unexpected publication source change")
             proof = validate_evidence(pub["zipapp_comparison"],
                                       {"measurement": summary["measurement"], "distribution": target},
                                       require_difference=True)

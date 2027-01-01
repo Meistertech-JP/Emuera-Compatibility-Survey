@@ -1,5 +1,22 @@
 # Formal PyEmuera regression
 
+## Survey 1.4.0 · PyEmuera 3.6.0
+
+The 4,461 formal tests ran on review-03. The public build includes documentation updates. The [registration](../../../cases/regression-inventories/3.6.0-publication.json) records the release commit and differences. Original observations remain available for review-01 (4,449 tests), review-02 (4,457) and review-03.
+
+- Measured pyz SHA-256 `8b5a60f764d2f1477ca81da5d490c1c20c517621a8964beace4276b5ffff7eb5`
+- Public pyz SHA-256 `deb658bf15ba45a7dbfa3cabfda975f8448c986207cee959fc4c0c31c355aee9`
+- Public runtime ZIP SHA-256 `b9ee7c7460a22e41a88e20d5dd2fb72ea56e2ec3075b2112d98b9c8c430a5939`
+
+Place the public PyEmuera.pyz and source ZIP next to the extracted Survey folder. Run these commands from the Survey root with a fresh output directory.
+
+```console
+python -B tools/release_history.py verify --require-release --check-html
+python -B tools/replay_survey.py regression --engine ../PyEmuera.pyz --source-sha256 e6b918dbb89e08858dd7465b626a06f2e526aa059b7532bd8aba3b3db8c9d91c --source-zip ../PyEmuera-3.6.0-source.zip --restore-only --output ../restore-360
+```
+
+The Survey and matching zipapp suffice for restoration. Omit `--source-zip` and its argument if you do not have the source ZIP. Providing it also checks all 4,224 restored files against the archive.
+
 ## Registered PyEmuera 3.5.0 regression
 
 The separate PyEmuera regression suite covers 4,423 test IDs. We ran it on CPython with platform-specific skips. Windows passed 4,413 and skipped 10. Linux passed 4,393 and skipped 30. Neither run had failures or errors. The new suite keeps all 4,290 regression IDs from 3.2.0 and adds 133. For each of the three builds, all 4,210 restored files matched the corresponding source ZIP. [registered release history](../../../compatibility/release-history.html) and [formal regression receipts](../../../evidence/version-comparison-3.5.0/2e3f3d6af714835d45b919089637f5d019e8588c9d2cae9bb58b03f6d81ae572/receipts.zip)
@@ -11,7 +28,7 @@ The separate PyEmuera regression suite covers 4,423 test IDs. We ran it on CPyth
 Place the distributed `PyEmuera.pyz` (SHA-256 `2dbae3bc07c568dc31d287807c3500aaffe39515c5df5e92e5aea44a518af11c`) and the release asset `PyEmuera-3.5.0-source.zip` beside the Survey directory. Run these commands from the Survey root using a fresh output directory. Omit `--source-zip` and its argument to restore without comparing the source archive.
 
 ```console
-python -B tools/release_history.py verify --require-release --check-html
+python -B tools/release_history.py verify --check-html
 python -B tools/replay_survey.py regression --engine ../PyEmuera.pyz --source-sha256 53ea4cafeaaddbb6aade4d2fe7af6af8c2bd284b2217e054bb78b2b15b70090a --source-zip ../PyEmuera-3.5.0-source.zip --restore-only --output ../restore-350
 ```
 

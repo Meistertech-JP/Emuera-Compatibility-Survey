@@ -1,8 +1,18 @@
-# Emuera Compatibility Survey 1.3.0
+# Emuera Compatibility Survey
 
 [日本語](README.ja.md)
 
-This reference documents how Emuera 1.824+v24 runs ERB commands, functions and syntax. Look up an example or compare your own implementation with observations from the original engine. Download the [Survey 1.3.0 ZIP](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey/releases/tag/v1.3.0), extract it and open [`index.html`](index.html) to browse the reference and [version history](compatibility/release-history.html) offline.
+This reference documents how Emuera 1.824+v24 runs ERB commands, functions and syntax. Look up an example or compare your own implementation with observations from the original engine. Extract this ZIP and open [`index.html`](index.html) to browse the reference and [version history](compatibility/release-history.html) offline.
+
+## Survey 1.4.0 · PyEmuera 3.6.0
+
+Extract the entire [Emuera-Compatibility-Survey-1.4.0.zip](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey/releases/tag/v1.4.0) and open [index.html](index.html) to browse offline.
+
+Of 2,898 main scenarios compared with saved observations from Emuera 1.824+v24, all matched within scope on Windows and 2,896 on Alpine Linux, on both CPython and PyPy. We revisited ten previous Linux differences in real Tk windows. Two still depend on Arial. No case remains unresolved within scope. The totals include earlier observations and count none of the 31 targeted rechecks as additional scenarios.
+
+The separate PyEmuera regression suite has 4,461 tests. Windows passed 4,451 and skipped 10. Linux passed 4,431 and skipped 30. Neither run had failures or errors. The public build inherits the measured results because code, specifications and test assets match.
+
+Switch between native comparisons and product tests in the [version history](compatibility/release-history.html). [Restore the regression suite](harness/fixtures/regression/README.md) · [PyEmuera 3.6.0](https://github.com/Meistertech-JP/PyEmuera/releases/tag/v3.6.0)
 
 ## Start here
 

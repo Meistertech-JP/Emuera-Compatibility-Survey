@@ -1,8 +1,18 @@
-# Emuera互換性調査 1.3.0
+# Emuera互換性調査
 
 [English](README.md)
 
-この資料は、本家 Emuera 1.824+v24 で命令・関数・構文がどのように動くかを調べた記録です。ERB の書き方を調べたり、同じ入力で別のエンジンの動作を本家と比べたりできます。[Survey 1.3.0 の ZIP](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey/releases/tag/v1.3.0) をダウンロードして展開し、[`index.html`](index.html) を開くと、命令リファレンスや[版別履歴](compatibility/release-history.html)をオフラインで読めます。
+この資料は、本家 Emuera 1.824+v24 で命令・関数・構文がどのように動くかを調べた記録です。ERB の書き方を調べたり、同じ入力で別のエンジンの動作を本家と比べたりできます。この ZIP を展開し、[`index.html`](index.html) を開くと、命令リファレンスや[版別履歴](compatibility/release-history.html)をオフラインで読めます。
+
+## Survey 1.4.0 · PyEmuera 3.6.0
+
+配布ファイル [Emuera-Compatibility-Survey-1.4.0.zip](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey/releases/tag/v1.4.0) をすべて展開し、[index.html](index.html) を開くとオフラインで閲覧できます。
+
+本家 Emuera 1.824+v24 の保存観測と照合した主シナリオは 2,898 件です。CPython・PyPy ともに Windows では全件、Alpine Linux では 2,896 件が所定範囲で一致しました。前版で Linux の環境差となった 10 件を実際の Tk で再確認し、Arial に関する 2 件が残りました。所定範囲の未確認は 0 件です。以前の観測を含む集計で、実測版で別途再確認した 31 条件は加算していません。
+
+PyEmuera 固有の正式回帰は別集計です。4,461 件のうち Windows では 4,451 件合格・10 件対象外、Linux では 4,431 件合格・30 件対象外で、失敗とエラーはありません。公開版は実行コード、仕様、試験資産が実測版と同一のため、実測結果を引き継いでいます。
+
+[版別履歴](compatibility/release-history.html) で本家との照合結果と製品試験を切り替えられます。[製品回帰の復元手順](harness/fixtures/regression/README.ja.md) · [PyEmuera 3.6.0](https://github.com/Meistertech-JP/PyEmuera/releases/tag/v3.6.0)
 
 ## まず読むページ
 

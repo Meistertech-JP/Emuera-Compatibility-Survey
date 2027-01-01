@@ -4,6 +4,8 @@
 
 These steps use the files in an extracted distribution. Open the HTML files directly in a browser. Python is needed only for the command-line lookup at the end.
 
+Extract all of Survey 1.4.0. Open the [home page](../../index.html) for the reference and [version history](../../compatibility/release-history.html). Select the 3.6.0 public release and Product regression to search 4,461 tests by ID. The measured and public builds have separate SHA-256 values.
+
 ## Open the index
 
 Extract the ZIP and open `index.html` at the top of the extracted folder. The page has two sections, Japanese and English. In the English section, follow **Open the reference and saved results for 694 targets**. That opens `docs/survey-browser.html`.

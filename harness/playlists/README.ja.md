@@ -1,5 +1,7 @@
 # 再生リスト
 
+Survey 1.4.0 での PyEmuera 3.6.0の製品試験は[回帰資産の復元手順](../fixtures/regression/README.ja.md)から実行できます。本家の期待値は変更していません。
+
 [English](README.md) · [サーベイのトップ](../../README.ja.md)
 
 Survey 1.3.0 に登録した PyEmuera 3.5.0 の [正式回帰の復元手順](../fixtures/regression/README.ja.md) と [本家との比較記録](../../docs/ja/results.md) を参照してください。

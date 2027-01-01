@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Emuera Compatibility Survey 1.3.0 · PyEmuera 版別履歴 / Version history</title>
+<title>Emuera Compatibility Survey · PyEmuera 版別履歴 / Version history</title>
 <style>
 body{font:1rem/1.55 system-ui,sans-serif;margin:2rem auto;padding:0 1rem;max-width:76rem;color:#172a37;background:#f6f8fa}
 select,input{font:inherit;padding:.35rem;margin:.25rem} a{color:#054d91}
@@ -10,7 +10,7 @@ section,details{padding:1rem;margin:1rem 0;background:white;border:1px solid #cc
 section details{margin:.35rem 0;padding:.45rem} summary{cursor:pointer;overflow-wrap:anywhere}
 pre{white-space:pre-wrap;overflow-wrap:anywhere} label{display:inline-block}
 </style>
-<p><a href="../index.html">Emuera Compatibility Survey 1.3.0</a></p>
+<p><a href="../index.html">Emuera Compatibility Survey</a></p>
 <h1>PyEmuera 版別履歴 / Version history</h1>
 <p id="roles"></p>
 <p id="totals"></p>
@@ -39,12 +39,13 @@ function link(parent, ref) {
   a.textContent = ref.path;
   parent.append(a, document.createElement('br'));
 }
-for (const row of data) {
+for (const row of data.slice().sort((a,b) => b.summary.version.localeCompare(a.summary.version, 'en', {numeric:true}) ||
+    (b.summary.review || '').localeCompare(a.summary.review || '', 'en', {numeric:true}))) {
   const option = document.createElement('option');
   option.value = row.source;
-  const label = row.summary.status === 'preview' ? '（試作）' : '（配布用 / distribution）';
+  const label = {preview:'（試作）', candidate:'（候補 / candidate）', release:'（配布用 / distribution）'}[row.summary.status];
   const pub = row.summary.publication;
-  option.textContent = row.summary.version + label + ' ' + (pub ? pub.source_zip_sha256 : row.source).slice(0, 12);
+  option.textContent = row.summary.version + (pub ? '（公開版 / release）' : label + ' ' + row.summary.review) + ' ' + (pub ? pub.source_zip_sha256 : row.source).slice(0, 12);
   build.append(option);
 }
 let limit = 50;
@@ -60,20 +61,45 @@ function render() {
   const pub = summary.publication;
   const roles = el('roles');
   roles.replaceChildren();
+  if (summary.observation_inheritance) {
+    const source = summary.observation_inheritance.observed_engine_sha256;
+    roles.textContent = '正式回帰の実測版は ' + summary.review + ' です。主シナリオの判定は review-01 から継承しています。主シナリオの観測に使った pyz は ' +
+      source.slice(0,12) + '… です。 Formal tests ran on ' + summary.review + '. Main scenario results were retained from review-01 (observed pyz ' + source.slice(0,12) + '…).';
+    const extra = summary.supplementary_replay;
+    if (extra) {
+      const note = document.createElement('p');
+      note.textContent = summary.review + ' で本家の記録と再照合した ' + extra.cases + ' 条件（Linux PyPy、Tk ' +
+        extra.tk + ' 件、CLI ' + extra.cli + ' 件）は、証拠ZIPの recheck.json にあります。' +
+        ' See recheck.json in the evidence ZIP for the ' + extra.cases +
+        ' checks against saved Emuera logs on Linux PyPy (' + extra.tk + ' Tk, ' + extra.cli + ' CLI).';
+      roles.append(note);
+    }
+  } else if (summary.main.parent) {
+    roles.textContent = '3.6.0 · tk-v24 は各環境の10件、terminal-v24 は Windows CPython で本家と再照合した範囲。retained-v350 は保存済みの別経路を含む継承結果です。' +
+      ' Rechecked ten Tk cases per environment and selected Windows CPython terminal cases. Retained results include alternate routes. An unverified terminal result does not supersede a verified alternate observation.';
+  }
   if (pub) {
-    for (const [title, item] of [['正式回帰 / Formal regression', summary.measurement],
+    const shared = summary.measurement.pyz_sha256 === summary.distribution.pyz_sha256;
+    const builds = shared
+      ? [['正式回帰・再照合 / Regression and rechecks', summary.measurement],
+         ['公開版 / Public distribution', pub]]
+      : [['正式回帰 / Formal regression', summary.measurement],
                                 ['表示・入力の再確認 / Display and input', summary.distribution],
-                                ['公開版 / Public distribution', pub]]) {
+                                ['公開版 / Public distribution', pub]];
+    for (const [title, item] of builds) {
       const line = document.createElement('div');
       line.textContent = title + ' · pyz SHA-256 · ' + item.pyz_sha256;
       line.style.overflowWrap = 'anywhere';
       roles.append(line);
     }
-    roles.append('公開版は文書更新後の配布物です。実行コード・仕様・試験資産の一致を確認し、上の2版の結果を継承しました。');
+    roles.append('公開版は文書更新後の配布物です。実行コード・仕様・試験資産の一致を確認し、実測結果を継承しました。');
     const note = document.createElement('p');
     note.lang = 'en';
-    note.textContent = 'The public release inherits both sets of results. Only documentation and derived package hashes changed. Code, specifications and tests are identical.';
+    note.textContent = 'The public release inherits both sets of results. Documentation and archive bytes differ. Code, specifications and tests are identical.';
     roles.append(note);
+    const record = document.createElement('div');
+    record.textContent = 'Survey ' + pub.survey_version + ' · ' + summary.review + ' · ' + pub.commit;
+    roles.append(record);
     link(evidence, pub.receipt);
   }
   for (const ref of [summary.archive, ...Object.values(summary.main.references)]) link(evidence, ref);

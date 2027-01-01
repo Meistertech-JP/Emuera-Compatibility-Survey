@@ -1,5 +1,7 @@
 # Replay playlists
 
+For product tests, see the [Survey 1.4.0 restoration guide for PyEmuera 3.6.0](../fixtures/regression/README.md). Native expectations remain unchanged.
+
 [日本語](README.ja.md) · [Survey home](../../README.md)
 
 In Native compatibility mode, `summary.json` identifies the Native expectations, comparator modules and selected case conditions by SHA-256 under `replay_inputs`. It also records whether the specified engine ran or its saved output was reused. The OS and Python under `comparison_host` describe the host running the comparator.

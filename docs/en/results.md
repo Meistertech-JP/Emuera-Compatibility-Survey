@@ -2,6 +2,16 @@
 
 [日本語](../ja/results.md) | [Overview](../../README.md)
 
+## Survey 1.4.0 · PyEmuera 3.6.0
+
+We compared 14 terminal cases during 3.6.0 development against 3.5.0 on Windows CPython. Eight had direct native evidence and six retained decisions from other routes. Agreement with a previous implementation alone cannot establish a native match.
+
+Of 2,898 main scenarios compared with saved observations from Emuera 1.824+v24, all matched within scope on Windows and 2,896 on Alpine Linux, on both CPython and PyPy. We revisited ten previous Linux differences in real Tk windows. Two still depend on Arial. No case remains unresolved within scope. The totals include earlier observations and count none of the 31 targeted rechecks as additional scenarios.
+
+The separate PyEmuera regression suite has 4,461 tests. Windows passed 4,451 and skipped 10. Linux passed 4,431 and skipped 30. Neither run had failures or errors. The public build inherits the measured results because code, specifications and test assets match.
+
+Switch between native comparisons and product tests in the [version history](../../compatibility/release-history.html). [Restore the regression suite](../../harness/fixtures/regression/README.md) · [PyEmuera 3.6.0](https://github.com/Meistertech-JP/PyEmuera/releases/tag/v3.6.0)
+
 ## Registered PyEmuera 3.5.0 results
 
 Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. We rechecked 114 display and input scenarios with a pre-release build (pyz `353945e4…`). Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.

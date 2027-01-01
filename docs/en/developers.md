@@ -2,11 +2,35 @@
 
 [日本語](../ja/developers.md) · [Overview](../../README.md) · [Case records](../../cases/README.md)
 
+## Survey 1.4.0 · PyEmuera 3.6.0
+
+Of 2,898 main scenarios compared with saved observations from Emuera 1.824+v24, all matched within scope on Windows and 2,896 on Alpine Linux, on both CPython and PyPy. We revisited ten previous Linux differences in real Tk windows. Two still depend on Arial. No case remains unresolved within scope. The totals include earlier observations and count none of the 31 targeted rechecks as additional scenarios.
+
+The separate PyEmuera regression suite has 4,461 tests. Windows passed 4,451 and skipped 10. Linux passed 4,431 and skipped 30. Neither run had failures or errors. The public build inherits the measured results because code, specifications and test assets match.
+
+Switch between native comparisons and product tests in the [version history](../../compatibility/release-history.html). [Restore the regression suite](../../harness/fixtures/regression/README.md) · [PyEmuera 3.6.0](https://github.com/Meistertech-JP/PyEmuera/releases/tag/v3.6.0)
+
+```console
+python -B tools/case_database.py build --db ../survey.sqlite3
+```
+
+```sql
+SELECT b.version, json_extract(b.payload, '$.review'), r.platform, r.outcome, count(*)
+FROM release_regression r JOIN release_builds b USING (source_sha256)
+GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4;
+
+SELECT b.version, json_extract(b.payload, '$.review'), m.case_id, json_extract(m.payload, '$.effective.Lcp')
+FROM release_main m JOIN release_builds b USING (source_sha256)
+WHERE m.case_id = 'DISPLAYLINES202_C202_13' ORDER BY 1, 2;
+```
+
 Run the commands from the extracted distribution or from a checkout of the survey. Search and replay use Python 3.10 or later and the standard library. The PyEmuera regression suite requires Python 3.11 or later. Save generated databases and exports outside the survey directory.
 
 Case lookup, SQLite database generation, and regression export were tested on Windows 10 with Python 3.12.10 and on Alpine Linux 3.24 with Python 3.14.10.
 
 Grammar and supplementary records are maintained in JSONL. Register inputs, observations by product version and references to evidence there before generating the HTML and SQLite database. See the [replay playlists](../../harness/playlists/README.md) for full-suite commands.
+
+## Previous results for 3.5.0 and 3.2.0
 
 Against saved Emuera 1.824+v24 observations, all 2,898 main scenarios matched within scope on Windows. Linux had 2,888 matches and 10 environment differences. These counts apply separately to CPython and PyPy. We rechecked 114 display and input scenarios with a pre-release build (pyz `353945e4…`). Other results carry forward from unchanged execution paths. Four Windows held-key cases used replayed key states on an isolated Tk desktop.
 
@@ -16,12 +40,14 @@ The separate PyEmuera regression suite covers 4,423 test IDs. We ran it on CPyth
 
 The formal PyEmuera 3.2.0 record covers 4,290 IDs keyed by the full zipapp SHA-256. The measured build `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6` recorded 4,279 PASS / 11 SKIP on Windows and 4,263 PASS / 27 SKIP on Linux, with no FAIL or ERROR on either host. The [formal record for the measured build](../../evidence/version-comparison-3.2.0/review06-c28255cc-formal/summary.json) includes skip reasons. Recomparison of saved terminal output and the separate finite observations are summarized in the [results guide](results.md) and [additional observation records](../../evidence/native-v24/main-review06/README.md).
 
-In Survey 1.3.0, query the `release_publications` view for the public and tested builds. Join to the original observations on `evidence_source_sha256`.
+## Look up public builds and measurements
+
+In Survey 1.4.0, query the `release_publications` view for the public and tested builds. Join to the original observations on `evidence_source_sha256`.
 
 ```sql
 SELECT survey_version, version, product_commit, pyz_sha256, source_sha256,
        measured_pyz_sha256, display_input_pyz_sha256, evidence_source_sha256
-FROM release_publications WHERE version = '3.5.0';
+FROM release_publications WHERE version IN ('3.5.0', '3.6.0') ORDER BY version;
 ```
 
 ## Look up a target or case
@@ -127,6 +153,14 @@ This command checks the original 2,898 scenarios, 1,158 comparison records and t
 
 `python -B tools/update_survey.py --check` verifies the generated HTML and the public file manifest together. Run it when regenerating a distribution. In a Git checkout that contains files outside the release set, add `--tracked` so the manifest uses the Git index. Do not point `--database` inside the survey tree.
 
+## PyEmuera 3.6.0 candidate 2 (review-02)
+
+The SHA-256 of the product source ZIP identifies each candidate. The formal suite has 4,457 IDs, including eight new tests in `test_tk_image_scheduling`. Both operating systems used the same pyz, source ZIP and product commit as the distribution. Public receipts retain the import path from `PyEmuera.pyz` onwards and the module digest, omitting the local directory.
+
+The 2,898 main results come from review-01. The original `main.jsonl` and measured engine identity are linked through `inheritance.json`. For review-02 we checked 31 conditions against saved Emuera observations on Linux PyPy (29 in Tk windows and two on the CLI). See `recheck.json` in the [supplementary evidence](../../evidence/version-comparison-3.6.0/a836aec2b087254f3fe266081b395310a11b2e3c87c52ee0d570393e27412ca6/receipts.zip). Performance measurements do not determine compatibility.
+
+The keys `release_builds.source_sha256` and `release_regression(source_sha256, platform, test_id)` keep earlier records distinct. Run `python -B tools/release_history.py verify --check-html` to check the original evidence, formal results and generated history page.
+
 ## Register an observation
 
 New runs, observations, and comparisons go in [`compatibility/records.jsonl`](../../compatibility/records.jsonl), one JSON object per line. Evidence files go under `evidence/`. [`compatibility/README.md`](../../compatibility/README.md) is the field reference. The record kinds are `artifact`, `case`, `run`, `observation`, `comparison`, and `scope_correction`.
@@ -162,3 +196,9 @@ python -B tools/update_survey.py --check
 ```
 
 The builders rewrite `compatibility/case-history.html` and `docs/survey-browser.html` from the checked-in records. `--check` compares a fresh render with the file on disk. `build_case_history.py --verify-hashes` checks the SHA-256 and byte counts of evidence referenced by the versioned run index.
+
+## PyEmuera 3.6.0 candidate 3 (review-03)
+
+Select the 3.6.0 public build in the [release history](../../compatibility/release-history.html) and check its review-03 measurement to inspect the 4,461 formal test results by operating system. All 4,457 earlier outcomes and skip reasons were preserved. Four new tests cover display patch transmission. Both systems ran the review-03 zipapp. The public build differs in documentation and compression.
+
+The 2,898 main scenario results retain their original attribution to candidate 1. We separately checked 31 conditions on candidate 3 against recorded Emuera output using Linux PyPy (29 in Tk windows and two on the CLI). See `recheck.json` in the [evidence ZIP](../../evidence/version-comparison-3.6.0/c8dbcfa69133336b09c0f40d69a4c39a384fc8d90a46615e310d79df39fe1bcc/receipts.zip). The additional product tests do not increase the main scenario count.
